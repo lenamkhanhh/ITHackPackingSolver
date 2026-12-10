@@ -54,3 +54,21 @@ def test_feature_rejects_bad_geometry_and_sheet():
     with pytest.raises(ValueError):s.features(a)
     a=data();a['pieces'][0]['vertices']=[[0,0],[1,1],[2,2]]
     with pytest.raises(ValueError):s.features(a)
+
+def test_replay_pipeline_keeps_case_seeds_together_and_writes_evidence(tmp_path):
+    payload=dict(rows=rows(),inputs={'case_0':data(),'case_1':data()})
+    report=s.screen(payload,tmp_path/'screen',repeats=1,folds=2)
+    assert report['kind']=='EXPLORATORY_OFFLINE_REPLAY_NOT_FRESH_BENCHMARK'
+    assert report['inputs']==2 and report['archived_runs']==24
+    assert report['case_mean_oracle_reduction_percent']==0
+    assert report['replay']['extra_trees']['mean_reduction_percent']==0
+    for split in report['repetitions'][0]['splits']:
+        assert set(split['train']).isdisjoint(split['test'])
+        assert set(split['train'])|set(split['test'])==set(payload['inputs'])
+    assert (tmp_path/'screen/SCREENING.json').is_file()
+    assert (tmp_path/'screen/SCREENING.md').is_file()
+    with pytest.raises(FileExistsError):s.screen(payload,tmp_path/'screen',repeats=1,folds=2)
+
+def test_replay_rejects_missing_input_membership_and_bad_folds(tmp_path):
+    with pytest.raises(ValueError):s.screen(dict(rows=rows(),inputs={}),tmp_path/'bad',folds=2)
+    with pytest.raises(ValueError):s.screen(dict(rows=rows(),inputs={'case_0':data(),'case_1':data()}),tmp_path/'bad',folds=3)

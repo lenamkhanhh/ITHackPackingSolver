@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="0.089" timestamp="2026-12-10T14:58:10.661937+00:00" hostname="ba711653557f"><testcase classname="test_screen_selector" name="test_case_is_the_unit_not_seed" time="0.001"><failure message="NotImplementedError: Validate complete paired case/seed blocks first">def test_case_is_the_unit_not_seed():
+&gt;       ids,y=s.labels(rows())
+              ^^^^^^^^^^^^^^^^
+
+test_screen_selector.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ([{'WA': 100.0, 'accepted': True, 'budget_seconds': 120, 'case_id': 'case_0', ...}, {'WA': 110.0, 'accepted': True, 'b...20, 'case_id': 'case_0', ...}, {'WA': 110.0, 'accepted': True, 'budget_seconds': 120, 'case_id': 'case_0', ...}, ...],)
+kwargs = {}
+
+    def labels(*args, **kwargs):
+&gt;       raise NotImplementedError('Validate complete paired case/seed blocks first')
+E       NotImplementedError: Validate complete paired case/seed blocks first
+
+screen_selector.py:4: NotImplementedError</failure></testcase><testcase classname="test_screen_selector" name="test_reject_duplicate_missing_and_input_drift" time="0.001"><failure message="NotImplementedError: Validate complete paired case/seed blocks first">def test_reject_duplicate_missing_and_input_drift():
+        good=rows()
+        for bad in [good+[good[0]],good[:-1]]:
+&gt;           with pytest.raises(ValueError):s.labels(bad)
+                                           ^^^^^^^^^^^^^
+
+test_screen_selector.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ([{'WA': 100.0, 'accepted': True, 'budget_seconds': 120, 'case_id': 'case_0', ...}, {'WA': 110.0, 'accepted': True, 'b...20, 'case_id': 'case_0', ...}, {'WA': 110.0, 'accepted': True, 'budget_seconds': 120, 'case_id': 'case_0', ...}, ...],)
+kwargs = {}
+
+    def labels(*args, **kwargs):
+&gt;       raise NotImplementedError('Validate complete paired case/seed blocks first')
+E       NotImplementedError: Validate complete paired case/seed blocks first
+
+screen_selector.py:4: NotImplementedError</failure></testcase><testcase classname="test_screen_selector" name="test_timeout_must_not_be_salvaged" time="0.001"><failure message="NotImplementedError: Validate complete paired case/seed blocks first">def test_timeout_must_not_be_salvaged():
+        bad=rows();bad[0]['wall_seconds']=121
+&gt;       with pytest.raises(ValueError):s.labels(bad)
+                                       ^^^^^^^^^^^^^
+
+test_screen_selector.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ([{'WA': 100.0, 'accepted': True, 'budget_seconds': 120, 'case_id': 'case_0', ...}, {'WA': 110.0, 'accepted': True, 'b...20, 'case_id': 'case_0', ...}, {'WA': 110.0, 'accepted': True, 'budget_seconds': 120, 'case_id': 'case_0', ...}, ...],)
+kwargs = {}
+
+    def labels(*args, **kwargs):
+&gt;       raise NotImplementedError('Validate complete paired case/seed blocks first')
+E       NotImplementedError: Validate complete paired case/seed blocks first
+
+screen_selector.py:4: NotImplementedError</failure></testcase><testcase classname="test_screen_selector" name="test_choose_uses_predictions_only_and_prefers_current_on_ties" time="0.001"><failure message="NotImplementedError: Tie and conservative fallback policy first">def test_choose_uses_predictions_only_and_prefers_current_on_ties():
+&gt;       assert s.choose([0,0,1,2],0)==0
+               ^^^^^^^^^^^^^^^^^^^^^
+
+test_screen_selector.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ([0, 0, 1, 2], 0), kwargs = {}
+
+    def choose(*args, **kwargs):
+&gt;       raise NotImplementedError('Tie and conservative fallback policy first')
+E       NotImplementedError: Tie and conservative fallback policy first
+
+screen_selector.py:7: NotImplementedError</failure></testcase><testcase classname="test_screen_selector" name="test_features_ignore_piece_order_and_ids_and_use_quantities" time="0.001"><failure message="NotImplementedError: Input-only, order-independent geometry first">def test_features_ignore_piece_order_and_ids_and_use_quantities():
+        a=data();b=copy.deepcopy(a);b['pieces'].reverse()
+        for p in b['pieces']:p['id']='renamed'
+&gt;       x=s.features(a);assert len(x)&gt;=8 and all(math.isfinite(z) for z in x)
+          ^^^^^^^^^^^^^
+
+test_screen_selector.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ({'L': 100, 'W': 50, 'pieces': [{'id': 'a', 'quantity': 2, 'vertices': [[0, 0], [4, 0], [4, 2], [0, 2]]}, {'id': 'b', 'quantity': 1, 'radius': 1}]},)
+kwargs = {}
+
+    def features(*args, **kwargs):
+&gt;       raise NotImplementedError('Input-only, order-independent geometry first')
+E       NotImplementedError: Input-only, order-independent geometry first
+
+screen_selector.py:10: NotImplementedError</failure></testcase><testcase classname="test_screen_selector" name="test_feature_rejects_bad_geometry_and_sheet" time="0.001"><failure message="NotImplementedError: Input-only, order-independent geometry first">def test_feature_rejects_bad_geometry_and_sheet():
+        a=data();a['L']=0
+&gt;       with pytest.raises(ValueError):s.features(a)
+                                       ^^^^^^^^^^^^^
+
+test_screen_selector.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ({'L': 0, 'W': 50, 'pieces': [{'id': 'a', 'quantity': 2, 'vertices': [[0, 0], [4, 0], [4, 2], [0, 2]]}, {'id': 'b', 'quantity': 1, 'radius': 1}]},)
+kwargs = {}
+
+    def features(*args, **kwargs):
+&gt;       raise NotImplementedError('Input-only, order-independent geometry first')
+E       NotImplementedError: Input-only, order-independent geometry first
+
+screen_selector.py:10: NotImplementedError</failure></testcase></testsuite></testsuites>
