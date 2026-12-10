@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "meaning": "Source qualification, artifact integrity and full valid paired pilot; not an improvement claim",
+  "runs": 52,
+  "accepted": 52,
+  "shards": 6,
+  "tests_passed": 17,
+  "statement_coverage_percent": 94.44444444444444,
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "plan_sha256": "cc2ad5c5d94524ac7d0df49d7e125e2bee34a104d2a74a70d2ec1b878bd58942",
+  "recommended": "current research_search/local_feasible",
+  "geometry_WA_change_percent_at_120": 0.0,
+  "random_WA_change_percent_at_120": 1.417386881914684,
+  "qualification_and_solver_location": "Kaggle acc4 slots 1 and 2",
+  "local_solver_tests_builds": 0,
+  "workers_final_status": "COMPLETE; private notebooks preserved",
+  "data_current_upstream_matches": 1000,
+  "collection_reports": [
+    {
+      "status": "PASS",
+      "phase": "120",
+      "shard": 0,
+      "runs": 12,
+      "files": 362,
+      "bytes": 166413491,
+      "manifest_sha256": "058828c180ad51f476d332481e4affa68c0986bad1b4016bb431b8f19d3e27b8",
+      "plan_sha256": "cc2ad5c5d94524ac7d0df49d7e125e2bee34a104d2a74a70d2ec1b878bd58942"
+    },
+    {
+      "status": "PASS",
+      "phase": "120",
+      "shard": 1,
+      "runs": 12,
+      "files": 346,
+      "bytes": 87467939,
+      "manifest_sha256": "738ab1959cadf0f6ddba4168e0873a3b82564ac140df304e131f98332bde3cf8",
+      "plan_sha256": "cc2ad5c5d94524ac7d0df49d7e125e2bee34a104d2a74a70d2ec1b878bd58942"
+    },
+    {
+      "status": "PASS",
+      "phase": "20",
+      "shard": 0,
+      "runs": 8,
+      "files": 106,
+      "bytes": 3167133,
+      "manifest_sha256": "aaa94b3c55c50d971546591b0b33dcd33a139bfe52a715679f586b5339e5d980",
+      "plan_sha256": "cc2ad5c5d94524ac7d0df49d7e125e2bee34a104d2a74a70d2ec1b878bd58942"
+    },
+    {
+      "status": "PASS",
+      "phase": "20",
+      "shard": 1,
+      "runs": 8,
+      "files": 122,
+      "bytes": 34311005,
+      "manifest_sha256": "54ca5c19b2117221398fa29f274057decd93ba92c69bf14e5188d3094eff6949",
+      "plan_sha256": "cc2ad5c5d94524ac7d0df49d7e125e2bee34a104d2a74a70d2ec1b878bd58942"
+    },
+    {
+      "status": "PASS",
+      "phase": "60",
+      "shard": 0,
+      "runs": 6,
+      "files": 144,
+      "bytes": 39596866,
+      "manifest_sha256": "2cf7e21343988591b77aad4937f1c71b1adc47f6ae754030ce7a0b4c6b42027b",
+      "plan_sha256": "cc2ad5c5d94524ac7d0df49d7e125e2bee34a104d2a74a70d2ec1b878bd58942"
+    },
+    {
+      "status": "PASS",
+      "phase": "60",
+      "shard": 1,
+      "runs": 6,
+      "files": 144,
+      "bytes": 42770609,
+      "manifest_sha256": "599e61189a0a159e280a653926dbd53573dda56496ac835051877a8ede4112ff",
+      "plan_sha256": "cc2ad5c5d94524ac7d0df49d7e125e2bee34a104d2a74a70d2ec1b878bd58942"
+    }
+  ]
+}

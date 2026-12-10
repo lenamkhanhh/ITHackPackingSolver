@@ -1,0 +1,51 @@
+{
+  "checker_version": "1.0.1",
+  "valid": true,
+  "n": 9,
+  "WA": 3559205.0060684998,
+  "utilization": 0.6045327771035001,
+  "proposed_kits": 9,
+  "placement_count": 243,
+  "checked_pairs": 219,
+  "max_rigid_residual_mm": 2.7661201467245607e-12,
+  "epsilon_mm": 1e-06,
+  "gap_mm": 1.0,
+  "errors": [],
+  "mode": "ladder_warm",
+  "seed": 42,
+  "baseline_n": 9,
+  "area_upper_bound": 14,
+  "budget_seconds": 20.0,
+  "elapsed_seconds": 9.452362172999983,
+  "attempts": [
+    {
+      "target_n": 12,
+      "seconds": 9,
+      "seed": 42,
+      "initial_n": 9,
+      "native_timeout": false,
+      "worker_seconds": 9.006713111999943,
+      "diagnostics": {
+        "initial_items": 243,
+        "initial_supplied": true,
+        "target_items": 324,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 9
+    }
+  ]
+}

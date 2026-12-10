@@ -1,0 +1,102 @@
+{
+  "checker_version": "1.0.1",
+  "valid": true,
+  "n": 11,
+  "WA": 3747331.3162705004,
+  "utilization": 0.5836298537477221,
+  "proposed_kits": 11,
+  "placement_count": 209,
+  "checked_pairs": 274,
+  "max_rigid_residual_mm": 4.553154302471009e-12,
+  "epsilon_mm": 1e-06,
+  "gap_mm": 1.0,
+  "errors": [],
+  "mode": "geometry",
+  "seed": 42,
+  "baseline_n": 11,
+  "area_upper_bound": 18,
+  "budget_seconds": 20.0,
+  "elapsed_seconds": 9.555526014999941,
+  "attempts": [
+    {
+      "target_n": 15,
+      "seconds": 9,
+      "seed": 42,
+      "initial_n": 11,
+      "native_timeout": false,
+      "worker_seconds": 9.006477673000063,
+      "diagnostics": {
+        "initial_items": 177,
+        "initial_supplied": true,
+        "target_items": 285,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 11
+    }
+  ],
+  "destruction": [
+    {
+      "policy": "geometry",
+      "removed": [
+        0,
+        16,
+        31,
+        32,
+        100,
+        101,
+        102,
+        104,
+        105,
+        122,
+        123,
+        126,
+        127,
+        146,
+        147,
+        154,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        185,
+        186,
+        202,
+        203,
+        204
+      ],
+      "poses_tested": 132,
+      "pose": [
+        5663.399,
+        1350.931,
+        0.0
+      ],
+      "target_piece_id": "piece2",
+      "blocking_items": [],
+      "blocking_area": 0.0,
+      "retained": 177,
+      "seconds": 0.18805111400001806
+    }
+  ],
+  "all_retained_items_movable": true
+}

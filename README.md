@@ -10,7 +10,9 @@
 
 Xếp nhiều **bộ sản phẩm hoàn chỉnh** nhất trên vải **6000 × 1500 mm**. Mỗi bộ có số lượng từng loại mảnh cố định; được quay/tịnh tiến, cấm lật/biến dạng. Mảnh phải nằm trong vải, cách nhau ít nhất **1 mm**, được chạm mép vải.
 
-Với diện tích một bộ `A`, đặt được `n` bộ thì **`WA = 9.000.000 − n × A` mm²** là vải thừa, càng thấp càng tốt. Sai hình học, thiếu mảnh hoặc quá hạn bị chấm thất bại. Đầu ra JSON chứa `placements`.
+Với diện tích một bộ `A`, đặt được `n` bộ thì **`WA = 9.000.000 − n × A` mm²** là vải thừa, càng thấp càng tốt. Đầu ra JSON chứa `placements`.
+
+**Đã đối chiếu Drive ngày 10/12 với bản lưu 05/12:** đề sửa ngày 08/12, thể lệ sửa ngày 07/12. Đề mới mô tả trừ các bộ vi phạm rồi đếm phần còn lại, nhưng cách xử lý va chạm giữa bộ/lỗi toàn test chưa rõ. Checker giữ nguyên làm gate nội bộ nghiêm ngặt: mọi bố trí phải hợp lệ, quá hạn vẫn thất bại. Hạn vòng loại **23:59 ngày 20/12/2026**, chọn tối đa **10 đội**; sản phẩm chung kết phải kế thừa và phát triển sản phẩm vòng loại. [Bản mới và thay đổi chi tiết](./_research/IT_Hackathon_2026_PS_GEOM_20261210/drive_update/CHANGES.md).
 
 Đã audit **1.000 input train**, không có nhãn nghiệm tối ưu; 6–16 loại và 9–40 mảnh/bộ. Train chưa có hình tròn dù đề cho phép. [Phân tích đề/data](./_research/IT_Hackathon_2026_20261205/BAO_CAO_RESEARCH.md).
 
@@ -46,6 +48,7 @@ Mỗi hàng phải đọc theo data/budget của đợt đó; không gộp thàn
 | Chọn objective/profile và controller | Screening 72 probe ngắn rồi bench full120; chọn **research_search/local_feasible**. [Research](./_research/IT_Hackathon_2026_PS_DEEP_20261210/RESEARCH.md) |
 | Native chạy liên tục | Thử target theo mật độ 82% hoặc cận diện tích; chọn cách 82% trên development, nhưng evaluation vẫn kém current. [Kết quả](./_research/IT_Hackathon_2026_PS_WARM_20261210/RESULTS.md) |
 | Cold / warm-start | Cùng runner/build/lịch thời gian; warm truyền bố trí từng phần của chính run để tìm tiếp. Chưa tốt hơn tổng thể. [Mã](./_research/IT_Hackathon_2026_PS_WARM_20261210/warm.py) |
+| Phá–sửa theo hình học / ngẫu nhiên | Pilot mới 52/52 hợp lệ ở 20/60/120s, tám input mới. 120s: hình học hòa current cả tám cặp; ngẫu nhiên tăng WA 1,417%. **Giữ current.** [Kết quả](./_research/IT_Hackathon_2026_PS_GEOM_20261210/RESULTS.md) |
 
 ## 5. Kết quả chính và giới hạn
 
@@ -85,6 +88,11 @@ WA 1,157%; ExtraTrees cross-validation làm WA tăng TB 0,247%, bản chọn th�
 trọng hòa current. Đây chưa phải benchmark solver mới/holdout mới. Ưu tiên tạo
 operator hình học tốt hơn trước khi mở rộng model.
 [Kết quả và cách tái lập](./_research/IT_Hackathon_2026_PS_NEXT_20261210/README.md).
+
+**Pilot hình học đã hoàn tất trên Kaggle:** xóa bớt mảnh quanh vùng chèn ứng viên,
+rồi warm-start native. Chưa giảm WA ở nhóm xác nhận 120s. Hướng tiếp theo là
+truyền cả vị trí chèn vào native hoặc giới hạn chuyển động ngoài vùng phá;
+chưa có số đo cho hai hướng đó. [Thiết kế và giới hạn](./_research/IT_Hackathon_2026_PS_GEOM_20261210/NEXT.md).
 
 ## 7. Chạy thử / đọc sâu
 

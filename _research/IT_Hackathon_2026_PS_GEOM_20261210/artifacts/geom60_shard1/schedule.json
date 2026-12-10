@@ -1,0 +1,62 @@
+{
+  "tasks": [
+    {
+      "case_id": "set_000879",
+      "seed": 42,
+      "method": "random"
+    },
+    {
+      "case_id": "set_000879",
+      "seed": 42,
+      "method": "geometry"
+    },
+    {
+      "case_id": "set_000879",
+      "seed": 42,
+      "method": "current"
+    },
+    {
+      "case_id": "set_000232",
+      "seed": 42,
+      "method": "current"
+    },
+    {
+      "case_id": "set_000232",
+      "seed": 42,
+      "method": "random"
+    },
+    {
+      "case_id": "set_000232",
+      "seed": 42,
+      "method": "geometry"
+    }
+  ],
+  "source_freeze": {
+    "_research/IT_Hackathon_2026_PS_GEOM_20261210/destroy.py": "a7219dcfe855836889ff3e8ac941eda9dddbee76923012806c9a5e6b1bf19eea",
+    "_research/IT_Hackathon_2026_PS_GEOM_20261210/pilot.py": "7995adaf4b5de58c1269b63e0acc1e86c2dcac0fce0f73bee65b7f4582cccbc7",
+    "_research/IT_Hackathon_2026_PS_GEOM_20261210/audit_data.py": "90be3eab8478b457ccaac3fe7bfb14ca3c370021ae962e03ea001af2ac05df22",
+    "_research/IT_Hackathon_2026_PS_GEOM_20261210/test_destroy.py": "c381f15f85c686199d289128492eb8a324dbf8446bcaa5b6b3549a0fcfd85fe8",
+    "_research/IT_Hackathon_2026_PS_GEOM_20261210/test_protocol.py": "ea8bd55f4f72c9c0a5e9fae311272c53debd58bdfd25da40930a0ac262e3001d",
+    "_research/IT_Hackathon_2026_PS_GEOM_20261210/DATA_PLAN.json": "cc2ad5c5d94524ac7d0df49d7e125e2bee34a104d2a74a70d2ec1b878bd58942",
+    "_research/IT_Hackathon_2026_PS_WARM_20261210/warm.py": "2f7e8923de13ed14f862b8e32e4bfd46f5737504feef56a671ac1017800ff557",
+    "_research/IT_Hackathon_2026_PS_WARM_20261210/bin/rebuilt_irregular": "98a30deb3fde63738f89ac77cb487b10a21f659f995416d711b398107a205286",
+    "_research/IT_Hackathon_2026_PS_WARM_20261210/bin/warm_runner": "726dd8c107e929d626ea502a280c108468b7a3d744b87826db3ece4839b1038d",
+    "_research/IT_Hackathon_2026_PS_DEEP_20261210/native.py": "09f70453c1394adb5b5cbb2bfc0fb0dc1acb5cef4c74e5ab0a6cf36691985fdc",
+    "_research/IT_Hackathon_2026_PS_DEEP_20261210/solver.py": "522556e7e6ab6ec2f185742882552a71252383be6836d1b51c656ba44be59333",
+    "_research/IT_Hackathon_2026_FIT_FIX_20261210/pipeline.py": "1fe6b0afb4d3c88597acf4235c13da89bae9cbf64521dcaf487ee24f7df5caa5",
+    "_research/IT_Hackathon_2026_CHECKER_20261210/checker.py": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "_research/IT_Hackathon_2026_CHECKER_20261210/benchmark_fair.py": "b41b7e963d1ac90f2b328487c7c4630b2cfe74735dbb97b19f25602042df96c7"
+  },
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.3.5",
+    "shapely": "2.1.2",
+    "psutil": "7.2.2"
+  }
+}

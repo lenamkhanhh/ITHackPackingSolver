@@ -1,0 +1,108 @@
+{
+  "updated_date": "2026-12-10",
+  "local_solver_execution": false,
+  "workers": [
+    {
+      "account": "acc4",
+      "owner": "yayayhttps",
+      "slot": "1",
+      "kernel": "yayayhttps/codex-live-worker/2",
+      "session": "bdd98e4a2f5f0b059beb9e6d",
+      "purpose": "paired pilot case shard 0",
+      "accelerator": "T4 allocation; CPU solver",
+      "status": "COMPLETE",
+      "shutdown": "Direct in-band RPC; terminal API COMPLETE; notebook preserved/private"
+    },
+    {
+      "account": "acc4",
+      "owner": "yayayhttps",
+      "slot": "2",
+      "kernel": "yayayhttps/codex-live-worker-2/2",
+      "session": "545b0cbce686b2e3f94d6e80",
+      "purpose": "paired pilot case shard 1",
+      "accelerator": "T4 allocation; CPU solver",
+      "status": "COMPLETE",
+      "shutdown": "Direct in-band RPC; terminal API COMPLETE; notebook preserved/private"
+    },
+    {
+      "account": "acc1",
+      "owner": "khanhss",
+      "slot": "1",
+      "kernel": "khanhss/codex-live-worker/1",
+      "session": "ed702327ab04137d8992f0a5",
+      "purpose": "capacity check; no pilot assigned",
+      "status": "CANCELLED",
+      "authentication": "PASS after user token replacement",
+      "cancellation": "Kaggle UI, exact version 1 batch: Cancelled after 0 seconds; notebook preserved"
+    }
+  ],
+  "jobs": [
+    {
+      "account": "acc4",
+      "slot": "1",
+      "id": "job_1796919303_f51b02",
+      "budget": 20,
+      "shard": 0,
+      "output": "/kaggle/working/geom20_shard0",
+      "status": "COLLECTED_VERIFIED",
+      "runs": 8,
+      "manifest_sha256": "aaa94b3c55c50d971546591b0b33dcd33a139bfe52a715679f586b5339e5d980"
+    },
+    {
+      "account": "acc4",
+      "slot": "2",
+      "id": "job_1796919377_0946a9",
+      "budget": 20,
+      "shard": 1,
+      "output": "/kaggle/working/geom20_shard1",
+      "status": "COLLECTED_VERIFIED",
+      "runs": 8,
+      "manifest_sha256": "54ca5c19b2117221398fa29f274057decd93ba92c69bf14e5188d3094eff6949"
+    },
+    {
+      "account": "acc4",
+      "slot": "1",
+      "id": "job_1796919475_b399ae",
+      "budget": 60,
+      "shard": 0,
+      "output": "/kaggle/working/geom60_shard0",
+      "status": "COLLECTED_VERIFIED",
+      "runs": 6,
+      "manifest_sha256": "2cf7e21343988591b77aad4937f1c71b1adc47f6ae754030ce7a0b4c6b42027b"
+    },
+    {
+      "account": "acc4",
+      "slot": "2",
+      "id": "job_1796919478_af46c6",
+      "budget": 60,
+      "shard": 1,
+      "output": "/kaggle/working/geom60_shard1",
+      "status": "COLLECTED_VERIFIED",
+      "runs": 6,
+      "manifest_sha256": "599e61189a0a159e280a653926dbd53573dda56496ac835051877a8ede4112ff"
+    },
+    {
+      "account": "acc4",
+      "slot": "1",
+      "id": "job_1796919834_fef198",
+      "budget": 120,
+      "shard": 0,
+      "output": "/kaggle/working/geom120_shard0",
+      "status": "COLLECTED_VERIFIED",
+      "runs": 12,
+      "manifest_sha256": "058828c180ad51f476d332481e4affa68c0986bad1b4016bb431b8f19d3e27b8"
+    },
+    {
+      "account": "acc4",
+      "slot": "2",
+      "id": "job_1796919839_0b39e4",
+      "budget": 120,
+      "shard": 1,
+      "output": "/kaggle/working/geom120_shard1",
+      "status": "COLLECTED_VERIFIED",
+      "runs": 12,
+      "manifest_sha256": "738ab1959cadf0f6ddba4168e0873a3b82564ac140df304e131f98332bde3cf8"
+    }
+  ],
+  "incident": "The tool shutdown fallback deleted two acc3 managed ephemeral QUEUED helper notebook refs despite force=False. They had not executed this pilot. Historical solver results remain in the repository. Do not use kaggle_down on unreachable or queued workers; use direct in-band shutdown for connected workers and exact session cancellation for queued sessions."
+}

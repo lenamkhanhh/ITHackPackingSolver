@@ -9,6 +9,7 @@ Repo độc lập: [lenamkhanhh/ITHackPackingSolver](https://github.com/lenamkha
 - Pilot GLIBC lỗi có dấu loại trừ, kết quả âm và bằng chứng các đợt cũ.
 - Hai binary Linux lấy từ runtime v2, kiểm với PLAN trước khi bỏ tar trùng. Không thay solver/checker/data/seed/hyperparameter đã khóa.
 - README/docs đầy đủ nguồn đề Drive, data, thuật toán, benchmark, cách chạy và giới hạn.
+- PS_GEOM: source/test, audit 1.000 input và so khớp upstream hiện tại, tám input mới, toàn bộ 52 lượt pilot 20/60/120s, sáu shard được rejudge/seal/SHA256; bản Drive cập nhật 7–8/12 cùng diff. Hình học không cải thiện WA, giữ current. Hai worker đã COMPLETE, notebook vẫn private.
 
 ## Dọn ngày 10/12/2026
 

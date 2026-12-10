@@ -1,0 +1,22 @@
+{
+  "case_id": "set_000648",
+  "budget": 120,
+  "method": "current",
+  "seed": 314159,
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "accepted": true,
+  "n": 20,
+  "WA": 1884298.2244299995,
+  "utilization": 0.790633530618889,
+  "execution_status": "OK",
+  "wall_seconds": 110.24281905099997,
+  "judge_seconds": 0.24969671100006963,
+  "input_sha256": "7f2ae45aee09f86b09dfa1ccb02224afc6973beeb3067e927b0d8e1802380b16",
+  "output_sha256": "8b71c59d93bb363b1887213ab52fab73f61b10f79c8be0939e970b571c6d2eaa",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "artifact_dir": "04_set_000648_314159_current"
+}

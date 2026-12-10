@@ -1,0 +1,134 @@
+[
+  {
+    "case_id": "set_000879",
+    "budget": 60,
+    "method": "random",
+    "seed": 42,
+    "cpus": [
+      0,
+      1,
+      2
+    ],
+    "accepted": true,
+    "n": 18,
+    "WA": 2005340.9934869977,
+    "utilization": 0.7771843340570003,
+    "execution_status": "OK",
+    "wall_seconds": 50.40784858699999,
+    "judge_seconds": 0.19170043600001918,
+    "input_sha256": "88f5f395f5264e44f4937a8af8f370b69344761f4a6dbde6751097baaf264266",
+    "output_sha256": "a3d1cc7fe205188ebb74801a03b303a69c43bbe3e94a02e9cbdd6889d2ad42ff",
+    "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "artifact_dir": "00_set_000879_42_random"
+  },
+  {
+    "case_id": "set_000879",
+    "budget": 60,
+    "method": "geometry",
+    "seed": 42,
+    "cpus": [
+      0,
+      1,
+      2
+    ],
+    "accepted": true,
+    "n": 18,
+    "WA": 2005340.9934869977,
+    "utilization": 0.7771843340570003,
+    "execution_status": "OK",
+    "wall_seconds": 50.35396973799993,
+    "judge_seconds": 0.1787285300001713,
+    "input_sha256": "88f5f395f5264e44f4937a8af8f370b69344761f4a6dbde6751097baaf264266",
+    "output_sha256": "67f161c851b8ae5c4c974bb3d34dc8bb319b2e2692e3189c9d523b9e894c9f2f",
+    "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "artifact_dir": "01_set_000879_42_geometry"
+  },
+  {
+    "case_id": "set_000879",
+    "budget": 60,
+    "method": "current",
+    "seed": 42,
+    "cpus": [
+      0,
+      1,
+      2
+    ],
+    "accepted": true,
+    "n": 18,
+    "WA": 2005340.9934869977,
+    "utilization": 0.7771843340570003,
+    "execution_status": "OK",
+    "wall_seconds": 50.258048634999795,
+    "judge_seconds": 0.21884718199999043,
+    "input_sha256": "88f5f395f5264e44f4937a8af8f370b69344761f4a6dbde6751097baaf264266",
+    "output_sha256": "560ca33222373944b4d67e800fb3f0cde905d1585fd34d342fe889a1a69ca259",
+    "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "artifact_dir": "02_set_000879_42_current"
+  },
+  {
+    "case_id": "set_000232",
+    "budget": 60,
+    "method": "current",
+    "seed": 42,
+    "cpus": [
+      0,
+      1,
+      2
+    ],
+    "accepted": true,
+    "n": 12,
+    "WA": 1745606.6747580003,
+    "utilization": 0.8060437028046666,
+    "execution_status": "OK",
+    "wall_seconds": 50.34015819200022,
+    "judge_seconds": 0.1315421179999703,
+    "input_sha256": "7ed747d0e4947e0526804562c4c65356e9434c6c9b1130697ba598d60d7796a3",
+    "output_sha256": "fbf7643630179f70e48118af17716a882ff68ddcc78ed26436df6cb8248d556a",
+    "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "artifact_dir": "03_set_000232_42_current"
+  },
+  {
+    "case_id": "set_000232",
+    "budget": 60,
+    "method": "random",
+    "seed": 42,
+    "cpus": [
+      0,
+      1,
+      2
+    ],
+    "accepted": true,
+    "n": 12,
+    "WA": 1745606.6747580003,
+    "utilization": 0.8060437028046666,
+    "execution_status": "OK",
+    "wall_seconds": 49.59154428499983,
+    "judge_seconds": 0.12522325800000544,
+    "input_sha256": "7ed747d0e4947e0526804562c4c65356e9434c6c9b1130697ba598d60d7796a3",
+    "output_sha256": "405910d32da1a8508ff1c61bc644947449476f1532873032d4ce0d93ef2653f8",
+    "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "artifact_dir": "04_set_000232_42_random"
+  },
+  {
+    "case_id": "set_000232",
+    "budget": 60,
+    "method": "geometry",
+    "seed": 42,
+    "cpus": [
+      0,
+      1,
+      2
+    ],
+    "accepted": true,
+    "n": 12,
+    "WA": 1745606.6747580003,
+    "utilization": 0.8060437028046666,
+    "execution_status": "OK",
+    "wall_seconds": 50.20049983800004,
+    "judge_seconds": 0.13025868999989143,
+    "input_sha256": "7ed747d0e4947e0526804562c4c65356e9434c6c9b1130697ba598d60d7796a3",
+    "output_sha256": "9959073fde582a66e581dfda598cd91bafb1913f297dfdd5f27239a73876f92c",
+    "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "artifact_dir": "05_set_000232_42_geometry"
+  }
+]

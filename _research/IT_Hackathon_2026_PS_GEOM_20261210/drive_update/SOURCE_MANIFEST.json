@@ -1,0 +1,55 @@
+{
+  "checked_date_vietnam": "2026-12-10",
+  "comparison": "current Drive file contents versus local 2026-12-05 snapshot",
+  "current_revisions_only": true,
+  "files": {
+    "01_registration_current.doc": {
+      "bytes": 139776,
+      "sha256": "ae7994f2601931d81ee16c2e9b5d937bbfa48edf87fb5a71c772ad0fd6cc1697"
+    },
+    "01_registration_current.txt": {
+      "bytes": 4582,
+      "sha256": "d09c765f67d4d2f062321314b6d4e3bf75b1f59003f2b5276b96f7a7db0f6411"
+    },
+    "01_registration_diff.txt": {
+      "bytes": 1187,
+      "sha256": "fb0405dec237e47fe3b5d1b4a7e91e1084313dda9d4ceda4c7b2cc726a8247a9"
+    },
+    "02_problem_current.docx": {
+      "bytes": 204519,
+      "sha256": "511ef0f3e1c1ec8619829656599d02dca25207329b795cc5e7af36cc8b0645e0"
+    },
+    "02_problem_current.txt": {
+      "bytes": 12610,
+      "sha256": "04fd42b0f9d3646180944abcf858d3bd931481c563e69fa54e0443fc6d04011f"
+    },
+    "02_problem_current_xml.txt": {
+      "bytes": 12695,
+      "sha256": "f9f2c8bb2640ec472be889ae4e01e970e6593cc52ff4ae0ce6176db8dc6728c7"
+    },
+    "02_problem_diff.txt": {
+      "bytes": 7284,
+      "sha256": "8a064cb1340f433225813665c7ff4010d2f8636a3eff5046be36a56b0c6abcc7"
+    },
+    "03_rules_current.docx": {
+      "bytes": 3480197,
+      "sha256": "aa27df7184bcadd1ca7f98d63e72b7d793cf3d8bbd7e8d0b044993b34ee9fd72"
+    },
+    "03_rules_current.txt": {
+      "bytes": 41370,
+      "sha256": "62029375cad82368fe43a4bb466feda9303680ae34bc773b04641445531a530d"
+    },
+    "03_rules_current_xml.txt": {
+      "bytes": 41681,
+      "sha256": "0e9c88a676dc64694f4c3211a196bc2cd7c1378ac23dbb957eeff33811cf310a"
+    },
+    "03_rules_diff.txt": {
+      "bytes": 10417,
+      "sha256": "169e28c49663677d194acc7e1280e86a744825e5b2152eab72c3f0709e86c9de"
+    },
+    "CHANGES.md": {
+      "bytes": 5843,
+      "sha256": "580a65a70b529c6801f9922a33df8be7cbe3e0ea01ba3ca49cd61c8169b5b69b"
+    }
+  }
+}
