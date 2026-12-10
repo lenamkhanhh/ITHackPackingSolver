@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="7" time="0.208" timestamp="2026-12-10T15:51:22.835455+00:00" hostname="a0c0f3c39bd2"><testcase classname="test_destroy" name="test_warm_is_exact_certificate_and_does_not_mutate_input" time="0.001"><failure message="NotImplementedError: Subset and geometric selection contracts first">def test_warm_is_exact_certificate_and_does_not_mutate_input():
+        data=instance();out=layout();saved=copy.deepcopy(out)
+&gt;       cert,info=d.partial_initial(data,out,'warm',42)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_destroy.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ({'L': 50, 'W': 20, 'pieces': [{'id': 'p', 'quantity': 1, 'vertices': [[0, 0], [4, 0], [4, 4], [0, 4]]}]}, {'placement...24, 4], [20, 4]]}, {'piece_id': 'p', 'set_id': 5, 'vertices': [[25, 0], [29, 0], [29, 4], [25, 4]]}, ...]}, 'warm', 42)
+kwargs = {}
+
+    def partial_initial(*args, **kwargs):
+&gt;       raise NotImplementedError('Subset and geometric selection contracts first')
+E       NotImplementedError: Subset and geometric selection contracts first
+
+destroy.py:3: NotImplementedError</failure></testcase><testcase classname="test_destroy" name="test_random_is_reproducible_and_only_removes_same_run_items" time="0.004"><failure message="NotImplementedError: Subset and geometric selection contracts first">def test_random_is_reproducible_and_only_removes_same_run_items():
+        data=instance();out=layout();original=warm.encode(data,out)['bins'][0]['items']
+&gt;       cert,a=d.partial_initial(data,out,'random',42)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_destroy.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ({'L': 50, 'W': 20, 'pieces': [{'id': 'p', 'quantity': 1, 'vertices': [[0, 0], [4, 0], [4, 4], [0, 4]]}]}, {'placement..., 4], [20, 4]]}, {'piece_id': 'p', 'set_id': 5, 'vertices': [[25, 0], [29, 0], [29, 4], [25, 4]]}, ...]}, 'random', 42)
+kwargs = {}
+
+    def partial_initial(*args, **kwargs):
+&gt;       raise NotImplementedError('Subset and geometric selection contracts first')
+E       NotImplementedError: Subset and geometric selection contracts first
+
+destroy.py:3: NotImplementedError</failure></testcase><testcase classname="test_destroy" name="test_geometry_selects_bounded_subset_and_reports_real_search" time="0.000"><failure message="NotImplementedError: Subset and geometric selection contracts first">def test_geometry_selects_bounded_subset_and_reports_real_search():
+        data=instance();out=layout()
+&gt;       cert,info=d.partial_initial(data,out,'geometry',42)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_destroy.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ({'L': 50, 'W': 20, 'pieces': [{'id': 'p', 'quantity': 1, 'vertices': [[0, 0], [4, 0], [4, 4], [0, 4]]}]}, {'placement...4], [20, 4]]}, {'piece_id': 'p', 'set_id': 5, 'vertices': [[25, 0], [29, 0], [29, 4], [25, 4]]}, ...]}, 'geometry', 42)
+kwargs = {}
+
+    def partial_initial(*args, **kwargs):
+&gt;       raise NotImplementedError('Subset and geometric selection contracts first')
+E       NotImplementedError: Subset and geometric selection contracts first
+
+destroy.py:3: NotImplementedError</failure></testcase><testcase classname="test_destroy" name="test_empty_and_invalid_outputs" time="0.000"><failure message="NotImplementedError: Subset and geometric selection contracts first">def test_empty_and_invalid_outputs():
+&gt;       cert,_=d.partial_initial(instance(),{'placements':[]},'geometry',42)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_destroy.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ({'L': 50, 'W': 20, 'pieces': [{'id': 'p', 'quantity': 1, 'vertices': [[0, 0], [4, 0], [4, 4], [0, 4]]}]}, {'placements': []}, 'geometry', 42)
+kwargs = {}
+
+    def partial_initial(*args, **kwargs):
+&gt;       raise NotImplementedError('Subset and geometric selection contracts first')
+E       NotImplementedError: Subset and geometric selection contracts first
+
+destroy.py:3: NotImplementedError</failure></testcase><testcase classname="test_destroy" name="test_circles_and_nonaxis_rotations_are_preserved" time="0.000"><failure message="NotImplementedError: Subset and geometric selection contracts first">def test_circles_and_nonaxis_rotations_are_preserved():
+        data={'L':50,'W':50,'pieces':[{'id':'c','quantity':1,'radius':2}]}
+        out={'placements':[{'set_id':i,'piece_id':'c','center':[3+5*i,3]} for i in range(5)]}
+&gt;       cert,info=d.partial_initial(data,out,'geometry',42)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_destroy.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ({'L': 50, 'W': 50, 'pieces': [{'id': 'c', 'quantity': 1, 'radius': 2}]}, {'placements': [{'set_id': 0, 'piece_id': 'c...{'set_id': 3, 'piece_id': 'c', 'center': [18, 3]}, {'set_id': 4, 'piece_id': 'c', 'center': [23, 3]}]}, 'geometry', 42)
+kwargs = {}
+
+    def partial_initial(*args, **kwargs):
+&gt;       raise NotImplementedError('Subset and geometric selection contracts first')
+E       NotImplementedError: Subset and geometric selection contracts first
+
+destroy.py:3: NotImplementedError</failure></testcase><testcase classname="test_destroy" name="test_native_failure_keeps_valid_incumbent_and_restores_callback" time="0.002"><failure message="NotImplementedError: Same-run incumbent and warm callback contracts first">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_native_failure_keeps_vali0'), monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7c0dacfbb820&gt;
+
+    def test_native_failure_keeps_valid_incumbent_and_restores_callback(tmp_path,monkeypatch):
+        original=warm.encode
+        def broken(*args,**kwargs):raise RuntimeError('synthetic native failure')
+        monkeypatch.setattr(warm,'invoke',broken)
+        for mode in ['random','geometry']:
+&gt;           out,metrics=d.solve(instance(),mode,20,42,tmp_path/mode)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_destroy.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ({'L': 50, 'W': 20, 'pieces': [{'id': 'p', 'quantity': 1, 'vertices': [[0, 0], [4, 0], [4, 4], [0, 4]]}]}, 'random', 20, 42, PosixPath('/tmp/pytest-of-root/pytest-0/test_native_failure_keeps_vali0/random'))
+kwargs = {}
+
+    def solve(*args, **kwargs):
+&gt;       raise NotImplementedError('Same-run incumbent and warm callback contracts first')
+E       NotImplementedError: Same-run incumbent and warm callback contracts first
+
+destroy.py:6: NotImplementedError</failure></testcase><testcase classname="test_destroy" name="test_real_native_partial_layout_reaches_pinned_engine" time="0.001"><failure message="NotImplementedError: Subset and geometric selection contracts first">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_real_native_partial_layou0')
+
+    def test_real_native_partial_layout_reaches_pinned_engine(tmp_path):
+&gt;       data=instance();out=layout();cert,info=d.partial_initial(data,out,'geometry',42)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_destroy.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ({'L': 50, 'W': 20, 'pieces': [{'id': 'p', 'quantity': 1, 'vertices': [[0, 0], [4, 0], [4, 4], [0, 4]]}]}, {'placement...4], [20, 4]]}, {'piece_id': 'p', 'set_id': 5, 'vertices': [[25, 0], [29, 0], [29, 4], [25, 4]]}, ...]}, 'geometry', 42)
+kwargs = {}
+
+    def partial_initial(*args, **kwargs):
+&gt;       raise NotImplementedError('Subset and geometric selection contracts first')
+E       NotImplementedError: Subset and geometric selection contracts first
+
+destroy.py:3: NotImplementedError</failure></testcase></testsuite></testsuites>
