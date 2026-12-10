@@ -1,0 +1,62 @@
+{
+  "checker_version": "1.0.1",
+  "valid": true,
+  "n": 1,
+  "WA": 1999999.9999999981,
+  "utilization": 0.777777777777778,
+  "proposed_kits": 1,
+  "placement_count": 1,
+  "checked_pairs": 0,
+  "max_rigid_residual_mm": 5.684341886080801e-13,
+  "epsilon_mm": 1e-06,
+  "gap_mm": 1.0,
+  "errors": [],
+  "mode": "geometry",
+  "seed": 314159,
+  "baseline_n": 0,
+  "area_upper_bound": 1,
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 0.02378999000006843,
+  "attempts": [
+    {
+      "target_n": 1,
+      "seconds": 24,
+      "seed": 314159,
+      "initial_n": 0,
+      "native_timeout": false,
+      "worker_seconds": 0.020337762000053772,
+      "diagnostics": {
+        "initial_items": 0,
+        "initial_supplied": true,
+        "target_items": 1,
+        "full": true
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 1,
+        "WA": 1999999.9999999981,
+        "utilization": 0.777777777777778,
+        "proposed_kits": 1,
+        "placement_count": 1,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 5.684341886080801e-13,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 1
+    }
+  ],
+  "destruction": [
+    {
+      "policy": "geometry",
+      "removed": [],
+      "poses_tested": 0,
+      "pose": null,
+      "target_piece_id": null,
+      "seconds": 0.0002641129999574332
+    }
+  ],
+  "all_retained_items_movable": true
+}

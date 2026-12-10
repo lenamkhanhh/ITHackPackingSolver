@@ -13,6 +13,8 @@ Repo độc lập: [lenamkhanhh/ITHackPackingSolver](https://github.com/lenamkha
 
 ## Dọn ngày 10/12/2026
 
+Bổ sung ngày 11/12: STRESS giữ corpus v1 lịch sử/v2 đúng định dạng, QA/witness/negative, RED/GREEN 10 test (98,68%), freeze; 7 raw collection chứa 60 thực thi timed (48 hàng chính, 12 v1 bị loại), lineage và 48 verdict cuối. Chỉ giữ report phân tích mỏng, cây canonical tái tạo bằng `finalize_v2.py`; không thêm bundle/venv/cache/inventory notebook không liên quan. Các source/checker/binary/data cũ giữ nguyên bytes.
+
 Tách khỏi repo độc lập: checkout upstream lồng Git, remote_bundle/v2, relay trùng, runtime tar chuyển máy, cache/test tạm, XML RED/GREEN cục bộ và ba tài liệu handoff/WIP đã hoàn tất. Giữ qualification cuối, provenance, task logs và tất cả raw benchmark. File dư được chuyển ra thư mục dự phòng cạnh repo; không xóa nghiên cứu gốc ngoài repo.
 
 Capacity reports và ledger HEAD bỏ notebook không liên quan/đường dẫn token, giữ identity/privacy worker task. Dọn HEAD không phải xóa lịch sử Git; không rewrite hoặc force-push.

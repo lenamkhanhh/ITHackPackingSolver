@@ -1,0 +1,28 @@
+{
+  "case_id": "circle_oversize",
+  "budget": 120,
+  "method": "geometry",
+  "seed": 42,
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "accepted": true,
+  "n": 0,
+  "WA": 9000000.0,
+  "utilization": 0.0,
+  "execution_status": "OK",
+  "wall_seconds": 0.6157304090002071,
+  "judge_seconds": 0.0004524620003394375,
+  "input_sha256": "5ba2ba2ffcf4dfc24c957781b43b5bd326f0372c9bfd877d216d5ad8c6d17635",
+  "output_sha256": "5fe77a8a3079618f974f0c6aaa4aa4814df287769f932101bc27763507e38dea",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "artifact_dir": "00_circle_oversize_42_geometry",
+  "known_optimal_n": 0,
+  "witness_n": 0,
+  "origin_version": 1,
+  "origin_shard": "stress120_shard3",
+  "origin_run": "00_circle_oversize_42_geometry",
+  "origin_manifest_sha256": "6a1d70ba9bbd26367080f1f343a1de89fd08c5e4ec6328ce826187cec57125c6"
+}

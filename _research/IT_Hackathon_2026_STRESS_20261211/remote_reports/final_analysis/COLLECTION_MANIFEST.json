@@ -1,0 +1,658 @@
+{
+  "SUMMARY.json": {
+    "bytes": 20982,
+    "sha256": "637ddefe365b2ffe24e65fb125949006fd701310d0d4aec9b5a04a33892809a3"
+  },
+  "LINEAGE.json": {
+    "bytes": 25153,
+    "sha256": "d93805c546b397e1f7bcb25485ea790a925b2d5ac24f0281883fd08c741d1192"
+  },
+  "acc5_environment.json": {
+    "bytes": 355,
+    "sha256": "f7467ca41ea44391106beb7c80a4de49f8b64a6fdcc7726dcb433fce3a70ce16"
+  },
+  "ROWS.json": {
+    "bytes": 44739,
+    "sha256": "ca4b638424a91b106295564198c80ea48276db4536de021ac9c6efc2108cbb1a"
+  },
+  "stress120_shard1/artifact_manifest.json": {
+    "bytes": 73829,
+    "sha256": "f879947f858430c17eb50ad6a4bc096061cf09f8ae666a73590d870acee25a7a"
+  },
+  "stress120_shard1/VERIFIED.json": {
+    "bytes": 390,
+    "sha256": "b0e06c7e8c9ffacd21dad02aba99262d7ca4bfc68346e781245f4c9a61a46d29"
+  },
+  "stress120_shard1/results.json": {
+    "bytes": 11102,
+    "sha256": "2dd227c5384688cfcd2b275b046f6d79a3e5379d4c7bf6d0b0ce57056bb50193"
+  },
+  "stress120_shard1/schedule.json": {
+    "bytes": 4204,
+    "sha256": "31c9049bc2d922094dc9f12d79a1a6f0135a7c059c22616d43864b8b45712842"
+  },
+  "stress120_shard3/artifact_manifest.json": {
+    "bytes": 70383,
+    "sha256": "ae7ab535387de8a74b9e9d28bdda8be415699dbe1ef39aa7da2f75946eae59f2"
+  },
+  "stress120_shard3/VERIFIED.json": {
+    "bytes": 390,
+    "sha256": "aab352108651bc7979de1fee1b4f190309510927e6d160d1e3fa0ecd00c9c7ab"
+  },
+  "stress120_shard3/results.json": {
+    "bytes": 11055,
+    "sha256": "ad24c7cd651ee80e458d7b235e75ab92ea57d9bdcea6221888eb3f034432b511"
+  },
+  "stress120_shard3/schedule.json": {
+    "bytes": 4212,
+    "sha256": "115bbb5394e2ef98445d98407c81044fffc015ac8c49868b9640254ee68817f9"
+  },
+  "stress120_shard2/artifact_manifest.json": {
+    "bytes": 70745,
+    "sha256": "906e0dbb360e90f90dd8b3164fbde8041626ac97e6389d877b9ca3b7f3915c62"
+  },
+  "stress120_shard2/VERIFIED.json": {
+    "bytes": 390,
+    "sha256": "00ac3a429956d2e225cf375e3fb60d69e2b5b1213d1705e0c3770cd3a2fc381e"
+  },
+  "stress120_shard2/results.json": {
+    "bytes": 11274,
+    "sha256": "af50f2fc2c6aa1e0cf5be77eaa482115dd7c6d0b841ceee4bd03a2f2622b6fe0"
+  },
+  "stress120_shard2/schedule.json": {
+    "bytes": 4224,
+    "sha256": "2c492f48771d8bf04624ef10e4d7a4eaf586ff49e4b4ecb2248dd6b79c9f6501"
+  },
+  "stress120_shard0/artifact_manifest.json": {
+    "bytes": 37096,
+    "sha256": "a02ad0628c5cc142fbc2b2a8161e558e48f2f2452f26f7a98eb1441aec2ee97a"
+  },
+  "stress120_shard0/VERIFIED.json": {
+    "bytes": 390,
+    "sha256": "68178077392b304ec1e52a1ffd507bdf1aa5abdda5e0e74c9b2310a93cba626d"
+  },
+  "stress120_shard0/results.json": {
+    "bytes": 11314,
+    "sha256": "0f578b92d9df26f04ca0d3f491d1e0ca592800bdcbf6ff05a9d387be06bf3bfd"
+  },
+  "stress120_shard0/schedule.json": {
+    "bytes": 4232,
+    "sha256": "62868f37d5cf3564811de49aa761a15d872109f47ed1abbf155b239a6969267a"
+  },
+  "stress120_shard0/08_rotated_chiral_42_current/exhaustive_final_judge.json": {
+    "bytes": 297,
+    "sha256": "dff961d1ecf7a65a8b4b9e60e36a2af5e86c1fdf5d8d030bb9cd82a2289d0c69"
+  },
+  "stress120_shard0/08_rotated_chiral_42_current/row.json": {
+    "bytes": 890,
+    "sha256": "f7675e32b454094ec8359eaff52e49805f6a937a2f2c21a3e182d336e7111b78"
+  },
+  "stress120_shard0/08_rotated_chiral_42_current/origin_row.json": {
+    "bytes": 677,
+    "sha256": "acb07bee4533f810658ad8f370a0f48b7771ca8829d790324100feeaaece2b65"
+  },
+  "stress120_shard0/05_mixed_curves_42_geometry/exhaustive_final_judge.json": {
+    "bytes": 304,
+    "sha256": "5d690398b230bb9f21e309978c977d2f9d777d2fbf78e309853e8be4eff78c76"
+  },
+  "stress120_shard0/05_mixed_curves_42_geometry/row.json": {
+    "bytes": 885,
+    "sha256": "41f7a66a1661afc6a36147840b2d31e0910c53ec67854e1282e710e72fdcc12b"
+  },
+  "stress120_shard0/05_mixed_curves_42_geometry/origin_row.json": {
+    "bytes": 681,
+    "sha256": "6a60788005f99faeb4deb5d8df0f9b7170c2fa2efaf9458e578a6a8e056d0f02"
+  },
+  "stress120_shard0/07_mixed_curves_314159_current/exhaustive_final_judge.json": {
+    "bytes": 304,
+    "sha256": "589914d016062c7e9f2d61fdcbbe06f23d3cb563a7baafd1ac6d065f121d7b23"
+  },
+  "stress120_shard0/07_mixed_curves_314159_current/row.json": {
+    "bytes": 894,
+    "sha256": "6c0462b2fa698ff98b17229284b5d9b4e3740e7b161bbaa4552713565046573b"
+  },
+  "stress120_shard0/07_mixed_curves_314159_current/origin_row.json": {
+    "bytes": 687,
+    "sha256": "0d9461808b7cd1bf0908a5a99f9c3845a2baa9ef69aa7d509a33d8ba8fb9bf98"
+  },
+  "stress120_shard0/11_rotated_chiral_314159_current/exhaustive_final_judge.json": {
+    "bytes": 297,
+    "sha256": "dff961d1ecf7a65a8b4b9e60e36a2af5e86c1fdf5d8d030bb9cd82a2289d0c69"
+  },
+  "stress120_shard0/11_rotated_chiral_314159_current/row.json": {
+    "bytes": 904,
+    "sha256": "e0826de3a4e9e01e70c15b5d928cde9db358877d0747e36562a80fe63ce8754a"
+  },
+  "stress120_shard0/11_rotated_chiral_314159_current/origin_row.json": {
+    "bytes": 687,
+    "sha256": "7f9757957340fff16c285ed933acc725c9550a8b81ecc78101ef061cbb9dae51"
+  },
+  "stress120_shard0/09_rotated_chiral_42_geometry/exhaustive_final_judge.json": {
+    "bytes": 297,
+    "sha256": "dff961d1ecf7a65a8b4b9e60e36a2af5e86c1fdf5d8d030bb9cd82a2289d0c69"
+  },
+  "stress120_shard0/09_rotated_chiral_42_geometry/row.json": {
+    "bytes": 895,
+    "sha256": "8d7c85bee6c0ef708c6899f378c07d1b96de5ace7dea6d7164cc022db6b9f375"
+  },
+  "stress120_shard0/09_rotated_chiral_42_geometry/origin_row.json": {
+    "bytes": 681,
+    "sha256": "c0eb9f3126fd9b3f4d05ae03a1ec5605dbb52ad53a4d8a7ff8ca5abe2a59fe0f"
+  },
+  "stress120_shard0/06_mixed_curves_314159_geometry/exhaustive_final_judge.json": {
+    "bytes": 304,
+    "sha256": "a721f61e8a887534430267df030b782434bc3a302a0f85a7c92bc64bed4ec113"
+  },
+  "stress120_shard0/06_mixed_curves_314159_geometry/row.json": {
+    "bytes": 896,
+    "sha256": "fea05851cb48957fb2bc400dda90fef642da86c2429cf61450c0a14c870167d3"
+  },
+  "stress120_shard0/06_mixed_curves_314159_geometry/origin_row.json": {
+    "bytes": 688,
+    "sha256": "ce52f27c5120c06c51d19f31a8e474f067bc54b8976c472eb64a7829e0487347"
+  },
+  "stress120_shard0/10_rotated_chiral_314159_geometry/exhaustive_final_judge.json": {
+    "bytes": 297,
+    "sha256": "dff961d1ecf7a65a8b4b9e60e36a2af5e86c1fdf5d8d030bb9cd82a2289d0c69"
+  },
+  "stress120_shard0/10_rotated_chiral_314159_geometry/row.json": {
+    "bytes": 906,
+    "sha256": "1c86096e2270da687b249a3a306a29f5bac698f2528d5a5b862daa7a40880bcf"
+  },
+  "stress120_shard0/10_rotated_chiral_314159_geometry/origin_row.json": {
+    "bytes": 688,
+    "sha256": "5c185bfdfabcfce93ea244357909577fa32b867ff347a3dc7fef4cfbf5d216bd"
+  },
+  "stress120_shard0/01_gap_exact_42_geometry/exhaustive_final_judge.json": {
+    "bytes": 268,
+    "sha256": "1733ddef23a7e0454859131e430e8309a17c6eca5cc9b6b024b6fdb92f46c128"
+  },
+  "stress120_shard0/01_gap_exact_42_geometry/row.json": {
+    "bytes": 861,
+    "sha256": "a506fe1dd1eb984ada1236e8ce5f0f959ffcd593ce3c550a66d5cfd3240951e8"
+  },
+  "stress120_shard0/01_gap_exact_42_geometry/origin_row.json": {
+    "bytes": 660,
+    "sha256": "4055bd52a95504c654061dc1e4a5fc7c901e727112e9698c74b854fcde6e0567"
+  },
+  "stress120_shard0/02_gap_exact_314159_geometry/exhaustive_final_judge.json": {
+    "bytes": 268,
+    "sha256": "1733ddef23a7e0454859131e430e8309a17c6eca5cc9b6b024b6fdb92f46c128"
+  },
+  "stress120_shard0/02_gap_exact_314159_geometry/row.json": {
+    "bytes": 874,
+    "sha256": "2533e03ec472290442ec526764cc0772684d32da5f1b479cc92c144816ec22bd"
+  },
+  "stress120_shard0/02_gap_exact_314159_geometry/origin_row.json": {
+    "bytes": 669,
+    "sha256": "e2e6897bcf788c8f0f9e4005ce4e0c4f826968d4bd2aedaf79e508f8a88d6301"
+  },
+  "stress120_shard0/03_gap_exact_314159_current/exhaustive_final_judge.json": {
+    "bytes": 268,
+    "sha256": "1733ddef23a7e0454859131e430e8309a17c6eca5cc9b6b024b6fdb92f46c128"
+  },
+  "stress120_shard0/03_gap_exact_314159_current/row.json": {
+    "bytes": 871,
+    "sha256": "e76bd0b6c12c2123015f0e5f0a2cb0c0a2a90358ebd68edb3c4d35802ef0fe70"
+  },
+  "stress120_shard0/03_gap_exact_314159_current/origin_row.json": {
+    "bytes": 667,
+    "sha256": "915240c8c2ba77daf486fa086e0d05a2781094ca5b64524016d0b7091181ab39"
+  },
+  "stress120_shard0/00_gap_exact_42_current/exhaustive_final_judge.json": {
+    "bytes": 268,
+    "sha256": "1733ddef23a7e0454859131e430e8309a17c6eca5cc9b6b024b6fdb92f46c128"
+  },
+  "stress120_shard0/00_gap_exact_42_current/row.json": {
+    "bytes": 858,
+    "sha256": "ba67d14862b4b5245b72be7acec3145f4d4ff7f466f6715a7b7baa845e20bdac"
+  },
+  "stress120_shard0/00_gap_exact_42_current/origin_row.json": {
+    "bytes": 658,
+    "sha256": "dcf45698f7b220f623a666862e8777015faf9d577cb9442f28fc0ab04fb33b58"
+  },
+  "stress120_shard0/04_mixed_curves_42_current/exhaustive_final_judge.json": {
+    "bytes": 304,
+    "sha256": "5d690398b230bb9f21e309978c977d2f9d777d2fbf78e309853e8be4eff78c76"
+  },
+  "stress120_shard0/04_mixed_curves_42_current/row.json": {
+    "bytes": 882,
+    "sha256": "b9ddb58faf309fd78975104f7e2dbeffdecba6afe2757371ee8272c875def9dc"
+  },
+  "stress120_shard0/04_mixed_curves_42_current/origin_row.json": {
+    "bytes": 679,
+    "sha256": "d891cef7b5680d9ea8b738034439b1c7c3d071f82b3712adc06cb60df06226dd"
+  },
+  "stress120_shard2/10_demand_skew_314159_geometry/exhaustive_final_judge.json": {
+    "bytes": 277,
+    "sha256": "48c2fe4777157c4eec0dca008ac198864ace6e9483b3a0ffded30db35da7539b"
+  },
+  "stress120_shard2/10_demand_skew_314159_geometry/row.json": {
+    "bytes": 883,
+    "sha256": "5c242f73f3da951a0bc9bbc0afddc40890eb64a36b1897e8fa215891b21b3b5d"
+  },
+  "stress120_shard2/10_demand_skew_314159_geometry/origin_row.json": {
+    "bytes": 676,
+    "sha256": "566b8f62a1f0e22e3239a87244dc5e3a0d7777e9b6c4c0cb9dc95dd3573dad60"
+  },
+  "stress120_shard2/09_demand_skew_42_geometry/exhaustive_final_judge.json": {
+    "bytes": 277,
+    "sha256": "48c2fe4777157c4eec0dca008ac198864ace6e9483b3a0ffded30db35da7539b"
+  },
+  "stress120_shard2/09_demand_skew_42_geometry/row.json": {
+    "bytes": 870,
+    "sha256": "f28addd4567f473cc84d69213c2c8bcb2e9d3129cd32bd8e1b1bd2a5befbbe6a"
+  },
+  "stress120_shard2/09_demand_skew_42_geometry/origin_row.json": {
+    "bytes": 667,
+    "sha256": "a1748c933f62c68fe263132379e6f9dd1600942fe52b5cc9d92ca120e657d670"
+  },
+  "stress120_shard2/11_demand_skew_314159_current/exhaustive_final_judge.json": {
+    "bytes": 277,
+    "sha256": "48c2fe4777157c4eec0dca008ac198864ace6e9483b3a0ffded30db35da7539b"
+  },
+  "stress120_shard2/11_demand_skew_314159_current/row.json": {
+    "bytes": 880,
+    "sha256": "8c91e7668d6f3eeead142520c38b1fe73e1a42c899fb0d25bd618761b707f06d"
+  },
+  "stress120_shard2/11_demand_skew_314159_current/origin_row.json": {
+    "bytes": 674,
+    "sha256": "6bc7e3f6b280e2dd5918abc0a0b18b10259fcedbb2b82ee1a0c6eb433c79190f"
+  },
+  "stress120_shard2/02_circle_boundary_314159_geometry/exhaustive_final_judge.json": {
+    "bytes": 280,
+    "sha256": "b5855ed4ab1087ee5b1799be88e009454628b3572972caee4a912d226ec95ea1"
+  },
+  "stress120_shard2/02_circle_boundary_314159_geometry/row.json": {
+    "bytes": 903,
+    "sha256": "81c1ccd0bfd8398f49c94e4b4c2fcf4b19cc2f93c0b3cfab5bbf02ddf813f3bc"
+  },
+  "stress120_shard2/02_circle_boundary_314159_geometry/origin_row.json": {
+    "bytes": 692,
+    "sha256": "d967b651c63038e1e233570e1a45cf94a5c148fd3ca0e2cde3168869543718c1"
+  },
+  "stress120_shard2/00_circle_boundary_42_current/exhaustive_final_judge.json": {
+    "bytes": 280,
+    "sha256": "b5855ed4ab1087ee5b1799be88e009454628b3572972caee4a912d226ec95ea1"
+  },
+  "stress120_shard2/00_circle_boundary_42_current/row.json": {
+    "bytes": 887,
+    "sha256": "04909a67e155b5567a957ee22287ce4871f1974acd1c3df8d04a65d2e934be91"
+  },
+  "stress120_shard2/00_circle_boundary_42_current/origin_row.json": {
+    "bytes": 681,
+    "sha256": "16f0be74bb5e8512f4b414e20c81ae70653055f43c36a8258119eea2da019983"
+  },
+  "stress120_shard2/04_star256_42_current/exhaustive_final_judge.json": {
+    "bytes": 302,
+    "sha256": "5f6a57592b2b8b8c11276e858174c28d2cb69f776da1399ed5bd9fcdab5ac99a"
+  },
+  "stress120_shard2/04_star256_42_current/row.json": {
+    "bytes": 865,
+    "sha256": "40fbd9aedf3e2880b3811166a7d6d4de54752ac229a267dd783468a242ae6553"
+  },
+  "stress120_shard2/04_star256_42_current/origin_row.json": {
+    "bytes": 666,
+    "sha256": "fa622b1c380ff053792176609089f611fa5b33f3bc5ad7ea044c4b71972c9ef6"
+  },
+  "stress120_shard2/01_circle_boundary_42_geometry/exhaustive_final_judge.json": {
+    "bytes": 280,
+    "sha256": "b5855ed4ab1087ee5b1799be88e009454628b3572972caee4a912d226ec95ea1"
+  },
+  "stress120_shard2/01_circle_boundary_42_geometry/row.json": {
+    "bytes": 891,
+    "sha256": "8bb764d57b2749e7eeb831bb6bf60d6e4c91b8d35f3c2b21b9bd5edb3b9e4a8d"
+  },
+  "stress120_shard2/01_circle_boundary_42_geometry/origin_row.json": {
+    "bytes": 684,
+    "sha256": "f0a2913d836c1136c4639a2f865144a5e68dfa9931a077813dcfa5ec9193c0fb"
+  },
+  "stress120_shard2/08_demand_skew_42_current/exhaustive_final_judge.json": {
+    "bytes": 277,
+    "sha256": "48c2fe4777157c4eec0dca008ac198864ace6e9483b3a0ffded30db35da7539b"
+  },
+  "stress120_shard2/08_demand_skew_42_current/row.json": {
+    "bytes": 868,
+    "sha256": "cb858710b82c6a94a4c37c7f7a1376ee38b843e54c75e6ec09c55850d163da98"
+  },
+  "stress120_shard2/08_demand_skew_42_current/origin_row.json": {
+    "bytes": 666,
+    "sha256": "f35a77488c37145ac98e865874830bcaaa0fccc75fe03c9030340b4ddea7093e"
+  },
+  "stress120_shard2/03_circle_boundary_314159_current/exhaustive_final_judge.json": {
+    "bytes": 280,
+    "sha256": "b5855ed4ab1087ee5b1799be88e009454628b3572972caee4a912d226ec95ea1"
+  },
+  "stress120_shard2/03_circle_boundary_314159_current/row.json": {
+    "bytes": 901,
+    "sha256": "a616d32730008f53cd50723d683fea418cb3aa252d3d4d6cf67bdc149955699a"
+  },
+  "stress120_shard2/03_circle_boundary_314159_current/origin_row.json": {
+    "bytes": 691,
+    "sha256": "c2fe02d06500bfa9f42ea5af110b306329767c8c559d804520d7912bc364c946"
+  },
+  "stress120_shard2/06_star256_314159_geometry/exhaustive_final_judge.json": {
+    "bytes": 302,
+    "sha256": "5f6a57592b2b8b8c11276e858174c28d2cb69f776da1399ed5bd9fcdab5ac99a"
+  },
+  "stress120_shard2/06_star256_314159_geometry/row.json": {
+    "bytes": 881,
+    "sha256": "c1e1447565c419d2bef55de61161490d5e323f47978f5454a8bcc89480f1cf7f"
+  },
+  "stress120_shard2/06_star256_314159_geometry/origin_row.json": {
+    "bytes": 677,
+    "sha256": "8f6c4c3101414695046e1a5cd7fff207994e82ddfe5d52407744565842b1d9cf"
+  },
+  "stress120_shard2/07_star256_314159_current/exhaustive_final_judge.json": {
+    "bytes": 302,
+    "sha256": "5f6a57592b2b8b8c11276e858174c28d2cb69f776da1399ed5bd9fcdab5ac99a"
+  },
+  "stress120_shard2/07_star256_314159_current/row.json": {
+    "bytes": 878,
+    "sha256": "e3554a8b09f2a24b01f193bbd2d41b3354fff9c72706954dc21a4b51d44388ea"
+  },
+  "stress120_shard2/07_star256_314159_current/origin_row.json": {
+    "bytes": 675,
+    "sha256": "b80acd1349aabdbe4f70c2b0278f439f2d6ffd96acb8466689f729920f3ec9f4"
+  },
+  "stress120_shard2/05_star256_42_geometry/exhaustive_final_judge.json": {
+    "bytes": 302,
+    "sha256": "5f6a57592b2b8b8c11276e858174c28d2cb69f776da1399ed5bd9fcdab5ac99a"
+  },
+  "stress120_shard2/05_star256_42_geometry/row.json": {
+    "bytes": 869,
+    "sha256": "9b778739217146e1e31bc429a4ddb576327bcf1d8a65964da63f8830a7c1c432"
+  },
+  "stress120_shard2/05_star256_42_geometry/origin_row.json": {
+    "bytes": 669,
+    "sha256": "4d8e28b9ab399baeeccba688785edd1f5098f26066b563e9a9aba72d367aef39"
+  },
+  "stress120_shard3/07_concave_314159_geometry/exhaustive_final_judge.json": {
+    "bytes": 280,
+    "sha256": "13603323bdee293c649eae286b913969f2828fd61668fed4f385fc44e499979a"
+  },
+  "stress120_shard3/07_concave_314159_geometry/row.json": {
+    "bytes": 858,
+    "sha256": "7d0e2fea080d19949bccf2597580b360b40b9e50d6b802472e10994523c454bb"
+  },
+  "stress120_shard3/07_concave_314159_geometry/origin_row.json": {
+    "bytes": 655,
+    "sha256": "c97fdc8a8abd52f459e361a93dccd02dd594c972f3957fc107dac34d7f02fef5"
+  },
+  "stress120_shard3/03_circle_oversize_314159_geometry/exhaustive_final_judge.json": {
+    "bytes": 256,
+    "sha256": "0adaded590362053b4532737391324441e1476a853aa524b2ee8926907843f61"
+  },
+  "stress120_shard3/03_circle_oversize_314159_geometry/row.json": {
+    "bytes": 879,
+    "sha256": "d6157534cda394beb8d32123793f06f09d2afc62b50d341cdf83039e18623ef1"
+  },
+  "stress120_shard3/03_circle_oversize_314159_geometry/origin_row.json": {
+    "bytes": 668,
+    "sha256": "11d38b0287190d57426ecb59717779f9f6544c09b76bbc6e43c0809c435d728c"
+  },
+  "stress120_shard3/08_max30_40_42_geometry/exhaustive_final_judge.json": {
+    "bytes": 277,
+    "sha256": "8a9192a7e9eced6fc4753b2e0fdff91362fdc5086b789c3faf4f9bbabe4a6ea8"
+  },
+  "stress120_shard3/08_max30_40_42_geometry/row.json": {
+    "bytes": 862,
+    "sha256": "66463414671545a59b31dffeaf3bcdab3133d0887ae3323c59626b7feb344311"
+  },
+  "stress120_shard3/08_max30_40_42_geometry/origin_row.json": {
+    "bytes": 662,
+    "sha256": "441014da94f1b6aa480ed3edea8e52cdbb92dbdf6baf258ee92031d549884678"
+  },
+  "stress120_shard3/04_concave_42_geometry/exhaustive_final_judge.json": {
+    "bytes": 280,
+    "sha256": "87bded5d6722c6a47707133e27e7b1159d8b603e93bf00a95022927106655879"
+  },
+  "stress120_shard3/04_concave_42_geometry/row.json": {
+    "bytes": 845,
+    "sha256": "1fed25f9b1f06865b881b5af9f19ce20b4412f59cc9b849911a363a0e3467388"
+  },
+  "stress120_shard3/04_concave_42_geometry/origin_row.json": {
+    "bytes": 646,
+    "sha256": "0d8b15369267943369d44fc5c7cf4e8afdbf611f22befeb1cda0971a8bc99bc0"
+  },
+  "stress120_shard3/05_concave_42_current/exhaustive_final_judge.json": {
+    "bytes": 280,
+    "sha256": "4bd04b54b316f734e93827082ecb9ac32e0be5d594be8e0b95f642186bbe558c"
+  },
+  "stress120_shard3/05_concave_42_current/row.json": {
+    "bytes": 845,
+    "sha256": "146963e0b2e7c0fc474b4350dbcb11a7fa0d9893db54a9f8c4d656e4701a5fab"
+  },
+  "stress120_shard3/05_concave_42_current/origin_row.json": {
+    "bytes": 647,
+    "sha256": "78ac9b0d53d861401042ebb57bf82bb3a66cb64fa6c4bcfaa43c363ca00ad46f"
+  },
+  "stress120_shard3/09_max30_40_42_current/exhaustive_final_judge.json": {
+    "bytes": 277,
+    "sha256": "8a9192a7e9eced6fc4753b2e0fdff91362fdc5086b789c3faf4f9bbabe4a6ea8"
+  },
+  "stress120_shard3/09_max30_40_42_current/row.json": {
+    "bytes": 858,
+    "sha256": "c0b99b8a45a30b05fe3ffb1afe81b810dc760b4e647e72ac4a56687fa8eb72e3"
+  },
+  "stress120_shard3/09_max30_40_42_current/origin_row.json": {
+    "bytes": 659,
+    "sha256": "6d6d8222bcb496d00a264e3582b8ed0f6632b1571c32bd1967693fb4e340e692"
+  },
+  "stress120_shard3/02_circle_oversize_314159_current/exhaustive_final_judge.json": {
+    "bytes": 256,
+    "sha256": "0adaded590362053b4532737391324441e1476a853aa524b2ee8926907843f61"
+  },
+  "stress120_shard3/02_circle_oversize_314159_current/row.json": {
+    "bytes": 876,
+    "sha256": "d80344d43e680bf66ef17a29760743196dfb9902f25bc79d40873b70e5f19878"
+  },
+  "stress120_shard3/02_circle_oversize_314159_current/origin_row.json": {
+    "bytes": 666,
+    "sha256": "9aff35a73d79c7b7944e4222792d893915cb5cb0cd748937012e904ae4a3541e"
+  },
+  "stress120_shard3/01_circle_oversize_42_current/exhaustive_final_judge.json": {
+    "bytes": 256,
+    "sha256": "0adaded590362053b4532737391324441e1476a853aa524b2ee8926907843f61"
+  },
+  "stress120_shard3/01_circle_oversize_42_current/row.json": {
+    "bytes": 865,
+    "sha256": "c5277d3a0251aa43464a7426744a3ea7b39b1b6cf2c6c569392c6b7ae7ea16c3"
+  },
+  "stress120_shard3/01_circle_oversize_42_current/origin_row.json": {
+    "bytes": 659,
+    "sha256": "8daba9c7cc8f8ab633024fd68f855a91f5a9725a4d232bf5cfba6027c61dbeea"
+  },
+  "stress120_shard3/00_circle_oversize_42_geometry/exhaustive_final_judge.json": {
+    "bytes": 256,
+    "sha256": "0adaded590362053b4532737391324441e1476a853aa524b2ee8926907843f61"
+  },
+  "stress120_shard3/00_circle_oversize_42_geometry/row.json": {
+    "bytes": 867,
+    "sha256": "e442988d212b581029e21773f80a29a3c121196f9f6d7f9a5e018d4599d5e5e4"
+  },
+  "stress120_shard3/00_circle_oversize_42_geometry/origin_row.json": {
+    "bytes": 660,
+    "sha256": "71eb57967ad25d1112c5fc182e29795e7d4569c41f7129cdfaef300339303a7e"
+  },
+  "stress120_shard3/06_concave_314159_current/exhaustive_final_judge.json": {
+    "bytes": 280,
+    "sha256": "87bded5d6722c6a47707133e27e7b1159d8b603e93bf00a95022927106655879"
+  },
+  "stress120_shard3/06_concave_314159_current/row.json": {
+    "bytes": 856,
+    "sha256": "42f68ab4d71238f49f6df449330fe5096a9d35e1d7e062d72eadbb09e39327a8"
+  },
+  "stress120_shard3/06_concave_314159_current/origin_row.json": {
+    "bytes": 654,
+    "sha256": "e6dd82e17cfb95af11d09d0c1aa000641d78c6f6981a31411f4d55a346ab687e"
+  },
+  "stress120_shard3/11_max30_40_314159_geometry/exhaustive_final_judge.json": {
+    "bytes": 277,
+    "sha256": "8a9192a7e9eced6fc4753b2e0fdff91362fdc5086b789c3faf4f9bbabe4a6ea8"
+  },
+  "stress120_shard3/11_max30_40_314159_geometry/row.json": {
+    "bytes": 875,
+    "sha256": "76f31d82c93efcdb32c3f8b200c82c7ef6fa3276cb03425dd488f57862f22c1e"
+  },
+  "stress120_shard3/11_max30_40_314159_geometry/origin_row.json": {
+    "bytes": 671,
+    "sha256": "924c7d1520d4184edeb2110ae5bcd444042c49c633652313a11af548a573fe0a"
+  },
+  "stress120_shard3/10_max30_40_314159_current/exhaustive_final_judge.json": {
+    "bytes": 277,
+    "sha256": "8a9192a7e9eced6fc4753b2e0fdff91362fdc5086b789c3faf4f9bbabe4a6ea8"
+  },
+  "stress120_shard3/10_max30_40_314159_current/row.json": {
+    "bytes": 871,
+    "sha256": "423762934555f20533e54328f816b15b1133e6e6a9e66442778ed8fbb69be39b"
+  },
+  "stress120_shard3/10_max30_40_314159_current/origin_row.json": {
+    "bytes": 668,
+    "sha256": "bca50607c92e26341fdb1d34662ae9a59490a58549671bac0a8f3cd0c7ceef69"
+  },
+  "stress120_shard1/07_star128_314159_geometry/exhaustive_final_judge.json": {
+    "bytes": 302,
+    "sha256": "7899bca2674f684573c5dfb9d6f33f82b8b151afa49971e4a202c7b188ebfed9"
+  },
+  "stress120_shard1/07_star128_314159_geometry/row.json": {
+    "bytes": 882,
+    "sha256": "b2a273b01f97feb28c05d845197a700010c7a797769e726b91b14f221d53fd09"
+  },
+  "stress120_shard1/07_star128_314159_geometry/origin_row.json": {
+    "bytes": 678,
+    "sha256": "2520d5d38a52c730c25780a7ac70586829577bf550a3218d4d23377dbda2cecb"
+  },
+  "stress120_shard1/06_star128_314159_current/exhaustive_final_judge.json": {
+    "bytes": 302,
+    "sha256": "7899bca2674f684573c5dfb9d6f33f82b8b151afa49971e4a202c7b188ebfed9"
+  },
+  "stress120_shard1/06_star128_314159_current/row.json": {
+    "bytes": 879,
+    "sha256": "3e412a59cfac127472d5d597e76f68d0bf947bc111286d19d83b7b77d11044f5"
+  },
+  "stress120_shard1/06_star128_314159_current/origin_row.json": {
+    "bytes": 676,
+    "sha256": "ccbbe2641006bd399f519caa524f94250bd499b5cae9f3b5cda90fb05366001d"
+  },
+  "stress120_shard1/04_star128_42_geometry/exhaustive_final_judge.json": {
+    "bytes": 302,
+    "sha256": "c4eea2b8c08874d7040108c7256c516af0e8cc85801881f9db20dbbc82869df5"
+  },
+  "stress120_shard1/04_star128_42_geometry/row.json": {
+    "bytes": 869,
+    "sha256": "cd4e68af30ecdf052a651deaf0e110e56cb1a6fe7036e34fc2f1f355cb290b93"
+  },
+  "stress120_shard1/04_star128_42_geometry/origin_row.json": {
+    "bytes": 669,
+    "sha256": "e34f971aca5e21eabae52e0ffd0e18f47c7e2dab5693782f120367ef0be36afc"
+  },
+  "stress120_shard1/05_star128_42_current/exhaustive_final_judge.json": {
+    "bytes": 302,
+    "sha256": "c4eea2b8c08874d7040108c7256c516af0e8cc85801881f9db20dbbc82869df5"
+  },
+  "stress120_shard1/05_star128_42_current/row.json": {
+    "bytes": 867,
+    "sha256": "f25b156b2f9222fed75a8a8fe975290a3fb14149e937d0bdf67719495582ec26"
+  },
+  "stress120_shard1/05_star128_42_current/origin_row.json": {
+    "bytes": 668,
+    "sha256": "16b49b69375dd0c3725eb90a46e0cacd9488f1d2cc21eeafdd791c05a09f4548"
+  },
+  "stress120_shard1/10_needles_314159_current/exhaustive_final_judge.json": {
+    "bytes": 267,
+    "sha256": "03e372dc6c06a52425fee972e4634b892eaacafb87043d6d5cedcb46ea05e8cb"
+  },
+  "stress120_shard1/10_needles_314159_current/row.json": {
+    "bytes": 857,
+    "sha256": "45e8e2daa07edbe1455d5933b8dd6ec19423ad816af059ba6ea8d2cd51965d3f"
+  },
+  "stress120_shard1/10_needles_314159_current/origin_row.json": {
+    "bytes": 655,
+    "sha256": "4a569ee639f7ae50d413e78bcd83ea2928c42724c625dcf6ee6f6a19f239a25b"
+  },
+  "stress120_shard1/09_needles_42_current/exhaustive_final_judge.json": {
+    "bytes": 267,
+    "sha256": "03e372dc6c06a52425fee972e4634b892eaacafb87043d6d5cedcb46ea05e8cb"
+  },
+  "stress120_shard1/09_needles_42_current/row.json": {
+    "bytes": 846,
+    "sha256": "63bcdd9daddba450f2aa299c8c785eb24c36e79e86c2ffa00701b03b45b64655"
+  },
+  "stress120_shard1/09_needles_42_current/origin_row.json": {
+    "bytes": 648,
+    "sha256": "c83988cbc0780277616867323370e1918659519aeeaaeb24c00fe2709df9f1f0"
+  },
+  "stress120_shard1/00_gap_impossible_42_geometry/exhaustive_final_judge.json": {
+    "bytes": 256,
+    "sha256": "0adaded590362053b4532737391324441e1476a853aa524b2ee8926907843f61"
+  },
+  "stress120_shard1/00_gap_impossible_42_geometry/row.json": {
+    "bytes": 863,
+    "sha256": "6e1eb8e8090eb8100d8e2022e05e1a25cbd155d97ee437d9444fce325299acb8"
+  },
+  "stress120_shard1/00_gap_impossible_42_geometry/origin_row.json": {
+    "bytes": 657,
+    "sha256": "87c4a04a537f0e27b577874880b382eabdb977d85e3ee96059b01590c8ca10ae"
+  },
+  "stress120_shard1/02_gap_impossible_314159_current/exhaustive_final_judge.json": {
+    "bytes": 256,
+    "sha256": "0adaded590362053b4532737391324441e1476a853aa524b2ee8926907843f61"
+  },
+  "stress120_shard1/02_gap_impossible_314159_current/row.json": {
+    "bytes": 872,
+    "sha256": "85ea486687d5c40eae0e51f3fd050f51265fe5f04c5754e8ce435a61cc4baf2c"
+  },
+  "stress120_shard1/02_gap_impossible_314159_current/origin_row.json": {
+    "bytes": 663,
+    "sha256": "7c8436181056b29c3021823520a7b1606718d6fb0f7532eb74f9534f7d8cda19"
+  },
+  "stress120_shard1/08_needles_42_geometry/exhaustive_final_judge.json": {
+    "bytes": 297,
+    "sha256": "2defe4681557cfdff40c882c864c6811d66e1ca37a310a6d24937b0a3f766a1d"
+  },
+  "stress120_shard1/08_needles_42_geometry/row.json": {
+    "bytes": 861,
+    "sha256": "fe75098c14aee110c2544fcb8a939db838fad8902e4533715362ac704768366a"
+  },
+  "stress120_shard1/08_needles_42_geometry/origin_row.json": {
+    "bytes": 662,
+    "sha256": "d2d1bdfefc647d7b8cf19b926982e624edf0dcb474af264b2bdded23f8982678"
+  },
+  "stress120_shard1/01_gap_impossible_42_current/exhaustive_final_judge.json": {
+    "bytes": 256,
+    "sha256": "0adaded590362053b4532737391324441e1476a853aa524b2ee8926907843f61"
+  },
+  "stress120_shard1/01_gap_impossible_42_current/row.json": {
+    "bytes": 860,
+    "sha256": "f0bb6cc127976e06ea0b437e6e5fca2654671a79730871bcda6502b251535f6b"
+  },
+  "stress120_shard1/01_gap_impossible_42_current/origin_row.json": {
+    "bytes": 655,
+    "sha256": "474879363564e9a14f6683cad95da62e03f0302f74af9a9fbb562188ed8543e0"
+  },
+  "stress120_shard1/11_needles_314159_geometry/exhaustive_final_judge.json": {
+    "bytes": 297,
+    "sha256": "2defe4681557cfdff40c882c864c6811d66e1ca37a310a6d24937b0a3f766a1d"
+  },
+  "stress120_shard1/11_needles_314159_geometry/row.json": {
+    "bytes": 872,
+    "sha256": "abc1de1a86dd2f74adba2673ed94e8cd7fdee04ed7a8283f6dc9c68f8b10250b"
+  },
+  "stress120_shard1/11_needles_314159_geometry/origin_row.json": {
+    "bytes": 669,
+    "sha256": "2a4e99e9cb322eff1fbb3bfee637ed7612ed11c51055a862c83bf0c6c93b1280"
+  },
+  "stress120_shard1/03_gap_impossible_314159_geometry/exhaustive_final_judge.json": {
+    "bytes": 256,
+    "sha256": "0adaded590362053b4532737391324441e1476a853aa524b2ee8926907843f61"
+  },
+  "stress120_shard1/03_gap_impossible_314159_geometry/row.json": {
+    "bytes": 876,
+    "sha256": "a13e0320755698515532d361c8316023afe4e902848b0210f6aad83380d49bba"
+  },
+  "stress120_shard1/03_gap_impossible_314159_geometry/origin_row.json": {
+    "bytes": 666,
+    "sha256": "cc8ca439d21823b3ba0cf512b598dfa799226c505db935be7fc32950a76686ce"
+  }
+}

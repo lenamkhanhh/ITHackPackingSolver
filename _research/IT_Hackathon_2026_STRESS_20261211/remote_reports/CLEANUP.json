@@ -1,0 +1,35 @@
+{
+  "date_vietnam": "2026-12-11",
+  "notebooks_deleted": false,
+  "active_benchmark_jobs": 0,
+  "acc5_slot1": {
+    "status": "COMPLETE",
+    "shutdown_acknowledged": true
+  },
+  "acc1_slot1": {
+    "status": "WORKER_SHUTDOWN_ACKNOWLEDGED",
+    "interactive_vm_stop": "BLOCKED_UI_EXTENSION",
+    "note": "Worker shutdown is not proof the CPU draft VM has stopped."
+  },
+  "acc4_slots": [
+    {
+      "slot": "1",
+      "status": "QUEUED",
+      "assigned_jobs": 0,
+      "cancel_verified": false
+    },
+    {
+      "slot": "2",
+      "status": "QUEUED",
+      "assigned_jobs": 0,
+      "cancel_verified": false
+    }
+  ],
+  "acc5_slot2": {
+    "status": "RUNNING",
+    "rpc_connected": false,
+    "assigned_jobs": 0,
+    "cancel_verified": false
+  },
+  "browser_blocker": "Chrome reports another extension UI is open; the acc4/acc5 authenticated profile windows are unavailable. No deletion fallback or guessed session identifier used."
+}

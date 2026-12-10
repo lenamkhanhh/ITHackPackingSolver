@@ -52,6 +52,8 @@ Mỗi hàng phải đọc theo data/budget của đợt đó; không gộp thàn
 
 ## 5. Kết quả chính và giới hạn
 
+**Stress riêng ngày 11/12:** 12 ca tổng hợp × 2 seed × 2 cách, 48/48 hợp lệ ở hard120. Geometry thắng 2/hòa 22/thua 0; chỉ ca mảnh dài mỏng tăng **63→68 bộ**. Tổng WA stress giảm **1,428%**. Corpus v2 sửa giới hạn sáu chữ số, loại 12 lượt v1 và chạy bù; checker không đổi. Chưa cô lập tác động của chọn vùng phá so với warm-start, chưa thay current mặc định. [Data/QA](./_research/IT_Hackathon_2026_STRESS_20261211/README.md) · [Kết quả và hướng thử tiếp](./_research/IT_Hackathon_2026_STRESS_20261211/RESULTS.md).
+
 **Windows:** bản được chọn giảm WA **2,70%** trên 36 evaluation / seed 42: 4 thắng, 32 hòa, 0 thua so **controller đối chứng đã cấu hình**. Dùng vải TB **77,49% → 78,10%**; thời gian TB khoảng **100 → 111s**, vẫn dưới hard120. Không suy thành thắng mọi cấu hình PackingSolver gốc. [Báo cáo](./_research/IT_Hackathon_2026_PS_DEEP_20261210/RESULTS.md).
 
 **Kaggle/Linux mới:** **492/492 lượt hợp lệ**, gồm 60 development và 432 evaluation. Evaluation: 36 input × 3 seed (`42`, `314159`, `271828`) × 4 cách; ba logical CPU/run, cùng hard120 và checker không đổi.

@@ -1,0 +1,28 @@
+{
+  "case_id": "star128",
+  "budget": 120,
+  "method": "current",
+  "seed": 42,
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "accepted": true,
+  "n": 18,
+  "WA": 2732401.461189355,
+  "utilization": 0.6963998376456273,
+  "execution_status": "OK",
+  "wall_seconds": 109.62275615099952,
+  "judge_seconds": 0.021072602000458573,
+  "input_sha256": "334a04bdd4f6828d52545a73fdf8ed93fe895217fc8fb94ed77a34ead7ec2147",
+  "output_sha256": "3176b41d9a64a305f47b065dd9e16f2bac1e70d2d50af305be26ae3867f3bd80",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "artifact_dir": "05_star128_42_current",
+  "known_optimal_n": null,
+  "witness_n": 2,
+  "origin_version": 2,
+  "origin_shard": "stress_v2_star128",
+  "origin_run": "01_star128_42_current",
+  "origin_manifest_sha256": "61a75271c096ebed7bde9c5de6a9a396536c70b4b5f59cfc4428f337531ee9c0"
+}

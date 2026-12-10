@@ -1,0 +1,24 @@
+{
+  "case_id": "rotated_chiral",
+  "budget": 120,
+  "method": "current",
+  "seed": 314159,
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "accepted": true,
+  "n": 1,
+  "WA": 2000008.999828782,
+  "utilization": 0.777776777796802,
+  "execution_status": "OK",
+  "wall_seconds": 0.21709959999952844,
+  "judge_seconds": 0.0013605119993371773,
+  "input_sha256": "5c2e4b4d2e7b4a0c5242980dbe9aff00dda500915784b396f0aac47c441de06e",
+  "output_sha256": "cdede7a43569bab5f3bb6256c49dad8752cb0d8f2ac5decf3638a6939c53155b",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "artifact_dir": "03_rotated_chiral_314159_current",
+  "known_optimal_n": 1,
+  "witness_n": 1
+}

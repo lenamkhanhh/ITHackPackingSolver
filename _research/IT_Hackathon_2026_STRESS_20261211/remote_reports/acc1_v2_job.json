@@ -1,0 +1,13 @@
+{
+  "job_id": "job_1796928207_605dd9",
+  "name": "stress_v2_star256",
+  "command": "PS_NATIVE_EXE=/kaggle/working/stress/bundle_green/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/rebuilt_irregular PS_WARM_EXE=/kaggle/working/stress/bundle_green/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/warm_runner /kaggle/working/stressenv/bin/python run_v2.py --case star256 --output /kaggle/working/stress_v2_star256",
+  "cwd": "/kaggle/working/stress/bundle_green/_research/IT_Hackathon_2026_STRESS_20261211",
+  "gpu_ids": "",
+  "pid": 527,
+  "status": "running",
+  "exit_code": null,
+  "started_at": 1796928207.7204134,
+  "ended_at": null,
+  "log_path": "/kaggle/working/mcp_logs/job_1796928207_605dd9.log"
+}

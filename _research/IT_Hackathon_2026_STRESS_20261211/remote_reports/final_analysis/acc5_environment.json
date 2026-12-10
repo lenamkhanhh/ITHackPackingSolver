@@ -1,0 +1,20 @@
+{
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "logical_cpus": 4,
+  "bench_affinity": [
+    0,
+    1,
+    2
+  ],
+  "metadata_probe_affinity": [
+    3
+  ],
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.3.5",
+    "shapely": "2.1.2",
+    "psutil": "7.2.2"
+  },
+  "solver_uses_gpu": false
+}

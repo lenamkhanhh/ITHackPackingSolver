@@ -1,0 +1,22 @@
+{
+  "case_id": "gap_exact",
+  "budget": 120,
+  "method": "current",
+  "seed": 314159,
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "accepted": true,
+  "n": 1,
+  "WA": 1500.0,
+  "utilization": 0.9998333333333334,
+  "execution_status": "OK",
+  "wall_seconds": 0.21468770599994969,
+  "judge_seconds": 0.0014205669999682868,
+  "input_sha256": "888f20d772f2c76b5f791aeb0faddc73dba66fb9053b7dd2d860f9712844ee3a",
+  "output_sha256": "228f441eebadf7e2f4dc74c7cf047d85caadf81437bec0e86b00f7b2ba7bca53",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "artifact_dir": "03_gap_exact_314159_current"
+}

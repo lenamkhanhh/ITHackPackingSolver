@@ -1,0 +1,51 @@
+{
+  "checker_version": "1.0.1",
+  "valid": true,
+  "n": 1,
+  "WA": 2000008.999828782,
+  "utilization": 0.777776777796802,
+  "proposed_kits": 1,
+  "placement_count": 1,
+  "checked_pairs": 0,
+  "max_rigid_residual_mm": 1.4380373887290168e-12,
+  "epsilon_mm": 1e-06,
+  "gap_mm": 1.0,
+  "errors": [],
+  "backend": "research_search",
+  "profile": "local_feasible",
+  "seed": 42,
+  "workers": 3,
+  "baseline_n": 0,
+  "area_upper_bound": 1,
+  "reference_incumbent_n": null,
+  "attempts": [
+    {
+      "stage": "research",
+      "target_n": 1,
+      "seed": 42,
+      "seconds": 24,
+      "profile": "local_feasible",
+      "seconds_requested": 24,
+      "worker_seconds": 0.022779801999604388,
+      "native_timeout": false,
+      "status": "certificate",
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 1,
+        "WA": 2000008.999828782,
+        "utilization": 0.777776777796802,
+        "proposed_kits": 1,
+        "placement_count": 1,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 1.4380373887290168e-12,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 1
+    }
+  ],
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 0.026555560999440786
+}

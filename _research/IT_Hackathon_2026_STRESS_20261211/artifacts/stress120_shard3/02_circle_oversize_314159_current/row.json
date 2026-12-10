@@ -1,0 +1,22 @@
+{
+  "case_id": "circle_oversize",
+  "budget": 120,
+  "method": "current",
+  "seed": 314159,
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "accepted": true,
+  "n": 0,
+  "WA": 9000000.0,
+  "utilization": 0.0,
+  "execution_status": "OK",
+  "wall_seconds": 0.565234147999945,
+  "judge_seconds": 0.00030280400005722186,
+  "input_sha256": "5ba2ba2ffcf4dfc24c957781b43b5bd326f0372c9bfd877d216d5ad8c6d17635",
+  "output_sha256": "5fe77a8a3079618f974f0c6aaa4aa4814df287769f932101bc27763507e38dea",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "artifact_dir": "02_circle_oversize_314159_current"
+}

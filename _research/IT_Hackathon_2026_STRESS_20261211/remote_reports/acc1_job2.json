@@ -1,0 +1,13 @@
+{
+  "job_id": "job_1796925105_a543c0",
+  "name": "stress120_shard2",
+  "command": "PS_NATIVE_EXE=/kaggle/working/stress/bundle_green/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/rebuilt_irregular PS_WARM_EXE=/kaggle/working/stress/bundle_green/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/warm_runner /kaggle/working/stressenv/bin/python stress_run.py --shard 2 --shards 4 --output /kaggle/working/stress120_shard2",
+  "cwd": "/kaggle/working/stress/bundle_green/_research/IT_Hackathon_2026_STRESS_20261211",
+  "gpu_ids": "",
+  "pid": 206,
+  "status": "running",
+  "exit_code": null,
+  "started_at": 1796925105.620612,
+  "ended_at": null,
+  "log_path": "/kaggle/working/mcp_logs/job_1796925105_a543c0.log"
+}

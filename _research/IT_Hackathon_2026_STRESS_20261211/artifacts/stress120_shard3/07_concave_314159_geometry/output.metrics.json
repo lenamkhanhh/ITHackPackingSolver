@@ -1,0 +1,229 @@
+{
+  "checker_version": "1.0.1",
+  "valid": true,
+  "n": 14,
+  "WA": 2070000.0,
+  "utilization": 0.77,
+  "proposed_kits": 14,
+  "placement_count": 28,
+  "checked_pairs": 28,
+  "max_rigid_residual_mm": 9.374856803373542e-13,
+  "epsilon_mm": 1e-06,
+  "gap_mm": 1.0,
+  "errors": [],
+  "mode": "geometry",
+  "seed": 314159,
+  "baseline_n": 8,
+  "area_upper_bound": 18,
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 109.73847675800016,
+  "attempts": [
+    {
+      "target_n": 14,
+      "seconds": 24,
+      "seed": 314159,
+      "initial_n": 8,
+      "native_timeout": false,
+      "worker_seconds": 2.5249512069999582,
+      "diagnostics": {
+        "initial_items": 13,
+        "initial_supplied": true,
+        "target_items": 28,
+        "full": true
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 14,
+        "WA": 2070000.0,
+        "utilization": 0.77,
+        "proposed_kits": 14,
+        "placement_count": 28,
+        "checked_pairs": 28,
+        "max_rigid_residual_mm": 9.374856803373542e-13,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 14
+    },
+    {
+      "target_n": 15,
+      "seconds": 24,
+      "seed": 314160,
+      "initial_n": 14,
+      "native_timeout": false,
+      "worker_seconds": 24.00442278799983,
+      "diagnostics": {
+        "initial_items": 23,
+        "initial_supplied": true,
+        "target_items": 30,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 14
+    },
+    {
+      "target_n": 15,
+      "seconds": 48,
+      "seed": 314161,
+      "initial_n": 14,
+      "native_timeout": false,
+      "worker_seconds": 48.00453975699975,
+      "diagnostics": {
+        "initial_items": 23,
+        "initial_supplied": true,
+        "target_items": 30,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 14
+    },
+    {
+      "target_n": 15,
+      "seconds": 35,
+      "seed": 314162,
+      "initial_n": 14,
+      "native_timeout": false,
+      "worker_seconds": 35.0049391460002,
+      "diagnostics": {
+        "initial_items": 23,
+        "initial_supplied": true,
+        "target_items": 30,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 14
+    }
+  ],
+  "destruction": [
+    {
+      "policy": "geometry",
+      "removed": [
+        6,
+        14,
+        15
+      ],
+      "poses_tested": 132,
+      "pose": [
+        5300.0,
+        350.0,
+        90.0
+      ],
+      "target_piece_id": "l",
+      "blocking_items": [],
+      "blocking_area": 0.0,
+      "retained": 13,
+      "seconds": 0.04694922499993481
+    },
+    {
+      "policy": "geometry",
+      "removed": [
+        1,
+        9,
+        13,
+        24,
+        26
+      ],
+      "poses_tested": 132,
+      "pose": [
+        5200.0,
+        800.0,
+        180.0
+      ],
+      "target_piece_id": "l",
+      "blocking_items": [
+        9
+      ],
+      "blocking_area": 285000.0,
+      "retained": 23,
+      "seconds": 0.035652011999900424
+    },
+    {
+      "policy": "geometry",
+      "removed": [
+        1,
+        9,
+        13,
+        24,
+        26
+      ],
+      "poses_tested": 132,
+      "pose": [
+        5200.0,
+        800.0,
+        180.0
+      ],
+      "target_piece_id": "l",
+      "blocking_items": [
+        9
+      ],
+      "blocking_area": 285000.0,
+      "retained": 23,
+      "seconds": 0.036730646000251
+    },
+    {
+      "policy": "geometry",
+      "removed": [
+        1,
+        9,
+        13,
+        24,
+        26
+      ],
+      "poses_tested": 132,
+      "pose": [
+        5200.0,
+        800.0,
+        180.0
+      ],
+      "target_piece_id": "l",
+      "blocking_items": [
+        9
+      ],
+      "blocking_area": 285000.0,
+      "retained": 23,
+      "seconds": 0.04171366099990337
+    }
+  ],
+  "all_retained_items_movable": true
+}

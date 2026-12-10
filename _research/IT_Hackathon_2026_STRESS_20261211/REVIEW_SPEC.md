@@ -1,5 +1,7 @@
 # Predeclared synthetic stress suite
 
+> Historical v1 specification. Final corpus/results use [v2](./v2/DATA_PLAN.json). A late statement audit found the missing six-decimal INPUT gate; all 12 affected v1 runs are quarantined and rerun after correction. Nine inputs are byte-identical. The v2 rotated L has a 0.001mm inset and area slightly below 7,000,000 mm² but still above half the sheet; optimum remains one. Checker/algorithms unchanged. See [README](./README.md) and [QUARANTINE](./QUARANTINE.json).
+
 Separate synthetic inputs, never modifications or additions to the original
 1,000-file train score. Every sheet is 6000 x 1500 mm. Only current and the
 frozen GEOM operator are benchmarked, roots 42 and 314159, hard 120s, same

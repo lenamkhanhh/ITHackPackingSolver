@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "raw_collections": 7,
+  "raw_executions": 60,
+  "primary_runs": 48,
+  "retained_v1": 36,
+  "corrective_v2": 12,
+  "quarantined_v1": 12,
+  "accepted": 48,
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "v2_plan_sha256": "2e9c6552b6ceec1efd00bbab891958b141756ac8af8a47604da2e5605cc4b0aa",
+  "final_analysis_manifest_sha256": "0981ad4d447d92057316ce5aff03bf15c2f68930ee57e4cc4025aa1b4a3e596e",
+  "thin_collection_files": 165,
+  "raw_files": 1764,
+  "raw_bytes": 16230566,
+  "local_verification": "File IO, byte counts, SHA256 and origin membership only. Geometric rejudge/statistics ran on Kaggle.",
+  "remote_rejudge": "48 outputs indexed/exhaustive against v2; original execution status/deadline preserved.",
+  "collections": [
+    {
+      "status": "PASS",
+      "phase": "120",
+      "shard": 0,
+      "runs": 12,
+      "files": 208,
+      "bytes": 511410,
+      "manifest_sha256": "57a4f5bcb2abb6f5e7b15dc00b0da253a5342a10f0dea585aefaa52455a68873",
+      "plan_sha256": "6243345199b9b65c8dfead6f7b893aab23751765c2c9d316956394118bead773"
+    },
+    {
+      "status": "PASS",
+      "phase": "120",
+      "shard": 1,
+      "runs": 12,
+      "files": 434,
+      "bytes": 8052629,
+      "manifest_sha256": "542008598b5a4310cfe80f9d2b21fd8c066591032c37dd507baa9d654a1542ff",
+      "plan_sha256": "6243345199b9b65c8dfead6f7b893aab23751765c2c9d316956394118bead773"
+    },
+    {
+      "status": "PASS",
+      "phase": "120",
+      "shard": 2,
+      "runs": 12,
+      "files": 410,
+      "bytes": 1717067,
+      "manifest_sha256": "050114df263012d0a54274d3ebaba41f2de469ea378a6b99884c66e955b10c43",
+      "plan_sha256": "6243345199b9b65c8dfead6f7b893aab23751765c2c9d316956394118bead773"
+    },
+    {
+      "status": "PASS",
+      "phase": "120",
+      "shard": 3,
+      "runs": 12,
+      "files": 410,
+      "bytes": 953221,
+      "manifest_sha256": "6a1d70ba9bbd26367080f1f343a1de89fd08c5e4ec6328ce826187cec57125c6",
+      "plan_sha256": "6243345199b9b65c8dfead6f7b893aab23751765c2c9d316956394118bead773"
+    },
+    {
+      "status": "PASS",
+      "phase": "120",
+      "shard": "rotated_chiral",
+      "runs": 4,
+      "files": 54,
+      "bytes": 49631,
+      "manifest_sha256": "4345dc0f003b7827703f2ec41c9c21c6ecdf3a7b0a7c21d8876b9068b5adcd2e",
+      "plan_sha256": "2e9c6552b6ceec1efd00bbab891958b141756ac8af8a47604da2e5605cc4b0aa"
+    },
+    {
+      "status": "PASS",
+      "phase": "120",
+      "shard": "star128",
+      "runs": 4,
+      "files": 134,
+      "bytes": 4015731,
+      "manifest_sha256": "61a75271c096ebed7bde9c5de6a9a396536c70b4b5f59cfc4428f337531ee9c0",
+      "plan_sha256": "2e9c6552b6ceec1efd00bbab891958b141756ac8af8a47604da2e5605cc4b0aa"
+    },
+    {
+      "status": "PASS",
+      "phase": "120",
+      "shard": "star256",
+      "runs": 4,
+      "files": 114,
+      "bytes": 930877,
+      "manifest_sha256": "73ec1e36e13c81860ded1931f0a0f9cbc0ffdbbc91da383417ee31f8b5f2d3e7",
+      "plan_sha256": "2e9c6552b6ceec1efd00bbab891958b141756ac8af8a47604da2e5605cc4b0aa"
+    }
+  ]
+}

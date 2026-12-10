@@ -1,0 +1,676 @@
+{
+  "status": "PASS",
+  "final_runs": 48,
+  "retained_byte_identical_v1": 36,
+  "fresh_corrective_v2": 12,
+  "excluded_v1": [
+    {
+      "case_id": "rotated_chiral",
+      "seed": 42,
+      "method": "current",
+      "origin": "stress120_shard0",
+      "reason": "v1 input precision exceeds statement limit"
+    },
+    {
+      "case_id": "rotated_chiral",
+      "seed": 42,
+      "method": "geometry",
+      "origin": "stress120_shard0",
+      "reason": "v1 input precision exceeds statement limit"
+    },
+    {
+      "case_id": "rotated_chiral",
+      "seed": 314159,
+      "method": "geometry",
+      "origin": "stress120_shard0",
+      "reason": "v1 input precision exceeds statement limit"
+    },
+    {
+      "case_id": "rotated_chiral",
+      "seed": 314159,
+      "method": "current",
+      "origin": "stress120_shard0",
+      "reason": "v1 input precision exceeds statement limit"
+    },
+    {
+      "case_id": "star128",
+      "seed": 42,
+      "method": "geometry",
+      "origin": "stress120_shard1",
+      "reason": "v1 input precision exceeds statement limit"
+    },
+    {
+      "case_id": "star128",
+      "seed": 42,
+      "method": "current",
+      "origin": "stress120_shard1",
+      "reason": "v1 input precision exceeds statement limit"
+    },
+    {
+      "case_id": "star128",
+      "seed": 314159,
+      "method": "current",
+      "origin": "stress120_shard1",
+      "reason": "v1 input precision exceeds statement limit"
+    },
+    {
+      "case_id": "star128",
+      "seed": 314159,
+      "method": "geometry",
+      "origin": "stress120_shard1",
+      "reason": "v1 input precision exceeds statement limit"
+    },
+    {
+      "case_id": "star256",
+      "seed": 42,
+      "method": "current",
+      "origin": "stress120_shard2",
+      "reason": "v1 input precision exceeds statement limit"
+    },
+    {
+      "case_id": "star256",
+      "seed": 42,
+      "method": "geometry",
+      "origin": "stress120_shard2",
+      "reason": "v1 input precision exceeds statement limit"
+    },
+    {
+      "case_id": "star256",
+      "seed": 314159,
+      "method": "geometry",
+      "origin": "stress120_shard2",
+      "reason": "v1 input precision exceeds statement limit"
+    },
+    {
+      "case_id": "star256",
+      "seed": 314159,
+      "method": "current",
+      "origin": "stress120_shard2",
+      "reason": "v1 input precision exceeds statement limit"
+    }
+  ],
+  "origins": [
+    {
+      "case_id": "gap_exact",
+      "seed": 42,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard0",
+      "origin_run": "00_gap_exact_42_current",
+      "input_sha256": "888f20d772f2c76b5f791aeb0faddc73dba66fb9053b7dd2d860f9712844ee3a",
+      "output_sha256": "228f441eebadf7e2f4dc74c7cf047d85caadf81437bec0e86b00f7b2ba7bca53"
+    },
+    {
+      "case_id": "gap_exact",
+      "seed": 42,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard0",
+      "origin_run": "01_gap_exact_42_geometry",
+      "input_sha256": "888f20d772f2c76b5f791aeb0faddc73dba66fb9053b7dd2d860f9712844ee3a",
+      "output_sha256": "228f441eebadf7e2f4dc74c7cf047d85caadf81437bec0e86b00f7b2ba7bca53"
+    },
+    {
+      "case_id": "gap_exact",
+      "seed": 314159,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard0",
+      "origin_run": "02_gap_exact_314159_geometry",
+      "input_sha256": "888f20d772f2c76b5f791aeb0faddc73dba66fb9053b7dd2d860f9712844ee3a",
+      "output_sha256": "228f441eebadf7e2f4dc74c7cf047d85caadf81437bec0e86b00f7b2ba7bca53"
+    },
+    {
+      "case_id": "gap_exact",
+      "seed": 314159,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard0",
+      "origin_run": "03_gap_exact_314159_current",
+      "input_sha256": "888f20d772f2c76b5f791aeb0faddc73dba66fb9053b7dd2d860f9712844ee3a",
+      "output_sha256": "228f441eebadf7e2f4dc74c7cf047d85caadf81437bec0e86b00f7b2ba7bca53"
+    },
+    {
+      "case_id": "mixed_curves",
+      "seed": 42,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard0",
+      "origin_run": "04_mixed_curves_42_current",
+      "input_sha256": "04b5786a6dd04feba9b77f26087b1f515353fc35ef9fe40adb731147dc652c96",
+      "output_sha256": "54b472c1309892eb5a4fa4462ab85e4a19622e2def4c6b64aa037938bf080dc6"
+    },
+    {
+      "case_id": "mixed_curves",
+      "seed": 42,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard0",
+      "origin_run": "05_mixed_curves_42_geometry",
+      "input_sha256": "04b5786a6dd04feba9b77f26087b1f515353fc35ef9fe40adb731147dc652c96",
+      "output_sha256": "80e0fea021ab7b99636ac64c5a12c5fa6a2874b4bf79d3ebc2c484f99566cfc0"
+    },
+    {
+      "case_id": "mixed_curves",
+      "seed": 314159,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard0",
+      "origin_run": "06_mixed_curves_314159_geometry",
+      "input_sha256": "04b5786a6dd04feba9b77f26087b1f515353fc35ef9fe40adb731147dc652c96",
+      "output_sha256": "e5dca5991486d03fcb94c6c7ee1a2dc5f995c378b82983d09b7be9fe2dfee40e"
+    },
+    {
+      "case_id": "mixed_curves",
+      "seed": 314159,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard0",
+      "origin_run": "07_mixed_curves_314159_current",
+      "input_sha256": "04b5786a6dd04feba9b77f26087b1f515353fc35ef9fe40adb731147dc652c96",
+      "output_sha256": "6a7e17e5eb41a9bb9798069aca74a641087129133c89bb894f83f520b7e00c85"
+    },
+    {
+      "case_id": "rotated_chiral",
+      "seed": 42,
+      "method": "current",
+      "origin_version": 2,
+      "origin_shard": "stress_v2_rotated_chiral",
+      "origin_run": "00_rotated_chiral_42_current",
+      "input_sha256": "5c2e4b4d2e7b4a0c5242980dbe9aff00dda500915784b396f0aac47c441de06e",
+      "output_sha256": "cdede7a43569bab5f3bb6256c49dad8752cb0d8f2ac5decf3638a6939c53155b"
+    },
+    {
+      "case_id": "rotated_chiral",
+      "seed": 42,
+      "method": "geometry",
+      "origin_version": 2,
+      "origin_shard": "stress_v2_rotated_chiral",
+      "origin_run": "01_rotated_chiral_42_geometry",
+      "input_sha256": "5c2e4b4d2e7b4a0c5242980dbe9aff00dda500915784b396f0aac47c441de06e",
+      "output_sha256": "cdede7a43569bab5f3bb6256c49dad8752cb0d8f2ac5decf3638a6939c53155b"
+    },
+    {
+      "case_id": "rotated_chiral",
+      "seed": 314159,
+      "method": "geometry",
+      "origin_version": 2,
+      "origin_shard": "stress_v2_rotated_chiral",
+      "origin_run": "02_rotated_chiral_314159_geometry",
+      "input_sha256": "5c2e4b4d2e7b4a0c5242980dbe9aff00dda500915784b396f0aac47c441de06e",
+      "output_sha256": "cdede7a43569bab5f3bb6256c49dad8752cb0d8f2ac5decf3638a6939c53155b"
+    },
+    {
+      "case_id": "rotated_chiral",
+      "seed": 314159,
+      "method": "current",
+      "origin_version": 2,
+      "origin_shard": "stress_v2_rotated_chiral",
+      "origin_run": "03_rotated_chiral_314159_current",
+      "input_sha256": "5c2e4b4d2e7b4a0c5242980dbe9aff00dda500915784b396f0aac47c441de06e",
+      "output_sha256": "cdede7a43569bab5f3bb6256c49dad8752cb0d8f2ac5decf3638a6939c53155b"
+    },
+    {
+      "case_id": "gap_impossible",
+      "seed": 42,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard1",
+      "origin_run": "00_gap_impossible_42_geometry",
+      "input_sha256": "cc8fe73f7c51ff2a4f0544dfd439ae47e59b16e189c542922a8f9f53d1001090",
+      "output_sha256": "5fe77a8a3079618f974f0c6aaa4aa4814df287769f932101bc27763507e38dea"
+    },
+    {
+      "case_id": "gap_impossible",
+      "seed": 42,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard1",
+      "origin_run": "01_gap_impossible_42_current",
+      "input_sha256": "cc8fe73f7c51ff2a4f0544dfd439ae47e59b16e189c542922a8f9f53d1001090",
+      "output_sha256": "5fe77a8a3079618f974f0c6aaa4aa4814df287769f932101bc27763507e38dea"
+    },
+    {
+      "case_id": "gap_impossible",
+      "seed": 314159,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard1",
+      "origin_run": "02_gap_impossible_314159_current",
+      "input_sha256": "cc8fe73f7c51ff2a4f0544dfd439ae47e59b16e189c542922a8f9f53d1001090",
+      "output_sha256": "5fe77a8a3079618f974f0c6aaa4aa4814df287769f932101bc27763507e38dea"
+    },
+    {
+      "case_id": "gap_impossible",
+      "seed": 314159,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard1",
+      "origin_run": "03_gap_impossible_314159_geometry",
+      "input_sha256": "cc8fe73f7c51ff2a4f0544dfd439ae47e59b16e189c542922a8f9f53d1001090",
+      "output_sha256": "5fe77a8a3079618f974f0c6aaa4aa4814df287769f932101bc27763507e38dea"
+    },
+    {
+      "case_id": "star128",
+      "seed": 42,
+      "method": "geometry",
+      "origin_version": 2,
+      "origin_shard": "stress_v2_star128",
+      "origin_run": "00_star128_42_geometry",
+      "input_sha256": "334a04bdd4f6828d52545a73fdf8ed93fe895217fc8fb94ed77a34ead7ec2147",
+      "output_sha256": "3176b41d9a64a305f47b065dd9e16f2bac1e70d2d50af305be26ae3867f3bd80"
+    },
+    {
+      "case_id": "star128",
+      "seed": 42,
+      "method": "current",
+      "origin_version": 2,
+      "origin_shard": "stress_v2_star128",
+      "origin_run": "01_star128_42_current",
+      "input_sha256": "334a04bdd4f6828d52545a73fdf8ed93fe895217fc8fb94ed77a34ead7ec2147",
+      "output_sha256": "3176b41d9a64a305f47b065dd9e16f2bac1e70d2d50af305be26ae3867f3bd80"
+    },
+    {
+      "case_id": "star128",
+      "seed": 314159,
+      "method": "current",
+      "origin_version": 2,
+      "origin_shard": "stress_v2_star128",
+      "origin_run": "02_star128_314159_current",
+      "input_sha256": "334a04bdd4f6828d52545a73fdf8ed93fe895217fc8fb94ed77a34ead7ec2147",
+      "output_sha256": "835cd557dbe5dd67982f9ef6aa170903262225111998effc823b6deb8ba6fb73"
+    },
+    {
+      "case_id": "star128",
+      "seed": 314159,
+      "method": "geometry",
+      "origin_version": 2,
+      "origin_shard": "stress_v2_star128",
+      "origin_run": "03_star128_314159_geometry",
+      "input_sha256": "334a04bdd4f6828d52545a73fdf8ed93fe895217fc8fb94ed77a34ead7ec2147",
+      "output_sha256": "835cd557dbe5dd67982f9ef6aa170903262225111998effc823b6deb8ba6fb73"
+    },
+    {
+      "case_id": "needles",
+      "seed": 42,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard1",
+      "origin_run": "08_needles_42_geometry",
+      "input_sha256": "e399b2379d6a01c097c502938503865fc1e5b80e92a87b253085c29b180e2484",
+      "output_sha256": "42d8eb75b8e139b2b56bb9500cb4a54bb8982b2680d365dcaaea1e5f5986d4d0"
+    },
+    {
+      "case_id": "needles",
+      "seed": 42,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard1",
+      "origin_run": "09_needles_42_current",
+      "input_sha256": "e399b2379d6a01c097c502938503865fc1e5b80e92a87b253085c29b180e2484",
+      "output_sha256": "fa6635f34ddefef38bedaebacd930f87b482a60bd675eb68a25b0493e0af91c6"
+    },
+    {
+      "case_id": "needles",
+      "seed": 314159,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard1",
+      "origin_run": "10_needles_314159_current",
+      "input_sha256": "e399b2379d6a01c097c502938503865fc1e5b80e92a87b253085c29b180e2484",
+      "output_sha256": "fa6635f34ddefef38bedaebacd930f87b482a60bd675eb68a25b0493e0af91c6"
+    },
+    {
+      "case_id": "needles",
+      "seed": 314159,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard1",
+      "origin_run": "11_needles_314159_geometry",
+      "input_sha256": "e399b2379d6a01c097c502938503865fc1e5b80e92a87b253085c29b180e2484",
+      "output_sha256": "d169e28f5a9880719db9e7b4f63052c6af5ef3215877ab350c97e56f79e5d557"
+    },
+    {
+      "case_id": "circle_boundary",
+      "seed": 42,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard2",
+      "origin_run": "00_circle_boundary_42_current",
+      "input_sha256": "65ea0f36ee8f23cd291f51a59868afad8cc31fe0ffe2cb68d941a6d2ba969704",
+      "output_sha256": "95a3cba29cf3c1abd599a9e9685d71520776500e1a4de39e79fec7f09cfb4149"
+    },
+    {
+      "case_id": "circle_boundary",
+      "seed": 42,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard2",
+      "origin_run": "01_circle_boundary_42_geometry",
+      "input_sha256": "65ea0f36ee8f23cd291f51a59868afad8cc31fe0ffe2cb68d941a6d2ba969704",
+      "output_sha256": "95a3cba29cf3c1abd599a9e9685d71520776500e1a4de39e79fec7f09cfb4149"
+    },
+    {
+      "case_id": "circle_boundary",
+      "seed": 314159,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard2",
+      "origin_run": "02_circle_boundary_314159_geometry",
+      "input_sha256": "65ea0f36ee8f23cd291f51a59868afad8cc31fe0ffe2cb68d941a6d2ba969704",
+      "output_sha256": "95a3cba29cf3c1abd599a9e9685d71520776500e1a4de39e79fec7f09cfb4149"
+    },
+    {
+      "case_id": "circle_boundary",
+      "seed": 314159,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard2",
+      "origin_run": "03_circle_boundary_314159_current",
+      "input_sha256": "65ea0f36ee8f23cd291f51a59868afad8cc31fe0ffe2cb68d941a6d2ba969704",
+      "output_sha256": "95a3cba29cf3c1abd599a9e9685d71520776500e1a4de39e79fec7f09cfb4149"
+    },
+    {
+      "case_id": "star256",
+      "seed": 42,
+      "method": "current",
+      "origin_version": 2,
+      "origin_shard": "stress_v2_star256",
+      "origin_run": "00_star256_42_current",
+      "input_sha256": "459612f9a119de4f25f99af52dcf87c2cb00753c735d0e00806406c686f5a38c",
+      "output_sha256": "f7477895cd4b1e4cd805a84c83ebef9169022c0430a140b7c84887cfe4ef387e"
+    },
+    {
+      "case_id": "star256",
+      "seed": 42,
+      "method": "geometry",
+      "origin_version": 2,
+      "origin_shard": "stress_v2_star256",
+      "origin_run": "01_star256_42_geometry",
+      "input_sha256": "459612f9a119de4f25f99af52dcf87c2cb00753c735d0e00806406c686f5a38c",
+      "output_sha256": "f7477895cd4b1e4cd805a84c83ebef9169022c0430a140b7c84887cfe4ef387e"
+    },
+    {
+      "case_id": "star256",
+      "seed": 314159,
+      "method": "geometry",
+      "origin_version": 2,
+      "origin_shard": "stress_v2_star256",
+      "origin_run": "02_star256_314159_geometry",
+      "input_sha256": "459612f9a119de4f25f99af52dcf87c2cb00753c735d0e00806406c686f5a38c",
+      "output_sha256": "f7477895cd4b1e4cd805a84c83ebef9169022c0430a140b7c84887cfe4ef387e"
+    },
+    {
+      "case_id": "star256",
+      "seed": 314159,
+      "method": "current",
+      "origin_version": 2,
+      "origin_shard": "stress_v2_star256",
+      "origin_run": "03_star256_314159_current",
+      "input_sha256": "459612f9a119de4f25f99af52dcf87c2cb00753c735d0e00806406c686f5a38c",
+      "output_sha256": "f7477895cd4b1e4cd805a84c83ebef9169022c0430a140b7c84887cfe4ef387e"
+    },
+    {
+      "case_id": "demand_skew",
+      "seed": 42,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard2",
+      "origin_run": "08_demand_skew_42_current",
+      "input_sha256": "2be54c52fcd6c7effed4db2101f245beacbfde9604bcbc448bfd128ebcfdbfb2",
+      "output_sha256": "875d0ad466bfd1c71c13992371ab78b2761a225996044a4b7df68a37f0f1e7c5"
+    },
+    {
+      "case_id": "demand_skew",
+      "seed": 42,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard2",
+      "origin_run": "09_demand_skew_42_geometry",
+      "input_sha256": "2be54c52fcd6c7effed4db2101f245beacbfde9604bcbc448bfd128ebcfdbfb2",
+      "output_sha256": "875d0ad466bfd1c71c13992371ab78b2761a225996044a4b7df68a37f0f1e7c5"
+    },
+    {
+      "case_id": "demand_skew",
+      "seed": 314159,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard2",
+      "origin_run": "10_demand_skew_314159_geometry",
+      "input_sha256": "2be54c52fcd6c7effed4db2101f245beacbfde9604bcbc448bfd128ebcfdbfb2",
+      "output_sha256": "875d0ad466bfd1c71c13992371ab78b2761a225996044a4b7df68a37f0f1e7c5"
+    },
+    {
+      "case_id": "demand_skew",
+      "seed": 314159,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard2",
+      "origin_run": "11_demand_skew_314159_current",
+      "input_sha256": "2be54c52fcd6c7effed4db2101f245beacbfde9604bcbc448bfd128ebcfdbfb2",
+      "output_sha256": "875d0ad466bfd1c71c13992371ab78b2761a225996044a4b7df68a37f0f1e7c5"
+    },
+    {
+      "case_id": "circle_oversize",
+      "seed": 42,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard3",
+      "origin_run": "00_circle_oversize_42_geometry",
+      "input_sha256": "5ba2ba2ffcf4dfc24c957781b43b5bd326f0372c9bfd877d216d5ad8c6d17635",
+      "output_sha256": "5fe77a8a3079618f974f0c6aaa4aa4814df287769f932101bc27763507e38dea"
+    },
+    {
+      "case_id": "circle_oversize",
+      "seed": 42,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard3",
+      "origin_run": "01_circle_oversize_42_current",
+      "input_sha256": "5ba2ba2ffcf4dfc24c957781b43b5bd326f0372c9bfd877d216d5ad8c6d17635",
+      "output_sha256": "5fe77a8a3079618f974f0c6aaa4aa4814df287769f932101bc27763507e38dea"
+    },
+    {
+      "case_id": "circle_oversize",
+      "seed": 314159,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard3",
+      "origin_run": "02_circle_oversize_314159_current",
+      "input_sha256": "5ba2ba2ffcf4dfc24c957781b43b5bd326f0372c9bfd877d216d5ad8c6d17635",
+      "output_sha256": "5fe77a8a3079618f974f0c6aaa4aa4814df287769f932101bc27763507e38dea"
+    },
+    {
+      "case_id": "circle_oversize",
+      "seed": 314159,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard3",
+      "origin_run": "03_circle_oversize_314159_geometry",
+      "input_sha256": "5ba2ba2ffcf4dfc24c957781b43b5bd326f0372c9bfd877d216d5ad8c6d17635",
+      "output_sha256": "5fe77a8a3079618f974f0c6aaa4aa4814df287769f932101bc27763507e38dea"
+    },
+    {
+      "case_id": "concave",
+      "seed": 42,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard3",
+      "origin_run": "04_concave_42_geometry",
+      "input_sha256": "64f848278df9231bc379b5a04ebecc967828e0c197daf1d0f4e0f681a88b31ed",
+      "output_sha256": "11c94e36ca7affa81bcbb7a0a6633962e51a56e547c27728e01aa87704e576f2"
+    },
+    {
+      "case_id": "concave",
+      "seed": 42,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard3",
+      "origin_run": "05_concave_42_current",
+      "input_sha256": "64f848278df9231bc379b5a04ebecc967828e0c197daf1d0f4e0f681a88b31ed",
+      "output_sha256": "875437b66fe1895dfebb9b1bc5a785b5c04389fa0f81f10a76ac98deb6b7b303"
+    },
+    {
+      "case_id": "concave",
+      "seed": 314159,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard3",
+      "origin_run": "06_concave_314159_current",
+      "input_sha256": "64f848278df9231bc379b5a04ebecc967828e0c197daf1d0f4e0f681a88b31ed",
+      "output_sha256": "4b1392b49299c30cdf52c8d3ba40306d64f408042c9d47419c076ba8526ced14"
+    },
+    {
+      "case_id": "concave",
+      "seed": 314159,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard3",
+      "origin_run": "07_concave_314159_geometry",
+      "input_sha256": "64f848278df9231bc379b5a04ebecc967828e0c197daf1d0f4e0f681a88b31ed",
+      "output_sha256": "12b0522fa0a38808d5ee2d4e7b5acd02b679917b3afe0224f41cd2e8fec3491f"
+    },
+    {
+      "case_id": "max30_40",
+      "seed": 42,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard3",
+      "origin_run": "08_max30_40_42_geometry",
+      "input_sha256": "aa87af2948f1a39690332f008428127b388b10f325e498be8560bac66acc5f85",
+      "output_sha256": "a3324706cdfe3103a683aa6feee2440b298861809e0309d6cb1f57c5dfd8636a"
+    },
+    {
+      "case_id": "max30_40",
+      "seed": 42,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard3",
+      "origin_run": "09_max30_40_42_current",
+      "input_sha256": "aa87af2948f1a39690332f008428127b388b10f325e498be8560bac66acc5f85",
+      "output_sha256": "a3324706cdfe3103a683aa6feee2440b298861809e0309d6cb1f57c5dfd8636a"
+    },
+    {
+      "case_id": "max30_40",
+      "seed": 314159,
+      "method": "current",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard3",
+      "origin_run": "10_max30_40_314159_current",
+      "input_sha256": "aa87af2948f1a39690332f008428127b388b10f325e498be8560bac66acc5f85",
+      "output_sha256": "a3324706cdfe3103a683aa6feee2440b298861809e0309d6cb1f57c5dfd8636a"
+    },
+    {
+      "case_id": "max30_40",
+      "seed": 314159,
+      "method": "geometry",
+      "origin_version": 1,
+      "origin_shard": "stress120_shard3",
+      "origin_run": "11_max30_40_314159_geometry",
+      "input_sha256": "aa87af2948f1a39690332f008428127b388b10f325e498be8560bac66acc5f85",
+      "output_sha256": "a3324706cdfe3103a683aa6feee2440b298861809e0309d6cb1f57c5dfd8636a"
+    }
+  ],
+  "source_seals": [
+    {
+      "folder": "stress120_shard0",
+      "seal": {
+        "status": "PASS",
+        "phase": "120",
+        "shard": 0,
+        "runs": 12,
+        "accepted": 12,
+        "max_wall_seconds": 109.80803509100008,
+        "manifest_sha256": "57a4f5bcb2abb6f5e7b15dc00b0da253a5342a10f0dea585aefaa52455a68873",
+        "plan_sha256": "6243345199b9b65c8dfead6f7b893aab23751765c2c9d316956394118bead773",
+        "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
+      }
+    },
+    {
+      "folder": "stress120_shard1",
+      "seal": {
+        "status": "PASS",
+        "phase": "120",
+        "shard": 1,
+        "runs": 12,
+        "accepted": 12,
+        "max_wall_seconds": 110.30836480799985,
+        "manifest_sha256": "542008598b5a4310cfe80f9d2b21fd8c066591032c37dd507baa9d654a1542ff",
+        "plan_sha256": "6243345199b9b65c8dfead6f7b893aab23751765c2c9d316956394118bead773",
+        "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
+      }
+    },
+    {
+      "folder": "stress120_shard2",
+      "seal": {
+        "status": "PASS",
+        "phase": "120",
+        "shard": 2,
+        "runs": 12,
+        "accepted": 12,
+        "max_wall_seconds": 110.39288981300001,
+        "manifest_sha256": "050114df263012d0a54274d3ebaba41f2de469ea378a6b99884c66e955b10c43",
+        "plan_sha256": "6243345199b9b65c8dfead6f7b893aab23751765c2c9d316956394118bead773",
+        "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
+      }
+    },
+    {
+      "folder": "stress120_shard3",
+      "seal": {
+        "status": "PASS",
+        "phase": "120",
+        "shard": 3,
+        "runs": 12,
+        "accepted": 12,
+        "max_wall_seconds": 110.02626870299991,
+        "manifest_sha256": "6a1d70ba9bbd26367080f1f343a1de89fd08c5e4ec6328ce826187cec57125c6",
+        "plan_sha256": "6243345199b9b65c8dfead6f7b893aab23751765c2c9d316956394118bead773",
+        "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
+      }
+    },
+    {
+      "folder": "stress_v2_rotated_chiral",
+      "seal": {
+        "status": "PASS",
+        "phase": "120",
+        "shard": "rotated_chiral",
+        "runs": 4,
+        "accepted": 4,
+        "max_wall_seconds": 0.2650536370001646,
+        "manifest_sha256": "4345dc0f003b7827703f2ec41c9c21c6ecdf3a7b0a7c21d8876b9068b5adcd2e",
+        "plan_sha256": "2e9c6552b6ceec1efd00bbab891958b141756ac8af8a47604da2e5605cc4b0aa",
+        "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
+      }
+    },
+    {
+      "folder": "stress_v2_star128",
+      "seal": {
+        "status": "PASS",
+        "phase": "120",
+        "shard": "star128",
+        "runs": 4,
+        "accepted": 4,
+        "max_wall_seconds": 109.78739889899953,
+        "manifest_sha256": "61a75271c096ebed7bde9c5de6a9a396536c70b4b5f59cfc4428f337531ee9c0",
+        "plan_sha256": "2e9c6552b6ceec1efd00bbab891958b141756ac8af8a47604da2e5605cc4b0aa",
+        "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
+      }
+    },
+    {
+      "folder": "stress_v2_star256",
+      "seal": {
+        "status": "PASS",
+        "phase": "120",
+        "shard": "star256",
+        "runs": 4,
+        "accepted": 4,
+        "max_wall_seconds": 110.27101451099998,
+        "manifest_sha256": "73ec1e36e13c81860ded1931f0a0f9cbc0ffdbbc91da383417ee31f8b5f2d3e7",
+        "plan_sha256": "2e9c6552b6ceec1efd00bbab891958b141756ac8af8a47604da2e5605cc4b0aa",
+        "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
+      }
+    }
+  ],
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "review": "Final input format gate and indexed/exhaustive output rejudge; original deadlines and execution statuses preserved; no output salvage"
+}

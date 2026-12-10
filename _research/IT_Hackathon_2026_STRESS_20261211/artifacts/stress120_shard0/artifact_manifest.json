@@ -1,0 +1,826 @@
+{
+  "00_gap_exact_42_current/execution.json": {
+    "bytes": 154,
+    "sha256": "67f9550bd0092dd576dc1bc9da6ad4f7d30be458f04c30ab6b57df718251bcbf"
+  },
+  "00_gap_exact_42_current/judge.json": {
+    "bytes": 268,
+    "sha256": "1733ddef23a7e0454859131e430e8309a17c6eca5cc9b6b024b6fdb92f46c128"
+  },
+  "00_gap_exact_42_current/output.json": {
+    "bytes": 234,
+    "sha256": "228f441eebadf7e2f4dc74c7cf047d85caadf81437bec0e86b00f7b2ba7bca53"
+  },
+  "00_gap_exact_42_current/output.metrics.json": {
+    "bytes": 527,
+    "sha256": "07610dfd19b611ca55422f0695a92402c51f87d7796516a527f949e9d6f847cd"
+  },
+  "00_gap_exact_42_current/process.log": {
+    "bytes": 466,
+    "sha256": "6f13418545f7fef051e8e1276bc13f666c0a081bc73277e834fd90e700180e4f"
+  },
+  "00_gap_exact_42_current/rejudge.json": {
+    "bytes": 268,
+    "sha256": "1733ddef23a7e0454859131e430e8309a17c6eca5cc9b6b024b6fdb92f46c128"
+  },
+  "00_gap_exact_42_current/row.json": {
+    "bytes": 616,
+    "sha256": "519317bcc449e1250e001a546ee8ae2466257bbcf580e070cd427f1ab24076d8"
+  },
+  "01_gap_exact_42_geometry/execution.json": {
+    "bytes": 154,
+    "sha256": "e783afa7a043b0e83e2c8b7da82291df92e3e708960c70ba389ec64dc6e85ece"
+  },
+  "01_gap_exact_42_geometry/judge.json": {
+    "bytes": 268,
+    "sha256": "1733ddef23a7e0454859131e430e8309a17c6eca5cc9b6b024b6fdb92f46c128"
+  },
+  "01_gap_exact_42_geometry/output.json": {
+    "bytes": 234,
+    "sha256": "228f441eebadf7e2f4dc74c7cf047d85caadf81437bec0e86b00f7b2ba7bca53"
+  },
+  "01_gap_exact_42_geometry/output.metrics.json": {
+    "bytes": 496,
+    "sha256": "709afd0e2c39372126c6aaec622bf3690c7347e0f2d302b1dd5baed2968fca7e"
+  },
+  "01_gap_exact_42_geometry/process.log": {
+    "bytes": 418,
+    "sha256": "36400e56c57063e40dca1f4af1af8662946ff1f32f90ab7e1448095587a1a960"
+  },
+  "01_gap_exact_42_geometry/rejudge.json": {
+    "bytes": 268,
+    "sha256": "1733ddef23a7e0454859131e430e8309a17c6eca5cc9b6b024b6fdb92f46c128"
+  },
+  "01_gap_exact_42_geometry/row.json": {
+    "bytes": 618,
+    "sha256": "9f67a7c7951a3f7294441278717dce52d8e8cd545eb586ad02899826fa4be359"
+  },
+  "02_gap_exact_314159_geometry/execution.json": {
+    "bytes": 154,
+    "sha256": "dcb28082dfa7dd5ba44c21e43c200b53f199d396b89cf17ce766f875abe36ef3"
+  },
+  "02_gap_exact_314159_geometry/judge.json": {
+    "bytes": 268,
+    "sha256": "1733ddef23a7e0454859131e430e8309a17c6eca5cc9b6b024b6fdb92f46c128"
+  },
+  "02_gap_exact_314159_geometry/output.json": {
+    "bytes": 234,
+    "sha256": "228f441eebadf7e2f4dc74c7cf047d85caadf81437bec0e86b00f7b2ba7bca53"
+  },
+  "02_gap_exact_314159_geometry/output.metrics.json": {
+    "bytes": 499,
+    "sha256": "d706307955bf95cf44ee073f108f98272db9a6aa2738be8d5d2ab94dc97f02a9"
+  },
+  "02_gap_exact_314159_geometry/process.log": {
+    "bytes": 421,
+    "sha256": "a691528fcdd8b4103627b1cff0541b7a2964d3c45dc454b897d08f00982e3586"
+  },
+  "02_gap_exact_314159_geometry/rejudge.json": {
+    "bytes": 268,
+    "sha256": "1733ddef23a7e0454859131e430e8309a17c6eca5cc9b6b024b6fdb92f46c128"
+  },
+  "02_gap_exact_314159_geometry/row.json": {
+    "bytes": 627,
+    "sha256": "5831f530c546e02431b2efb19d7743aae13f736c35c84ec9be8edd5c0d28eae2"
+  },
+  "03_gap_exact_314159_current/execution.json": {
+    "bytes": 154,
+    "sha256": "ee6886df4f9ef5683d7543c34886a04f9a582241b00d21afca0398c87e440ad4"
+  },
+  "03_gap_exact_314159_current/judge.json": {
+    "bytes": 268,
+    "sha256": "1733ddef23a7e0454859131e430e8309a17c6eca5cc9b6b024b6fdb92f46c128"
+  },
+  "03_gap_exact_314159_current/output.json": {
+    "bytes": 234,
+    "sha256": "228f441eebadf7e2f4dc74c7cf047d85caadf81437bec0e86b00f7b2ba7bca53"
+  },
+  "03_gap_exact_314159_current/output.metrics.json": {
+    "bytes": 531,
+    "sha256": "efb19467596c572cf972158b34c6db472c4e9c216f94e7baef591f4ed965bf09"
+  },
+  "03_gap_exact_314159_current/process.log": {
+    "bytes": 470,
+    "sha256": "56544c196ffeb869fcf5d072d2468aa8e3de807c94feb95d4f5d738445a1273a"
+  },
+  "03_gap_exact_314159_current/rejudge.json": {
+    "bytes": 268,
+    "sha256": "1733ddef23a7e0454859131e430e8309a17c6eca5cc9b6b024b6fdb92f46c128"
+  },
+  "03_gap_exact_314159_current/row.json": {
+    "bytes": 625,
+    "sha256": "f0da2149533d98953def674749647e65aafd3eb665b22dc71c55b0b28af603f6"
+  },
+  "04_mixed_curves_42_current/execution.json": {
+    "bytes": 153,
+    "sha256": "97c11e32f40eae25dac8e77f3d5cf0b5a3b5bf86b9d7ad9bc9b4d49c9f91934b"
+  },
+  "04_mixed_curves_42_current/judge.json": {
+    "bytes": 302,
+    "sha256": "df030d132201bb788c99c3730b6206dbed077e49aa122d6264ba4b03a04c0609"
+  },
+  "04_mixed_curves_42_current/output.json": {
+    "bytes": 6625,
+    "sha256": "54b472c1309892eb5a4fa4462ab85e4a19622e2def4c6b64aa037938bf080dc6"
+  },
+  "04_mixed_curves_42_current/output.metrics.json": {
+    "bytes": 3255,
+    "sha256": "3fa3fe6e3bb16ab8037e7aa1a43efa120e43d6c398b56227def9e750377c1a93"
+  },
+  "04_mixed_curves_42_current/process.log": {
+    "bytes": 499,
+    "sha256": "a3e58fc4f57076582f3b19620415e629275520b480311a612ab94a5fc30dc53a"
+  },
+  "04_mixed_curves_42_current/rejudge.json": {
+    "bytes": 302,
+    "sha256": "df030d132201bb788c99c3730b6206dbed077e49aa122d6264ba4b03a04c0609"
+  },
+  "04_mixed_curves_42_current/row.json": {
+    "bytes": 634,
+    "sha256": "450356747d1e41a176758ffbc0cfcd824fc840f480b062998472968a2ed44a9f"
+  },
+  "04_mixed_curves_42_current/work/native_0/certificate.json": {
+    "bytes": 76477,
+    "sha256": "810c1c5e87d21b960a606a254b6904b9a6f3ad03a55e67bdb83020aaa0b720a9"
+  },
+  "04_mixed_curves_42_current/work/native_0/command.json": {
+    "bytes": 456,
+    "sha256": "7dde2936c360240a421e71d47a899c21e192c156b18b1f3148f57d66b9c1b155"
+  },
+  "04_mixed_curves_42_current/work/native_0/instance.json": {
+    "bytes": 561,
+    "sha256": "fe022cc326f81d06ebb1a524efee5264935d11fa04792074e0be76954954e0ea"
+  },
+  "04_mixed_curves_42_current/work/native_0/solver.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "04_mixed_curves_42_current/work/native_1/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "04_mixed_curves_42_current/work/native_1/command.json": {
+    "bytes": 456,
+    "sha256": "4a93371f07c9a6c0e6a0ae00cf07e27c9e719b561bb963bd01a42379e24f15af"
+  },
+  "04_mixed_curves_42_current/work/native_1/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "04_mixed_curves_42_current/work/native_1/solver.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "04_mixed_curves_42_current/work/native_2/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "04_mixed_curves_42_current/work/native_2/command.json": {
+    "bytes": 456,
+    "sha256": "1a21fd3b4a0b86038b47dda9ac37ce7e0bd5076964baa5852d8c1ce2e5884c0a"
+  },
+  "04_mixed_curves_42_current/work/native_2/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "04_mixed_curves_42_current/work/native_2/solver.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "04_mixed_curves_42_current/work/native_3/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "04_mixed_curves_42_current/work/native_3/command.json": {
+    "bytes": 456,
+    "sha256": "7a8914442729979ff0e2b74b9db805a51f854c6d450aa1438a266e99299be110"
+  },
+  "04_mixed_curves_42_current/work/native_3/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "04_mixed_curves_42_current/work/native_3/solver.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "05_mixed_curves_42_geometry/execution.json": {
+    "bytes": 153,
+    "sha256": "322f961148479e6eac4cde9865bd766f9e03619453b373ef1e70c0d0bd4857ca"
+  },
+  "05_mixed_curves_42_geometry/judge.json": {
+    "bytes": 302,
+    "sha256": "5c4ea0f4263fdea9e758fd7ffbcf6d301ee677c2b51839b4785e5bb7931db3f3"
+  },
+  "05_mixed_curves_42_geometry/output.json": {
+    "bytes": 6663,
+    "sha256": "80e0fea021ab7b99636ac64c5a12c5fa6a2874b4bf79d3ebc2c484f99566cfc0"
+  },
+  "05_mixed_curves_42_geometry/output.metrics.json": {
+    "bytes": 6225,
+    "sha256": "3098a26d9ac9c4097c6e1e608359dda33c094ea2be2cc118d5ca71e75de135c8"
+  },
+  "05_mixed_curves_42_geometry/process.log": {
+    "bytes": 451,
+    "sha256": "175653f8c37186f585f8b7ea965cba0e0b6df2cfa818294448dcb9e222604453"
+  },
+  "05_mixed_curves_42_geometry/rejudge.json": {
+    "bytes": 302,
+    "sha256": "5c4ea0f4263fdea9e758fd7ffbcf6d301ee677c2b51839b4785e5bb7931db3f3"
+  },
+  "05_mixed_curves_42_geometry/row.json": {
+    "bytes": 636,
+    "sha256": "0a41b437f3fd8d857708c5178fa77fb4702a4ffb943a4501bf6a9a5be09ef755"
+  },
+  "05_mixed_curves_42_geometry/work/initial_0.json": {
+    "bytes": 2250,
+    "sha256": "0c7bc842e8bd77784b6bea4db605ac89b18e79299194a33db8413bee63508ca8"
+  },
+  "05_mixed_curves_42_geometry/work/initial_1.json": {
+    "bytes": 3691,
+    "sha256": "d6db5d2d82b254949106418987bbe08284fdf2bdce537923c517f59d4b78bf18"
+  },
+  "05_mixed_curves_42_geometry/work/initial_2.json": {
+    "bytes": 3716,
+    "sha256": "bce4ecdc9ec9ecc70610340ff8b00814bf9ab90dfc66a9861f8f6a358f47c0f1"
+  },
+  "05_mixed_curves_42_geometry/work/initial_3.json": {
+    "bytes": 3691,
+    "sha256": "d6db5d2d82b254949106418987bbe08284fdf2bdce537923c517f59d4b78bf18"
+  },
+  "05_mixed_curves_42_geometry/work/initial_4.json": {
+    "bytes": 3691,
+    "sha256": "d6db5d2d82b254949106418987bbe08284fdf2bdce537923c517f59d4b78bf18"
+  },
+  "05_mixed_curves_42_geometry/work/native_0/certificate.json": {
+    "bytes": 76569,
+    "sha256": "1d28847ecf840f405153316018adac53f7dffb1e431c17589d0d2cc6e394f074"
+  },
+  "05_mixed_curves_42_geometry/work/native_0/command.json": {
+    "bytes": 493,
+    "sha256": "f31f463b5eec1409240067b3ae78745d4d50996dabde979668c72393db63d598"
+  },
+  "05_mixed_curves_42_geometry/work/native_0/instance.json": {
+    "bytes": 561,
+    "sha256": "fe022cc326f81d06ebb1a524efee5264935d11fa04792074e0be76954954e0ea"
+  },
+  "05_mixed_curves_42_geometry/work/native_0/native_stats.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "05_mixed_curves_42_geometry/work/native_0/solver.log": {
+    "bytes": 75,
+    "sha256": "dabf04241145a45b1ad0d858c46b7923a8ba55671673096f0e233cd5d69291ea"
+  },
+  "05_mixed_curves_42_geometry/work/native_1/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "05_mixed_curves_42_geometry/work/native_1/command.json": {
+    "bytes": 493,
+    "sha256": "2c7b68c0b70516887591209cb7f42f037d870f2b1c61141da09ef2216b7b24ba"
+  },
+  "05_mixed_curves_42_geometry/work/native_1/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "05_mixed_curves_42_geometry/work/native_1/native_stats.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "05_mixed_curves_42_geometry/work/native_1/solver.log": {
+    "bytes": 76,
+    "sha256": "45053f0ba352ed0260d8215193fb7c7a508ba8ef3a9c8957e799128113dbeca8"
+  },
+  "05_mixed_curves_42_geometry/work/native_2/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "05_mixed_curves_42_geometry/work/native_2/command.json": {
+    "bytes": 493,
+    "sha256": "8757b7dc672dcc88adb9b1c6cf5e4146e91417ef6cb6c005160f2cd63b04752a"
+  },
+  "05_mixed_curves_42_geometry/work/native_2/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "05_mixed_curves_42_geometry/work/native_2/native_stats.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "05_mixed_curves_42_geometry/work/native_2/solver.log": {
+    "bytes": 76,
+    "sha256": "45053f0ba352ed0260d8215193fb7c7a508ba8ef3a9c8957e799128113dbeca8"
+  },
+  "05_mixed_curves_42_geometry/work/native_3/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "05_mixed_curves_42_geometry/work/native_3/command.json": {
+    "bytes": 493,
+    "sha256": "affed640797b648424aad48e60588f95ae89831b1b75314cb50f2ff984ddd80f"
+  },
+  "05_mixed_curves_42_geometry/work/native_3/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "05_mixed_curves_42_geometry/work/native_3/native_stats.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "05_mixed_curves_42_geometry/work/native_3/solver.log": {
+    "bytes": 76,
+    "sha256": "45053f0ba352ed0260d8215193fb7c7a508ba8ef3a9c8957e799128113dbeca8"
+  },
+  "05_mixed_curves_42_geometry/work/native_4/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "05_mixed_curves_42_geometry/work/native_4/command.json": {
+    "bytes": 493,
+    "sha256": "c095f682c20cc3bf1e34a4a4b607f023b3e8b0a82f36353af18dc7cad438fdca"
+  },
+  "05_mixed_curves_42_geometry/work/native_4/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "05_mixed_curves_42_geometry/work/native_4/native_stats.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "05_mixed_curves_42_geometry/work/native_4/solver.log": {
+    "bytes": 76,
+    "sha256": "45053f0ba352ed0260d8215193fb7c7a508ba8ef3a9c8957e799128113dbeca8"
+  },
+  "06_mixed_curves_314159_geometry/execution.json": {
+    "bytes": 153,
+    "sha256": "98047badb2a42090259965233a9321d0fc1c345ca8bfa12abfe31f493b5ccf1d"
+  },
+  "06_mixed_curves_314159_geometry/judge.json": {
+    "bytes": 302,
+    "sha256": "5b0cd295142ea67de1ba2c0885de3c45a953a1bfa4d8fe710253e0edccc8ed4f"
+  },
+  "06_mixed_curves_314159_geometry/output.json": {
+    "bytes": 6772,
+    "sha256": "e5dca5991486d03fcb94c6c7ee1a2dc5f995c378b82983d09b7be9fe2dfee40e"
+  },
+  "06_mixed_curves_314159_geometry/output.metrics.json": {
+    "bytes": 7418,
+    "sha256": "b717495b5123e32200e2b6abc25bafe7388a5022ea98bcee52ad12ba2c173957"
+  },
+  "06_mixed_curves_314159_geometry/process.log": {
+    "bytes": 455,
+    "sha256": "6c1b4edc2b427ec8cccd8526a4de81652834113048821588a640607a58e6d51d"
+  },
+  "06_mixed_curves_314159_geometry/rejudge.json": {
+    "bytes": 302,
+    "sha256": "5b0cd295142ea67de1ba2c0885de3c45a953a1bfa4d8fe710253e0edccc8ed4f"
+  },
+  "06_mixed_curves_314159_geometry/row.json": {
+    "bytes": 643,
+    "sha256": "05e79a9d13dbd254a4d0175ae820b7cc08809310b9a3c8c108521d8e4d36443e"
+  },
+  "06_mixed_curves_314159_geometry/work/initial_0.json": {
+    "bytes": 2250,
+    "sha256": "0c7bc842e8bd77784b6bea4db605ac89b18e79299194a33db8413bee63508ca8"
+  },
+  "06_mixed_curves_314159_geometry/work/initial_1.json": {
+    "bytes": 3670,
+    "sha256": "93b05e7ba3fdc61bf80e29e4d6241dbb737769ced4441113bac28df5b2702ea0"
+  },
+  "06_mixed_curves_314159_geometry/work/initial_2.json": {
+    "bytes": 3670,
+    "sha256": "93b05e7ba3fdc61bf80e29e4d6241dbb737769ced4441113bac28df5b2702ea0"
+  },
+  "06_mixed_curves_314159_geometry/work/initial_3.json": {
+    "bytes": 3670,
+    "sha256": "93b05e7ba3fdc61bf80e29e4d6241dbb737769ced4441113bac28df5b2702ea0"
+  },
+  "06_mixed_curves_314159_geometry/work/initial_4.json": {
+    "bytes": 3670,
+    "sha256": "93b05e7ba3fdc61bf80e29e4d6241dbb737769ced4441113bac28df5b2702ea0"
+  },
+  "06_mixed_curves_314159_geometry/work/initial_5.json": {
+    "bytes": 3670,
+    "sha256": "93b05e7ba3fdc61bf80e29e4d6241dbb737769ced4441113bac28df5b2702ea0"
+  },
+  "06_mixed_curves_314159_geometry/work/native_0/certificate.json": {
+    "bytes": 76815,
+    "sha256": "73726d37980bd14127c30a680f88f366d035ef10f586b41e2e4414a9d0e5e077"
+  },
+  "06_mixed_curves_314159_geometry/work/native_0/command.json": {
+    "bytes": 513,
+    "sha256": "a5591672ff70dc67d70e970a522d90d623bca94c63d7bb51e1dd43554b79361b"
+  },
+  "06_mixed_curves_314159_geometry/work/native_0/instance.json": {
+    "bytes": 561,
+    "sha256": "fe022cc326f81d06ebb1a524efee5264935d11fa04792074e0be76954954e0ea"
+  },
+  "06_mixed_curves_314159_geometry/work/native_0/native_stats.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "06_mixed_curves_314159_geometry/work/native_0/solver.log": {
+    "bytes": 75,
+    "sha256": "dabf04241145a45b1ad0d858c46b7923a8ba55671673096f0e233cd5d69291ea"
+  },
+  "06_mixed_curves_314159_geometry/work/native_1/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "06_mixed_curves_314159_geometry/work/native_1/command.json": {
+    "bytes": 513,
+    "sha256": "28391de0b40741cae127d239a4efd6ebf1163b9d4ab36be0487508cefdbaddd7"
+  },
+  "06_mixed_curves_314159_geometry/work/native_1/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "06_mixed_curves_314159_geometry/work/native_1/native_stats.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "06_mixed_curves_314159_geometry/work/native_1/solver.log": {
+    "bytes": 76,
+    "sha256": "45053f0ba352ed0260d8215193fb7c7a508ba8ef3a9c8957e799128113dbeca8"
+  },
+  "06_mixed_curves_314159_geometry/work/native_2/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "06_mixed_curves_314159_geometry/work/native_2/command.json": {
+    "bytes": 513,
+    "sha256": "0704d38251da6fa9b54463b7163a3e57c436be9dd2da97d1611dc8950074adea"
+  },
+  "06_mixed_curves_314159_geometry/work/native_2/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "06_mixed_curves_314159_geometry/work/native_2/native_stats.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "06_mixed_curves_314159_geometry/work/native_2/solver.log": {
+    "bytes": 76,
+    "sha256": "45053f0ba352ed0260d8215193fb7c7a508ba8ef3a9c8957e799128113dbeca8"
+  },
+  "06_mixed_curves_314159_geometry/work/native_3/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "06_mixed_curves_314159_geometry/work/native_3/command.json": {
+    "bytes": 513,
+    "sha256": "0f24f54836ea5fbd1cc78386b036606b47319b44bc0a5a2aced85aab64cca3e0"
+  },
+  "06_mixed_curves_314159_geometry/work/native_3/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "06_mixed_curves_314159_geometry/work/native_3/native_stats.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "06_mixed_curves_314159_geometry/work/native_3/solver.log": {
+    "bytes": 76,
+    "sha256": "45053f0ba352ed0260d8215193fb7c7a508ba8ef3a9c8957e799128113dbeca8"
+  },
+  "06_mixed_curves_314159_geometry/work/native_4/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "06_mixed_curves_314159_geometry/work/native_4/command.json": {
+    "bytes": 513,
+    "sha256": "59e8f2dfc470fff2b81c59ab00c4abe3189934852b1aad0de124c16a2fba83c4"
+  },
+  "06_mixed_curves_314159_geometry/work/native_4/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "06_mixed_curves_314159_geometry/work/native_4/native_stats.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "06_mixed_curves_314159_geometry/work/native_4/solver.log": {
+    "bytes": 76,
+    "sha256": "45053f0ba352ed0260d8215193fb7c7a508ba8ef3a9c8957e799128113dbeca8"
+  },
+  "06_mixed_curves_314159_geometry/work/native_5/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "06_mixed_curves_314159_geometry/work/native_5/command.json": {
+    "bytes": 513,
+    "sha256": "c97168b255f1922bbb050eb0736c50e1298536a87b35e1dbe4cb3f64d60bb87b"
+  },
+  "06_mixed_curves_314159_geometry/work/native_5/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "06_mixed_curves_314159_geometry/work/native_5/native_stats.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "06_mixed_curves_314159_geometry/work/native_5/solver.log": {
+    "bytes": 76,
+    "sha256": "45053f0ba352ed0260d8215193fb7c7a508ba8ef3a9c8957e799128113dbeca8"
+  },
+  "07_mixed_curves_314159_current/execution.json": {
+    "bytes": 153,
+    "sha256": "859252d5d915e1b8bef745a892173348d3adbb34c68613de7060cbda863c41db"
+  },
+  "07_mixed_curves_314159_current/judge.json": {
+    "bytes": 302,
+    "sha256": "55695b78b73856c4d46c531636904308789e70af2a49380e73674f2bec6a08b8"
+  },
+  "07_mixed_curves_314159_current/output.json": {
+    "bytes": 6732,
+    "sha256": "6a7e17e5eb41a9bb9798069aca74a641087129133c89bb894f83f520b7e00c85"
+  },
+  "07_mixed_curves_314159_current/output.metrics.json": {
+    "bytes": 3273,
+    "sha256": "9e903209d413b23593fce8c47d728d721eb1177ef0c34df3d25181e110ac158e"
+  },
+  "07_mixed_curves_314159_current/process.log": {
+    "bytes": 503,
+    "sha256": "50c58537bd8d3f3de2924cbc9485180ea455fc365ababb863223af7a8876a589"
+  },
+  "07_mixed_curves_314159_current/rejudge.json": {
+    "bytes": 302,
+    "sha256": "55695b78b73856c4d46c531636904308789e70af2a49380e73674f2bec6a08b8"
+  },
+  "07_mixed_curves_314159_current/row.json": {
+    "bytes": 642,
+    "sha256": "a2b1034b317682fc5c98eac792a8e0042e5ee2b86bf214f87acb86275ab37762"
+  },
+  "07_mixed_curves_314159_current/work/native_0/certificate.json": {
+    "bytes": 76706,
+    "sha256": "39b15748bbba8a11d11a8aecc303e7afb255c7e731ddd36a51cc3cfc8a1ac275"
+  },
+  "07_mixed_curves_314159_current/work/native_0/command.json": {
+    "bytes": 468,
+    "sha256": "bf5d57660eb39d2521ae2018079d053d349ff21ec3129c37c5f3f71d49e0a971"
+  },
+  "07_mixed_curves_314159_current/work/native_0/instance.json": {
+    "bytes": 561,
+    "sha256": "fe022cc326f81d06ebb1a524efee5264935d11fa04792074e0be76954954e0ea"
+  },
+  "07_mixed_curves_314159_current/work/native_0/solver.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "07_mixed_curves_314159_current/work/native_1/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "07_mixed_curves_314159_current/work/native_1/command.json": {
+    "bytes": 468,
+    "sha256": "05c215563f5d1299d0dad3f3440d9be6ed4d53bf77a6c4f0bd7729b7566905a0"
+  },
+  "07_mixed_curves_314159_current/work/native_1/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "07_mixed_curves_314159_current/work/native_1/solver.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "07_mixed_curves_314159_current/work/native_2/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "07_mixed_curves_314159_current/work/native_2/command.json": {
+    "bytes": 468,
+    "sha256": "2d149e32ff952b6e8981971860b5de223b02582e85f6747e67cb4bf71b237e3c"
+  },
+  "07_mixed_curves_314159_current/work/native_2/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "07_mixed_curves_314159_current/work/native_2/solver.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "07_mixed_curves_314159_current/work/native_3/certificate.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "07_mixed_curves_314159_current/work/native_3/command.json": {
+    "bytes": 468,
+    "sha256": "0e43cc4ba012f7ab2a3e56da63ac0206fd7728ceebe02ebbf8c6f2de56f24f2f"
+  },
+  "07_mixed_curves_314159_current/work/native_3/instance.json": {
+    "bytes": 561,
+    "sha256": "5705c910bfec464cfbc212adfa6998ef009ee2c7a54db970f85526b080bc328f"
+  },
+  "07_mixed_curves_314159_current/work/native_3/solver.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "08_rotated_chiral_42_current/execution.json": {
+    "bytes": 153,
+    "sha256": "a1a0d3b9cb3e8c7910b00da66e1d36692d5c8758cfa06ea1997018d5a6df67b1"
+  },
+  "08_rotated_chiral_42_current/judge.json": {
+    "bytes": 297,
+    "sha256": "097b5fc0b32e39ce76a91687d520159a631cc9dd7eb8a9d4d66f4fb29a300278"
+  },
+  "08_rotated_chiral_42_current/output.json": {
+    "bytes": 210,
+    "sha256": "43f2b473f671443797579e143f9d2bbfd14b4f1701df3e56e1629f184a1c3907"
+  },
+  "08_rotated_chiral_42_current/output.metrics.json": {
+    "bytes": 1248,
+    "sha256": "d18a6771718fce185b68df84f6cbb84cfdbed5a8cd3ef148a7cba1245792758c"
+  },
+  "08_rotated_chiral_42_current/process.log": {
+    "bytes": 492,
+    "sha256": "6e3aea03e9922ec498668b33a1d4abb4454cd61265c69e06029e210b5e60fddb"
+  },
+  "08_rotated_chiral_42_current/rejudge.json": {
+    "bytes": 297,
+    "sha256": "097b5fc0b32e39ce76a91687d520159a631cc9dd7eb8a9d4d66f4fb29a300278"
+  },
+  "08_rotated_chiral_42_current/row.json": {
+    "bytes": 636,
+    "sha256": "5c28b6a08ece32b7228de4232f5242f041187027e8de6434328e2a5264820b19"
+  },
+  "08_rotated_chiral_42_current/work/native_0/certificate.json": {
+    "bytes": 3335,
+    "sha256": "d947184a89ca0854183d0fce2b794d8d14dc74c4012431c94693ac3da5ba2619"
+  },
+  "08_rotated_chiral_42_current/work/native_0/command.json": {
+    "bytes": 460,
+    "sha256": "9e1fde6da1b629fc95934189956cf602090d7f2afe3acefb1f502fd51ffc7bf7"
+  },
+  "08_rotated_chiral_42_current/work/native_0/instance.json": {
+    "bytes": 597,
+    "sha256": "4a2d829b1e10d9c49aabf6e588b062f269c2f846b02b03c02ed71173ecdb5628"
+  },
+  "08_rotated_chiral_42_current/work/native_0/solver.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "09_rotated_chiral_42_geometry/execution.json": {
+    "bytes": 153,
+    "sha256": "55f62af78189ccf0567dd0be298dfc51bb9ec8dedbb6e5e27496f22a38fb07ba"
+  },
+  "09_rotated_chiral_42_geometry/judge.json": {
+    "bytes": 297,
+    "sha256": "097b5fc0b32e39ce76a91687d520159a631cc9dd7eb8a9d4d66f4fb29a300278"
+  },
+  "09_rotated_chiral_42_geometry/output.json": {
+    "bytes": 210,
+    "sha256": "43f2b473f671443797579e143f9d2bbfd14b4f1701df3e56e1629f184a1c3907"
+  },
+  "09_rotated_chiral_42_geometry/output.metrics.json": {
+    "bytes": 1439,
+    "sha256": "d59b4cc0cf217499970c3c52334e165541d2f0af0ef8b7b8930ea06ee5753bf7"
+  },
+  "09_rotated_chiral_42_geometry/process.log": {
+    "bytes": 445,
+    "sha256": "6eafd3adab101c39551c564a80f3200982375087f8831ed03f4b798e62e22152"
+  },
+  "09_rotated_chiral_42_geometry/rejudge.json": {
+    "bytes": 297,
+    "sha256": "097b5fc0b32e39ce76a91687d520159a631cc9dd7eb8a9d4d66f4fb29a300278"
+  },
+  "09_rotated_chiral_42_geometry/row.json": {
+    "bytes": 638,
+    "sha256": "f3e328b947bf9609e4eb93bcb3533f38d95f7b60880e6bca43aed92d0df342fa"
+  },
+  "09_rotated_chiral_42_geometry/work/initial_0.json": {
+    "bytes": 12,
+    "sha256": "5631498237751c099ef3c639b1c5e6a0297cab88207f5f1ffba3c6a63e8b38bc"
+  },
+  "09_rotated_chiral_42_geometry/work/native_0/certificate.json": {
+    "bytes": 3335,
+    "sha256": "d947184a89ca0854183d0fce2b794d8d14dc74c4012431c94693ac3da5ba2619"
+  },
+  "09_rotated_chiral_42_geometry/work/native_0/command.json": {
+    "bytes": 501,
+    "sha256": "91fab66e56dfc58db026c96b8dc8f9977db90fae08d40418e247e59f4c319cee"
+  },
+  "09_rotated_chiral_42_geometry/work/native_0/instance.json": {
+    "bytes": 597,
+    "sha256": "4a2d829b1e10d9c49aabf6e588b062f269c2f846b02b03c02ed71173ecdb5628"
+  },
+  "09_rotated_chiral_42_geometry/work/native_0/native_stats.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "09_rotated_chiral_42_geometry/work/native_0/solver.log": {
+    "bytes": 73,
+    "sha256": "aa7c9fc7b919e7b666b5feffd77af5dc948b061d64e60b98e4badc16a92a1d00"
+  },
+  "10_rotated_chiral_314159_geometry/execution.json": {
+    "bytes": 154,
+    "sha256": "0deffeaf4d934ed4bca52745907a6cc8b9e3e9f42404e34b6a8db6c8d9f584e3"
+  },
+  "10_rotated_chiral_314159_geometry/judge.json": {
+    "bytes": 297,
+    "sha256": "097b5fc0b32e39ce76a91687d520159a631cc9dd7eb8a9d4d66f4fb29a300278"
+  },
+  "10_rotated_chiral_314159_geometry/output.json": {
+    "bytes": 210,
+    "sha256": "43f2b473f671443797579e143f9d2bbfd14b4f1701df3e56e1629f184a1c3907"
+  },
+  "10_rotated_chiral_314159_geometry/output.metrics.json": {
+    "bytes": 1446,
+    "sha256": "eb328e2eee9cb2922575263b567f68dd58ac35c0cf6a9c1e7a45ca711d5189d7"
+  },
+  "10_rotated_chiral_314159_geometry/process.log": {
+    "bytes": 449,
+    "sha256": "a75b42afa2c787223a32b8acde4def299f57344b2fe087491951eb1ffac191fa"
+  },
+  "10_rotated_chiral_314159_geometry/rejudge.json": {
+    "bytes": 297,
+    "sha256": "097b5fc0b32e39ce76a91687d520159a631cc9dd7eb8a9d4d66f4fb29a300278"
+  },
+  "10_rotated_chiral_314159_geometry/row.json": {
+    "bytes": 647,
+    "sha256": "c971679eb6fe9a050c36b45ae64f9d35456035590af46dd8a352cbde8c40de9f"
+  },
+  "10_rotated_chiral_314159_geometry/work/initial_0.json": {
+    "bytes": 12,
+    "sha256": "5631498237751c099ef3c639b1c5e6a0297cab88207f5f1ffba3c6a63e8b38bc"
+  },
+  "10_rotated_chiral_314159_geometry/work/native_0/certificate.json": {
+    "bytes": 3335,
+    "sha256": "d947184a89ca0854183d0fce2b794d8d14dc74c4012431c94693ac3da5ba2619"
+  },
+  "10_rotated_chiral_314159_geometry/work/native_0/command.json": {
+    "bytes": 521,
+    "sha256": "ed3144f59a74d4ba7982446deae3f29431be388c3d466cb9577b68e0131a82c3"
+  },
+  "10_rotated_chiral_314159_geometry/work/native_0/instance.json": {
+    "bytes": 597,
+    "sha256": "4a2d829b1e10d9c49aabf6e588b062f269c2f846b02b03c02ed71173ecdb5628"
+  },
+  "10_rotated_chiral_314159_geometry/work/native_0/native_stats.json": {
+    "bytes": 5,
+    "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+  },
+  "10_rotated_chiral_314159_geometry/work/native_0/solver.log": {
+    "bytes": 73,
+    "sha256": "aa7c9fc7b919e7b666b5feffd77af5dc948b061d64e60b98e4badc16a92a1d00"
+  },
+  "11_rotated_chiral_314159_current/execution.json": {
+    "bytes": 153,
+    "sha256": "f58c5841ff59da564d40c3045cbe988c966dd53f5da4db4d868d288e79781ff7"
+  },
+  "11_rotated_chiral_314159_current/judge.json": {
+    "bytes": 297,
+    "sha256": "097b5fc0b32e39ce76a91687d520159a631cc9dd7eb8a9d4d66f4fb29a300278"
+  },
+  "11_rotated_chiral_314159_current/output.json": {
+    "bytes": 210,
+    "sha256": "43f2b473f671443797579e143f9d2bbfd14b4f1701df3e56e1629f184a1c3907"
+  },
+  "11_rotated_chiral_314159_current/output.metrics.json": {
+    "bytes": 1259,
+    "sha256": "54b07bd951b48e1144e6fd3084a0df39e6d6e025fcb26e943ee48b2fa4e2babe"
+  },
+  "11_rotated_chiral_314159_current/process.log": {
+    "bytes": 498,
+    "sha256": "7271f0edad4c5e86a0ccbc67da3d943bac471a7d530306a6818b40ae00feb8dd"
+  },
+  "11_rotated_chiral_314159_current/rejudge.json": {
+    "bytes": 297,
+    "sha256": "097b5fc0b32e39ce76a91687d520159a631cc9dd7eb8a9d4d66f4fb29a300278"
+  },
+  "11_rotated_chiral_314159_current/row.json": {
+    "bytes": 645,
+    "sha256": "3dce896643b9168ae2e22bc8d9a04f07dbae6f74f339996c922cc9e4baa67533"
+  },
+  "11_rotated_chiral_314159_current/work/native_0/certificate.json": {
+    "bytes": 3335,
+    "sha256": "d947184a89ca0854183d0fce2b794d8d14dc74c4012431c94693ac3da5ba2619"
+  },
+  "11_rotated_chiral_314159_current/work/native_0/command.json": {
+    "bytes": 472,
+    "sha256": "72c318a84573beb96e45fc66a9d834558c091f189bf1fadffdca2b7fcf678d6a"
+  },
+  "11_rotated_chiral_314159_current/work/native_0/instance.json": {
+    "bytes": 597,
+    "sha256": "4a2d829b1e10d9c49aabf6e588b062f269c2f846b02b03c02ed71173ecdb5628"
+  },
+  "11_rotated_chiral_314159_current/work/native_0/solver.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "COMPLETED.json": {
+    "bytes": 34,
+    "sha256": "fd0cb3c25232c251d91dfc8d49b3b2121683e5b5fde6808798887fb34496c24a"
+  },
+  "results.csv": {
+    "bytes": 4451,
+    "sha256": "a5dad585986762dedea1efdf66a3d9bbb01c5fe4fa0882e000a02cf508a12f27"
+  },
+  "results.json": {
+    "bytes": 8725,
+    "sha256": "5c9fd18322e72f53c3ecb68fcaf508375c5352f942451423a16c6a705920a923"
+  },
+  "schedule.json": {
+    "bytes": 3542,
+    "sha256": "e7fb12b535713e87c68ccec3ef2b038cef37592c89bc27639e2c5e47aa97c173"
+  }
+}

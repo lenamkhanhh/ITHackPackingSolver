@@ -1,0 +1,28 @@
+{
+  "case_id": "demand_skew",
+  "budget": 120,
+  "method": "geometry",
+  "seed": 42,
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "accepted": true,
+  "n": 7,
+  "WA": 3557500.0,
+  "utilization": 0.6047222222222223,
+  "execution_status": "OK",
+  "wall_seconds": 110.0984257030002,
+  "judge_seconds": 0.07131623500004025,
+  "input_sha256": "2be54c52fcd6c7effed4db2101f245beacbfde9604bcbc448bfd128ebcfdbfb2",
+  "output_sha256": "875d0ad466bfd1c71c13992371ab78b2761a225996044a4b7df68a37f0f1e7c5",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "artifact_dir": "09_demand_skew_42_geometry",
+  "known_optimal_n": null,
+  "witness_n": 1,
+  "origin_version": 1,
+  "origin_shard": "stress120_shard2",
+  "origin_run": "09_demand_skew_42_geometry",
+  "origin_manifest_sha256": "050114df263012d0a54274d3ebaba41f2de469ea378a6b99884c66e955b10c43"
+}
