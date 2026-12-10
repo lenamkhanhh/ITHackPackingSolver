@@ -55,3 +55,17 @@ def test_pairs_and_seeds_stay_on_same_worker():
             assert {(t['method'],t['seed']) for t in tasks if t['case_id']==cid}=={(m,s) for m in ['current','geometry'] for s in [42,314159]}
     assert len(seen)==12
     with pytest.raises(ValueError):run.make_schedule(cases,4,4)
+
+def test_actual_solver_cli_uses_frozen_wrapper_and_independent_seal(tmp_path,monkeypatch):
+    import sys
+    root=run.ROOT
+    if not (root/'DATA_PLAN.json').exists():corpus.build_suite(root);corpus.review_suite(root)
+    corpus.write(root/'SOURCE_FREEZE.json',run.freeze())
+    monkeypatch.setattr(run,'make_schedule',lambda cases,shard,shards:[dict(case_id='gap_exact',seed=42,method=m) for m in ['current','geometry']])
+    dest=tmp_path/'native_smoke';monkeypatch.setattr(sys,'argv',['stress_run.py','--shard','0','--output',str(dest)])
+    run.main()
+    rows=json.loads((dest/'results.json').read_text());seal=json.loads((dest/'VERIFIED.json').read_text())
+    assert seal['runs']==seal['accepted']==2 and all(r['n']==1 and r['accepted'] for r in rows)
+    assert all(r['budget']==120 and r['wall_seconds']<120 for r in rows)
+    assert all((dest/r['artifact_dir']/'rejudge.json').exists() for r in rows)
+    with pytest.raises(FileExistsError):run.main()
