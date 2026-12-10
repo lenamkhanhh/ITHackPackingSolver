@@ -1,4 +1,4 @@
-# IT Hackathon 2026 · Irregular packing
+# ITHackPackingSolver
 
 Tối ưu xếp rập trên vải bằng **PackingSolver**, kèm checker độc lập, dữ liệu, nghiên cứu và toàn bộ bằng chứng benchmark. Repo private phục vụ nghiên cứu và tái lập kết quả; chưa phải gói nộp chính thức cho BTC.
 
@@ -63,8 +63,8 @@ So với controller đối chứng dùng PackingSolver native cùng đợt, bả
 Yêu cầu Windows x64, Python **3.14**, Git và PowerShell. Native binary đã benchmark có sẵn, kèm provenance/SHA.
 
 ```powershell
-git clone https://github.com/lenamkhanhh/it-hackathon-2026-packingsolver.git
-cd it-hackathon-2026-packingsolver
+git clone https://github.com/lenamkhanhh/ITHackPackingSolver.git
+cd ITHackPackingSolver
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 $psPackingPython = '.\_research\IT_Hackathon_2026_E2E_20261210\.venv\Scripts\python.exe'
 & $psPackingPython scripts\run_solver.py `

@@ -1,6 +1,6 @@
 # Phạm vi xuất bản private
 
-Repo độc lập: [lenamkhanhh/it-hackathon-2026-packingsolver](https://github.com/lenamkhanhh/it-hackathon-2026-packingsolver), default branch `codex/packingsolver-full`. Không sửa index/branch/remote monorepo demo.
+Repo độc lập: [lenamkhanhh/ITHackPackingSolver](https://github.com/lenamkhanhh/ITHackPackingSolver), default branch `codex/packingsolver-full`. Không sửa index/branch/remote monorepo demo.
 
 ## Nội dung giữ lại
 
