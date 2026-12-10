@@ -69,3 +69,19 @@ def test_real_native_partial_layout_reaches_pinned_engine(tmp_path):
     result=warm.invoke(data,9,3,123,tmp_path/'native','local',initial)
     assert result['diagnostics']['initial_items']==8-len(info['removed'])
     assert warm.native.judge(data,result['output'])['n']==9
+
+def test_reference_delegation_and_unknown_mode(tmp_path,monkeypatch):
+    seen=[]
+    def fake(data,mode,budget,seed,workdir):
+        seen.append((mode,budget,seed));return {'placements':[]},{'valid':True,'n':0}
+    monkeypatch.setattr(warm,'solve',fake)
+    for mode in ['current','warm']:d.solve(instance(),mode,60,42,tmp_path/mode)
+    assert seen==[('current',60,42),('ladder_warm',60,42)]
+    with pytest.raises(ValueError):d.solve(instance(),'bogus',20,42,tmp_path/'bad')
+
+def test_successful_repair_is_checked_by_original_controller(tmp_path,monkeypatch):
+    data=instance();out,_=warm.native.core.baseline(data)
+    def fake(*args,**kwargs):return {'output':out,'native_timeout':False}
+    monkeypatch.setattr(warm,'invoke',fake)
+    result,metrics=d.solve(data,'geometry',15,42,tmp_path)
+    assert metrics['destruction'] and warm.native.judge(data,result)['valid']
