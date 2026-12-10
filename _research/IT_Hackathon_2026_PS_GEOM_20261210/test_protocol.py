@@ -64,3 +64,39 @@ def test_kit_hash_ignores_ids_but_separates_changed_demand():
     e['pieces'][0]['quantity']=2
     dk,df=a.kit_keys(d);ek,ef=a.kit_keys(e)
     assert dk!=ek and df==ef
+
+def test_full_original_audit_selects_unchanged_disjoint_cohorts(tmp_path,monkeypatch):
+    import sys
+    monkeypatch.setattr(sys,'argv',['audit_data.py','--output',str(tmp_path)])
+    a.main()
+    report=json.loads((tmp_path/'DATA_AUDIT.json').read_text());plan=json.loads((tmp_path/'DATA_PLAN.json').read_text())
+    assert report['files']==1000 and not report['invalid'] and report['unique_raw']==1000
+    assert len(plan['cases'])==8 and len({c['family_key'] for c in plan['cases']})==8
+    assert not {c['id'] for c in plan['cases']} & set(plan['excluded_historical_ids'])
+    for case in plan['cases']:assert hashlib.sha256((tmp_path/case['path']).read_bytes()).hexdigest()==case['sha256']
+    with pytest.raises(FileExistsError):a.main()
+
+def test_pilot_complete_cli_and_rejudge_seal(tmp_path,monkeypatch):
+    import sys
+    # Real source freeze and checker qualification, then isolated toy IO.
+    frozen=pilot.freeze();pilot.verify_frozen(frozen)
+    drift=dict(frozen);drift[next(iter(drift))]='bad'
+    with pytest.raises(ValueError):pilot.verify_frozen(drift)
+    inp=tmp_path/'input.json';inp.write_text(json.dumps(instance()))
+    cases=[dict(id='toy',phase='development',path='input.json',sha256=hashlib.sha256(inp.read_bytes()).hexdigest())]
+    (tmp_path/'DATA_PLAN.json').write_text(json.dumps({'cases':cases}))
+    (tmp_path/'SOURCE_FREEZE.json').write_text(json.dumps(frozen))
+    output,_=destroy.warm.native.core.baseline(instance())
+    def fake(command,budget,cpus,logfile):
+        Path(command[command.index('--output')+1]).write_text(json.dumps(output));Path(logfile).write_text('fixture')
+        return {'status':'OK','wall_seconds':.01,'returncode':0,'effective_affinity':cpus}
+    monkeypatch.setattr(pilot,'ROOT',tmp_path);monkeypatch.setattr(pilot,'run_process',fake)
+    dest=tmp_path/'results';monkeypatch.setattr(sys,'argv',['pilot.py','--budget','20','--shard','0','--output',str(dest)])
+    pilot.main()
+    seal=json.loads((dest/'VERIFIED.json').read_text());rows=json.loads((dest/'results.json').read_text())
+    assert seal['runs']==4 and seal['accepted']==4 and all(r['accepted'] for r in rows)
+    assert seal['manifest_sha256']==hashlib.sha256((dest/'artifact_manifest.json').read_bytes()).hexdigest()
+    manifest=json.loads((dest/'artifact_manifest.json').read_text())
+    assert set(manifest)|{'artifact_manifest.json','VERIFIED.json'}=={p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file()}
+    for name,want in manifest.items():assert hashlib.sha256((dest/name).read_bytes()).hexdigest()==want['sha256']
+    with pytest.raises(FileExistsError):pilot.main()
