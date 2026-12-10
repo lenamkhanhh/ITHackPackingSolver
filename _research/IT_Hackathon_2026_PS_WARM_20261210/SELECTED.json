@@ -1,0 +1,28 @@
+{
+  "baseline": "continuous_prior",
+  "methods": [
+    "current",
+    "continuous_prior",
+    "ladder_cold",
+    "ladder_warm"
+  ],
+  "development_ranks": [
+    [
+      28143266.377743,
+      110.25545764691664,
+      "continuous_prior"
+    ],
+    [
+      42070734.2729235,
+      109.86888225683337,
+      "continuous_upper"
+    ]
+  ],
+  "plan_sha256": "d91cf68f2b17b03522be52f6d14a551322aeaa85167586bef3c25e9f2d75196c",
+  "development_hashes": {
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/development/shard_0/results.json": "783e1a9b2bbce9a2488ff5481b7c1ce579959e89a7d742482e4fde9dc77ba481",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/development/shard_2/results.json": "55d89ef0c4213d33d543ac4ecb4ef9d4f51735b220c13143b93ce77b91078fbb",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/development/shard_3/results.json": "76d402b55e1b14203f0a145364fb92ed3d80abff190512c71faeb6263bd27ab9",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/development/shard_1/results.json": "2c211cc90924fec24dcddbc3dff5c86326d404a2c7057c1fd04306515b2b4ccc"
+  }
+}

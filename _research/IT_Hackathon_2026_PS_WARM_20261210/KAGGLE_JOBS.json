@@ -44,7 +44,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "DEVELOPMENT_RUNNING",
+      "state": "MAIN_RUNNING",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -60,7 +60,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "DEVELOPMENT_RUNNING",
+      "state": "MAIN_RUNNING",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -76,7 +76,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "DEVELOPMENT_RUNNING",
+      "state": "MAIN_RUNNING",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -92,7 +92,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "DEVELOPMENT_RUNNING",
+      "state": "MAIN_RUNNING",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -108,7 +108,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "MAIN_STANDBY",
+      "state": "MAIN_RUNNING",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -124,7 +124,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "MAIN_STANDBY",
+      "state": "MAIN_RUNNING",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -140,7 +140,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "MAIN_STANDBY",
+      "state": "MAIN_RUNNING",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -156,7 +156,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "MAIN_STANDBY",
+      "state": "MAIN_RUNNING",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     }
@@ -370,7 +370,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "RUNNING"
+      "state": "COMPLETE_COLLECTED_VERIFIED"
     },
     {
       "account": "acc2",
@@ -426,7 +426,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "RUNNING"
+      "state": "COMPLETE_COLLECTED_VERIFIED"
     },
     {
       "account": "acc3",
@@ -440,7 +440,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "RUNNING"
+      "state": "COMPLETE_COLLECTED_VERIFIED"
     },
     {
       "account": "acc3",
@@ -454,7 +454,151 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "RUNNING"
+      "state": "COMPLETE_COLLECTED_VERIFIED"
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "1",
+      "kernel_ref": "phattruongpo344/codex-live-worker",
+      "kernel_version": 3,
+      "session_id": "4126b5e689fb5c26026b9884",
+      "job_id": "job_1796902224_c44e7d",
+      "purpose": "paired main benchmark",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_0",
+      "state": "RUNNING",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "phase": "main",
+      "shard": 0
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "2",
+      "kernel_ref": "phattruongpo344/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "6620aec3dd331c2ed717c6d5",
+      "job_id": "job_1796902225_e72883",
+      "purpose": "paired main benchmark",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_1",
+      "state": "RUNNING",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "phase": "main",
+      "shard": 1
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "1",
+      "kernel_ref": "doduydong/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "5aa47dbbb0f5b2b20ab72b43",
+      "job_id": "job_1796902225_ce1592",
+      "purpose": "paired main benchmark",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_2",
+      "state": "RUNNING",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "phase": "main",
+      "shard": 2
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "2",
+      "kernel_ref": "doduydong/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "cf1ca3207e8be6535b2d98d3",
+      "job_id": "job_1796902225_dac706",
+      "purpose": "paired main benchmark",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_3",
+      "state": "RUNNING",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "phase": "main",
+      "shard": 3
+    },
+    {
+      "account": "acc4",
+      "owner_verified": "yayayhttps",
+      "slot": "1",
+      "kernel_ref": "yayayhttps/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "04c5b5eb0fc46969a647bd7f",
+      "job_id": "job_1796902226_30ea35",
+      "purpose": "paired main benchmark",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_4",
+      "state": "RUNNING",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "phase": "main",
+      "shard": 4
+    },
+    {
+      "account": "acc4",
+      "owner_verified": "yayayhttps",
+      "slot": "2",
+      "kernel_ref": "yayayhttps/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "adbfe7d3f0e5f9debf95e556",
+      "job_id": "job_1796902225_3e22b3",
+      "purpose": "paired main benchmark",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_5",
+      "state": "RUNNING",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "phase": "main",
+      "shard": 5
+    },
+    {
+      "account": "acc5",
+      "owner_verified": "danghiennguyen",
+      "slot": "1",
+      "kernel_ref": "danghiennguyen/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "2b29f61628a4f88663e616a1",
+      "job_id": "job_1796902226_8b5ba3",
+      "purpose": "paired main benchmark",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_6",
+      "state": "RUNNING",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "phase": "main",
+      "shard": 6
+    },
+    {
+      "account": "acc5",
+      "owner_verified": "danghiennguyen",
+      "slot": "2",
+      "kernel_ref": "danghiennguyen/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "345d5b610d2c3f4f36b513dd",
+      "job_id": "job_1796902226_da61c7",
+      "purpose": "paired main benchmark",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_7",
+      "state": "RUNNING",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "phase": "main",
+      "shard": 7
     }
   ],
   "collection_policy": "Pull immutable outputs and verify inventory/sizes/SHA256 before task-owned shutdown. Do not stop unrelated work. CPU only; local laptop does source/docs/API/file IO/hash only.",
@@ -5284,5 +5428,6 @@
         }
       ]
     }
-  }
+  },
+  "evaluation_freeze_sha256": "011e86e19c3d8d319db47b8f0362ae7b35b49cbbd8a1f4e66bab17d0bc8bcf82"
 }
