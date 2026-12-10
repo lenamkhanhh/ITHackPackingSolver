@@ -1,0 +1,6 @@
+sources/packingsolver/
+bin/
+*.tmp
+__pycache__/
+.pytest_cache/
+.coverage*
