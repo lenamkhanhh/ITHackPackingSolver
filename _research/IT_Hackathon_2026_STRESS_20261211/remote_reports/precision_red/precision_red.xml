@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.170" timestamp="2026-12-10T18:38:55.834028+00:00" hostname="ff7d09592ff1"><testcase classname="test_format_v2" name="test_precision_rejects_input_that_unchanged_checker_parser_accepts" time="0.001"><failure message="NotImplementedError: Source statement requires at most six decimal places">def test_precision_rejects_input_that_unchanged_checker_parser_accepts():
+        data=dict(L=6000,W=1500,pieces=[corpus.rect('r',100,100)])
+        data['pieces'][0]['vertices'][0][0]=.1234567
+        corpus.parse_instance(data)
+&gt;       with pytest.raises(ValueError):v2.validate_precision(data)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_format_v2.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'L': 6000, 'W': 1500, 'pieces': [{'id': 'r', 'quantity': 1, 'vertices': [[0.1234567, 0], [100, 0], [100, 100], [0, 100]]}]}
+
+    def validate_precision(data):
+&gt;       raise NotImplementedError('Source statement requires at most six decimal places')
+E       NotImplementedError: Source statement requires at most six decimal places
+
+format_v2.py:3: NotImplementedError</failure></testcase><testcase classname="test_format_v2" name="test_v2_corrects_exactly_three_inputs_and_preserves_other_bytes" time="0.017"><failure message="NotImplementedError: Correct only affected synthetic inputs and re-review">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-3/test_v2_corrects_exactly_three0')
+
+    def test_v2_corrects_exactly_three_inputs_and_preserves_other_bytes(tmp_path):
+&gt;       old=tmp_path/'old';new=tmp_path/'new';original=corpus.build_suite(old);plan=v2.build_v2(new)
+                                                                                    ^^^^^^^^^^^^^^^^
+
+test_format_v2.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-root/pytest-3/test_v2_corrects_exactly_three0/new')
+
+    def build_v2(root):
+&gt;       raise NotImplementedError('Correct only affected synthetic inputs and re-review')
+E       NotImplementedError: Correct only affected synthetic inputs and re-review
+
+format_v2.py:5: NotImplementedError</failure></testcase></testsuite></testsuites>
