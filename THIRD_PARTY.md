@@ -12,3 +12,9 @@ và warm_runner trong PS_WARM/bin/. Runner project gọi API local_search upstre
 cold/warm cùng thư viện. Compiler/flags và SHA nằm trong BUILD_PROVENANCE/PLAN.
 Binary Windows/checker cũ giữ nguyên. Giấy phép engine và từng dependency vẫn
 thuộc nguồn tương ứng, không coi toàn bộ bundle là một sản phẩm MIT duy nhất.
+
+Research PS_NEXT lưu docs/requirements/LICENSE của
+[alehuger/rl_nester](https://github.com/alehuger/rl_nester) tại commit
+`fe29036dfbb6b0d693fa4fb97358baad25e48a8a`; license MIT gốc được giữ trong
+sources/rl_nester/LICENSE. Đây là tài liệu đánh giá khả năng tích hợp, không
+phải một backend đã chạy của project; weights/CGAL wheel chưa xác minh.

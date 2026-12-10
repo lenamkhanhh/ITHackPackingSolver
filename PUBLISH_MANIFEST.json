@@ -14,16 +14,16 @@
       "sha256": "d6300f62748fd4d66051321832c971cbce4738faa9b23cd9ff34e7efb5e4f7df"
     },
     "README.md": {
-      "bytes": 8491,
-      "sha256": "01a0e62586142df7a3c252f1ababffd0a89220bac2a0ec24d715cdc257cb84c1"
+      "bytes": 9483,
+      "sha256": "88ca8042329ab72de946512fa8f8af78be90fd66a0966994621144a05a10971f"
     },
     "SNAPSHOT_SOURCE_MANIFEST.json": {
       "bytes": 1802041,
       "sha256": "09e5a804e3abe8e95c17e6b680b01fbe4a4b059f534412898f911fcd55768b54"
     },
     "THIRD_PARTY.md": {
-      "bytes": 1770,
-      "sha256": "e587ba84cdc0f7a6d2969a5562f87e50b54c1ea234e31c1ccf31f0f4a877d389"
+      "bytes": 2158,
+      "sha256": "d4871b6a6c0d44c63103d66878e9c5d7e2f9c28941d49ed2a3ba5a87d6e9acf4"
     },
     "_research/IT_Hackathon_2026_20261205/BAO_CAO_RESEARCH.md": {
       "bytes": 40288,
@@ -73640,10 +73640,126 @@
     "scripts/verify_snapshot.py": {
       "bytes": 2762,
       "sha256": "15d08b03202e9981c6c485359243e60ced4a1603f0e6fedf2719798d076b4dbb"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/RED_EVIDENCE.json": {
+      "bytes": 758,
+      "sha256": "821ea310a706acb1b9caa75d7a0bc10b41476ffdc94816ee5fd026718d06ab9d"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/test_screen_selector.py": {
+      "bytes": 3441,
+      "sha256": "22c3e9ed397332912874c3757be502a377bc140382515b7452f1966dbece2996"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/sources/rl_nester/LICENSE": {
+      "bytes": 1065,
+      "sha256": "52f0351a600249b8733d14a72ef720bb12dcd289cd0c1c3c47818d97bfe0f996"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/PLAN.md": {
+      "bytes": 8127,
+      "sha256": "662f0b5370230aff4cad528126089310556294a8a41244d2d6a8456787a16dd7"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/sources/rl_nester/requirements.txt": {
+      "bytes": 388,
+      "sha256": "f528147089d39eadeae56f13930ab9b0467eee3b681829b0fd0a574da43a955a"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/artifacts/screening/result/SCREENING.json": {
+      "bytes": 58046,
+      "sha256": "4c8461af3cb9342159a04bda341e4f31d2c8a6c4dd59f3e5f6b705ec0d041f3e"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/requirements-screen.txt": {
+      "bytes": 197,
+      "sha256": "65ef32830f9df41f8349a34b490b972a273debae272018e8c2e1833b55ebd961"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/sources/rl_nester/nester/ARCHITECTURE.md": {
+      "bytes": 2943,
+      "sha256": "c487739cb9f0f6e89bcf27c3bf3134d87311a9b43e6ed4f32f3b41121aa4c87f"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/artifacts/screening/test_screen_selector.py": {
+      "bytes": 3441,
+      "sha256": "22c3e9ed397332912874c3757be502a377bc140382515b7452f1966dbece2996"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/sources/rl_nester/nester/agent/AGENT.md": {
+      "bytes": 13811,
+      "sha256": "0660b7072683fc1971b366f43319b8ed45c4b80865f016b3a1ca95c6dfaf1e56"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/artifacts/screening/MANIFEST.json": {
+      "bytes": 1029,
+      "sha256": "f258d423c2987054f26a15111dff4749a8fa32afeed23d23dc577e6b072ae4cc"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/RESEARCH.md": {
+      "bytes": 9798,
+      "sha256": "f783d031a7fdd810d2e83fb6eb24e25889538838cc778f82af9d17e225b201f6"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/artifacts/screening/red.xml": {
+      "bytes": 5953,
+      "sha256": "36f60d0ceceee97f9c5a432ffdc864a9d71ed7507ce574f96433a624760c0af5"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/sources/rl_nester/PROVENANCE.json": {
+      "bytes": 248,
+      "sha256": "b1aa78762122998ad304564262e59e491ed772d8b1ae206942bdc72e010fa55f"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/JOBS.json": {
+      "bytes": 1181,
+      "sha256": "d464f20a86a9e8b153143843a9ac6624b1fbfcf6078f884fc364a99940ae1bbd"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/capacity_check.py": {
+      "bytes": 4092,
+      "sha256": "a2841908c8d6a0ec41a8c644712a2e323ffb5af4073c2e18e2a1dc9efc8fadee"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/artifacts/screening/screen_selector.py": {
+      "bytes": 9470,
+      "sha256": "b7eb06c9b313417431c907780cd6728a057649f79ccac347c3ed71ede4808582"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/artifacts/screening/data.json": {
+      "bytes": 1494274,
+      "sha256": "90c790d3c30ac31564bf1910957c4fc51ec5c88fc1e525fcbcad3112c711807e"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/sources/rl_nester/pyproject.toml": {
+      "bytes": 198,
+      "sha256": "0f4a2336f437400a86b1e6888c2965985e32ee61370c31de278a55f1992d80ab"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/artifacts/screening/green.xml": {
+      "bytes": 1171,
+      "sha256": "db3948e1da40dec79987246c2fd218d54e1f55bfe6ceb9a2338d4f2a71c1088b"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/sources/rl_nester/nester/env/ENV.md": {
+      "bytes": 4167,
+      "sha256": "e87b79f90f7f31f92a5d723b07a22abbf23c07a2311975cc4cb9212222f6ac02"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/README.md": {
+      "bytes": 4510,
+      "sha256": "c2ea1d7f7725a70ba49181cb55571d9f907cf6e077b01758a8b9fb79964aedbf"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/sources/rl_nester/README.md": {
+      "bytes": 5020,
+      "sha256": "6caf2d7dfb5dbc7a7c00ae5b55de791d9b62da83928273490a17a55c13131e5e"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/COLLECTION_VERIFIED.json": {
+      "bytes": 1495,
+      "sha256": "cfbb583c0818cd63075368437cf6de66a4583f20a6ba4213bb486d2ef35ae598"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/.gitignore": {
+      "bytes": 86,
+      "sha256": "6db74193209e1bb9bd983a534d8cac39694fc041acae667867a7799fb5a95021"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/COMMANDS.md": {
+      "bytes": 4268,
+      "sha256": "750c4e2b099c2359b7d13ce4954a3aff605def7d3f80896f27730819e88e004f"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/artifacts/screening/coverage.json": {
+      "bytes": 4665,
+      "sha256": "573377244912cdfa02fe18815b28fb8fbefafe80c16610ea6fb8abba530f75e3"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/artifacts/screening/result/SCREENING.md": {
+      "bytes": 1048,
+      "sha256": "2a92c69a599aed338495cae8f593605716b8f3c8ea0ad80d1ae75f8a1f6d33a1"
+    },
+    "_research/IT_Hackathon_2026_PS_NEXT_20261210/screen_selector.py": {
+      "bytes": 9470,
+      "sha256": "b7eb06c9b313417431c907780cd6728a057649f79ccac347c3ed71ede4808582"
     }
   },
-  "file_count": 18410,
-  "total_bytes": 6817843950,
+  "file_count": 18439,
+  "total_bytes": 6819499690,
   "source_file_count": 7253,
   "source_folders": [
     "IT_Hackathon_2026_20261205",
@@ -73659,12 +73775,19 @@
   "latest_shards_verified": 12,
   "latest_raw_files": 10878,
   "latest_raw_bytes": 3730230293,
-  "scope": "Reviewed indexed paths; original seven-stage snapshot plus verified warm-start stage and documentation.",
+  "scope": "Original seven-stage snapshot, verified warm-start benchmark, PS_NEXT research/selector replay and reader documentation.",
   "exclusions": [
     "manifest self-reference",
     "ignored caches/environments",
     "duplicate transfer bundles",
     "nested upstream checkout",
     "temporary coordination reports"
-  ]
+  ],
+  "selector_replay": {
+    "kind": "EXPLORATORY_OFFLINE_REPLAY_NOT_FRESH_BENCHMARK",
+    "inputs": 36,
+    "archived_runs": 432,
+    "tests_passed": 8,
+    "source_manifest": "_research/IT_Hackathon_2026_PS_NEXT_20261210/artifacts/screening/MANIFEST.json"
+  }
 }

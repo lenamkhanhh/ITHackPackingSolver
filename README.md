@@ -1,6 +1,6 @@
 # ITHackPackingSolver
 
-**Bộ giải xếp rập tự động để giảm vải thừa trong 120 giây.** Dùng tối ưu hình học trên PackingSolver, kết hợp điều khiển tìm kiếm và checker độc lập; không huấn luyện ML/DL/RL.
+**Bộ giải xếp rập tự động để giảm vải thừa trong 120 giây.** Solver chính dùng tối ưu hình học trên PackingSolver, điều khiển tìm kiếm và checker độc lập. ML chọn cấu hình đã có thử nghiệm offline riêng, chưa dùng làm mặc định.
 
 Đã có pipeline **JSON đầu vào → tìm bố trí → kiểm tra → JSON đầu ra**. Bản tốt nhất hiện tại là `research_search / local_feasible`; warm-start chưa thắng ổn định. Repo phục vụ team nghiên cứu và viết proposal, chưa phải gói nộp chính thức.
 
@@ -73,6 +73,18 @@ Hướng tiếp theo, **chưa có số đo chứng minh cải thiện**:
 1. Khóa tập input chưa dùng, phân tầng theo hình học/diện tích; chọn cấu hình trên development trước khi mở evaluation.
 2. Thử riêng chính sách chọn N, mật độ, restart và chia thời gian; giữ checker/data/seed/hard120 để tách tác động.
 3. Thử xen kẽ cold/warm hoặc phá một phần bố trí; chỉ nhận bản mới khi giảm WA ổn định qua nhiều seed.
+
+Đã bổ sung [research các hướng hình học/ML/RL](./_research/IT_Hackathon_2026_PS_NEXT_20261210/RESEARCH.md)
+và [kế hoạch 10 ngày](./_research/IT_Hackathon_2026_PS_NEXT_20261210/PLAN.md).
+Sàng lọc 20s → 60s → 120s, chỉ finalist bench đầy đủ; trần solver dự kiến giảm
+từ 108,8 xuống 63,13 VM-giờ (~42%), chưa phải tốc độ engine đo được tăng 42%.
+
+**Screening ML đầu tiên đã chạy trên Kaggle:** replay 432 output cũ / 36 input,
+group ba seed theo input. Oracle biết trước cách tốt nhất chỉ có dư địa giảm
+WA 1,157%; ExtraTrees cross-validation làm WA tăng TB 0,247%, bản chọn thận
+trọng hòa current. Đây chưa phải benchmark solver mới/holdout mới. Ưu tiên tạo
+operator hình học tốt hơn trước khi mở rộng model.
+[Kết quả và cách tái lập](./_research/IT_Hackathon_2026_PS_NEXT_20261210/README.md).
 
 ## 7. Chạy thử / đọc sâu
 
