@@ -44,7 +44,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
+      "state": "WORKER_STOPPED_KAGGLE_FINALIZING_OUTPUT",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -60,7 +60,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
+      "state": "COMPLETE_CLOSED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -76,7 +76,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
+      "state": "COMPLETE_CLOSED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -92,7 +92,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
+      "state": "COMPLETE_CLOSED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -108,7 +108,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
+      "state": "COMPLETE_CLOSED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -124,7 +124,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
+      "state": "COMPLETE_CLOSED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -140,7 +140,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
+      "state": "COMPLETE_CLOSED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -156,7 +156,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
+      "state": "COMPLETE_CLOSED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     }
@@ -5740,6 +5740,7 @@
     }
   },
   "evaluation_freeze_sha256": "011e86e19c3d8d319db47b8f0362ae7b35b49cbbd8a1f4e66bab17d0bc8bcf82",
-  "final_verification_sha256": "5bdc0c1e73f0cbc929af538b751751a7c577cd079c9e816cb5c5a6c7efe2c608",
-  "result": "Keep current; no new candidate passes all three-root stability checks."
+  "final_verification_sha256": "dc5b2a2079674f62f8d0e40ddf2ab41aee7aae98e2ac5211fec60d43985e5a66",
+  "result": "Keep current; no new candidate passes all three-root stability checks.",
+  "coordinator_shutdown_evidence": "remote_reports/COORDINATOR_SHUTDOWN_STATUS.json"
 }

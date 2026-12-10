@@ -1,0 +1,16 @@
+{
+  "owner_verified": "phattruongpo344",
+  "latest_version": 3,
+  "task_version": 3,
+  "task_version_status": "RUNNING",
+  "private": true,
+  "note": "Read-only check; no cancellation/deletion or resubmission.",
+  "worker_clean_exit0_confirmed": true,
+  "worker_stop_marker_confirmed": true,
+  "postprocessing_observed": [
+    "NbConvertApp Converting notebook __script__.ipynb to html",
+    "NbConvertApp Writing 671337 bytes to __results__.html"
+  ],
+  "benchmark_jobs_complete": true,
+  "all_artifacts_collected_verified": true
+}

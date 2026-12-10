@@ -31,5 +31,8 @@
   "local_compute_policy": "No local solving/tests/builds after steering; source/docs/API/file IO/hash only.",
   "summary_files_sha256_match": true,
   "frozen_source_and_binary_files_verified": 14,
-  "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5"
+  "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+  "all_eight_worker_shutdown_acknowledged": true,
+  "coordinator_clean_exit0_confirmed": true,
+  "coordinator_api_status_after_exit": "RUNNING: notebook conversion/output finalization observed"
 }
