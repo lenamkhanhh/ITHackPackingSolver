@@ -1,6 +1,6 @@
 # Phạm vi xuất bản private
 
-Repo độc lập: [lenamkhanhh/ITHackPackingSolver](https://github.com/lenamkhanhh/ITHackPackingSolver), default branch `codex/packingsolver-full`. Không sửa index/branch/remote monorepo demo.
+Repo độc lập: [lenamkhanhh/ITHackPackingSolver](https://github.com/lenamkhanhh/ITHackPackingSolver), chỉ giữ nhánh `main` và đặt làm default branch. Không sửa index/branch/remote monorepo demo.
 
 ## Nội dung giữ lại
 
@@ -28,8 +28,8 @@ git add PUBLISH_MANIFEST.json
 git write-tree
 python scripts/verify_git_tree.py --revision <tree-oid>
 git commit -m "Publish verified warm-start benchmarks and clean repository documentation"
-git push origin codex/packingsolver-full
-git --git-dir <independent-bare-clone> fetch origin codex/packingsolver-full
+git push origin main
+git --git-dir <independent-bare-clone> fetch origin main
 python scripts/verify_git_tree.py --git-dir <independent-bare-clone> --revision <pushed-commit>
 ```
 
