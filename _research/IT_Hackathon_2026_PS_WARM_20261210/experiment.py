@@ -97,9 +97,16 @@ def run(phase,shard,shards):
             block=folder/case['id']/f'seed_{seed}'
             if (block/'COMPLETED.json').exists():
                 old=json.loads((block/'rows.json').read_text())
+                if sha(block/'rows.json')!=json.loads((block/'COMPLETED.json').read_text())['rows_sha256']:
+                    raise ValueError('Resume rows drift')
                 for r in old:
                     target=block/r['method'];verdict=check_files(case['path'],target/'output.json')
-                    if sha(target/'output.json')!=r['output_sha256'] or verdict['n']!=r['n']:raise ValueError('Resume output drift')
+                    digest=sha(target/'output.json') if (target/'output.json').exists() else None
+                    execution=json.loads((target/'execution.json').read_text())
+                    instance=parse_instance(load_json_text(Path(case['path']).read_text()))
+                    scored=scored_verdict(instance,verdict,execution)
+                    if digest!=r['output_sha256'] or any(scored[k]!=r[k] for k in scored):
+                        raise ValueError('Resume output/scoring drift')
                 rows.extend(old);save_rows(folder,rows);continue
             if block.exists():
                 archived=folder/'interrupted'/f'{case["id"]}_{seed}_{time.time_ns()}'
