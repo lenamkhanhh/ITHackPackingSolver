@@ -1,0 +1,77 @@
+{
+  "selected_profile": "local_feasible",
+  "ranking": [
+    {
+      "profile": "local_feasible",
+      "accepted": 4,
+      "full_targets": 0,
+      "sum_WA": 36000000.0,
+      "mean_seconds": 24.81591712499994
+    },
+    {
+      "profile": "auto_open",
+      "accepted": 4,
+      "full_targets": 0,
+      "sum_WA": 36000000.0,
+      "mean_seconds": 24.851179375000356
+    },
+    {
+      "profile": "auto_feasible",
+      "accepted": 4,
+      "full_targets": 0,
+      "sum_WA": 36000000.0,
+      "mean_seconds": 24.962605100000474
+    },
+    {
+      "profile": "spaces_feasible",
+      "accepted": 4,
+      "full_targets": 0,
+      "sum_WA": 36000000.0,
+      "mean_seconds": 24.996699174999776
+    },
+    {
+      "profile": "tree_open",
+      "accepted": 4,
+      "full_targets": 0,
+      "sum_WA": 36000000.0,
+      "mean_seconds": 25.089945749999515
+    },
+    {
+      "profile": "tree_open_fine",
+      "accepted": 4,
+      "full_targets": 0,
+      "sum_WA": 36000000.0,
+      "mean_seconds": 25.185315150000406
+    },
+    {
+      "profile": "periodic_feasible",
+      "accepted": 4,
+      "full_targets": 0,
+      "sum_WA": 36000000.0,
+      "mean_seconds": 25.253149599999688
+    },
+    {
+      "profile": "tree_open_exact",
+      "accepted": 4,
+      "full_targets": 0,
+      "sum_WA": 36000000.0,
+      "mean_seconds": 26.78891399999975
+    },
+    {
+      "profile": "tree_feasible_fine",
+      "accepted": 4,
+      "full_targets": 0,
+      "sum_WA": 36000000.0,
+      "mean_seconds": 27.024747775000378
+    }
+  ],
+  "elapsed_seconds": 230.9162643999989,
+  "results_sha256": "0e153257f5c08ff52450a6407851b883b52ea0a90900a07ed7b60255c8149d8a",
+  "hashes": {
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\native.py": "09f70453c1394adb5b5cbb2bfc0fb0dc1acb5cef4c74e5ab0a6cf36691985fdc",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\native_worker.py": "ecc0b54277c5b52d0dea3a6dc9402c867643484397f68a8932608f6b30e65425",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\screen.py": "7d94e9e9983096b432326314ed8a86a7b0952f371e678f13cad60993b48be1d6",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\dataset_plan.json": "4910caf8b707b5cc7905857b65d0597cb92ff51abdc0af7f1d28962607466b40",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_CHECKER_20261210\\checker.py": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
+  }
+}

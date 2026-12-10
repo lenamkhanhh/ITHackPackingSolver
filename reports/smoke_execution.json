@@ -1,0 +1,45 @@
+{
+  "method": "research_search",
+  "seed": 42,
+  "budget_seconds": 120,
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "input_sha256": "9bfe40352219d254ebd7754a60fb16888af6184e576b88286e29a84ff0c9446f",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "execution": {
+    "status": "OK",
+    "returncode": 0,
+    "wall_seconds": 0.5625404999991588,
+    "budget_seconds": 120,
+    "effective_affinity": [
+      0,
+      1,
+      2
+    ]
+  },
+  "accepted": true,
+  "n": 1,
+  "WA": 0.0,
+  "utilization": 1.0,
+  "command": [
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_E2E_20261210\\.venv\\Scripts\\python.exe",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\solver.py",
+    "--mode",
+    "research_search",
+    "--profile",
+    "local_feasible",
+    "--input",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\runs\\smoke_input.json",
+    "--output",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\runs\\publish_smoke\\output.json",
+    "--budget",
+    "120",
+    "--seed",
+    "42",
+    "--workers",
+    "3"
+  ]
+}

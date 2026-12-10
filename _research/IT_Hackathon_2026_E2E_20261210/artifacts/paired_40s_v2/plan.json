@@ -1,0 +1,64 @@
+{
+  "selection": "kit-area quantiles 0/25/50/75/100% plus disclosed smoke case",
+  "cases": [
+    {
+      "file": "set_000376.json",
+      "types": 7,
+      "pieces_per_set": 14,
+      "area_per_set_mm2": 201517.706324,
+      "area_upper_bound_sets": 44
+    },
+    {
+      "file": "set_000181.json",
+      "types": 13,
+      "pieces_per_set": 30,
+      "area_per_set_mm2": 304035.48523299996,
+      "area_upper_bound_sets": 29
+    },
+    {
+      "file": "set_000046.json",
+      "types": 15,
+      "pieces_per_set": 34,
+      "area_per_set_mm2": 420034.3978154999,
+      "area_upper_bound_sets": 21
+    },
+    {
+      "file": "set_000336.json",
+      "types": 16,
+      "pieces_per_set": 35,
+      "area_per_set_mm2": 568966.5731265,
+      "area_upper_bound_sets": 15
+    },
+    {
+      "file": "set_000563.json",
+      "types": 11,
+      "pieces_per_set": 31,
+      "area_per_set_mm2": 1350210.0565395001,
+      "area_upper_bound_sets": 6
+    },
+    {
+      "file": "set_000000.json",
+      "types": 6,
+      "pieces_per_set": 12,
+      "area_per_set_mm2": 250928.3108685,
+      "area_upper_bound_sets": 35
+    }
+  ],
+  "backends": [
+    "sparrow",
+    "portfolio"
+  ],
+  "budget_seconds": 40,
+  "seed": 42,
+  "workers": 3,
+  "sequential": true,
+  "python": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "versions": {
+    "numpy": "2.3.5",
+    "shapely": "2.1.2",
+    "spyrrow": "0.10.0"
+  },
+  "pipeline_sha256": "28980f0989c05a027e17f54db610e0960ddc26185b9ec85bb927d37bfcd1607f"
+}

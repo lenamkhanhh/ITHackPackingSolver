@@ -1,0 +1,93 @@
+{
+  "valid": true,
+  "n": 18,
+  "WA": 3527361.2658059997,
+  "utilization": 0.608070970466,
+  "errors": [],
+  "placed_count": 540,
+  "minimum_gap_among_nearby_pairs": null,
+  "baseline_n": 18,
+  "area_upper_bound": 29,
+  "seed": 43,
+  "workers": 3,
+  "backend": "portfolio",
+  "attempts": [
+    {
+      "attempt": 0,
+      "target_n": 24,
+      "seconds": 7,
+      "seed": 43,
+      "engine": "packingsolver",
+      "worker_seconds": 7.11973289999969,
+      "status": "no_feasible_certificate",
+      "validation": {
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "errors": [],
+        "placed_count": 0,
+        "minimum_gap_among_nearby_pairs": null
+      }
+    },
+    {
+      "attempt": 1,
+      "target_n": 23,
+      "seconds": 7,
+      "seed": 44,
+      "engine": "sparrow",
+      "strip_width": 6852.150390625,
+      "worker_seconds": 7.7666248000005,
+      "spyrrow_version": "0.10.0",
+      "validation": {
+        "valid": true,
+        "n": 4,
+        "WA": 7783858.059068,
+        "utilization": 0.1351268823257778,
+        "errors": [],
+        "placed_count": 120,
+        "minimum_gap_among_nearby_pairs": 1.0519792623681508
+      }
+    },
+    {
+      "attempt": 2,
+      "target_n": 22,
+      "seconds": 7,
+      "seed": 45,
+      "engine": "sparrow",
+      "strip_width": 6479.61083984375,
+      "worker_seconds": 7.94262339999932,
+      "spyrrow_version": "0.10.0",
+      "validation": {
+        "valid": true,
+        "n": 9,
+        "WA": 6263680.632903,
+        "utilization": 0.304035485233,
+        "errors": [],
+        "placed_count": 270,
+        "minimum_gap_among_nearby_pairs": 1.0512461341804367
+      }
+    },
+    {
+      "attempt": 3,
+      "target_n": 21,
+      "seconds": 6,
+      "seed": 46,
+      "engine": "sparrow",
+      "strip_width": 6236.5625,
+      "worker_seconds": 6.752814500000568,
+      "spyrrow_version": "0.10.0",
+      "validation": {
+        "valid": true,
+        "n": 15,
+        "WA": 4439467.721504999,
+        "utilization": 0.5067258087216667,
+        "errors": [],
+        "placed_count": 450,
+        "minimum_gap_among_nearby_pairs": 1.050039934364258
+      }
+    }
+  ],
+  "budget_seconds": 40.0,
+  "elapsed_seconds": 31.646262499999466
+}

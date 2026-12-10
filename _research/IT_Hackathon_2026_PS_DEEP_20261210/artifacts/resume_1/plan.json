@@ -1,0 +1,259 @@
+{
+  "status": "RESUMING",
+  "started_utc": "2026-12-10T07:34:28.873316+00:00",
+  "hashes": {
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\native.py": "09f70453c1394adb5b5cbb2bfc0fb0dc1acb5cef4c74e5ab0a6cf36691985fdc",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\solver.py": "522556e7e6ab6ec2f185742882552a71252383be6836d1b51c656ba44be59333",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\test_native.py": "119094d8b997e537895814fe266d15115f2dd41825a4276c833267b578a22e87",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\test_solver.py": "2f8fc2373397cd2280b892160866481281ad7d4ed8a4eb3affb09a02453dca4b",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\benchmark.py": "7903ee315314b642b0b9a00a8031b3b0fa258efb4b36922d6fd7233e26ba5944",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\dataset_plan.json": "4910caf8b707b5cc7905857b65d0597cb92ff51abdc0af7f1d28962607466b40",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\KNOWN_SELECTION.json": "0404fe22bb20d9a7f66a364d8fa4fbf265af9a5120dd26dd24810027e8af3c1c",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\FOLLOWUP_PLAN.json": "064ed63a72566e311174661d35e4df47ce0af4b81a6086c447bff2b9a9d52274",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_CHECKER_20261210\\checker.py": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_CHECKER_20261210\\benchmark_fair.py": "b41b7e963d1ac90f2b328487c7c4630b2cfe74735dbb97b19f25602042df96c7",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_FIT_FIX_20261210\\pipeline.py": "1fe6b0afb4d3c88597acf4235c13da89bae9cbf64521dcaf487ee24f7df5caa5",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_E2E_20261210\\external\\packingsolver\\packingsolver-windows-x64\\packingsolver_irregular.exe": "eb927e319e42c91bcbe7d92cd9c6934a28adad767c98e5622870ed52b7d827af",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\resume_main.py": "0749f5578d8f9b5ea87ce64b6cee137680174bd4ee2ed16528c69a5d0662a7ed",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\test_resume.py": "543d0041a1de59167d6895b4487f349bad445b8a8ef8eba89c35c054a6c01be0",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\artifacts\\resume_1\\before_results.json": "5b021df1f95140ec2173a6c71377e407741fc3aeeca987baee2cf90d3ba7cd34"
+  },
+  "original_plan_sha256": "ae9afdff453fcae5ebc7f49bbf061ef33ea274d091ded997186a22b086ab7a46",
+  "retained_runs": 48,
+  "superseded_unpaired_rows": [
+    {
+      "case_id": "set_000859",
+      "dataset_phase": "evaluation",
+      "prior_phase": "A",
+      "method": "reference",
+      "phase": "main",
+      "seed": 42,
+      "cpu_group": 0,
+      "accepted": true,
+      "n": 14,
+      "WA": 2071133.4225350004,
+      "utilization": 0.7698740641627777,
+      "output_valid": true,
+      "execution_status": "OK",
+      "wall_seconds": 98.01231870000083,
+      "judge_seconds": 0.14880369999991672,
+      "budget_seconds": 120,
+      "input_sha256": "092c82ff539e82d8bd9ee0022f9246bbf86f1be27118bdaa51538cd52364958a",
+      "output_sha256": "23b43116c340707bdb457cef06e12c72029c14d7b3e30e1c8c339190cdbae1c2",
+      "checker_errors": [],
+      "attempts": 4,
+      "command": [
+        "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_E2E_20261210\\.venv\\Scripts\\python.exe",
+        "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_FIT_FIX_20261210\\pipeline.py",
+        "solve",
+        "--backend",
+        "packingsolver",
+        "--input",
+        "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\inputs\\set_000859.json",
+        "--output",
+        "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\artifacts\\main\\set_000859\\reference\\output.json",
+        "--budget",
+        "120",
+        "--seed",
+        "42",
+        "--workers",
+        "3"
+      ]
+    }
+  ],
+  "pending_schedule": [
+    {
+      "case_id": "set_000859",
+      "method": "reference",
+      "group": 0,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000859",
+      "method": "research_search",
+      "group": 0,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000201",
+      "method": "research_search",
+      "group": 0,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000201",
+      "method": "reference",
+      "group": 0,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000413",
+      "method": "reference",
+      "group": 0,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000413",
+      "method": "research_search",
+      "group": 0,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000162",
+      "method": "research_search",
+      "group": 0,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000162",
+      "method": "reference",
+      "group": 0,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000266",
+      "method": "research_search",
+      "group": 1,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000266",
+      "method": "reference",
+      "group": 1,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000432",
+      "method": "reference",
+      "group": 1,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000432",
+      "method": "research_search",
+      "group": 1,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000967",
+      "method": "research_search",
+      "group": 1,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000967",
+      "method": "reference",
+      "group": 1,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000473",
+      "method": "reference",
+      "group": 1,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000473",
+      "method": "research_search",
+      "group": 1,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000451",
+      "method": "reference",
+      "group": 2,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000451",
+      "method": "research_search",
+      "group": 2,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000607",
+      "method": "research_search",
+      "group": 2,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000607",
+      "method": "reference",
+      "group": 2,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000429",
+      "method": "reference",
+      "group": 2,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000429",
+      "method": "research_search",
+      "group": 2,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000790",
+      "method": "research_search",
+      "group": 2,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000790",
+      "method": "reference",
+      "group": 2,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000567",
+      "method": "research_search",
+      "group": 3,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000567",
+      "method": "reference",
+      "group": 3,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000741",
+      "method": "reference",
+      "group": 3,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000741",
+      "method": "research_search",
+      "group": 3,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000949",
+      "method": "research_search",
+      "group": 3,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000949",
+      "method": "reference",
+      "group": 3,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000537",
+      "method": "reference",
+      "group": 3,
+      "seed": 42
+    },
+    {
+      "case_id": "set_000537",
+      "method": "research_search",
+      "group": 3,
+      "seed": 42
+    }
+  ],
+  "reason": "Retain only complete pairs. Repeat both methods for a pair interrupted by user-requested sleep, irrespective of scores; original artifacts are kept."
+}

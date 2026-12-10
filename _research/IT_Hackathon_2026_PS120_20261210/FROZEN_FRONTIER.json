@@ -1,0 +1,26 @@
+{
+  "solver_sha256": "55495701ca512e79ed0bf5b4fd7cddc60653274c650847773c4a6476e676b319",
+  "final_plan_sha256": "032dc5114843850b7f52ceea86839fa9712e40ffb3a0dcd7ca76df28e1c37fe0",
+  "development_results_sha256": "e701809c9ee7f8b08f6a19f1b1cad7d102c56706ec76f3cdf7fb26c94c64d30e",
+  "qualification": {
+    "status": "PASS",
+    "tests": 8,
+    "statement_coverage": 100.0,
+    "solver_sha256": "55495701ca512e79ed0bf5b4fd7cddc60653274c650847773c4a6476e676b319",
+    "test_sha256": "a3be018951911652b210ecd16dcf61bfd3463876ab300b6ce4423f6104431a30"
+  },
+  "hashes": {
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\solver.py": "0fcfc6ef4bf19fba795e373efd5ac69756c11634dbc9c322364c66a79a30d2f3",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\test_solver.py": "41575917194da676856d9349f95e20833aeeefbe182ea7ab962ec6aa24ebae58",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\solver_frontier.py": "55495701ca512e79ed0bf5b4fd7cddc60653274c650847773c4a6476e676b319",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\test_frontier.py": "a3be018951911652b210ecd16dcf61bfd3463876ab300b6ce4423f6104431a30",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\benchmark_final.py": "961ce6c87029b183d9812dad63057852d7cf895ff9f1b3cf6b49d99a98439c99",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\final_plan.json": "032dc5114843850b7f52ceea86839fa9712e40ffb3a0dcd7ca76df28e1c37fe0",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_FIT_FIX_20261210\\pipeline.py": "1fe6b0afb4d3c88597acf4235c13da89bae9cbf64521dcaf487ee24f7df5caa5",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_CHECKER_20261210\\checker.py": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_CHECKER_20261210\\benchmark_fair.py": "b41b7e963d1ac90f2b328487c7c4630b2cfe74735dbb97b19f25602042df96c7",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_E2E_20261210\\external\\packingsolver\\packingsolver-windows-x64\\packingsolver_irregular.exe": "eb927e319e42c91bcbe7d92cd9c6934a28adad767c98e5622870ed52b7d827af"
+  },
+  "frozen_utc": "2026-12-10T05:59:01.675580+00:00",
+  "rule": "No V2 tuning after observing fresh evaluation B; keep complete V1 negative results"
+}

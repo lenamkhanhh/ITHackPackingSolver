@@ -1,0 +1,99 @@
+{
+  "valid": true,
+  "n": 15,
+  "WA": 1908360.1542074997,
+  "utilization": 0.7879599828658334,
+  "errors": [],
+  "placed_count": 300,
+  "minimum_gap_among_nearby_pairs": 1.001118751562822,
+  "baseline_n": 12,
+  "area_upper_bound": 19,
+  "backend": "packingsolver_adaptive",
+  "seed": 42,
+  "workers": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "target_n": 13,
+      "seconds": 13,
+      "seed": 42,
+      "engine": "packingsolver",
+      "worker_seconds": 13.513275799999974,
+      "strip_width": 5438.50010411421,
+      "validation": {
+        "valid": true,
+        "n": 13,
+        "WA": 2853912.1336465003,
+        "utilization": 0.6828986518170556,
+        "errors": [],
+        "placed_count": 260,
+        "minimum_gap_among_nearby_pairs": 1.0015722357879049
+      },
+      "next_target_n": 14,
+      "incumbent_n": 13
+    },
+    {
+      "attempt": 1,
+      "target_n": 14,
+      "seconds": 22,
+      "seed": 43,
+      "engine": "packingsolver",
+      "worker_seconds": 22.734520500000144,
+      "strip_width": 5775.657912451976,
+      "validation": {
+        "valid": true,
+        "n": 14,
+        "WA": 2381136.1439269995,
+        "utilization": 0.7354293173414445,
+        "errors": [],
+        "placed_count": 280,
+        "minimum_gap_among_nearby_pairs": 1.0059705492063162
+      },
+      "next_target_n": 15,
+      "incumbent_n": 14
+    },
+    {
+      "attempt": 2,
+      "target_n": 15,
+      "seconds": 29,
+      "seed": 44,
+      "engine": "packingsolver",
+      "worker_seconds": 29.491535199998907,
+      "strip_width": 5934.329011977232,
+      "validation": {
+        "valid": true,
+        "n": 15,
+        "WA": 1908360.1542074997,
+        "utilization": 0.7879599828658334,
+        "errors": [],
+        "placed_count": 300,
+        "minimum_gap_among_nearby_pairs": 1.001118751562822
+      },
+      "next_target_n": 16,
+      "incumbent_n": 15
+    },
+    {
+      "attempt": 3,
+      "target_n": 16,
+      "seconds": 43,
+      "seed": 45,
+      "engine": "packingsolver",
+      "worker_seconds": 43.27313990000039,
+      "status": "no_feasible_certificate",
+      "strip_width": null,
+      "validation": {
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "errors": [],
+        "placed_count": 0,
+        "minimum_gap_among_nearby_pairs": null
+      },
+      "next_target_n": 16,
+      "incumbent_n": 15
+    }
+  ],
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 110.02698149999924
+}

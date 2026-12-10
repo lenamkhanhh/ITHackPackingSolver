@@ -1,0 +1,6 @@
+{
+  "recommended": "reference",
+  "entrypoint": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_FIT_FIX_20261210\\pipeline.py",
+  "entrypoint_sha256": "1fe6b0afb4d3c88597acf4235c13da89bae9cbf64521dcaf487ee24f7df5caa5",
+  "rationale": "Post-benchmark stability judgment; B-only selection rule and result remain unchanged. V1 is worse over all 36 inputs frozen before evaluation; do not promote on its small B-only gain."
+}

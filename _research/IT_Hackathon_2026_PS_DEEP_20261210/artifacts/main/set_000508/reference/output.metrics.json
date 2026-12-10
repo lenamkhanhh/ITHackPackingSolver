@@ -1,0 +1,89 @@
+{
+  "valid": true,
+  "n": 12,
+  "WA": 2254016.6779200006,
+  "utilization": 0.7495537024533333,
+  "errors": [],
+  "placed_count": 312,
+  "minimum_gap_among_nearby_pairs": 1.0007542652336212,
+  "baseline_n": 9,
+  "area_upper_bound": 16,
+  "seed": 42,
+  "workers": 3,
+  "backend": "packingsolver",
+  "attempts": [
+    {
+      "attempt": 0,
+      "target_n": 13,
+      "seconds": 24,
+      "seed": 42,
+      "engine": "packingsolver",
+      "worker_seconds": 24.301715499999773,
+      "status": "no_feasible_certificate",
+      "validation": {
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "errors": [],
+        "placed_count": 0,
+        "minimum_gap_among_nearby_pairs": null
+      }
+    },
+    {
+      "attempt": 1,
+      "target_n": 12,
+      "seconds": 24,
+      "seed": 43,
+      "engine": "packingsolver",
+      "worker_seconds": 24.27003960000002,
+      "validation": {
+        "valid": true,
+        "n": 12,
+        "WA": 2254016.6779200006,
+        "utilization": 0.7495537024533333,
+        "errors": [],
+        "placed_count": 312,
+        "minimum_gap_among_nearby_pairs": 1.0007542652336212
+      }
+    },
+    {
+      "attempt": 2,
+      "target_n": 13,
+      "seconds": 24,
+      "seed": 44,
+      "engine": "packingsolver",
+      "worker_seconds": 24.856869900000675,
+      "status": "no_feasible_certificate",
+      "validation": {
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "errors": [],
+        "placed_count": 0,
+        "minimum_gap_among_nearby_pairs": null
+      }
+    },
+    {
+      "attempt": 3,
+      "target_n": 13,
+      "seconds": 24,
+      "seed": 45,
+      "engine": "packingsolver",
+      "worker_seconds": 24.911867799999527,
+      "status": "no_feasible_certificate",
+      "validation": {
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "errors": [],
+        "placed_count": 0,
+        "minimum_gap_among_nearby_pairs": null
+      }
+    }
+  ],
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 98.65608310000061
+}

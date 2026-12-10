@@ -1,0 +1,50 @@
+{
+  "valid": true,
+  "n": 0,
+  "WA": 4.0,
+  "utilization": 0.0,
+  "errors": [],
+  "placed_count": 0,
+  "minimum_gap_among_nearby_pairs": null,
+  "baseline_n": 0,
+  "area_upper_bound": 1,
+  "seed": 42,
+  "workers": 3,
+  "backend": "sparrow",
+  "attempts": [
+    {
+      "attempt": 0,
+      "target_n": 1,
+      "seconds": 7,
+      "seed": 42,
+      "engine": "sparrow",
+      "error": "worker returncode=1"
+    },
+    {
+      "attempt": 1,
+      "target_n": 1,
+      "seconds": 10,
+      "seed": 43,
+      "engine": "sparrow",
+      "error": "worker returncode=1"
+    },
+    {
+      "attempt": 2,
+      "target_n": 1,
+      "seconds": 14,
+      "seed": 44,
+      "engine": "sparrow",
+      "error": "worker returncode=1"
+    },
+    {
+      "attempt": 3,
+      "target_n": 1,
+      "seconds": 24,
+      "seed": 45,
+      "engine": "sparrow",
+      "error": "worker returncode=1"
+    }
+  ],
+  "budget_seconds": 40.0,
+  "elapsed_seconds": 2.427171399999679
+}

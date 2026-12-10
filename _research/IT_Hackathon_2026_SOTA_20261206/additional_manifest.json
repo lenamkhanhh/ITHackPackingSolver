@@ -1,0 +1,51 @@
+[
+  {
+    "name": "santa_second",
+    "url": "https://raw.githubusercontent.com/terry-u16/santa2025/master/README.md",
+    "status": 200,
+    "bytes": 11683,
+    "sha256": "4abc7f06d3569a2f2805dfd0a72cfb5f3a224fd4d217c822f09c0d720c214003"
+  },
+  {
+    "name": "santa_cost",
+    "url": "https://raw.githubusercontent.com/jcottaar/packing/main/core/pack_cost.py",
+    "status": 200,
+    "bytes": 65477,
+    "sha256": "1b6e22bc99dbafa32327e26acef6c31475a2515f04e91801dd8b3b0ec295793d"
+  },
+  {
+    "name": "santa_dynamics",
+    "url": "https://raw.githubusercontent.com/jcottaar/packing/main/core/pack_dynamics.py",
+    "status": 200,
+    "bytes": 8826,
+    "sha256": "bd55326a3577ca89519080dac53bd23de91df26dd095ddb2f176372e38168c56"
+  },
+  {
+    "name": "santa_ga",
+    "url": "https://raw.githubusercontent.com/jcottaar/packing/main/core/pack_ga3.py",
+    "status": 200,
+    "bytes": 74610,
+    "sha256": "20d0c51ef921c65285339fbaccf2c6bfd4d967cde31f052b92f4123a597be4a3"
+  },
+  {
+    "name": "rko_paper",
+    "url": "https://optimization-online.org/wp-content/uploads/2026/07/Int-Trans-Operational-Res-2026-Roberto-Random%E2%80%90key-optimization-for-2D-irregular-packing-with-reusable-area-evaluation.pdf",
+    "status": 200,
+    "bytes": 1242090,
+    "sha256": "faa5a2009d3f7a800e814c585127922bf8f7508446c4061eb842753a9a1db208"
+  },
+  {
+    "name": "or_datasets_readme",
+    "url": "https://raw.githubusercontent.com/Oscar-Oliveira/OR-Datasets/master/README.md",
+    "status": 200,
+    "bytes": 507,
+    "sha256": "b3745aa80f165b88e6dba15acfc8cd8a8244c384717ccc01b9ea4758edc3fbb4"
+  },
+  {
+    "name": "roadef_problem",
+    "url": "https://www.roadef.org/challenge/2018/files/Challenge_ROADEF_EURO_SG_Description.pdf",
+    "status": 200,
+    "bytes": 251958,
+    "sha256": "79a6ca5cb3ea104773261a03fc1303b4f75eae94477f58be5e0aa65824d3439f"
+  }
+]

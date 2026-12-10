@@ -1,0 +1,71 @@
+{
+  "files": 1000,
+  "expected_names_complete": true,
+  "manifest_sha256": "3cfa2fae904b2d8bd06a596bd5d0c30ce7bb7dc3791cf737d15ee5a379dd6f86",
+  "total_size_bytes": 8092573,
+  "unique_file_contents": 1000,
+  "total_piece_types": 11593,
+  "total_piece_instances_across_one_set_per_file": 24974,
+  "piece_type_count_percentiles": {
+    "0": 6.0,
+    "25": 9.0,
+    "50": 12.0,
+    "75": 14.0,
+    "100": 16.0
+  },
+  "pieces_per_set_percentiles": {
+    "0": 9.0,
+    "25": 19.0,
+    "50": 25.0,
+    "75": 30.0,
+    "100": 40.0
+  },
+  "polygon_vertex_count_percentiles": {
+    "0": 4.0,
+    "25": 8.0,
+    "50": 36.0,
+    "75": 74.0,
+    "100": 96.0
+  },
+  "quantity_percentiles": {
+    "0": 1.0,
+    "25": 1.0,
+    "50": 2.0,
+    "75": 3.0,
+    "100": 4.0
+  },
+  "area_per_set_mm2_percentiles": {
+    "0": 201517.706324,
+    "25": 304237.784747125,
+    "50": 420050.40398724994,
+    "75": 569098.9954427499,
+    "100": 1350210.0565395001
+  },
+  "area_only_upper_bound_sets_percentiles": {
+    "0": 6.0,
+    "25": 15.0,
+    "50": 21.0,
+    "75": 29.0,
+    "100": 44.0
+  },
+  "polygon_hull_fill_ratio_percentiles": {
+    "0": 0.4172680279524665,
+    "25": 0.8973080903935738,
+    "50": 0.9345518316241194,
+    "75": 0.9999999999999999,
+    "100": 1.0000000000000004
+  },
+  "diameter_about_area_centroid_mm_percentiles": {
+    "0": 13.976000143102462,
+    "25": 75.0033513585847,
+    "50": 212.94798995230403,
+    "75": 396.61046863908257,
+    "100": 603.4910782773356
+  },
+  "circles": 0,
+  "clockwise_polygons": 0,
+  "nonconvex_polygons": 8332,
+  "max_decimal_digits_observed": 3,
+  "validation_errors": [],
+  "limits_of_audit": "Input validation and descriptive statistics only; no packing solver, official checker, hidden tests, or solution-quality benchmark was run."
+}

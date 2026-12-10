@@ -1,0 +1,88 @@
+{
+  "valid": true,
+  "n": 23,
+  "WA": 1855332.4139525034,
+  "utilization": 0.7938519540052774,
+  "errors": [],
+  "placed_count": 368,
+  "minimum_gap_among_nearby_pairs": 1.000922134448664,
+  "baseline_n": 18,
+  "area_upper_bound": 28,
+  "seed": 42,
+  "workers": 3,
+  "backend": "packingsolver",
+  "attempts": [
+    {
+      "attempt": 0,
+      "target_n": 23,
+      "seconds": 24,
+      "seed": 42,
+      "engine": "packingsolver",
+      "worker_seconds": 25.13358679999874,
+      "status": "no_feasible_certificate",
+      "validation": {
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "errors": [],
+        "placed_count": 0,
+        "minimum_gap_among_nearby_pairs": null
+      }
+    },
+    {
+      "attempt": 1,
+      "target_n": 22,
+      "seconds": 24,
+      "seed": 43,
+      "engine": "packingsolver",
+      "worker_seconds": 25.943415200001255,
+      "validation": {
+        "valid": true,
+        "n": 22,
+        "WA": 2165970.1350850035,
+        "utilization": 0.7593366516572219,
+        "errors": [],
+        "placed_count": 352,
+        "minimum_gap_among_nearby_pairs": 1.0025501868219635
+      }
+    },
+    {
+      "attempt": 2,
+      "target_n": 23,
+      "seconds": 24,
+      "seed": 44,
+      "engine": "packingsolver",
+      "worker_seconds": 24.959188700000595,
+      "status": "no_feasible_certificate",
+      "validation": {
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "errors": [],
+        "placed_count": 0,
+        "minimum_gap_among_nearby_pairs": null
+      }
+    },
+    {
+      "attempt": 3,
+      "target_n": 23,
+      "seconds": 24,
+      "seed": 45,
+      "engine": "packingsolver",
+      "worker_seconds": 25.25839989999986,
+      "validation": {
+        "valid": true,
+        "n": 23,
+        "WA": 1855332.4139525034,
+        "utilization": 0.7938519540052774,
+        "errors": [],
+        "placed_count": 368,
+        "minimum_gap_among_nearby_pairs": 1.000922134448664
+      }
+    }
+  ],
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 102.89948809999987
+}

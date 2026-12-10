@@ -1,0 +1,320 @@
+{
+  "selection_seed": 20261212,
+  "budget_seconds": 120,
+  "workers": 3,
+  "cpu_groups": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      4,
+      5,
+      6
+    ],
+    [
+      8,
+      9,
+      10
+    ],
+    [
+      12,
+      13,
+      14
+    ]
+  ],
+  "cases": [
+    {
+      "id": "set_000376",
+      "phase": "development",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000376.json",
+      "sha256": "5abffa28326483726956676131099e6202738beab07c9e6bef3543724dcd2462",
+      "kit_area": 201517.706324,
+      "types": 7,
+      "stratum": null,
+      "group": 0,
+      "method_order": [
+        "frontier"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000181",
+      "phase": "development",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000181.json",
+      "sha256": "213c471b9f0680dabe553805e32c90ad3dee9331936c9190124d033c90c9ddf3",
+      "kit_area": 304035.485233,
+      "types": 13,
+      "stratum": null,
+      "group": 1,
+      "method_order": [
+        "frontier"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000046",
+      "phase": "development",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000046.json",
+      "sha256": "ccf79d3da1aa7d3a3da325d8aa4b3496c0eafe3c13247ee5aaeedf7786e67b6b",
+      "kit_area": 420034.3978155,
+      "types": 15,
+      "stratum": null,
+      "group": 2,
+      "method_order": [
+        "frontier"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000563",
+      "phase": "development",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000563.json",
+      "sha256": "5e375221b48a592fe7264e8d80e797f607874ddd9c6dde7b87e52c7acc4b48e3",
+      "kit_area": 1350210.0565395001,
+      "types": 11,
+      "stratum": null,
+      "group": 3,
+      "method_order": [
+        "frontier"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000201",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000201.json",
+      "sha256": "e8eec5e02f8c93226b935900e8935b1d75741ea7715112a30f167f6118239fed",
+      "kit_area": 411453.1332660001,
+      "types": 10,
+      "stratum": 5,
+      "group": 0,
+      "method_order": [
+        "reference",
+        "adaptive",
+        "frontier"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000432",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000432.json",
+      "sha256": "18f11473a036ed58a587a5fdd0d2b19169748f1e9e0a3ffe41e41d0a16fa0ae4",
+      "kit_area": 255086.40057949998,
+      "types": 6,
+      "stratum": 1,
+      "group": 1,
+      "method_order": [
+        "adaptive",
+        "reference",
+        "frontier"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000607",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000607.json",
+      "sha256": "263c656a9d838ab423f51615d50205df493c53b4ddfc85c7a480af88ab629fc2",
+      "kit_area": 510247.550599,
+      "types": 6,
+      "stratum": 8,
+      "group": 2,
+      "method_order": [
+        "frontier",
+        "reference",
+        "adaptive"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000741",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000741.json",
+      "sha256": "b90d8dfc22e9108c983a4511383ca18ef97a9092fed1c17afaf924f9d0adaf39",
+      "kit_area": 582475.1019969999,
+      "types": 11,
+      "stratum": 9,
+      "group": 3,
+      "method_order": [
+        "frontier",
+        "adaptive",
+        "reference"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000413",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000413.json",
+      "sha256": "431ba1965e7dc4eada085c6c9a6662559c0a837e611d07bb75dc02730c6016a1",
+      "kit_area": 215735.75288999997,
+      "types": 15,
+      "stratum": 0,
+      "group": 0,
+      "method_order": [
+        "adaptive",
+        "frontier",
+        "reference"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000967",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000967.json",
+      "sha256": "448149e4dc0f3e729ff2d4a45e4582800e6b9e2c34d570e2875264b9c659562a",
+      "kit_area": 354241.90492099995,
+      "types": 12,
+      "stratum": 4,
+      "group": 1,
+      "method_order": [
+        "reference",
+        "frontier",
+        "adaptive"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000429",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000429.json",
+      "sha256": "be9f8a481521de4e48845dfb8504ef2b17d786d91fdbe6952f7781dc0b5726c0",
+      "kit_area": 283431.178686,
+      "types": 10,
+      "stratum": 2,
+      "group": 2,
+      "method_order": [
+        "reference",
+        "adaptive",
+        "frontier"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000949",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000949.json",
+      "sha256": "a9b5e72bdc15c6e5c769081b0c2f0e25380245fbef89e01776aa64c7a1094a82",
+      "kit_area": 456750.354309,
+      "types": 11,
+      "stratum": 6,
+      "group": 3,
+      "method_order": [
+        "adaptive",
+        "reference",
+        "frontier"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000162",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000162.json",
+      "sha256": "9576f1add0a436d12551a1848c4eca72b383829550ade6aa072e735e7ceaa00b",
+      "kit_area": 673679.8098510001,
+      "types": 16,
+      "stratum": 10,
+      "group": 0,
+      "method_order": [
+        "frontier",
+        "reference",
+        "adaptive"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000473",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000473.json",
+      "sha256": "40d125c5d567c7a64b507e5b6cbe1cff8c873e9efe82900d44dab1cf7bee0f96",
+      "kit_area": 310637.72113249986,
+      "types": 7,
+      "stratum": 3,
+      "group": 1,
+      "method_order": [
+        "frontier",
+        "adaptive",
+        "reference"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000790",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000790.json",
+      "sha256": "64dc4a8707d2af0cc76a8423966cfeee12302370bafd524bbdeb79ed065a15e9",
+      "kit_area": 508141.8457665,
+      "types": 10,
+      "stratum": 7,
+      "group": 2,
+      "method_order": [
+        "adaptive",
+        "frontier",
+        "reference"
+      ],
+      "seed": 42
+    },
+    {
+      "id": "set_000537",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS120_20261210\\inputs\\set_000537.json",
+      "sha256": "e584ed8ca63f816eb0c1b4176ed952c05186a8ccdf6705050f539fcf6bd6f348",
+      "kit_area": 901258.2498034999,
+      "types": 16,
+      "stratum": 11,
+      "group": 3,
+      "method_order": [
+        "reference",
+        "frontier",
+        "adaptive"
+      ],
+      "seed": 42
+    }
+  ],
+  "phases": {
+    "development": 4,
+    "evaluation": 12
+  },
+  "reason": "V2 developed after inspecting V1 evaluation; that first evaluation is diagnostic for V2, not an untouched holdout. These twelve cases exclude both prior evaluation and earlier cases.",
+  "order": "Three-way cyclic/reversed order, balanced within each CPU group across its three evaluation cases",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "excluded_inputs": [
+    "opt_one_circle.json",
+    "opt_one_square.json",
+    "opt_two_squares.json",
+    "opt_zero_oversize_circle.json",
+    "set_000000.json",
+    "set_000037.json",
+    "set_000039.json",
+    "set_000046.json",
+    "set_000070.json",
+    "set_000074.json",
+    "set_000181.json",
+    "set_000220.json",
+    "set_000265.json",
+    "set_000266.json",
+    "set_000336.json",
+    "set_000353.json",
+    "set_000376.json",
+    "set_000451.json",
+    "set_000475.json",
+    "set_000508.json",
+    "set_000517.json",
+    "set_000538.json",
+    "set_000563.json",
+    "set_000567.json",
+    "set_000679.json",
+    "set_000740.json",
+    "set_000757.json",
+    "set_000827.json",
+    "set_000852.json",
+    "set_000859.json",
+    "set_000889.json",
+    "set_000890.json",
+    "set_000935.json",
+    "set_000944.json"
+  ]
+}

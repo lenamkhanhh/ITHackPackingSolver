@@ -1,0 +1,40 @@
+{
+  "hashes": {
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\native.py": "09f70453c1394adb5b5cbb2bfc0fb0dc1acb5cef4c74e5ab0a6cf36691985fdc",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\solver.py": "522556e7e6ab6ec2f185742882552a71252383be6836d1b51c656ba44be59333",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\test_native.py": "119094d8b997e537895814fe266d15115f2dd41825a4276c833267b578a22e87",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\test_solver.py": "2f8fc2373397cd2280b892160866481281ad7d4ed8a4eb3affb09a02453dca4b",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\benchmark.py": "7903ee315314b642b0b9a00a8031b3b0fa258efb4b36922d6fd7233e26ba5944",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\dataset_plan.json": "4910caf8b707b5cc7905857b65d0597cb92ff51abdc0af7f1d28962607466b40",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\KNOWN_SELECTION.json": "0404fe22bb20d9a7f66a364d8fa4fbf265af9a5120dd26dd24810027e8af3c1c",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\FOLLOWUP_PLAN.json": "064ed63a72566e311174661d35e4df47ce0af4b81a6086c447bff2b9a9d52274",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_CHECKER_20261210\\checker.py": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_CHECKER_20261210\\benchmark_fair.py": "b41b7e963d1ac90f2b328487c7c4630b2cfe74735dbb97b19f25602042df96c7",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_FIT_FIX_20261210\\pipeline.py": "1fe6b0afb4d3c88597acf4235c13da89bae9cbf64521dcaf487ee24f7df5caa5",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_E2E_20261210\\external\\packingsolver\\packingsolver-windows-x64\\packingsolver_irregular.exe": "eb927e319e42c91bcbe7d92cd9c6934a28adad767c98e5622870ed52b7d827af",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\SELECTED_CANDIDATE.json": "cd98b2b566a7d6beed575b858e92ebe70c988eaf5903e90e59c934ad4fbb1fb3"
+  },
+  "qualification": {
+    "status": "PASS",
+    "tests": 21,
+    "native_sha256": "09f70453c1394adb5b5cbb2bfc0fb0dc1acb5cef4c74e5ab0a6cf36691985fdc",
+    "solver_sha256": "522556e7e6ab6ec2f185742882552a71252383be6836d1b51c656ba44be59333",
+    "test_hashes": {
+      "test_native.py": "119094d8b997e537895814fe266d15115f2dd41825a4276c833267b578a22e87",
+      "test_solver.py": "2f8fc2373397cd2280b892160866481281ad7d4ed8a4eb3affb09a02453dca4b"
+    },
+    "statement_coverage": {
+      "native.py": 100.0,
+      "solver.py": 96.29629629629629
+    },
+    "command": "coverage run --data-file=.coverage_qualified --source=native,solver -m pytest test_native.py test_solver.py -q --basetemp .tmp_qualified",
+    "test_cpu_affinity": [
+      3,
+      7,
+      11,
+      15
+    ]
+  },
+  "frozen_utc": "2026-12-10T06:46:18.820874+00:00",
+  "rule": "No tuning after main comparison starts; stability seed/cohort already fixed in dataset_plan.json"
+}

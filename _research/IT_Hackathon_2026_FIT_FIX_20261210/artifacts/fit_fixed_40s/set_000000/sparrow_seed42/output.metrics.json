@@ -1,0 +1,98 @@
+{
+  "valid": true,
+  "n": 27,
+  "WA": 2224935.6065505,
+  "utilization": 0.7527849326055001,
+  "errors": [],
+  "placed_count": 324,
+  "minimum_gap_among_nearby_pairs": 1.0009941814734828,
+  "baseline_n": 24,
+  "area_upper_bound": 35,
+  "seed": 42,
+  "workers": 3,
+  "backend": "sparrow",
+  "attempts": [
+    {
+      "attempt": 0,
+      "target_n": 29,
+      "seconds": 7,
+      "seed": 42,
+      "engine": "sparrow",
+      "strip_width": 6246.990234375,
+      "worker_seconds": 7.324453600000197,
+      "spyrrow_version": "0.10.0",
+      "origin": "sparrow",
+      "validation": {
+        "valid": true,
+        "n": 23,
+        "WA": 3228648.8500245,
+        "utilization": 0.6412612388861667,
+        "errors": [],
+        "placed_count": 276,
+        "minimum_gap_among_nearby_pairs": 1.0007557330694763
+      }
+    },
+    {
+      "attempt": 1,
+      "target_n": 28,
+      "seconds": 7,
+      "seed": 43,
+      "engine": "sparrow",
+      "strip_width": 6021.1689453125,
+      "worker_seconds": 7.517167099999824,
+      "spyrrow_version": "0.10.0",
+      "origin": "sparrow",
+      "validation": {
+        "valid": true,
+        "n": 25,
+        "WA": 2726792.2282875003,
+        "utilization": 0.6970230857458333,
+        "errors": [],
+        "placed_count": 300,
+        "minimum_gap_among_nearby_pairs": 1.0009805891107493
+      }
+    },
+    {
+      "attempt": 2,
+      "target_n": 27,
+      "seconds": 7,
+      "seed": 44,
+      "engine": "sparrow",
+      "strip_width": 5775.34423828125,
+      "worker_seconds": 7.348125000000437,
+      "spyrrow_version": "0.10.0",
+      "origin": "sparrow",
+      "validation": {
+        "valid": true,
+        "n": 27,
+        "WA": 2224935.6065505,
+        "utilization": 0.7527849326055001,
+        "errors": [],
+        "placed_count": 324,
+        "minimum_gap_among_nearby_pairs": 1.0009941814734828
+      }
+    },
+    {
+      "attempt": 3,
+      "target_n": 28,
+      "seconds": 6,
+      "seed": 45,
+      "engine": "sparrow",
+      "strip_width": 6116.3828125,
+      "worker_seconds": 6.285648500000207,
+      "spyrrow_version": "0.10.0",
+      "origin": "sparrow",
+      "validation": {
+        "valid": true,
+        "n": 25,
+        "WA": 2726792.2282875003,
+        "utilization": 0.6970230857458333,
+        "errors": [],
+        "placed_count": 300,
+        "minimum_gap_among_nearby_pairs": 1.0026133787056968
+      }
+    }
+  ],
+  "budget_seconds": 40.0,
+  "elapsed_seconds": 31.020638800000597
+}

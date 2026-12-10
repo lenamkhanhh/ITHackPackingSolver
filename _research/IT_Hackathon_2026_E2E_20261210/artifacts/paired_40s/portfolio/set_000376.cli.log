@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "D:\Code\Code\AIO\Code\ZaloAIC\_research\IT_Hackathon_2026_E2E_20261210\pipeline.py", line 401, in <module>
+    main()
+    ~~~~^^
+  File "D:\Code\Code\AIO\Code\ZaloAIC\_research\IT_Hackathon_2026_E2E_20261210\pipeline.py", line 394, in main
+    result, meta = solve(data, args.budget, args.backend, args.seed, args.workers, out.parent/(out.stem+"_work"))
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Code\Code\AIO\Code\ZaloAIC\_research\IT_Hackathon_2026_E2E_20261210\pipeline.py", line 337, in solve
+    payload = packing_solver(data, target, seconds, seed+attempt, folder/f"ps_{attempt}")
+  File "D:\Code\Code\AIO\Code\ZaloAIC\_research\IT_Hackathon_2026_E2E_20261210\pipeline.py", line 295, in packing_solver
+    for bin_ in cert.get("bins", []):
+                ^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'

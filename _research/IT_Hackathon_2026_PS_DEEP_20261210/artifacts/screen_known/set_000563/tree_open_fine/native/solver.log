@@ -1,0 +1,65 @@
+=================================
+          PackingSolver          
+=================================
+
+Problem type
+------------
+Irregular
+
+Instance
+--------
+Objective:                    OpenDimensionX
+Number of item types:         11
+Number of items:              155
+Number of fixed items:        0
+Number of bin types:          1
+Number of bins:               1
+Number of defects:            0
+Number of rectangular items:  0
+Number of circular items:     0
+Item-item minimum spacing:    1
+Open dim. XY aspect ratio:    -1
+Total item area:              6.75105e+06
+Smallest item area:           9677.45
+Largest item area:            71743.4
+Total item profit:            6.75105e+06
+Largest item profit:          71743.4
+Largest item copies:          20
+Total bin area:               9e+06
+Largest bin cost:             9e+06
+
+        Time           X                         Comment
+        ----           -                         -------
+      14.838     5925.46                  TS g 1 d 0 q 1
+      14.975     5917.65                  TS g 1 d 0 q 1
+
+Final statistics
+----------------
+Time (s):              24.1012
+Is proven infeasible:  0
+Primal bound:          5917.65
+Dual bound:            4500.7
+Gap:                   23.9444%
+
+Solution
+--------
+Number of items:                 155 / 155 (100%)
+Item area:                       6.75105e+06 / 6.75105e+06 (100%)
+Item profit:                     6.75105e+06 / 6.75105e+06 (100%)
+Number of bins:                  1 / 1 (100%)
+Bin area:                        9000000 / 9000000 (100%)
+Bin cost:                        9e+06
+Full waste:                      2.24895e+06
+Full waste (%):                  24.9883
+X min:                           0
+Y min:                           0
+X max:                           5917.65
+Y max:                           1500
+Density X:                       0.760556
+Density Y:                       0.750117
+ODXY area:                       8.87647e+06
+Leftover value:                  1.52598e+10
+Staircase leftover value:        133904
+Total leftover value:            1.52598e+10
+Net cost:                        8.9983e+06
+Total staircase leftover value:  133904

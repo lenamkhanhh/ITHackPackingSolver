@@ -1,0 +1,13 @@
+{
+  "observed_utc": "2026-12-10T07:35:58.024456+00:00",
+  "python": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.3.5",
+    "shapely": "2.1.2",
+    "psutil": "7.2.2"
+  },
+  "package_versions_match": true,
+  "available_ram": 4659564544,
+  "resume_unit_tests": 5
+}

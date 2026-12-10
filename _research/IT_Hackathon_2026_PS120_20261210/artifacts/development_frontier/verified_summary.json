@@ -1,0 +1,23 @@
+{
+  "integrity": "PASS",
+  "cases": 4,
+  "runs": 4,
+  "stats": {
+    "frontier": {
+      "runs": 4,
+      "accepted": 4,
+      "invalid_geometry": 0,
+      "timeouts": 0,
+      "sum_WA": 8164946.851648999,
+      "mean_utilization": 0.7731959207875279,
+      "mean_wall_seconds": 111.13907212500044,
+      "max_wall_seconds": 112.2645694999992,
+      "mean_judge_seconds": 0.355664274999981,
+      "attempts": 24,
+      "no_certificate": 10,
+      "errors": 0
+    }
+  },
+  "comparisons": {},
+  "elapsed_batch_seconds": 112.73566969999956
+}

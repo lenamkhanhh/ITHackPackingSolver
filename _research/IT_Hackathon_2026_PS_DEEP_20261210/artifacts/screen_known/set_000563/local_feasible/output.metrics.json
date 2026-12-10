@@ -1,0 +1,23 @@
+{
+  "profile": "local_feasible",
+  "target_n": 5,
+  "seed": 42,
+  "seconds_requested": 24,
+  "worker_seconds": 1.4893772000013996,
+  "native_timeout": false,
+  "status": "certificate",
+  "validation": {
+    "checker_version": "1.0.1",
+    "valid": true,
+    "n": 5,
+    "WA": 2248949.7173024993,
+    "utilization": 0.7501166980775,
+    "proposed_kits": 5,
+    "placement_count": 155,
+    "checked_pairs": 258,
+    "max_rigid_residual_mm": 3.6450773090749405e-12,
+    "epsilon_mm": 1e-06,
+    "gap_mm": 1.0,
+    "errors": []
+  }
+}

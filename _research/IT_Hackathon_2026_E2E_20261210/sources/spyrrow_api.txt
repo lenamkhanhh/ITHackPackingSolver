@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>API &#8212; spyrrow 0.10.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=82662543"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="spyrrow documentation" href="index.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  <script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="spyrrow" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/api.html" /><meta name="readthedocs-http-status" content="200" /></head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="api">
+<h1>API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h1>
+<p>Public API of <cite>spyrrow</cite>.</p>
+<section id="problem-definition">
+<h2>Problem definition<a class="headerlink" href="#problem-definition" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="spyrrow.Item">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spyrrow.</span></span><span class="sig-name descname"><span class="pre">Item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">demand</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowed_orientations</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reflection_axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spyrrow.Item" title="Link to this definition">¶</a></dt>
+<dd><p>An Item represents any closed 2D shape by its outer boundary.</p>
+<p>Spyrrow doesn’t support hole(s) inside the shape as of yet. Therefore no Item can be nested inside another.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> (<em>str</em>) – The Item identifier
+Needs to be unique across all Items of a StripPackingInstance</p></li>
+<li><p><strong>shape</strong> (<em>Sequence</em><em>[</em><em>tuple</em><em>[</em><em>float</em><em>,</em><em>float</em><em>]</em><em>]</em>) – An ordered Sequence of (x,y) defining the shape boundary. The shape is represented as a polygon formed by this list of points.
+The origin point can be included twice as the finishing point. If not, [last point, first point] is inferred to be the last straight line of the shape.</p></li>
+<li><p><strong>demand</strong> (<em>int</em>) – The quantity of identical Items to be placed inside the strip. Should be strictly positive.</p></li>
+<li><p><strong>allowed_orientations</strong> (<em>Sequence</em><em>[</em><em>float</em><em>]</em><em>|</em><em>None</em>) – Sequence of angles in degrees allowed.
+An empty Sequence is equivalent to [0.].
+A None value means that the item is free to rotate
+The algorithm is only very weakly sensible to the length of the Sequence given.</p></li>
+<li><p><strong>reflection_axis</strong> (<em>float</em><em>|</em><em>None</em>) – Angle in degrees, from the x axis, of an axis across which the Item may be mirrored. Defaults to None.
+None means that the Item is never reflected.
+When set, the solver is free to place the Item either as is or mirrored across this axis (it is not forced to mirror).
+The axis is taken modulo 180° and is expressed in the Item’s own coordinate system, before any rotation.
+The rotations allowed (see <cite>allowed_orientations</cite>) are applied after the reflection.
+For instance, with <cite>allowed_orientations=[]</cite> and <cite>reflection_axis=0.</cite>, the Item can only be mirrored across its x axis.
+Mirrored placements are reported by <cite>PlacedItem.reflected</cite>.
+Note: the sparrow version bundled (0.3.0) only samples the non-reflected orientations, so the solver currently never returns a reflected placement.
+The axis is still imported and validated by the underlying jagua-rs, and will take effect once the solver explores reflections.</p></li>
+<li><p><strong>rotation_step</strong> (<em>float</em><em>|</em><em>None</em>) – Angle in degrees of a regular rotation step. Defaults to None.
+The Item is then allowed the angles 0, step, 2*step, … below 360°.
+Must be in (0, 360] and evenly divide 360° (e.g. 90., 45., 60., 360.). 360. means no rotation.
+Can only be used with <cite>allowed_orientations=None</cite>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <cite>reflection_axis</cite> is not finite, if both <cite>allowed_orientations</cite> and <cite>rotation_step</cite> are provided, or if <cite>rotation_step</cite> is not a valid step.
+    The attributes can also be set after construction. In this case, the same checks are done by <cite>StripPackingInstance.solve</cite>.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="spyrrow.Item.to_json_str">
+<span class="sig-name descname"><span class="pre">to_json_str</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#spyrrow.Item.to_json_str" title="Link to this definition">¶</a></dt>
+<dd><p>Return a string of the JSON representation of the object</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="spyrrow.StripPackingInstance">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spyrrow.</span></span><span class="sig-name descname"><span class="pre">StripPackingInstance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strip_height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">items</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spyrrow.StripPackingInstance" title="Link to this definition">¶</a></dt>
+<dd><p>An Instance of a Strip Packing Problem.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – The name of the instance. Required by the underlying sparrow library.
+An empty string ‘’ can be used, if the user doesn’t have a use for this name.</p></li>
+<li><p><strong>strip_height</strong> (<em>float</em>) – the fixed height of the strip. The unit should be compatible with the Item</p></li>
+<li><p><strong>items</strong> – The Items which defines the instances. All Items should be defined with the same scale ( same length unit).</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="spyrrow.StripPackingInstance.solve">
+<span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">progress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_solution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spyrrow.StripPackingInstance.solve" title="Link to this definition">¶</a></dt>
+<dd><p>The method to solve the instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> (<a class="reference internal" href="#spyrrow.StripPackingConfig" title="spyrrow.StripPackingConfig"><em>StripPackingConfig</em></a>) – The configuration object to control how the instance is solved.</p></li>
+<li><p><strong>progress</strong> (<a class="reference internal" href="#spyrrow.ProgressQueue" title="spyrrow.ProgressQueue"><em>ProgressQueue</em></a><em>, </em><em>optional</em>) – If provided, progress reports are pushed to this
+queue during optimization. Use <cite>queue.drain()</cite> (and <cite>queue.drain_events()</cite> for a detailed queue)
+from another thread to monitor progress.
+Defaults to None.</p></li>
+<li><p><strong>initial_solution</strong> (<a class="reference internal" href="#spyrrow.StripPackingSolution" title="spyrrow.StripPackingSolution"><em>StripPackingSolution</em></a><em>, </em><em>optional</em>) – A solution to warm start from, instead of
+building one from scratch. Typically the result of a previous <cite>solve</cite> of the same instance.
+It must place every item exactly <cite>demand</cite> times, using the ids of this instance.
+Its width is used as the starting strip width, and the solver then tries to shrink it:
+if the solution is feasible, the returned width is not larger than its width.
+The strip height is always the one of this instance, and is not checked against the solution:
+a solution computed for another strip height or another set of items is not meaningful.
+The solution must be feasible for this instance and this config (no overlap, items inside the strip,
+<cite>min_items_separation</cite> respected), otherwise a ValueError is raised: the solver assumes a feasible start.
+A solution computed with a smaller separation or another strip height is typically not feasible.
+Ignored for an instance without items (which must then be given an empty solution).
+Defaults to None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a StripPackingSolution</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ValueError</strong> – If an advanced option of the config was set to an invalid value after its creation.</p></li>
+<li><p><strong>ValueError</strong> – If the instance can not be imported by the solver (invalid shape, separation larger than the strip height, …),
+    or if the initial solution is not valid for this instance (unknown item id, item count different from the demand, invalid width, infeasible layout, …)</p></li>
+<li><p><strong>RuntimeError</strong> – If the solver fails to build an initial solution</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spyrrow.StripPackingInstance.to_json_str">
+<span class="sig-name descname"><span class="pre">to_json_str</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#spyrrow.StripPackingInstance.to_json_str" title="Link to this definition">¶</a></dt>
+<dd><p>Return a string of the JSON representation of the object</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spyrrow.StripPackingInstance.to_sparrow_json_str">
+<span class="sig-name descname"><span class="pre">to_sparrow_json_str</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spyrrow.StripPackingInstance.to_sparrow_json_str" title="Link to this definition">¶</a></dt>
+<dd><p>Return a JSON string in the input format of the sparrow command line tool (and Sparrow Studio),
+to reproduce or debug a spyrrow run outside of Python.</p>
+<p>Without <cite>solution</cite>, the result is an instance file, to be given to <cite>sparrow -i</cite>.
+With <cite>solution</cite>, the instance and the solution are put in a single document (the format of
+the output of sparrow), which <cite>sparrow -i</cite> uses as a warm start.
+Items are identified by their index in <cite>items</cite> (the string ids are not exported).
+Only <cite>min_items_separation</cite> of the configuration is part of the instance;
+the time limits, seed, number of workers, … are options of the sparrow command line.</p>
+<p>Warning: the solution is exported as is. If <cite>config</cite> has a <cite>min_items_separation</cite> (or the instance a
+<cite>strip_height</cite>) different from the one the solution was computed with, the exported warm start is
+infeasible, and the sparrow command line handles an infeasible start poorly (it may run far past its
+time limit, or return the infeasible layout). Export a solution with the config it was solved with.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> (<a class="reference internal" href="#spyrrow.StripPackingConfig" title="spyrrow.StripPackingConfig"><em>StripPackingConfig</em></a><em>, </em><em>optional</em>) – If given, its <cite>min_items_separation</cite> is exported
+as the minimum separation of the instance. Defaults to None, meaning no separation.</p></li>
+<li><p><strong>solution</strong> (<a class="reference internal" href="#spyrrow.StripPackingSolution" title="spyrrow.StripPackingSolution"><em>StripPackingSolution</em></a><em>, </em><em>optional</em>) – A solution of this instance to export along with it.
+Defaults to None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the solution places an item which is not an item of the instance.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="spyrrow.StripPackingConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spyrrow.</span></span><span class="sig-name descname"><span class="pre">StripPackingConfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">early_termination</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quadtree_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_items_separation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total_computation_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">600</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exploration_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compression_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_workers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_evaluations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">narrow_concavity_cutoff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poly_simpl_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Ellipsis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_conseq_failed_attempts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compression_failure_decay_ratio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iter_no_imprv_limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strike_limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_container_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Ellipsis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_focussed_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Ellipsis</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spyrrow.StripPackingConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Initializes a configuration object for the strip packing algorithm.</p>
+<p>Either <cite>total_computation_time</cite>, or both <cite>exploration_time</cite> and <cite>compression_time</cite>, must be provided.
+Providing all three or only one of the latter two raises an error.
+If <cite>total_computation_time</cite> is provided, 80% of it is allocated to exploration and 20% to compression.
+If <cite>seed</cite> is not provided, a random seed will be generated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>early_termination</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to allow early termination of the algorithm. Defaults to True.</p></li>
+<li><p><strong>quadtree_depth</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – Deprecated and ignored: the collision detection engine of jagua-rs 2.0
+has no quadtree. Passing it emits a DeprecationWarning; it will be removed in a future version. Defaults to None.</p></li>
+<li><p><strong>min_items_separation</strong> (<em>Optional</em><em>[</em><em>float</em><em>]</em><em>, </em><em>optional</em>) – Minimum required distance between packed items. Defaults to None.</p></li>
+<li><p><strong>total_computation_time</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – Total time budget in seconds.
+Used if <cite>exploration_time</cite> and <cite>compression_time</cite> are not provided. Defaults to 600.</p></li>
+<li><p><strong>exploration_time</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – Time in seconds allocated to exploration. Defaults to None.</p></li>
+<li><p><strong>compression_time</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – Time in seconds allocated to compression. Defaults to None.</p></li>
+<li><p><strong>num_workers</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – Number of threads used by the collision detection engine during exploration.
+When set to None, detect the number of logical CPU cores on the execution platform. Defaults to None.</p></li>
+<li><p><strong>seed</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – Optional random seed to give reproducibility. If None, a random seed is generated. Defaults to None.</p></li>
+<li><p><strong>max_evaluations</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – Budget of evaluations (candidate placements evaluated by sparrow), split between
+exploration and compression in the same proportion as their times. Each phase stops at its budget or its time limit,
+whichever comes first. The budget is checked after each separation, so a phase can slightly exceed it.
+Unlike time, the work done for a given budget does not depend on the speed of the machine:
+with a fixed <cite>seed</cite> and a time limit large enough not to be reached, a run gives the same result on any machine
+(up to floating point differences between CPU architectures).
+When set, compression shrinks its steps after failures (as with <cite>early_termination</cite>) instead of over time.
+Must be strictly positive. Defaults to None (no budget).</p></li>
+<li><p><strong>narrow_concavity_cutoff</strong> (<em>Optional</em><em>[</em><em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em><em>]</em><em>, </em><em>optional</em>) – Shape preprocessing. Narrow concavities of the items
+are closed by a straight edge (a conservative change: the item gets slightly larger, never smaller).
+Given as (max_distance_ratio, max_area_ratio): the maximum distance between the two vertices bounding the concavity,
+as a fraction of the item’s diameter, and the maximum area of the closed sub-shape, as a fraction of the item’s area.
+Both must be finite and non-negative. None disables the closing, which is spyrrow’s historical behaviour.
+The sparrow command line tool uses (0.01, 0.01). Defaults to None.</p></li>
+<li><p><strong>poly_simpl_tolerance</strong> (<em>Optional</em><em>[</em><em>float</em><em>]</em><em>, </em><em>optional</em>) – Shape preprocessing. Maximum allowed inflation of an item, as a ratio of its area,
+when its polygon is simplified. Must be finite and non-negative. None disables the simplification.
+Defaults to 0.001, sparrow’s default.</p></li>
+<li><p><strong>max_conseq_failed_attempts</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – Exploration stops after this many consecutive failed attempts to
+reach a narrower strip, and the solver moves on to compression. Must be strictly positive.
+If None, <cite>early_termination</cite> decides: 10 (sparrow’s <cite>DEFAULT_MAX_CONSEQ_FAILS_EXPL</cite>) if it is True, no limit if it is False.
+An explicit value always takes precedence over <cite>early_termination</cite>. Defaults to None.</p></li>
+<li><p><strong>compression_failure_decay_ratio</strong> (<em>Optional</em><em>[</em><em>float</em><em>]</em><em>, </em><em>optional</em>) – If set, the compression phase shrinks the strip by a step
+that decays geometrically by this ratio each time an attempt fails (sparrow’s <cite>FailureBased</cite> strategy).
+Must be strictly between 0 and 1; smaller values make compression give up sooner.
+If None, <cite>early_termination</cite> decides: ratio 0.9 (sparrow’s <cite>DEFAULT_FAIL_DECAY_RATIO_CMPR</cite>) if it is True,
+a step decaying linearly with time if it is False.
+An explicit value always takes precedence over <cite>early_termination</cite>. Defaults to None.</p></li>
+<li><p><strong>iter_no_imprv_limit</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – Separator: number of consecutive iterations without improvement
+after which a strike is counted. Must be strictly positive.
+If None, sparrow’s per-phase defaults are used (200 in exploration, 100 in compression).
+If set, the value is used for both phases. Defaults to None.</p></li>
+<li><p><strong>strike_limit</strong> (<em>Optional</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – Separator: number of strikes after which a separation attempt is abandoned.
+Must be strictly positive.
+If None, sparrow’s per-phase defaults are used (3 in exploration, 5 in compression).
+If set, the value is used for both phases. Defaults to None.</p></li>
+<li><p><strong>n_container_samples</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of placements sampled uniformly in the strip for each item move.
+Must be strictly positive. Defaults to 50, sparrow’s default.</p></li>
+<li><p><strong>n_focussed_samples</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of placements sampled around the item’s current position for each item move.
+Can be 0. Defaults to 25, sparrow’s default.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the combination of time arguments is invalid, if <cite>max_evaluations</cite> is 0, or if an advanced option has an invalid value.</p>
+</dd>
+</dl>
+<p>The advanced options are meant for power users, the defaults reproduce the historical behaviour of spyrrow exactly.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="spyrrow.StripPackingConfig.to_json_str">
+<span class="sig-name descname"><span class="pre">to_json_str</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#spyrrow.StripPackingConfig.to_json_str" title="Link to this definition">¶</a></dt>
+<dd><p>Return a string of the JSON representation of the object</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="solution">
+<h2>Solution<a class="headerlink" href="#solution" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="spyrrow.StripPackingSolution">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spyrrow.</span></span><span class="sig-name descname"><span class="pre">StripPackingSolution</span></span><a class="headerlink" href="#spyrrow.StripPackingSolution" title="Link to this definition">¶</a></dt>
+<dd><p>An object representing the solution to a given StripPackingInstance.</p>
+<p>Can not be directly instantiated. Result from StripPackingInstance.solve.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> (<em>float</em>) – the width of the strip found to contains all Items. In the same unit as input.</p></li>
+<li><p><strong>placed_items</strong> (<em>list</em><em>[</em><a class="reference internal" href="#spyrrow.PlacedItem" title="spyrrow.PlacedItem"><em>PlacedItem</em></a><em>]</em>) – a list of all PlacedItems, describing how Items are placed in the solution</p></li>
+<li><p><strong>density</strong> (<em>float</em>) – the fraction of the final strip used by items.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="spyrrow.StripPackingSolution.to_json_str">
+<span class="sig-name descname"><span class="pre">to_json_str</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#spyrrow.StripPackingSolution.to_json_str" title="Link to this definition">¶</a></dt>
+<dd><p>Return a string of the JSON representation of the object</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="spyrrow.PlacedItem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spyrrow.</span></span><span class="sig-name descname"><span class="pre">PlacedItem</span></span><a class="headerlink" href="#spyrrow.PlacedItem" title="Link to this definition">¶</a></dt>
+<dd><p>An object representing where a copy of an Item was placed inside the strip.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> (<em>str</em>) – The Item identifier referencing the items of the StripPackingInstance</p></li>
+<li><p><strong>rotation</strong> (<em>float</em>) – The rotation angle in degrees, assuming that the original Item was defined with 0° as its rotation angle.
+Use the origin (0.0,0.0) as the rotation point.</p></li>
+<li><p><strong>translation</strong> (<em>tuple</em><em>[</em><em>float</em><em>,</em><em>float</em><em>]</em>) – the translation vector in the X-Y axis. To apply after the rotation</p></li>
+<li><p><strong>reflected</strong> (<em>bool</em>) – Whether the Item is mirrored in this placement. False for Items without a <cite>reflection_axis</cite>.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The placed shape is obtained from the original Item shape by applying, in this order:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>if <cite>reflected</cite>, the mirroring (x, y) -&gt; (x, -y)</p></li>
+<li><p>the rotation by <cite>rotation</cite> degrees (counter-clockwise), around the origin (0.0,0.0)</p></li>
+<li><p>the translation by <cite>translation</cite></p></li>
+</ol>
+</div></blockquote>
+<p>Since mirroring across an axis at angle <cite>a</cite> is the mirroring (x, y) -&gt; (x, -y) followed by a rotation of <cite>2*a</cite>,
+the <cite>rotation</cite> of a reflected placement includes this <cite>2*a</cite> term (modulo 360°).</p>
+</dd></dl>
+
+</section>
+<section id="progress-monitoring">
+<h2>Progress monitoring<a class="headerlink" href="#progress-monitoring" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="spyrrow.ProgressQueue">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spyrrow.</span></span><span class="sig-name descname"><span class="pre">ProgressQueue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detailed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_events</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Ellipsis</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#spyrrow.ProgressQueue" title="Link to this definition">¶</a></dt>
+<dd><p>A thread-safe queue that collects progress reports from the solver.</p>
+<p>Create one before calling <cite>solve()</cite> and pass it as the <cite>progress</cite> argument.
+While the solver runs (in a background thread), call <cite>drain()</cite> to retrieve
+any new reports.</p>
+<p>With <cite>detailed=True</cite>, the queue additionally records fine-grained solver events
+(phase changes, separation progress, compression attempts), retrieved with <cite>drain_events()</cite>.
+These are kept apart from <cite>drain()</cite>, which is never affected by <cite>detailed</cite>.
+Separation progress events are high-frequency (one per solver iteration, typically
+hundreds to thousands per second), so the event buffer is bounded: when it holds
+<cite>max_events</cite> events, the oldest one is dropped to make room. Call <cite>drain_events()</cite>
+regularly to avoid losing events; <cite>dropped_events</cite> counts what was lost.
+The reports retrieved by <cite>drain()</cite> are not bounded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>detailed</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to also record fine-grained events. Defaults to False.</p></li>
+<li><p><strong>max_events</strong> (<em>int</em><em>, </em><em>optional</em>) – Capacity of the event buffer. Must be strictly positive.
+Only used if <cite>detailed</cite> is True. Defaults to 10000.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <cite>max_events</cite> is zero.</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">queue</span> <span class="o">=</span> <span class="n">spyrrow</span><span class="o">.</span><span class="n">ProgressQueue</span><span class="p">(</span><span class="n">detailed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># run solve in a thread, passing progress=queue</span>
+<span class="k">for</span> <span class="n">report_type</span><span class="p">,</span> <span class="n">solution</span> <span class="ow">in</span> <span class="n">queue</span><span class="o">.</span><span class="n">drain</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">report_type</span><span class="o">.</span><span class="n">phase_name</span><span class="p">()</span><span class="si">}</span><span class="s2">: width=</span><span class="si">{</span><span class="n">solution</span><span class="o">.</span><span class="n">width</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, density=</span><span class="si">{</span><span class="n">solution</span><span class="o">.</span><span class="n">density</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">queue</span><span class="o">.</span><span class="n">drain_events</span><span class="p">():</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">spyrrow</span><span class="o">.</span><span class="n">PhaseEvent</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"entered </span><span class="si">{</span><span class="n">event</span><span class="o">.</span><span class="n">phase</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="spyrrow.ProgressQueue.drain">
+<span class="sig-name descname"><span class="pre">drain</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#spyrrow.ProgressQueue.drain" title="Link to this definition">¶</a></dt>
+<dd><p>Drain all pending progress reports from the queue.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A list of (report_type, solution) tuples.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[tuple[<a class="reference internal" href="#spyrrow.ReportType" title="spyrrow.ReportType">ReportType</a>, <a class="reference internal" href="#spyrrow.StripPackingSolution" title="spyrrow.StripPackingSolution">StripPackingSolution</a>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="spyrrow.ProgressQueue.drain_events">
+<span class="sig-name descname"><span class="pre">drain_events</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#spyrrow.ProgressQueue.drain_events" title="Link to this definition">¶</a></dt>
+<dd><p>Drain all pending detailed events from the queue, oldest first.</p>
+<p>Always empty if the queue was not created with <cite>detailed=True</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[PhaseEvent | SeparationProgressEvent | SeparationResultEvent | CompressionProgressEvent]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="spyrrow.ProgressQueue.detailed">
+<span class="sig-name descname"><span class="pre">detailed</span></span><a class="headerlink" href="#spyrrow.ProgressQueue.detailed" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the queue records detailed events.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="spyrrow.ProgressQueue.dropped_events">
+<span class="sig-name descname"><span class="pre">dropped_events</span></span><a class="headerlink" href="#spyrrow.ProgressQueue.dropped_events" title="Link to this definition">¶</a></dt>
+<dd><p>Number of detailed events dropped so far because the buffer was full.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="spyrrow.ProgressQueue.max_events">
+<span class="sig-name descname"><span class="pre">max_events</span></span><a class="headerlink" href="#spyrrow.ProgressQueue.max_events" title="Link to this definition">¶</a></dt>
+<dd><p>Capacity of the detailed event buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="spyrrow.ReportType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spyrrow.</span></span><span class="sig-name descname"><span class="pre">ReportType</span></span><a class="headerlink" href="#spyrrow.ReportType" title="Link to this definition">¶</a></dt>
+<dd><p>The type of progress report emitted by the solver.</p>
+<dl class="simple">
+<dt>Variants:</dt><dd><p>ExplFeas: Feasible solution found during exploration.
+ExplInfeas: Infeasible solution during exploration.
+ExplImproving: Improving solution during exploration (not yet feasible).
+CmprFeas: Feasible solution found during compression.
+Final: The final solution.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="spyrrow.ReportType.phase_name">
+<span class="sig-name descname"><span class="pre">phase_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#spyrrow.ReportType.phase_name" title="Link to this definition">¶</a></dt>
+<dd><p>Return a human-readable phase name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>string representing the phase</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Literal[“exploring”, “compressing”, “final”]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="spyrrow.OptimizationPhase">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spyrrow.</span></span><span class="sig-name descname"><span class="pre">OptimizationPhase</span></span><a class="headerlink" href="#spyrrow.OptimizationPhase" title="Link to this definition">¶</a></dt>
+<dd><p>A phase of the optimization, as announced by a <cite>PhaseEvent</cite>.</p>
+<dl class="simple">
+<dt>Variants:</dt><dd><p>Exploration: The solver is searching for a feasible strip width.
+Compression: The solver is squeezing the best feasible solution.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Detailed progress events, returned by <code class="xref py py-meth docutils literal notranslate"><span class="pre">ProgressQueue.drain_events()</span></code> for a queue created with <code class="docutils literal notranslate"><span class="pre">detailed=True</span></code>:</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="spyrrow.PhaseEvent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spyrrow.</span></span><span class="sig-name descname"><span class="pre">PhaseEvent</span></span><a class="headerlink" href="#spyrrow.PhaseEvent" title="Link to this definition">¶</a></dt>
+<dd><p>The solver entered a new optimization phase.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>phase</strong> (<a class="reference internal" href="#spyrrow.OptimizationPhase" title="spyrrow.OptimizationPhase"><em>OptimizationPhase</em></a>) – the phase that just started.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="spyrrow.SeparationProgressEvent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spyrrow.</span></span><span class="sig-name descname"><span class="pre">SeparationProgressEvent</span></span><a class="headerlink" href="#spyrrow.SeparationProgressEvent" title="Link to this definition">¶</a></dt>
+<dd><p>Progress of one separation attempt (the solver tries to remove all overlaps at a given strip width).</p>
+<p>Emitted once for the initial layout (<cite>iteration == 0</cite>), then after each completed iteration.
+This is a high-frequency event.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>strip_width</strong> (<em>float</em>) – the strip width being separated.</p></li>
+<li><p><strong>density</strong> (<em>float</em>) – the density of the layout, as a fraction in [0, 1] (same convention as <cite>StripPackingSolution.density</cite>).</p></li>
+<li><p><strong>iteration</strong> (<em>int</em>) – the iteration counter within the separation attempt.</p></li>
+<li><p><strong>min_loss</strong> (<em>float</em>) – the lowest overlap loss found so far in this attempt; 0.0 means the layout is feasible.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="spyrrow.SeparationResultEvent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spyrrow.</span></span><span class="sig-name descname"><span class="pre">SeparationResultEvent</span></span><a class="headerlink" href="#spyrrow.SeparationResultEvent" title="Link to this definition">¶</a></dt>
+<dd><p>Outcome of a finished separation attempt.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>success</strong> (<em>bool</em>) – whether all overlaps were removed.</p></li>
+<li><p><strong>elapsed_seconds</strong> (<em>float</em>) – wall-clock duration of the attempt.</p></li>
+<li><p><strong>total_evals</strong> (<em>int</em>) – number of placement evaluations performed.</p></li>
+<li><p><strong>total_moves</strong> (<em>int</em>) – number of item moves performed.</p></li>
+<li><p><strong>iterations</strong> (<em>int</em>) – number of iterations performed.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="spyrrow.CompressionProgressEvent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">spyrrow.</span></span><span class="sig-name descname"><span class="pre">CompressionProgressEvent</span></span><a class="headerlink" href="#spyrrow.CompressionProgressEvent" title="Link to this definition">¶</a></dt>
+<dd><p>The compression phase starts a new attempt to shrink the strip.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>shrink_step</strong> (<em>float</em>) – the relative shrink of the strip width attempted (0.001 means 0.1%).</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">spyrrow</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#problem-definition">Problem definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#solution">Solution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#progress-monitoring">Progress monitoring</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="index.html" title="previous chapter">spyrrow documentation</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025-2026, Paul Durand-Lupinski.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/api.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

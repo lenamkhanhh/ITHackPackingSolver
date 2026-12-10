@@ -1,0 +1,126 @@
+{
+  "checker_version": "1.0.1",
+  "valid": true,
+  "n": 22,
+  "WA": 2311219.3248739997,
+  "utilization": 0.7431978527917779,
+  "proposed_kits": 22,
+  "placement_count": 660,
+  "checked_pairs": 1161,
+  "max_rigid_residual_mm": 2.7661201467245607e-12,
+  "epsilon_mm": 1e-06,
+  "gap_mm": 1.0,
+  "errors": [],
+  "backend": "reference_tail",
+  "profile": "local_feasible",
+  "seed": 42,
+  "workers": 3,
+  "baseline_n": 18,
+  "area_upper_bound": 29,
+  "reference_incumbent_n": 22,
+  "attempts": [
+    {
+      "attempt": 0,
+      "target_n": 24,
+      "seconds": 24,
+      "seed": 42,
+      "engine": "packingsolver",
+      "worker_seconds": 24.433328399998572,
+      "status": "no_feasible_certificate",
+      "validation": {
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "errors": [],
+        "placed_count": 0,
+        "minimum_gap_among_nearby_pairs": null
+      },
+      "stage": "reference"
+    },
+    {
+      "attempt": 1,
+      "target_n": 23,
+      "seconds": 24,
+      "seed": 43,
+      "engine": "packingsolver",
+      "worker_seconds": 24.26854220000132,
+      "status": "no_feasible_certificate",
+      "validation": {
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "errors": [],
+        "placed_count": 0,
+        "minimum_gap_among_nearby_pairs": null
+      },
+      "stage": "reference"
+    },
+    {
+      "attempt": 2,
+      "target_n": 22,
+      "seconds": 24,
+      "seed": 44,
+      "engine": "packingsolver",
+      "worker_seconds": 25.165956000000733,
+      "validation": {
+        "valid": true,
+        "n": 22,
+        "WA": 2311219.3248739997,
+        "utilization": 0.7431978527917779,
+        "errors": [],
+        "placed_count": 660,
+        "minimum_gap_among_nearby_pairs": 1.0000911646216342
+      },
+      "stage": "reference"
+    },
+    {
+      "attempt": 3,
+      "target_n": 23,
+      "seconds": 24,
+      "seed": 45,
+      "engine": "packingsolver",
+      "worker_seconds": 24.11574539999856,
+      "status": "no_feasible_certificate",
+      "validation": {
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "errors": [],
+        "placed_count": 0,
+        "minimum_gap_among_nearby_pairs": null
+      },
+      "stage": "reference"
+    },
+    {
+      "stage": "tail",
+      "target_n": 23,
+      "seed": 46,
+      "seconds": 11,
+      "profile": "local_feasible",
+      "seconds_requested": 11,
+      "worker_seconds": 11.09592479999992,
+      "native_timeout": false,
+      "status": "no_feasible_certificate",
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 22
+    }
+  ],
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 110.23669100000006
+}

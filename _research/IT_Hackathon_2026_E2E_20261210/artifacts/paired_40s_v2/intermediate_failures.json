@@ -1,0 +1,44 @@
+[
+  {
+    "case": "set_000046.metrics.json",
+    "backend": "sparrow",
+    "attempt": 3,
+    "error": "worker timeout; incumbent retained"
+  },
+  {
+    "case": "set_000181.metrics.json",
+    "backend": "sparrow",
+    "attempt": 3,
+    "error": "worker timeout; incumbent retained"
+  },
+  {
+    "case": "set_000000.metrics.json",
+    "backend": "portfolio",
+    "attempt": 3,
+    "error": "worker timeout; incumbent retained"
+  },
+  {
+    "case": "set_000046.metrics.json",
+    "backend": "portfolio",
+    "attempt": 3,
+    "error": "worker timeout; incumbent retained"
+  },
+  {
+    "case": "set_000181.metrics.json",
+    "backend": "portfolio",
+    "attempt": 3,
+    "error": "worker timeout; incumbent retained"
+  },
+  {
+    "case": "set_000336.metrics.json",
+    "backend": "portfolio",
+    "attempt": 3,
+    "error": "worker timeout; incumbent retained"
+  },
+  {
+    "case": "set_000376.metrics.json",
+    "backend": "portfolio",
+    "attempt": 3,
+    "error": "worker timeout; incumbent retained"
+  }
+]

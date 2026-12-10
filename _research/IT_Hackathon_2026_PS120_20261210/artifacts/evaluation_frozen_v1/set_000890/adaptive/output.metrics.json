@@ -1,0 +1,98 @@
+{
+  "valid": true,
+  "n": 18,
+  "WA": 2545694.4747240013,
+  "utilization": 0.7171450583639999,
+  "errors": [],
+  "placed_count": 234,
+  "minimum_gap_among_nearby_pairs": 1.0002018206094958,
+  "baseline_n": 14,
+  "area_upper_bound": 25,
+  "backend": "packingsolver_adaptive",
+  "seed": 42,
+  "workers": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "target_n": 15,
+      "seconds": 13,
+      "seed": 42,
+      "engine": "packingsolver",
+      "worker_seconds": 13.623536700000841,
+      "strip_width": 5332.6264058339275,
+      "validation": {
+        "valid": true,
+        "n": 15,
+        "WA": 3621412.0622700015,
+        "utilization": 0.5976208819699999,
+        "errors": [],
+        "placed_count": 195,
+        "minimum_gap_among_nearby_pairs": 1.0000642841391423
+      },
+      "next_target_n": 16,
+      "incumbent_n": 15
+    },
+    {
+      "attempt": 1,
+      "target_n": 16,
+      "seconds": 22,
+      "seed": 43,
+      "engine": "packingsolver",
+      "worker_seconds": 22.491349900001296,
+      "strip_width": 5482.901515698399,
+      "validation": {
+        "valid": true,
+        "n": 16,
+        "WA": 3262839.5330880014,
+        "utilization": 0.6374622741013332,
+        "errors": [],
+        "placed_count": 208,
+        "minimum_gap_among_nearby_pairs": 1.0107563879210784
+      },
+      "next_target_n": 17,
+      "incumbent_n": 16
+    },
+    {
+      "attempt": 2,
+      "target_n": 17,
+      "seconds": 29,
+      "seed": 44,
+      "engine": "packingsolver",
+      "worker_seconds": 29.400861900001473,
+      "strip_width": 5504.724912001064,
+      "validation": {
+        "valid": true,
+        "n": 17,
+        "WA": 2904267.0039060013,
+        "utilization": 0.6773036662326665,
+        "errors": [],
+        "placed_count": 221,
+        "minimum_gap_among_nearby_pairs": 1.0000446954087432
+      },
+      "next_target_n": 18,
+      "incumbent_n": 17
+    },
+    {
+      "attempt": 3,
+      "target_n": 18,
+      "seconds": 43,
+      "seed": 45,
+      "engine": "packingsolver",
+      "worker_seconds": 43.409830300000976,
+      "strip_width": 5684.439054684845,
+      "validation": {
+        "valid": true,
+        "n": 18,
+        "WA": 2545694.4747240013,
+        "utilization": 0.7171450583639999,
+        "errors": [],
+        "placed_count": 234,
+        "minimum_gap_among_nearby_pairs": 1.0002018206094958
+      },
+      "next_target_n": 19,
+      "incumbent_n": 18
+    }
+  ],
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 109.92327470000055
+}

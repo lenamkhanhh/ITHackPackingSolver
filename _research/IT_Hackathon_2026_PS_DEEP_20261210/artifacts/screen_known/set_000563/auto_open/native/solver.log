@@ -1,0 +1,108 @@
+=================================
+          PackingSolver          
+=================================
+
+Problem type
+------------
+Irregular
+
+Instance
+--------
+Objective:                    OpenDimensionX
+Number of item types:         11
+Number of items:              155
+Number of fixed items:        0
+Number of bin types:          1
+Number of bins:               1
+Number of defects:            0
+Number of rectangular items:  0
+Number of circular items:     0
+Item-item minimum spacing:    1
+Open dim. XY aspect ratio:    -1
+Total item area:              6.75105e+06
+Smallest item area:           9677.45
+Largest item area:            71743.4
+Total item profit:            6.75105e+06
+Largest item profit:          71743.4
+Largest item copies:          20
+Total bin area:               9e+06
+Largest bin cost:             9e+06
+
+        Time           X                         Comment
+        ----           -                         -------
+       2.858        6000              LS-DT SF it 0 it 0
+       3.129        5994              LS-DT SF it 1 it 0
+       3.403     5988.01              LS-DT SF it 2 it 0
+       3.687     5982.02              LS-DT SF it 3 it 0
+       3.944     5976.04              LS-DT SF it 4 it 0
+       4.255     5970.06              LS-DT SF it 5 it 0
+       4.481     5964.09              LS-DT SF it 6 it 0
+       4.757     5958.13              LS-DT SF it 7 it 0
+       4.990     5952.17              LS-DT SF it 8 it 0
+       5.299     5946.22              LS-DT SF it 9 it 0
+       5.559     5940.27             LS-DT SF it 10 it 0
+       5.841     5934.33             LS-DT SF it 11 it 0
+       6.197     5928.39             LS-DT SF it 12 it 0
+       6.653     5922.47             LS-DT SF it 13 it 0
+       8.203     5916.54             LS-DT SF it 14 it 0
+       8.605     5910.63             LS-DT SF it 15 it 0
+       9.170     5904.72             LS-DT SF it 16 it 0
+       9.572     5898.81             LS-DT SF it 17 it 0
+       9.801     5892.91             LS-DT SF it 18 it 0
+      10.116     5887.02             LS-DT SF it 19 it 0
+      10.399     5881.13             LS-DT SF it 20 it 0
+      10.698     5875.25             LS-DT SF it 21 it 0
+      10.951     5869.38             LS-DT SF it 22 it 0
+      11.272     5863.51             LS-DT SF it 23 it 0
+      11.567     5857.64             LS-DT SF it 24 it 0
+      11.797     5851.79             LS-DT SF it 25 it 0
+      12.314     5845.93             LS-DT SF it 26 it 0
+      13.023     5840.09             LS-DT SF it 27 it 0
+      13.391     5834.25             LS-DT SF it 28 it 0
+      13.947     5828.41             LS-DT SF it 29 it 0
+      14.331     5822.59             LS-DT SF it 30 it 0
+      16.083     5816.76             LS-DT SF it 31 it 0
+      16.428     5810.95             LS-DT SF it 32 it 0
+      16.703     5805.14             LS-DT SF it 33 it 0
+      17.341     5799.33             LS-DT SF it 34 it 0
+      18.161     5793.53             LS-DT SF it 35 it 0
+      18.925     5787.74             LS-DT SF it 36 it 0
+      19.249     5781.95             LS-DT SF it 37 it 0
+      19.991     5776.17             LS-DT SF it 38 it 0
+      20.224     5770.39             LS-DT SF it 39 it 0
+      21.013     5764.62             LS-DT SF it 40 it 0
+      21.285     5758.86             LS-DT SF it 41 it 0
+      21.511      5753.1             LS-DT SF it 42 it 0
+      22.917     5747.34             LS-DT SF it 43 it 0
+      23.409      5741.6             LS-DT SF it 44 it 0
+
+Final statistics
+----------------
+Time (s):              24.0589
+Is proven infeasible:  0
+Primal bound:          5741.6
+Dual bound:            4500.7
+Gap:                   21.6124%
+
+Solution
+--------
+Number of items:                 155 / 155 (100%)
+Item area:                       6.75105e+06 / 6.75105e+06 (100%)
+Item profit:                     6.75105e+06 / 6.75105e+06 (100%)
+Number of bins:                  1 / 1 (100%)
+Bin area:                        9000000 / 9000000 (100%)
+Bin cost:                        9e+06
+Full waste:                      2.24895e+06
+Full waste (%):                  24.9883
+X min:                           0
+Y min:                           0
+X max:                           5741.6
+Y max:                           1500
+Density X:                       0.783876
+Density Y:                       0.750117
+ODXY area:                       8.6124e+06
+Leftover value:                  1.50237e+11
+Staircase leftover value:        387696
+Total leftover value:            1.50237e+11
+Net cost:                        8.98331e+06
+Total staircase leftover value:  387696

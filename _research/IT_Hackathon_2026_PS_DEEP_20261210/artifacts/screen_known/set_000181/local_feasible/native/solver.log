@@ -1,0 +1,61 @@
+=================================
+          PackingSolver          
+=================================
+
+Problem type
+------------
+Irregular
+
+Instance
+--------
+Objective:                    Feasibility
+Number of item types:         13
+Number of items:              660
+Number of fixed items:        0
+Number of bin types:          1
+Number of bins:               1
+Number of defects:            0
+Number of rectangular items:  132
+Number of circular items:     0
+Item-item minimum spacing:    1
+Open dim. XY aspect ratio:    -1
+Total item area:              6.68878e+06
+Smallest item area:           186.806
+Largest item area:            29695
+Total item profit:            6.68878e+06
+Largest item profit:          29695
+Largest item copies:          88
+Total bin area:               9e+06
+Largest bin cost:             9e+06
+
+        Time        Profit   # items                         Comment
+        ----        ------   -------                         -------
+       9.440   6.68878e+06       660                      LS-DT it 0
+
+Final statistics
+----------------
+Time (s):              9.62578
+Is proven infeasible:  0
+
+Solution
+--------
+Number of items:                 660 / 660 (100%)
+Item area:                       6.68878e+06 / 6.68878e+06 (100%)
+Item profit:                     6.68878e+06 / 6.68878e+06 (100%)
+Number of bins:                  1 / 1 (100%)
+Bin area:                        9000000 / 9000000 (100%)
+Bin cost:                        9e+06
+Full waste:                      2.31122e+06
+Full waste (%):                  25.6802
+X min:                           0
+Y min:                           0
+X max:                           6000
+Y max:                           1500
+Density X:                       0.743198
+Density Y:                       0.743198
+ODXY area:                       9e+06
+Leftover value:                  0
+Staircase leftover value:        55.4632
+Total leftover value:            0
+Net cost:                        9e+06
+Total staircase leftover value:  55.4632

@@ -1,0 +1,74 @@
+{
+  "development": {
+    "phase": "development",
+    "integrity": "PASS",
+    "cases": 4,
+    "runs": 8,
+    "wins": 1,
+    "ties": 3,
+    "losses": 0,
+    "stats": {
+      "reference": {
+        "accepted": 4,
+        "sum_WA": 8786498.9557885,
+        "mean_utilization": 0.7559305845614306,
+        "mean_wall_seconds": 99.32289372500009,
+        "max_wall_seconds": 100.17719240000042,
+        "attempts": 16,
+        "full_target_successes": 4,
+        "no_certificate": 12,
+        "errors": 0
+      },
+      "adaptive": {
+        "accepted": 4,
+        "sum_WA": 8366464.557972999,
+        "mean_utilization": 0.7675982067229723,
+        "mean_wall_seconds": 111.09803692500032,
+        "max_wall_seconds": 112.32526410000082,
+        "attempts": 16,
+        "full_target_successes": 13,
+        "no_certificate": 3,
+        "errors": 0
+      }
+    },
+    "waste_reduction_percent": 4.780452372771123,
+    "elapsed_batch_seconds": 213.3040844999996
+  },
+  "evaluation": {
+    "phase": "evaluation",
+    "integrity": "PASS",
+    "cases": 24,
+    "runs": 48,
+    "wins": 1,
+    "ties": 20,
+    "losses": 3,
+    "stats": {
+      "reference": {
+        "accepted": 24,
+        "sum_WA": 49899823.265236005,
+        "mean_utilization": 0.7689822996979815,
+        "mean_wall_seconds": 99.77167662083343,
+        "max_wall_seconds": 103.02697980000084,
+        "attempts": 96,
+        "full_target_successes": 26,
+        "no_certificate": 70,
+        "errors": 0
+      },
+      "adaptive": {
+        "accepted": 24,
+        "sum_WA": 50801528.088397,
+        "mean_utilization": 0.7648077403314953,
+        "mean_wall_seconds": 111.21784081666647,
+        "max_wall_seconds": 112.71751159999985,
+        "attempts": 96,
+        "full_target_successes": 71,
+        "no_certificate": 23,
+        "errors": 1
+      }
+    },
+    "waste_reduction_percent": -1.807030093810361,
+    "elapsed_batch_seconds": 1276.0942902000006
+  },
+  "promote_adaptive": false,
+  "verdict": "Ch\u01b0a thay controller reference b\u1eb1ng adaptive: b\u1ea3n th\u1eed ch\u01b0a c\u1ea3i thi\u1ec7n t\u1ed5ng WA tr\u00ean evaluation ho\u1eb7c ch\u01b0a gi\u1eef \u0111\u1ee7 \u0111\u1ed9 h\u1ee3p l\u1ec7. Reference v\u1eabn l\u00e0 l\u1ef1a ch\u1ecdn ch\u00ednh."
+}

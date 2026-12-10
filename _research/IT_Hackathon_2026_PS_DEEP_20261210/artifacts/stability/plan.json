@@ -1,0 +1,280 @@
+{
+  "phase": "stability",
+  "cases": [
+    {
+      "id": "set_000538",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\inputs\\set_000538.json",
+      "sha256": "7cd6a073816d3a6cb54252e5e5edbbf735f1e8ed22206e3c8c242e09533f9928",
+      "kit_area": 966555.274178,
+      "types": 16,
+      "stratum": 11,
+      "group": 0,
+      "method_order": [
+        "reference",
+        "adaptive"
+      ],
+      "seed": 42,
+      "prior_phase": "A"
+    },
+    {
+      "id": "set_000037",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\inputs\\set_000037.json",
+      "sha256": "70b8d9cf65c9bc806814759c6d78a9f423f7738e5be293d6c309294803d62810",
+      "kit_area": 263185.62066049996,
+      "types": 10,
+      "stratum": 1,
+      "group": 1,
+      "method_order": [
+        "adaptive",
+        "reference"
+      ],
+      "seed": 42,
+      "prior_phase": "A"
+    },
+    {
+      "id": "set_000852",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\inputs\\set_000852.json",
+      "sha256": "e1b1f84c3f698397486cc8353f98e09b29559e6df9396c73f97a943304e7ab68",
+      "kit_area": 276356.3867065001,
+      "types": 7,
+      "stratum": 2,
+      "group": 0,
+      "method_order": [
+        "reference",
+        "adaptive"
+      ],
+      "seed": 42,
+      "prior_phase": "A"
+    },
+    {
+      "id": "set_000265",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\inputs\\set_000265.json",
+      "sha256": "10a396eda45592711a9a93edfd13df3b54aa45227650f83fa44ee2adc4e915d9",
+      "kit_area": 328722.380236,
+      "types": 14,
+      "stratum": 3,
+      "group": 1,
+      "method_order": [
+        "adaptive",
+        "reference"
+      ],
+      "seed": 42,
+      "prior_phase": "A"
+    },
+    {
+      "id": "set_000740",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\inputs\\set_000740.json",
+      "sha256": "00b1645962832c5fdd59062e39f9f5d3283579e4718bb2b33596bb513337bd28",
+      "kit_area": 281622.5318425,
+      "types": 10,
+      "stratum": 2,
+      "group": 2,
+      "method_order": [
+        "reference",
+        "adaptive"
+      ],
+      "seed": 42,
+      "prior_phase": "A"
+    },
+    {
+      "id": "set_000567",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\inputs\\set_000567.json",
+      "sha256": "e27055b52b572c461324c73054d9b32d8d7ad60da7678621118fc9a8ef868551",
+      "kit_area": 262696.973871,
+      "types": 11,
+      "stratum": 1,
+      "group": 3,
+      "method_order": [
+        "adaptive",
+        "reference"
+      ],
+      "seed": 42,
+      "prior_phase": "A"
+    },
+    {
+      "id": "set_000607",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\inputs\\set_000607.json",
+      "sha256": "263c656a9d838ab423f51615d50205df493c53b4ddfc85c7a480af88ab629fc2",
+      "kit_area": 510247.550599,
+      "types": 6,
+      "stratum": 8,
+      "group": 2,
+      "method_order": [
+        "frontier",
+        "reference",
+        "adaptive"
+      ],
+      "seed": 42,
+      "prior_phase": "B"
+    },
+    {
+      "id": "set_000741",
+      "phase": "evaluation",
+      "path": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\inputs\\set_000741.json",
+      "sha256": "b90d8dfc22e9108c983a4511383ca18ef97a9092fed1c17afaf924f9d0adaf39",
+      "kit_area": 582475.1019969999,
+      "types": 11,
+      "stratum": 9,
+      "group": 3,
+      "method_order": [
+        "frontier",
+        "adaptive",
+        "reference"
+      ],
+      "seed": 42,
+      "prior_phase": "B"
+    }
+  ],
+  "schedule": [
+    {
+      "case_id": "set_000538",
+      "method": "reference",
+      "group": 0,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000538",
+      "method": "research_search",
+      "group": 0,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000852",
+      "method": "research_search",
+      "group": 0,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000852",
+      "method": "reference",
+      "group": 0,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000037",
+      "method": "research_search",
+      "group": 1,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000037",
+      "method": "reference",
+      "group": 1,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000265",
+      "method": "reference",
+      "group": 1,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000265",
+      "method": "research_search",
+      "group": 1,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000740",
+      "method": "reference",
+      "group": 2,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000740",
+      "method": "research_search",
+      "group": 2,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000607",
+      "method": "research_search",
+      "group": 2,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000607",
+      "method": "reference",
+      "group": 2,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000567",
+      "method": "research_search",
+      "group": 3,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000567",
+      "method": "reference",
+      "group": 3,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000741",
+      "method": "reference",
+      "group": 3,
+      "seed": 314159
+    },
+    {
+      "case_id": "set_000741",
+      "method": "research_search",
+      "group": 3,
+      "seed": 314159
+    }
+  ],
+  "hashes": {
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\native.py": "09f70453c1394adb5b5cbb2bfc0fb0dc1acb5cef4c74e5ab0a6cf36691985fdc",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\solver.py": "522556e7e6ab6ec2f185742882552a71252383be6836d1b51c656ba44be59333",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\test_native.py": "119094d8b997e537895814fe266d15115f2dd41825a4276c833267b578a22e87",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\test_solver.py": "2f8fc2373397cd2280b892160866481281ad7d4ed8a4eb3affb09a02453dca4b",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\benchmark.py": "7903ee315314b642b0b9a00a8031b3b0fa258efb4b36922d6fd7233e26ba5944",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\dataset_plan.json": "4910caf8b707b5cc7905857b65d0597cb92ff51abdc0af7f1d28962607466b40",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\KNOWN_SELECTION.json": "0404fe22bb20d9a7f66a364d8fa4fbf265af9a5120dd26dd24810027e8af3c1c",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\FOLLOWUP_PLAN.json": "064ed63a72566e311174661d35e4df47ce0af4b81a6086c447bff2b9a9d52274",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_CHECKER_20261210\\checker.py": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_CHECKER_20261210\\benchmark_fair.py": "b41b7e963d1ac90f2b328487c7c4630b2cfe74735dbb97b19f25602042df96c7",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_FIT_FIX_20261210\\pipeline.py": "1fe6b0afb4d3c88597acf4235c13da89bae9cbf64521dcaf487ee24f7df5caa5",
+    "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_E2E_20261210\\external\\packingsolver\\packingsolver-windows-x64\\packingsolver_irregular.exe": "eb927e319e42c91bcbe7d92cd9c6934a28adad767c98e5622870ed52b7d827af"
+  },
+  "profile": "local_feasible",
+  "root_seed": 314159,
+  "budget_seconds": 120,
+  "cpu_groups": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      4,
+      5,
+      6
+    ],
+    [
+      8,
+      9,
+      10
+    ],
+    [
+      12,
+      13,
+      14
+    ]
+  ],
+  "workers": 3,
+  "versions": {
+    "numpy": "2.3.5",
+    "shapely": "2.1.2",
+    "psutil": "7.2.2"
+  },
+  "interpretation": "All data were already benchmarked. This is tuning/replication on the same fixed benchmark, not an unseen holdout.",
+  "protocol": "Each case/method runs sequentially in its paired fixed three-logical-CPU group. Four disjoint groups concurrently; shared P/E/SMT, RAM and thermal effects remain. Hard120 includes startup/IO/internal validation; independent judge outside deadline."
+}

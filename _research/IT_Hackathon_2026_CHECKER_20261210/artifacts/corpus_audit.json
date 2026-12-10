@@ -1,0 +1,1052 @@
+{
+  "status": "PASS",
+  "cases": 61,
+  "passed": 61,
+  "reviewer": "Local agent: analytic design + independent scalar oracle; no external human/BTC certification",
+  "scope": "Known finite corpus; not a formal proof for arbitrary geometry",
+  "hashes": {
+    "checker.py": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "audit_corpus.py": "e96a5a98710f7e89ea1191ffc57011b8ec348f70f7b5c97ad76460b22c0b8759",
+    "corpus/cases.json": "c0c1f2b7e4718db82526b70efeacdd8ce6e6e06d9b96d1d58a83f139dfdb760d",
+    "corpus/reviewed_cases.json": "c0c511b61692c0eec8daded8c3e1c844af29967f69d309be25cf4d398871d1f3"
+  },
+  "results": [
+    {
+      "id": "empty",
+      "passed": true,
+      "expected": [
+        true,
+        0
+      ],
+      "primary": [
+        true,
+        0
+      ],
+      "independent_scalar_oracle": [
+        true,
+        0
+      ],
+      "analytic_basis": "Spec explicitly accepts an empty placement list; n=0."
+    },
+    {
+      "id": "translation",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "All original vertices translated by (5,5), with margins >1."
+    },
+    {
+      "id": "integer_valued_set_id",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "JSON Schema treats 1 and 1.0 as the same integral value; booleans and fractional values remain invalid."
+    },
+    {
+      "id": "integer_valued_input_fields",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "L/W/quantity numeric values with zero fractional part are integers under JSON numeric semantics."
+    },
+    {
+      "id": "rotation_37",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Analytic SO(2) rotation 37 degrees and translation (10,10)."
+    },
+    {
+      "id": "rotation_90",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Analytic SO(2) rotation 90 degrees and translation (10,10)."
+    },
+    {
+      "id": "rotation_180",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Analytic SO(2) rotation 180 degrees and translation (10,10)."
+    },
+    {
+      "id": "rotation_270",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Analytic SO(2) rotation 270 degrees and translation (10,10)."
+    },
+    {
+      "id": "rotation_359.9",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Analytic SO(2) rotation 359.9 degrees and translation (10,10)."
+    },
+    {
+      "id": "reflection",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Signed area reverses; an asymmetric CCW polygon cannot be matched by a proper rotation."
+    },
+    {
+      "id": "scale",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "At least one inter-vertex distance changes by 1%; no rigid fit exists."
+    },
+    {
+      "id": "reversed_vertices",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Reverse correspondence is incompatible with a proper rotation of this asymmetric polygon."
+    },
+    {
+      "id": "cyclic_asymmetric",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Cyclic permutation of this asymmetric polygon is not a rotational symmetry."
+    },
+    {
+      "id": "missing_vertex",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Three submitted vertices cannot represent the four original vertices."
+    },
+    {
+      "id": "unknown_type",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "piece_id must reference the input."
+    },
+    {
+      "id": "float_set_id",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "A fractional set_id is not an integer."
+    },
+    {
+      "id": "bool_set_id",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "JSON booleans are not integer set identifiers."
+    },
+    {
+      "id": "both_shape_fields",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Ambiguous polygon and circle fields on the same placement are rejected."
+    },
+    {
+      "id": "nonfinite",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Coordinates must be finite JSON numbers."
+    },
+    {
+      "id": "string_coordinate",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Numeric strings are not JSON numbers."
+    },
+    {
+      "id": "missing_piece",
+      "passed": true,
+      "expected": [
+        true,
+        0
+      ],
+      "primary": [
+        true,
+        0
+      ],
+      "independent_scalar_oracle": [
+        true,
+        0
+      ],
+      "analytic_basis": "No partially present kit: completely empty output is valid."
+    },
+    {
+      "id": "extra_copy",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Same set contains two copies when quantity=1."
+    },
+    {
+      "id": "edge_exact",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Leftmost x=0; allowed lower sheet bound is -1e-6 mm."
+    },
+    {
+      "id": "edge_within_epsilon",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Leftmost x=-5e-07; allowed lower sheet bound is -1e-6 mm."
+    },
+    {
+      "id": "edge_beyond_epsilon",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Leftmost x=-2e-06; allowed lower sheet bound is -1e-6 mm."
+    },
+    {
+      "id": "rounding_small",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Single-vertex perturbation 3e-07: small case has fit residual <1e-6; large case changes edge length >2e-6."
+    },
+    {
+      "id": "deformed_vertex",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Single-vertex perturbation 2e-05: small case has fit residual <1e-6; large case changes edge length >2e-6."
+    },
+    {
+      "id": "circle_gap_exact",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Centers distance 4+gap with radii 2: surface gap=1; threshold 0.999999."
+    },
+    {
+      "id": "circle_gap_above",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Centers distance 4+gap with radii 2: surface gap=1.001; threshold 0.999999."
+    },
+    {
+      "id": "circle_gap_within_eps",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Centers distance 4+gap with radii 2: surface gap=0.9999996; threshold 0.999999."
+    },
+    {
+      "id": "circle_gap_below_eps",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Centers distance 4+gap with radii 2: surface gap=0.999998; threshold 0.999999."
+    },
+    {
+      "id": "circle_touch",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Centers distance 4+gap with radii 2: surface gap=0; threshold 0.999999."
+    },
+    {
+      "id": "circle_overlap",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Centers distance 4+gap with radii 2: surface gap=-1; threshold 0.999999."
+    },
+    {
+      "id": "circle_boundary",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Circle requires two finite center coordinates and must fit with its full radius."
+    },
+    {
+      "id": "circle_bad_center",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Circle requires two finite center coordinates and must fit with its full radius."
+    },
+    {
+      "id": "polygon_gap_exact",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Parallel edges x=4 and x=5: gap=max(0,5-4)."
+    },
+    {
+      "id": "polygon_gap_within_eps",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Parallel edges x=4 and x=4.9999996: gap=max(0,4.9999996-4)."
+    },
+    {
+      "id": "polygon_gap_below_eps",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Parallel edges x=4 and x=4.999998: gap=max(0,4.999998-4)."
+    },
+    {
+      "id": "polygon_contact",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Parallel edges x=4 and x=4: gap=max(0,4-4)."
+    },
+    {
+      "id": "polygon_overlap",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Parallel edges x=4 and x=3: gap=max(0,3-4)."
+    },
+    {
+      "id": "crossing_without_vertex_containment",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Horizontal rectangle [2,10]x[5,7] crosses vertical [5,7]x[2,10]; distance 0."
+    },
+    {
+      "id": "circle_polygon_exact",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Circle left edge x=5, square right edge x=4: gap=1."
+    },
+    {
+      "id": "circle_polygon_diagonal",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Closest square vertex (4,4); center distance sqrt(1.2²+1.6²)=2, minus radius 1 gives gap 1."
+    },
+    {
+      "id": "circle_inside_polygon",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Circle lies inside filled square: distance=0."
+    },
+    {
+      "id": "circle_polygon_tangent",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Circle touches square at x=4: distance=0."
+    },
+    {
+      "id": "concave_notch_valid",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "L shape is union [0,12]x[0,2] and [0,2]x[0,12]; notch is empty, arms are solid."
+    },
+    {
+      "id": "concave_solid_invalid",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "L shape is union [0,12]x[0,2] and [0,2]x[0,12]; notch is empty, arms are solid."
+    },
+    {
+      "id": "incomplete_kit",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Set has polygon but lacks its required circle."
+    },
+    {
+      "id": "nonconsecutive_set_ids",
+      "passed": true,
+      "expected": [
+        true,
+        2
+      ],
+      "primary": [
+        true,
+        2
+      ],
+      "independent_scalar_oracle": [
+        true,
+        2
+      ],
+      "analytic_basis": "Two complete sets with IDs 1 and 7, minimum horizontal separation 6; IDs need not be consecutive."
+    },
+    {
+      "id": "intermixed_complete_sets",
+      "passed": true,
+      "expected": [
+        true,
+        2
+      ],
+      "primary": [
+        true,
+        2
+      ],
+      "independent_scalar_oracle": [
+        true,
+        2
+      ],
+      "analytic_basis": "Set assignment is logical: all geometry is separated and each ID has one polygon and one circle."
+    },
+    {
+      "id": "invalid_json",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Strict JSON parsing rejects malformed input, duplicate keys and nonstandard NaN tokens."
+    },
+    {
+      "id": "duplicate_json_keys",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Strict JSON parsing rejects malformed input, duplicate keys and nonstandard NaN tokens."
+    },
+    {
+      "id": "json_nan",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Strict JSON parsing rejects malformed input, duplicate keys and nonstandard NaN tokens."
+    },
+    {
+      "id": "missing_placements",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Output must be an object containing a list of placement objects."
+    },
+    {
+      "id": "wrong_placements_type",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Output must be an object containing a list of placement objects."
+    },
+    {
+      "id": "null_output",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Output must be an object containing a list of placement objects."
+    },
+    {
+      "id": "null_placement",
+      "passed": true,
+      "expected": [
+        false,
+        0
+      ],
+      "primary": [
+        false,
+        0
+      ],
+      "independent_scalar_oracle": [
+        false,
+        0
+      ],
+      "analytic_basis": "Output must be an object containing a list of placement objects."
+    },
+    {
+      "id": "opt_one_square",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "A=16 and sheet area=16 imply n<=1, achieved by identity."
+    },
+    {
+      "id": "opt_two_squares",
+      "passed": true,
+      "expected": [
+        true,
+        2
+      ],
+      "primary": [
+        true,
+        2
+      ],
+      "independent_scalar_oracle": [
+        true,
+        2
+      ],
+      "analytic_basis": "A=25 and sheet area=55 imply n<=2; two squares with exact 1mm gap achieve it."
+    },
+    {
+      "id": "opt_one_circle",
+      "passed": true,
+      "expected": [
+        true,
+        1
+      ],
+      "primary": [
+        true,
+        1
+      ],
+      "independent_scalar_oracle": [
+        true,
+        1
+      ],
+      "analytic_basis": "Area bound floor(4/pi)=1; centered unit circle achieves it."
+    },
+    {
+      "id": "opt_zero_oversize_circle",
+      "passed": true,
+      "expected": [
+        true,
+        0
+      ],
+      "primary": [
+        true,
+        0
+      ],
+      "independent_scalar_oracle": [
+        true,
+        0
+      ],
+      "analytic_basis": "Diameter 4 exceeds both sheet dimensions 3, even with epsilon: no circle can fit."
+    }
+  ]
+}

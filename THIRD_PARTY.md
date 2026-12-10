@@ -1,0 +1,8 @@
+# Nguồn và attribution
+
+- [PackingSolver](https://github.com/fontanf/packingsolver), Florian Fontan và contributors: native binary chính thức, nguồn pinned tại commit `b8653b9db56aaf2193118f9ca7dedf0b52f0399c`. Bản sao LICENSE MIT và source manifest nằm trong `_research/IT_Hackathon_2026_PS_DEEP_20261210/sources/`. Không thay binary; SHA trong báo cáo/provenance.
+- [ITHackathon](https://github.com/miqua2308/ITHackathon): nguồn public train data và demo đã thu thập trong research ban đầu; giữ các README/notice của nguồn.
+- [spyrrow](https://github.com/PaulDL-RS/spyrrow), [Sparrow](https://github.com/JeroenGar/sparrow), [jagua-rs](https://github.com/JeroenGar/jagua-rs): backend/phụ thuộc của các thí nghiệm ban đầu; bản được khuyến nghị dùng PackingSolver native. Dependency được cài bằng package manager theo lock.
+- NumPy, Shapely/GEOS, psutil, pytest, coverage: giấy phép đi kèm các package và dependency của chúng. LICENSE MIT của PackingSolver không được suy thành giấy phép của mọi dependency hoặc mọi tài liệu thu thập.
+
+Các PDF/trang nguồn và dữ liệu được giữ để nghiên cứu, đối chiếu provenance trong repo private. Không tuyên bố sở hữu tài liệu của bên thứ ba.

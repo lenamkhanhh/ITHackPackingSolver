@@ -1,0 +1,1105 @@
+PAGE 1
+GFPack++: Attention-Driven Gradient Fields for Optimizing 2D Irregular
+Packing
+Tianyang Xue1
+Lin Lu1∗
+Yang Liu2
+Mingdong Wu3
+Hao Dong3
+Yanbin Zhang1
+Renmin Han1
+Baoquan Chen3
+1Shandong University
+2Microsoft Research Asia
+3Peking University
+Abstract
+2D irregular packing is a classic combinatorial opti-
+mization problem with various applications, such as ma-
+terial utilization and texture atlas generation. Due to its
+NP-hard nature, conventional numerical approaches typi-
+cally encounter slow convergence and high computational
+costs. Previous research (GFPack) introduced a genera-
+tive method for gradient-based packing, providing early ev-
+idence of its feasibility but faced limitations such as insuf-
+ficient rotation support, poor boundary adaptability, and
+high overlap ratios. In this paper, we propose GFPack++, a
+deeply investigated framework that adopts attention-based
+geometry and relation encoding, enabling more comprehen-
+sive modeling of complex packing relationships. We further
+design a constrained gradient and a weighting function to
+enhance both the feasibility of the produced solutions and
+the learning effectiveness. Experimental results on multi-
+ple datasets demonstrate that GFPack++ achieves higher
+space utilization, supports continuous rotation, generalizes
+well to arbitrary boundaries, and infers orders of magni-
+tude faster than previous approaches. Codes for this paper
+are at https://github.com/TimHsue/GFPack-pp.
+1. Introduction
+Irregular shape packing is a classic challenge in operation
+research, with significant implications for various applica-
+tions such as texture atlas generation and material utiliza-
+tion in manufacturing [34].
+Its NP-hard nature requires
+practical and effective packing algorithms to optimize space
+utilization.
+Traditional numerical optimization methods are often
+slow and costly.
+Recently, learning-based methods have
+emerged as a promising alternative for irregular packing,
+mainly using reinforcement learning [37, 40].
+Another
+promising approach is the diffusion model, which learns
+geometric relationships from teacher packing examples and
+*Corresponding author: llu@sdu.edu.cn
+Figure 1. The proposed attention-driven diffusion model for 2D ir-
+regular packing, GFPack++, supports continuous rotation and ac-
+commodating arbitrary boundaries.
+establishes a gradient field for all objects, guiding them to
+move simultaneously [7, 39]. In particular, the work of [39],
+namely GFPack, achieves a notable trade-off between com-
+putational cost and space utilization, demonstrating scala-
+bility in terms of polygon count and generalizability to rect-
+angular container boundaries. However, it still faces unre-
+solved issues, notably the lack of support for rotation, a rel-
+atively high occurrence of object collisions in results, and
+limited adaptability to arbitrary boundaries.
+The main idea of the learning-based packing framework
+is to capture the geometric relationships between shapes,
+which are essential for the gradient computation. Such re-
+lationships in latent space encompass multiple facets: the
+spatial (position, orientation) relationship of the shapes, the
+geometric features relationship among them, and the con-
+tainer boundary conditions that constrain them. However,
+GFPack falls short in fully representing these relationships.
+It solely focuses on the positional aspect, neglecting orien-
+tation, thus hindering rotational capabilities. Furthermore,
+it relies on PointNeXt [23] for geometric feature extraction,
+ignoring critical details like polygon edges and resulting in
+a loss of topological and local features. Thus, we argue
+that the full potential of gradient learning has not been thor-
+This ICCV paper is the Open Access version, provided by the Computer Vision Foundation.
+Except for this watermark, it is identical to the accepted version;
+the final published version of the proceedings is available on IEEE Xplore.
+18014
+
+
+PAGE 2
+oughly exploited in GFPack.
+In this study, we introduce two primary strategies to
+tackle the challenge of learning packing policies. Firstly,
+we use a graph to represent each object and encode it with
+an attention-based geometric encoder, which can capture
+polygonal geometry information effectively. Secondly, we
+design an attention-based relation encoding mechanism to
+encode intricate relationships both between polygons and
+among polygons and boundaries, eliminating the need to
+explicitly represent the relationships with a graph.
+This
+attention-based diffusion model enhances the understanding
+of how objects interact with each other and the boundaries,
+resulting in superior performance in both training and infer-
+ence. Moreover, ensuring fine-grained collision-free con-
+straints is challenging for generative models. We introduce
+a constraint gradient correction strategy driven by a colli-
+sion potential field. The repulsion gradient between poly-
+gons is computed based on the Separating Axis Theorem
+and embedded into the reverse diffusion process. We also
+investigate the utilization distribution between the teacher
+and inference data and design a weighting function to pri-
+oritize tighter teacher data during training, confirmed to be
+effective.
+This paper makes the following contributions:
+- We propose GFPack++, a novel packing framework that
+employs attention-based learning of gradient fields, sup-
+porting continuous rotation and enhancing generaliza-
+tion.
+- Building on GFPack, we use an attention-based encoder
+to capture spatial relationships (position, orientation),
+geometric features, and boundary conditions, facilitat-
+ing effective gradient correction with a collision poten-
+tial field.
+- GFPack++ achieves superior irregular packing results,
+demonstrating higher space utilization over several
+widely used baselines, one order of magnitude faster
+than the previous diffusion-based method, coupled with
+promising generalization for arbitrary boundaries.
+2. Related Work
+Traditional packing approaches
+Traditional methods
+usually involve placement optimization and sequence plan-
+ning (c.f.surveys [2, 17]). Most research focuses on place-
+ment optimization with heuristic rules (e.g., BL, BLF),
+NFP-based search [3], or mathematical models [10]. Novel
+approaches include SDF-based placement [22] and spectral
+domain correlation [5], but they only support limited ro-
+tations. Sequence planning combines heuristics [20] with
+global search strategies like genetic algorithms [14], simu-
+lated annealing [8], beam search [4], or particle swarm opti-
+mization [27]. However, these methods are computationally
+expensive and could improve space utilization by consider-
+ing continuous rotation [25].
+Reinforcement-learning-based packing
+Packing prob-
+lems have attracted increasing interest in the field of ma-
+chine learning, especially reinforcement learning (RL). RL
+methods can handle online 3D bin packing, where the ob-
+ject order is either fixed [43, 44] or optimized [11, 37, 42],
+also known as the transport-and-packing (TAP) problem.
+RL methods can also deal with irregular packing, where the
+objects have complex shapes and orientations [13, 45]. A
+recent RL-based pipeline [40] integrates high-level object
+selection and low-level pose estimation and achieves a state-
+of-the-art packing ratio improvement of 5% to 10% over
+XAtlas [41] and NFP. However, RL-based packing meth-
+ods share a commonality in considering object sequence
+and positioning separately, indicating room for improve-
+ment in achieving a better balance between space utilization
+and computational efficiency.
+Diffusion-based packing and arrangement
+As a power-
+ful generative model, diffusion models can effectively learn
+spatial relationships. Recent studies [19, 35, 36, 38] show
+that object rearrangement tasks can implicitly learn object
+arrangements from training set, enabling object movement
+without explicit goals.
+However, object rearrangement
+does not require complex shape comparisons. Hosseini et
+al. [7] tackle this challenge by proposing a spatial puzzle
+solver using diffusion models. Nevertheless, puzzle solving
+focuses on pairwise object relationships as the ground truth
+solution exists, whereas packing problems lack such priors
+on the global optima, indicating a larger search space and
+necessitating more intricate consideration of geometric re-
+lationships. GFPack [39] explores the use of diffusion mod-
+els for 2D irregular packing problems. It learns geometric
+relationships from teacher examples and creates a gradient
+field for all objects, moving them simultaneously. While ef-
+fective, GFPack does not support rotation, exhibits frequent
+collisions, has limited adaptability to arbitrary boundaries,
+and is time-consuming. Our work addresses these issues
+by incorporating attention mechanisms into gradient field
+learning and designing an efficient learning framework.
+3. Overview
+3.1. Problem Statement
+The 2D irregular packing problem aims to fit a set of 2D
+irregular polygons P = {Pi}n
+i=0 into a polygonal container
+B with minimal wasted space. This problem can be for-
+mulated as an optimization problem, where the variables
+are the rigid transformations of each polygon, denoted as
+A = {Ai}n
+i=0. The objective is to maximize the space uti-
+lization: u = S
+i Area(Ai(Pi))/Area(B), subject to the
+constraints that each transformed polygon must be inside
+18015
+
+
+PAGE 3
+Figure 2. (a) Our approach is a diffusion-based generation method. (b) We use a sequence-to-sequence model to encode and decode the
+state and velocities at each time step and generate the next state accordingly. Our model consists of two components: an attention-based
+relationship encoder (c) and an attention-based geometry encoder (d). The former encodes the geometric feature, spatial, and boundary
+relationships among the input variables using the attention mechanism. The latter computes the geometric features εg using a multi-level
+GCN feature aggregation network and Attention Pooling.
+the container and not overlap with any other transformed
+polygon. In this paper, we mainly set the container as an
+infinite strip that extends horizontally with a given height.
+Our objective is to optimize the packing of P to achieve the
+minimal length of the strip [1], a practical consideration in
+most manufacturing scenarios.
+3.2. Learning Gradient Field with Attention
+Following GFPack, we formulate the packing problem as
+a Markov Process. In this process, at each state, a veloc-
+ity vector is generated for each polygon from the preceding
+state. This velocity includes both linear and angular com-
+ponents, as demonstrated in Fig. 2 (a). Our goal is to learn
+a neural network that predicts the velocity at each timestep,
+using a teacher (training) set.
+To generate the velocity vector, a state is encoded into
+a latent vector, which is then ’translated’ by decoders into
+a velocity, as shown in Fig. 2 (b). The accuracy of encod-
+ing implicit relationships within the state significantly influ-
+ences efficiency. This is because, although the teacher data
+may not always be optimal, it often contains optimal local
+layouts. Therefore, an effective learning policy should be
+capable of discerning and learning such latent relationships
+in the teacher data. In GFPack [39], a graph network de-
+termined by the distances between polygons is employed to
+facilitate state encoding. However, this approach overlooks
+the geometric relationships among the polygons. Moreover,
+the graph has to be rebuilt at each sampling step, leading to
+low efficiency.
+To address these issues, we introduce two key designs.
+We developed an attention-based relationship encoder that
+learns the encoding of multifaceted relationships between
+polygons and between polygons and boundaries, achieving
+high efficiency without explicitly updating the graph like
+GFPack, as illustrated in Fig. 2 (c). Additionally, we cre-
+ated a feature representation module to accurately capture
+the local and global geometric features of shapes, depicted
+in Fig. 2 (d). This module ensures the comprehensive ac-
+quisition of geometric information, crucial for encoding the
+geometric relationships among shapes. Through the afore-
+mentioned designs, we have trained a score-based diffu-
+sion model to learn the gradient field for packing problems,
+accommodating continuous rotation and irregular bound-
+aries. Accompanied by a weighting function that compels
+the model to focus on high-utilization data and utilizing an
+enhancement strategy for utilization, this results in the gen-
+eration of high-utilization packing instances.
+4. Method
+We tackle the packing problem by encoding a state as poly-
+gon velocity, where the state S = {A, t, P, B}. Initially,
+polygons, composed of contour points present in both P
+18016
+
+
+PAGE 4
+Figure 3. Local Feature Representation. Our method leverages the
+information aggregation capability of GCNs combined with the
+multi-scale abilities of residual connections. It aggregates the ge-
+ometric features of each point and its neighboring area with Eq.1.
+and B, are encoded as geometric features (Sec. 4.1). Subse-
+quently, these features, in conjunction with additional infor-
+mation A and t, are fed into a relation encoding module to
+generate velocity (Sec. 4.2). This entire process is trained
+through a score-based diffusion model (Sec. 4.3, 4.5) and
+undergoes the utilization enhancement (Sec. 4.4).
+4.1. Attention-based Geometry Encoding
+For a polygon contour point set N = {Ni}m
+i=0, where
+Ni ∈R2 and all vertices are given in order, we can readily
+construct a graph G = {N, E = {(i, i + 1)|i ∈[0, m]}}.
+Furthermore, for each vertex Ni, we compute its internal
+angle α and together with its coordinates, we form a set
+f (0)
+i
+= (xi, yi, αi) as initial vertex feature. The graph G
+and initial feature f (0) is then input into a GCN [15], and
+undergoes the following aggregation process:
+  \label  
+{
+eq:gnn}
+ h_\T het a
+ (
+H ^{( l
+) })=\s um _{(i,j)\in \mathbf {E}}\text {ReLu}( \hat {D}^{-\frac {1}{2}} \hat {\adj } \hat {D}^{-\frac {1}{2}} H^{(l)}W^{(l)} ), 
+(1)
+where H(l) is the features at layer l, H(l) = {f (l)}, ˆ
+A =
+A + I is the adjacency matrix with added self-connections,
+ˆD is degree matrix of ˆ
+A and W is a learnable weight matrix.
+For each layer of GCN, we connect them as depicted in Fig.
+3, employing a residual connection [9]:
+  \lab e l {eq:residu al} H^{(l+1)}=h_\phi ( h_\theta (H^{(l)}), H^{(l)}). 
+(2)
+We achieved the local geometry encoding H(L) through the
+aggregation of L layers.
+Inspired by [18, 31, 32], we introduce an attention pool-
+ing method to integrate local geometry features into a poly-
+gon geometry feature.
+The polygon geometry feature is
+computed as follows (Fig. 4):
+  \lab el  { e q:att} 
+\tex
+trm
+ 
+{ATT}(Q, K, V)=\text {softmax}\Bigl (\frac {QK^T}{\sqrt {d_K}}\Bigr )V. 
+(3)
+Here, Q (Query), K (Key), and V (Value) represent the key
+components of the attention mechanism, and dK is the di-
+Figure 4. Attention pooling for local features. For the local fea-
+tures of each point, we aggregate them into the shape features of
+the polygon using an attention mechanism.
+mension of K. In our design, K = WK is a learnable
+matrix, and Q = V = H(L).
+Polygons P and boundary B are computed as geometric
+features FP and FB using the aforementioned method.
+4.2. Attention-based Relation Encoding
+Given the input state Si = {Ai, ti; P, B} the output veloc-
+ities v is used to calculate the Ai+1 in the next state with
+Ai+1 = Ai + v(Si). We trained a Transformer [31] model
+to encode the state and generate the velocity, employing an
+attention mechanism to encode the geometric relationships
+mentioned above.
+Initially, the state is encoded as a uniform-shaped la-
+tent feature vector with the following: Polygons and bound-
+ary represented in contour are encoded through Sec. 4.1 as
+FP ∈R|P|×dp and FB ∈Rdb. SE(2) matrices are encoded
+through an MLP as FA ∈R|P|×da.
+Time step t is processed using Fourier Projection [29]:
+(tx, ty) = (sin(2πwt), cos(2πwt)), where w is initialized
+as w ∼N(0, I), I ∈Rdt, tx and ty are feature vectors of
+shape dt calculated by t. This projection transforms t into a
+2dt-dimensional feature vector.
+We devise three attention-based relation encoding mod-
+ules with Eq. 3.
+The first is geometric feature relation-
+ships module, derived from the geometric features among
+polygons, achieved through Q = K = V = FP. For
+encoding the spatial relationships, we design Q = V =
+(FP, FA), K = FA. Ultimately, we configure Q = V =
+(FP, FA), K = FB to process the boundary relationships.
+All these encoded features are fed into the next layer with a
+Feed Forward layer.
+4.3. Packing with Gradient Field
+We leverage the gradient field method from GFPack to gen-
+erate velocity with score-based diffusion. Specifically, we
+learn the log-density ψ ≈∇Alog popt(A) from sample dis-
+tributions generated by a teacher packing algorithm.
+We adopt gradient fields to global and local optimization
+18017
+
+
+PAGE 5
+phases through conditional time step {ti ∈[0, 1]}r
+i=0 as
+noise scale. We incorporate Variance-Exploding Stochastic
+Differential Equation (VE-SDE) proposed by [28] for nois-
+ing control.
+  \s i gma 
+(t) =
+ \si
+gma _{\text {min}}\Bigl (\frac {\sigma _{\text {max}}}{\sigma _{\text {min}}}\Bigr )^t 
+(4)
+VE-SDE is capable of preserving the original data distri-
+bution, enhancing precision control for packing problems.
+This enables the calculation of the distribution at any time
+step t:
+  \label {
+e
+q:forward} p (\action (t)|\mat hcal {C}) = \int \mathcal {N}(\action (t)|\action (0), \sigma ^2(t)\mathbf {I}) \cdot p(\action (0)|\mathcal {C}) \ d\action (0), 
+(5)
+where C = {P, B} and p(A(t)|P) represents the marginal
+distribution of A(t) conditional on C. The gradient field
+based on time step and boundary can be expressed as:
+  \g f (\ a ction  , t;\mathcal {C}) \approx \nabla _{\action }{\log {p(\action (t)|\mathcal {C})}}. 
+(6)
+Conditioned on any t ∼U(0, 1), we can train ψ via Denois-
+ing Score Matching (DSM) [33]:
+  \l o ss (\gf ) = \
+E _{ \act io n ( t) \ s im p
+(\act
+ion 
+(
+t
+)
+) } \left [\left \Vert \gf (\action , t; \mathcal {C}) - \frac {\action (0) - \action (t)}{\sigma (t)^2} \right \Vert _2^2 \right ]. \label {eq:score_matching_loss} 
+(7)
+We acquire the final solution by solving the follow-
+ing reverse-time Random Stochastic Differential Equation
+(RSDE):
+  \ label {eq:r sde} d\acti o n = 
+-
+g^2(t)\nabla _{\action }{\log {p(\action (t)|\mathcal {C})}}dt + g(t)\sqrt {dt}\epsilon , 
+(8)
+where
+√
+dtϵ is the standard Wiener process with ϵ ∼
+N(0, 1), g(t) = σ(t)
+q
+2 log ( σmax
+σmin ) and ∇Alog p(A(t)|C)
+is approximated by the learned gradient field ψ(A, t; C).
+The solution path of the RSDE mentioned above can be
+exactly conceptualized as the velocities of the generation
+process {v(Si)}r
+i=1.
+4.4. Collision-free Constraint Gradient
+Diffusion-based methods often struggle to enforce strict
+constraints, such as ensuring collision-free configurations.
+To address this, we define O(Pi, Pj) as the collision poten-
+tial function between two polygons Pi and Pj. The total
+collision potential for a single polygon Pi, denoted as Φi,
+is computed as the area-weighted average of its interactions
+with other polygons and the boundary:
+  \
+l
+abe
+l {eq:o ver
+la p _g
+r
+a
+d} 
+\grado _i=
+ \ s um
+ _{j>i }{\frac {{S_j \funco (P_i,P_j)}}{S_i + S_j}} - \sum _{j<i}{\frac {{S_j \funco (P_i,P_j)}}{S_i + S_j}} + \funco (P_i,B), 
+(9)
+where Si denotes the area of polygon Pi.
+The positions of polygons are iteratively adjusted dur-
+ing the sampling process to minimize the collision potential.
+This is achieved by incorporating the collision potential gra-
+dient into the gradient field, modifying Eq. 8 as follows:
+  \ label {eq:rs de_cor} \ b egin { a lign
+e
+d} d\action = -g^2(t)(\nabla _{\action }{\log {p(\action (t)|\mathcal {C})}} - \nabla _{\action }\grado )dt + g(t)\sqrt {dt}\epsilon . \end {aligned} 
+(10)
+The gradient of collision potential function can be ap-
+proximated using the Separating Axis Theorem [6] as
+∇AO(Pi, Pj) ≈νi(i, j), where νi(i, j) represents the min-
+imum displacement vector required to resolve the overlap
+between polygons Pi and Pj.
+4.5. Training Optimization
+We observed that the utilization rates of the training data
+influence the generation results, with higher utilization rates
+leading to better outcomes. To prioritize high utilization
+data during learning, we apply a sigmoid weighting to the
+loss function in Eq. 7. λ(A, C) directs the network’s focus
+towards optimal layouts:
+  \l ab e l {eq:weight } \ lamb
+da ( \ acti
+o n , \mathcal {C}) = \text {sigmoid}({ \frac { u(\action , \mathcal {C}) - \mathit {U}_{avg} } { \mathit {U}_{max} - \mathit {U}_{min} } \times 10 }), 
+(11)
+where Umin|avg|max represents the Min|Avg|Max utiliza-
+tion ratio across the entire teacher set, respectively.
+This weighting function effectively balances the quality
+and diversity of the training data. We conducted ablation
+studies on this function, with details provided in the supple-
+mentary materials.
+5. Implementation
+5.1. Datasets and Teacher Algorithm
+We validated our algorithm using six datasets (Fig. 5). The
+Garment and Dental datasets stem from real manufactur-
+ing scenarios [39]. We introduced a dataset, named Dental
+(alphabet), generated by packing dental data according to
+alphabetical boundaries. We also employed Atlas datasets
+from [40], which contain the UV patches of 3D models.
+Figure 5. Samples from the teacher datasets.
+For these four datasets, we utilized SVGnest [24] as
+the teacher algorithm to generate exemplar packing results
+(training data distributions are provided in the supplemen-
+tary materials). SVGnest employs a packing position se-
+lection based on NFP and a genetic algorithm for sequence
+18018
+
+
+PAGE 6
+Table 1. Statistics of packing ratios (Min|Avg|Max) and time consumption for the average packing results. All of these results were
+optimized with enhancement algorithm.
+Dataset
+XAtlas
+NFP
+SVGnest
+GFPack++ (b = 128)
+GFPack++ (b = 512)
+Garment
+62.26 | 69.53 | 74.70 | 1.01 s
+61.49 | 65.49 | 67.94 | 6.13 s
+69.38 | 72.75 | 75.13 | 80.21 s
+69.37 | 74.22 | 77.83 | 3.25 s
+74.15 | 77.04 | 80.62 | 10.5 s
+Dental
+63.18 | 70.86 | 73.59 | 1.25 s
+60.42 | 66.30 | 68.13 | 8.22 s
+67.22 | 73.64 | 76.49 | 96.73 s
+70.57 | 75.21 | 78.67 | 4.28 s
+74.06 | 77.53 | 79.79 | 14.5 s
+Puzzle (square)
+56.16 | 66.48 | 76.15 | 1.21 s
+56.90 | 62.53 | 68.13 | 4.52 s
+61.00 | 67.22 | 73.21 | 42.55 s
+82.22 | 93.99 | 98.64 | 6.23 s
+84.80 | 95.12 | 98.74 | 32.1 s
+Atlas (building)
+50.56 | 71.21 | 87.62 | 0.96 s
+41.97 | 67.32 | 83.31 | 2.76 s
+44.97 | 74.51 | 90.54 | 52.43 s
+58.96 | 78.78 | 98.47 | 8.12 s
+66.03 | 80.16 | 98.88 | 25.3 s
+Atlas (object)
+38.58 | 60.98 | 76.09 | 1.43 s
+32.18 | 57.75 | 83.12 | 45.3 s
+41.53 | 63.87 | 83.12 | 402.2 s
+31.76 | 65.11 | 86.08 | 15.5 s
+41.95 | 67.47 | 86.81 | 65.4 s
+and discrete angle selection [20, 30]. In the rotational learn-
+ing study, we set the range of discrete angle selection to
+32 and applied random rotations to the polygons before in-
+putting them into the teacher algorithm. This strategy helps
+the model learn the distribution of arbitrary rotation angles.
+The SVGNest’s population size and number of iterations
+were both set to 8. We ran the algorithm 10 times on the
+same set of polygon combinations and selected the best re-
+sult.
+We introduced two new puzzle datasets, Puzzle (square)
+and Puzzle (arbitrary), to assess the method’s generalizabil-
+ity across various polygon shapes and boundaries. Both
+datasets feature randomly generated polygon shapes and ir-
+regular boundaries, creating ”ground-truth” packing solu-
+tions with 100% utilization. Puzzle (square) comprises 16
+polygon fragments per item, while Puzzle (arbitrary) con-
+sists of 10 fragments. Additionally, Puzzle (arbitrary) in-
+cludes 8192 boundaries randomly selected from pieces gen-
+erated in Puzzle (square). The generation algorithm for each
+data item involves randomly dividing a polygon boundary
+into multiple parts, ensuring no intersection.
+The training data for each dataset comprises approx-
+imately 100,000 teacher items of random, non-colliding
+polygon combinations. Detailed polygon information and
+utilization ratio distributions for each dataset are provided
+in the supplementary materials Sec. 1.
+5.2. Experimental Setup
+In GFPack++, we employed a four-layer (L = 4) Graph
+Convolutional Network (GCN) in Sec. 4.1 for local fea-
+ture extraction, with attention pooling, ultimately generat-
+ing feature vectors FP and FB with dp = 64, db = 128.
+The SE(2) matrices A and time step t are encoded to FA
+with da = 64, dt = 64.
+The feature vectors FP and FA are concatenated to-
+gether to form a 128-dimensional feature vector.
+Along
+with FA and Ft, they are fed into the transformer struc-
+ture with 8-layer encoders and 8-layer decoders (Sec. 4.2).
+Through the attention mechanism, relationship information
+is encoded and the velocity is outputted.
+At each training step, a random t is selected from the
+range [0.01, 1].
+The corresponding perturbed A′ with a
+noise level at t is then input into the network, calculated
+based on the formulas in Sec. 4.3 with σmin = 0.1 and
+σmax = 1000, aligned with packing results. Additionally,
+for computational convenience, the polygon’s translations
+and rotations are represented as (x, y, 1000×cos(θ), 1000×
+sin(θ)) before being input into the network. This ensures
+uniform data scales in both rotation and translation spaces.
+Finally, we compute the Mean Squared Error (MSE) be-
+tween the network output and the perturbation, as described
+in Eq. 7, optimizing using the AdamW optimizer [21] at a
+learning rate of 2 × 10−4.
+During generation, for a given polygon set, we initial-
+ize A(t0) ∼N(0, σ(t0)) with t0 = 1. We then sample
+r = 128 steps using the Euler-Maruyama method [16] to
+generate Ar through RSDE in Eq. 8. In the later stages of
+generation (r > 96), the constraint gradient described in
+Sec. 4.4 is applied to resolve collisions. The constraint gra-
+dient is computed in C++ with parallelization for efficiency.
+After generation, this algorithm can run additional iterations
+until reaching a step limit (100 steps) or convergence sepa-
+rately. To further improve utilization, we implement a rapid
+gap elimination method inspired by [5]. Binary search is
+used during the above iterations to calculate the minimum
+distance polygons can move in both −x and −y directions,
+which is then applied to reduce gaps between polygons. To-
+gether, this method and the constraint gradient are referred
+to as utilization enhancement. The impact of this enhance-
+ment could be found in supplementary materials Sec. 2.
+For each packing task, GFPack++ generates multiple solu-
+tions in parallel (batch size b) and selects the collision-free
+solution with the highest utilization as the final result.
+6. Results
+6.1. Experimental Analysis
+Baselines.
+We applied strip packing to the Garment, Den-
+tal, and Puzzle datasets. The strip heights were randomly
+set for Garment, 1200 for Dental, and 2000 for Puzzle. GF-
+Pack++ was trained and tested on datasets containing 48
+polygons for Dental and Garment, and 16 polygons for Puz-
+zle (square). The Atlas datasets were tested without fixed
+boundaries, with the number of polygons varying from 5 to
+200. Following model training, we randomly generated new
+test sets, each comprising 128 instances, to evaluate the al-
+gorithms. The statistics are summarized in Table 1. Among
+these, XAtlas [41] and NFP are non-sequential optimiza-
+18019
+
+
+PAGE 7
+tion algorithms known for their efficiency in single-step po-
+sition selection, making them relatively fast. XAtlas was
+configured in brute-force mode and adapted to support strip
+packing, with details in the supplementary materials Sec.
+4.
+SVGnest [24], which also serves as our teacher algo-
+rithm, combines sequential optimization and achieves supe-
+rior space utilization at the expense of increased time con-
+sumption. GFPack++ demonstrates superior space utiliza-
+tion by 4%-32% compared to the three baseline algorithms,
+attributed in part to our learning of optimal layouts and the
+ability to explore a continuous optimal distribution of rota-
+tion. These results are further visualized in supplementary
+materials Sec. 5, 6, and in the supplementary video.
+Utilization distribution shift.
+We observed that the uti-
+lization ratio of teacher data is enhanced by GFPack++, and
+is further improved by our weighting function introduced
+in Sec. 4.5. The experimental setup was as follows: we
+selected 1000 data randomly from the teacher dataset and
+conducted inference by GFPack++ trained with and with-
+out the weighting function. The utilization distribution of
+the dental data, depicted in Fig. 6, shows a shift towards
+greater utilization when the weighting function is applied,
+indicating that training data with higher utilization are more
+effective to the training. Moreover, employing strategies
+that allow for the simultaneous generation of multiple so-
+lutions on the batch size  b enhances utilization. We chose
+two b values, as the teacher data is chosen from 10 sam-
+ples (Sec. 5.1) and GFPack++ inference is performed with
+b = 512.
+Figure 6. Utilization distribution shift for the dental data. The
+figure plots the histogram of utilization ratios of 1000 random data.
+Attention-based relation encoding visualization.
+To
+better understand the relations represented by the atten-
+tion mechanism, we visualize an attention weight from our
+model. Fig. 7 illustrates the attention intensity at t = 0.2,
+closing to the convergence. Polygons close to the boundary
+exhibit stronger attention towards the boundary, whereas
+polygons fully enveloped by surrounding polygons demon-
+strate lower boundary attention intensity.
+Additionally,
+polygons display near-zero attention intensity towards those
+polygons with which they are not adjacent.
+Figure 7. Visualization of the attention intensity of the 7th-layer
+decoder at t = 0.2 using data from the Puzzle (arbitrary) dataset.
+Attention intensity of each polygon is normalized by
+ai−amin
+amax−amin .
+6.2. GFPack++ v.s. GFPack
+In Table 2, GFPack++ is compared with GFPack, showcas-
+ing notable enhancements in utilization, overlap reduction,
+and computational efficiency. GFPack++ exhibits a 5% to
+7% increase in utilization when both methods employ uti-
+lization enhancement techniques, and it operates an order of
+magnitude faster than GFPack.
+Table 2. Comparison of GFPack and GFPack++ on Garment and
+Dental. ’E’ indicates enhancement of model outputs, ’R’ denotes
+training with arbitrary rotations. ’Util.’ refers to the average spa-
+tial utilization, ’Over.’ is the average overlap of generated out-
+comes as a percentage of total polygon area, and ’Time’ represents
+the average generation time.
+Dataset
+Algo.
+Util.(%)
+Over.(%)
+Time(s)
+Garment
+GFPack
+69.82
+0.85
+81.2
+GFPack (E)
+72.17
+0.23
+124.0
+GFPack++
+74.25
+0.08
+7.9
+GFPack++ (E)
+77.04
+0.00
+10.5
+Dental
+GFPack
+66.59
+1.43
+80.4
+GFPack++
+69.31
+0.06
+8.0
+GFPack (E)
+70.11
+0.78
+132.1
+GFPack++ (E)
+73.93
+0.00
+12.1
+GFPack++ (R)
+75.11
+0.09
+8.4
+GFPack++ (R+E)
+77.53
+0.00
+14.5
+Regarding the overlapping area ratio, GFPack++ consis-
+tently reduces it to under 0.1% of the total area, effectively
+eliminated by the enhancement algorithm. In contrast, GF-
+Pack not only generates larger overlaps but also requires
+more time for their elimination. The feasibility of solu-
+tions, measured as the average number of feasible solutions
+per batch—was also evaluated. Despite the use of enhance-
+ment algorithms, GFPack yielded only 64.2% feasible solu-
+tions in the garment dataset and 34.2% in the dental dataset.
+Meanwhile, GFPack++ achieved 100%, 98.4%, and 96.3%
+average rates of feasible solutions across the garment, den-
+tal, and rotation-inclusive dental datasets, respectively. Sig-
+nificantly, GFPack was unable to produce feasible solutions
+for the rotation-inclusive dental dataset, with the learning
+policy struggling to determine reasonable velocities amidst
+the greatly increased complexity of shape relationships.
+To further clarify the disparities between GFPack and
+GFPack++, we conducted ablation experiments on the pro-
+posed encoders. Table 3 shows that an accurate representa-
+18020
+
+
+PAGE 8
+tion of polygonal geometric features helps to reduce overlap
+areas.
+Detailed training information for GFPack and GF-
+Pack++ is provided in Supplementary Materials Sec. 3.
+Table 3. Performance comparison of GFPack++ and GFPack using
+different geometric encoders (first column) and relational encoders
+(second column) on the dental dataset. The results do not include
+enhancement.
+Geometric Enc.
+Relation Enc.
+Over.
+Util.
+GFPack
+GFPack
+13.2%
+-
+GFPack++
+GFPack
+8.38%
+-
+GFPack
+GFPack++
+1.89%
+72.84%
+GFPack++ (AvgPool)
+GFPack++
+0.85%
+73.11%
+GFPack++
+GFPack++
+0.08%
+74.25%
+6.3. Generalization and Scalability
+Number of polygons
+We tested the scalability of GF-
+Pack++ to the number of polygons in the Dental dataset,
+by training the model with a training set 24 to 64 polygons
+and validating it on a test set with 16 to 128 polygons. As
+shown in Fig. 8, our method maintains a low level of time
+consumption while avoiding significant decreases in space
+utilization when the number of polygons increases.
+20
+40
+60
+80
+100
+120
+Polygon Number
+0.650
+0.675
+0.700
+0.725
+0.750
+0.775
+0.800
+0.825
+0.850
+Utilization
+Utilization
+Generation Time
+Enhancement Time
+0
+10
+20
+30
+40
+50
+Time (s)
+Figure 8. Polygon number scalability of GFPack++ (16 to 128).
+Table 4. Generalization test on Dental (alphabet).
+Batch Size
+Valid Solutions
+Time
+GFPack++ (b = 128)
+38.53%
+4.21 s
+GFPack++ (b = 512)
+67.54%
+7.95 s
+Boundary and polygon shape variation
+The generaliza-
+tion capabilities of GFPack++ were assessed for polygon
+shapes and arbitrary boundaries using the Dental and Puz-
+zle datasets. For the Dental dataset, 128 groups of valid
+data were generated, and the model attained a packing suc-
+cess ratio of 67.54% with a batch size of 512, as detailed in
+Table 4. In the case of the Puzzle dataset, 128 new bound-
+aries with corresponding test data were created, approach-
+ing packing as a puzzle-solving task without enhancements.
+Performance was gauged using the Intersection over Union
+(IoU), defined as IoU =
+B∩(∪P)
+B∪(∪P), which quantifies the
+Table 5. Generalization test on Puzzle (arbitrary).
+Batch Size
+IoU (Min|Avg|Max)
+Time
+GFPack++ (b = 128)
+80.39 % | 93.75 % | 96.80 %
+3.27 s
+GFPack++ (b = 512)
+82.43 % | 94.91 % | 98.86 %
+4.23 s
+proportion of non-overlapping area within the boundary.
+This metric, akin to the overlap score in [7], underscores
+the model’s proficiency. Table 5 demonstrates GFPack++’s
+high IoU, underscoring its applicability in puzzle-solving
+contexts, while supplementary materials provide some vi-
+sual results.
+Comparison with [40]
+Table 6 shows that our method
+achieves results comparable to those in [40], which is de-
+signed for Atlas data. Our training data are generated by
+SVGnest, and we believe using the data from [40] (currently
+unavailable) could further improve our model. Training ex-
+clusively on the general dataset resulted in only a slight per-
+formance decrease. Refer to supplementary materials for
+visualizations.
+Table 6. Comparison of packing ratios (Min—Avg—Max) be-
+tween GFPack++ and [40]. GFPack++* means our method trained
+on the general dataset.
+Algo.
+Building
+Object
+[40]
+68.3 | 82.7 | 98.0
+37.7 | 68.7 | 86.2
+GFPack++
+66.0 | 80.2 | 98.9
+42.0 | 67.5 | 86.8
+GFPack++*
+61.5 | 78.4 | 97.4
+36.2 | 66.2 | 83.9
+7. Conclusions and Perspectives
+We present GFPack++, a novel packing framework utiliz-
+ing attention-based learning of gradient fields. GFPack++
+supports continuous rotation, substantially improving gen-
+eralization capabilities. It outperforms baseline algorithms
+in terms of space utilization and delivers efficiency that is an
+order of magnitude faster than prior diffusion-based meth-
+ods. We will release the source code and datasets to facili-
+tate further research.
+Future work
+Inspired by the observed utilization distri-
+bution shift, we speculate that the incorporation of GF-
+Pack++’s generation results into the teacher data could fur-
+ther enhance the learning. We are also interested in de-
+veloping a unified model for general 2D irregular packing,
+with challenges potentially arising in generating sufficiently
+diverse geometric features concisely and handling domain
+discrepancies. Furthermore, GFPack++ demonstrates po-
+tential in puzzle-solving, prompting an exploration of its
+adaptation to fragment reassembling problems [12, 26].
+Lastly, we plan to extend the proposed diffusion model to
+address 3D irregular packing problems.
+18021
+
+
+PAGE 9
+8. Acknowledgments
+We thank all reviewers for their valuable comments and
+constructive suggestions. This work is supported in part
+by grants from National Key Research and Development
+Program of China (Grant No. 2024YFB3309500) and Na-
+tional Natural Science Foundation of China (Grant Nos.
+62472258, U23A20312).
+References
+[1] Brenda S. Baker, E. G. Coffman, Jr., and Ronald L. Rivest.
+Orthogonal packings in two dimensions. SIAM Journal on
+Computing, 9(4):846–855, 1980. 3
+[2] J A Bennell and J F Oliveira. A tutorial in irregular shape
+packing problems. Journal of the Operational Research So-
+ciety, 60(sup1):S93–S105, 2009. 2
+[3] Julia A Bennell and Xiang Song.
+A comprehensive and
+robust procedure for obtaining the nofit polygon using
+minkowski sums.
+Computers & Operations Research, 35
+(1):267–281, 2008. Part Special Issue: Applications of OR
+in Finance. 2
+[4] Julia A Bennell and Xiang Song. A beam search implemen-
+tation for the irregular shape packing problem. Journal of
+Heuristics, 16:167–188, 2010. 2
+[5] Qiaodong Cui, Victor Rong, Desai Chen, and Wojciech Ma-
+tusik. Dense, interlocking-free and scalable spectral packing
+of generic 3d objects. ACM Trans. Graph., 42(4), 2023. 2, 6
+[6] Christer Ericson. Real-time collision detection. Crc Press,
+2004. 5
+[7] Hosseini et al. Puzzlefusion: Unleashing the power of dif-
+fusion models for spatial puzzle solving. In NeurIPS. 1, 2,
+8
+[8] A Miguel Gomes and Jos´e F Oliveira.
+Solving irregular
+strip packing problems by hybridising simulated annealing
+and linear programming. European Journal of Operational
+Research, 171(3):811–829, 2006. 2
+[9] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+Deep residual learning for image recognition. In 2016 IEEE
+Conference on Computer Vision and Pattern Recognition
+(CVPR), pages 770–778, 2016. 4
+[10] E Hopper and B.C.H Turton.
+An empirical investigation
+of meta-heuristic and heuristic algorithms for a 2d packing
+problem. European Journal of Operational Research, 128
+(1):34–57, 2001. 2
+[11] Ruizhen Hu, Juzhan Xu, Bin Chen, Minglun Gong, Hao
+Zhang, and Hui Huang. Tap-net: Transport-and-pack using
+reinforcement learning. ACM Trans. Graph., 39(6), 2020. 2
+[12] Qi-Xing Huang, Simon Fl¨ory, Natasha Gelfand, Michael
+Hofer, and Helmut Pottmann. Reassembling fractured ob-
+jects by geometric matching.
+ACM Trans. Graph., 25(3):
+569–578, 2006. 8
+[13] Sichao Huang, Ziwei Wang, Jie Zhou, and Jiwen Lu. Plan-
+ning irregular object packing via hierarchical reinforcement
+learning. IEEE Robotics and Automation Letters, 8(1):81–
+88, 2023. 2
+[14] Bonfim A. Junior, Pl´acido R. Pinheiro, and Rommel D.
+Saraiva.
+A hybrid methodology for tackling the irregular
+strip packing problem. IFAC Proceedings Volumes, 46(7):
+396–401, 2013. 2
+[15] Thomas N. Kipf and Max Welling. Semi-supervised classi-
+fication with graph convolutional networks. In International
+Conference on Learning Representations, 2017. 4
+[16] P.E. Kloeden and E. Platen. Numerical Solution of Stochastic
+Differential Equations. Springer Berlin Heidelberg, 2011. 6
+[17] Aline A.S. Leao, Franklina M.B. Toledo, Jos´e Fernando
+Oliveira, Maria Ant´onia Carravilla, and Ram´on Alvarez-
+Vald´es. Irregular packing problems: A review of mathemati-
+cal models. European Journal of Operational Research, 282
+(3):803–822, 2020. 2
+[18] Junhyun Lee, Inyeop Lee, and Jaewoo Kang. Self-attention
+graph pooling.
+In Proceedings of the 36th International
+Conference on Machine Learning, pages 3734–3743. PMLR,
+2019. 4
+[19] Weiyu Liu, Yilun Du, Tucker Hermans, Sonia Chernova, and
+Chris Paxton.
+Structdiffusion: Language-guided creation
+of physically-valid structures using unseen objects. In RSS
+2023, 2023. 2
+[20] Eunice Lopez, Gabriela Ochoa, Hugo Terashima-Mar´ın,
+and Edmund Burke.
+An effective heuristic for the two-
+dimensional irregular bin packing problem. Annals of Op-
+erations Research, 206:241–264, 2013. 2, 6
+[21] Ilya Loshchilov and Frank Hutter.
+Decoupled weight de-
+cay regularization. In International Conference on Learning
+Representations, 2019. 6
+[22] Jia-Hui Pan, Ka-Hei Hui, Xiaojie Gao, Shize Zhu, Yun Liu,
+Pheng-Ann Heng, and Chi-Wing Fu.
+Sdf-pack: Towards
+compact bin packing with signed-distance-field minimiza-
+tion. In 2023 IEEE/RSJ International Conference on Intelli-
+gent Robots and Systems (IROS), pages 10612–10619, 2023.
+2
+[23] Guocheng Qian, Yuchen Li, Houwen Peng, Jinjie Mai,
+Hasan Hammoud,
+Mohamed Elhoseiny,
+and Bernard
+Ghanem. Pointnext: Revisiting pointnet++ with improved
+training and scaling strategies. In Advances in Neural Infor-
+mation Processing Systems (NeurIPS), 2022. 1
+[24] Jack Qiao.
+Svgnest.
+https : / / github . com /
+Jack000/SVGnest, 2017. 5, 7
+[25] T. Romanova, J. Bennell, Y. Stoyan, and A. Pankratov. Pack-
+ing of concave polyhedra with continuous rotations using
+nonlinear optimisation.
+European Journal of Operational
+Research, 268(1):37–53, 2018. 2
+[26] Silvia Sell´an, Yun-Chun Chen, Ziyi Wu, Animesh Garg, and
+Alec Jacobson. Breaking bad: A dataset for geometric frac-
+ture and reassembly. In Thirty-sixth Conference on Neural
+Information Processing Systems Datasets and Benchmarks
+Track, 2022. 8
+[27] Mohamed A. Shalaby and Mohamed Kashkoush. A particle
+swarm optimization algorithm for a 2-d irregular strip pack-
+ing problem. American Journal of Operations Research, 03
+(02):268–278, 2013. 2
+[28] Yang Song, Jascha Sohl-Dickstein, Diederik P Kingma, Ab-
+hishek Kumar, Stefano Ermon, and Ben Poole. Score-based
+generative modeling through stochastic differential equa-
+tions. In International Conference on Learning Represen-
+tations, 2021. 5
+18022
+
+
+PAGE 10
+[29] Matthew Tancik, Pratul P. Srinivasan, Ben Mildenhall, Sara
+Fridovich-Keil, Nithin Raghavan, Utkarsh Singhal, Ravi Ra-
+mamoorthi, Jonathan T. Barron, and Ren Ng. Fourier fea-
+tures let networks learn high frequency functions in low di-
+mensional domains. In Proceedings of the 34th International
+Conference on Neural Information Processing Systems, Red
+Hook, NY, USA, 2020. Curran Associates Inc. 4
+[30] Ernesto Lo Valvo.
+Meta-heuristic algorithms for nesting
+problem of rectangular pieces. Procedia Engineering, 183:
+291–296, 2017.
+17th International Conference on Sheet
+Metal, SHEMET17. 6
+[31] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszko-
+reit, Llion Jones, Aidan N Gomez, Ł ukasz Kaiser, and Illia
+Polosukhin. Attention is all you need. In Advances in Neu-
+ral Information Processing Systems. Curran Associates, Inc.,
+2017. 4
+[32] Petar Veliˇckovi´c, Guillem Cucurull, Arantxa Casanova,
+Adriana Romero, Pietro Li`o, and Yoshua Bengio. Graph at-
+tention networks. In International Conference on Learning
+Representations, 2018. 4
+[33] Pascal Vincent. A connection between score matching and
+denoising autoencoders. Neural computation, 23(7):1661–
+1674, 2011. 5
+[34] Ziqi Wang, Peng Song, and Mark Pauly. State of the art on
+computational design of assemblies with rigid parts. Com-
+puter Graphics Forum, 40(2):633–657, 2021. 1
+[35] Qiuhong Anna Wei, Sijie Ding, Jeong Joon Park, Rahul
+Sajnani, Adrien Poulenard, Srinath Sridhar, and Leonidas
+Guibas. Lego-net: Learning regular rearrangements of ob-
+jects in rooms. In 2023 IEEE/CVF Conference on Computer
+Vision and Pattern Recognition (CVPR). IEEE, 2023. 2
+[36] Mingdong Wu, Fangwei Zhong, Yulong Xia, and Hao Dong.
+Targf: Learning target gradient field to rearrange objects
+without explicit goal specification. In Advances in Neural
+Information Processing Systems, pages 31986–31999. Cur-
+ran Associates, Inc., 2022. 2
+[37] Juzhan Xu, Minglun Gong, Hao Zhang, Hui Huang, and
+Ruizhen Hu. Neural packing: from visual sensing to rein-
+forcement learning. ACM Trans. Graph., 42(6), 2023. 1,
+2
+[38] Qun-Ce Xu, Hao-Xiang Chen, Jiacheng Hua, Xiaohua Zhan,
+Yong-Liang Yang, and Tai-Jiang Mu. Fragmentdiff: A dif-
+fusion model for fractured object assembly. In SIGGRAPH
+Asia 2024 Conference Papers, New York, NY, USA, 2024.
+Association for Computing Machinery. 2
+[39] Tianyang Xue, Mingdong Wu, Lin Lu, Haoxuan Wang, Hao
+Dong, and Baoquan Chen. Learning gradient fields for scal-
+able and generalizable irregular packing. In SIGGRAPH Asia
+2023 Conference Papers, New York, NY, USA, 2023. Asso-
+ciation for Computing Machinery. 1, 2, 3, 5
+[40] Zeshi Yang, Zherong Pan, Manyi Li, Kui Wu, and Xifeng
+Gao. Learning based 2d irregular shape packing. ACM Trans.
+Graph., 42(6), 2023. 1, 2, 5, 8
+[41] Jonathan Young.
+Xatlas.
+https://github.com/
+jpcy/xatlas, 2022. 2, 6
+[42] Jingwei Zhang, Bin Zi, and Xiaoyu Ge. Attend2Pack: Bin
+Packing through Deep Reinforcement Learning with Atten-
+tion. arXiv e-prints, art. arXiv:2107.04333, 2021. 2
+[43] Hang Zhao, Qijin She, Chenyang Zhu, Yin Yang, and Kai
+Xu. Online 3d bin packing with constrained deep reinforce-
+ment learning. Proceedings of the AAAI Conference on Arti-
+ficial Intelligence, 35(1):741–749, 2021. 2
+[44] Hang Zhao, Yang Yu, and Kai Xu. Learning efficient online
+3d bin packing on packing configuration trees. In Interna-
+tional Conference on Learning Representations, 2022. 2
+[45] Hang Zhao, Zherong Pan, Yang Yu, and Kai Xu. Learning
+physically realizable skills for online packing of general 3d
+shapes. ACM Trans. Graph., 42(5), 2023. 2
+18023

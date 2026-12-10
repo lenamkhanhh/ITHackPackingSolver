@@ -1,0 +1,281 @@
+{
+  "integrity": "PASS",
+  "full120_runs": 116,
+  "completed_full120_including_superseded": 117,
+  "base_full120_runs": 108,
+  "conditional_confirmation_runs": 8,
+  "superseded_completed_runs": 1,
+  "unique_inputs": 40,
+  "probe_runs": 72,
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "development": {
+    "cases": 4,
+    "runs": 12,
+    "stats": {
+      "reference": {
+        "runs": 4,
+        "accepted": 4,
+        "sum_WA": 8786498.9557885,
+        "mean_utilization": 0.7559305845614306,
+        "mean_wall": 99.44847344999971,
+        "max_wall": 101.49691029999849,
+        "timeouts": 0,
+        "invalid": 0
+      },
+      "reference_tail": {
+        "runs": 4,
+        "accepted": 4,
+        "sum_WA": 8786498.9557885,
+        "mean_utilization": 0.7559305845614306,
+        "mean_wall": 110.59805030000007,
+        "max_wall": 110.82602080000106,
+        "timeouts": 0,
+        "invalid": 0
+      },
+      "research_search": {
+        "runs": 4,
+        "accepted": 4,
+        "sum_WA": 8164946.851648999,
+        "mean_utilization": 0.7731959207875279,
+        "mean_wall": 110.19825834999983,
+        "max_wall": 111.39486969999962,
+        "timeouts": 0,
+        "invalid": 0
+      }
+    },
+    "comparisons": {
+      "reference_tail": {
+        "wins": 0,
+        "ties": 4,
+        "losses": 0,
+        "waste_reduction_percent": 0.0
+      },
+      "research_search": {
+        "wins": 2,
+        "ties": 2,
+        "losses": 0,
+        "waste_reduction_percent": 7.073945006617521
+      }
+    }
+  },
+  "primary_evaluation": {
+    "cases": 36,
+    "runs": 72,
+    "stats": {
+      "reference": {
+        "runs": 36,
+        "accepted": 36,
+        "sum_WA": 72935578.000363,
+        "mean_utilization": 0.7748901913569043,
+        "mean_wall": 99.96414488333332,
+        "max_wall": 104.47908000000098,
+        "timeouts": 0,
+        "invalid": 0
+      },
+      "research_search": {
+        "runs": 36,
+        "accepted": 36,
+        "sum_WA": 70967446.32687601,
+        "mean_utilization": 0.7809646718306296,
+        "mean_wall": 110.60717948055552,
+        "max_wall": 112.33994340000027,
+        "timeouts": 0,
+        "invalid": 0
+      }
+    },
+    "comparisons": {
+      "research_search": {
+        "wins": 4,
+        "ties": 32,
+        "losses": 0,
+        "waste_reduction_percent": 2.6984521511260184
+      }
+    }
+  },
+  "main_all40": {
+    "cases": 40,
+    "runs": 80,
+    "stats": {
+      "reference": {
+        "runs": 40,
+        "accepted": 40,
+        "sum_WA": 81722076.95615152,
+        "mean_utilization": 0.772994230677357,
+        "mean_wall": 99.86340558500001,
+        "max_wall": 104.47908000000098,
+        "timeouts": 0,
+        "invalid": 0
+      },
+      "research_search": {
+        "runs": 40,
+        "accepted": 40,
+        "sum_WA": 79132393.178525,
+        "mean_utilization": 0.7801877967263194,
+        "mean_wall": 110.64982048749998,
+        "max_wall": 112.33994340000027,
+        "timeouts": 0,
+        "invalid": 0
+      }
+    },
+    "comparisons": {
+      "research_search": {
+        "wins": 6,
+        "ties": 34,
+        "losses": 0,
+        "waste_reduction_percent": 3.1688912887224197
+      }
+    }
+  },
+  "secondary_seed": {
+    "cases": 8,
+    "runs": 16,
+    "stats": {
+      "reference": {
+        "runs": 8,
+        "accepted": 8,
+        "sum_WA": 17085603.292503,
+        "mean_utilization": 0.7626999542707916,
+        "mean_wall": 99.02353055000026,
+        "max_wall": 100.89190469999994,
+        "timeouts": 0,
+        "invalid": 0
+      },
+      "research_search": {
+        "runs": 8,
+        "accepted": 8,
+        "sum_WA": 16312658.768033,
+        "mean_utilization": 0.7734352948884305,
+        "mean_wall": 110.60105768750009,
+        "max_wall": 111.3578892000005,
+        "timeouts": 0,
+        "invalid": 0
+      }
+    },
+    "comparisons": {
+      "research_search": {
+        "wins": 2,
+        "ties": 6,
+        "losses": 0,
+        "waste_reduction_percent": 4.523952190843383
+      }
+    }
+  },
+  "conditional_confirmation": {
+    "cases": 4,
+    "runs": 8,
+    "stats": {
+      "reference": {
+        "runs": 4,
+        "accepted": 4,
+        "sum_WA": 9031247.565903,
+        "mean_utilization": 0.74913201205825,
+        "mean_wall": 101.11207424999975,
+        "max_wall": 104.0725162000017,
+        "timeouts": 0,
+        "invalid": 0
+      },
+      "research_search": {
+        "runs": 4,
+        "accepted": 4,
+        "sum_WA": 7573363.443015003,
+        "mean_utilization": 0.7896287932495832,
+        "mean_wall": 110.72566019999977,
+        "max_wall": 110.86521859999993,
+        "timeouts": 0,
+        "invalid": 0
+      }
+    },
+    "comparisons": {
+      "research_search": {
+        "wins": 3,
+        "ties": 1,
+        "losses": 0,
+        "waste_reduction_percent": 16.142665919071497
+      }
+    }
+  },
+  "native_diagnostics": {
+    "main": {
+      "reference": {
+        "native_errors": 3,
+        "native_timeouts": 0,
+        "rejected_candidates": 0
+      },
+      "research_search": {
+        "native_errors": 0,
+        "native_timeouts": 0,
+        "rejected_candidates": 0
+      }
+    },
+    "development": {
+      "reference": {
+        "native_errors": 0,
+        "native_timeouts": 0,
+        "rejected_candidates": 0
+      },
+      "research_search": {
+        "native_errors": 0,
+        "native_timeouts": 0,
+        "rejected_candidates": 0
+      },
+      "reference_tail": {
+        "native_errors": 0,
+        "native_timeouts": 0,
+        "rejected_candidates": 0
+      }
+    },
+    "stability": {
+      "reference": {
+        "native_errors": 0,
+        "native_timeouts": 0,
+        "rejected_candidates": 0
+      },
+      "research_search": {
+        "native_errors": 0,
+        "native_timeouts": 0,
+        "rejected_candidates": 0
+      }
+    },
+    "confirmation": {
+      "reference": {
+        "native_errors": 0,
+        "native_timeouts": 0,
+        "rejected_candidates": 0
+      },
+      "research_search": {
+        "native_errors": 0,
+        "native_timeouts": 0,
+        "rejected_candidates": 0
+      }
+    }
+  },
+  "probes": {
+    "screen": {
+      "runs": 36,
+      "full_targets": 0,
+      "invalid": 0
+    },
+    "screen_known": {
+      "runs": 36,
+      "full_targets": 12,
+      "invalid": 1
+    }
+  },
+  "recommendation": {
+    "recommended": "research_search",
+    "candidate": "research_search",
+    "profile": "local_feasible",
+    "stable_on_measured_benchmark": true,
+    "entrypoint": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_research\\IT_Hackathon_2026_PS_DEEP_20261210\\solver.py",
+    "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "stability_checks": {
+      "all_main_and_repeat_accepted": true,
+      "evaluation_WA_lower": true,
+      "evaluation_more_wins_than_losses": true,
+      "evaluation_at_most_three_losses": true,
+      "secondary_seed_WA_lower": true,
+      "secondary_more_wins_than_losses": true
+    },
+    "warning": "All 40 inputs were previously benchmarked; this is tuning/replication, not unseen test performance. No claim of global optimality or SOTA."
+  }
+}

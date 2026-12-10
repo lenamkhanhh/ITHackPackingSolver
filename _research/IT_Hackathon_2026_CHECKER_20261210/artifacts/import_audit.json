@@ -1,0 +1,66 @@
+[
+  {
+    "file": "checker.py",
+    "imports": [
+      "argparse",
+      "collections",
+      "dataclasses",
+      "json",
+      "math",
+      "numpy",
+      "pathlib",
+      "shapely.geometry",
+      "shapely.strtree"
+    ]
+  },
+  {
+    "file": "audit_corpus.py",
+    "imports": [
+      "checker",
+      "collections",
+      "hashlib",
+      "itertools",
+      "json",
+      "math",
+      "pathlib"
+    ]
+  },
+  {
+    "file": "build_corpus.py",
+    "imports": [
+      "copy",
+      "json",
+      "math",
+      "pathlib"
+    ]
+  },
+  {
+    "file": "benchmark_fair.py",
+    "imports": [
+      "argparse",
+      "checker",
+      "csv",
+      "hashlib",
+      "importlib.metadata",
+      "json",
+      "pathlib",
+      "platform",
+      "psutil",
+      "random",
+      "subprocess",
+      "sys",
+      "time"
+    ]
+  },
+  {
+    "file": "qualify.py",
+    "imports": [
+      "hashlib",
+      "json",
+      "pathlib",
+      "subprocess",
+      "sys",
+      "xml.etree.ElementTree"
+    ]
+  }
+]

@@ -1,0 +1,99 @@
+{
+  "valid": true,
+  "n": 17,
+  "WA": 1682695.2835235,
+  "utilization": 0.8130338573862778,
+  "errors": [],
+  "placed_count": 391,
+  "minimum_gap_among_nearby_pairs": 1.0004657005477626,
+  "baseline_n": 13,
+  "area_upper_bound": 20,
+  "backend": "packingsolver_adaptive",
+  "seed": 42,
+  "workers": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "target_n": 14,
+      "seconds": 13,
+      "seed": 42,
+      "engine": "packingsolver",
+      "worker_seconds": 13.319198999999571,
+      "strip_width": 5060.878600768062,
+      "validation": {
+        "valid": true,
+        "n": 14,
+        "WA": 2973984.351137,
+        "utilization": 0.6695572943181111,
+        "errors": [],
+        "placed_count": 322,
+        "minimum_gap_among_nearby_pairs": 1.0000658248281977
+      },
+      "next_target_n": 16,
+      "incumbent_n": 14
+    },
+    {
+      "attempt": 1,
+      "target_n": 16,
+      "seconds": 22,
+      "seed": 43,
+      "engine": "packingsolver",
+      "worker_seconds": 22.51396510000086,
+      "strip_width": 5810.518435780824,
+      "validation": {
+        "valid": true,
+        "n": 16,
+        "WA": 2113124.972728,
+        "utilization": 0.7652083363635556,
+        "errors": [],
+        "placed_count": 368,
+        "minimum_gap_among_nearby_pairs": 1.0062831186790828
+      },
+      "next_target_n": 17,
+      "incumbent_n": 16
+    },
+    {
+      "attempt": 2,
+      "target_n": 17,
+      "seconds": 29,
+      "seed": 44,
+      "engine": "packingsolver",
+      "worker_seconds": 29.3695074999996,
+      "status": "no_feasible_certificate",
+      "strip_width": null,
+      "validation": {
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "errors": [],
+        "placed_count": 0,
+        "minimum_gap_among_nearby_pairs": null
+      },
+      "next_target_n": 17,
+      "incumbent_n": 16
+    },
+    {
+      "attempt": 3,
+      "target_n": 17,
+      "seconds": 44,
+      "seed": 45,
+      "engine": "packingsolver",
+      "worker_seconds": 45.09769849999975,
+      "strip_width": 5994.0,
+      "validation": {
+        "valid": true,
+        "n": 17,
+        "WA": 1682695.2835235,
+        "utilization": 0.8130338573862778,
+        "errors": [],
+        "placed_count": 391,
+        "minimum_gap_among_nearby_pairs": 1.0004657005477626
+      },
+      "next_target_n": 18,
+      "incumbent_n": 17
+    }
+  ],
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 111.20213009999861
+}

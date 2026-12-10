@@ -1,0 +1,16 @@
+{
+  "valid": true,
+  "n": 34,
+  "WA": 2148397.984984,
+  "utilization": 0.7612891127795556,
+  "errors": [],
+  "placed_count": 476,
+  "minimum_gap_among_nearby_pairs": 1.0500770855251786,
+  "baseline_n": 28,
+  "area_upper_bound": 44,
+  "seed": 42,
+  "workers": 3,
+  "backend": "packingsolver",
+  "budget_seconds": 40.0,
+  "elapsed_seconds": 31.56734250000045
+}

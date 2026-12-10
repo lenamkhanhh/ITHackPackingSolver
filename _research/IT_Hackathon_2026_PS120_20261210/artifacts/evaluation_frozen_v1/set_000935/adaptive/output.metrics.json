@@ -1,0 +1,100 @@
+{
+  "valid": true,
+  "n": 11,
+  "WA": 2067923.728362999,
+  "utilization": 0.7702306968485557,
+  "errors": [],
+  "placed_count": 352,
+  "minimum_gap_among_nearby_pairs": 1.0007972290744513,
+  "baseline_n": 9,
+  "area_upper_bound": 14,
+  "backend": "packingsolver_adaptive",
+  "seed": 42,
+  "workers": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "target_n": 10,
+      "seconds": 13,
+      "seed": 42,
+      "engine": "packingsolver",
+      "worker_seconds": 13.802611899998737,
+      "strip_width": 5390.371854716179,
+      "validation": {
+        "valid": true,
+        "n": 10,
+        "WA": 2698112.4803299997,
+        "utilization": 0.7002097244077778,
+        "errors": [],
+        "placed_count": 320,
+        "minimum_gap_among_nearby_pairs": 1.000891961799026
+      },
+      "next_target_n": 11,
+      "incumbent_n": 10
+    },
+    {
+      "attempt": 1,
+      "target_n": 11,
+      "seconds": 22,
+      "seed": 43,
+      "engine": "packingsolver",
+      "worker_seconds": 22.325017000001026,
+      "strip_width": 5690.117108582161,
+      "validation": {
+        "valid": true,
+        "n": 11,
+        "WA": 2067923.728362999,
+        "utilization": 0.7702306968485557,
+        "errors": [],
+        "placed_count": 352,
+        "minimum_gap_among_nearby_pairs": 1.0007972290744513
+      },
+      "next_target_n": 12,
+      "incumbent_n": 11
+    },
+    {
+      "attempt": 2,
+      "target_n": 12,
+      "seconds": 29,
+      "seed": 44,
+      "engine": "packingsolver",
+      "worker_seconds": 29.173539600000367,
+      "status": "no_feasible_certificate",
+      "strip_width": null,
+      "validation": {
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "errors": [],
+        "placed_count": 0,
+        "minimum_gap_among_nearby_pairs": null
+      },
+      "next_target_n": 12,
+      "incumbent_n": 11
+    },
+    {
+      "attempt": 3,
+      "target_n": 12,
+      "seconds": 44,
+      "seed": 45,
+      "engine": "packingsolver",
+      "worker_seconds": 44.151172800000495,
+      "status": "no_feasible_certificate",
+      "strip_width": null,
+      "validation": {
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "errors": [],
+        "placed_count": 0,
+        "minimum_gap_among_nearby_pairs": null
+      },
+      "next_target_n": 12,
+      "incumbent_n": 11
+    }
+  ],
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 110.00943709999956
+}

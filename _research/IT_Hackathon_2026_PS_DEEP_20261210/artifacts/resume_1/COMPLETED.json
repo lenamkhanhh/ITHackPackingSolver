@@ -1,0 +1,11 @@
+{
+  "runs": 80,
+  "elapsed_seconds": 2230.03605283097,
+  "elapsed_note": "Approximate active batch time excludes user sleep/pause; per-input wall times measured individually.",
+  "plan_sha256": "ae9afdff453fcae5ebc7f49bbf061ef33ea274d091ded997186a22b086ab7a46",
+  "results_sha256": "dc79fbad7c13e19e08e2a59dc4a95adefce028e589125e36a381b5b188e5df47",
+  "resume_plan_sha256": "aca2b4bd933995418328c0325ee32cc9c160ffa79d826c963007cc9eca7a8e68",
+  "retained_runs": 48,
+  "resumed_runs": 32,
+  "superseded_completed_runs": 1
+}

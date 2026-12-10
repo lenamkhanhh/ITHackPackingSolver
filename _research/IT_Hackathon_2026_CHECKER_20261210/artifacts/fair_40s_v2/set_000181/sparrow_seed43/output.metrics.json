@@ -1,0 +1,94 @@
+{
+  "valid": true,
+  "n": 18,
+  "WA": 3527361.2658059997,
+  "utilization": 0.608070970466,
+  "errors": [],
+  "placed_count": 540,
+  "minimum_gap_among_nearby_pairs": null,
+  "baseline_n": 18,
+  "area_upper_bound": 29,
+  "seed": 43,
+  "workers": 3,
+  "backend": "sparrow",
+  "attempts": [
+    {
+      "attempt": 0,
+      "target_n": 24,
+      "seconds": 7,
+      "seed": 43,
+      "engine": "sparrow",
+      "strip_width": 7200.564453125,
+      "worker_seconds": 8.090383900000234,
+      "spyrrow_version": "0.10.0",
+      "validation": {
+        "valid": true,
+        "n": 1,
+        "WA": 8695964.514767,
+        "utilization": 0.03378172058144445,
+        "errors": [],
+        "placed_count": 30,
+        "minimum_gap_among_nearby_pairs": 1.0777406876974445
+      }
+    },
+    {
+      "attempt": 1,
+      "target_n": 23,
+      "seconds": 7,
+      "seed": 44,
+      "engine": "sparrow",
+      "strip_width": 6834.5107421875,
+      "worker_seconds": 8.127153800000087,
+      "spyrrow_version": "0.10.0",
+      "validation": {
+        "valid": true,
+        "n": 6,
+        "WA": 7175787.088602,
+        "utilization": 0.20269032348866667,
+        "errors": [],
+        "placed_count": 180,
+        "minimum_gap_among_nearby_pairs": 1.0506192424513725
+      }
+    },
+    {
+      "attempt": 2,
+      "target_n": 22,
+      "seconds": 6,
+      "seed": 45,
+      "engine": "sparrow",
+      "strip_width": 6525.20947265625,
+      "worker_seconds": 6.774630800000523,
+      "spyrrow_version": "0.10.0",
+      "validation": {
+        "valid": true,
+        "n": 10,
+        "WA": 5959645.14767,
+        "utilization": 0.33781720581444447,
+        "errors": [],
+        "placed_count": 300,
+        "minimum_gap_among_nearby_pairs": 1.0509874877340462
+      }
+    },
+    {
+      "attempt": 3,
+      "target_n": 21,
+      "seconds": 5,
+      "seed": 46,
+      "engine": "sparrow",
+      "strip_width": 6269.01025390625,
+      "worker_seconds": 5.735547700000097,
+      "spyrrow_version": "0.10.0",
+      "validation": {
+        "valid": true,
+        "n": 14,
+        "WA": 4743503.206738,
+        "utilization": 0.47294408814022226,
+        "errors": [],
+        "placed_count": 420,
+        "minimum_gap_among_nearby_pairs": 1.05020711412778
+      }
+    }
+  ],
+  "budget_seconds": 40.0,
+  "elapsed_seconds": 31.584173100000044
+}

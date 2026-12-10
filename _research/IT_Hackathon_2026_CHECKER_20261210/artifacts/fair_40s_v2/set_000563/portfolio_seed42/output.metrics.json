@@ -1,0 +1,92 @@
+{
+  "valid": true,
+  "n": 5,
+  "WA": 2248949.7173024993,
+  "utilization": 0.7501166980775,
+  "errors": [],
+  "placed_count": 155,
+  "minimum_gap_among_nearby_pairs": 1.0502147800588968,
+  "baseline_n": 4,
+  "area_upper_bound": 6,
+  "seed": 42,
+  "workers": 3,
+  "backend": "portfolio",
+  "attempts": [
+    {
+      "attempt": 0,
+      "target_n": 5,
+      "seconds": 7,
+      "seed": 42,
+      "engine": "packingsolver",
+      "worker_seconds": 7.392622000000301,
+      "validation": {
+        "valid": true,
+        "n": 5,
+        "WA": 2248949.7173024993,
+        "utilization": 0.7501166980775,
+        "errors": [],
+        "placed_count": 155,
+        "minimum_gap_among_nearby_pairs": 1.0502147800588968
+      }
+    },
+    {
+      "attempt": 1,
+      "target_n": 6,
+      "seconds": 7,
+      "seed": 43,
+      "engine": "sparrow",
+      "strip_width": 7203.505859375,
+      "worker_seconds": 7.2456185000000914,
+      "spyrrow_version": "0.10.0",
+      "validation": {
+        "valid": true,
+        "n": 2,
+        "WA": 6299579.886921,
+        "utilization": 0.30004667923100004,
+        "errors": [],
+        "placed_count": 62,
+        "minimum_gap_among_nearby_pairs": 1.1110065008652867
+      }
+    },
+    {
+      "attempt": 2,
+      "target_n": 6,
+      "seconds": 7,
+      "seed": 44,
+      "engine": "sparrow",
+      "strip_width": 7209.4345703125,
+      "worker_seconds": 7.2918119999994815,
+      "spyrrow_version": "0.10.0",
+      "validation": {
+        "valid": true,
+        "n": 2,
+        "WA": 6299579.886921,
+        "utilization": 0.30004667923100004,
+        "errors": [],
+        "placed_count": 62,
+        "minimum_gap_among_nearby_pairs": 1.0528100247875805
+      }
+    },
+    {
+      "attempt": 3,
+      "target_n": 6,
+      "seconds": 7,
+      "seed": 45,
+      "engine": "sparrow",
+      "strip_width": 7360.8271484375,
+      "worker_seconds": 7.26227100000051,
+      "spyrrow_version": "0.10.0",
+      "validation": {
+        "valid": true,
+        "n": 2,
+        "WA": 6299579.886921,
+        "utilization": 0.30004667923100004,
+        "errors": [],
+        "placed_count": 62,
+        "minimum_gap_among_nearby_pairs": 1.1171282405083964
+      }
+    }
+  ],
+  "budget_seconds": 40.0,
+  "elapsed_seconds": 30.998716799999784
+}

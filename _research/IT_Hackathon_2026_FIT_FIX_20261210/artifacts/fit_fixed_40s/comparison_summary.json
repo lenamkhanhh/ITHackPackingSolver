@@ -1,0 +1,63 @@
+{
+  "integrity": "PASS",
+  "checker_unchanged": true,
+  "protocol_unchanged": true,
+  "runs": 48,
+  "accepted": 48,
+  "toy_optimum_before": 8,
+  "toy_optimum_after": 16,
+  "real_seed42": [
+    {
+      "method": "baseline",
+      "old_WA": 20880599.471992,
+      "new_WA": 20880599.471992,
+      "old_utilization": 0.6133222320001481,
+      "new_utilization": 0.6133222320001481,
+      "wins": 0,
+      "ties": 6,
+      "losses": 0,
+      "waste_reduction_percent": 0.0,
+      "old_wall_total": 5.1853995999999825,
+      "new_wall_total": 5.165317699999832
+    },
+    {
+      "method": "packingsolver",
+      "old_WA": 13438460.5655095,
+      "new_WA": 13236942.8591855,
+      "old_utilization": 0.7511396191572315,
+      "new_utilization": 0.7548714285336019,
+      "wins": 1,
+      "ties": 5,
+      "losses": 0,
+      "waste_reduction_percent": 1.4995594572878792,
+      "old_wall_total": 189.24817769999936,
+      "new_wall_total": 188.6486892999992
+    },
+    {
+      "method": "sparrow",
+      "old_WA": 14919533.594335001,
+      "new_WA": 15170461.905203499,
+      "old_utilization": 0.7237123408456482,
+      "new_utilization": 0.7190655202740093,
+      "wins": 0,
+      "ties": 5,
+      "losses": 1,
+      "waste_reduction_percent": -1.6818777160954703,
+      "old_wall_total": 193.9886572000005,
+      "new_wall_total": 193.6719830000011
+    },
+    {
+      "method": "portfolio",
+      "old_WA": 14770601.419024,
+      "new_WA": 14601495.332077,
+      "old_utilization": 0.7264703440921482,
+      "new_utilization": 0.7296019382948704,
+      "wins": 1,
+      "ties": 4,
+      "losses": 1,
+      "waste_reduction_percent": 1.1448828801865654,
+      "old_wall_total": 194.03306949999933,
+      "new_wall_total": 193.8859100999989
+    }
+  ]
+}

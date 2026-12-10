@@ -1,0 +1,15 @@
+{
+  "python": "3.14.10 (tags/v3.14.10:b703b2c, Oct 25 2026, 17:36:52) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.3.5",
+    "shapely": "2.1.2",
+    "psutil": "7.2.2",
+    "pytest": "9.1.1",
+    "coverage": "7.15.2"
+  },
+  "solver_environment": "../IT_Hackathon_2026_E2E_20261210/environment.json",
+  "new_installs": [],
+  "checker": "1.0.1",
+  "main_geometry": "GEOS via Shapely; circles analytic, not polygon buffers"
+}

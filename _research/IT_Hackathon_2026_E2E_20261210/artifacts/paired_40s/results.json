@@ -1,0 +1,19 @@
+[
+  {
+    "case": "set_000376.json",
+    "backend": "sparrow",
+    "valid": true,
+    "n": 32,
+    "baseline_n": 28,
+    "utilization": 0.7165074002631111,
+    "WA": 2551433.397632,
+    "area_upper_bound": 44,
+    "placed_count": 448,
+    "wall_seconds": 32.85493489999999,
+    "solver_seconds": 32.263571800000136,
+    "worker_errors": 1,
+    "attempts": 4,
+    "input_sha256": "5abffa28326483726956676131099e6202738beab07c9e6bef3543724dcd2462",
+    "output_sha256": "73ce9783691d92c0ed0c21912664727cad9ca5b075a4abefcb4685d736a4eeb5"
+  }
+]

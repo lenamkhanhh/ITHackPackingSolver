@@ -1,0 +1,44 @@
+{
+  "integrity": "PASS",
+  "cases": 24,
+  "runs": 48,
+  "stats": {
+    "reference": {
+      "runs": 24,
+      "accepted": 24,
+      "invalid_geometry": 0,
+      "timeouts": 0,
+      "sum_WA": 49899823.265236005,
+      "mean_utilization": 0.7689822996979815,
+      "mean_wall_seconds": 99.77167662083343,
+      "max_wall_seconds": 103.02697980000084,
+      "mean_judge_seconds": 0.3576022916668838,
+      "attempts": 96,
+      "no_certificate": 70,
+      "errors": 0
+    },
+    "adaptive": {
+      "runs": 24,
+      "accepted": 24,
+      "invalid_geometry": 0,
+      "timeouts": 0,
+      "sum_WA": 50801528.088397,
+      "mean_utilization": 0.7648077403314953,
+      "mean_wall_seconds": 111.21784081666647,
+      "max_wall_seconds": 112.71751159999985,
+      "mean_judge_seconds": 0.2980878125002467,
+      "attempts": 96,
+      "no_certificate": 23,
+      "errors": 1
+    }
+  },
+  "comparisons": {
+    "adaptive": {
+      "wins": 1,
+      "ties": 20,
+      "losses": 3,
+      "waste_reduction_percent": -1.8070300938103578
+    }
+  },
+  "elapsed_batch_seconds": 1276.0942902000006
+}
