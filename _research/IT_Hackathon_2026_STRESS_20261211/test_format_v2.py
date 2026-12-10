@@ -32,3 +32,15 @@ def test_correction_runner_keeps_complete_fixed_seed_method_blocks():
         assert len(tasks)==4 and {t['case_id'] for t in tasks}=={cid}
         assert {(t['seed'],t['method']) for t in tasks}=={(s,m) for s in [42,314159] for m in ['current','geometry']}
     with pytest.raises(ValueError):run.tasks_for(plan,'gap_exact')
+
+def test_v2_actual_cli_uses_new_plan_and_old_solver(tmp_path,monkeypatch):
+    import sys
+    import run_v2 as run
+    if not (run.ROOT/'DATA_PLAN.json').exists():v2.build_v2(run.ROOT)
+    corpus.write(run.ROOT/'SOURCE_FREEZE.json',run.freeze())
+    dest=tmp_path/'corrective_smoke';monkeypatch.setattr(sys,'argv',['run_v2.py','--case','rotated_chiral','--output',str(dest)])
+    run.main()
+    rows=json.loads((dest/'results.json').read_text());seal=json.loads((dest/'VERIFIED.json').read_text())
+    assert seal['runs']==seal['accepted']==4 and all(r['n']==1 and r['accepted'] for r in rows)
+    assert seal['plan_sha256']==corpus.sha(run.ROOT/'DATA_PLAN.json')
+    with pytest.raises(FileExistsError):run.main()

@@ -1,0 +1,310 @@
+{
+  "status": "PASS",
+  "valid_witnesses": 12,
+  "invalid_outputs": 13,
+  "invalid_inputs": 5,
+  "all_pairs_and_index_agree": true,
+  "independent_witness_review": true,
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "review": "Internal programmatic review, not BTC or external certification; GEOS shared for geometric distances",
+  "witnesses": [
+    {
+      "id": "gap_exact",
+      "valid": true,
+      "n": 1,
+      "independent": {
+        "valid": true,
+        "errors": [],
+        "minimum_gap_mm": 1.0,
+        "kits": 1
+      },
+      "optimal_n": 1
+    },
+    {
+      "id": "gap_impossible",
+      "valid": true,
+      "n": 0,
+      "independent": {
+        "valid": true,
+        "errors": [],
+        "minimum_gap_mm": null,
+        "kits": 0
+      },
+      "optimal_n": 0
+    },
+    {
+      "id": "circle_boundary",
+      "valid": true,
+      "n": 3,
+      "independent": {
+        "valid": true,
+        "errors": [],
+        "minimum_gap_mm": 1.0,
+        "kits": 3
+      },
+      "optimal_n": 3
+    },
+    {
+      "id": "circle_oversize",
+      "valid": true,
+      "n": 0,
+      "independent": {
+        "valid": true,
+        "errors": [],
+        "minimum_gap_mm": null,
+        "kits": 0
+      },
+      "optimal_n": 0
+    },
+    {
+      "id": "mixed_curves",
+      "valid": true,
+      "n": 2,
+      "independent": {
+        "valid": true,
+        "errors": [],
+        "minimum_gap_mm": 2.0,
+        "kits": 2
+      },
+      "optimal_n": null
+    },
+    {
+      "id": "star128",
+      "valid": true,
+      "n": 2,
+      "independent": {
+        "valid": true,
+        "errors": [],
+        "minimum_gap_mm": 2.0,
+        "kits": 2
+      },
+      "optimal_n": null
+    },
+    {
+      "id": "star256",
+      "valid": true,
+      "n": 2,
+      "independent": {
+        "valid": true,
+        "errors": [],
+        "minimum_gap_mm": 2.0,
+        "kits": 2
+      },
+      "optimal_n": null
+    },
+    {
+      "id": "concave",
+      "valid": true,
+      "n": 1,
+      "independent": {
+        "valid": true,
+        "errors": [],
+        "minimum_gap_mm": 2.0,
+        "kits": 1
+      },
+      "optimal_n": null
+    },
+    {
+      "id": "rotated_chiral",
+      "valid": true,
+      "n": 1,
+      "independent": {
+        "valid": true,
+        "errors": [],
+        "minimum_gap_mm": null,
+        "kits": 1
+      },
+      "optimal_n": 1
+    },
+    {
+      "id": "needles",
+      "valid": true,
+      "n": 2,
+      "independent": {
+        "valid": true,
+        "errors": [],
+        "minimum_gap_mm": 2.0,
+        "kits": 2
+      },
+      "optimal_n": null
+    },
+    {
+      "id": "demand_skew",
+      "valid": true,
+      "n": 1,
+      "independent": {
+        "valid": true,
+        "errors": [],
+        "minimum_gap_mm": 2.0,
+        "kits": 1
+      },
+      "optimal_n": null
+    },
+    {
+      "id": "max30_40",
+      "valid": true,
+      "n": 1,
+      "independent": {
+        "valid": true,
+        "errors": [],
+        "minimum_gap_mm": 2.0,
+        "kits": 1
+      },
+      "optimal_n": null
+    }
+  ],
+  "negative_outputs": [
+    {
+      "id": "gap_099",
+      "expected_error": "GAP",
+      "observed": [
+        "GAP"
+      ]
+    },
+    {
+      "id": "outside_polygon",
+      "expected_error": "BOUNDARY",
+      "observed": [
+        "BOUNDARY"
+      ]
+    },
+    {
+      "id": "overlap",
+      "expected_error": "GAP",
+      "observed": [
+        "GAP"
+      ]
+    },
+    {
+      "id": "outside_circle",
+      "expected_error": "BOUNDARY",
+      "observed": [
+        "BOUNDARY"
+      ]
+    },
+    {
+      "id": "circle_gap",
+      "expected_error": "GAP",
+      "observed": [
+        "GAP"
+      ]
+    },
+    {
+      "id": "circle_wrong_field",
+      "expected_error": "SCHEMA",
+      "observed": [
+        "SCHEMA"
+      ]
+    },
+    {
+      "id": "missing_piece",
+      "expected_error": "KIT",
+      "observed": [
+        "KIT"
+      ]
+    },
+    {
+      "id": "extra_piece",
+      "expected_error": "KIT",
+      "observed": [
+        "GAP",
+        "KIT"
+      ]
+    },
+    {
+      "id": "missing_vertex",
+      "expected_error": "SCHEMA",
+      "observed": [
+        "SCHEMA"
+      ]
+    },
+    {
+      "id": "mirror",
+      "expected_error": "RIGID",
+      "observed": [
+        "RIGID"
+      ]
+    },
+    {
+      "id": "scale",
+      "expected_error": "RIGID",
+      "observed": [
+        "RIGID"
+      ]
+    },
+    {
+      "id": "wrong_id",
+      "expected_error": "SCHEMA",
+      "observed": [
+        "KIT",
+        "SCHEMA"
+      ]
+    },
+    {
+      "id": "bad_schema",
+      "expected_error": "SCHEMA",
+      "observed": [
+        "SCHEMA"
+      ]
+    }
+  ],
+  "negative_inputs": [
+    "zero_quantity",
+    "clockwise",
+    "duplicate_id",
+    "zero_radius",
+    "257_vertices"
+  ],
+  "hashes": {
+    "inputs/circle_boundary.json": "65ea0f36ee8f23cd291f51a59868afad8cc31fe0ffe2cb68d941a6d2ba969704",
+    "inputs/circle_oversize.json": "5ba2ba2ffcf4dfc24c957781b43b5bd326f0372c9bfd877d216d5ad8c6d17635",
+    "inputs/concave.json": "64f848278df9231bc379b5a04ebecc967828e0c197daf1d0f4e0f681a88b31ed",
+    "inputs/demand_skew.json": "2be54c52fcd6c7effed4db2101f245beacbfde9604bcbc448bfd128ebcfdbfb2",
+    "inputs/gap_exact.json": "888f20d772f2c76b5f791aeb0faddc73dba66fb9053b7dd2d860f9712844ee3a",
+    "inputs/gap_impossible.json": "cc8fe73f7c51ff2a4f0544dfd439ae47e59b16e189c542922a8f9f53d1001090",
+    "inputs/max30_40.json": "aa87af2948f1a39690332f008428127b388b10f325e498be8560bac66acc5f85",
+    "inputs/mixed_curves.json": "04b5786a6dd04feba9b77f26087b1f515353fc35ef9fe40adb731147dc652c96",
+    "inputs/needles.json": "e399b2379d6a01c097c502938503865fc1e5b80e92a87b253085c29b180e2484",
+    "inputs/rotated_chiral.json": "5c2e4b4d2e7b4a0c5242980dbe9aff00dda500915784b396f0aac47c441de06e",
+    "inputs/star128.json": "334a04bdd4f6828d52545a73fdf8ed93fe895217fc8fb94ed77a34ead7ec2147",
+    "inputs/star256.json": "459612f9a119de4f25f99af52dcf87c2cb00753c735d0e00806406c686f5a38c",
+    "review/invalid_inputs/257_vertices.json": "2ce3817754d0b130e4fe789cce058c760c8b1769ee7d5af165efc5bb1ce247c6",
+    "review/invalid_inputs/clockwise.json": "23f97e03db3ecc9969def09cd1d295c2b63511751bc7cbcd686d5f8460aaa451",
+    "review/invalid_inputs/duplicate_id.json": "989487eb8312529583abab9d6673dd2aae2c18d5a95f5477b5ece2bee030215f",
+    "review/invalid_inputs/zero_quantity.json": "90879f887921f555f096bb84e629bb4ee71c9b8caf986956a36639420d66f61f",
+    "review/invalid_inputs/zero_radius.json": "7d604fe354239eceaf8ad377a0f56c4e327f23105d738821b301c65a776e7892",
+    "review/invalid_outputs/bad_schema.json": "eabb7d0c522b9d4e214432946e633c21c6e29ac3af34202e5634c2b6af54a6d7",
+    "review/invalid_outputs/circle_gap.json": "62c061fd2528c1ad99a31134176014b0f69860eb93318008d3c3560ccceebd7c",
+    "review/invalid_outputs/circle_wrong_field.json": "ea7ce4a42dd77863c3ec166ca38530d01ccede7244b122bc5e36fb7d9c74ba64",
+    "review/invalid_outputs/extra_piece.json": "158a85175310e3dc6d9f1336802e259011c6ad6f9d8e4f75ab94b819b9447e20",
+    "review/invalid_outputs/gap_099.json": "a2426283e32ff381043054b617fc9b79fd882072a0004038471f6a90bf6f537c",
+    "review/invalid_outputs/mirror.json": "67cea0fe2d65e2c404b29cc7ae49c0d8bbd746ac869ac4421dd59a9e4ec2e741",
+    "review/invalid_outputs/missing_piece.json": "46abc87a68027895fc131bbab95e753eb6c0670b72bc09afecb36ea85388d055",
+    "review/invalid_outputs/missing_vertex.json": "5e9cddd18118fca209f313fd28a0e3c3dc439ee78a0c1a1163b02c241698588f",
+    "review/invalid_outputs/outside_circle.json": "5a0cec14c891e585672dec90ef15e7bdec3371823c19bb91d8ac3dfd6fb4198d",
+    "review/invalid_outputs/outside_polygon.json": "eab15754d97114fda49c73aded76c6cd79ab2423ff050f9d30f0ed874f907466",
+    "review/invalid_outputs/overlap.json": "3ba66d310242c461eb7edbc180a3c34f60f4720e6f5c672e281c7f8a15aae3c6",
+    "review/invalid_outputs/scale.json": "b07b347aea9f25fa346840d51975c006f15eda3ba4cd3694427c1c68c5260ccc",
+    "review/invalid_outputs/wrong_id.json": "403a109014e9afc96299f3444e4036c3ed4ac9a5ac8e6f19d5fb01798038f495",
+    "review/witnesses/circle_boundary.json": "0e6974a8154c37cea58f817bb0727e341872e68a8b444cac976e0898c4d8afa1",
+    "review/witnesses/circle_oversize.json": "a2f9634c0e6fc4514ddc078aec8081e159c520c3fb2b06ea644f435442308038",
+    "review/witnesses/concave.json": "97ad8dc90b6859f8c4cf12e62107d77b561262fcb778b5753796bb4efbf8cdbf",
+    "review/witnesses/demand_skew.json": "2c67d1a03f41ee4e27bca84ced67b1f99b5b89f154d9a47b16f49890d4eaa6f8",
+    "review/witnesses/gap_exact.json": "056ead6ce616193905c0a1c6994e0c73f026735bfba59109a454f15a1da60766",
+    "review/witnesses/gap_impossible.json": "a2f9634c0e6fc4514ddc078aec8081e159c520c3fb2b06ea644f435442308038",
+    "review/witnesses/max30_40.json": "2d33d91eeedd688434b0f8f9bb736f5227f9ce2b3e97eef6e4bcee975bd4a93c",
+    "review/witnesses/mixed_curves.json": "10d90659a4c0b9ab4608d86e7c8b56d5957d91accfb2b827e07507949c389590",
+    "review/witnesses/needles.json": "026099eec9d0420a952412873bbd5f419f60f729988deb8adb4353d9530a6164",
+    "review/witnesses/rotated_chiral.json": "7169a98e29d32b79bf44e72fd02982e25faea4f235da909bf7bbfc5177976617",
+    "review/witnesses/star128.json": "e6e80792852697201f069084dc9fbd5200e2f9d6a0388c981ccd94998d106b66",
+    "review/witnesses/star256.json": "4d735b933f885688ffeb3b49b98ed5f9c2c6cf287b47b3cbea79c630a03b08c7",
+    "DATA_PLAN.json": "2e9c6552b6ceec1efd00bbab891958b141756ac8af8a47604da2e5605cc4b0aa",
+    "review/invalid_inputs/format_seven_decimals.json": "593f2ad1a7887ea9d659fca1d2c98b15e0c65dd3f31c7d0bff7bb49c7ee12522"
+  },
+  "precision_gate": "PASS",
+  "precision_negative": {
+    "checker_parser_accepts": true,
+    "precision_rejected": true
+  },
+  "correction": "Three inputs corrected; nine other inputs remain byte-identical; original checker unchanged"
+}

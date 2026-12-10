@@ -1,0 +1,27 @@
+{
+  "v1_source": "Frozen v1 preserved",
+  "reason": "Late source-format audit found omission in reviewer; unchanged checker parser does not enforce input decimal limit",
+  "excluded": [
+    {
+      "case_id": "star128",
+      "reason": "Input coordinates exceeded six decimal places",
+      "v1_sha256": "57da4183edf334481e2c38518768df5315bf8b1f76bc6c75b487d9a3321fc7f7",
+      "excluded_runs": 4
+    },
+    {
+      "case_id": "star256",
+      "reason": "Input coordinates exceeded six decimal places",
+      "v1_sha256": "7cbfad2aa48dd8938230cd5518695f6ea000f123f476f80e97486b12d234e579",
+      "excluded_runs": 4
+    },
+    {
+      "case_id": "rotated_chiral",
+      "reason": "Input coordinates exceeded six decimal places",
+      "v1_sha256": "61a5e070749c2519a36281c04335b9cee4a301874f73b0b749ff11561103d8d7",
+      "excluded_runs": 4
+    }
+  ],
+  "total_excluded_v1_runs": 12,
+  "retained_input_identical_runs": 36,
+  "corrective_runs": 12
+}

@@ -1,0 +1,32 @@
+{
+  "input_id": "circle_boundary",
+  "expected_error": "GAP",
+  "output": {
+    "placements": [
+      {
+        "set_id": 0,
+        "piece_id": "c",
+        "center": [
+          750,
+          750
+        ]
+      },
+      {
+        "set_id": 1,
+        "piece_id": "c",
+        "center": [
+          2250.99,
+          750
+        ]
+      },
+      {
+        "set_id": 2,
+        "piece_id": "c",
+        "center": [
+          3752,
+          750
+        ]
+      }
+    ]
+  }
+}
