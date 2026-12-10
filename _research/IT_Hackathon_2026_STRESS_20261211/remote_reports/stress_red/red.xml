@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="5" time="0.057" timestamp="2026-12-10T17:25:23.140050+00:00" hostname="ff7d09592ff1"><testcase classname="test_stress" name="test_suite_spans_limits_and_has_explicit_ground_truth" time="0.002"><failure message="NotImplementedError: Constructed witnesses before benchmarking">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_suite_spans_limits_and_ha0')
+
+    def test_suite_spans_limits_and_has_explicit_ground_truth(tmp_path):
+&gt;       plan=corpus.build_suite(tmp_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_stress.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+destination = PosixPath('/tmp/pytest-of-root/pytest-0/test_suite_spans_limits_and_ha0')
+
+    def build_suite(destination):
+&gt;       raise NotImplementedError('Constructed witnesses before benchmarking')
+E       NotImplementedError: Constructed witnesses before benchmarking
+
+corpus.py:3: NotImplementedError</failure></testcase><testcase classname="test_stress" name="test_review_all_valid_witnesses_and_bad_outputs" time="0.001"><failure message="NotImplementedError: Constructed witnesses before benchmarking">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_review_all_valid_witnesse0')
+
+    def test_review_all_valid_witnesses_and_bad_outputs(tmp_path):
+&gt;       corpus.build_suite(tmp_path);qa=corpus.review_suite(tmp_path)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_stress.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+destination = PosixPath('/tmp/pytest-of-root/pytest-0/test_review_all_valid_witnesse0')
+
+    def build_suite(destination):
+&gt;       raise NotImplementedError('Constructed witnesses before benchmarking')
+E       NotImplementedError: Constructed witnesses before benchmarking
+
+corpus.py:3: NotImplementedError</failure></testcase><testcase classname="test_stress" name="test_independent_witness_review_does_not_accept_bad_transform_or_gap" time="0.000"><failure message="NotImplementedError: Independent transform and all-pairs distance review">def test_independent_witness_review_does_not_accept_bad_transform_or_gap():
+        data={'L':6000,'W':1500,'pieces':[{'id':'p','quantity':2,'vertices':[[0,0],[10,0],[10,10],[0,10]]}]}
+        transforms=[dict(set_id=0,piece_id='p',angle=0,x=0,y=0),dict(set_id=0,piece_id='p',angle=0,x=11,y=0)]
+        out={'placements':[dict(set_id=0,piece_id='p',vertices=[[x+t['x'],y] for x,y in data['pieces'][0]['vertices']]) for t in transforms]}
+&gt;       assert corpus.review_witness(data,out,transforms)['valid']
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_stress.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'L': 6000, 'W': 1500, 'pieces': [{'id': 'p', 'quantity': 2, 'vertices': [[0, 0], [10, 0], [10, 10], [0, 10]]}]}
+output = {'placements': [{'set_id': 0, 'piece_id': 'p', 'vertices': [[0, 0], [10, 0], [10, 10], [0, 10]]}, {'set_id': 0, 'piece_id': 'p', 'vertices': [[11, 0], [21, 0], [21, 10], [11, 10]]}]}
+transforms = [{'set_id': 0, 'piece_id': 'p', 'angle': 0, 'x': 0, ...}, {'set_id': 0, 'piece_id': 'p', 'angle': 0, 'x': 11, ...}]
+
+    def review_witness(data,output,transforms):
+&gt;       raise NotImplementedError('Independent transform and all-pairs distance review')
+E       NotImplementedError: Independent transform and all-pairs distance review
+
+corpus.py:7: NotImplementedError</failure></testcase><testcase classname="test_stress" name="test_benchmark_refuses_missing_or_stale_review" time="0.001"><failure message="NotImplementedError: Constructed witnesses before benchmarking">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_benchmark_refuses_missing0')
+
+    def test_benchmark_refuses_missing_or_stale_review(tmp_path):
+&gt;       corpus.build_suite(tmp_path)
+
+test_stress.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+destination = PosixPath('/tmp/pytest-of-root/pytest-0/test_benchmark_refuses_missing0')
+
+    def build_suite(destination):
+&gt;       raise NotImplementedError('Constructed witnesses before benchmarking')
+E       NotImplementedError: Constructed witnesses before benchmarking
+
+corpus.py:3: NotImplementedError</failure></testcase><testcase classname="test_stress" name="test_pairs_and_seeds_stay_on_same_worker" time="0.000"><failure message="NotImplementedError: Keep full case blocks on one worker">def test_pairs_and_seeds_stay_on_same_worker():
+&gt;       cases=[{'id':str(i)} for i in range(12)];all_tasks=run.make_schedule(cases,0,1)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_stress.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cases = [{'id': '0'}, {'id': '1'}, {'id': '2'}, {'id': '3'}, {'id': '4'}, {'id': '5'}, ...], shard = 0, shards = 1
+
+    def make_schedule(cases,shard,shards):
+&gt;       raise NotImplementedError('Keep full case blocks on one worker')
+E       NotImplementedError: Keep full case blocks on one worker
+
+stress_run.py:3: NotImplementedError</failure></testcase></testsuite></testsuites>
