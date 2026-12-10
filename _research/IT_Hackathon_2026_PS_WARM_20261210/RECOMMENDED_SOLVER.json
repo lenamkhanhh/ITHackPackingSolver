@@ -1,0 +1,12 @@
+{
+  "recommended": "current",
+  "mode": "current",
+  "entrypoint": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_PS_WARM_20261210\\warm.py",
+  "underlying_controller": "IT_Hackathon_2026_PS_DEEP_20261210/solver.py research_search local_feasible",
+  "runtime": "Compatible pinned-source Linux CLI build through PS_NATIVE_EXE; previous Windows recommendation unchanged",
+  "budget_seconds": 120,
+  "logical_cpus": 3,
+  "reason": "No candidate passes the predeclared three-root stability gates. Warm increases primary WA by 1.648588635487865 percent.",
+  "main_summary_sha256": "51cf575b023967d0ba26e8eec6261f6f7a83e029a5e6860a34ca78d72b76c540",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
+}

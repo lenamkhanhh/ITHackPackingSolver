@@ -1,7 +1,10 @@
 # Continuous native baselines and partial-layout warm start
 
-Status: remote qualification passed; paired full120 development/evaluation in progress.
-No new quality improvement is claimed until all planned comparisons are complete.
+Status: COMPLETE. All492 planned runs passed the unchanged checker and external
+hard120 deadline; all12 immutable shards were rejudged, collected and SHA256
+verified. Keep current (research_search/local_feasible). Warm-start increased
+primary waste by1.6486%; no candidate passed the three-root stability gates.
+Read RESULTS.md and FINAL_VERIFICATION.json for the final verdict.
 
 This stage keeps the original checker, geometry conversion, input bytes, 1 mm
 spacing, 1e-6 mm checker epsilon, no mirroring, and external 120 second budget.

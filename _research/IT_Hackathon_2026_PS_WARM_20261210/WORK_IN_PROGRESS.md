@@ -1,5 +1,13 @@
 # Continuation checkpoint
 
+FINAL: COMPLETE. All492 runs finished; all12 shards rejudged and received with
+matching inventory/size/SHA256. Main432/432 accepted; max111.475681618s.
+No candidate passes the predeclared stability gate; keep current. Warm increases
+WA1.6485886355%, cold0.3164617705%, continuous_prior18.0279686677%.
+All8 owned workers received graceful shutdown after verified collection.
+RESULTS.md, MAIN_RESULTS.md, FINAL_VERIFICATION.json and RECOMMENDED_SOLVER.json
+are authoritative. Instructions below are execution history, not pending work.
+
 Task: compare strong continuous native baselines and partial-layout warm start against unchanged current controller. Keep checker, same40 data and hard120; three roots42/314159/271828. User then required remote-only computation and explicitly requested the new Kaggle five-account skill.
 
 Local repo: D:/Code/Code/AIO/Code/ZaloAIC/_publish/packingsolver. New stage: _research/IT_Hackathon_2026_PS_WARM_20261210. Current local commit f598262, branch codex/packingsolver-full. No new-stage GitHub push yet. Do not edit frozen warm.py/experiment.py/native.cpp or previous checker/core files during the benchmark.

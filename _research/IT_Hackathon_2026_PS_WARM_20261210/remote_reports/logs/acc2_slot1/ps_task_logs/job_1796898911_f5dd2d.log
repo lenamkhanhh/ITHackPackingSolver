@@ -1,0 +1,630 @@
+Bundle SHA256 verified
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+Collecting numpy==2.3.5
+  Downloading numpy-2.3.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting shapely==2.1.2
+  Downloading shapely-2.1.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.8 kB)
+Collecting psutil==7.2.2
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting pytest==9.1.1
+  Downloading pytest-9.1.1-py3-none-any.whl.metadata (7.6 kB)
+Collecting coverage==7.15.2
+  Downloading coverage-7.15.2-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.6 kB)
+Collecting wrapt==1.17.3
+  Downloading wrapt-1.17.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.4 kB)
+Collecting iniconfig>=1.0.1 (from pytest==9.1.1)
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=22 (from pytest==9.1.1)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==9.1.1)
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.7.2 (from pytest==9.1.1)
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Downloading numpy-2.3.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 44.0 MB/s  0:00:00
+Downloading shapely-2.1.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 51.3 MB/s  0:00:00
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading pytest-9.1.1-py3-none-any.whl (386 kB)
+Downloading coverage-7.15.2-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (255 kB)
+Downloading wrapt-1.17.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (88 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 30.3 MB/s  0:00:00
+Installing collected packages: wrapt, pygments, psutil, pluggy, packaging, numpy, iniconfig, coverage, shapely, pytest
+
+Successfully installed coverage-7.15.2 iniconfig-2.3.1 numpy-2.3.5 packaging-26.4 pluggy-1.7.0 psutil-7.2.2 pygments-2.21.0 pytest-9.1.1 shapely-2.1.2 wrapt-1.17.3
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /kaggle/working/ps/upstream/.git/
+From https://github.com/fontanf/packingsolver
+ * branch            b8653b9db56aaf2193118f9ca7dedf0b52f0399c -> FETCH_HEAD
+error: unable to read sha1 file of .gitattributes (d91539bc1cc4ab2640ee3c3c4648f8cfa2b3d2cc)
+error: unable to read sha1 file of .gitignore (bb93c7949b1b81ff5d789e653446f3b1fd1b99ae)
+error: unable to read sha1 file of CMakeLists.txt (0969a4d6203d109b10daf977e769dfaaf10d4e44)
+error: unable to read sha1 file of LICENSE (0f766cd9f55f0d9b83f482756e60f8664dcb1da7)
+error: unable to read sha1 file of README.md (1db3824b1b00f63ccfbf5fdd12716e885a3d2c06)
+error: unable to read sha1 file of extern/CMakeLists.txt (45f17a9d18cf874af4c0f01cc0eef6b7b82f5794)
+error: unable to read sha1 file of include/packingsolver/algorithms/common.hpp (4254f7f8ce671e58f4315adbcedf37eeace2e3d2)
+error: unable to read sha1 file of include/packingsolver/algorithms/resource.hpp (90594c1d2dc6c1b90ace8c93e6c9d182a216f5ec)
+error: unable to read sha1 file of include/packingsolver/algorithms/truck.hpp (fd0d3d5aef8fe7a070184b176c52af951489ff04)
+error: unable to read sha1 file of include/packingsolver/box/algorithm_formatter.hpp (639656eae54af7962f4151c2bbbbe5fe837ef0b6)
+error: unable to read sha1 file of include/packingsolver/box/instance.hpp (8cb73b72d1f53b4871c0bc8e1b68c72bbdbade26)
+error: unable to read sha1 file of include/packingsolver/box/instance_builder.hpp (38fbe8bd70ab98397dde6f718842f08f00433cdc)
+error: unable to read sha1 file of include/packingsolver/box/optimize.hpp (538f633574c7cfe644f33db4f96400120c1932c9)
+error: unable to read sha1 file of include/packingsolver/box/post_process.hpp (83455cdc9e4818e0145f7c0ef27cb6738945fdf9)
+error: unable to read sha1 file of include/packingsolver/box/reduction.hpp (6fd8a581f284abdbec7d6d1395faabfcf03de1ca)
+error: unable to read sha1 file of include/packingsolver/box/solution.hpp (7f0969203301bbffc38615a73a9446625b23fed0)
+error: unable to read sha1 file of include/packingsolver/box/solution_builder.hpp (20bf6de4271967efbdc7321b4a09bafefd74be5f)
+error: unable to read sha1 file of include/packingsolver/boxstacks/algorithm_formatter.hpp (0bed095a8895a325b3983cfbe6b5510bb230995b)
+error: unable to read sha1 file of include/packingsolver/boxstacks/instance.hpp (e1f2221c31aad1c12ada86bcbe33196298d0743a)
+error: unable to read sha1 file of include/packingsolver/boxstacks/instance_builder.hpp (e7f4e856b3ae90b26e99dafbdda202b36844603a)
+error: unable to read sha1 file of include/packingsolver/boxstacks/optimize.hpp (8df45e39c8a08200ff27c2fdaf98debde86d0d90)
+error: unable to read sha1 file of include/packingsolver/boxstacks/post_process.hpp (959218740f6b862c82548c5e27b35f3509357d5d)
+error: unable to read sha1 file of include/packingsolver/boxstacks/reduction.hpp (0bfc662b1cbd00f476d77913820ccddda544748a)
+error: unable to read sha1 file of include/packingsolver/boxstacks/solution.hpp (55f12c2b1c0f392e5a477a90428583672e757d9c)
+error: unable to read sha1 file of include/packingsolver/boxstacks/solution_builder.hpp (f667f6ac0d1177352ebb881dfe53ac252fe35ab2)
+error: unable to read sha1 file of include/packingsolver/irregular/algorithm_formatter.hpp (722d994ad90b09c8c48fd86cf286199f944e902d)
+error: unable to read sha1 file of include/packingsolver/irregular/instance.hpp (95d9fac41ee0c2bc77b355957ecafdafa07f19d3)
+error: unable to read sha1 file of include/packingsolver/irregular/instance_builder.hpp (d4842b504c3ddc3508d17ec1b4f7d71b2650b68c)
+error: unable to read sha1 file of include/packingsolver/irregular/optimize.hpp (e66a1aa993ca32055149a75a6c4edf03ed237f92)
+error: unable to read sha1 file of include/packingsolver/irregular/post_process.hpp (86422ecb9e2a60712c72f8f5aed5a1492a845f57)
+error: unable to read sha1 file of include/packingsolver/irregular/reduction.hpp (2538b258190620977564ed0559b15bae6a444226)
+error: unable to read sha1 file of include/packingsolver/irregular/solution.hpp (0520fdf66570653688192e777d336c0b3cc66a76)
+error: unable to read sha1 file of include/packingsolver/irregular/solution_builder.hpp (30ad78e88a28a330c052283cfd46f6d33bedfc75)
+error: unable to read sha1 file of include/packingsolver/onedimensional/algorithm_formatter.hpp (051504d1793cddb7a5fff586d8f1dbee4b1d388d)
+error: unable to read sha1 file of include/packingsolver/onedimensional/instance.hpp (289a3b8c19060cfe64ab97b02fd556a8cd0cb1e4)
+error: unable to read sha1 file of include/packingsolver/onedimensional/instance_builder.hpp (6a099c76a688f46287095491405206753492fa54)
+error: unable to read sha1 file of include/packingsolver/onedimensional/optimize.hpp (ea319d8bf026242426a1bdc42d41bc8553d56a2d)
+error: unable to read sha1 file of include/packingsolver/onedimensional/post_process.hpp (064e797f0d3164a3f5eaf23a42f418813ae16d7d)
+error: unable to read sha1 file of include/packingsolver/onedimensional/reduction.hpp (f5c54dcfb0d453c903374735d9e629ea5b7e40f6)
+error: unable to read sha1 file of include/packingsolver/onedimensional/solution.hpp (5d81ffec5353a1bb1a0f911ef40f4c1e44f436b7)
+error: unable to read sha1 file of include/packingsolver/onedimensional/solution_builder.hpp (7dc8b94479d471644bfb3dfc246ea54b991b06c1)
+error: unable to read sha1 file of include/packingsolver/rectangle/algorithm_formatter.hpp (8cd1d76e0782f614b62a8fce3e036c666e4b1d7a)
+error: unable to read sha1 file of include/packingsolver/rectangle/instance.hpp (5c8cc8d9004671df8cea6e7708cc255380d2c513)
+error: unable to read sha1 file of include/packingsolver/rectangle/instance_builder.hpp (b515dd0d575cf6db100aeec46264cee6378cba3f)
+error: unable to read sha1 file of include/packingsolver/rectangle/optimize.hpp (fb6ea059942d468ca16185a192967a159aed7d64)
+error: unable to read sha1 file of include/packingsolver/rectangle/post_process.hpp (a1b6f5a05729ca1893cdca4790c2fc1875a1a23b)
+error: unable to read sha1 file of include/packingsolver/rectangle/reduction.hpp (2d1ba1ac7d138a1b3840598f6a279ae23fc5b32c)
+error: unable to read sha1 file of include/packingsolver/rectangle/solution.hpp (c0e1b9fc4a4a427d72493ccc747e18354f7b5a07)
+error: unable to read sha1 file of include/packingsolver/rectangle/solution_builder.hpp (a9f6d4c2f42121a0cd459454be5a743ea508ea2c)
+error: unable to read sha1 file of include/packingsolver/rectangleguillotine/algorithm_formatter.hpp (72fa86b85a58ece9613d629bf861fd98b7b826d7)
+error: unable to read sha1 file of include/packingsolver/rectangleguillotine/instance.hpp (ed0b4a1ef8ba7e0c7ed763cc5222d574551d77e3)
+error: unable to read sha1 file of include/packingsolver/rectangleguillotine/instance_builder.hpp (bf4a4f709f7e1bde84cdc54815c7551639279f14)
+error: unable to read sha1 file of include/packingsolver/rectangleguillotine/optimize.hpp (4b19b65684848d18741f6de691759db9a26b2969)
+error: unable to read sha1 file of include/packingsolver/rectangleguillotine/post_process.hpp (c1847aaabd3bd83d7d1642f43a82efb411ed0bfe)
+error: unable to read sha1 file of include/packingsolver/rectangleguillotine/reduction.hpp (57f82fc325585a41a6657100da56e23397457882)
+error: unable to read sha1 file of include/packingsolver/rectangleguillotine/solution.hpp (e7b82f738c6fab6df15515e5dc067af60bd8c0dc)
+error: unable to read sha1 file of include/packingsolver/rectangleguillotine/solution_builder.hpp (9f24cec8c83d831fb86434f7e550af88c0408dca)
+error: unable to read sha1 file of pyproject.toml (8a446f29902b69813d167cfc692b0a276b881dbc)
+error: unable to read sha1 file of requirements.txt (fe5642d8e0406a8792904137874e528a15ad6ce0)
+error: unable to read sha1 file of src/CMakeLists.txt (388f7c4cbdf8833126ca89e86ed6313f8013d9b7)
+error: unable to read sha1 file of src/algorithms/CMakeLists.txt (e63d8852d1097264c79ac6cddc685a5e4e1a9033)
+error: unable to read sha1 file of src/algorithms/column_generation.hpp (76e15bd4f328d4cbcac2243e511a5927d04cd9ff)
+error: unable to read sha1 file of src/algorithms/common.cpp (820c989c7ad81a1d81b774f01ad6c4fbc037e77e)
+error: unable to read sha1 file of src/algorithms/dichotomic_search.hpp (53fd7dec279f3fe969fd4abaa4a03563bc7f9bc6)
+error: unable to read sha1 file of src/algorithms/dominated_items.hpp (526b6bc025f6c491e25aab139fab81983613da59)
+error: unable to read sha1 file of src/algorithms/invalid_blocks.hpp (4952a742bcc3d74165c11c90ebff91b9046a875c)
+error: unable to read sha1 file of src/algorithms/item_copies_hash.hpp (4e10e11189d556050d80980ac7109009e3699080)
+error: unable to read sha1 file of src/algorithms/leftover.hpp (8ecacd68c7fa6fa9de6964f1098ff65286f9433d)
+error: unable to read sha1 file of src/algorithms/meet_in_the_middle.hpp (9e32b674a9584994650115784309f767644654d1)
+error: unable to read sha1 file of src/algorithms/resource.cpp (89996ac742efca6ca6c096b28c230276b54cc90a)
+error: unable to read sha1 file of src/algorithms/sequential_value_correction.hpp (913c0be8c9cabfc883d5bca9b30f5d4e27f4f6e5)
+error: unable to read sha1 file of src/algorithms/staircase.hpp (71a73cca12140be940884df411bc10ff080fcda7)
+error: unable to read sha1 file of src/algorithms/subset_sum_bound.hpp (69df62ea3be52fbcebf146f5eba11e1c1c838bd4)
+error: unable to read sha1 file of src/algorithms/thread_pool.hpp (1ba05671f295477fef175038c7773a57a1c1b842)
+error: unable to read sha1 file of src/box/CMakeLists.txt (f3a44ea54ec52f4d04982371d17dd6077a36aba0)
+error: unable to read sha1 file of src/box/algorithm_formatter.cpp (183a3784d7f98a49b41d7f28dc63223ff5158149)
+error: unable to read sha1 file of src/box/block.cpp (53a406834ac0f32cbc848797d39b663f71bb1006)
+error: unable to read sha1 file of src/box/block.hpp (8f8f476e5d54621baf7dbe9abf2007118a5dcca1)
+error: unable to read sha1 file of src/box/dual_feasible_functions.cpp (c36384a6dfcc440f6df0503e5b56dd66917afbe9)
+error: unable to read sha1 file of src/box/dual_feasible_functions.hpp (89437514cae5bab89549bed0d8ec5778b8552a54)
+error: unable to read sha1 file of src/box/instance.cpp (9bbce12b2e1c2169cd029c5393b63f6e58a82e48)
+error: unable to read sha1 file of src/box/instance_builder.cpp (a9cdf8742cec66d81e526a732dcfd361c395b535)
+error: unable to read sha1 file of src/box/instance_cache.hpp (c1bf54b0b6297549e15b7896f9d59baf8401359d)
+error: unable to read sha1 file of src/box/instance_flipper.cpp (6e60ff74ba6b9f19d406a3be7050f0576454c464)
+error: unable to read sha1 file of src/box/instance_flipper.hpp (0857e68a87b242f7a4c3cf51503cf50b0f30a38b)
+error: unable to read sha1 file of src/box/main.cpp (7ba1cf5cee47acbbe19b72760ef6bd4358464fc1)
+error: unable to read sha1 file of src/box/optimize.cpp (ad51eb042dee06487943225ea869f7b2cb78efd7)
+error: unable to read sha1 file of src/box/post_process.cpp (0a4163c2528e27b84729cdda9666c06a0c488868)
+error: unable to read sha1 file of src/box/reduction.cpp (d13e737037b8b6a16c246396709d4668c64e79b3)
+error: unable to read sha1 file of src/box/sequential_feasibility.cpp (498a5b6b32a477fd81213d0099191b03a5ea3596)
+error: unable to read sha1 file of src/box/sequential_feasibility.hpp (5cb08d7585da1a00439fb6da0dad464cb0fe5d3c)
+error: unable to read sha1 file of src/box/solution.cpp (a87b23371bec824f038feb67653973ed9935a2f3)
+error: unable to read sha1 file of src/box/solution_builder.cpp (cc9e0cc5944d1c7ffa905716f983b9555c98f307)
+error: unable to read sha1 file of src/box/static_stability.cpp (3ff46dc1d5beffae9d35ff7ca02523838ebe1f28)
+error: unable to read sha1 file of src/box/static_stability.hpp (de7b7eeb23c966824fcfd80feb3ad232882f9dff)
+error: unable to read sha1 file of src/box/tree_search.cpp (fa688ebbbbbab12f3bf4d409e3e7d98d31b5b5dd)
+error: unable to read sha1 file of src/box/tree_search.hpp (b9b7535be19ed279780e5aa95330e122183f761b)
+error: unable to read sha1 file of src/box/tree_search_maximal_spaces.cpp (8bcc7bb3c43bb947b10159b21010c021f249427a)
+error: unable to read sha1 file of src/box/tree_search_maximal_spaces.hpp (675ed961425d9ee4e28b928c3eda0425bab13b04)
+error: unable to read sha1 file of src/box/trivial.cpp (44449be23c36c33dd207bd1b2cd58dc57015e8dd)
+error: unable to read sha1 file of src/box/trivial.hpp (534cd2cd6e80de43802721b8041b0a91c18bcd39)
+error: unable to read sha1 file of src/boxstacks/CMakeLists.txt (7ac46be1974d774d4d03826075ca3cb4fd7cf432)
+error: unable to read sha1 file of src/boxstacks/algorithm_formatter.cpp (2a37d2d4da6e03796e84153ba12f2603f39ec920)
+error: unable to read sha1 file of src/boxstacks/instance.cpp (a0b73b49dc3e43d26909cff57bff25033d3f5ec9)
+error: unable to read sha1 file of src/boxstacks/instance_builder.cpp (b3624b6131eed91eeaca0161182a1c6445f94f27)
+error: unable to read sha1 file of src/boxstacks/instance_flipper.cpp (65941b7bc4caf2c517cc9c523398f2310b056a79)
+error: unable to read sha1 file of src/boxstacks/instance_flipper.hpp (58cc803de5684e9853fc91556acf9e128702096e)
+error: unable to read sha1 file of src/boxstacks/main.cpp (d0d6117c909edbdcb9168fa6f9a6c6b95942d7a9)
+error: unable to read sha1 file of src/boxstacks/optimize.cpp (dde712d0ac6ec5339f6b3b0d062cdb1f0ba76afa)
+error: unable to read sha1 file of src/boxstacks/post_process.cpp (1d789998eb203c62c1460238ea96859696297d32)
+error: unable to read sha1 file of src/boxstacks/reduction.cpp (9c62c8e96ead6e5912982cadc795770a5562d260)
+error: unable to read sha1 file of src/boxstacks/sequential_onedimensional_rectangle.cpp (af3c8363b1850cef0544196ea8668d4fcc9ce235)
+error: unable to read sha1 file of src/boxstacks/sequential_onedimensional_rectangle.hpp (d91b378d8d2bde23b859eb2ff8e4f3185ad551f8)
+error: unable to read sha1 file of src/boxstacks/solution.cpp (ee50bb143f648809ecf2a8122f2a5b717347dad0)
+error: unable to read sha1 file of src/boxstacks/solution_builder.cpp (1b5ceba5529e1b1a24b7a1e09df37f39affe60e2)
+error: unable to read sha1 file of src/boxstacks/tree_search.cpp (afc607c2b00c8cb7e139d33179ff4687da33c0e3)
+error: unable to read sha1 file of src/boxstacks/tree_search.hpp (cf31466678e981ec4532cb62374db1f268eb3228)
+error: unable to read sha1 file of src/irregular/CMakeLists.txt (a0db26109d9d8e44c3bc113f851ad7f10f3b9b1e)
+error: unable to read sha1 file of src/irregular/algorithm_formatter.cpp (1f9421f3c7bfe7531aa64142dcd51833b7bb3e5a)
+error: unable to read sha1 file of src/irregular/benders_decomposition.cpp (d9e4721ab894542f897942a3f18f91f462d0ca2c)
+error: unable to read sha1 file of src/irregular/benders_decomposition.hpp (6500b5615a71cab8b2e0974864e1701e6e2824a5)
+error: unable to read sha1 file of src/irregular/black_box_optimization/no_fit_polygon.cpp (d16daa4e387cff8c55d3c151304ef529baf3d8cc)
+error: unable to read sha1 file of src/irregular/black_box_optimization/no_fit_polygon.hpp (e6f68d6e84bb4b4eaee4543d9702221beabf661b)
+error: unable to read sha1 file of src/irregular/black_box_optimization/separator.cpp (22b6d1a9ed79b7cc4f192b9e846640937c7fcc69)
+error: unable to read sha1 file of src/irregular/black_box_optimization/separator.hpp (95bb1a80333a13afda698c3028e3b8da6a915cff)
+error: unable to read sha1 file of src/irregular/convert.cpp (1573fab80a9b56d9abe75ae74329a750f585493e)
+error: unable to read sha1 file of src/irregular/convert.hpp (c77e6798a845a379e23e133c114e5412e8c8527f)
+error: unable to read sha1 file of src/irregular/convert_main.cpp (ae52f08b67025b0fd5a7ccba3a6865f247090490)
+error: unable to read sha1 file of src/irregular/direct_trigonometry/polygon.cpp (5868ba7c1aa1a25c47b75ad7e23b6ec02b4da874)
+error: unable to read sha1 file of src/irregular/direct_trigonometry/polygon.hpp (0a1a7850debc345b5a68713d76497b931ab6f613)
+error: unable to read sha1 file of src/irregular/direct_trigonometry/separator.cpp (34d07c42d32d69af36aa04822b9fe788304eed1c)
+error: unable to read sha1 file of src/irregular/direct_trigonometry/separator.hpp (e3b7a6a0b2cc4c97a4ff5afbf84b9751a8ab990d)
+error: unable to read sha1 file of src/irregular/empty_spaces.cpp (3cfb6e731524d56a3ad8925df83127add4e0ddd9)
+error: unable to read sha1 file of src/irregular/empty_spaces.hpp (b88fe2715a444277205ee7b2ca3ada40d94e45f8)
+error: unable to read sha1 file of src/irregular/fill_solution_file_main.cpp (2ad09368b6ce0c55caf6e8603a2c7c66db4cfebb)
+error: unable to read sha1 file of src/irregular/global_nonlinear_programming.cpp (b33ac072ebf674b1015d0b270cbdc1c785f7c99c)
+error: unable to read sha1 file of src/irregular/global_nonlinear_programming.hpp (ac18ac0ab58900061a143573fe78930a7ebdb18c)
+error: unable to read sha1 file of src/irregular/instance.cpp (8137b08cca417014149acb52ff5a2eb8038dce57)
+error: unable to read sha1 file of src/irregular/instance_builder.cpp (20209a2f88c366af251ee3c79a38f34755a675a8)
+error: unable to read sha1 file of src/irregular/instance_cache.hpp (aa511bc9b22ee8a2676743c53a4645914190dd49)
+error: unable to read sha1 file of src/irregular/large_item_first.cpp (bd0e64882cd69e7e0c1ff09aaf0412fbce066aa1)
+error: unable to read sha1 file of src/irregular/large_item_first.hpp (237be5624363939f5d586daa14b7f3292e003de1)
+error: unable to read sha1 file of src/irregular/leftover.cpp (76d336903431cec3957cf2833205f1d680b55044)
+error: unable to read sha1 file of src/irregular/leftover.hpp (2bd9fb3e637dc22bacff73e87a7be12bfe483432)
+error: unable to read sha1 file of src/irregular/linear_programming/anchor.cpp (d6a828692b682391e4208303f0cc5fad9042b59d)
+error: unable to read sha1 file of src/irregular/linear_programming/anchor.hpp (3c5d30c1dcf1a2719651755ddad13c1fec28197d)
+error: unable to read sha1 file of src/irregular/linear_programming/separation_model.cpp (6ec1a19bd1ef46539e23a40ce472173a78f41d86)
+error: unable to read sha1 file of src/irregular/linear_programming/separation_model.hpp (d8b3635f8d0142bf3f6ff0e4a66e363ff73ad48f)
+error: unable to read sha1 file of src/irregular/linear_programming/separator.cpp (5ab7d0db25f730705ec6b29ef42e1acb8cab2662)
+error: unable to read sha1 file of src/irregular/linear_programming/separator.hpp (e3a15b2dd10770d407aedc9ea8d4055b5d00b3f5)
+error: unable to read sha1 file of src/irregular/local_search.cpp (e3018bb692547c73e4e7b19e0d96726e01e7c76b)
+error: unable to read sha1 file of src/irregular/local_search.hpp (f3ae8561484a4c1fa1773d65395e5ad232e8e728)
+error: unable to read sha1 file of src/irregular/main.cpp (4f51ba147e470ffbc5bf72e7db4214b832e85424)
+error: unable to read sha1 file of src/irregular/milp_raster.cpp (3a3c90859473d96c0335029aab39d8911c34315a)
+error: unable to read sha1 file of src/irregular/milp_raster.hpp (e30fc0cfde186daf719e49e49be3e1d72add3e1e)
+error: unable to read sha1 file of src/irregular/nonlinear_programming.cpp (0f972f64d7dc8eadaa0d5daf7c6621b2c034b24b)
+error: unable to read sha1 file of src/irregular/nonlinear_programming.hpp (e249b014b5b21c053c5ce048ce5a215140c47c6d)
+error: unable to read sha1 file of src/irregular/nonlinear_programming/separating_line.cpp (cd88dea82961daaf71ef11709d4c4acc088b5e94)
+error: unable to read sha1 file of src/irregular/nonlinear_programming/separating_line.hpp (71758dc4fba131a591bb1c1c957f4ff228bbb833)
+error: unable to read sha1 file of src/irregular/nonlinear_programming/separation_model.cpp (84129a323e8eaa909da59d2b2682f2650fa61c08)
+error: unable to read sha1 file of src/irregular/nonlinear_programming/separation_model.hpp (04be64ee8289d5b75fda26d3db868c6e79615db9)
+error: unable to read sha1 file of src/irregular/nonlinear_programming/separator.cpp (54f9c02ed967b66be9348d832d8ddc091790f1cd)
+error: unable to read sha1 file of src/irregular/nonlinear_programming/separator.hpp (55cfacc68c5aa7f4847fba315d60ff14eaf5f3fc)
+error: unable to read sha1 file of src/irregular/optimize.cpp (55f67ce10f374bb35b6d86ca2ee5609d5d236675)
+error: unable to read sha1 file of src/irregular/periodic_packing.cpp (8b1d9ffc6fa2debc34ef503c29bfec4910c56adf)
+error: unable to read sha1 file of src/irregular/periodic_packing.hpp (9d4adcee8b59de8a878df1e2473c2ad8933de725)
+error: unable to read sha1 file of src/irregular/post_process.cpp (1d821ee553d500c3b60e63c8a071f016ba60bd84)
+error: unable to read sha1 file of src/irregular/reduction.cpp (29fd49baaea86b6f33a7184ebeec69faaebdc5fe)
+error: unable to read sha1 file of src/irregular/rotations.cpp (091bc97e63464fea46b6dc3b52ca3827000793db)
+error: unable to read sha1 file of src/irregular/rotations.hpp (ec997062ade28cc7aab8f86a72a85d4835452c1d)
+error: unable to read sha1 file of src/irregular/sequential_feasibility.cpp (0b826a929d26f40a4124704d6332395bfe511c9c)
+error: unable to read sha1 file of src/irregular/sequential_feasibility.hpp (6177e621134774434480a78e416a94adf0701c16)
+error: unable to read sha1 file of src/irregular/shape_simplification.cpp (d8eb97692197f992334cdd9c84f2a29aa2793aa4)
+error: unable to read sha1 file of src/irregular/shape_simplification.hpp (d6ad25cd8526bff1feed22282a8883acb98f922d)
+error: unable to read sha1 file of src/irregular/solution.cpp (66f0fc3e9448481d77ec7e95d0438d4e5fade274)
+error: unable to read sha1 file of src/irregular/solution_builder.cpp (0e12d5ec1d4e24531582c62351aa073cd50a3da5)
+error: unable to read sha1 file of src/irregular/trapezoid_set.cpp (c95c35c8838b68dc6088997e1136862a874c9a39)
+error: unable to read sha1 file of src/irregular/trapezoid_set.hpp (1f219b37ea612d1080d6f14007167324d3f4e4d1)
+error: unable to read sha1 file of src/irregular/trapezoid_slider.cpp (a56dd4d02885e50826132c512d12da1ee25782bf)
+error: unable to read sha1 file of src/irregular/trapezoid_slider.hpp (3ea679f2dcd0f4d085a3c60c99295b233fa9b18c)
+error: unable to read sha1 file of src/irregular/tree_search.cpp (b264f1abd6baefaadfa3dc7c411d0b2c381508bd)
+error: unable to read sha1 file of src/irregular/tree_search.hpp (44044bee2affa4ebe88c7effa2f9f588e7b3c3f8)
+error: unable to read sha1 file of src/irregular/tree_search_maximal_spaces.cpp (93d91ec97accecb6651b3c9fe28c8a67296f0ab7)
+error: unable to read sha1 file of src/irregular/tree_search_maximal_spaces.hpp (a815344fec5318acebe12aa74b9f6762d74df27d)
+error: unable to read sha1 file of src/irregular/tree_search_periodic_packing.cpp (8f534cd0e8a799d6bc20dda81f1e27beeecc337c)
+error: unable to read sha1 file of src/irregular/tree_search_periodic_packing.hpp (95ace8bd17ea6d8c3ad01725c97e1118cfe908b3)
+error: unable to read sha1 file of src/irregular/tree_search_relative_positions.cpp (fd1541ec675cedd5ad5c48ba7efb7d0a6ab1e384)
+error: unable to read sha1 file of src/irregular/tree_search_relative_positions.hpp (0482dc5f797ce0b4cfe9d70ef151a606070931e8)
+error: unable to read sha1 file of src/irregular/trivial.cpp (64039a16c54dda64527b5a9a88268e6fa6111813)
+error: unable to read sha1 file of src/irregular/trivial.hpp (91ec20f08b99ae21f1ba46e659233d25bb02dd0f)
+error: unable to read sha1 file of src/irregular/utils.hpp (c9bb4397d044dee268fda05f461bafaaab75a7a7)
+error: unable to read sha1 file of src/onedimensional/CMakeLists.txt (49ad00ec39a648befe9a4f8e7e326b012b0af1e6)
+error: unable to read sha1 file of src/onedimensional/algorithm_formatter.cpp (c2e5ead342f9ffd344fee62cf571850f30fce712)
+error: unable to read sha1 file of src/onedimensional/dual_feasible_functions.cpp (04cfe8b63e31189b294600ae4cee28a380127dc6)
+error: unable to read sha1 file of src/onedimensional/dual_feasible_functions.hpp (f5acffb45372e7eea70c028412cc60f193765bf4)
+error: unable to read sha1 file of src/onedimensional/dynamic_programming.cpp (072d6a7b19c1fe475316ed397c923db2a26f8823)
+error: unable to read sha1 file of src/onedimensional/dynamic_programming.hpp (a79733d9a13e6daa8a24503f172cb03d95dacee3)
+error: unable to read sha1 file of src/onedimensional/instance.cpp (f75041f15bab81c648259f3519efe45656b11815)
+error: unable to read sha1 file of src/onedimensional/instance_builder.cpp (f094fe4c4f7fb8e782fdf9c45da48f7a16b4cbee)
+error: unable to read sha1 file of src/onedimensional/knapsack_with_leftovers.cpp (9c87b4247db31428a4ff124b8813f5662f51a4d9)
+error: unable to read sha1 file of src/onedimensional/knapsack_with_leftovers.hpp (fc88a58d2661a0f18a7c9c1b55729a6fa9ce3461)
+error: unable to read sha1 file of src/onedimensional/main.cpp (b24910a91fb3dcd88a2d5b4d5c7dc978212b2841)
+error: unable to read sha1 file of src/onedimensional/milp_assignment.cpp (5b6173d578f25d8b3c43579bd107489c3831def3)
+error: unable to read sha1 file of src/onedimensional/milp_assignment.hpp (de88896ed8a94fe56f13716920a870e7e6024aa0)
+error: unable to read sha1 file of src/onedimensional/optimize.cpp (82d2bf92a474c6754a7dca58c67b5750a529888a)
+error: unable to read sha1 file of src/onedimensional/post_process.cpp (ef336f969a80a340e05dc350f01a87005f5ac145)
+error: unable to read sha1 file of src/onedimensional/reduction.cpp (6ee63dba480c55acda7fe24fd01177c378963019)
+error: unable to read sha1 file of src/onedimensional/solution.cpp (cf3489ff105833cabc0ff7acd5438fa24042f2c6)
+error: unable to read sha1 file of src/onedimensional/solution_builder.cpp (dec5ad12121e068bed4dbef6735fa8ff3c7d06b9)
+error: unable to read sha1 file of src/onedimensional/tree_search.cpp (3ad1fefaaae4634829fec3325edc0353aa83d7b4)
+error: unable to read sha1 file of src/onedimensional/tree_search.hpp (882f6a8269796cbf9c206cf552d64ce85de4befd)
+error: unable to read sha1 file of src/onedimensional/trivial_bound.cpp (b901f8ca824957e8b2ea973cc03f51f573e3ab52)
+error: unable to read sha1 file of src/onedimensional/trivial_bound.hpp (29d803887a484382debe7b640968c65b3f8ff499)
+error: unable to read sha1 file of src/rectangle/CMakeLists.txt (0608108478375650a9ef2899bdd3c20403f3ba41)
+error: unable to read sha1 file of src/rectangle/algorithm_formatter.cpp (c3dbf5e1929890a772ce2f951e93d83b05d79571)
+error: unable to read sha1 file of src/rectangle/bar_relaxation.cpp (309c01464a6180f2de7b597c289ffcce5a6f3dd9)
+error: unable to read sha1 file of src/rectangle/bar_relaxation.hpp (1dbffad64987f9beeff0e01c4895bbac9b70c3e5)
+error: unable to read sha1 file of src/rectangle/benders_decomposition.cpp (57dc7bc42dd7470020be072d9db2dae68c38635e)
+error: unable to read sha1 file of src/rectangle/benders_decomposition.hpp (609552385122e90c1cf3da811ca0d7103383a0f2)
+error: unable to read sha1 file of src/rectangle/benders_decomposition_contiguity.cpp (b5a4f883307728df4bbff82e35f1bdbda05072fd)
+error: unable to read sha1 file of src/rectangle/benders_decomposition_contiguity.hpp (3410e0608dae1a3ac4c43a83caa81aa53205ab0f)
+error: unable to read sha1 file of src/rectangle/block.cpp (3cf57f0660fdf1721a809b819d150c0692201c12)
+error: unable to read sha1 file of src/rectangle/block.hpp (22e18955923b5f8458d5cbf6ae136d5e2e43b1f9)
+error: unable to read sha1 file of src/rectangle/conservative_scales.cpp (820570e85c60ab7a88f3e1530c04c2cba2fb9d16)
+error: unable to read sha1 file of src/rectangle/conservative_scales.hpp (412c0c738aadc3389d6e397ce813f741d206cb9b)
+error: unable to read sha1 file of src/rectangle/dual_feasible_functions.cpp (16580c079f182eeb98b5ab16bcaee5406d91bbca)
+error: unable to read sha1 file of src/rectangle/dual_feasible_functions.hpp (739238db2c1300ae183edee4a69601760903f979)
+error: unable to read sha1 file of src/rectangle/instance.cpp (79ba9d669813964a744f564c56daeca15e6d4264)
+error: unable to read sha1 file of src/rectangle/instance_builder.cpp (92b8cfeea8cd78ee4de9363b99bb4da495af88e6)
+error: unable to read sha1 file of src/rectangle/instance_cache.hpp (a1c69bbdfffb006792d6a1e0ae5088c205e3192f)
+error: unable to read sha1 file of src/rectangle/instance_flipper.cpp (e925a7a6bb37cc9aed46984da6207e9dedbca31c)
+error: unable to read sha1 file of src/rectangle/instance_flipper.hpp (b35ac5858e8a2de6fdc1f4b015a7a8a594f9f171)
+error: unable to read sha1 file of src/rectangle/item_subset_incompatibility.cpp (ebe49ad502645e8a1de62fe80a87d7de070f63ea)
+error: unable to read sha1 file of src/rectangle/item_subset_incompatibility.hpp (16f1d47fab0d1fe186a6274c47b32296fc9f7b1a)
+error: unable to read sha1 file of src/rectangle/main.cpp (32f38172547ead2f2c3258786ca95b97582d0a91)
+error: unable to read sha1 file of src/rectangle/onedimentional_contiguity/milp.cpp (8a32f78916e7837f0020a04e91b6d077917e31eb)
+error: unable to read sha1 file of src/rectangle/onedimentional_contiguity/milp.hpp (6d8f5c331973a58b9013bddeaafb762f4f8495ba)
+error: unable to read sha1 file of src/rectangle/onedimentional_contiguity/sweep.cpp (68b0c33cb85d7797f605ca03e03afc1929d4f9b6)
+error: unable to read sha1 file of src/rectangle/onedimentional_contiguity/sweep.hpp (7137cf843f9f2db3503ecc32b8cdcb94eed244bb)
+error: unable to read sha1 file of src/rectangle/onedimentional_contiguity/tree_search.cpp (a5ef6f6336e1c9a4dd4348e5ac9b93eb823bf6b0)
+error: unable to read sha1 file of src/rectangle/onedimentional_contiguity/tree_search.hpp (3ab925fd82a1e2b55a5e78e5bec30f0d16b50023)
+error: unable to read sha1 file of src/rectangle/optimize.cpp (edcadfe20102497a426c1be9676bf9547679482e)
+error: unable to read sha1 file of src/rectangle/post_process.cpp (46a70e89b74990686b46df4f45d04a5a3d08bcb5)
+error: unable to read sha1 file of src/rectangle/reduction.cpp (70efc5596a8f43088cfb3d2605ed4d25b5eda6f4)
+error: unable to read sha1 file of src/rectangle/sequential_feasibility.cpp (66e3f1364c7d0992953518dd854801d780e715d9)
+error: unable to read sha1 file of src/rectangle/sequential_feasibility.hpp (bd002e1e00a190339440357020cfa3391151593e)
+error: unable to read sha1 file of src/rectangle/solution.cpp (55e8f0a078efa47721eb7e9b47791654a2d7a76f)
+error: unable to read sha1 file of src/rectangle/solution_builder.cpp (d2f8077025fff75787e7f18a7c08efbce17a1fa8)
+error: unable to read sha1 file of src/rectangle/tree_search.cpp (d7ca5eaf74e729fd2aa48fb4ae0b95f47058c0e8)
+error: unable to read sha1 file of src/rectangle/tree_search.hpp (6acc79b78c3f128a583546f36aa2c25897ce9fac)
+error: unable to read sha1 file of src/rectangle/tree_search_maximal_spaces.cpp (cc30ac3dd4c2fc9641e51b80920e51b4b7382f5e)
+error: unable to read sha1 file of src/rectangle/tree_search_maximal_spaces.hpp (81061278df9dfa440e6f021546a9f2de90d56673)
+error: unable to read sha1 file of src/rectangle/tree_search_packing_classes.cpp (e451e356c75176be0be106ab567d75245146a3d2)
+error: unable to read sha1 file of src/rectangle/tree_search_packing_classes.hpp (0abc2cde4fc86b95ae3ab3a089963cd0ade98400)
+error: unable to read sha1 file of src/rectangleguillotine/CMakeLists.txt (e9f73ef9819e75007e367f2e3537cdd72b1d46b4)
+error: unable to read sha1 file of src/rectangleguillotine/algorithm_formatter.cpp (024a55999840a607930a94c3a1f25fcf4a2c7ad6)
+error: unable to read sha1 file of src/rectangleguillotine/benders_decomposition.cpp (ba889a25fd0cf3e597fb42c75194e9a542ca1311)
+error: unable to read sha1 file of src/rectangleguillotine/benders_decomposition.hpp (2741f2501dd030fb4c4e8c06b4dce7ed430317bc)
+error: unable to read sha1 file of src/rectangleguillotine/block.cpp (e3b5d5e4862669b598023a1706c4d7d5c555c1e0)
+error: unable to read sha1 file of src/rectangleguillotine/block.hpp (4b6cdeca769eb04789a407e90639320e5cc873a3)
+error: unable to read sha1 file of src/rectangleguillotine/column_generation_strips.cpp (4d6681b79199561b1e01fcec9b3937964c5abc6e)
+error: unable to read sha1 file of src/rectangleguillotine/column_generation_strips.hpp (305ee303b1b7322df37bcd55219f369ffc6cfe80)
+error: unable to read sha1 file of src/rectangleguillotine/instance.cpp (5ee895735868c07dff0bbf43ba87506d3b2084a5)
+error: unable to read sha1 file of src/rectangleguillotine/instance_builder.cpp (f009a5c4c52cd40a41c57bdedc40ec4eff8ddecd)
+error: unable to read sha1 file of src/rectangleguillotine/instance_cache.hpp (6d1053f2e42e08843073c31966f66278b577dcef)
+error: unable to read sha1 file of src/rectangleguillotine/instance_flipper.cpp (b52e717f99238f5da6de7cbfb05ce056b90e0957)
+error: unable to read sha1 file of src/rectangleguillotine/instance_flipper.hpp (88f507ae937c61a43f295306c4ea3ac9ed994091)
+error: unable to read sha1 file of src/rectangleguillotine/main.cpp (20ad3387e73e75b1c5a730701eee43b24314b8d9)
+error: unable to read sha1 file of src/rectangleguillotine/normal_positions.cpp (47b88ca327b563b0c92da6186d6cc66623302cba)
+error: unable to read sha1 file of src/rectangleguillotine/normal_positions.hpp (31f24c48d4304805c4c0ccc70b5ad1ce38cb9661)
+error: unable to read sha1 file of src/rectangleguillotine/optimize.cpp (1662493c3e1fc745ab2052a94bb907c0698040b0)
+error: unable to read sha1 file of src/rectangleguillotine/post_process.cpp (767f4113eb186e04a4211cac77b436b810c35ce3)
+error: unable to read sha1 file of src/rectangleguillotine/reduction.cpp (beab164b08db6e7f88de36e80049a716e0dc7ea7)
+error: unable to read sha1 file of src/rectangleguillotine/sequential_feasibility.cpp (53fd4baebd9124aaa29237a8f5a21882ef9ce336)
+error: unable to read sha1 file of src/rectangleguillotine/sequential_feasibility.hpp (5bb5897198ad7616ac0a7d0cdedb0bceb3247b42)
+error: unable to read sha1 file of src/rectangleguillotine/sequential_strips_onedimensional.cpp (d265d52425e1f636237c69c94e4b813cffa5034b)
+error: unable to read sha1 file of src/rectangleguillotine/sequential_strips_onedimensional.hpp (b10a0461760c5f1f68ad3f0119cff4d0b889dad7)
+error: unable to read sha1 file of src/rectangleguillotine/solution.cpp (20a1e7e968cfbea07abd5bf96cca38efeca32123)
+error: unable to read sha1 file of src/rectangleguillotine/solution_builder.cpp (ad4d14766be696753e85be19b605c98a82350f13)
+error: unable to read sha1 file of src/rectangleguillotine/tree_search.cpp (bf8d5098ea28d3c6f68f8708ecf6d7554d47b398)
+error: unable to read sha1 file of src/rectangleguillotine/tree_search.hpp (8d86abd90c712ad890bbc3560a046a7709ea5b9d)
+error: unable to read sha1 file of src/rectangleguillotine/tree_search_hypergraph.cpp (28cb7803e1d6a7b021210e3b89920a4fc7312290)
+error: unable to read sha1 file of src/rectangleguillotine/tree_search_hypergraph.hpp (79f88b748e3a69896a16aac4e4781ce1590ad145)
+error: unable to read sha1 file of src/rectangleguillotine/tree_search_hypergraph_infinite_copies.cpp (4490006cfd825909805821dffd362c758b9fe6e2)
+error: unable to read sha1 file of src/rectangleguillotine/tree_search_hypergraph_infinite_copies.hpp (a261d1ab17f517edfb58f471c15adb66df0c8b22)
+error: unable to read sha1 file of src/rectangleguillotine/tree_search_maximal_spaces.cpp (e34880b424cc9fb42acf4b6a15d3e7d71c56795c)
+error: unable to read sha1 file of src/rectangleguillotine/tree_search_maximal_spaces.hpp (884ae92c90c8e60ab7da36ecf939731b79217297)
+error: invalid object 100644 6464840045fc565c39b086a6e03130c32df3e909 for '.github/ISSUE_TEMPLATE/bug_report.yml'
+D	.gitattributes
+D	.gitignore
+D	CMakeLists.txt
+D	LICENSE
+D	README.md
+D	extern/CMakeLists.txt
+D	include/packingsolver/algorithms/common.hpp
+D	include/packingsolver/algorithms/resource.hpp
+D	include/packingsolver/algorithms/truck.hpp
+D	include/packingsolver/box/algorithm_formatter.hpp
+D	include/packingsolver/box/instance.hpp
+D	include/packingsolver/box/instance_builder.hpp
+D	include/packingsolver/box/optimize.hpp
+D	include/packingsolver/box/post_process.hpp
+D	include/packingsolver/box/reduction.hpp
+D	include/packingsolver/box/solution.hpp
+D	include/packingsolver/box/solution_builder.hpp
+D	include/packingsolver/boxstacks/algorithm_formatter.hpp
+D	include/packingsolver/boxstacks/instance.hpp
+D	include/packingsolver/boxstacks/instance_builder.hpp
+D	include/packingsolver/boxstacks/optimize.hpp
+D	include/packingsolver/boxstacks/post_process.hpp
+D	include/packingsolver/boxstacks/reduction.hpp
+D	include/packingsolver/boxstacks/solution.hpp
+D	include/packingsolver/boxstacks/solution_builder.hpp
+D	include/packingsolver/irregular/algorithm_formatter.hpp
+D	include/packingsolver/irregular/instance.hpp
+D	include/packingsolver/irregular/instance_builder.hpp
+D	include/packingsolver/irregular/optimize.hpp
+D	include/packingsolver/irregular/post_process.hpp
+D	include/packingsolver/irregular/reduction.hpp
+D	include/packingsolver/irregular/solution.hpp
+D	include/packingsolver/irregular/solution_builder.hpp
+D	include/packingsolver/onedimensional/algorithm_formatter.hpp
+D	include/packingsolver/onedimensional/instance.hpp
+D	include/packingsolver/onedimensional/instance_builder.hpp
+D	include/packingsolver/onedimensional/optimize.hpp
+D	include/packingsolver/onedimensional/post_process.hpp
+D	include/packingsolver/onedimensional/reduction.hpp
+D	include/packingsolver/onedimensional/solution.hpp
+D	include/packingsolver/onedimensional/solution_builder.hpp
+D	include/packingsolver/rectangle/algorithm_formatter.hpp
+D	include/packingsolver/rectangle/instance.hpp
+D	include/packingsolver/rectangle/instance_builder.hpp
+D	include/packingsolver/rectangle/optimize.hpp
+D	include/packingsolver/rectangle/post_process.hpp
+D	include/packingsolver/rectangle/reduction.hpp
+D	include/packingsolver/rectangle/solution.hpp
+D	include/packingsolver/rectangle/solution_builder.hpp
+D	include/packingsolver/rectangleguillotine/algorithm_formatter.hpp
+D	include/packingsolver/rectangleguillotine/instance.hpp
+D	include/packingsolver/rectangleguillotine/instance_builder.hpp
+D	include/packingsolver/rectangleguillotine/optimize.hpp
+D	include/packingsolver/rectangleguillotine/post_process.hpp
+D	include/packingsolver/rectangleguillotine/reduction.hpp
+D	include/packingsolver/rectangleguillotine/solution.hpp
+D	include/packingsolver/rectangleguillotine/solution_builder.hpp
+D	pyproject.toml
+D	requirements.txt
+D	src/CMakeLists.txt
+D	src/algorithms/CMakeLists.txt
+D	src/algorithms/column_generation.hpp
+D	src/algorithms/common.cpp
+D	src/algorithms/dichotomic_search.hpp
+D	src/algorithms/dominated_items.hpp
+D	src/algorithms/invalid_blocks.hpp
+D	src/algorithms/item_copies_hash.hpp
+D	src/algorithms/leftover.hpp
+D	src/algorithms/meet_in_the_middle.hpp
+D	src/algorithms/resource.cpp
+D	src/algorithms/sequential_value_correction.hpp
+D	src/algorithms/staircase.hpp
+D	src/algorithms/subset_sum_bound.hpp
+D	src/algorithms/thread_pool.hpp
+D	src/box/CMakeLists.txt
+D	src/box/algorithm_formatter.cpp
+D	src/box/block.cpp
+D	src/box/block.hpp
+D	src/box/dual_feasible_functions.cpp
+D	src/box/dual_feasible_functions.hpp
+D	src/box/instance.cpp
+D	src/box/instance_builder.cpp
+D	src/box/instance_cache.hpp
+D	src/box/instance_flipper.cpp
+D	src/box/instance_flipper.hpp
+D	src/box/main.cpp
+D	src/box/optimize.cpp
+D	src/box/post_process.cpp
+D	src/box/reduction.cpp
+D	src/box/sequential_feasibility.cpp
+D	src/box/sequential_feasibility.hpp
+D	src/box/solution.cpp
+D	src/box/solution_builder.cpp
+D	src/box/static_stability.cpp
+D	src/box/static_stability.hpp
+D	src/box/tree_search.cpp
+D	src/box/tree_search.hpp
+D	src/box/tree_search_maximal_spaces.cpp
+D	src/box/tree_search_maximal_spaces.hpp
+D	src/box/trivial.cpp
+D	src/box/trivial.hpp
+D	src/boxstacks/CMakeLists.txt
+D	src/boxstacks/algorithm_formatter.cpp
+D	src/boxstacks/instance.cpp
+D	src/boxstacks/instance_builder.cpp
+D	src/boxstacks/instance_flipper.cpp
+D	src/boxstacks/instance_flipper.hpp
+D	src/boxstacks/main.cpp
+D	src/boxstacks/optimize.cpp
+D	src/boxstacks/post_process.cpp
+D	src/boxstacks/reduction.cpp
+D	src/boxstacks/sequential_onedimensional_rectangle.cpp
+D	src/boxstacks/sequential_onedimensional_rectangle.hpp
+D	src/boxstacks/solution.cpp
+D	src/boxstacks/solution_builder.cpp
+D	src/boxstacks/tree_search.cpp
+D	src/boxstacks/tree_search.hpp
+D	src/irregular/CMakeLists.txt
+D	src/irregular/algorithm_formatter.cpp
+D	src/irregular/benders_decomposition.cpp
+D	src/irregular/benders_decomposition.hpp
+D	src/irregular/black_box_optimization/no_fit_polygon.cpp
+D	src/irregular/black_box_optimization/no_fit_polygon.hpp
+D	src/irregular/black_box_optimization/separator.cpp
+D	src/irregular/black_box_optimization/separator.hpp
+D	src/irregular/convert.cpp
+D	src/irregular/convert.hpp
+D	src/irregular/convert_main.cpp
+D	src/irregular/direct_trigonometry/polygon.cpp
+D	src/irregular/direct_trigonometry/polygon.hpp
+D	src/irregular/direct_trigonometry/separator.cpp
+D	src/irregular/direct_trigonometry/separator.hpp
+D	src/irregular/empty_spaces.cpp
+D	src/irregular/empty_spaces.hpp
+D	src/irregular/fill_solution_file_main.cpp
+D	src/irregular/global_nonlinear_programming.cpp
+D	src/irregular/global_nonlinear_programming.hpp
+D	src/irregular/instance.cpp
+D	src/irregular/instance_builder.cpp
+D	src/irregular/instance_cache.hpp
+D	src/irregular/large_item_first.cpp
+D	src/irregular/large_item_first.hpp
+D	src/irregular/leftover.cpp
+D	src/irregular/leftover.hpp
+D	src/irregular/linear_programming/anchor.cpp
+D	src/irregular/linear_programming/anchor.hpp
+D	src/irregular/linear_programming/separation_model.cpp
+D	src/irregular/linear_programming/separation_model.hpp
+D	src/irregular/linear_programming/separator.cpp
+D	src/irregular/linear_programming/separator.hpp
+D	src/irregular/local_search.cpp
+D	src/irregular/local_search.hpp
+D	src/irregular/main.cpp
+D	src/irregular/milp_raster.cpp
+D	src/irregular/milp_raster.hpp
+D	src/irregular/nonlinear_programming.cpp
+D	src/irregular/nonlinear_programming.hpp
+D	src/irregular/nonlinear_programming/separating_line.cpp
+D	src/irregular/nonlinear_programming/separating_line.hpp
+D	src/irregular/nonlinear_programming/separation_model.cpp
+D	src/irregular/nonlinear_programming/separation_model.hpp
+D	src/irregular/nonlinear_programming/separator.cpp
+D	src/irregular/nonlinear_programming/separator.hpp
+D	src/irregular/optimize.cpp
+D	src/irregular/periodic_packing.cpp
+D	src/irregular/periodic_packing.hpp
+D	src/irregular/post_process.cpp
+D	src/irregular/reduction.cpp
+D	src/irregular/rotations.cpp
+D	src/irregular/rotations.hpp
+D	src/irregular/sequential_feasibility.cpp
+D	src/irregular/sequential_feasibility.hpp
+D	src/irregular/shape_simplification.cpp
+D	src/irregular/shape_simplification.hpp
+D	src/irregular/solution.cpp
+D	src/irregular/solution_builder.cpp
+D	src/irregular/trapezoid_set.cpp
+D	src/irregular/trapezoid_set.hpp
+D	src/irregular/trapezoid_slider.cpp
+D	src/irregular/trapezoid_slider.hpp
+D	src/irregular/tree_search.cpp
+D	src/irregular/tree_search.hpp
+D	src/irregular/tree_search_maximal_spaces.cpp
+D	src/irregular/tree_search_maximal_spaces.hpp
+D	src/irregular/tree_search_periodic_packing.cpp
+D	src/irregular/tree_search_periodic_packing.hpp
+D	src/irregular/tree_search_relative_positions.cpp
+D	src/irregular/tree_search_relative_positions.hpp
+D	src/irregular/trivial.cpp
+D	src/irregular/trivial.hpp
+D	src/irregular/utils.hpp
+D	src/onedimensional/CMakeLists.txt
+D	src/onedimensional/algorithm_formatter.cpp
+D	src/onedimensional/dual_feasible_functions.cpp
+D	src/onedimensional/dual_feasible_functions.hpp
+D	src/onedimensional/dynamic_programming.cpp
+D	src/onedimensional/dynamic_programming.hpp
+D	src/onedimensional/instance.cpp
+D	src/onedimensional/instance_builder.cpp
+D	src/onedimensional/knapsack_with_leftovers.cpp
+D	src/onedimensional/knapsack_with_leftovers.hpp
+D	src/onedimensional/main.cpp
+D	src/onedimensional/milp_assignmenHEAD is now at b8653b9 onedimensional: allow negative nesting lengths again
+t.cpp
+D	src/onedimensional/milp_assignment.hpp
+D	src/onedimensional/optimize.cpp
+D	src/onedimensional/post_process.cpp
+D	src/onedimensional/reduction.cpp
+D	src/onedimensional/solution.cpp
+D	src/onedimensional/solution_builder.cpp
+D	src/onedimensional/tree_search.cpp
+D	src/onedimensional/tree_search.hpp
+D	src/onedimensional/trivial_bound.cpp
+D	src/onedimensional/trivial_bound.hpp
+D	src/rectangle/CMakeLists.txt
+D	src/rectangle/algorithm_formatter.cpp
+D	src/rectangle/bar_relaxation.cpp
+D	src/rectangle/bar_relaxation.hpp
+D	src/rectangle/benders_decomposition.cpp
+D	src/rectangle/benders_decomposition.hpp
+D	src/rectangle/benders_decomposition_contiguity.cpp
+D	src/rectangle/benders_decomposition_contiguity.hpp
+D	src/rectangle/block.cpp
+D	src/rectangle/block.hpp
+D	src/rectangle/conservative_scales.cpp
+D	src/rectangle/conservative_scales.hpp
+D	src/rectangle/dual_feasible_functions.cpp
+D	src/rectangle/dual_feasible_functions.hpp
+D	src/rectangle/instance.cpp
+D	src/rectangle/instance_builder.cpp
+D	src/rectangle/instance_cache.hpp
+D	src/rectangle/instance_flipper.cpp
+D	src/rectangle/instance_flipper.hpp
+D	src/rectangle/item_subset_incompatibility.cpp
+D	src/rectangle/item_subset_incompatibility.hpp
+D	src/rectangle/main.cpp
+D	src/rectangle/onedimentional_contiguity/milp.cpp
+D	src/rectangle/onedimentional_contiguity/milp.hpp
+D	src/rectangle/onedimentional_contiguity/sweep.cpp
+D	src/rectangle/onedimentional_contiguity/sweep.hpp
+D	src/rectangle/onedimentional_contiguity/tree_search.cpp
+D	src/rectangle/onedimentional_contiguity/tree_search.hpp
+D	src/rectangle/optimize.cpp
+D	src/rectangle/post_process.cpp
+D	src/rectangle/reduction.cpp
+D	src/rectangle/sequential_feasibility.cpp
+D	src/rectangle/sequential_feasibility.hpp
+D	src/rectangle/solution.cpp
+D	src/rectangle/solution_builder.cpp
+D	src/rectangle/tree_search.cpp
+D	src/rectangle/tree_search.hpp
+D	src/rectangle/tree_search_maximal_spaces.cpp
+D	src/rectangle/tree_search_maximal_spaces.hpp
+D	src/rectangle/tree_search_packing_classes.cpp
+D	src/rectangle/tree_search_packing_classes.hpp
+D	src/rectangleguillotine/CMakeLists.txt
+D	src/rectangleguillotine/algorithm_formatter.cpp
+D	src/rectangleguillotine/benders_decomposition.cpp
+D	src/rectangleguillotine/benders_decomposition.hpp
+D	src/rectangleguillotine/block.cpp
+D	src/rectangleguillotine/block.hpp
+D	src/rectangleguillotine/column_generation_strips.cpp
+D	src/rectangleguillotine/column_generation_strips.hpp
+D	src/rectangleguillotine/instance.cpp
+D	src/rectangleguillotine/instance_builder.cpp
+D	src/rectangleguillotine/instance_cache.hpp
+D	src/rectangleguillotine/instance_flipper.cpp
+D	src/rectangleguillotine/instance_flipper.hpp
+D	src/rectangleguillotine/main.cpp
+D	src/rectangleguillotine/normal_positions.cpp
+D	src/rectangleguillotine/normal_positions.hpp
+D	src/rectangleguillotine/optimize.cpp
+D	src/rectangleguillotine/post_process.cpp
+D	src/rectangleguillotine/reduction.cpp
+D	src/rectangleguillotine/sequential_feasibility.cpp
+D	src/rectangleguillotine/sequential_feasibility.hpp
+D	src/rectangleguillotine/sequential_strips_onedimensional.cpp
+D	src/rectangleguillotine/sequential_strips_onedimensional.hpp
+D	src/rectangleguillotine/solution.cpp
+D	src/rectangleguillotine/solution_builder.cpp
+D	src/rectangleguillotine/tree_search.cpp
+D	src/rectangleguillotine/tree_search.hpp
+D	src/rectangleguillotine/tree_search_hypergraph.cpp
+D	src/rectangleguillotine/tree_search_hypergraph.hpp
+D	src/rectangleguillotine/tree_search_hypergraph_infinite_copies.cpp
+D	src/rectangleguillotine/tree_search_hypergraph_infinite_copies.hpp
+D	src/rectangleguillotine/tree_search_maximal_spaces.cpp
+D	src/rectangleguillotine/tree_search_maximal_spaces.hpp
+CMake Error: The source directory "/kaggle/working/ps/upstream" does not appear to contain CMakeLists.txt.
+Specify --help for usage, or press the help button on the CMake GUI.

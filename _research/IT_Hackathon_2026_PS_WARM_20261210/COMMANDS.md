@@ -88,3 +88,41 @@ checker, or old benchmark artifacts were modified.
   improvement, tamper/incomplete-schedule rejection and no timeout salvage.
 
 Current development jobs and replacements are recorded in KAGGLE_JOBS.json.
+
+## Completed evaluation and collection
+
+- Four development shards: independent audit then full fs_sync pull and
+  verify_collection.py inventory/size/SHA256 checks; 60/60 accepted. Relay only
+  results/VERIFIED/manifest to coordinator, run development summary and select
+  exactly once: continuous_prior. Freeze selection/source/auditor hashes in
+  EVALUATION_FREEZE.json before any main output.
+- job_list on all8 existing workers showed no active competing jobs. Push
+  SELECTED and freeze; dispatch8 case shards, each preflight checks all source,
+  binary, selected config and40 input hashes. All8 preflights pass. Main job IDs
+  are in MAIN_JOBS.json; no settings changed during the432-run evaluation.
+- Main completed432/432 accepted, no outer timeout, maximum111.475681618s.
+  Independently audit each completed shard. Pull full raw artifacts and HOST
+  metadata; verify every downloaded file against its remote seal. All12 dev/main
+  shard inventories pass:10878 files,3730230293 bytes including their seal files.
+- Relay compact main results/VERIFIED/manifest to coordinator; summarize all8
+  shards and verify all seven downloaded aggregate/freeze/auditor hashes.
+  None of the candidates passes the declared stability gate; recommend current.
+- Copy only the43 exact task-owned job logs into per-worker log folders and
+  verify their size/SHA manifests. Retain setup failures and excluded pilot;
+  no rerun of a bad scored case or late-output salvage occurred.
+- Check no active background jobs, then gracefully stop all8 owned workers
+  after successful collection. Leave unrelated kernels untouched.
+- Local post-steering activity is source/docs/API/fileIO/hash. No local solver,
+  training, build or test run was launched.
+
+Handwritten/edited files in this stage: warm.py, warm_runner.cpp,
+warm_target.cmake, experiment.py, audit_results.py, capacity_check.py,
+make_remote_bundle.py, verify_collection.py, remote_setup.sh, test_warm.py,
+test_experiment.py, test_native_integration.py, test_audit.py, .gitignore,
+README.md, RESULTS.md, COMMANDS.md, KAGGLE_HANDOFF.md, KAGGLE_JOBS.json,
+WORK_IN_PROGRESS.md and MAIN_CONTINUATION.md. Generated frozen plans, selection,
+recommendation, summaries, qualification and collection reports are retained.
+Every raw artifact is enumerated by its shard artifact_manifest.json. Input
+copies are byte-identical to the original40. Immutable upstream source and
+local/remote build caches were downloaded/generated separately; no upstream
+algorithm source was patched. The original seven research stages are unchanged.

@@ -44,7 +44,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "MAIN_RUNNING",
+      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -60,7 +60,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "MAIN_RUNNING",
+      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -76,7 +76,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "MAIN_RUNNING",
+      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -92,7 +92,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "MAIN_RUNNING",
+      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -108,7 +108,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "MAIN_RUNNING",
+      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -124,7 +124,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "MAIN_RUNNING",
+      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -140,7 +140,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "MAIN_RUNNING",
+      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     },
@@ -156,7 +156,7 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "MAIN_RUNNING",
+      "state": "SHUTDOWN_SENT_AFTER_VERIFIED_COLLECTION",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true
     }
@@ -174,7 +174,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "local_log": "remote_reports/logs/acc2_slot2/ps_task_logs/job_1796899598_c5c421.log",
+      "log_sha256": "476edbb12681ffc87b5b94283f229f3bb2f44503f25e243fca61a62aba061c5b"
     },
     {
       "account": "acc3",
@@ -188,7 +190,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "local_log": "remote_reports/logs/acc3_slot1/ps_task_logs/job_1796899600_2be19d.log",
+      "log_sha256": "c0008dd63c5b00570f05ca4cde61c8a86fd39490d5dda29fa12b0d8277d23701"
     },
     {
       "account": "acc3",
@@ -202,7 +206,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "local_log": "remote_reports/logs/acc3_slot2/ps_task_logs/job_1796899601_47dac7.log",
+      "log_sha256": "f783e97a422e7f5cd1a7d374471ff878416ae1eb0dc28e557bb7cde0af7de28d"
     },
     {
       "account": "acc4",
@@ -216,7 +222,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "local_log": "remote_reports/logs/acc4_slot1/ps_task_logs/job_1796899600_a675d3.log",
+      "log_sha256": "27b0ec8d0d07959654a71630643b045a051fceff10db5f4a86f30e62f74baf08"
     },
     {
       "account": "acc4",
@@ -230,7 +238,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "local_log": "remote_reports/logs/acc4_slot2/ps_task_logs/job_1796899599_0eb5c5.log",
+      "log_sha256": "982a1e855d44e2e84a94695fba75ff624f8b110b3ddcd884f0a894e28fa05ecd"
     },
     {
       "account": "acc5",
@@ -244,7 +254,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "local_log": "remote_reports/logs/acc5_slot1/ps_task_logs/job_1796899602_8b9761.log",
+      "log_sha256": "abde8f5c30f93bd762144bb57c4aa771d07c13bb3f018c4a0a1ddd2f72bb93f1"
     },
     {
       "account": "acc5",
@@ -258,7 +270,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "local_log": "remote_reports/logs/acc5_slot2/ps_task_logs/job_1796899601_fa9f35.log",
+      "log_sha256": "b3ed81e59857c1ce01eebc872d16f7b5037ab0e4faa84db087c933fcf7185968"
     },
     {
       "account": "acc2",
@@ -272,7 +286,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "COMPLETE_VERIFIED"
+      "state": "COMPLETE_VERIFIED",
+      "local_log": "remote_reports/logs/acc2_slot2/ps_task_logs/job_1796899970_d6b140.log",
+      "log_sha256": "3fbaeb06a75dc345ee2543a544d81b92ea9c3cdd18a4cb297abf29f188bdd330"
     },
     {
       "account": "acc3",
@@ -286,7 +302,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "COMPLETE_VERIFIED"
+      "state": "COMPLETE_VERIFIED",
+      "local_log": "remote_reports/logs/acc3_slot1/ps_task_logs/job_1796899974_75d4a9.log",
+      "log_sha256": "3fbaeb06a75dc345ee2543a544d81b92ea9c3cdd18a4cb297abf29f188bdd330"
     },
     {
       "account": "acc3",
@@ -300,7 +318,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "COMPLETE_VERIFIED"
+      "state": "COMPLETE_VERIFIED",
+      "local_log": "remote_reports/logs/acc3_slot2/ps_task_logs/job_1796899972_52b3c8.log",
+      "log_sha256": "3fbaeb06a75dc345ee2543a544d81b92ea9c3cdd18a4cb297abf29f188bdd330"
     },
     {
       "account": "acc4",
@@ -314,7 +334,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "COMPLETE_VERIFIED"
+      "state": "COMPLETE_VERIFIED",
+      "local_log": "remote_reports/logs/acc4_slot1/ps_task_logs/job_1796899975_6f0f80.log",
+      "log_sha256": "3fbaeb06a75dc345ee2543a544d81b92ea9c3cdd18a4cb297abf29f188bdd330"
     },
     {
       "account": "acc4",
@@ -328,7 +350,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "COMPLETE_VERIFIED"
+      "state": "COMPLETE_VERIFIED",
+      "local_log": "remote_reports/logs/acc4_slot2/ps_task_logs/job_1796899971_c0b4fe.log",
+      "log_sha256": "3fbaeb06a75dc345ee2543a544d81b92ea9c3cdd18a4cb297abf29f188bdd330"
     },
     {
       "account": "acc5",
@@ -342,7 +366,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "COMPLETE_VERIFIED"
+      "state": "COMPLETE_VERIFIED",
+      "local_log": "remote_reports/logs/acc5_slot1/ps_task_logs/job_1796899975_279d55.log",
+      "log_sha256": "3fbaeb06a75dc345ee2543a544d81b92ea9c3cdd18a4cb297abf29f188bdd330"
     },
     {
       "account": "acc5",
@@ -356,7 +382,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "COMPLETE_VERIFIED"
+      "state": "COMPLETE_VERIFIED",
+      "local_log": "remote_reports/logs/acc5_slot2/ps_task_logs/job_1796899973_bc8f46.log",
+      "log_sha256": "3fbaeb06a75dc345ee2543a544d81b92ea9c3cdd18a4cb297abf29f188bdd330"
     },
     {
       "account": "acc2",
@@ -370,7 +398,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "COMPLETE_COLLECTED_VERIFIED"
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "local_log": "remote_reports/logs/acc2_slot1/ps_task_logs/job_1796899746_4b1b88.log",
+      "log_sha256": "57218082db724f19df6856c0ecc2360cf73da30db12daca982bd946312036e1c"
     },
     {
       "account": "acc2",
@@ -384,7 +414,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "local_log": "remote_reports/logs/acc2_slot2/ps_task_logs/job_1796900130_1a1ccf.log",
+      "log_sha256": "2fcc2ee63949955daf0cc403290e4dfe6a9f1bbdc4a1de7adcb673cc6bb9a6d6"
     },
     {
       "account": "acc3",
@@ -398,7 +430,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "local_log": "remote_reports/logs/acc3_slot1/ps_task_logs/job_1796900131_b7d8b5.log",
+      "log_sha256": "50fec6aa07a71ef400d701093f0f369cc86610fe8d326cb9c76a21a11f6b11c5"
     },
     {
       "account": "acc3",
@@ -412,7 +446,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "local_log": "remote_reports/logs/acc3_slot2/ps_task_logs/job_1796900130_32c5ec.log",
+      "log_sha256": "3489268a4ae429cc13ac184b9dd0bfeb7c4afed26194d3bc8fe6229bfaaaf6ed"
     },
     {
       "account": "acc2",
@@ -426,7 +462,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "COMPLETE_COLLECTED_VERIFIED"
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "local_log": "remote_reports/logs/acc2_slot2/ps_task_logs/job_1796900291_3ff788.log",
+      "log_sha256": "058a414f20fccf5dcf5204209b35047d6926ebedc30edaca804bb84d703ae8e3"
     },
     {
       "account": "acc3",
@@ -440,7 +478,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "COMPLETE_COLLECTED_VERIFIED"
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "local_log": "remote_reports/logs/acc3_slot1/ps_task_logs/job_1796900292_825fcd.log",
+      "log_sha256": "399b954e6d1fb712a264c67cda53644e30f843ce92be99c0c5d00656164bbd88"
     },
     {
       "account": "acc3",
@@ -454,7 +494,9 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
-      "state": "COMPLETE_COLLECTED_VERIFIED"
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "local_log": "remote_reports/logs/acc3_slot2/ps_task_logs/job_1796900292_662d41.log",
+      "log_sha256": "b726a3cb3b35aafd884118b447253f9e0af7f8d10b2e12b95f4e891273fb7fee"
     },
     {
       "account": "acc2",
@@ -468,11 +510,13 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_0",
-      "state": "RUNNING",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true,
       "phase": "main",
-      "shard": 0
+      "shard": 0,
+      "local_log": "remote_reports/logs/acc2_slot1/ps_task_logs/job_1796902224_c44e7d.log",
+      "log_sha256": "739301a40e5bd2db6828bb44d148ee60960678537f4e2c5b67eac733ebcc79b3"
     },
     {
       "account": "acc2",
@@ -486,11 +530,13 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_1",
-      "state": "RUNNING",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true,
       "phase": "main",
-      "shard": 1
+      "shard": 1,
+      "local_log": "remote_reports/logs/acc2_slot2/ps_task_logs/job_1796902225_e72883.log",
+      "log_sha256": "081068752fd97ca2838f8103d646f5c3ea8573616883c622d83c6e537fa3c0de"
     },
     {
       "account": "acc3",
@@ -504,11 +550,13 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_2",
-      "state": "RUNNING",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true,
       "phase": "main",
-      "shard": 2
+      "shard": 2,
+      "local_log": "remote_reports/logs/acc3_slot1/ps_task_logs/job_1796902225_ce1592.log",
+      "log_sha256": "fddd3c09ee3b508ca5abf00ee1e61edfc70cf9d946da0e7d835b2fc60037a861"
     },
     {
       "account": "acc3",
@@ -522,11 +570,13 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_3",
-      "state": "RUNNING",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true,
       "phase": "main",
-      "shard": 3
+      "shard": 3,
+      "local_log": "remote_reports/logs/acc3_slot2/ps_task_logs/job_1796902225_dac706.log",
+      "log_sha256": "204cce94aa99ec74eff31a267ce64fbb0008ab0cb56a41f19e907383a69e44c2"
     },
     {
       "account": "acc4",
@@ -540,11 +590,13 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_4",
-      "state": "RUNNING",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true,
       "phase": "main",
-      "shard": 4
+      "shard": 4,
+      "local_log": "remote_reports/logs/acc4_slot1/ps_task_logs/job_1796902226_30ea35.log",
+      "log_sha256": "d11508539e5e33d72935cd90a7507cd6aca424c6973e8d93234fdd21c05d5d33"
     },
     {
       "account": "acc4",
@@ -558,11 +610,13 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_5",
-      "state": "RUNNING",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true,
       "phase": "main",
-      "shard": 5
+      "shard": 5,
+      "local_log": "remote_reports/logs/acc4_slot2/ps_task_logs/job_1796902225_3e22b3.log",
+      "log_sha256": "3917c7d34c2a56d9f2e08e4117a098a30afeb3c5e72345be87fd0be7338e1449"
     },
     {
       "account": "acc5",
@@ -576,11 +630,13 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_6",
-      "state": "RUNNING",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true,
       "phase": "main",
-      "shard": 6
+      "shard": 6,
+      "local_log": "remote_reports/logs/acc5_slot1/ps_task_logs/job_1796902226_8b5ba3.log",
+      "log_sha256": "fa58ae45dbb1e445bfa0c3859faa472c3449863e61e63efae96edd54dffd0ed4"
     },
     {
       "account": "acc5",
@@ -594,11 +650,265 @@
       "accelerator": "CPU",
       "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
       "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/artifacts/main/shard_7",
-      "state": "RUNNING",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
       "all_40_input_paths_sha256_verified": true,
       "private_metadata_verified": true,
       "phase": "main",
-      "shard": 7
+      "shard": 7,
+      "local_log": "remote_reports/logs/acc5_slot2/ps_task_logs/job_1796902226_da61c7.log",
+      "log_sha256": "ad59a3373a9a8be595586137340f6705ae9ab8efacc08b8e28a587a98a2fe4b0"
+    },
+    {
+      "account": "acc4",
+      "owner_verified": "yayayhttps",
+      "slot": "1",
+      "kernel_ref": "yayayhttps/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "04c5b5eb0fc46969a647bd7f",
+      "job_id": "job_1796907683_b82254",
+      "purpose": "independent main rejudge and manifest sealing",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc4_slot1/ps_task_logs/job_1796907683_b82254.log",
+      "log_sha256": "b0a00fe7d7f138c9a15852f1ba155ac267bd65362df70b6ed1a3e575c1a431cf"
+    },
+    {
+      "account": "acc4",
+      "owner_verified": "yayayhttps",
+      "slot": "2",
+      "kernel_ref": "yayayhttps/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "adbfe7d3f0e5f9debf95e556",
+      "job_id": "job_1796907684_39fcf7",
+      "purpose": "independent main rejudge and manifest sealing",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc4_slot2/ps_task_logs/job_1796907684_39fcf7.log",
+      "log_sha256": "81cb5825d95faa41337b090ab485bfebac649e2032c73b5b555b1aa444fddfff"
+    },
+    {
+      "account": "acc5",
+      "owner_verified": "danghiennguyen",
+      "slot": "1",
+      "kernel_ref": "danghiennguyen/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "2b29f61628a4f88663e616a1",
+      "job_id": "job_1796907683_7fdce4",
+      "purpose": "independent main rejudge and manifest sealing",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc5_slot1/ps_task_logs/job_1796907683_7fdce4.log",
+      "log_sha256": "defe7d0d3596acf6c78081b919aeeee884ec68c37ec2a740c64245f90caf0a84"
+    },
+    {
+      "account": "acc5",
+      "owner_verified": "danghiennguyen",
+      "slot": "2",
+      "kernel_ref": "danghiennguyen/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "345d5b610d2c3f4f36b513dd",
+      "job_id": "job_1796907684_c6dda1",
+      "purpose": "independent main rejudge and manifest sealing",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc5_slot2/ps_task_logs/job_1796907684_c6dda1.log",
+      "log_sha256": "cf8fecc87dd869324bb7d2161b68401342441504b583b2562fbf1e07a696b058"
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "1",
+      "kernel_ref": "phattruongpo344/codex-live-worker",
+      "kernel_version": 3,
+      "session_id": "4126b5e689fb5c26026b9884",
+      "job_id": "job_1796908995_5415de",
+      "purpose": "independent main rejudge and manifest sealing",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc2_slot1/ps_task_logs/job_1796908995_5415de.log",
+      "log_sha256": "192b425c92979fe730b23d9cc0599230c367b3f1ce13d7a8a6776ccdd94f1c08"
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "2",
+      "kernel_ref": "phattruongpo344/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "6620aec3dd331c2ed717c6d5",
+      "job_id": "job_1796908994_e7487e",
+      "purpose": "independent main rejudge and manifest sealing",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc2_slot2/ps_task_logs/job_1796908994_e7487e.log",
+      "log_sha256": "3184da3b185372d34216973303e3de919bf311d6eb78915e226d1795edd9a9ae"
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "1",
+      "kernel_ref": "doduydong/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "5aa47dbbb0f5b2b20ab72b43",
+      "job_id": "job_1796908996_a33dc9",
+      "purpose": "independent main rejudge and manifest sealing",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc3_slot1/ps_task_logs/job_1796908996_a33dc9.log",
+      "log_sha256": "90d33944cbd1e7d09b020d267b1a99c7f17b18af7819801a287c9924a06342e3"
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "2",
+      "kernel_ref": "doduydong/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "cf1ca3207e8be6535b2d98d3",
+      "job_id": "job_1796908993_f3f428",
+      "purpose": "independent main rejudge and manifest sealing",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc3_slot2/ps_task_logs/job_1796908993_f3f428.log",
+      "log_sha256": "ae24ca88fc73a445fac4cb77e6a81929b526ed0879025119ad8928618d31f130"
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "1",
+      "kernel_ref": "phattruongpo344/codex-live-worker",
+      "kernel_version": 3,
+      "session_id": "4126b5e689fb5c26026b9884",
+      "job_id": "job_1796898776_2b6ec2",
+      "purpose": "setup: directory placement",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc2_slot1/ps_task_logs/job_1796898776_2b6ec2.log",
+      "log_sha256": "f85113109b1e406281de968f310fee2042cd187d6e286f3e1a18b3bb5152ccc3"
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "1",
+      "kernel_ref": "phattruongpo344/codex-live-worker",
+      "kernel_version": 3,
+      "session_id": "4126b5e689fb5c26026b9884",
+      "job_id": "job_1796898855_8df66e",
+      "purpose": "setup: ensurepip",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc2_slot1/ps_task_logs/job_1796898855_8df66e.log",
+      "log_sha256": "ebac2524a4f0d1f373565c365eb6099e1b0253978df2b519ca18b937909b9705"
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "1",
+      "kernel_ref": "phattruongpo344/codex-live-worker",
+      "kernel_version": 3,
+      "session_id": "4126b5e689fb5c26026b9884",
+      "job_id": "job_1796898911_f5dd2d",
+      "purpose": "setup: sparse checkout",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc2_slot1/ps_task_logs/job_1796898911_f5dd2d.log",
+      "log_sha256": "fcde20d8638d7fce414647d971c2f137e6b12b4794295008c2d7f7c43f9fdbff"
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "1",
+      "kernel_ref": "phattruongpo344/codex-live-worker",
+      "kernel_version": 3,
+      "session_id": "4126b5e689fb5c26026b9884",
+      "job_id": "job_1796898980_a6cc12",
+      "purpose": "compatible pinned source build and native tests",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc2_slot1/ps_task_logs/job_1796898980_a6cc12.log",
+      "log_sha256": "773f6b9eda56d5d4e635012b22aa422294e95f95c8399f2e9607f041e66427db"
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "1",
+      "kernel_ref": "phattruongpo344/codex-live-worker",
+      "kernel_version": 3,
+      "session_id": "4126b5e689fb5c26026b9884",
+      "job_id": "job_1796899449_0f9a98",
+      "purpose": "unusable release pilot, excluded from comparisons",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc2_slot1/ps_task_logs/job_1796899449_0f9a98.log",
+      "log_sha256": "3fde574d80534e45cb810813964d54dbb3b52586fad14adb5d1b4f0ad32a3a1f"
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "2",
+      "kernel_ref": "phattruongpo344/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "6620aec3dd331c2ed717c6d5",
+      "job_id": "job_1796899009_e10480",
+      "purpose": "environment and Python unit qualification",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_COLLECTED_VERIFIED",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true,
+      "local_log": "remote_reports/logs/acc2_slot2/ps_task_logs/job_1796899009_e10480.log",
+      "log_sha256": "51c6b999ef74d8853ce0b342aa49c2422c5734893f87dc93510344ca8c2acf7c"
     }
   ],
   "collection_policy": "Pull immutable outputs and verify inventory/sizes/SHA256 before task-owned shutdown. Do not stop unrelated work. CPU only; local laptop does source/docs/API/file IO/hash only.",
@@ -5429,5 +5739,7 @@
       ]
     }
   },
-  "evaluation_freeze_sha256": "011e86e19c3d8d319db47b8f0362ae7b35b49cbbd8a1f4e66bab17d0bc8bcf82"
+  "evaluation_freeze_sha256": "011e86e19c3d8d319db47b8f0362ae7b35b49cbbd8a1f4e66bab17d0bc8bcf82",
+  "final_verification_sha256": "5bdc0c1e73f0cbc929af538b751751a7c577cd079c9e816cb5c5a6c7efe2c608",
+  "result": "Keep current; no new candidate passes all three-root stability checks."
 }

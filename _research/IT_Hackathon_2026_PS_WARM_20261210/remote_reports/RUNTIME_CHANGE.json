@@ -1,0 +1,6 @@
+{
+  "previous_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
+  "reason": "Official release GLIBC2.43 unavailable on Kaggle2.39. All baseline/current CLI calls now use the compatible GCC13 build of the same pinned upstream commit; matched cold/warm use the same built library. Added actual-baseline-native qualification, all24 tests pass.",
+  "native_path": "_research/IT_Hackathon_2026_PS_WARM_20261210/bin/rebuilt_irregular",
+  "excluded_pilot": "artifacts/infrastructure_preflight_1"
+}

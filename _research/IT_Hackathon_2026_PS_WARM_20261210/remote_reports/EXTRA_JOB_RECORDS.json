@@ -1,0 +1,100 @@
+[
+  {
+    "account": 4,
+    "slot": "1",
+    "id": "job_1796907683_b82254",
+    "purpose": "independent main rejudge and manifest sealing",
+    "state": "COMPLETE_COLLECTED_VERIFIED"
+  },
+  {
+    "account": 4,
+    "slot": "2",
+    "id": "job_1796907684_39fcf7",
+    "purpose": "independent main rejudge and manifest sealing",
+    "state": "COMPLETE_COLLECTED_VERIFIED"
+  },
+  {
+    "account": 5,
+    "slot": "1",
+    "id": "job_1796907683_7fdce4",
+    "purpose": "independent main rejudge and manifest sealing",
+    "state": "COMPLETE_COLLECTED_VERIFIED"
+  },
+  {
+    "account": 5,
+    "slot": "2",
+    "id": "job_1796907684_c6dda1",
+    "purpose": "independent main rejudge and manifest sealing",
+    "state": "COMPLETE_COLLECTED_VERIFIED"
+  },
+  {
+    "account": 2,
+    "slot": "1",
+    "id": "job_1796908995_5415de",
+    "purpose": "independent main rejudge and manifest sealing",
+    "state": "COMPLETE_COLLECTED_VERIFIED"
+  },
+  {
+    "account": 2,
+    "slot": "2",
+    "id": "job_1796908994_e7487e",
+    "purpose": "independent main rejudge and manifest sealing",
+    "state": "COMPLETE_COLLECTED_VERIFIED"
+  },
+  {
+    "account": 3,
+    "slot": "1",
+    "id": "job_1796908996_a33dc9",
+    "purpose": "independent main rejudge and manifest sealing",
+    "state": "COMPLETE_COLLECTED_VERIFIED"
+  },
+  {
+    "account": 3,
+    "slot": "2",
+    "id": "job_1796908993_f3f428",
+    "purpose": "independent main rejudge and manifest sealing",
+    "state": "COMPLETE_COLLECTED_VERIFIED"
+  },
+  {
+    "account": 2,
+    "slot": "1",
+    "id": "job_1796898776_2b6ec2",
+    "purpose": "setup: directory placement",
+    "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+  },
+  {
+    "account": 2,
+    "slot": "1",
+    "id": "job_1796898855_8df66e",
+    "purpose": "setup: ensurepip",
+    "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+  },
+  {
+    "account": 2,
+    "slot": "1",
+    "id": "job_1796898911_f5dd2d",
+    "purpose": "setup: sparse checkout",
+    "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+  },
+  {
+    "account": 2,
+    "slot": "1",
+    "id": "job_1796898980_a6cc12",
+    "purpose": "compatible pinned source build and native tests",
+    "state": "COMPLETE_COLLECTED_VERIFIED"
+  },
+  {
+    "account": 2,
+    "slot": "1",
+    "id": "job_1796899449_0f9a98",
+    "purpose": "unusable release pilot, excluded from comparisons",
+    "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+  },
+  {
+    "account": 2,
+    "slot": "2",
+    "id": "job_1796899009_e10480",
+    "purpose": "environment and Python unit qualification",
+    "state": "COMPLETE_COLLECTED_VERIFIED"
+  }
+]

@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/experiment.py", line 145, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/experiment.py", line 143, in main
+    else:run(a.phase,a.shard,a.shards)
+         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/experiment.py", line 118, in run
+    if sha(case['path'])!=case['sha256']:raise ValueError('Input drift')
+       ~~~^^^^^^^^^^^^^^
+  File "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/experiment.py", line 19, in sha
+    def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                                        ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/inputs/set_000046.json'

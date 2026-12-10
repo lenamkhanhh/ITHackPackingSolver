@@ -1,4 +1,9 @@
 
+FINAL: all jobs below completed. All432 outputs accepted; all8 shards rejudged,
+downloaded and inventory/size/SHA256 verified. No pending benchmark or retry.
+Keep current; see RESULTS.md and FINAL_VERIFICATION.json. All8 workers stopped
+after collection. The job list below is retained for provenance.
+
 Main jobs (also MAIN_JOBS.json and KAGGLE_JOBS.json):
 - shard0: acc2 slot1, job_1796902224_c44e7d
 - shard1: acc2 slot2, job_1796902225_e72883
