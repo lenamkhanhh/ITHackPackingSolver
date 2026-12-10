@@ -1,5 +1,23 @@
 # Kiểm chứng và tái lập
 
+## Một input trên Windows
+
+Yêu cầu Windows x64, Python 3.14, Git, PowerShell. Binary Windows đã đo có sẵn.
+
+```powershell
+git clone https://github.com/lenamkhanhh/ITHackPackingSolver.git
+cd ITHackPackingSolver
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+$psPackingPython = '.\_research\IT_Hackathon_2026_E2E_20261210\.venv\Scripts\python.exe'
+& $psPackingPython scripts\run_solver.py `
+  --input _research\IT_Hackathon_2026_PS_DEEP_20261210\inputs\set_000181.json `
+  --run-dir runs\example --seed 42 --cpus 0,1,2
+```
+
+Chọn ba logical CPU khả dụng; mỗi run-dir phải mới. `--method reference` chạy
+đối chứng Windows. Wrapper giữ hạn ngoài 120s, ghi output/metrics/execution/log/judge.
+Không chạy benchmark dài trên laptop đang hạn chế CPU; lệnh không tự gửi bài BTC.
+
 ## Kiểm file khi clone
 
 Không cần dependency để kiểm mọi blob Git, chỉ I/O và hash:
@@ -63,7 +81,7 @@ print(json.dumps(score, indent=2))
 PY
 ```
 
-Đổi mode để thử continuous_prior/ladder_cold/ladder_warm; giữ seed/CPU/budget giữa các phía. Ví dụ được ghép từ thành phần đã đo, chưa chạy lại trong đợt dọn repo. Windows dùng entrypoint trong README.
+Đổi mode để thử continuous_prior/ladder_cold/ladder_warm; giữ seed/CPU/budget giữa các phía. Ví dụ được ghép từ thành phần đã đo, chưa chạy lại trong đợt dọn repo. Windows dùng lệnh ở đầu tài liệu này.
 
 ## Dựng native / lặp protocol
 
