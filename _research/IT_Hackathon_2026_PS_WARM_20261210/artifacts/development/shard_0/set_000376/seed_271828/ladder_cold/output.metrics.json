@@ -1,0 +1,167 @@
+{
+  "checker_version": "1.0.1",
+  "valid": true,
+  "n": 36,
+  "WA": 1745362.5723360004,
+  "utilization": 0.8060708252959999,
+  "proposed_kits": 36,
+  "placement_count": 504,
+  "checked_pairs": 883,
+  "max_rigid_residual_mm": 2.737941617577302e-12,
+  "epsilon_mm": 1e-06,
+  "gap_mm": 1.0,
+  "errors": [],
+  "mode": "ladder_cold",
+  "seed": 271828,
+  "baseline_n": 28,
+  "area_upper_bound": 44,
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 109.5273631770001,
+  "attempts": [
+    {
+      "target_n": 36,
+      "seconds": 24,
+      "seed": 271828,
+      "initial_n": null,
+      "native_timeout": false,
+      "worker_seconds": 24.005888625999887,
+      "diagnostics": {
+        "initial_items": 0,
+        "initial_supplied": false,
+        "target_items": 504,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 28
+    },
+    {
+      "target_n": 35,
+      "seconds": 24,
+      "seed": 271829,
+      "initial_n": null,
+      "native_timeout": false,
+      "worker_seconds": 4.562975066000035,
+      "diagnostics": {
+        "initial_items": 0,
+        "initial_supplied": false,
+        "target_items": 490,
+        "full": true
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 35,
+        "WA": 1946880.2786600003,
+        "utilization": 0.7836799690377777,
+        "proposed_kits": 35,
+        "placement_count": 490,
+        "checked_pairs": 927,
+        "max_rigid_residual_mm": 3.638977870632214e-12,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 35
+    },
+    {
+      "target_n": 36,
+      "seconds": 48,
+      "seed": 271830,
+      "initial_n": null,
+      "native_timeout": false,
+      "worker_seconds": 48.00674611400018,
+      "diagnostics": {
+        "initial_items": 0,
+        "initial_supplied": false,
+        "target_items": 504,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 35
+    },
+    {
+      "target_n": 36,
+      "seconds": 32,
+      "seed": 271831,
+      "initial_n": null,
+      "native_timeout": false,
+      "worker_seconds": 21.208977334999872,
+      "diagnostics": {
+        "initial_items": 0,
+        "initial_supplied": false,
+        "target_items": 504,
+        "full": true
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 36,
+        "WA": 1745362.5723360004,
+        "utilization": 0.8060708252959999,
+        "proposed_kits": 36,
+        "placement_count": 504,
+        "checked_pairs": 883,
+        "max_rigid_residual_mm": 2.737941617577302e-12,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 36
+    },
+    {
+      "target_n": 37,
+      "seconds": 11,
+      "seed": 271832,
+      "initial_n": null,
+      "native_timeout": false,
+      "worker_seconds": 11.00672064399987,
+      "diagnostics": {
+        "initial_items": 0,
+        "initial_supplied": false,
+        "target_items": 518,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 36
+    }
+  ]
+}

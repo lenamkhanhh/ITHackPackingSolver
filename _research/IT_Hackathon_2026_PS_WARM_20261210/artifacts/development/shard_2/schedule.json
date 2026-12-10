@@ -1,0 +1,105 @@
+{
+  "phase": "development",
+  "shard": 2,
+  "shards": 4,
+  "schedule": [
+    {
+      "case_id": "set_000046",
+      "method": "continuous_upper",
+      "seed": 42,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "ladder_cold",
+      "seed": 42,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "ladder_warm",
+      "seed": 42,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "current",
+      "seed": 42,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "continuous_prior",
+      "seed": 42,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "ladder_cold",
+      "seed": 314159,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "ladder_warm",
+      "seed": 314159,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "current",
+      "seed": 314159,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "continuous_prior",
+      "seed": 314159,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "continuous_upper",
+      "seed": 314159,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "ladder_warm",
+      "seed": 271828,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "current",
+      "seed": 271828,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "continuous_prior",
+      "seed": 271828,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "continuous_upper",
+      "seed": 271828,
+      "group": 2
+    },
+    {
+      "case_id": "set_000046",
+      "method": "ladder_cold",
+      "seed": 271828,
+      "group": 2
+    }
+  ],
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "plan_sha256": "d91cf68f2b17b03522be52f6d14a551322aeaa85167586bef3c25e9f2d75196c",
+  "selected_sha256": null
+}

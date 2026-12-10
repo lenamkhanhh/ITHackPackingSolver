@@ -1,0 +1,263 @@
+{
+  "checker_version": "1.0.1",
+  "valid": true,
+  "n": 20,
+  "WA": 3736287.586790001,
+  "utilization": 0.584856934801111,
+  "proposed_kits": 20,
+  "placement_count": 380,
+  "checked_pairs": 397,
+  "max_rigid_residual_mm": 4.570154315443183e-12,
+  "epsilon_mm": 1e-06,
+  "gap_mm": 1.0,
+  "errors": [],
+  "mode": "continuous_prior",
+  "seed": 314159,
+  "baseline_n": 20,
+  "area_upper_bound": 34,
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 110.31678309899962,
+  "attempts": [
+    {
+      "target_n": 28,
+      "seconds": 109,
+      "seed": 314159,
+      "initial_n": null,
+      "native_timeout": false,
+      "worker_seconds": 109.39854136399936,
+      "diagnostics": null,
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": false,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 28,
+        "placement_count": 532,
+        "checked_pairs": 1311,
+        "max_rigid_residual_mm": 2.787067085621689e-12,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": [
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              336,
+              348
+            ],
+            "distance_mm": 0.9999983755830042
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              337,
+              347
+            ],
+            "distance_mm": 0.9999983755833864
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              338,
+              346
+            ],
+            "distance_mm": 0.9999983755833303
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              339,
+              344
+            ],
+            "distance_mm": 0.999998375584063
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              340,
+              342
+            ],
+            "distance_mm": 0.9999983755831038
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              341,
+              345
+            ],
+            "distance_mm": 0.9999983755831581
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              349,
+              359
+            ],
+            "distance_mm": 0.9999983755831835
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              350,
+              360
+            ],
+            "distance_mm": 0.9999983755840884
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              351,
+              357
+            ],
+            "distance_mm": 0.9999983755831292
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              352,
+              355
+            ],
+            "distance_mm": 0.9999983755833556
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              353,
+              361
+            ],
+            "distance_mm": 0.9999983755834126
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              354,
+              356
+            ],
+            "distance_mm": 0.9999983755830302
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              362,
+              369
+            ],
+            "distance_mm": 0.9999983755832647
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              363,
+              364
+            ],
+            "distance_mm": 0.9999983755839974
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              365,
+              366
+            ],
+            "distance_mm": 0.9999983755830925
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              367,
+              368
+            ],
+            "distance_mm": 0.9999983755830382
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              370,
+              371
+            ],
+            "distance_mm": 0.9999983755833208
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              372,
+              373
+            ],
+            "distance_mm": 0.9999983755829384
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              375,
+              376
+            ],
+            "distance_mm": 0.9999983755839746
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              377,
+              378
+            ],
+            "distance_mm": 0.9999983755830697
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              379,
+              380
+            ],
+            "distance_mm": 0.9999983755830154
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              381,
+              382
+            ],
+            "distance_mm": 0.9999983755832418
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              383,
+              387
+            ],
+            "distance_mm": 0.9999983755829156
+          },
+          {
+            "code": "GAP",
+            "message": "Insufficient separation",
+            "placements": [
+              385,
+              386
+            ],
+            "distance_mm": 0.9999983755832981
+          }
+        ]
+      },
+      "incumbent_n": 20
+    }
+  ]
+}

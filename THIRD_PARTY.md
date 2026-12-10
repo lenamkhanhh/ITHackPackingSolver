@@ -6,3 +6,9 @@
 - NumPy, Shapely/GEOS, psutil, pytest, coverage: giấy phép đi kèm các package và dependency của chúng. LICENSE MIT của PackingSolver không được suy thành giấy phép của mọi dependency hoặc mọi tài liệu thu thập.
 
 Các PDF/trang nguồn và dữ liệu được giữ để nghiên cứu, đối chiếu provenance trong repo private. Không tuyên bố sở hữu tài liệu của bên thứ ba.
+
+Đợt PS_WARM có hai Linux binary dựng từ cùng commit upstream: rebuilt_irregular
+và warm_runner trong PS_WARM/bin/. Runner project gọi API local_search upstream;
+cold/warm cùng thư viện. Compiler/flags và SHA nằm trong BUILD_PROVENANCE/PLAN.
+Binary Windows/checker cũ giữ nguyên. Giấy phép engine và từng dependency vẫn
+thuộc nguồn tương ứng, không coi toàn bộ bundle là một sản phẩm MIT duy nhất.

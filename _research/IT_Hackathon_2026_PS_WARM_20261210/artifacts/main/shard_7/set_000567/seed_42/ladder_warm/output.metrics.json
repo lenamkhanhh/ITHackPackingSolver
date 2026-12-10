@@ -1,0 +1,167 @@
+{
+  "checker_version": "1.0.1",
+  "valid": true,
+  "n": 27,
+  "WA": 1907181.7054829998,
+  "utilization": 0.788090921613,
+  "proposed_kits": 27,
+  "placement_count": 648,
+  "checked_pairs": 1099,
+  "max_rigid_residual_mm": 3.6662903532026344e-12,
+  "epsilon_mm": 1e-06,
+  "gap_mm": 1.0,
+  "errors": [],
+  "mode": "ladder_warm",
+  "seed": 42,
+  "baseline_n": 21,
+  "area_upper_bound": 34,
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 110.4923914559995,
+  "attempts": [
+    {
+      "target_n": 28,
+      "seconds": 24,
+      "seed": 42,
+      "initial_n": 21,
+      "native_timeout": false,
+      "worker_seconds": 24.013984344000164,
+      "diagnostics": {
+        "initial_items": 504,
+        "initial_supplied": true,
+        "target_items": 672,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 21
+    },
+    {
+      "target_n": 27,
+      "seconds": 24,
+      "seed": 43,
+      "initial_n": 21,
+      "native_timeout": false,
+      "worker_seconds": 24.011927904000004,
+      "diagnostics": {
+        "initial_items": 504,
+        "initial_supplied": true,
+        "target_items": 648,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 21
+    },
+    {
+      "target_n": 26,
+      "seconds": 48,
+      "seed": 44,
+      "initial_n": 21,
+      "native_timeout": false,
+      "worker_seconds": 14.124434239000038,
+      "diagnostics": {
+        "initial_items": 504,
+        "initial_supplied": true,
+        "target_items": 624,
+        "full": true
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 26,
+        "WA": 2169878.679354,
+        "utilization": 0.7589023689606667,
+        "proposed_kits": 26,
+        "placement_count": 624,
+        "checked_pairs": 929,
+        "max_rigid_residual_mm": 2.8760747774580336e-12,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 26
+    },
+    {
+      "target_n": 27,
+      "seconds": 46,
+      "seed": 45,
+      "initial_n": 26,
+      "native_timeout": false,
+      "worker_seconds": 30.815678205999575,
+      "diagnostics": {
+        "initial_items": 624,
+        "initial_supplied": true,
+        "target_items": 648,
+        "full": true
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 27,
+        "WA": 1907181.7054829998,
+        "utilization": 0.788090921613,
+        "proposed_kits": 27,
+        "placement_count": 648,
+        "checked_pairs": 1099,
+        "max_rigid_residual_mm": 3.6662903532026344e-12,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 27
+    },
+    {
+      "target_n": 28,
+      "seconds": 15,
+      "seed": 46,
+      "initial_n": 27,
+      "native_timeout": false,
+      "worker_seconds": 15.011720147000233,
+      "diagnostics": {
+        "initial_items": 648,
+        "initial_supplied": true,
+        "target_items": 672,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 27
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "excluded_from_performance_comparisons": true,
+  "reason": "Official Linux release requires GLIBC_2.43, Kaggle has GLIBC_2.39; failed native startup can only produce fallback. Stop, preserve, replace native with source-identical compatible build and refreeze."
+}

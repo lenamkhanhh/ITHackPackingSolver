@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "phase": "main",
+  "shard": 2,
+  "runs": 60,
+  "accepted": 60,
+  "results_sha256": "ef52f0b62669e789f44a3bb901f6a0a91d4d4b861b5f548e63fe1ba45685e130",
+  "manifest_sha256": "04987964f85ab8fa9f3849fa2b2e4e80b65fb7ae393dc56a85a4d4a373227a40",
+  "files": 1327,
+  "bytes": 446877784,
+  "max_wall": 111.15531616499993,
+  "plan_sha256": "d91cf68f2b17b03522be52f6d14a551322aeaa85167586bef3c25e9f2d75196c",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "rejudge_seconds": 10.706754649998402
+}

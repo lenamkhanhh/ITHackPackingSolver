@@ -1,0 +1,167 @@
+{
+  "checker_version": "1.0.1",
+  "valid": true,
+  "n": 26,
+  "WA": 2169878.679354,
+  "utilization": 0.7589023689606667,
+  "proposed_kits": 26,
+  "placement_count": 624,
+  "checked_pairs": 970,
+  "max_rigid_residual_mm": 3.6413356829944375e-12,
+  "epsilon_mm": 1e-06,
+  "gap_mm": 1.0,
+  "errors": [],
+  "mode": "ladder_warm",
+  "seed": 271828,
+  "baseline_n": 21,
+  "area_upper_bound": 34,
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 110.05727809999917,
+  "attempts": [
+    {
+      "target_n": 28,
+      "seconds": 24,
+      "seed": 271828,
+      "initial_n": 21,
+      "native_timeout": false,
+      "worker_seconds": 24.01227283999924,
+      "diagnostics": {
+        "initial_items": 504,
+        "initial_supplied": true,
+        "target_items": 672,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 21
+    },
+    {
+      "target_n": 27,
+      "seconds": 24,
+      "seed": 271829,
+      "initial_n": 21,
+      "native_timeout": false,
+      "worker_seconds": 24.01058320500033,
+      "diagnostics": {
+        "initial_items": 504,
+        "initial_supplied": true,
+        "target_items": 648,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 21
+    },
+    {
+      "target_n": 26,
+      "seconds": 48,
+      "seed": 271830,
+      "initial_n": 21,
+      "native_timeout": false,
+      "worker_seconds": 7.7209502350006005,
+      "diagnostics": {
+        "initial_items": 504,
+        "initial_supplied": true,
+        "target_items": 624,
+        "full": true
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 26,
+        "WA": 2169878.679354,
+        "utilization": 0.7589023689606667,
+        "proposed_kits": 26,
+        "placement_count": 624,
+        "checked_pairs": 970,
+        "max_rigid_residual_mm": 3.6413356829944375e-12,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 26
+    },
+    {
+      "target_n": 27,
+      "seconds": 48,
+      "seed": 271831,
+      "initial_n": 26,
+      "native_timeout": false,
+      "worker_seconds": 48.01295641300021,
+      "diagnostics": {
+        "initial_items": 624,
+        "initial_supplied": true,
+        "target_items": 648,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 26
+    },
+    {
+      "target_n": 27,
+      "seconds": 4,
+      "seed": 271832,
+      "initial_n": 26,
+      "native_timeout": false,
+      "worker_seconds": 4.0113502940002945,
+      "diagnostics": {
+        "initial_items": 624,
+        "initial_supplied": true,
+        "target_items": 648,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 26
+    }
+  ]
+}

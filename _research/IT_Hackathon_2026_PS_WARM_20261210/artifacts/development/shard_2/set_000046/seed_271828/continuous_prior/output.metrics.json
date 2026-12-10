@@ -1,0 +1,46 @@
+{
+  "checker_version": "1.0.1",
+  "valid": true,
+  "n": 17,
+  "WA": 1859415.2371365,
+  "utilization": 0.7933983069848334,
+  "proposed_kits": 17,
+  "placement_count": 578,
+  "checked_pairs": 1130,
+  "max_rigid_residual_mm": 3.653931044024875e-12,
+  "epsilon_mm": 1e-06,
+  "gap_mm": 1.0,
+  "errors": [],
+  "mode": "continuous_prior",
+  "seed": 271828,
+  "baseline_n": 13,
+  "area_upper_bound": 21,
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 110.69276683499993,
+  "attempts": [
+    {
+      "target_n": 17,
+      "seconds": 109,
+      "seed": 271828,
+      "initial_n": null,
+      "native_timeout": false,
+      "worker_seconds": 109.74297393000006,
+      "diagnostics": null,
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 17,
+        "WA": 1859415.2371365,
+        "utilization": 0.7933983069848334,
+        "proposed_kits": 17,
+        "placement_count": 578,
+        "checked_pairs": 1130,
+        "max_rigid_residual_mm": 3.653931044024875e-12,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 17
+    }
+  ]
+}

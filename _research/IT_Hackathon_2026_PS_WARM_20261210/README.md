@@ -10,7 +10,8 @@ This stage keeps the original checker, geometry conversion, input bytes, 1 mm
 spacing, 1e-6 mm checker epsilon, no mirroring, and external 120 second budget.
 All computation moved to Kaggle CPU workers after the user requested that the
 laptop stop doing builds/tests/benchmarks. The local build was stopped before
-any full120 benchmark started. See KAGGLE_HANDOFF.md.
+any full120 benchmark started. Final publication guidance is in
+../../docs/REPRODUCIBILITY.md; temporary handoff notes were removed after completion.
 
 ## Methods
 
@@ -73,7 +74,8 @@ qualification: 24 new tests pass, 86% statement coverage (warm 90%, experiment
 83%); unchanged checker/harness tests 86/86 pass. Actual-native integration
 tests verify partial initial item counts, insertion of missing items, matched
 cold initialization, and full-layout reuse. Sources are kept separate from
-artifacts/ and transfer/.
+artifacts/. Duplicate transfer bundles and temporary coordination notes were
+removed after collection; the measured Linux binaries are retained in bin/.
 
 `remote_setup.sh` documents the pinned source build and Linux release digest
 verification. The same binary/runtime package is distributed to all workers;
