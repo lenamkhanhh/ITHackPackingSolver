@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -12,8 +13,9 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT.parent/'IT_Hackathon_2026_PS_DEEP_20261210'))
 import native
 
-EXE=ROOT/'bin/warm_runner.exe'
-MODES=('continuous_prior','continuous_upper','ladder_cold','ladder_warm')
+EXE=Path(os.environ.get('PS_WARM_EXE',str(ROOT/('bin/warm_runner.exe' if os.name=='nt' else 'bin/warm_runner'))))
+if 'PS_NATIVE_EXE' in os.environ:native.EXE=Path(os.environ['PS_NATIVE_EXE'])
+MODES=('current','continuous_prior','continuous_upper','ladder_cold','ladder_warm')
 
 def encode(data,output):
     """Recover rigid transforms from already checked original polygon vertices."""
@@ -67,6 +69,9 @@ def invoke(data,n,seconds,seed,folder,engine,initial=None):
 
 def solve(data,mode,budget=120,seed=42,workdir=None):
     if mode not in MODES:raise ValueError('unknown mode')
+    if mode=='current':
+        import solver as current
+        return current.solve(data,'research_search','local_feasible',budget,seed,3,workdir)
     start=time.perf_counter();deadline=start+budget
     folder=Path(workdir) if workdir else ROOT/'artifacts'/f'run_{time.time_ns()}'
     folder.mkdir(parents=True,exist_ok=True)
