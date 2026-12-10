@@ -1,0 +1,1160 @@
+{
+  "account": "acc5",
+  "owner_verified": "danghiennguyen",
+  "checked_at_utc": "2026-12-10T10:59:39.656293+00:00",
+  "worker_metadata": [
+    {
+      "ref": "danghiennguyen/codex-live-worker",
+      "private": true,
+      "version": 1,
+      "gpu": false
+    },
+    {
+      "ref": "danghiennguyen/codex-live-worker-2",
+      "private": true,
+      "version": 1,
+      "gpu": false
+    }
+  ],
+  "pages": 2,
+  "kernels": [
+    {
+      "ref": "danghiennguyen/vintern",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "ERROR"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-combine-1-combo-06-gs-10k-20260824",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/lifemate-soup-assets-cpu",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/ai-agentic",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-missing-m-asr-whisper-large-v3-shard-1-of-3",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-missing-m-asr-whisper-large-v3-smoke",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/research-reproduction",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "ERROR"
+    },
+    {
+      "ref": "danghiennguyen/final1",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/exercise-machine-learning-competitions",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/final2",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/qwen2",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/vintern-result",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/direct-benchmark-arcee-vylinh",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/final4",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/banking77",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/notebook8c228b2e2c",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/benchmark-llama-3-2-1b-instruct-frog",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/test1",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/codex-live-worker-2",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "RUNNING"
+    },
+    {
+      "ref": "danghiennguyen/codex-live-worker",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "RUNNING"
+    },
+    {
+      "ref": "danghiennguyen/lsa-mnl-experiment",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "ERROR"
+    },
+    {
+      "ref": "danghiennguyen/mnl-reproduction-kaggle",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/factory-doctor-v5-nested",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/factory-doctor-v5-stability",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/factory-doctor-v2-ensemble",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/factory-doctor-v2-nested",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/lifemate-train-cn4-20261102",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/lifemate-train-cs2-20261102",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/research-reproduction-kaggle",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "ERROR"
+    },
+    {
+      "ref": "danghiennguyen/aic26-missing-n-rf-detr-xl-shard-2-of-7",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-n031-rf-detr-xl-shard-2-of-2",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-n031-rf-detr-xl-shard-1-of-2",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-n031-rf-detr-xl-smoke-3",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-siglip2-gap-shard-2-of-2",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-batch-2-asr-whisper-large-v3-aggregate",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-asr-whisper-large-v3-aggregate",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "ERROR"
+    },
+    {
+      "ref": "danghiennguyen/aic26-m0510-asr-whisper-large-v3-shard-1-of-2",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-m0510-asr-phowhisper-large-smoke",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-m0510-asr-whisper-large-v3-smoke",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-s01-asr-phowhisper-large-full",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "CANCEL_ACKNOWLEDGED"
+    },
+    {
+      "ref": "danghiennguyen/aic26-s01-asr-whisper-large-v3-full",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-s01-asr-phowhisper-large-smoke",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-s01-asr-whisper-large-v3-smoke",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-batch-n-rf-detr-xl-shard-4-of-4",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/aic26-batch-n-rf-detr-xl-shard-3-of-4",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/direct-benchmark-llama-3-2-1b-instruct-frog",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/direct-benchmark-mt5-base",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/direct-benchmark-bloom-1b7",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/direct-benchmark-bartpho-syllable",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-ocr-frame-rerank-v2-s0004-s0005-20260827",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-pe-g14-shard-0005-20260826",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-pe-g14-shard-0004-20260826",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-pe-g14-6shard-smoke-20260826",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-embed-pe-core-g14-448-10k-20260825",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-combine-1-combo-07-sg-10k-20260824",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-combine-1-combo-05-qmp-10k-20260823",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-combine-2-qmspb-10k-20260823",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-ocr-dstext-parseq-s0002-part2-t4x2-20260820",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-ocr-dstext-parseq-s0001-part2-t4x2-20260820",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-ocr-dstext-parseq-s0000-part2-t4x2-20260820",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-ocr-dstext-s0000-smoke-t4x2-20260820",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/notebook5cc1be1315",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/siglip2-p14-merge-sample-20260820",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/siglip2-so400m-p14-s0000-0002-full-20260820",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-ocr-dstext-s0001-smoke-t4x2-20260820",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-siglip2-so400m-patch14-384-smoke-20260820",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/siglip2-so400m-patch14-384-s0000-0002-20260820",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "CANCEL_ACKNOWLEDGED"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-ocr-dstext-parseq-s0001-full-t4x2-20260820",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "ERROR"
+    },
+    {
+      "ref": "danghiennguyen/hcmaic-ocr-dstext-parseq-s0000-full-t4x2-20260820",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "ERROR"
+    },
+    {
+      "ref": "danghiennguyen/notebookbf8937d0b2",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/benchmark-qwen3-vl-2b-instruct",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/benchmark-arcee-vylinh",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/benchmark-bloom-1b7",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/benchmark-mt5-base",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/final3",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebookd74ffe0342",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/yolo-v5-car-object-detection",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/automatic-number-plate-recognition",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/benchmark-rag-poem-mt5-evaluation-e24744",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/benchmark-rag-poem-mt5-evaluation",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/notebookc5c97125a6",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-missing-values",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-introduction",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/notebook4a6d4efa3c",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebook354defd132",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-data-types-and-missing-values",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-grouping-and-sorting",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-renaming-and-combining",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-summary-functions-and-maps",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-indexing-selecting-assigning",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-creating-reading-and-writing",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/500-samples-continual-learning",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/500-samples-scores",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/raw-success",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/exercise-random-forests",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-underfitting-and-overfitting",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-model-validation",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-your-first-machine-learning-model",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-explore-your-data",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebook184b952270",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebookbe2a9c0cfa",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/deepseek-ocr-has-validate",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "ERROR"
+    },
+    {
+      "ref": "danghiennguyen/notebookaa3becf91e",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebookcd637fa6d6",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebookf0a9eafd60",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-working-with-external-libraries",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-strings-and-dictionaries",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-loops-and-list-comprehensions",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-lists",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-booleans-and-conditionals",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-functions-and-getting-help",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-syntax-variables-and-numbers",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-intro-to-lists",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-conditions-and-conditional-statements",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-data-types",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-functions",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-arithmetic-and-variables",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/semeval-2026-task13-subtask-a",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "CANCEL_ACKNOWLEDGED"
+    },
+    {
+      "ref": "danghiennguyen/nlp-final",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "COMPLETE"
+    },
+    {
+      "ref": "danghiennguyen/deepseek-ocr",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "CANCEL_ACKNOWLEDGED"
+    }
+  ],
+  "active_or_queued": [
+    {
+      "ref": "danghiennguyen/codex-live-worker-2",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "RUNNING"
+    },
+    {
+      "ref": "danghiennguyen/codex-live-worker",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "RUNNING"
+    }
+  ],
+  "unresolved": [
+    {
+      "ref": "danghiennguyen/notebookbf8937d0b2",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/final3",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebookd74ffe0342",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/yolo-v5-car-object-detection",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/automatic-number-plate-recognition",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/benchmark-rag-poem-mt5-evaluation-e24744",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebookc5c97125a6",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-missing-values",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebook4a6d4efa3c",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebook354defd132",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-data-types-and-missing-values",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-grouping-and-sorting",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-renaming-and-combining",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-summary-functions-and-maps",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-indexing-selecting-assigning",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-creating-reading-and-writing",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/500-samples-continual-learning",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/500-samples-scores",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-random-forests",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-underfitting-and-overfitting",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-model-validation",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-your-first-machine-learning-model",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-explore-your-data",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebook184b952270",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebookbe2a9c0cfa",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebookaa3becf91e",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebookcd637fa6d6",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/notebookf0a9eafd60",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-working-with-external-libraries",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-strings-and-dictionaries",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-loops-and-list-comprehensions",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-lists",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-booleans-and-conditionals",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-functions-and-getting-help",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-syntax-variables-and-numbers",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-intro-to-lists",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-conditions-and-conditional-statements",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-data-types",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-functions",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    },
+    {
+      "ref": "danghiennguyen/exercise-arithmetic-and-variables",
+      "private": null,
+      "version": null,
+      "gpu": false,
+      "status": "UNKNOWN_HTTPError"
+    }
+  ]
+}

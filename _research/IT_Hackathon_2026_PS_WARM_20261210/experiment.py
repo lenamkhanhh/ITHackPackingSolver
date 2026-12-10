@@ -38,7 +38,7 @@ def prepare():
         source=warm.native.ROOT/'inputs'/f"{c['id']}.json";dest=inputs/source.name
         if sha(source)!=c['sha256']:raise ValueError('Input hash drift')
         dest.write_bytes(source.read_bytes());cases.append(dict(c,path=str(dest)))
-    paths=[ROOT/n for n in ['warm.py','warm_runner.cpp','warm_target.cmake','experiment.py','test_warm.py']]
+    paths=[ROOT/n for n in ['warm.py','warm_runner.cpp','warm_target.cmake','experiment.py','test_warm.py','test_experiment.py','test_native_integration.py']]
     paths += [warm.native.ROOT/'native.py',warm.native.ROOT/'solver.py',warm.native.FIT/'pipeline.py',
               warm.native.JUDGE/'checker.py',warm.native.JUDGE/'benchmark_fair.py',warm.native.EXE,warm.EXE]
     assert sha(warm.native.JUDGE/'checker.py')=='532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b'

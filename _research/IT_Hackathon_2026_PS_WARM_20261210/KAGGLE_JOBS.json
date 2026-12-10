@@ -1,0 +1,5288 @@
+{
+  "skill": "C:/Users/HP/.codex/skills/kaggle-orchestrator-5acc/SKILL.md",
+  "account1": {
+    "owner_expected": "khanhss",
+    "current_probe": "ACCESS_TOKEN_REJECTED",
+    "allocated": false
+  },
+  "accounts": [
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "token_path": "C:/Users/HP/.kaggle-acc2/access_token",
+      "max_sessions": 2
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "token_path": "C:/Users/HP/.kaggle-acc3/access_token",
+      "max_sessions": 2
+    },
+    {
+      "account": "acc4",
+      "owner_verified": "yayayhttps",
+      "token_path": "C:/Users/HP/.kaggle-acc4/access_token",
+      "max_sessions": 2
+    },
+    {
+      "account": "acc5",
+      "owner_verified": "danghiennguyen",
+      "token_path": "C:/Users/HP/.kaggle-acc5/access_token",
+      "max_sessions": 2
+    }
+  ],
+  "workers": [
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "1",
+      "kernel_ref": "phattruongpo344/codex-live-worker",
+      "kernel_version": 3,
+      "session_id": "4126b5e689fb5c26026b9884",
+      "job_id": null,
+      "purpose": "worker",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "DEVELOPMENT_RUNNING",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "2",
+      "kernel_ref": "phattruongpo344/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "6620aec3dd331c2ed717c6d5",
+      "job_id": null,
+      "purpose": "worker",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "DEVELOPMENT_RUNNING",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "1",
+      "kernel_ref": "doduydong/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "5aa47dbbb0f5b2b20ab72b43",
+      "job_id": null,
+      "purpose": "worker",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "DEVELOPMENT_RUNNING",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "2",
+      "kernel_ref": "doduydong/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "cf1ca3207e8be6535b2d98d3",
+      "job_id": null,
+      "purpose": "worker",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "DEVELOPMENT_RUNNING",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true
+    },
+    {
+      "account": "acc4",
+      "owner_verified": "yayayhttps",
+      "slot": "1",
+      "kernel_ref": "yayayhttps/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "04c5b5eb0fc46969a647bd7f",
+      "job_id": null,
+      "purpose": "worker",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "MAIN_STANDBY",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true
+    },
+    {
+      "account": "acc4",
+      "owner_verified": "yayayhttps",
+      "slot": "2",
+      "kernel_ref": "yayayhttps/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "adbfe7d3f0e5f9debf95e556",
+      "job_id": null,
+      "purpose": "worker",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "MAIN_STANDBY",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true
+    },
+    {
+      "account": "acc5",
+      "owner_verified": "danghiennguyen",
+      "slot": "1",
+      "kernel_ref": "danghiennguyen/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "2b29f61628a4f88663e616a1",
+      "job_id": null,
+      "purpose": "worker",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "MAIN_STANDBY",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true
+    },
+    {
+      "account": "acc5",
+      "owner_verified": "danghiennguyen",
+      "slot": "2",
+      "kernel_ref": "danghiennguyen/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "345d5b610d2c3f4f36b513dd",
+      "job_id": null,
+      "purpose": "worker",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "MAIN_STANDBY",
+      "all_40_input_paths_sha256_verified": true,
+      "private_metadata_verified": true
+    }
+  ],
+  "jobs": [
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "2",
+      "kernel_ref": "phattruongpo344/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "6620aec3dd331c2ed717c6d5",
+      "job_id": "job_1796899598_c5c421",
+      "purpose": "initial runtime qualification; incompatible official GLIBC",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "1",
+      "kernel_ref": "doduydong/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "5aa47dbbb0f5b2b20ab72b43",
+      "job_id": "job_1796899600_2be19d",
+      "purpose": "initial runtime qualification; incompatible official GLIBC",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "2",
+      "kernel_ref": "doduydong/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "cf1ca3207e8be6535b2d98d3",
+      "job_id": "job_1796899601_47dac7",
+      "purpose": "initial runtime qualification; incompatible official GLIBC",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+    },
+    {
+      "account": "acc4",
+      "owner_verified": "yayayhttps",
+      "slot": "1",
+      "kernel_ref": "yayayhttps/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "04c5b5eb0fc46969a647bd7f",
+      "job_id": "job_1796899600_a675d3",
+      "purpose": "initial runtime qualification; incompatible official GLIBC",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+    },
+    {
+      "account": "acc4",
+      "owner_verified": "yayayhttps",
+      "slot": "2",
+      "kernel_ref": "yayayhttps/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "adbfe7d3f0e5f9debf95e556",
+      "job_id": "job_1796899599_0eb5c5",
+      "purpose": "initial runtime qualification; incompatible official GLIBC",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+    },
+    {
+      "account": "acc5",
+      "owner_verified": "danghiennguyen",
+      "slot": "1",
+      "kernel_ref": "danghiennguyen/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "2b29f61628a4f88663e616a1",
+      "job_id": "job_1796899602_8b9761",
+      "purpose": "initial runtime qualification; incompatible official GLIBC",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+    },
+    {
+      "account": "acc5",
+      "owner_verified": "danghiennguyen",
+      "slot": "2",
+      "kernel_ref": "danghiennguyen/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "345d5b610d2c3f4f36b513dd",
+      "job_id": "job_1796899601_fa9f35",
+      "purpose": "initial runtime qualification; incompatible official GLIBC",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "251d7781b2342e9cad98a414a7be22d8a9d502227ef42179b9426d08c8080a10",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "2",
+      "kernel_ref": "phattruongpo344/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "6620aec3dd331c2ed717c6d5",
+      "job_id": "job_1796899970_d6b140",
+      "purpose": "compatible source build qualification",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_VERIFIED"
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "1",
+      "kernel_ref": "doduydong/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "5aa47dbbb0f5b2b20ab72b43",
+      "job_id": "job_1796899974_75d4a9",
+      "purpose": "compatible source build qualification",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_VERIFIED"
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "2",
+      "kernel_ref": "doduydong/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "cf1ca3207e8be6535b2d98d3",
+      "job_id": "job_1796899972_52b3c8",
+      "purpose": "compatible source build qualification",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_VERIFIED"
+    },
+    {
+      "account": "acc4",
+      "owner_verified": "yayayhttps",
+      "slot": "1",
+      "kernel_ref": "yayayhttps/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "04c5b5eb0fc46969a647bd7f",
+      "job_id": "job_1796899975_6f0f80",
+      "purpose": "compatible source build qualification",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_VERIFIED"
+    },
+    {
+      "account": "acc4",
+      "owner_verified": "yayayhttps",
+      "slot": "2",
+      "kernel_ref": "yayayhttps/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "adbfe7d3f0e5f9debf95e556",
+      "job_id": "job_1796899971_c0b4fe",
+      "purpose": "compatible source build qualification",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_VERIFIED"
+    },
+    {
+      "account": "acc5",
+      "owner_verified": "danghiennguyen",
+      "slot": "1",
+      "kernel_ref": "danghiennguyen/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "2b29f61628a4f88663e616a1",
+      "job_id": "job_1796899975_279d55",
+      "purpose": "compatible source build qualification",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_VERIFIED"
+    },
+    {
+      "account": "acc5",
+      "owner_verified": "danghiennguyen",
+      "slot": "2",
+      "kernel_ref": "danghiennguyen/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "345d5b610d2c3f4f36b513dd",
+      "job_id": "job_1796899973_bc8f46",
+      "purpose": "compatible source build qualification",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "COMPLETE_VERIFIED"
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "1",
+      "kernel_ref": "phattruongpo344/codex-live-worker",
+      "kernel_version": 3,
+      "session_id": "4126b5e689fb5c26026b9884",
+      "job_id": "job_1796899746_4b1b88",
+      "purpose": "paired development shard 0",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "RUNNING"
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "2",
+      "kernel_ref": "phattruongpo344/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "6620aec3dd331c2ed717c6d5",
+      "job_id": "job_1796900130_1a1ccf",
+      "purpose": "Missing planned input path; stopped before solver execution; no scored rows",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "1",
+      "kernel_ref": "doduydong/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "5aa47dbbb0f5b2b20ab72b43",
+      "job_id": "job_1796900131_b7d8b5",
+      "purpose": "Missing planned input path; stopped before solver execution; no scored rows",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "2",
+      "kernel_ref": "doduydong/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "cf1ca3207e8be6535b2d98d3",
+      "job_id": "job_1796900130_32c5ec",
+      "purpose": "Missing planned input path; stopped before solver execution; no scored rows",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "INFRASTRUCTURE_FAILED_EXCLUDED"
+    },
+    {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "slot": "2",
+      "kernel_ref": "phattruongpo344/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "6620aec3dd331c2ed717c6d5",
+      "job_id": "job_1796900291_3ff788",
+      "purpose": "paired development shard 1",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "RUNNING"
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "1",
+      "kernel_ref": "doduydong/codex-live-worker",
+      "kernel_version": 1,
+      "session_id": "5aa47dbbb0f5b2b20ab72b43",
+      "job_id": "job_1796900292_825fcd",
+      "purpose": "paired development shard 2",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "RUNNING"
+    },
+    {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "slot": "2",
+      "kernel_ref": "doduydong/codex-live-worker-2",
+      "kernel_version": 1,
+      "session_id": "cf1ca3207e8be6535b2d98d3",
+      "job_id": "job_1796900292_662d41",
+      "purpose": "paired development shard 3",
+      "accelerator": "CPU",
+      "runtime_archive_sha256": "5c214efdb4658d6733f87718660d4443acbee751ad322f6567fb80604e1c7eb5",
+      "output_directory": "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210",
+      "state": "RUNNING"
+    }
+  ],
+  "collection_policy": "Pull immutable outputs and verify inventory/sizes/SHA256 before task-owned shutdown. Do not stop unrelated work. CPU only; local laptop does source/docs/API/file IO/hash only.",
+  "plan_sha256": "d91cf68f2b17b03522be52f6d14a551322aeaa85167586bef3c25e9f2d75196c",
+  "source_hashes": {
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/warm.py": "2f7e8923de13ed14f862b8e32e4bfd46f5737504feef56a671ac1017800ff557",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/warm_runner.cpp": "720edb238b62e624fa6e2f47d73b5e8bb8ad652c74d65874af0d71a0658200d0",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/warm_target.cmake": "20e5ea4068ed3c1e688f3d94f3b63dbc7546781f6a69e647d20ec39639e9fc30",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/experiment.py": "4e965ec68db305890fe630cd4302e46e15b3b6afab6babe33567394d8d31cb4e",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/test_warm.py": "4704c37c971f8209278195c7617cafd32a107771e35603bc69093e4bb5bfbe74",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/test_experiment.py": "3b661f262f52e96f98a829aa7f0a70bf1615a036f0450631e36ec32a03a4c94d",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/test_native_integration.py": "b534cc94c3341ec6c144c3b4fb9192c0f92324b8234acf410dfdb14dab6ca4e0",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_DEEP_20261210/native.py": "09f70453c1394adb5b5cbb2bfc0fb0dc1acb5cef4c74e5ab0a6cf36691985fdc",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_DEEP_20261210/solver.py": "522556e7e6ab6ec2f185742882552a71252383be6836d1b51c656ba44be59333",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_FIT_FIX_20261210/pipeline.py": "1fe6b0afb4d3c88597acf4235c13da89bae9cbf64521dcaf487ee24f7df5caa5",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_CHECKER_20261210/checker.py": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_CHECKER_20261210/benchmark_fair.py": "b41b7e963d1ac90f2b328487c7c4630b2cfe74735dbb97b19f25602042df96c7",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/rebuilt_irregular": "98a30deb3fde63738f89ac77cb487b10a21f659f995416d711b398107a205286",
+    "/kaggle/working/ps/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/warm_runner": "726dd8c107e929d626ea502a280c108468b7a3d744b87826db3ece4839b1038d"
+  },
+  "input_hashes": {
+    "set_000376": "5abffa28326483726956676131099e6202738beab07c9e6bef3543724dcd2462",
+    "set_000181": "213c471b9f0680dabe553805e32c90ad3dee9331936c9190124d033c90c9ddf3",
+    "set_000046": "ccf79d3da1aa7d3a3da325d8aa4b3496c0eafe3c13247ee5aaeedf7786e67b6b",
+    "set_000563": "5e375221b48a592fe7264e8d80e797f607874ddd9c6dde7b87e52c7acc4b48e3",
+    "set_000538": "7cd6a073816d3a6cb54252e5e5edbbf735f1e8ed22206e3c8c242e09533f9928",
+    "set_000037": "70b8d9cf65c9bc806814759c6d78a9f423f7738e5be293d6c309294803d62810",
+    "set_000827": "fe4cfa88f7f3030be8b4367e365887e0053155cc7901d1c8175b11ef4fee22d6",
+    "set_000757": "33d4dd740b59a3aa689faeee1559b25270ec701a828b311fe66ae6e5232f3dc8",
+    "set_000890": "65bab8ec4a90114d01bcdd1c47c8729e1ebab3a3835422d7d88194ab20c5b071",
+    "set_000070": "f7d5f27fc513f8fda7421e9ca597f921a41ff883dc92ba46c66431db1043c5b9",
+    "set_000039": "64253d8b98ca95448439346c50d33876bfe06cf1fde69ee86579c4e66fadfa83",
+    "set_000353": "c593a4af7926f73087ae039bd7047fcb39bc171541730db0b3fa9a78c4b1c4b0",
+    "set_000508": "44b97c0909b32b63698b553963deaca0ad2132ff9f19f018e1aa06900f463122",
+    "set_000935": "f4a454d67bd17f8e28662cbbd4ef5cbfa905dcdc9425110072d62450409a5ba5",
+    "set_000220": "db7cc2b5223b7e1cfe516ed216e8ad4c5144b78f88266b50105b5186ea081eb1",
+    "set_000944": "275d243de64b33e27ea5d5f3b8a765461dc86acab063f10e98cb743abad95513",
+    "set_000852": "e1b1f84c3f698397486cc8353f98e09b29559e6df9396c73f97a943304e7ab68",
+    "set_000265": "10a396eda45592711a9a93edfd13df3b54aa45227650f83fa44ee2adc4e915d9",
+    "set_000740": "00b1645962832c5fdd59062e39f9f5d3283579e4718bb2b33596bb513337bd28",
+    "set_000889": "e4bdedfcb33917ebc7edca31fa37a53882b42a5f706822c490f7844fcf7ae018",
+    "set_000679": "71c38d6efc92b5cecf578e35787ec5b1e2ce890a6350f0ff00c23e6df2a07377",
+    "set_000074": "96974125bc4c402d979e76c70057359a97f444e0a0da3e0f0d4369c5a4f1aed2",
+    "set_000517": "e4ad029074d23eb500315067d435b6853bf8afb77b5ae02b5a86d1f21b376647",
+    "set_000475": "cfcc84ba10fe99a97e954a29c7ff2150d48fa94824ea9fdb3c293c69a4d4218d",
+    "set_000859": "092c82ff539e82d8bd9ee0022f9246bbf86f1be27118bdaa51538cd52364958a",
+    "set_000266": "52a37d0e6906de47b638290d24e3bafd35cf4e808444ab8efb12af7a6021905c",
+    "set_000451": "d6a56b84d9e455aba91b711cbfd62137708befde31d4deec48d6d2f5bf2148a2",
+    "set_000567": "e27055b52b572c461324c73054d9b32d8d7ad60da7678621118fc9a8ef868551",
+    "set_000201": "e8eec5e02f8c93226b935900e8935b1d75741ea7715112a30f167f6118239fed",
+    "set_000432": "18f11473a036ed58a587a5fdd0d2b19169748f1e9e0a3ffe41e41d0a16fa0ae4",
+    "set_000607": "263c656a9d838ab423f51615d50205df493c53b4ddfc85c7a480af88ab629fc2",
+    "set_000741": "b90d8dfc22e9108c983a4511383ca18ef97a9092fed1c17afaf924f9d0adaf39",
+    "set_000413": "431ba1965e7dc4eada085c6c9a6662559c0a837e611d07bb75dc02730c6016a1",
+    "set_000967": "448149e4dc0f3e729ff2d4a45e4582800e6b9e2c34d570e2875264b9c659562a",
+    "set_000429": "be9f8a481521de4e48845dfb8504ef2b17d786d91fdbe6952f7781dc0b5726c0",
+    "set_000949": "a9b5e72bdc15c6e5c769081b0c2f0e25380245fbef89e01776aa64c7a1094a82",
+    "set_000162": "9576f1add0a436d12551a1848c4eca72b383829550ade6aa072e735e7ceaa00b",
+    "set_000473": "40d125c5d567c7a64b507e5b6cbe1cff8c873e9efe82900d44dab1cf7bee0f96",
+    "set_000790": "64dc4a8707d2af0cc76a8423966cfeee12302370bafd524bbdeb79ed065a15e9",
+    "set_000537": "e584ed8ca63f816eb0c1b4176ed952c05186a8ccdf6705050f539fcf6bd6f348"
+  },
+  "capacity_reports": {
+    "acc2": {
+      "account": "acc2",
+      "owner_verified": "phattruongpo344",
+      "checked_at_utc": "2026-12-10T11:00:38.054119+00:00",
+      "worker_metadata": [
+        {
+          "ref": "phattruongpo344/codex-live-worker",
+          "private": true,
+          "version": 3,
+          "gpu": false
+        },
+        {
+          "ref": "phattruongpo344/codex-live-worker-2",
+          "private": true,
+          "version": 1,
+          "gpu": false
+        }
+      ],
+      "pages": 3,
+      "kernels": [
+        {
+          "ref": "phattruongpo344/aic26-offline-asr-gpu-full",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-embed-metaclip2-huge378-10k-20260823",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-dual-index-merge-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/smartnotice-phobert-email-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-offline-asr-chunkformer",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "phattruongpo344/raptor-glm-reader-preflight",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/codex-live-worker",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        },
+        {
+          "ref": "phattruongpo344/aic26-offline-asr-gpu-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-offline-asr-l21-v001-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-fetch-transcripts-cpu",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-fetch-transcripts-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/smartnotice-email-relation-smoke-test",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/codex-live-worker-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        },
+        {
+          "ref": "phattruongpo344/narrativeqa-c-d-batch-17-fresh",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-2wikimqa-bm25-batch-4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-narrativeqa-report-c-d-batch-17",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "phattruongpo344/raptor-narrativeqa-report-c-d-batch-11",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-narrativeqa-report-c-d-batch-20",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-narrativeqa-report-c-d-batch-14",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-narrativeqa-report-c-d-batch-5",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-narrativeqa-report-c-d-batch-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-hotpotqa-bm25-batch-3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-2wikimqa-bm25-batch-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-hotpotqa-bm25-batch-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-qasper-pilot-c-d-batch-1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-2wikimqa-bm25-batch-1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-hotpotqa-bm25-batch-1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/factory-doctor-v5-gpu-trees",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/factory-doctor-v5-neural",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/factory-doctor-v5-models",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/factory-doctor-v2-neural",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/factory-doctor-v2-features",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/factory-doctor-v2-models",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/factory-doctor-e2e-physics-cv-v1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-hotpotqa-eval-b4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-2wikimqa-eval-b4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-hotpotqa-eval-b3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-2wikimqa-eval-b3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-hotpotqa-eval-b2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-2wikimqa-eval-b2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-hotpotqa-b1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-longbench-2wikimqa-b1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-quality-test-s44-b3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-quality-test-s44-b2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-quality-test-s44-b1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-quality-test-s43-b3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-quality-test-s43-b2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-quality-test-s43-b1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-quality-test-s42-b3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-quality-test-seed-42-batch-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-quality-test-seed-42-batch-1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-quality-seed-44",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-quality-seed-43",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-quality-seed-42",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-frozen-quality-validation",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/raptor-unifiedqa-fp32-validation-pilot",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/smartnotice-frozen-heads-sweep-t4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/smartnotice-frozen-bamibert-heads-t4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/smartnotice-frozen-bamibert-heads-h100",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "phattruongpo344/smartnotice-frozen-bamibert-heads-l4-single",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "phattruongpo344/smartnotice-frozen-bamibert-heads-l4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "phattruongpo344/smartnotice-frozen-bamibert-heads-a100",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "phattruongpo344/smartnotice-frozen-bamibert-heads-v33",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "phattruongpo344/smartnotice-action-notebook-v33-1123",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/smartnotice-action-conditioned-v33-1123",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/lifemate-train-cn1-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/lifemate-train-cn0-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/lifemate-soup-assets-cpu",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/lifemate-dev1237-ggfix-20261101",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/lifemate-stream-smoke20-20261031",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/lifemate-full-dev1237-20261031",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/smartnotice-lightgbm-logreg-bamibert-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/ml-introduction-1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-rf-detr-xl-object-aggregate-complete",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-missing-n-rf-detr-xl-object-aggregate-v4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-missing-n-rf-detr-xl-object-aggregate-v3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-missing-n-rf-detr-xl-object-aggregate-v2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-ocr-deepsolo-parseq-aggregate",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "phattruongpo344/aic26-missing-n-rf-detr-xl-object-aggregate",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "phattruongpo344/aic26-missing-5-keyframes-320-drive-upload",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-keyframes-320-drive-upload",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-siglip2-batch2-flat-v2-aggregate-final",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-keyframes-320-merge-base-v2-gap",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-gap-ocr-deepsolo-parseq-shard-4-of-6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-gap-ocr-deepsolo-parseq-shard-3-of-6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-siglip2-batch-2-flat-v2-aggregate",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-gap-ocr-deepsolo-parseq-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-siglip2-gap-shard-1-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-siglip2-gap-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-m-s01-ocr-deepsolo-parseq-shard-4-of-6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-m-s01-ocr-deepsolo-parseq-shard-3-of-6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-keyframes-320-aggregate",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "phattruongpo344/aic26-m0510-asr-whisper-large-v3-shard-2-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-m0510-asr-whisper-large-v3-shard-1-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "phattruongpo344/aic26-m0104-siglip2-shard-2-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-m0104-siglip2-shard-1-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-m0104-siglip2-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-s01-siglip2-shard-2-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-s01-siglip2-shard-1-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-rf-detr-xl-shard-2-of-4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-rf-detr-xl-shard-1-of-4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-rf-detr-xl-smoke-3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-siglip2-shard-2-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-siglip2-shard-1-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-siglip2-smoke-part-1-offline-v6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-siglip2-smoke-parts-1-4-v5",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-siglip2-smoke-parts-1-4-v4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-siglip2-smoke-parts-1-4-v3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-siglip2-smoke-parts-1-4-v2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-siglip2-smoke-parts-1-4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-siglip2-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-asr-phowhisper-large-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "phattruongpo344/aic26-batch-n-asr-whisper-large-v3-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-ocr-frame-rerank-v2-s0001-20260827",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-ocr-paddle-vietocr-full-single-run",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "phattruongpo344/aic26-ocr-paddle-vietocr-full-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-ocr-deepsolo-parseq-3frame-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-ocr-paddle-vietocr-3frame-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-beit3-coco-repackage-acc2-20260826",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-beit3-coco-s05-full-20260826",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-beit3-coco-s03-04-full-20260826",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-metaclip2-huge378-shard-0002-20260825",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-metaclip2-huge378-shard-0003-20260825",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-vietnamese-lyrics-p100-full-corpus",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-vietnamese-lyrics-p100-multivideo-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-vietnamese-lyrics-p100-smoke-l27-v001",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-combine-1-combo-02-qs-10k-20260823",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-combine-2-msp-10k-20260823",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/aic26-vietnamese-lyrics-asr-smoke-l27-v001",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-embed-beit3-large-itc-10k-20260823",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-ocr-dstext-parseq-s0002-part0-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-ocr-dstext-parseq-s0001-part0-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-ocr-dstext-parseq-s0000-part0-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-elasticsearch-vietnamese-fuzzy-index",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-hybrid-retrieval-eda",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-phowhisper-enrichment-eda",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-phowhisper-vs-whisper-v3-eda",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-validate-transcript-timestamps",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-rf-detr-xl-object-full-s0003-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-rf-detr-xl-object-full-s0002-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-ocr-det-shard0005-ppocrv5-ab-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebook4acfe8e1fd",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen-vlm-retry-190-228-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-dual-index-merge-final-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-dual-index-merge-dry-v3-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-dual-index-merge-dry-review-v2-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen-vlm-object-qa-pilot-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-yoloe-26l-object-pilot-20260817-acc2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0005-full-rerun-v2-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0005-full-rerun-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0005-rerun-v4-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0005-rerun-v3-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0005-rerun-v2-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0005-rerun-acc2-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0002-full-20260816",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0001-full-20260816",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-openclip-keyframe-extractor",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-asr-retrieval-bge-m3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-asr-retrieval-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-transcript-validation",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/asr-embedding-bm25",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic-exact-frame-human-revie",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic-exact-frame-human-review",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/transcript-aic",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/embedding-predict-skill-pixel",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/skill-pixel-embedd-indexing",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/skill-pixel-keyframe-extractor",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebook7ab6d149c1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/vietnamese-ocr",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/lab04-aic",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/lab-vectordb-and-retrievals-example",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/transformer-classification",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/transfomer-base-src-learninng",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/rnn-learning-financialnewsclassifier",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/resnet-learning-cassava-leaf-disease",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/cnn-aio-learning-cassava-leaf-disease",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/cnn-learning-mnist-classifier",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebookf80d50c25e",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/q-net",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/q-net-bomberman",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/q-net-bomberman-v1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebook813f432716",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-linear-regression-with-time-series",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/bana-vie-translation",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebook242b967de9",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/noise-classification",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/audio-classification-with-hubert",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebook4fcfe66a00",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/skillpixel-midterm",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/topic-model-for-travel",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/fork-of-filter-vung-tau-dataset",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/create-review-rating-dataset",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/vietnamese-sentiment-model",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/crawl-data-itviet",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-pipelines",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-categorical-variables",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-missing-values",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-introduction",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-renaming-and-combining",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-data-types-and-missing-values",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-grouping-and-sorting",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-summary-functions-and-maps",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-indexing-selecting-assigning",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-creating-reading-and-writing",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-machine-learning-competitions",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-random-forests",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-underfitting-and-overfitting",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-model-validation",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-your-first-machine-learning-model",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-explore-your-data",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebookb6a1578f36",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/cat-and-dog-classify",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        }
+      ],
+      "active_or_queued": [
+        {
+          "ref": "phattruongpo344/codex-live-worker",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        },
+        {
+          "ref": "phattruongpo344/codex-live-worker-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        }
+      ],
+      "unresolved": [
+        {
+          "ref": "phattruongpo344/ml-introduction-1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-rf-detr-xl-object-aggregate-complete",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-missing-n-rf-detr-xl-object-aggregate-v2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-missing-5-keyframes-320-drive-upload",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-siglip2-batch2-flat-v2-aggregate-final",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-keyframes-320-merge-base-v2-gap",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-gap-ocr-deepsolo-parseq-shard-4-of-6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-gap-ocr-deepsolo-parseq-shard-3-of-6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-siglip2-batch-2-flat-v2-aggregate",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-gap-ocr-deepsolo-parseq-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-ocr-dstext-parseq-s0000-part0-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-elasticsearch-vietnamese-fuzzy-index",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-hybrid-retrieval-eda",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-phowhisper-enrichment-eda",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-phowhisper-vs-whisper-v3-eda",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-validate-transcript-timestamps",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-rf-detr-xl-object-full-s0003-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-rf-detr-xl-object-full-s0002-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-ocr-det-shard0005-ppocrv5-ab-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebook4acfe8e1fd",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen-vlm-retry-190-228-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-dual-index-merge-final-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-dual-index-merge-dry-v3-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-dual-index-merge-dry-review-v2-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen-vlm-object-qa-pilot-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-yoloe-26l-object-pilot-20260817-acc2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0005-full-rerun-v2-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0005-full-rerun-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0005-rerun-v4-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0005-rerun-v3-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0005-rerun-v2-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0005-rerun-acc2-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0002-full-20260816",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/hcmaic-qwen2b-shard0001-full-20260816",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-openclip-keyframe-extractor",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-asr-retrieval-bge-m3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-asr-retrieval-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic26-transcript-validation",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/asr-embedding-bm25",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic-exact-frame-human-revie",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/aic-exact-frame-human-review",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/transcript-aic",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/embedding-predict-skill-pixel",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/skill-pixel-embedd-indexing",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/skill-pixel-keyframe-extractor",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebook7ab6d149c1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/vietnamese-ocr",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/lab04-aic",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/lab-vectordb-and-retrievals-example",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/transformer-classification",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/transfomer-base-src-learninng",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/rnn-learning-financialnewsclassifier",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/resnet-learning-cassava-leaf-disease",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/cnn-aio-learning-cassava-leaf-disease",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/cnn-learning-mnist-classifier",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebookf80d50c25e",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/q-net",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/q-net-bomberman",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/q-net-bomberman-v1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebook813f432716",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-linear-regression-with-time-series",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/bana-vie-translation",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebook242b967de9",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/noise-classification",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/audio-classification-with-hubert",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebook4fcfe66a00",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/skillpixel-midterm",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/topic-model-for-travel",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/fork-of-filter-vung-tau-dataset",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/create-review-rating-dataset",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/vietnamese-sentiment-model",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/crawl-data-itviet",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-pipelines",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-categorical-variables",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-missing-values",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-introduction",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-renaming-and-combining",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-data-types-and-missing-values",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-grouping-and-sorting",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-summary-functions-and-maps",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-indexing-selecting-assigning",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-creating-reading-and-writing",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-machine-learning-competitions",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-random-forests",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-underfitting-and-overfitting",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-model-validation",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-your-first-machine-learning-model",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/exercise-explore-your-data",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/notebookb6a1578f36",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "phattruongpo344/cat-and-dog-classify",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        }
+      ]
+    },
+    "acc3": {
+      "account": "acc3",
+      "owner_verified": "doduydong",
+      "checked_at_utc": "2026-12-10T10:58:59.321432+00:00",
+      "worker_metadata": [
+        {
+          "ref": "doduydong/codex-live-worker",
+          "private": true,
+          "version": 1,
+          "gpu": false
+        },
+        {
+          "ref": "doduydong/codex-live-worker-2",
+          "private": true,
+          "version": 1,
+          "gpu": false
+        }
+      ],
+      "pages": 1,
+      "kernels": [
+        {
+          "ref": "doduydong/hcmaic-embed-beit3-base-itc-10k-20260825",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-embed-qwen3vl-2b-10k-20260823",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-soup-assets-cpu",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/codex-live-worker",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        },
+        {
+          "ref": "doduydong/codex-live-worker-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        },
+        {
+          "ref": "doduydong/factory-doctor-v5-residual",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/factory-doctor-v5-tune",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/factory-doctor-v3-cyclic",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/factory-doctor-v2-refinement",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-soup-pubwise6-20261101",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-avg-wise6-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-soup-pubavgc-20261101",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-soup-pubavgs-20261101",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-soup-pubwises-20261101",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-avg-avgc-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-avg-wises-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-avg-avgs-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-soup-pubcn2-20261101",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-soup-evcn2-20261101",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-train-cn2-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-train-cs3-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-soup-evalsoup-20261101",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-soup-synth180-20261101",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-soup-final634-20261101",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-soup-public634-20261101",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/lifemate-soup-smoke20-20261101",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/aic26-gap-ocr-deepsolo-parseq-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "doduydong/aic26-m-s01-ocr-deepsolo-parseq-shard-2-of-6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/aic26-m-s01-ocr-deepsolo-parseq-shard-1-of-6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/aic26-m-s01-ocr-deepsolo-parseq-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/aic26-m0510-siglip2-shard-2-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/aic26-m0510-siglip2-shard-1-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/aic26-m0510-siglip2-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/aic26-s01-siglip2-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/aic26-batch-n-ocr-deepsolo-parseq-shard-4-of-4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/aic26-batch-n-ocr-deepsolo-parseq-shard-3-of-4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/aic26-batch-n-ocr-deepsolo-parseq-shard-2-of-4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/aic26-batch-n-ocr-deepsolo-parseq-shard-1-of-4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/aic26-batch-n-ocr-deepsolo-parseq-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-ocr-frame-rerank-v2-s0002-20260827",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-pe-g14-shard-0001-20260826",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-pe-g14-shard-0000-20260826",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-metaclip2-huge378-shard-0005-20260825",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-metaclip2-huge378-shard-0004-20260825",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-combine-1-combo-03-ms-10k-20260823",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-combine-2-qmsp-10k-20260823",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-rf-detr-xl-object-full-s0001-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-rf-detr-xl-object-full-s0000-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-ocr-det-shard0005-ppocrv5-ab-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-ocr-det-shard0005-ppocrv6-ab-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-ocr-shard0005-parseq-vietocr-ab-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "doduydong/hcmaic-ocr-shard0005-v6-medium-rec-20260818",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-ocr-shard0005-en-v5-rec-20260818",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-ocr-det-shard0005-20260818",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-ocr-v6-medium-rec-canary-20260818",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-ocr-en-v5-rec-canary-20260818",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-ocr-vietocr-canary-20260818",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-ocr-latin-canary-20260818",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-pp-ocrv6-full-ocr-canary-20260818",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-ocr-recognizer-canary-20260817",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-siglip2-s0000-0004-prov-20260816",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-siglip2-shards0000-0004-resumable-20260816",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmaic-qwen2b-shard0000-full-20260816",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "doduydong/hcmus-ctf2024-notaclient",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        }
+      ],
+      "active_or_queued": [
+        {
+          "ref": "doduydong/codex-live-worker",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        },
+        {
+          "ref": "doduydong/codex-live-worker-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        }
+      ],
+      "unresolved": [
+        {
+          "ref": "doduydong/aic26-gap-ocr-deepsolo-parseq-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "doduydong/hcmus-ctf2024-notaclient",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        }
+      ]
+    },
+    "acc4": {
+      "account": "acc4",
+      "owner_verified": "yayayhttps",
+      "checked_at_utc": "2026-12-10T10:59:34.852296+00:00",
+      "worker_metadata": [
+        {
+          "ref": "yayayhttps/codex-live-worker",
+          "private": true,
+          "version": 1,
+          "gpu": false
+        },
+        {
+          "ref": "yayayhttps/codex-live-worker-2",
+          "private": true,
+          "version": 1,
+          "gpu": false
+        }
+      ],
+      "pages": 2,
+      "kernels": [
+        {
+          "ref": "yayayhttps/eval-v11-dev175-b4-s0",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/infer-priv-b320-r0-s5",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/infer-priv-b920-r0-s6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/lifemate-soup-assets-cpu",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/infer-priv-b920-r0-s0",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/eval-v11-dev175-s6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/eval-v11-mbr5-b320-r3-s0",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/infer-priv-b920-r4-s1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/infer-priv-b938-r0-s1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/infer-priv-b80-r2-s6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/notebookacf09c6aff",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/codex-live-worker",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        },
+        {
+          "ref": "yayayhttps/codex-live-worker-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        },
+        {
+          "ref": "yayayhttps/raptor-narrativeqa-d-top1-resummary",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "yayayhttps/raptor-2wikimqa-d-top1-resummary-cpu",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-hotpotqa-d-top1-resummary-cpu",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-qasper-d-top1-resummary-cpu",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-hotpotqa-d-top1-resummary",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "yayayhttps/raptor-qasper-d-top1-resummary-run2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "yayayhttps/raptor-qasper-d-top1-resummary",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "yayayhttps/raptor-narrativeqa-d-skip-timeout-3h",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "yayayhttps/raptor-2wikimqa-merged-d-skip-oversized-nodes",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-hotpotqa-merged-d-skip-oversized-nodes",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-narrativeqa-merged-d-skip-oversized-nodes",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "yayayhttps/raptor-qasper-merged-d-skip-oversized-nodes",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/notebooke085bf92f1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/narrativeqa-c-d-batch-17-on-clc",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/narrativeqa-c-d-batch-26-on-clc",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/narrativeqa-c-d-batch-23-on-clc",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/narrativeqa-c-d-batch-25-fresh",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-narrativeqa-report-c-d-batch-25",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "yayayhttps/raptor-narrativeqa-report-c-d-batch-22",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-narrativeqa-report-c-d-batch-19",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-narrativeqa-report-c-d-batch-16",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-narrativeqa-report-c-d-batch-13",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-narrativeqa-report-c-d-batch-10",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-narrativeqa-report-c-d-batch-9",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-narrativeqa-report-c-d-batch-8",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-narrativeqa-report-c-d-batch-7",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/raptor-narrativeqa-report-c-d-batch-6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/factory-doctor-v5-calibration",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/factory-doctor-v5-robust",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/factory-doctor-v2-spectral",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/lifemate-train-cn3-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/lifemate-train-cs0-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/lifemate-train-cs1-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/lifemate-train-e1-diag-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/lifemate-train-e1-smoke-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/alce-eli5-q35-s4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/alce-asqa-q35-moi120-s2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/alce-asqa-q35-s4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/moi-pub-b920-s4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/infer-pub-b920-r4-s3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/infer-pub-b920-r3-s5",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/mine-rerank-v2-s8",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "yayayhttps/mine-rerank-v2-s12",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "yayayhttps/mine-rerank-v2-s15",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "yayayhttps/mine-rerank-v2-s30",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "yayayhttps/infer-priv-b920-r1-s1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/infer-priv-b938-r0-s6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/prompt-v11-2x-hybrid-s10",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/prompt-v11-2x-hybrid-s7",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "yayayhttps/prompt-v11-2x-s30",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/prompt-v11-2x-s9",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-pri-xao-r3-s1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-pri-xao-r2-s3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/ir-pl8",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/ir-sh9",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-pri-g2sft-r4-s7a",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-pri-g2sft-r4-s2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-pri-g2b535-r4-s7",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-pri-g2b535-r4-s3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-pri-g2b535-r1-s2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-pri-b535-r4-s2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-pri-g2b535-s4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-pri-b535-r2-s1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-pri-b535-s9",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-pri-b535-s8",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-t1-b3160-s25",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-perm5-b535-r1-s50",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-t1-b3040-s75",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai2-b2662-s25",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-perm-b535-r2-s50",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai2-b2542-s25",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai2-b2400-s75",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai2-b2400-s50",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai2-b2200-s75",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai2-b2200-s50",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai-b1010-s75",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai-b1010-s50",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/v10-p3raw-s782",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/v10-p3raw-s748",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-rrft-b535-s5",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-infer-rrft-b535-s4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai-b736-s25",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai-b736-s0",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai-b456-s75",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-ocr-frame-rerank-v2-s0003-20260827",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-pe-g14-shard-0002-20260826",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-pe-g14-shard-0003-20260826",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-embed-pe-core-b16-224-10k-20260825",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-combine-1-combo-04-qms-10k-20260823",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-combine-2-qmsb-10k-20260823",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/notebookd86e09d96d",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-ocr-dstext-parseq-s0002-part1-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-ocr-dstext-parseq-s0001-part1-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-ocr-dstext-parseq-s0000-part1-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-ocr-dstext-s0002-smoke-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/siglip2-p14-full-merge-acc4-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/siglip2-p14-merge-full-micro-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/siglip2-p14-merge-sample-acc4-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/siglip2-p14-merge-smoke-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/siglip2-so400m-p14-s0003-0005-full-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/siglip2-so400m-patch14-384-s0003-0005-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-ocr-dstext-parseq-s0003-full-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-ocr-dstext-parseq-s0002-full-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-ocr-l21-l22-l25-dsbov-parseq-pilot-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-ocr-s0005-ds-parseq-pilot-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/notebook0fd7f18f5f",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        }
+      ],
+      "active_or_queued": [
+        {
+          "ref": "yayayhttps/codex-live-worker",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        },
+        {
+          "ref": "yayayhttps/codex-live-worker-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        }
+      ],
+      "unresolved": [
+        {
+          "ref": "yayayhttps/notebooke085bf92f1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/infer-priv-b938-r0-s6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai2-b2200-s75",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai2-b2200-s50",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai-b1010-s75",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/v10-eval-ai-b1010-s50",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/v10-p3raw-s782",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/notebookd86e09d96d",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-ocr-l21-l22-l25-dsbov-parseq-pilot-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/hcmaic-ocr-s0005-ds-parseq-pilot-20260819",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "yayayhttps/notebook0fd7f18f5f",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        }
+      ]
+    },
+    "acc5": {
+      "account": "acc5",
+      "owner_verified": "danghiennguyen",
+      "checked_at_utc": "2026-12-10T10:59:39.656293+00:00",
+      "worker_metadata": [
+        {
+          "ref": "danghiennguyen/codex-live-worker",
+          "private": true,
+          "version": 1,
+          "gpu": false
+        },
+        {
+          "ref": "danghiennguyen/codex-live-worker-2",
+          "private": true,
+          "version": 1,
+          "gpu": false
+        }
+      ],
+      "pages": 2,
+      "kernels": [
+        {
+          "ref": "danghiennguyen/vintern",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-combine-1-combo-06-gs-10k-20260824",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/lifemate-soup-assets-cpu",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/ai-agentic",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-missing-m-asr-whisper-large-v3-shard-1-of-3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-missing-m-asr-whisper-large-v3-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/research-reproduction",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "danghiennguyen/final1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/exercise-machine-learning-competitions",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/final2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/qwen2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/vintern-result",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/direct-benchmark-arcee-vylinh",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/final4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/banking77",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/notebook8c228b2e2c",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/benchmark-llama-3-2-1b-instruct-frog",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/test1",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/codex-live-worker-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        },
+        {
+          "ref": "danghiennguyen/codex-live-worker",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        },
+        {
+          "ref": "danghiennguyen/lsa-mnl-experiment",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "danghiennguyen/mnl-reproduction-kaggle",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/factory-doctor-v5-nested",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/factory-doctor-v5-stability",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/factory-doctor-v2-ensemble",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/factory-doctor-v2-nested",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/lifemate-train-cn4-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/lifemate-train-cs2-20261102",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/research-reproduction-kaggle",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "danghiennguyen/aic26-missing-n-rf-detr-xl-shard-2-of-7",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-n031-rf-detr-xl-shard-2-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-n031-rf-detr-xl-shard-1-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-n031-rf-detr-xl-smoke-3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-siglip2-gap-shard-2-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-batch-2-asr-whisper-large-v3-aggregate",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-asr-whisper-large-v3-aggregate",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "danghiennguyen/aic26-m0510-asr-whisper-large-v3-shard-1-of-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-m0510-asr-phowhisper-large-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-m0510-asr-whisper-large-v3-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-s01-asr-phowhisper-large-full",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "danghiennguyen/aic26-s01-asr-whisper-large-v3-full",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-s01-asr-phowhisper-large-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-s01-asr-whisper-large-v3-smoke",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-batch-n-rf-detr-xl-shard-4-of-4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/aic26-batch-n-rf-detr-xl-shard-3-of-4",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/direct-benchmark-llama-3-2-1b-instruct-frog",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/direct-benchmark-mt5-base",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/direct-benchmark-bloom-1b7",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/direct-benchmark-bartpho-syllable",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-ocr-frame-rerank-v2-s0004-s0005-20260827",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-pe-g14-shard-0005-20260826",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-pe-g14-shard-0004-20260826",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-pe-g14-6shard-smoke-20260826",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-embed-pe-core-g14-448-10k-20260825",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-combine-1-combo-07-sg-10k-20260824",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-combine-1-combo-05-qmp-10k-20260823",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-combine-2-qmspb-10k-20260823",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-ocr-dstext-parseq-s0002-part2-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-ocr-dstext-parseq-s0001-part2-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-ocr-dstext-parseq-s0000-part2-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-ocr-dstext-s0000-smoke-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/notebook5cc1be1315",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/siglip2-p14-merge-sample-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/siglip2-so400m-p14-s0000-0002-full-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-ocr-dstext-s0001-smoke-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-siglip2-so400m-patch14-384-smoke-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/siglip2-so400m-patch14-384-s0000-0002-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-ocr-dstext-parseq-s0001-full-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "danghiennguyen/hcmaic-ocr-dstext-parseq-s0000-full-t4x2-20260820",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "danghiennguyen/notebookbf8937d0b2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/benchmark-qwen3-vl-2b-instruct",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/benchmark-arcee-vylinh",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/benchmark-bloom-1b7",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/benchmark-mt5-base",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/final3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebookd74ffe0342",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/yolo-v5-car-object-detection",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/automatic-number-plate-recognition",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/benchmark-rag-poem-mt5-evaluation-e24744",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/benchmark-rag-poem-mt5-evaluation",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/notebookc5c97125a6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-missing-values",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-introduction",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/notebook4a6d4efa3c",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebook354defd132",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-data-types-and-missing-values",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-grouping-and-sorting",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-renaming-and-combining",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-summary-functions-and-maps",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-indexing-selecting-assigning",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-creating-reading-and-writing",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/500-samples-continual-learning",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/500-samples-scores",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/raw-success",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/exercise-random-forests",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-underfitting-and-overfitting",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-model-validation",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-your-first-machine-learning-model",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-explore-your-data",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebook184b952270",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebookbe2a9c0cfa",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/deepseek-ocr-has-validate",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "ERROR"
+        },
+        {
+          "ref": "danghiennguyen/notebookaa3becf91e",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebookcd637fa6d6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebookf0a9eafd60",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-working-with-external-libraries",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-strings-and-dictionaries",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-loops-and-list-comprehensions",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-lists",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-booleans-and-conditionals",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-functions-and-getting-help",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-syntax-variables-and-numbers",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-intro-to-lists",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-conditions-and-conditional-statements",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-data-types",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-functions",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-arithmetic-and-variables",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/semeval-2026-task13-subtask-a",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        },
+        {
+          "ref": "danghiennguyen/nlp-final",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "COMPLETE"
+        },
+        {
+          "ref": "danghiennguyen/deepseek-ocr",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "CANCEL_ACKNOWLEDGED"
+        }
+      ],
+      "active_or_queued": [
+        {
+          "ref": "danghiennguyen/codex-live-worker-2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        },
+        {
+          "ref": "danghiennguyen/codex-live-worker",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "RUNNING"
+        }
+      ],
+      "unresolved": [
+        {
+          "ref": "danghiennguyen/notebookbf8937d0b2",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/final3",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebookd74ffe0342",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/yolo-v5-car-object-detection",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/automatic-number-plate-recognition",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/benchmark-rag-poem-mt5-evaluation-e24744",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebookc5c97125a6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-missing-values",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebook4a6d4efa3c",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebook354defd132",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-data-types-and-missing-values",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-grouping-and-sorting",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-renaming-and-combining",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-summary-functions-and-maps",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-indexing-selecting-assigning",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-creating-reading-and-writing",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/500-samples-continual-learning",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/500-samples-scores",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-random-forests",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-underfitting-and-overfitting",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-model-validation",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-your-first-machine-learning-model",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-explore-your-data",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebook184b952270",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebookbe2a9c0cfa",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebookaa3becf91e",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebookcd637fa6d6",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/notebookf0a9eafd60",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-working-with-external-libraries",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-strings-and-dictionaries",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-loops-and-list-comprehensions",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-lists",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-booleans-and-conditionals",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-functions-and-getting-help",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-syntax-variables-and-numbers",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-intro-to-lists",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-conditions-and-conditional-statements",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-data-types",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-functions",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        },
+        {
+          "ref": "danghiennguyen/exercise-arithmetic-and-variables",
+          "private": null,
+          "version": null,
+          "gpu": false,
+          "status": "UNKNOWN_HTTPError"
+        }
+      ]
+    }
+  }
+}
