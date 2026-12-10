@@ -1,0 +1,15 @@
+{
+  "status": "RED_CONFIRMED",
+  "execution": "Kaggle interactive CPU draft; same acc2 owner after canceling queued batch version 4",
+  "owner": "phattruongpo344",
+  "tests": 6,
+  "failed": 6,
+  "exit_code": 1,
+  "failure_reason": "Expected NotImplementedError in labels/choose/features; pytest ran successfully, not a setup/import failure.",
+  "xml_remote": "/kaggle/working/ithack_screen/red.xml",
+  "source_sha256": {
+    "screen_selector.py": "a315c0ddc37ef64b83dbcc5e36a99c53e8fe0bfe7195d3efa6ef25c9d1e91fcb",
+    "test_screen_selector.py": "110e7a02a675af52fa3db3e56e5d9eb702b8e8d373744656b846ad8944315466"
+  },
+  "evidence": "Observed notebook output: 6 failed in 0.09s; RED_EXIT 1. Original XML to be collected before stopping draft."
+}
