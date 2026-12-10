@@ -22,3 +22,13 @@ def test_v2_corrects_exactly_three_inputs_and_preserves_other_bytes(tmp_path):
     assert qa['valid_witnesses']==12 and qa['precision_negative']['checker_parser_accepts'] and qa['precision_negative']['precision_rejected']
     assert sum(c['optimal_n'] is not None for c in plan['cases'])==5
     with pytest.raises(FileExistsError):v2.build_v2(new)
+
+def test_correction_runner_keeps_complete_fixed_seed_method_blocks():
+    import run_v2 as run
+    ids=['gap_exact','star128','star256','rotated_chiral']
+    plan=dict(cases=[dict(id=i) for i in ids],corrected_cases=ids[1:])
+    for cid in ids[1:]:
+        tasks=run.tasks_for(plan,cid)
+        assert len(tasks)==4 and {t['case_id'] for t in tasks}=={cid}
+        assert {(t['seed'],t['method']) for t in tasks}=={(s,m) for s in [42,314159] for m in ['current','geometry']}
+    with pytest.raises(ValueError):run.tasks_for(plan,'gap_exact')
