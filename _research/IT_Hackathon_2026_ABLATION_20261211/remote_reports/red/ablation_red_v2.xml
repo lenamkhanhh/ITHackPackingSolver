@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="0.567" timestamp="2026-12-11T05:30:22.382721+00:00" hostname="2ef68c25ae8b"><testcase classname="test_ablate" name="test_all_four_share_local_engine_seeds_and_schedule" time="0.032"><failure message="NotImplementedError: Matched initialization ablation not implemented">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_all_four_share_local_engi0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fe1dbb5e3f0&gt;
+
+    def test_all_four_share_local_engine_seeds_and_schedule(tmp_path,monkeypatch):
+        data=instance();baseline,_=a.warm.native.core.baseline(data);all_calls={};original=a.warm.encode
+        monkeypatch.setattr(a.warm.time,'perf_counter',lambda:0.)
+        for mode in a.METHODS:
+            calls=[]
+            def invoke(data,n,seconds,seed,folder,engine,initial=None):
+                certificate=json.loads(initial.read_text()) if initial else None
+                calls.append((n,seconds,seed,engine,certificate))
+                return {'output':baseline,'native_timeout':False}
+            monkeypatch.setattr(a.warm,'invoke',invoke)
+&gt;           out,metrics=a.solve(data,mode,120,123,tmp_path/mode)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_ablate.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'L': 50, 'W': 20, 'pieces': [{'id': 'p', 'quantity': 1, 'vertices': [[0, 0], [4, 0], [4, 4], [0, 4]]}]}
+mode = 'cold', budget = 120, seed = 123
+workdir = PosixPath('/tmp/pytest-of-root/pytest-1/test_all_four_share_local_engi0/cold')
+
+    def solve(data,mode,budget=120,seed=42,workdir=None):
+&gt;       raise NotImplementedError('Matched initialization ablation not implemented')
+E       NotImplementedError: Matched initialization ablation not implemented
+
+ablate.py:11: NotImplementedError</failure></testcase><testcase classname="test_ablate" name="test_same_initial_kit_target_and_retained_count_controls" time="0.030"><failure message="NotImplementedError: Matched initialization ablation not implemented">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_same_initial_kit_target_a0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fe1dbb5e2c0&gt;
+
+    def test_same_initial_kit_target_and_retained_count_controls(tmp_path,monkeypatch):
+        data=instance();baseline,_=a.warm.native.core.baseline(data);saved=copy.deepcopy(baseline);counts={}
+        def fail(data,n,seconds,seed,folder,engine,initial=None):
+            if not counts.get(mode):counts[mode]=(n,seconds,len(json.loads(initial.read_text())['bins'][0]['items']) if initial else 0)
+            raise RuntimeError('intentional native error')
+        monkeypatch.setattr(a.warm,'invoke',fail)
+        for mode in a.METHODS:
+&gt;           out,metrics=a.solve(data,mode,120,42,tmp_path/mode)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_ablate.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'L': 50, 'W': 20, 'pieces': [{'id': 'p', 'quantity': 1, 'vertices': [[0, 0], [4, 0], [4, 4], [0, 4]]}]}
+mode = 'cold', budget = 120, seed = 42
+workdir = PosixPath('/tmp/pytest-of-root/pytest-1/test_same_initial_kit_target_a0/cold')
+
+    def solve(data,mode,budget=120,seed=42,workdir=None):
+&gt;       raise NotImplementedError('Matched initialization ablation not implemented')
+E       NotImplementedError: Matched initialization ablation not implemented
+
+ablate.py:11: NotImplementedError</failure></testcase><testcase classname="test_ablate" name="test_bad_mode_and_reference_delegate" time="0.001"><failure message="NotImplementedError: Matched initialization ablation not implemented">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_bad_mode_and_reference_de0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fe1dbb4c950&gt;
+
+    def test_bad_mode_and_reference_delegate(tmp_path,monkeypatch):
+&gt;       with pytest.raises(ValueError):a.solve(instance(),'invalid',120,42,tmp_path/'invalid')
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_ablate.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'L': 50, 'W': 20, 'pieces': [{'id': 'p', 'quantity': 1, 'vertices': [[0, 0], [4, 0], [4, 4], [0, 4]]}]}
+mode = 'invalid', budget = 120, seed = 42
+workdir = PosixPath('/tmp/pytest-of-root/pytest-1/test_bad_mode_and_reference_de0/invalid')
+
+    def solve(data,mode,budget=120,seed=42,workdir=None):
+&gt;       raise NotImplementedError('Matched initialization ablation not implemented')
+E       NotImplementedError: Matched initialization ablation not implemented
+
+ablate.py:11: NotImplementedError</failure></testcase><testcase classname="test_ablate" name="test_cli_round_trip_without_native_budget" time="0.215"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;/kaggle/working/ablation/bundle_red/_research/IT_Hackathon_2026_ABLATION_20261211/ablate.py&quot;, line 16, in &lt;module&gt;&#10;      if __name__=='__main__':main()&#10;                              ~~~~^^&#10;    File &quot;/kaggle/working/ablation/bundle_red/_research/IT_Hackathon_2026_ABLATION_20261211/ablate.py&quot;, line 14, in main&#10;      raise NotImplementedError('Ablation CLI not implemented')&#10;  NotImplementedError: Ablation CLI not implemented&#10;  &#10;assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['/kaggle/working/abenv/bin/python', '/kaggle/working/ablation/bundle_red/_research/IT_Hackathon...n    raise NotImplementedError(\'Ablation CLI not implemented\')\nNotImplementedError: Ablation CLI not implemented\n').returncode">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_cli_round_trip_without_na0')
+
+    def test_cli_round_trip_without_native_budget(tmp_path):
+        src=tmp_path/'input.json';dest=tmp_path/'output.json';src.write_text(json.dumps(instance()))
+        result=subprocess.run([sys.executable,str(Path(a.__file__)),'--input',str(src),'--output',str(dest),'--mode','cold','--budget','1','--seed','42'],capture_output=True,text=True,timeout=15)
+&gt;       assert result.returncode==0,result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/kaggle/working/ablation/bundle_red/_research/IT_Hackathon_2026_ABLATION_20261211/ablate.py", line 16, in &lt;module&gt;
+E             if __name__=='__main__':main()
+E                                     ~~~~^^
+E           File "/kaggle/working/ablation/bundle_red/_research/IT_Hackathon_2026_ABLATION_20261211/ablate.py", line 14, in main
+E             raise NotImplementedError('Ablation CLI not implemented')
+E         NotImplementedError: Ablation CLI not implemented
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/kaggle/working/abenv/bin/python', '/kaggle/working/ablation/bundle_red/_research/IT_Hackathon...n    raise NotImplementedError(\'Ablation CLI not implemented\')\nNotImplementedError: Ablation CLI not implemented\n').returncode
+
+test_ablate.py:57: AssertionError</failure></testcase><testcase classname="test_protocol" name="test_exact_predeclared_runs_and_complete_paired_blocks" time="0.001"><failure message="NotImplementedError: Paired schedule not implemented">def test_exact_predeclared_runs_and_complete_paired_blocks():
+&gt;       p=plan();shards=[b.make_schedule(p,s,6) for s in range(6)];tasks=sum(shards,[])
+                         ^^^^^^^^^^^^^^^^^^^^^^
+
+test_protocol.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+plan = {'version': 1, 'question': 'Separate initialization effects from the matched native runner; explain the prior 63-to-68 needles result.', 'budget_seconds': 120, 'logical_cpus': 3, ...}
+shard = 0, shards = 6
+
+    def make_schedule(plan,shard,shards):
+&gt;       raise NotImplementedError('Paired schedule not implemented')
+E       NotImplementedError: Paired schedule not implemented
+
+bench.py:9: NotImplementedError</failure></testcase><testcase classname="test_protocol" name="test_hard120_driver_source_gate_and_fresh_output" time="0.001"><failure message="NotImplementedError: Paired driver not implemented">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_hard120_driver_source_gat0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fe1dbb62690&gt;
+
+    def test_hard120_driver_source_gate_and_fresh_output(tmp_path,monkeypatch):
+        # Exercise real main/serialization while substituting only timed solver and seal.
+        calls=[];gates=[]
+        monkeypatch.setattr(b,'gate',lambda:gates.append(True))
+        monkeypatch.setattr(b.h,'execute',lambda case,budget,method,seed,folder,cpus:(calls.append((budget,case['id'],method,seed,cpus)) or dict(case_id=case['id'],method=method,seed=seed,accepted=True,n=0,WA=9000000,artifact_dir=folder.name)))
+        monkeypatch.setattr(b.h,'seal',lambda folder,rows,plan,budget,shard:b.h.write(folder/'VERIFIED.json',dict(status='PASS',runs=len(rows))))
+&gt;       out=tmp_path/'new';b.main(['--shard','0','--shards','6','--output',str(out)])
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_protocol.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['--shard', '0', '--shards', '6', '--output', '/tmp/pytest-of-root/pytest-1/test_hard120_driver_source_gat0/new']
+
+    def main(argv=None):
+&gt;       raise NotImplementedError('Paired driver not implemented')
+E       NotImplementedError: Paired driver not implemented
+
+bench.py:12: NotImplementedError</failure></testcase></testsuite></testsuites>
