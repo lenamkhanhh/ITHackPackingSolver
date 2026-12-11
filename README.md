@@ -71,6 +71,8 @@ Không ứng viên mới thắng ổn định qua ba seed: **giữ current**. [C
 
 ## 6. Định hướng proposal
 
+**Ablation mới đã hoàn tất:** 108/108 lượt hợp lệ trên Kaggle, bốn input stress, hard120 và checker không đổi. Với 12 seed mảnh mỏng: current/cold 63 bộ; warm TB 66,58; random 66,50; hình học 67,25. Phần lớn lợi ích đến từ tái dùng bố trí. Hình học hơn warm +0,67 bộ nhưng CI bootstrap 95% [0;1,33] còn chứa 0; ba đối chứng đều hòa. Hai chính sách phá khớp số mảnh, chưa khớp loại mảnh/diện tích, nên cần random khớp loại trước khi quy riêng hiệu ứng không gian. **Giữ current mặc định.** [Toàn bộ seed, phân rã và bằng chứng](./_research/IT_Hackathon_2026_ABLATION_20261211/RESULTS.md).
+
 **Đề xuất:** bộ giải xếp rập có kiểm chứng hình học và giới hạn thời gian, dựa trên PackingSolver và cải tiến lớp điều khiển tìm kiếm. Đầu ra dự kiến: solver JSON/CLI, checker và bộ benchmark tái lập; kết quả hiện có là bằng chứng ban đầu.
 
 Hướng tiếp theo, **chưa có số đo chứng minh cải thiện**:

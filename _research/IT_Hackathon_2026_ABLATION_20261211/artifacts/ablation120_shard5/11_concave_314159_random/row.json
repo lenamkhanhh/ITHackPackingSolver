@@ -1,0 +1,22 @@
+{
+  "case_id": "concave",
+  "budget": 120,
+  "method": "random",
+  "seed": 314159,
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "accepted": true,
+  "n": 14,
+  "WA": 2070000.0,
+  "utilization": 0.77,
+  "execution_status": "OK",
+  "wall_seconds": 109.61195278699961,
+  "judge_seconds": 0.011348437999913585,
+  "input_sha256": "64f848278df9231bc379b5a04ebecc967828e0c197daf1d0f4e0f681a88b31ed",
+  "output_sha256": "0457dbf437a384936c9964852bc2c77b71f378213f071a3eeaea39e5bf2c9df2",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "artifact_dir": "11_concave_314159_random"
+}

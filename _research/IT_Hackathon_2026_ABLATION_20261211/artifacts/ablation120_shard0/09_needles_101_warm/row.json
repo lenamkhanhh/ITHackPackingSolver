@@ -1,0 +1,22 @@
+{
+  "case_id": "needles",
+  "budget": 120,
+  "method": "warm",
+  "seed": 101,
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "accepted": true,
+  "n": 68,
+  "WA": 1125600.0,
+  "utilization": 0.8749333333333333,
+  "execution_status": "OK",
+  "wall_seconds": 109.59944905800012,
+  "judge_seconds": 0.04739090400016721,
+  "input_sha256": "e399b2379d6a01c097c502938503865fc1e5b80e92a87b253085c29b180e2484",
+  "output_sha256": "dc7e0a5a4ab44c6f2dd7a83f1aa99b85115af8aa93a6426dc409e884e9d71edd",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "artifact_dir": "09_needles_101_warm"
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "needles",
+  "budget": 120,
+  "method": "geometry",
+  "seed": 271828,
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "accepted": true,
+  "n": 67,
+  "WA": 1241400.0,
+  "utilization": 0.8620666666666666,
+  "execution_status": "OK",
+  "wall_seconds": 109.83503139999993,
+  "judge_seconds": 0.04396222600007604,
+  "input_sha256": "e399b2379d6a01c097c502938503865fc1e5b80e92a87b253085c29b180e2484",
+  "output_sha256": "3ace4a9becbc24476ae412a570d97658caf1f2a49ca36c89eb06866dd4ffd687",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "artifact_dir": "01_needles_271828_geometry"
+}

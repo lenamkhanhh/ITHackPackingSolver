@@ -23,6 +23,8 @@ Các report root publish_verification/runtime_validation/smoke là bằng chứn
 
 ## Seal / kiểm chứng
 
+Bổ sung ablation 11/12: 108 lượt hard120 / bốn input, gồm 12 seed needles × năm cách (bốn treatment cùng runner + current reference), ba control × bốn seed × bốn treatment. Sáu raw collection 3.674 file / 59.103.441 byte, fresh indexed/exhaustive rejudge toàn bộ, first-call controls 24/24, source/analysis freeze, RED/GREEN và report/CI. Thư mục bundle/venv/cache/inventory notebook khác không publish. Các source/checker/engine/data lịch sử giữ nguyên bytes; không đổi mặc định. Checker, thống kê và native đều chạy trên Kaggle; laptop chỉ IO/hash/Git.
+
 Sealer đọc danh sách đã review/stage trong Git index, không quét mọi file ignored. Từ chối cache/venv/.git, tên file nhạy cảm, symlink và file ≥100 MiB; đối chiếu bytes snapshot ban đầu. Stage explicit code/docs/raw/binary trước khi seal.
 
 ```text

@@ -1,0 +1,170 @@
+{
+  "checker_version": "1.0.1",
+  "valid": true,
+  "n": 65,
+  "WA": 1473000.0,
+  "utilization": 0.8363333333333334,
+  "proposed_kits": 65,
+  "placement_count": 195,
+  "checked_pairs": 499,
+  "max_rigid_residual_mm": 2.1316282072803006e-13,
+  "epsilon_mm": 1e-06,
+  "gap_mm": 1.0,
+  "errors": [],
+  "mode": "warm",
+  "seed": 73,
+  "baseline_n": 63,
+  "area_upper_bound": 77,
+  "budget_seconds": 120.0,
+  "elapsed_seconds": 110.0973605170002,
+  "attempts": [
+    {
+      "target_n": 64,
+      "seconds": 24,
+      "seed": 73,
+      "initial_n": 63,
+      "native_timeout": false,
+      "worker_seconds": 0.13102498999978707,
+      "diagnostics": {
+        "initial_items": 189,
+        "initial_supplied": true,
+        "target_items": 192,
+        "full": true
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 64,
+        "WA": 1588800.0,
+        "utilization": 0.8234666666666667,
+        "proposed_kits": 64,
+        "placement_count": 192,
+        "checked_pairs": 498,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 64
+    },
+    {
+      "target_n": 65,
+      "seconds": 24,
+      "seed": 74,
+      "initial_n": 64,
+      "native_timeout": false,
+      "worker_seconds": 0.3330657070000598,
+      "diagnostics": {
+        "initial_items": 192,
+        "initial_supplied": true,
+        "target_items": 195,
+        "full": true
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 65,
+        "WA": 1473000.0,
+        "utilization": 0.8363333333333334,
+        "proposed_kits": 65,
+        "placement_count": 195,
+        "checked_pairs": 499,
+        "max_rigid_residual_mm": 2.1316282072803006e-13,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 65
+    },
+    {
+      "target_n": 66,
+      "seconds": 48,
+      "seed": 75,
+      "initial_n": 65,
+      "native_timeout": false,
+      "worker_seconds": 48.0081945109996,
+      "diagnostics": {
+        "initial_items": 195,
+        "initial_supplied": true,
+        "target_items": 198,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 65
+    },
+    {
+      "target_n": 66,
+      "seconds": 48,
+      "seed": 76,
+      "initial_n": 65,
+      "native_timeout": false,
+      "worker_seconds": 48.018033604000266,
+      "diagnostics": {
+        "initial_items": 195,
+        "initial_supplied": true,
+        "target_items": 198,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 65
+    },
+    {
+      "target_n": 66,
+      "seconds": 13,
+      "seed": 77,
+      "initial_n": 65,
+      "native_timeout": false,
+      "worker_seconds": 13.011400684000364,
+      "diagnostics": {
+        "initial_items": 195,
+        "initial_supplied": true,
+        "target_items": 198,
+        "full": false
+      },
+      "validation": {
+        "checker_version": "1.0.1",
+        "valid": true,
+        "n": 0,
+        "WA": 9000000.0,
+        "utilization": 0.0,
+        "proposed_kits": 0,
+        "placement_count": 0,
+        "checked_pairs": 0,
+        "max_rigid_residual_mm": 0.0,
+        "epsilon_mm": 1e-06,
+        "gap_mm": 1.0,
+        "errors": []
+      },
+      "incumbent_n": 65
+    }
+  ],
+  "matched_native_runner": true,
+  "schedule_rule": "8 attempts; caps24/24/48; reserve8; remaining minus2",
+  "initial_policy": "warm"
+}

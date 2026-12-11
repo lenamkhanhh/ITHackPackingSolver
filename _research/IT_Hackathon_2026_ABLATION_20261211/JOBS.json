@@ -19,9 +19,11 @@
       "version": 3,
       "session": "a4e6b8497d737771a8724eef",
       "mode": "CPU",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "assigned_shards": [
-        0
+        0,
+        2,
+        4
       ]
     },
     {
@@ -31,9 +33,11 @@
       "version": 3,
       "session": "b741a88b3e3dcf3512ec54f8",
       "mode": "CPU",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "assigned_shards": [
-        1
+        1,
+        3,
+        5
       ]
     },
     {
@@ -45,6 +49,26 @@
       "mode": "CPU",
       "status": "QUEUED",
       "assigned_shards": []
+    },
+    {
+      "account": "acc3",
+      "owner": "doduydong",
+      "slot": "1",
+      "version": 1,
+      "session": "132ca03cfc21ba2b872e153e",
+      "status": "QUEUED",
+      "mode": "CPU",
+      "assigned_shards": []
+    },
+    {
+      "account": "acc1",
+      "owner": "khanhss",
+      "slot": "1",
+      "version": 2,
+      "session": "84a19256bdbe64c0536b54b1",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "mode": "CPU",
+      "assigned_shards": []
     }
   ],
   "jobs": [
@@ -55,7 +79,7 @@
       "cwd": "/kaggle/working/ablation/bundle_red/_research/IT_Hackathon_2026_ABLATION_20261211",
       "gpu_ids": "",
       "pid": 154,
-      "status": "running",
+      "status": "COMPLETED_COLLECTED_VERIFIED",
       "exit_code": null,
       "started_at": 1796967206.6237159,
       "ended_at": null,
@@ -69,24 +93,67 @@
       "cwd": "/kaggle/working/ablation/bundle_green/_research/IT_Hackathon_2026_ABLATION_20261211",
       "gpu_ids": "",
       "pid": 109,
-      "status": "running",
+      "status": "COMPLETED_COLLECTED_VERIFIED",
       "exit_code": null,
       "started_at": 1796967240.5774188,
       "ended_at": null,
       "log_path": "/kaggle/working/mcp_logs/job_1796967240_06da18.log",
       "slot": "2"
+    },
+    {
+      "job_id": "job_1796968071_dedaf4",
+      "name": "ablation_queue_2_4",
+      "command": "export PS_NATIVE_EXE=/kaggle/working/ablation/bundle_red/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/rebuilt_irregular\nexport PS_WARM_EXE=/kaggle/working/ablation/bundle_red/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/warm_runner\nset -e\n/kaggle/working/abenv/bin/python - <<'PY'\nfrom pathlib import Path\nimport time,json\np=Path('/kaggle/working/ablation120_shard0/VERIFIED.json')\nfor attempt in range(1800):\n if p.exists():\n  v=json.loads(p.read_text());assert v['status']=='PASS' and v['runs']==18;break\n time.sleep(2)\nelse:raise RuntimeError('Timed out waiting for predecessor seal')\nPY\n/kaggle/working/abenv/bin/python bench.py --shard 2 --shards 6 --output /kaggle/working/ablation120_shard2\n/kaggle/working/abenv/bin/python bench.py --shard 4 --shards 6 --output /kaggle/working/ablation120_shard4",
+      "cwd": "/kaggle/working/ablation/bundle_red/_research/IT_Hackathon_2026_ABLATION_20261211",
+      "gpu_ids": "",
+      "pid": 369,
+      "status": "COMPLETED_COLLECTED_VERIFIED",
+      "exit_code": null,
+      "started_at": 1796968071.6208608,
+      "ended_at": null,
+      "log_path": "/kaggle/working/mcp_logs/job_1796968071_dedaf4.log",
+      "slot": "1"
+    },
+    {
+      "job_id": "job_1796968072_a05ed3",
+      "name": "ablation_queue_3_5",
+      "command": "export PS_NATIVE_EXE=/kaggle/working/ablation/bundle_green/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/rebuilt_irregular\nexport PS_WARM_EXE=/kaggle/working/ablation/bundle_green/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/warm_runner\nset -e\n/kaggle/working/abenv/bin/python - <<'PY'\nfrom pathlib import Path\nimport time,json\np=Path('/kaggle/working/ablation120_shard1/VERIFIED.json')\nfor attempt in range(1800):\n if p.exists():\n  v=json.loads(p.read_text());assert v['status']=='PASS' and v['runs']==18;break\n time.sleep(2)\nelse:raise RuntimeError('Timed out waiting for predecessor seal')\nPY\n/kaggle/working/abenv/bin/python bench.py --shard 3 --shards 6 --output /kaggle/working/ablation120_shard3\n/kaggle/working/abenv/bin/python bench.py --shard 5 --shards 6 --output /kaggle/working/ablation120_shard5",
+      "cwd": "/kaggle/working/ablation/bundle_green/_research/IT_Hackathon_2026_ABLATION_20261211",
+      "gpu_ids": "",
+      "pid": 299,
+      "status": "COMPLETED_COLLECTED_VERIFIED",
+      "exit_code": null,
+      "started_at": 1796968072.7401133,
+      "ended_at": null,
+      "log_path": "/kaggle/working/mcp_logs/job_1796968072_a05ed3.log",
+      "slot": "2"
     }
   ],
-  "unassigned_shards": [
+  "unassigned_shards": [],
+  "preflight": {
+    "acc1": "227 kernels/3 pages; no confirmed active,117 unresolved historical statuses. One helper private; second absent/unreadable. One CPU reservation, no benchmark assigned.",
+    "acc2": "212 kernels on 3 pages; no confirmed active; 93 unresolved historical statuses. Known helpers private/complete before allocation; one CPU reservation.",
+    "acc3": "62 kernels/1 page; no confirmed active,2 unresolved historical statuses. Helpers absent on list; metadata403 retained as unknown. One private CPU helper created; awaiting allocation, no benchmark assigned.",
+    "acc5": "120 kernels on 2 pages; no confirmed active; 41 unresolved historical statuses. Known helpers private/complete before allocation; two CPU reservations."
+  },
+  "remote_sealed_shards": [
+    0,
+    1,
     2,
     3,
     4,
     5
   ],
-  "preflight": {
-    "acc1": "Token and quota verified; paginated kernel inventory failed HTTP403, no allocation through API.",
-    "acc2": "212 kernels on 3 pages; no confirmed active; 93 unresolved historical statuses. Known helpers private/complete before allocation; one CPU reservation.",
-    "acc3": "Token and quota verified; inventory failed HTTP403; no allocation.",
-    "acc5": "120 kernels on 2 pages; no confirmed active; 41 unresolved historical statuses. Known helpers private/complete before allocation; two CPU reservations."
-  }
+  "collected_verified_shards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "status": "COMPLETE_VERIFIED",
+  "accepted": 108,
+  "analysis_report": "remote_reports/ablation_final/SUMMARY.json",
+  "cleanup_report": "remote_reports/CLEANUP.json"
 }

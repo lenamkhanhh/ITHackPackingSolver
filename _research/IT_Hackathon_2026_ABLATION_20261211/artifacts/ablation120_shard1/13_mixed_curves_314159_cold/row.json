@@ -1,0 +1,22 @@
+{
+  "case_id": "mixed_curves",
+  "budget": 120,
+  "method": "cold",
+  "seed": 314159,
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "accepted": true,
+  "n": 17,
+  "WA": 1728633.9911178816,
+  "utilization": 0.8079295565424576,
+  "execution_status": "OK",
+  "wall_seconds": 109.75273923099985,
+  "judge_seconds": 0.00893654300034541,
+  "input_sha256": "04b5786a6dd04feba9b77f26087b1f515353fc35ef9fe40adb731147dc652c96",
+  "output_sha256": "2c7465eb8067cda579d02d002e0eae4449e3bac08dd4536a805bcb092edc48f7",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "artifact_dir": "13_mixed_curves_314159_cold"
+}

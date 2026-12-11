@@ -1,0 +1,454 @@
+{
+  "ROWS.json": {
+    "bytes": 77412,
+    "sha256": "c33c8344e21fcb51c24662a26c733949bb98ec5ec17760c5c3faf858af4f6b24"
+  },
+  "DIAGNOSTICS.json": {
+    "bytes": 184863,
+    "sha256": "d8f9eec749c5407324f04c81faab35ee99207fd9c917a2e1db37a710e7b760b8"
+  },
+  "SUMMARY.json": {
+    "bytes": 8830,
+    "sha256": "277ec1da8d28fb1c1d294fead445428e11559d2ef91747b987b39a16db082ab6"
+  },
+  "SOURCE_SEALS.json": {
+    "bytes": 3110,
+    "sha256": "f4920b7d91b05a87adac68cb3ede5bf569ddf17caa985b00d73bbaf6cc574b29"
+  },
+  "FIRST_CALL_CONTROLS.json": {
+    "bytes": 57494,
+    "sha256": "9b482435146315d20689949fcebc6923bc87f85af9d7cec9708c1bbedb94e106"
+  },
+  "judges/ablation120_shard0/00_needles_42_current.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard0/11_mixed_curves_42_warm.json": {
+    "bytes": 843,
+    "sha256": "4dc26bebad67af5ed63e29fdeccd36fd4e9191b8e54ded73c3899edb6a71edf5"
+  },
+  "judges/ablation120_shard0/01_needles_42_cold.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard0/04_needles_42_geometry.json": {
+    "bytes": 819,
+    "sha256": "38a124a9937d8ada19d73a8980fb03cd0e880a050f556a29cd233f7af430d466"
+  },
+  "judges/ablation120_shard0/13_mixed_curves_42_geometry.json": {
+    "bytes": 843,
+    "sha256": "47126ec35713753827a64908a3fad9d004d2f3648abb549b72eba3c9cab93e44"
+  },
+  "judges/ablation120_shard0/10_mixed_curves_42_cold.json": {
+    "bytes": 843,
+    "sha256": "019a681adbd6beaba9171968deb44adfa5204c084046011ab40e6cdfee4d7431"
+  },
+  "judges/ablation120_shard0/07_needles_101_geometry.json": {
+    "bytes": 819,
+    "sha256": "687d5545881ce12772e3e1d7fdb8b8d6fc270c3ddce196b1fc2d6b38e014e4a7"
+  },
+  "judges/ablation120_shard0/14_concave_271828_random.json": {
+    "bytes": 771,
+    "sha256": "b8620143fb7ac5d7320c615fa6554646aa461575dc0fec97d72248efeb09a784"
+  },
+  "judges/ablation120_shard0/06_needles_101_current.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard0/09_needles_101_warm.json": {
+    "bytes": 819,
+    "sha256": "07fe3cb76c592ce60297ee3939cfebd9976870a79ede9180722eefc08f20780d"
+  },
+  "judges/ablation120_shard0/08_needles_101_cold.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard0/15_concave_271828_geometry.json": {
+    "bytes": 773,
+    "sha256": "c98c51c1d7233c535d01b266417b955e4108f542b3885c4b526ddbae170fefa8"
+  },
+  "judges/ablation120_shard0/02_needles_42_warm.json": {
+    "bytes": 783,
+    "sha256": "7d01d20fe94fe9d7868a7a7eb6e26dbc9f2073242fdaf650522055bf10400689"
+  },
+  "judges/ablation120_shard0/05_needles_101_random.json": {
+    "bytes": 819,
+    "sha256": "14b92f2823bf3e006adfd823bdf5239d00c6aafc5a235a26d30e22b7b69adf5e"
+  },
+  "judges/ablation120_shard0/03_needles_42_random.json": {
+    "bytes": 819,
+    "sha256": "281043c86cc17085992221ede6d5f4b72096d3af4f0031a049cc29755a9858c1"
+  },
+  "judges/ablation120_shard0/12_mixed_curves_42_random.json": {
+    "bytes": 843,
+    "sha256": "f0db68713b572f82a6ab0b28f1069220ee7129a6c8a6b0483ccd139c63951c78"
+  },
+  "judges/ablation120_shard0/17_concave_271828_warm.json": {
+    "bytes": 773,
+    "sha256": "75c7664024858bc9e507c36c96d52f05cab6863686486922c2e34a2ce04f6873"
+  },
+  "judges/ablation120_shard0/16_concave_271828_cold.json": {
+    "bytes": 773,
+    "sha256": "a757ec68b6f28a5bf9b9fb927386ed9012b37298f6fe052a7086169440b3a19a"
+  },
+  "judges/ablation120_shard2/01_needles_271828_geometry.json": {
+    "bytes": 819,
+    "sha256": "a45cf32a910151f6186ccf5b5246b079c9ecb72eeb2f8b16705f1c27cf90799f"
+  },
+  "judges/ablation120_shard2/14_max30_40_42_cold.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard2/11_mixed_curves_271828_geometry.json": {
+    "bytes": 843,
+    "sha256": "7204777312311f2873e8040cc6910e1a0ef8c112a3064a4ce6c916fcc0270f9d"
+  },
+  "judges/ablation120_shard2/03_needles_271828_cold.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard2/16_max30_40_42_random.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard2/17_max30_40_42_geometry.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard2/13_mixed_curves_271828_warm.json": {
+    "bytes": 843,
+    "sha256": "91edc9292c0965ee038c0b28f635ed52806367992cfd68424c39fd4b8829352e"
+  },
+  "judges/ablation120_shard2/00_needles_271828_random.json": {
+    "bytes": 783,
+    "sha256": "c381c25be77810ab39c4845ec55895af1adf138ae9b127a953ad1881b93c48e3"
+  },
+  "judges/ablation120_shard2/06_needles_12345_warm.json": {
+    "bytes": 820,
+    "sha256": "cbf232ecc447ffd61123798c3a3302d1c1ba270ae2a3b1dbcd45d8a16d0115fa"
+  },
+  "judges/ablation120_shard2/07_needles_12345_random.json": {
+    "bytes": 783,
+    "sha256": "20bf465a1a206096fd404431d7f063ffcac5e592d17b626764669aab418f1639"
+  },
+  "judges/ablation120_shard2/10_mixed_curves_271828_random.json": {
+    "bytes": 843,
+    "sha256": "99cb46d2f368c5adbe3232d850f59ca4b1936742c98563c0a23ca77f958bb499"
+  },
+  "judges/ablation120_shard2/04_needles_271828_warm.json": {
+    "bytes": 820,
+    "sha256": "b567b07c6e1e6ed7a48d04fb2d4cc29eb2d5a4e17d17c6b0a977a122d872e26b"
+  },
+  "judges/ablation120_shard2/02_needles_271828_current.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard2/05_needles_12345_cold.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard2/09_needles_12345_geometry.json": {
+    "bytes": 820,
+    "sha256": "6d25706fd6020b09c13ddef96dd2b51bc3d3fdffa4b0b604a1a222ebe4f36380"
+  },
+  "judges/ablation120_shard2/15_max30_40_42_warm.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard2/12_mixed_curves_271828_cold.json": {
+    "bytes": 843,
+    "sha256": "2a1a22999c0e232a0f73a08a99243fe8896f79b6ed9d9fdd3a48fad1f10b2ecb"
+  },
+  "judges/ablation120_shard2/08_needles_12345_current.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard3/16_max30_40_314159_geometry.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard3/14_max30_40_314159_warm.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard3/07_needles_65537_geometry.json": {
+    "bytes": 819,
+    "sha256": "1db5dad02fcb0217ce3d8ed7900e1be55fdcf6ff38fd3f3d0ffd1ab136d278fe"
+  },
+  "judges/ablation120_shard3/11_mixed_curves_7_cold.json": {
+    "bytes": 843,
+    "sha256": "88e08f0049d0501d117f3981be6a60ffc8943b8be3971810dd536ce2c86f8a80"
+  },
+  "judges/ablation120_shard3/15_max30_40_314159_random.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard3/04_needles_7_random.json": {
+    "bytes": 783,
+    "sha256": "20bf465a1a206096fd404431d7f063ffcac5e592d17b626764669aab418f1639"
+  },
+  "judges/ablation120_shard3/06_needles_65537_random.json": {
+    "bytes": 783,
+    "sha256": "057e4ef033b31a65b587c3863ef72a72ce4e094a1534ff41a6509543033947ea"
+  },
+  "judges/ablation120_shard3/02_needles_7_warm.json": {
+    "bytes": 820,
+    "sha256": "075611226f612ef2594e5f90f8bc00484708e421975b1375cf3332d0e658b245"
+  },
+  "judges/ablation120_shard3/08_needles_65537_cold.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard3/03_needles_7_current.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard3/10_mixed_curves_7_geometry.json": {
+    "bytes": 843,
+    "sha256": "0f6bcfaca82672ccd48b823ffe859d88e95dee811d815b5cc9149c771233eeea"
+  },
+  "judges/ablation120_shard3/09_needles_65537_current.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard3/00_needles_7_geometry.json": {
+    "bytes": 819,
+    "sha256": "bace0d4159c2b0ec67d4f4232a446a748f1c653dab119a837273acb724e493fe"
+  },
+  "judges/ablation120_shard3/05_needles_65537_warm.json": {
+    "bytes": 784,
+    "sha256": "9626f236867ad8460c7bf694948d201f37f2a3e673a5bb97246e08975e0e7191"
+  },
+  "judges/ablation120_shard3/01_needles_7_cold.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard3/12_mixed_curves_7_warm.json": {
+    "bytes": 843,
+    "sha256": "211c2b0fcf671a952d474af6f989396229e260c174d2190d50690f038966f98b"
+  },
+  "judges/ablation120_shard3/17_max30_40_314159_cold.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard3/13_mixed_curves_7_random.json": {
+    "bytes": 843,
+    "sha256": "4dc26bebad67af5ed63e29fdeccd36fd4e9191b8e54ded73c3899edb6a71edf5"
+  },
+  "judges/ablation120_shard5/13_concave_314159_cold.json": {
+    "bytes": 773,
+    "sha256": "1cdfbd6ef992b54aff7af7c2ac05baf31204e5234e853e5ea843f63372bff075"
+  },
+  "judges/ablation120_shard5/15_max30_40_7_cold.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard5/02_needles_73_random.json": {
+    "bytes": 818,
+    "sha256": "029e614b165290cab15756b022116320c3f6898739c4604df69230e33656fb37"
+  },
+  "judges/ablation120_shard5/04_needles_73_cold.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard5/00_needles_73_current.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard5/03_needles_73_geometry.json": {
+    "bytes": 819,
+    "sha256": "13088a422c09e829a484886953068a87c840f756b7022673c06606e407111967"
+  },
+  "judges/ablation120_shard5/10_concave_314159_warm.json": {
+    "bytes": 773,
+    "sha256": "f7f99491b398cb24876b06527ca0b6b57086dda126f325f2df82d5e0bae3760c"
+  },
+  "judges/ablation120_shard5/16_max30_40_7_warm.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard5/08_needles_999983_warm.json": {
+    "bytes": 819,
+    "sha256": "9b670f8927f8b2a094582752908e9dac5d9d91499d2cc9917a5c5321acaa336d"
+  },
+  "judges/ablation120_shard5/07_needles_999983_cold.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard5/05_needles_999983_geometry.json": {
+    "bytes": 819,
+    "sha256": "007b3442b2440ce308a763c5df8998d9b741c6359f7660df11fae8a93af3e4b3"
+  },
+  "judges/ablation120_shard5/01_needles_73_warm.json": {
+    "bytes": 822,
+    "sha256": "620f0b583abb5f4137234a42f95d497dedcca8e40215d9c53796af1214d5675a"
+  },
+  "judges/ablation120_shard5/12_concave_314159_geometry.json": {
+    "bytes": 773,
+    "sha256": "6a795e4d0510ac26a586cb14583a2b05797c396ff8f33cf9134752b761e3e4f6"
+  },
+  "judges/ablation120_shard5/09_needles_999983_random.json": {
+    "bytes": 818,
+    "sha256": "2a47f0000358b06a3b89513b3c010c1cef728637311d24d019e355afc9780449"
+  },
+  "judges/ablation120_shard5/14_max30_40_7_geometry.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard5/17_max30_40_7_random.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard5/06_needles_999983_current.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard5/11_concave_314159_random.json": {
+    "bytes": 773,
+    "sha256": "e905995d9bca91ed51121602e1dacb75be598b48c107ef2ce192b5e2a36028b3"
+  },
+  "judges/ablation120_shard1/06_needles_2027_cold.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard1/00_needles_314159_warm.json": {
+    "bytes": 820,
+    "sha256": "193441770df6cb56a59ed2dc91be85752f14de76a8411dfc3b126e2170ea7ebf"
+  },
+  "judges/ablation120_shard1/08_needles_2027_warm.json": {
+    "bytes": 819,
+    "sha256": "ebe9611c22c9476a0730e28a6e4cdff3f8ec8e49e5427b7a14ff7cb06a0352f3"
+  },
+  "judges/ablation120_shard1/03_needles_314159_geometry.json": {
+    "bytes": 819,
+    "sha256": "4c230924d703b7f02c1c9eac6498cecc6bc69f02ad5e09b80239e3147fe98895"
+  },
+  "judges/ablation120_shard1/10_mixed_curves_314159_warm.json": {
+    "bytes": 843,
+    "sha256": "856332a78038c26771d30bd6b785d1bd78bb49e0e2d53fbd7425e319dd7e2642"
+  },
+  "judges/ablation120_shard1/09_needles_2027_random.json": {
+    "bytes": 783,
+    "sha256": "165b136e267eb2072d006f86bb214a6ef473213fd8b6799619ff53397a58a0ca"
+  },
+  "judges/ablation120_shard1/13_mixed_curves_314159_cold.json": {
+    "bytes": 843,
+    "sha256": "7bd3c07245f8d89f7950f7b422437c5289233b64e4f2820bea293538e8501413"
+  },
+  "judges/ablation120_shard1/04_needles_314159_cold.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard1/11_mixed_curves_314159_random.json": {
+    "bytes": 843,
+    "sha256": "89cb52f93a705bf973ce62dd31ecf68d46418d004cdc0f77f6593976aa14a0ae"
+  },
+  "judges/ablation120_shard1/12_mixed_curves_314159_geometry.json": {
+    "bytes": 843,
+    "sha256": "34c6a652dd49ccfbf382eef26c9ac7be0c992d4a2d98a696f8d697087ef42125"
+  },
+  "judges/ablation120_shard1/02_needles_314159_random.json": {
+    "bytes": 783,
+    "sha256": "4b1c29b11006c25dafc61caff1c7907ee8b336afe5d75d571754743a308601b4"
+  },
+  "judges/ablation120_shard1/05_needles_2027_geometry.json": {
+    "bytes": 819,
+    "sha256": "0690050c23a86ef381f4644064f5ec4a0ba32a49caefdb9a058f51ee199ca9b2"
+  },
+  "judges/ablation120_shard1/07_needles_2027_current.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard1/01_needles_314159_current.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard1/16_concave_7_warm.json": {
+    "bytes": 773,
+    "sha256": "8cf0916e9bc82405050f5e9a9b04b1abefb5329fc7bd8b5a8111529631b9ce6d"
+  },
+  "judges/ablation120_shard1/17_concave_7_random.json": {
+    "bytes": 773,
+    "sha256": "6a795e4d0510ac26a586cb14583a2b05797c396ff8f33cf9134752b761e3e4f6"
+  },
+  "judges/ablation120_shard1/15_concave_7_cold.json": {
+    "bytes": 773,
+    "sha256": "802dff82cabc3de63aebef47c21b849d83005e5e01b916a75fcdeb7eed357881"
+  },
+  "judges/ablation120_shard1/14_concave_7_geometry.json": {
+    "bytes": 773,
+    "sha256": "e117309c971dbef2d5130afa4dcd8ad7b5edd5a5dfc3679922f71c823a74476c"
+  },
+  "judges/ablation120_shard4/00_needles_19_cold.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard4/12_concave_42_random.json": {
+    "bytes": 773,
+    "sha256": "c98c51c1d7233c535d01b266417b955e4108f542b3885c4b526ddbae170fefa8"
+  },
+  "judges/ablation120_shard4/14_max30_40_271828_random.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard4/04_needles_19_current.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard4/09_needles_104729_warm.json": {
+    "bytes": 784,
+    "sha256": "7ea6b621319a4d6e9a884b18b7094145b074453cb16d1d65d8fa172aeff7e926"
+  },
+  "judges/ablation120_shard4/06_needles_104729_random.json": {
+    "bytes": 819,
+    "sha256": "d9e078a36049716aa500d1f075febe991a6787cad39378d368adcab569e972d8"
+  },
+  "judges/ablation120_shard4/03_needles_19_geometry.json": {
+    "bytes": 819,
+    "sha256": "6bfef6ea827e021b1501c838bd7c3dea8939b5a1abf5407a3b97409eabf63728"
+  },
+  "judges/ablation120_shard4/16_max30_40_271828_cold.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard4/11_concave_42_warm.json": {
+    "bytes": 773,
+    "sha256": "d69cb4cd7d056029acd5d642f735ce2932ebfd457c6fa9bf35d98fc6758193b3"
+  },
+  "judges/ablation120_shard4/13_concave_42_geometry.json": {
+    "bytes": 773,
+    "sha256": "1cdfbd6ef992b54aff7af7c2ac05baf31204e5234e853e5ea843f63372bff075"
+  },
+  "judges/ablation120_shard4/07_needles_104729_geometry.json": {
+    "bytes": 784,
+    "sha256": "13ad0395adf497135cfd854d73aae3f9ba2adec3202eaf9ec02a444e4a0fe780"
+  },
+  "judges/ablation120_shard4/02_needles_19_random.json": {
+    "bytes": 819,
+    "sha256": "4194b8e8b15ea150d8a0747050070fdf900b5d2aca8b7d336fe6ef778139e5d4"
+  },
+  "judges/ablation120_shard4/17_max30_40_271828_warm.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard4/10_concave_42_cold.json": {
+    "bytes": 773,
+    "sha256": "39f2e9a5a40a702e83286c895bce52b4e179c629ec4d67469bb78f053ccb0d81"
+  },
+  "judges/ablation120_shard4/01_needles_19_warm.json": {
+    "bytes": 819,
+    "sha256": "bea41495801a9c87442a92b432dc767924ce96eda7daf1fcec9255088d1ebbe4"
+  },
+  "judges/ablation120_shard4/15_max30_40_271828_geometry.json": {
+    "bytes": 779,
+    "sha256": "eca1ced6a200587f782ad03b9370a8f8015908ead44509ce1d6c38e157489a6c"
+  },
+  "judges/ablation120_shard4/05_needles_104729_current.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  },
+  "judges/ablation120_shard4/08_needles_104729_cold.json": {
+    "bytes": 748,
+    "sha256": "f4219cf803b4c9f146423319b3d47df24f8b605abaf11f6073996af3da442bbd"
+  }
+}

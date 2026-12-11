@@ -1,0 +1,22 @@
+{
+  "case_id": "needles",
+  "budget": 120,
+  "method": "random",
+  "seed": 101,
+  "cpus": [
+    0,
+    1,
+    2
+  ],
+  "accepted": true,
+  "n": 67,
+  "WA": 1241400.0,
+  "utilization": 0.8620666666666666,
+  "execution_status": "OK",
+  "wall_seconds": 109.49042646099997,
+  "judge_seconds": 0.04580967799984137,
+  "input_sha256": "e399b2379d6a01c097c502938503865fc1e5b80e92a87b253085c29b180e2484",
+  "output_sha256": "11d7ab476e583e5a206243264d8da0c404f5b04672a380950cc200adcd27bc4b",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "artifact_dir": "05_needles_101_random"
+}
