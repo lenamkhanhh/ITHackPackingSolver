@@ -44,3 +44,5 @@ def test_equal_removal_counts_can_have_different_type_composition():
     assert a.removed_types(data,0,{'bins':[]})=={'needle':0,'cross':0}
     for bad in [cert(7,3),{'bins':[{'copies':1,'items':[{'id':99}]}]}, {'bins':[{'copies':2,'items':[]}]}]:
         with pytest.raises(ValueError):a.removed_types(data,3,bad)
+    for n in [-1,1.5]:
+        with pytest.raises(ValueError):a.removed_types(data,n,cert(0,0))

@@ -4,7 +4,17 @@ import numpy as np
 import bench
 
 def removed_types(data,initial_n,certificate):
-    raise NotImplementedError('Exploratory removal composition not implemented')
+    if type(initial_n) is not int or initial_n<0:raise ValueError('Invalid initial kit count')
+    counts=Counter();pieces=data['pieces']
+    for bin_ in certificate['bins']:
+        if bin_.get('copies',1)!=1:raise ValueError('Only one physical bin permitted')
+        for item in bin_['items']:
+            idx=item['id']
+            if type(idx) is not int or not 0<=idx<len(pieces):raise ValueError('Unknown retained type')
+            counts[idx]+=1
+    removed={p['id']:initial_n*p['quantity']-counts[i] for i,p in enumerate(pieces)}
+    if any(n<0 for n in removed.values()):raise ValueError('Retained count exceeds incumbent')
+    return removed
 
 def summarize(rows,plan):
     expected={(t['case_id'],t['seed'],t['method']) for t in bench.make_schedule(plan,0,1)}
