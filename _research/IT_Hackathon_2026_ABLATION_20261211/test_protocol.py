@@ -30,3 +30,11 @@ def test_hard120_driver_source_gate_and_fresh_output(tmp_path,monkeypatch):
     assert len(calls)==18 and all(c[0]==120 and len(c[4])==3 for c in calls)
     assert len(gates)>=20 and json.loads((out/'VERIFIED.json').read_text())['runs']==18
     with pytest.raises(FileExistsError):b.main(['--shard','0','--shards','6','--output',str(out)])
+
+def test_actual_gate_rejects_modified_source_manifest(tmp_path,monkeypatch):
+    frozen=b.freeze();assert frozen and any(n.endswith('/warm.py') for n in frozen)
+    monkeypatch.setattr(b,'ROOT',tmp_path)
+    (tmp_path/'SOURCE_FREEZE.json').write_text(json.dumps(frozen));b.gate()
+    key=next(iter(frozen));frozen[key]='0'*64
+    (tmp_path/'SOURCE_FREEZE.json').write_text(json.dumps(frozen))
+    with pytest.raises(ValueError):b.gate()

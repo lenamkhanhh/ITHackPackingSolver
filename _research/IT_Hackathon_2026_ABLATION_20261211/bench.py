@@ -5,6 +5,9 @@ import pilot as h
 def gate():
     raise NotImplementedError('Source gate not implemented')
 
+def freeze():
+    raise NotImplementedError('Freeze not implemented')
+
 def make_schedule(plan,shard,shards):
     raise NotImplementedError('Paired schedule not implemented')
 
