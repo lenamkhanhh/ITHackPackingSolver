@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="11" skipped="0" tests="11" time="0.293" timestamp="2026-12-11T08:51:09.063621+00:00" hostname="0a371a5304c3"><testcase classname="test_matched" name="test_uniform_within_types_preserves_every_type_count_and_input" time="0.001"><failure message="ModuleNotFoundError: No module named 'matched'">test_matched.py:22: in test_uniform_within_types_preserves_every_type_count_and_input
+    m=api();data,out,full=fixture();before=copy.deepcopy(full)
+      ^^^^^
+test_matched.py:12: in api
+    return importlib.import_module('matched')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1404: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1369: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1333: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'matched'</failure></testcase><testcase classname="test_matched" name="test_bad_reference_indices_or_multiple_bins_rejected" time="0.001"><failure message="ModuleNotFoundError: No module named 'matched'">test_matched.py:38: in test_bad_reference_indices_or_multiple_bins_rejected
+    m=api();_,_,full=fixture()
+      ^^^^^
+test_matched.py:12: in api
+    return importlib.import_module('matched')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1404: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1369: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1333: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'matched'</failure></testcase><testcase classname="test_matched" name="test_same_geometry_reference_and_exact_retained_rigid_transforms" time="0.001"><failure message="ModuleNotFoundError: No module named 'matched'">test_matched.py:45: in test_same_geometry_reference_and_exact_retained_rigid_transforms
+    m=api();data,out,full=fixture();calls=[];original=m.g.ORIGINAL_ENCODE
+      ^^^^^
+test_matched.py:12: in api
+    return importlib.import_module('matched')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1404: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1369: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1333: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'matched'</failure></testcase><testcase classname="test_matched" name="test_hook_restored_after_selector_or_solver_exception" time="0.003"><failure message="ModuleNotFoundError: No module named 'matched'">test_matched.py:62: in test_hook_restored_after_selector_or_solver_exception
+    m=api();data,out,full=fixture();old=m.warm.encode;enc=m.g.ORIGINAL_ENCODE
+      ^^^^^
+test_matched.py:12: in api
+    return importlib.import_module('matched')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1404: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1369: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1333: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'matched'</failure></testcase><testcase classname="test_matched" name="test_unchanged_methods_delegate_and_matched_hook_uses_event_seeds" time="0.001"><failure message="ModuleNotFoundError: No module named 'matched'">test_matched.py:74: in test_unchanged_methods_delegate_and_matched_hook_uses_event_seeds
+    m=api();data,out,full=fixture();old=m.warm.encode;seen=[]
+      ^^^^^
+test_matched.py:12: in api
+    return importlib.import_module('matched')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1404: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1369: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1333: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'matched'</failure></testcase><testcase classname="test_matched" name="test_real_geometry_and_checker_preserve_type_counts" time="0.001"><failure message="ModuleNotFoundError: No module named 'matched'">test_matched.py:91: in test_real_geometry_and_checker_preserve_type_counts
+    m=api();data,_,_=fixture();out,_=m.warm.native.core.baseline(data)
+      ^^^^^
+test_matched.py:12: in api
+    return importlib.import_module('matched')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1404: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1369: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1333: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'matched'</failure></testcase><testcase classname="test_matched" name="test_schedule_complete_paired_balanced_and_fixed_budget" time="0.001"><failure message="ModuleNotFoundError: No module named 'bench'">test_matched.py:102: in test_schedule_complete_paired_balanced_and_fixed_budget
+    b=importlib.import_module('bench');p=json.loads((Path(__file__).parent/'DATA_PLAN.json').read_text())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1404: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1369: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1333: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'bench'</failure></testcase><testcase classname="test_matched" name="test_hard120_driver_and_source_tamper_gate" time="0.001"><failure message="ModuleNotFoundError: No module named 'bench'">test_matched.py:117: in test_hard120_driver_and_source_tamper_gate
+    b=importlib.import_module('bench');calls=[];gates=[]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1404: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1369: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1333: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'bench'</failure></testcase><testcase classname="test_matched" name="test_cli_round_trip_inside_original_checker" time="0.001"><failure message="ModuleNotFoundError: No module named 'matched'">test_matched.py:135: in test_cli_round_trip_inside_original_checker
+    m=api();data,_,_=fixture();src=tmp_path/'input.json';out=tmp_path/'output.json'
+      ^^^^^
+test_matched.py:12: in api
+    return importlib.import_module('matched')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1404: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1369: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1333: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'matched'</failure></testcase><testcase classname="test_analysis" name="test_paired_bootstrap_constant_delta_and_joint_telescoping" time="0.001"><failure message="ModuleNotFoundError: No module named 'analysis'">test_analysis.py:18: in test_paired_bootstrap_constant_delta_and_joint_telescoping
+    a=importlib.import_module('analysis');rows,plan=fixture();s=a.summarize(rows,plan)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1404: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1369: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1333: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'analysis'</failure></testcase><testcase classname="test_analysis" name="test_missing_duplicate_failure_scores_and_zero_wa_denominator" time="0.001"><failure message="ModuleNotFoundError: No module named 'analysis'">test_analysis.py:28: in test_missing_duplicate_failure_scores_and_zero_wa_denominator
+    a=importlib.import_module('analysis');rows,plan=fixture()
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap&gt;:1404: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1369: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1333: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'analysis'</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,13 @@
+{
+  "task": "Matched type/count random ablation",
+  "date_vietnam": "2026-12-11",
+  "planned_runs": 96,
+  "budget_seconds": 120,
+  "logical_cpus": 3,
+  "excluded_accounts": ["acc4"],
+  "status": "QUALIFICATION_PENDING",
+  "capacity": {"owner_verified": "danghiennguyen", "pages": 2, "kernels": 120, "known_active_queued_before_allocation": 0, "unresolved_historical_statuses": 41, "note": "Unresolved historical statuses do not prove idle; two managed CPU helpers were COMPLETE; reserve accepted submissions."},
+  "workers": [{"account":"acc5","owner":"danghiennguyen","slot":"1","kernel_ref":"danghiennguyen/codex-live-worker","version":4,"session":"549068bccdcf555af1cae05e","accelerator":"CPU","status":"QUEUED","purpose":"qualification then independent complete matched case/seed blocks","assigned_shards":[0,2,4]},
+  {"account":"acc5","owner":"danghiennguyen","slot":"2","kernel_ref":"danghiennguyen/codex-live-worker-2","version":4,"session":"9182b38e638d8a6860a5cb54","accelerator":"CPU","status":"QUEUED","purpose":"independent complete matched case/seed blocks","assigned_shards":[1,3,5]},
+  {"account":"acc1","owner":"khanhss","slot":"1","kernel_ref":"khanhss/codex-live-worker","kernel_session_id":381194759,"session":"998bb62209b2b42a1821e3da","accelerator":"CPU","transport":"direct","status":"WORKER_CONNECTED","purpose":"test qualification; no timed benchmark assigned yet","assigned_shards":[]}]
+}
