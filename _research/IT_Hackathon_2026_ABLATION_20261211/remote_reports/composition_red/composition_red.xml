@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="0.268" timestamp="2026-12-11T06:54:09.028938+00:00" hostname="2ef68c25ae8b"><testcase classname="test_analysis" name="test_telescoping_paired_contrasts_and_seed_intervals" time="0.032" /><testcase classname="test_analysis" name="test_failed_runs_remain_zero_and_missing_duplicate_blocks_rejected" time="0.017" /><testcase classname="test_analysis" name="test_equal_removal_counts_can_have_different_type_composition" time="0.001"><failure message="NotImplementedError: Exploratory removal composition not implemented">def test_equal_removal_counts_can_have_different_type_composition():
+        data={'pieces':[{'id':'needle','quantity':2},{'id':'cross','quantity':1}]}
+        def cert(n,c):return {'bins':[{'copies':1,'items':[{'id':0}]*n+[{'id':1}]*c}]}
+&gt;       spatial=a.removed_types(data,3,cert(4,3));uniform=a.removed_types(data,3,cert(5,2))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_analysis.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'pieces': [{'id': 'needle', 'quantity': 2}, {'id': 'cross', 'quantity': 1}]}
+initial_n = 3
+certificate = {'bins': [{'copies': 1, 'items': [{'id': 0}, {'id': 0}, {'id': 0}, {'id': 0}, {'id': 1}, {'id': 1}, ...]}]}
+
+    def removed_types(data,initial_n,certificate):
+&gt;       raise NotImplementedError('Exploratory removal composition not implemented')
+E       NotImplementedError: Exploratory removal composition not implemented
+
+analysis.py:7: NotImplementedError</failure></testcase></testsuite></testsuites>

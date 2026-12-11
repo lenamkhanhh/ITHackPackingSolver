@@ -3,6 +3,9 @@ from collections import Counter
 import numpy as np
 import bench
 
+def removed_types(data,initial_n,certificate):
+    raise NotImplementedError('Exploratory removal composition not implemented')
+
 def summarize(rows,plan):
     expected={(t['case_id'],t['seed'],t['method']) for t in bench.make_schedule(plan,0,1)}
     index={(r['case_id'],r['seed'],r['method']):r for r in rows}

@@ -33,3 +33,14 @@ def test_failed_runs_remain_zero_and_missing_duplicate_blocks_rejected():
     assert s['primary_contrasts']['geometry_minus_random']['wins']==11
     with pytest.raises(ValueError):a.summarize(rows[:-1],plan)
     with pytest.raises(ValueError):a.summarize(rows+[rows[0]],plan)
+
+def test_equal_removal_counts_can_have_different_type_composition():
+    data={'pieces':[{'id':'needle','quantity':2},{'id':'cross','quantity':1}]}
+    def cert(n,c):return {'bins':[{'copies':1,'items':[{'id':0}]*n+[{'id':1}]*c}]}
+    spatial=a.removed_types(data,3,cert(4,3));uniform=a.removed_types(data,3,cert(5,2))
+    assert spatial=={'needle':2,'cross':0} and uniform=={'needle':1,'cross':1}
+    assert sum(spatial.values())==sum(uniform.values())==2
+    assert a.removed_types(data,3,cert(6,3))=={'needle':0,'cross':0}
+    assert a.removed_types(data,0,{'bins':[]})=={'needle':0,'cross':0}
+    for bad in [cert(7,3),{'bins':[{'copies':1,'items':[{'id':99}]}]}, {'bins':[{'copies':2,'items':[]}]}]:
+        with pytest.raises(ValueError):a.removed_types(data,3,bad)
