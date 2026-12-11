@@ -138,3 +138,13 @@ def test_cli_round_trip_inside_original_checker(tmp_path):
     assert proc.returncode==0,proc.stderr
     assert m.warm.native.judge(data,json.loads(out.read_text()))['valid']
     assert json.loads(out.with_suffix('.metrics.json').read_text())['mode']=='matched_random'
+
+def test_native_consumes_matched_certificate(tmp_path):
+    m=api();data,_,_=fixture()
+    output,metrics=m.solve(data,'matched_random',14,42,tmp_path)
+    assert m.warm.native.judge(data,output)['valid']
+    assert metrics['attempts'] and metrics['destruction']
+    event=metrics['attempts'][0];info=metrics['destruction'][0]
+    assert 'error' not in event and info['count_match']
+    assert event['diagnostics']['initial_supplied']
+    assert event['diagnostics']['initial_items']==info['retained']

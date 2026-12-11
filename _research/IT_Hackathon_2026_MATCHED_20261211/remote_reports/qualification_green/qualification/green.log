@@ -1,0 +1,15 @@
+............                                                             [100%]
+- generated xml file: /kaggle/working/matched_green/bundle_green/_research/IT_Hackathon_2026_MATCHED_20261211/qualification/green.xml -
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name          Stmts   Miss  Cover   Missing
+-------------------------------------------
+analysis.py      25      0   100%
+bench.py         44      0   100%
+matched.py       75      8    89%   82-89
+-------------------------------------------
+TOTAL           144      8    94%
+Coverage JSON written to file qualification/coverage.json
+Required test coverage of 80% reached. Total coverage: 94.44%
+12 passed in 4.77s
