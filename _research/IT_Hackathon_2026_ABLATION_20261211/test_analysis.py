@@ -29,6 +29,7 @@ def test_failed_runs_remain_zero_and_missing_duplicate_blocks_rejected():
     chosen=next(r for r in bad if r['case_id']=='needles' and r['method']=='geometry')
     chosen.update(n=0,WA=9000000,accepted=False,execution_status='TIMEOUT')
     s=a.summarize(bad,plan)
-    assert s['accepted']==107 and s['primary_contrasts']['geometry_minus_random']['losses']==12
+    assert s['accepted']==107 and s['primary_contrasts']['geometry_minus_random']['losses']==1
+    assert s['primary_contrasts']['geometry_minus_random']['wins']==11
     with pytest.raises(ValueError):a.summarize(rows[:-1],plan)
     with pytest.raises(ValueError):a.summarize(rows+[rows[0]],plan)
