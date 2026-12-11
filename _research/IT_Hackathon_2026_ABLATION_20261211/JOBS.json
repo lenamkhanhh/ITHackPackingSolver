@@ -1,0 +1,92 @@
+{
+  "date_vietnam": "2026-12-11",
+  "budget_seconds": 120,
+  "planned_runs": 108,
+  "shards": 6,
+  "excluded_accounts": [
+    "acc4"
+  ],
+  "qualification": {
+    "tests_passed": 16,
+    "statement_coverage_percent": 87.8378378378,
+    "report": "remote_reports/ablation_qualification"
+  },
+  "workers": [
+    {
+      "account": "acc5",
+      "owner": "danghiennguyen",
+      "slot": "1",
+      "version": 3,
+      "session": "a4e6b8497d737771a8724eef",
+      "mode": "CPU",
+      "status": "RUNNING",
+      "assigned_shards": [
+        0
+      ]
+    },
+    {
+      "account": "acc5",
+      "owner": "danghiennguyen",
+      "slot": "2",
+      "version": 3,
+      "session": "b741a88b3e3dcf3512ec54f8",
+      "mode": "CPU",
+      "status": "RUNNING",
+      "assigned_shards": [
+        1
+      ]
+    },
+    {
+      "account": "acc2",
+      "owner": "phattruongpo344",
+      "slot": "1",
+      "version": 5,
+      "session": "29b33f9379f3c53bad86a929",
+      "mode": "CPU",
+      "status": "QUEUED",
+      "assigned_shards": []
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "job_1796967206_f85a12",
+      "name": "ablation120_shard0",
+      "command": "PS_NATIVE_EXE=/kaggle/working/ablation/bundle_red/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/rebuilt_irregular PS_WARM_EXE=/kaggle/working/ablation/bundle_red/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/warm_runner /kaggle/working/abenv/bin/python bench.py --shard 0 --shards 6 --output /kaggle/working/ablation120_shard0",
+      "cwd": "/kaggle/working/ablation/bundle_red/_research/IT_Hackathon_2026_ABLATION_20261211",
+      "gpu_ids": "",
+      "pid": 154,
+      "status": "running",
+      "exit_code": null,
+      "started_at": 1796967206.6237159,
+      "ended_at": null,
+      "log_path": "/kaggle/working/mcp_logs/job_1796967206_f85a12.log",
+      "slot": "1"
+    },
+    {
+      "job_id": "job_1796967240_06da18",
+      "name": "ablation120_shard1",
+      "command": "PS_NATIVE_EXE=/kaggle/working/ablation/bundle_green/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/rebuilt_irregular PS_WARM_EXE=/kaggle/working/ablation/bundle_green/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/warm_runner /kaggle/working/abenv/bin/python bench.py --shard 1 --shards 6 --output /kaggle/working/ablation120_shard1",
+      "cwd": "/kaggle/working/ablation/bundle_green/_research/IT_Hackathon_2026_ABLATION_20261211",
+      "gpu_ids": "",
+      "pid": 109,
+      "status": "running",
+      "exit_code": null,
+      "started_at": 1796967240.5774188,
+      "ended_at": null,
+      "log_path": "/kaggle/working/mcp_logs/job_1796967240_06da18.log",
+      "slot": "2"
+    }
+  ],
+  "unassigned_shards": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "preflight": {
+    "acc1": "Token and quota verified; paginated kernel inventory failed HTTP403, no allocation through API.",
+    "acc2": "212 kernels on 3 pages; no confirmed active; 93 unresolved historical statuses. Known helpers private/complete before allocation; one CPU reservation.",
+    "acc3": "Token and quota verified; inventory failed HTTP403; no allocation.",
+    "acc5": "120 kernels on 2 pages; no confirmed active; 41 unresolved historical statuses. Known helpers private/complete before allocation; two CPU reservations."
+  }
+}
