@@ -42,14 +42,14 @@ def jobs(phase):
         for repeat in range(spec.get('identical_seed_repeats', 1)):
             profiles = spec['profiles']
             shift = (ci+repeat) % len(profiles)
-            result.append(dict(job_id=f'{phase}_{case["id"]}_s42_r{repeat}', phase=phase,
+            result.append(dict(job_id=f'r2_{phase}_{case["id"]}_s42_r{repeat}', phase=phase,
                                case_id=case['id'], seed=42, repeat=repeat,
                                profiles=profiles[shift:]+profiles[:shift]))
     return result
 
 if __name__ == '__main__':
     phase = sys.argv[1]
-    dest = ROOT/'orch'/f'{phase}_jobs.json'
+    dest = ROOT/'orch_r2'/f'{phase}_jobs.json'
     dest.parent.mkdir(exist_ok=True)
     write(dest, jobs(phase))
     print(json.dumps({'phase':phase, 'blocks':len(jobs(phase)), 'path':str(dest)}))

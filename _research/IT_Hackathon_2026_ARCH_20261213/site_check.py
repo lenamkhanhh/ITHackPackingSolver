@@ -40,6 +40,7 @@ def main():
                 path = Path(case[key]).resolve()
                 if not path.is_relative_to('/kaggle/working'):
                     raise ValueError('Research file scope violation')
+                case[key] = str(path)
             try:
                 proc = subprocess.run(['node', str(harness), str(worker), json.dumps([case])],
                     capture_output=True, text=True, timeout=30,

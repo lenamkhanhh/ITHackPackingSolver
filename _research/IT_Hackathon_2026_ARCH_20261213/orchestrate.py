@@ -16,7 +16,7 @@ import traceback
 
 STAGE = Path(__file__).resolve().parent
 PUB = STAGE.parents[2]
-ORCH = STAGE/'orch'
+ORCH = STAGE/'orch_r2'
 PY = 'C:/Users/HP/AppData/Roaming/uv/tools/kaggle-shell-mcp/Scripts/python.exe'
 REMOTE = '/kaggle/working/arch/_research/IT_Hackathon_2026_ARCH_20261213'
 BUNDLE = STAGE/'bundle'/'arch_bundle.tar.gz'
@@ -255,6 +255,8 @@ class Worker:
             log(f'{self.name} slot kernel queued/running per capacity file; retry later')
             self.set(next_try=time.time()+180)
             return
+        if HALT.is_set() or (ORCH/'STOP').exists():
+            return
         ok, doc = remote(self.account, self.slot, 'up', timeout=420)
         res = doc.get('result', {}) if ok else {}
         if not ok or res.get('ready', True) is False:
@@ -282,6 +284,8 @@ class Worker:
         self.setup()
 
     def setup(self):
+        if HALT.is_set() or (ORCH/'STOP').exists():
+            return
         if self.age() > LIFE-6*60:
             log(f'{self.name} too old for setup (age {self.age()/60:.1f} min); retired')
             self.set(state='retired', last_probe=time.time())
@@ -309,6 +313,8 @@ class Worker:
         self.set(state='idle', setup_session=self.w.get('session_id'), setup_bundle=sha)
 
     def assign(self):
+        if HALT.is_set() or (ORCH/'STOP').exists():
+            return
         with BUNDLE_LOCK:
             stale = self.w.get('setup_bundle') != fresh_bundle()
         if stale:
@@ -411,6 +417,8 @@ class Worker:
             return
         ok, _ = self.call('down', self.w['session_id'], str(self.w['kernel_session_id']), timeout=120)
         if ok:
+            with LOCK:
+                STATE.setdefault('cap', {})[self.account] = 0
             self.set(state='down', session_id=None, kernel_session_id=None, next_try=time.time()+30)
 
     def run(self):
@@ -470,7 +478,7 @@ def main():
         time.sleep(LOOP)
     HALT.set()
     for thread in threads:
-        thread.join(timeout=5)
+        thread.join(timeout=480)
     for worker in workers:
         if worker.w['state'] == 'idle':
             worker.shutdown_idle()

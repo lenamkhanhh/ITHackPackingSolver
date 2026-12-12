@@ -20,6 +20,9 @@ _import_path = list(sys.path)
 try:
     sys.path.insert(0,str(SPARROW))
     import final_solver as legacy
+    # warm.solve('current') imports this lazily; load it while its original
+    # dependency path is present, before restoring the caller's module search.
+    import solver as _current_controller
 finally:
     sys.path[:] = _import_path
 warm=legacy.warm

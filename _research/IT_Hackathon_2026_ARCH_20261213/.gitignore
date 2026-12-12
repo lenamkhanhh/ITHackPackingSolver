@@ -1,5 +1,9 @@
-bundle*/
 __pycache__/
 .pytest_cache/
-.coverage*
-remote_reports/capacity/
+.coverage
+bundle*/
+orch*/
+remote_reports/
+artifacts/
+results/raw*/
+!orchestrate.py
