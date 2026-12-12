@@ -6,9 +6,9 @@ def test_input_groups_weight_edges_by_demand_and_treat_circles_analytically():
     data={'L':100,'W':10,'pieces':[
         {'id':'r','quantity':2,'vertices':[[0,0],[2,0],[2,2],[0,2]]},
         {'id':'t','quantity':1,'vertices':[[0,0],[2,1],[1,3]]},
-        {'id':'c','quantity':3,'radius':.5}]}
+        {'id':'c','quantity':3,'radius':1}]}
     features=report.source_features(data,2)
-    assert features['kit_area']==pytest.approx(10.5+.75*math.pi)
+    assert features['kit_area']==pytest.approx(10.5+3*math.pi)
     assert features['types']==3 and features['pieces_per_kit']==6
     assert features['axis_fraction']==pytest.approx(8/11)
     assert features['axis_group']=='at_least_half'

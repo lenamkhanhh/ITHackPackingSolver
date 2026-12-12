@@ -60,6 +60,16 @@ Các nghiệm website chấp nhận đều giữ đúng số bộ nội bộ, kh
 
 Số liệu máy đọc: `results/pilot_summary.json`, `results/pilot_site.jsonl`, `results/pilot_site_summary.json`. Snapshot timed R2: archive SHA-256 `fcd7c273ef47817bb4e98148a1455684a36fc319ed1b7e5ec26c7c6e566f3580`; giữ nguyên cho main. Archive 8 block bằng chứng đã chuyển Kaggle và kiểm SHA `00931fb0d9553486d6bfbb7f27447aa9fd5deb3b462eb6d0ef7aa5498e8a241c`.
 
+### Giới hạn nghiệm vừa khít cần giữ ở bước F
+
+Stress cũ có `STRESS_20261211/v2/inputs/gap_exact.json`: một bộ gồm hai chữ nhật 2999,5 × 1500 mm. `2999,5 + 1 + 2999,5 = 6000`; nghiệm một bộ với khe đúng 1 mm hợp lệ. Mảnh cao bằng tấm nên không có phép xoay nhỏ nào giữ nó trong tấm; nâng khe cứng lên bất kỳ giá trị > 1 mm làm mất cả bộ. Đây là chứng minh từ kích thước input có sẵn, chưa phải một timed run mới.
+
+Vì vậy tăng khe toàn cục không thể tự thay thế lưới an toàn F. Khi ghép kiến trúc, phải phân biệt **chuẩn thật 1 mm của checker** với **biên tăng cường để nhận perturbation**: nếu không có perturbation đạt biên tăng cường, giữ incumbent checker-valid theo hợp đồng của `micro_jitter`, không bỏ nghiệm chỉ vì không xoay được. Phải kiểm lại case vừa khít và báo trường hợp không áp dụng jitter trước khi đổi mặc định. Protocol và các lượt main hiện tại không đổi; standalone profile khe tăng có thể thua trên loại input này.
+
+### Báo theo nhóm
+
+`ANALYSIS_GROUPS.json` khai báo nhóm mô tả trước khi phân tích điểm main: nhãn diện tích có sẵn trong DATA_PLAN, số loại 1–3 / 4–10 / 11+, có hình tròn, và tỉ lệ cạnh polygon đầu vào thẳng trục (cân theo quantity). Ngưỡng phân nhóm chỉ dựa vào input; không đổi gate chính, seeds, budget hay nghiệm. Bảng nhóm giữ cả WA phạt của lượt bị loại. Source phân tích main sẽ có SHA riêng vì bổ sung bảng nhóm; công thức tổng WA, bootstrap và gate giữ nguyên. Hai test nhỏ kiểm diện tích tròn giải tích, cân cạnh theo quantity và không bỏ lượt lỗi; tổng local tests hiện **21/21 pass**. Chưa phải 21 test cloud trên snapshot timed cũ, vốn đã qua 18 test.
+
 ## Lệnh kiểm tra chính
 
 ```powershell

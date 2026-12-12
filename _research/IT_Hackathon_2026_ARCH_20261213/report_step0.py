@@ -10,6 +10,51 @@ import numpy as np
 import bench
 from orchestrate import verify_block
 
+GROUP_SPEC=Path(__file__).with_name('ANALYSIS_GROUPS.json')
+
+def source_features(data,area_group):
+    spec=json.loads(GROUP_SPEC.read_text())
+    instance=bench.parse_instance(data)
+    types=len(instance.pieces)
+    axis=total=0
+    tolerance=spec['axis_absolute_tolerance_mm']
+    for piece in instance.pieces.values():
+        if piece.points is None:continue
+        edges=np.roll(piece.points,-1,axis=0)-piece.points
+        for dx,dy in edges:
+            if abs(dx)+abs(dy)<=tolerance:continue
+            total+=piece.quantity
+            if abs(dx)<=tolerance or abs(dy)<=tolerance:axis+=piece.quantity
+    fraction=axis/total if total else None
+    axis_group=('no_polygon_edges' if fraction is None else 'zero' if fraction==0 else
+                'positive_below_half' if fraction<spec['axis_fraction_cut'] else 'at_least_half')
+    bounds=spec['type_count_upper_bounds']
+    type_index=0 if types<=bounds[0] else 1 if types<=bounds[1] else 2
+    return dict(kit_area=instance.kit_area,types=types,
+        pieces_per_kit=sum(piece.quantity for piece in instance.pieces.values()),
+        area_group=str(area_group),type_group=spec['type_group_labels'][type_index],
+        circle_group='contains_circle' if any(p.radius is not None for p in instance.pieces.values()) else 'polygons_only',
+        axis_fraction=fraction,axis_group=axis_group)
+
+def group_breakdown(by_method,features):
+    result={}
+    for dimension in ['area_group','type_group','circle_group','axis_group']:
+        groups={}
+        for label in sorted({info[dimension] for info in features.values()}):
+            ids=sorted(case for case,info in features.items() if info[dimension]==label)
+            methods={}
+            baseline=sum(row['WA'] for row in by_method['reference105'] if row['case_id'] in ids)
+            for method,all_rows in by_method.items():
+                rows=[row for row in all_rows if row['case_id'] in ids]
+                waste=sum(row['WA'] for row in rows)
+                methods[method]=dict(runs=len(rows),sum_WA=waste,sum_kits=sum(r['n'] for r in rows),
+                    rejected=sum(not r['accepted'] for r in rows),max_wall_seconds=max(r['wall_seconds'] for r in rows),
+                    absolute_WA_delta_to_reference105=waste-baseline,
+                    relative_WA_to_reference105=waste/baseline-1 if baseline else None)
+            groups[label]=dict(case_ids=ids,methods=methods)
+        result[dimension]=groups
+    return result
+
 def load_blocks(root, phase):
     specs={job['job_id']:job for job in bench.jobs(phase)}
     expected=set(specs)
@@ -65,6 +110,8 @@ def analyze(root, phase):
             minimum_gap_lower_bound_mm=min((m['minimum_gap_lower_bound_mm'] for m in margins[method]
                   if m['minimum_gap_lower_bound_mm'] is not None),default=None))
     cases=sorted({r['case_id'] for r in by_method['reference105']})
+    feature_table={case['id']:source_features(bench.load_json_text(Path(case['path']).read_text()),case['group'])
+                   for case in bench.cases(phase)}
     arrays={}
     for method,rows in by_method.items():
         arrays[method]=np.array([np.mean([r['WA'] for r in rows if r['case_id']==case]) for case in cases])
@@ -97,6 +144,8 @@ def analyze(root, phase):
         internal_gap_gate_passing=passing,preferred_internal_candidate=passing[0] if passing else None,
         website_gate='PENDING_SEPARATE_DIAGNOSTIC',default_promoted=False,
         analysis_source_sha256=bench.sha(Path(__file__)),
+        input_features=feature_table,groups=group_breakdown(by_method,feature_table),
+        grouping_spec_sha256=bench.sha(GROUP_SPEC),
         bootstrap=dict(seed=20261213,resamples=10000,unit='case; average repeats within case'))
 
 if __name__=='__main__':
