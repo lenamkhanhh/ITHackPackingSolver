@@ -2,7 +2,16 @@ import copy
 import importlib
 from pathlib import Path
 import pytest
+import subprocess
+import sys
 from test_safety import fixture
+
+def test_fresh_process_can_resolve_current_controller_after_entry_import():
+    root=Path(__file__).resolve().parents[1]
+    result=subprocess.run([sys.executable,'-c',
+        "import solver_v2; import solver; assert 'PS_DEEP' in solver.__file__"],
+        cwd=root,capture_output=True,text=True,timeout=10)
+    assert result.returncode==0,result.stderr
 
 def test_gap_profiles_keep_reference_controller_angle_set_and_budget(tmp_path,monkeypatch):
     v=importlib.import_module('solver_v2');data,out=fixture();calls=[];original=v.warm.native.build_instance

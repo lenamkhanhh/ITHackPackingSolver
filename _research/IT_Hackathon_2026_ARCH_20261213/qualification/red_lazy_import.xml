@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.503" timestamp="2026-12-12T23:26:11.069517+07:00" hostname="DESKTOP-AO2PAHJ"><testcase classname="tests.test_entry" name="test_fresh_process_can_resolve_current_controller_after_entry_import" time="0.413"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 1, in &lt;module&gt;&#10;      import solver_v2; import solver; assert 'PS_DEEP' in solver.__file__&#10;                        ^^^^^^^^^^^^^&#10;  ModuleNotFoundError: No module named 'solver'&#10;  &#10;assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python314\\python.exe', '-c', &quot;import solver_...'PS_DEEP\' in solver.__file__\n                      ^^^^^^^^^^^^^\nModuleNotFoundError: No module named \'solver\'\n').returncode">tests\test_entry.py:14: in test_fresh_process_can_resolve_current_controller_after_entry_import
+    assert result.returncode==0,result.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "&lt;string&gt;", line 1, in &lt;module&gt;
+E         import solver_v2; import solver; assert 'PS_DEEP' in solver.__file__
+E                           ^^^^^^^^^^^^^
+E     ModuleNotFoundError: No module named 'solver'
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python314\\python.exe', '-c', "import solver_...'PS_DEEP\' in solver.__file__\n                      ^^^^^^^^^^^^^\nModuleNotFoundError: No module named \'solver\'\n').returncode</failure></testcase></testsuite></testsuites>
