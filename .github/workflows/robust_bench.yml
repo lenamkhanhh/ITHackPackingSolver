@@ -1,0 +1,90 @@
+name: Robustness bench (angle modes on team practice set + BTC holdout)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  practice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+        variant:
+          - {name: r180, args: "--rot-step 180"}
+          - {name: mrr180, args: "--rot-mode mrr180"}
+          - {name: mix, args: "--rot-mode mix"}
+          - {name: vinh, args: "VINH"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: VinhTg/xep-rap-song-song
+          ref: 56d4b38b3b6b01691a7e9ba48fe17ef51bc9c331
+          path: vinh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install
+        run: |
+          python -m pip install -q numpy==2.3.5 shapely==2.1.2 psutil==7.2.2
+          chmod +x _research/IT_Hackathon_2026_PS_WARM_20261210/bin/rebuilt_irregular
+          unzip -q vinh/Demo_Hackathon/luyen-tap-1000.zip -d practice
+      - name: Install Vinh solver deps
+        if: matrix.variant.name == 'vinh'
+        run: python -m pip install -q -r vinh/requirements.txt
+      - name: Run shard
+        run: |
+          python -u _research/IT_Hackathon_2026_HOLDOUT_20261212/gha_bench.py --plan PLAN_PRACTICE.json \
+            --data practice/luyen-tap/train --vinh vinh --shard ${{ matrix.shard }} --shards 5 \
+            --variant ${{ matrix.variant.name }} --solver-args "${{ matrix.variant.args }}" \
+            --out rows_practice_${{ matrix.variant.name }}_${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: practice-${{ matrix.variant.name }}-${{ matrix.shard }}
+          path: rows_practice_${{ matrix.variant.name }}_${{ matrix.shard }}.jsonl
+          if-no-files-found: warn
+
+  btc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+        variant:
+          - {name: mrr180, args: "--rot-mode mrr180"}
+          - {name: mix, args: "--rot-mode mix"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: miqua2308/ITHackathon
+          ref: 74dc598ba24ae50e4b483cc6d452a932927db66c
+          path: dataset
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install
+        run: |
+          python -m pip install -q numpy==2.3.5 shapely==2.1.2 psutil==7.2.2
+          chmod +x _research/IT_Hackathon_2026_PS_WARM_20261210/bin/rebuilt_irregular
+      - name: Run shard
+        run: |
+          python -u _research/IT_Hackathon_2026_HOLDOUT_20261212/gha_bench.py --data dataset/train \
+            --shard ${{ matrix.shard }} --shards 5 --per-stratum 10 \
+            --variant ${{ matrix.variant.name }} --solver-args "${{ matrix.variant.args }}" \
+            --out rows_btc_${{ matrix.variant.name }}_${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: btc-${{ matrix.variant.name }}-${{ matrix.shard }}
+          path: rows_btc_${{ matrix.variant.name }}_${{ matrix.shard }}.jsonl
+          if-no-files-found: warn

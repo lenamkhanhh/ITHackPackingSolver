@@ -74,17 +74,27 @@ def main():
     p.add_argument('--cap-first', type=int, default=24)
     p.add_argument('--cap-later', type=int, default=48)
     p.add_argument('--calls', type=int, default=8)
+    p.add_argument('--rot-mode', choices=['step', 'mrr180', 'mix'], default='step')
     a = p.parse_args()
     data = json.loads(Path(a.input).read_text(encoding='utf-8-sig'))
     sys.path.insert(0, str(RES/'IT_Hackathon_2026_SPARROW_20261211'))
     from final_solver import fits_with_step
     step = a.rot_step
-    for candidate in (step, 180, 90, 0):  # never use an angle set in which some piece cannot fit
-        if candidate == 0 or fits_with_step(data, candidate):
-            step = candidate
-            break
-    if step:
-        ps_rot.patch(step)
+    if a.rot_mode != 'step':
+        sets = ps_rot.angle_sets(data, a.rot_mode)
+        if ps_rot.sets_fit(data, sets):
+            ps_rot.patch_sets(sets)
+            step = a.rot_mode
+        else:
+            a.rot_mode = 'step'
+            step = 90
+    if a.rot_mode == 'step':
+        for candidate in (step, 180, 90, 0):  # never use an angle set in which some piece cannot fit
+            if candidate == 0 or fits_with_step(data, candidate):
+                step = candidate
+                break
+        if step:
+            ps_rot.patch(step)
     out = Path(a.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     result, meta = solve(data, a.budget, a.seed, out.parent/'work', a.start_density, a.cap_first, a.cap_later, a.calls)

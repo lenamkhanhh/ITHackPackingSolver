@@ -32,15 +32,17 @@ def main():
     p.add_argument('--work', default='work')
     p.add_argument('--variant', default='final', help='label stored in each row')
     p.add_argument('--solver-args', default='', help='extra args; switches the solver to final_tuned.py when given')
+    p.add_argument('--plan', default='PLAN.json')
+    p.add_argument('--vinh', default='', help='path to a VinhTg/xep-rap-song-song checkout; used when --solver-args is VINH')
     p.add_argument('--per-stratum', type=int, default=0, help='use only the first K cases (by id) of each stratum')
     a = p.parse_args()
     os.environ.setdefault('PS_NATIVE_EXE', str(RES/'IT_Hackathon_2026_PS_WARM_20261210'/'bin'/'rebuilt_irregular'))
-    plan = json.loads((ROOT/'PLAN.json').read_text())
+    plan = json.loads((ROOT/a.plan).read_text())
     pool = plan['cases']
     if a.per_stratum:
         pool = [c for s in sorted({c['stratum'] for c in pool}) for c in sorted([c for c in pool if c['stratum'] == s], key=lambda c: c['id'])[:a.per_stratum]]
     cases = [c for i, c in enumerate(pool) if i % a.shards == a.shard]
-    solver = ROOT/'final_tuned.py' if a.solver_args else SOLVER
+    solver = ROOT/'final_tuned.py' if a.solver_args and a.solver_args != 'VINH' else SOLVER
     cpus = sorted(psutil.Process().cpu_affinity())
     out = Path(a.out)
     for case in cases:
@@ -50,8 +52,12 @@ def main():
         target = Path(a.work)/case['id']
         target.mkdir(parents=True, exist_ok=True)
         output = target/'output.json'
-        cmd = [sys.executable, str(solver), '--input', str(path), '--output', str(output),
-               '--budget', '120', '--seed', str(plan['seed'])]+a.solver_args.split()
+        if a.solver_args == 'VINH':
+            output.unlink(missing_ok=True)  # Vinh's solver refuses to overwrite
+            cmd = [sys.executable, str(Path(a.vinh)/'solve_layout.py'), '--timed', str(path), str(output)]
+        else:
+            cmd = [sys.executable, str(solver), '--input', str(path), '--output', str(output),
+                   '--budget', '120', '--seed', str(plan['seed'])]+a.solver_args.split()
         execution = run_process(cmd, 120, cpus, target/'process.log')
         t = time.perf_counter()
         verdict = check_files(str(path), output)
