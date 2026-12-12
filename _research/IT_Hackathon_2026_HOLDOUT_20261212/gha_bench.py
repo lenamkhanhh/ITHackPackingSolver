@@ -30,10 +30,17 @@ def main():
     p.add_argument('--shards', type=int, required=True)
     p.add_argument('--out', required=True)
     p.add_argument('--work', default='work')
+    p.add_argument('--variant', default='final', help='label stored in each row')
+    p.add_argument('--solver-args', default='', help='extra args; switches the solver to final_tuned.py when given')
+    p.add_argument('--per-stratum', type=int, default=0, help='use only the first K cases (by id) of each stratum')
     a = p.parse_args()
     os.environ.setdefault('PS_NATIVE_EXE', str(RES/'IT_Hackathon_2026_PS_WARM_20261210'/'bin'/'rebuilt_irregular'))
     plan = json.loads((ROOT/'PLAN.json').read_text())
-    cases = [c for i, c in enumerate(plan['cases']) if i % a.shards == a.shard]
+    pool = plan['cases']
+    if a.per_stratum:
+        pool = [c for s in sorted({c['stratum'] for c in pool}) for c in sorted([c for c in pool if c['stratum'] == s], key=lambda c: c['id'])[:a.per_stratum]]
+    cases = [c for i, c in enumerate(pool) if i % a.shards == a.shard]
+    solver = ROOT/'final_tuned.py' if a.solver_args else SOLVER
     cpus = sorted(psutil.Process().cpu_affinity())
     out = Path(a.out)
     for case in cases:
@@ -43,14 +50,14 @@ def main():
         target = Path(a.work)/case['id']
         target.mkdir(parents=True, exist_ok=True)
         output = target/'output.json'
-        cmd = [sys.executable, str(SOLVER), '--input', str(path), '--output', str(output),
-               '--budget', '120', '--seed', str(plan['seed'])]
+        cmd = [sys.executable, str(solver), '--input', str(path), '--output', str(output),
+               '--budget', '120', '--seed', str(plan['seed'])]+a.solver_args.split()
         execution = run_process(cmd, 120, cpus, target/'process.log')
         t = time.perf_counter()
         verdict = check_files(str(path), output)
         judge_seconds = time.perf_counter()-t
         instance = parse_instance(load_json_text(path.read_text()))
-        row = dict(case_id=case['id'], stratum=case['stratum'], **scored_verdict(instance, verdict, execution),
+        row = dict(case_id=case['id'], stratum=case['stratum'], variant=a.variant, **scored_verdict(instance, verdict, execution),
                    wall_seconds=execution['wall_seconds'], execution_status=execution['status'], judge_seconds=judge_seconds,
                    cpus=cpus, platform=platform.platform(), checker_errors=verdict['errors'][:3])
         with out.open('a', encoding='utf8') as f:
