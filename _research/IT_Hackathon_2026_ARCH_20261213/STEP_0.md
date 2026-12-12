@@ -27,6 +27,10 @@ Pilot R0 phát hiện entry phục hồi `sys.path` trước khi controller lazy
 
 Sửa: preload đúng controller dưới đường dẫn gốc trước khi phục hồi search path. Thêm test tiến trình mới (RED tái hiện lỗi, GREEN sau sửa). Chạy lại **toàn bộ** lịch pilot với mã job `r2_...`, không chọn lại riêng các kết quả kém. Một lỗi đường dẫn tương đối của script diagnostic cũng được giữ log và sửa trước phép đối chiếu thành công.
 
+Main gặp một race của collector: tar snapshot được tạo trước khi job ghi xong `DONE`, nhưng lần hỏi trạng thái sau đó đã thấy job completed; bản collector cũ đưa case `set_000852` vào hàng đợi lại. Đã hủy job trùng sau khoảng 105 s, trước khi có block đủ năm profile; giữ nguyên toàn bộ partial/log. Snapshot cuối của **lần hoàn tất đầu tiên** được kéo lại, kiểm SHA và manifest rồi ingest đủ năm profile; không chọn giữa các lần theo điểm. Runner native/engine/data/budget không thay đổi.
+
+Sửa riêng điều phối bằng `orchestrate_live.py`: khi trạng thái terminal mới hơn snapshot, thu thêm một snapshot cuối trước khi phân loại thiếu kết quả. Có test tái hiện RED, sau sửa **19/19 local mock/IO tests pass**. Archive timed vẫn giữ SHA cũ; không sửa `orchestrate.py` đã pin. Event và chunk gốc/trùng lưu trong `orch_r2/state.json` và `JOBS.json`. Các lần gọi thừa không được tính vào 180 lượt chính.
+
 ## Trạng thái
 
 **Pilot R2 đã hoàn tất và thu đủ 8 block / 16 lượt, kiểm manifest cả trước và sau chuyển máy.** Main 180 lượt đang được triển khai, chưa đủ số để chọn khe. Không dùng acc4. Chỉ đi tiếp B/C/D/E sau báo cáo đủ dữ liệu và cổng G.
