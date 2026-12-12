@@ -30,7 +30,7 @@ CAP_CACHE = 20*60
 MAX_ATTEMPTS = 3
 NO_WINDOW = 0x08000000 if sys.platform == 'win32' else 0
 SETUP = ("cd /kaggle/working && sha256sum up/arch_bundle.tar.gz && mkdir -p arch && tar xzf up/arch_bundle.tar.gz -C arch && "
-         "chmod +x arch/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/* arch/_research/IT_Hackathon_2026_ARCH_20261213/bin/* && "
+         "chmod +x arch/_research/IT_Hackathon_2026_PS_WARM_20261210/bin/* && "
          "python -m pip install -q numpy==2.3.5 shapely==2.1.2 psutil==7.2.2 spyrrow==0.10.0 pytest >/dev/null 2>&1; "
          "python -c 'import spyrrow,numpy,shapely,psutil;print(\"deps_ok\")'; nproc")
 
@@ -38,6 +38,7 @@ LOCK = threading.RLock()
 CAP_LOCKS = {a: threading.Lock() for a, _ in WORKERS}
 BUNDLE_LOCK = threading.Lock()
 STATE = {}
+HALT = threading.Event()
 
 
 def log(msg):
@@ -51,11 +52,45 @@ def save():
     with LOCK:
         tmp = ORCH/'state.json.tmp'
         tmp.write_text(json.dumps(STATE, indent=1), encoding='utf8')
-        tmp.replace(ORCH/'state.json')
+        for attempt in range(8):
+            try:
+                tmp.replace(ORCH/'state.json')
+                break
+            except PermissionError:
+                if attempt == 7:
+                    raise
+                time.sleep(.05*(attempt+1))
 
 
-def remote(account, slot, action, *args, timeout=300):
-    cmd = [PY, '-X', 'utf8', str(PUB/'arch_remote.py'), '--account', account, '--slot', slot, action, *map(str, args)]
+def verify_frozen(base, frozen):
+    base = Path(base).resolve()
+    for name, expected in frozen.items():
+        path = (base/name).resolve()
+        if not path.is_relative_to(base) or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError(f'Frozen source drift: {name}')
+
+
+def verify_block(folder, row):
+    folder = Path(folder)
+    manifest = folder/'block_manifest.json'
+    if hashlib.sha256(manifest.read_bytes()).hexdigest() != row['block_manifest_sha256']:
+        raise ValueError('Block manifest drift')
+    entries = json.loads(manifest.read_text(encoding='utf8'))
+    verify_frozen(folder, {name: info['sha256'] for name, info in entries.items()})
+    for name, info in entries.items():
+        if (folder/name).stat().st_size != info['bytes']:
+            raise ValueError(f'Block size drift: {name}')
+    if sorted(r['method'] for r in row['rows']) != sorted(row['profiles']):
+        raise ValueError('Incomplete profile block')
+    if any(r['budget_seconds'] != 120 or len(r['cpus']) != 3 for r in row['rows']):
+        raise ValueError('Budget or CPU drift')
+
+
+def remote(account, slot, action, *args, timeout=300, expected_session=None):
+    cmd = [PY, '-X', 'utf8', str(PUB/'arch_remote.py'), '--account', account, '--slot', slot]
+    if expected_session:
+        cmd += ['--expected-session', expected_session]
+    cmd += [action, *map(str, args)]
     try:
         p = subprocess.run(cmd, cwd=PUB, capture_output=True, text=True, encoding='utf8', errors='replace',
                            timeout=timeout, creationflags=NO_WINDOW)
@@ -131,17 +166,12 @@ def requeue(chunk_id, reason):
 
 
 def fresh_bundle():
-    """Rebuild the bundle if any staged source is newer than it; return its sha256. Call with BUNDLE_LOCK held."""
-    built = BUNDLE.stat().st_mtime if BUNDLE.exists() else 0
-    srcs = [q for q in STAGE.rglob('*') if q.is_file() and (q.suffix in ('.py', '.sh', '.patch') or q.parent.name == 'bin')
-            and not any(x in q.parts for x in ('bundle', 'collected', 'artifacts', '__pycache__', 'analysis', 'orch'))]
-    if any(q.stat().st_mtime > built for q in srcs):
-        p = subprocess.run([sys.executable, '-I', 'stage_bundle.py'], cwd=STAGE, capture_output=True, text=True, timeout=300,
-                           creationflags=NO_WINDOW)
-        if p.returncode != 0:
-            raise RuntimeError('stage_bundle failed: '+(p.stdout+p.stderr)[-300:])
-        log('bundle rebuilt: '+p.stdout.strip()[-200:])
+    """Verify the declared immutable archive. Never rebuild during a run."""
+    frozen = json.loads((STAGE/'SOURCE_FREEZE.json').read_text())
+    verify_frozen(STAGE.parents[1], frozen)
     sha = hashlib.sha256(BUNDLE.read_bytes()).hexdigest()
+    if sha != json.loads((STAGE/'BUNDLE_PIN.json').read_text())['sha256']:
+        raise ValueError('Archive drift')
     with LOCK:
         STATE['bundle_sha256'] = sha
     return sha
@@ -181,7 +211,8 @@ class Worker:
             save()
 
     def call(self, action, *args, timeout=300):
-        ok, doc = remote(self.account, self.slot, action, *args, timeout=timeout)
+        ok, doc = remote(self.account, self.slot, action, *args, timeout=timeout,
+                         expected_session=self.w.get('session_id'))
         if not ok and is_dead(doc):
             self.mark_down(f'{action}: {str(doc.get("message", doc))[:160]}')
         return ok, doc
@@ -233,7 +264,7 @@ class Worker:
         reused = bool(res.get('reused_existing'))
         launched = time.time()-float(res.get('uptime_sec') or 0) if reused else time.time()
         log(f'{self.name} up reused={reused} uptime={res.get("uptime_sec")} session={str(res.get("session_id"))[:8]}')
-        self.set(launched_at=launched, session_id=res.get('session_id'))
+        self.set(launched_at=launched, session_id=res.get('session_id'), kernel_session_id=res.get('kernel_session_id'))
         if reused:
             ok, jobs = self.call('jobs', timeout=120)
             if not ok:
@@ -285,9 +316,9 @@ class Worker:
             self.setup()
             return
         n = min(MAX_CHUNK, int((LIFE-self.age()-120)/JOB_SECONDS))
-        if n < 2:
+        if n < 1:
             log(f'{self.name} age {self.age()/60:.1f} min: no room for a chunk; retired until it dies')
-            self.set(state='retired', last_probe=time.time())
+            self.shutdown_idle()
             return
         with LOCK:
             pick = [j for j in STATE['order'] if STATE['jobs'][j]['status'] == 'pending'][:n]
@@ -315,7 +346,7 @@ class Worker:
     def collect(self):
         cid = self.w['chunk']
         tmp = f'/tmp/orchcol/{cid}'
-        cmd = (f'rm -rf {tmp} && mkdir -p {tmp} && cd {REMOTE} && tar czf {tmp}/q.tgz --exclude=work qout/{cid} qlog_{cid}.log 2>/dev/null; '
+        cmd = (f'mkdir -p {tmp} && cd {REMOTE} && tar czf {tmp}/q.tgz qout/{cid} qlog_{cid}.log 2>/dev/null; '
                f'ls qout/{cid} | wc -l; test -f qout/{cid}/DONE && echo CHUNK_DONE || true')
         ok, doc = self.call('exec', cmd, 120, timeout=200)
         if not ok:
@@ -357,6 +388,7 @@ class Worker:
             with (ORCH/'rows.jsonl').open('a', encoding='utf8') as f:
                 for rowfile in sorted(folder.glob('*/row.json')):
                     row = json.loads(rowfile.read_text(encoding='utf8'))
+                    verify_block(rowfile.parent, row)
                     jid = row['job_id']
                     if jid in STATE['jobs']:
                         STATE['jobs'][jid].update(status='done', worker=self.name, chunk=cid)
@@ -370,16 +402,27 @@ class Worker:
             save()
         return new
 
+    def shutdown_idle(self):
+        if not self.w.get('session_id') or not self.w.get('kernel_session_id'):
+            self.set(state='retired', last_probe=time.time())
+            return
+        ok, jobs = self.call('jobs', timeout=60)
+        if not ok or any(j.get('status') == 'running' for j in jobs['result'].get('jobs', [])):
+            return
+        ok, _ = self.call('down', self.w['session_id'], str(self.w['kernel_session_id']), timeout=120)
+        if ok:
+            self.set(state='down', session_id=None, kernel_session_id=None, next_try=time.time()+30)
+
     def run(self):
-        while not (ORCH/'STOP').exists():
+        while not HALT.is_set() and not (ORCH/'STOP').exists():
             try:
                 self.step()
             except Exception:
                 log(f'{self.name} step error: {traceback.format_exc()[-400:]}')
             if self.w['state'] in ('down', 'idle', 'setup'):
-                time.sleep(5 if self.w['state'] == 'idle' else 15)
+                HALT.wait(5 if self.w['state'] == 'idle' else 15)
             else:
-                time.sleep(LOOP)
+                HALT.wait(LOOP)
 
 
 def write_status():
@@ -407,8 +450,11 @@ def main():
     save()
     log(f'orchestrator start pid={__import__("os").getpid()} jobs={len(STATE["jobs"])} bundle={STATE["bundle_sha256"][:12]}')
     threads = []
+    workers = []
     for a, s in WORKERS:
-        t = threading.Thread(target=Worker(a, s).run, daemon=True)
+        worker = Worker(a, s)
+        workers.append(worker)
+        t = threading.Thread(target=worker.run, daemon=True)
         t.start()
         threads.append(t)
         time.sleep(2)
@@ -422,6 +468,12 @@ def main():
         except Exception:
             log(f'main loop error: {traceback.format_exc()[-400:]}')
         time.sleep(LOOP)
+    HALT.set()
+    for thread in threads:
+        thread.join(timeout=5)
+    for worker in workers:
+        if worker.w['state'] == 'idle':
+            worker.shutdown_idle()
     write_status()
     log('orchestrator stop')
 

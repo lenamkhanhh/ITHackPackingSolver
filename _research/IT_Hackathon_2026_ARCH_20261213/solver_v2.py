@@ -16,8 +16,12 @@ WARM=ROOT.parent/'IT_Hackathon_2026_PS_WARM_20261210'
 if os.name!='nt':
     os.environ.setdefault('PS_NATIVE_EXE',str(WARM/'bin/rebuilt_irregular'))
     os.environ.setdefault('PS_WARM_EXE',str(WARM/'bin/warm_runner'))
-sys.path.insert(0,str(SPARROW))
-import final_solver as legacy
+_import_path = list(sys.path)
+try:
+    sys.path.insert(0,str(SPARROW))
+    import final_solver as legacy
+finally:
+    sys.path[:] = _import_path
 warm=legacy.warm
 import safety
 
