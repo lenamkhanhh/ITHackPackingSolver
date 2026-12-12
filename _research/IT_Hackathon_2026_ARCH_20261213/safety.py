@@ -74,7 +74,7 @@ def micro_jitter(data,output,seed=42,deadline=None):
     fractions=(2*(ranks+.5)/len(indices)-1) if len(indices)>1 else np.array([1.])
     for amplitude in (1e-6,5e-7,1e-7):
         if deadline is not None and time.perf_counter()>=deadline:break
-        candidate=copy.deepcopy(output);fits=True
+        candidate=copy.deepcopy(output);fits=True;changed=0
         for rank,index in enumerate(indices):
             points=np.asarray(output['placements'][index]['vertices'],dtype=float)
             center=np.asarray(Polygon(points).centroid.coords[0]);angle=float(amplitude*fractions[rank])
@@ -84,10 +84,11 @@ def micro_jitter(data,output,seed=42,deadline=None):
             if high[0]-low[0]>data['L'] or high[1]-low[1]>data['W']:fits=False;break
             shift=np.maximum(-low,0.)
             shift=np.minimum(shift,np.array([data['L'],data['W']])-high)
+            if angle!=0. or np.any(shift!=0.):changed+=1
             candidate['placements'][index]['vertices']=(transformed+shift).tolist()
         if not fits:continue
         audit=margin_audit(data,candidate)
         if audit['checker_valid'] and audit['margin_ok']:
             assert check(data,candidate)['n']==verdict['n']
-            return candidate,{'applied':True,'changed_polygons':len(indices),'max_abs_angle_rad':float(np.max(np.abs(amplitude*fractions))),'margin':audit}
+            return candidate,{'applied':True,'changed_polygons':changed,'max_abs_angle_rad':float(np.max(np.abs(amplitude*fractions))),'margin':audit}
     return copy.deepcopy(output),{'applied':False,'reason':'No bounded rigid perturbation passed the unchanged checker and margin gate','changed_polygons':0}
