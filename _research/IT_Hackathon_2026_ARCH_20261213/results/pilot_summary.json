@@ -1,0 +1,63 @@
+{
+  "phase": "pilot",
+  "blocks": 8,
+  "runs": 16,
+  "summary": {
+    "reference105": {
+      "runs": 8,
+      "sum_WA": 15926858.290649999,
+      "sum_kits": 162,
+      "execution_failures": 0,
+      "rejected": 0,
+      "max_wall_seconds": 91.48070062100004,
+      "margin_failures": 6,
+      "missing_margin": 0,
+      "minimum_gap_lower_bound_mm": 1.0000135764005336
+    },
+    "gap101": {
+      "runs": 8,
+      "sum_WA": 15926858.290649999,
+      "sum_kits": 162,
+      "execution_failures": 0,
+      "rejected": 0,
+      "max_wall_seconds": 92.59203176700004,
+      "margin_failures": 0,
+      "missing_margin": 0,
+      "minimum_gap_lower_bound_mm": 1.0099982009116923
+    }
+  },
+  "comparisons_to_reference105": {
+    "gap101": {
+      "relative_sum_WA_change": 0.0,
+      "case_cluster_bootstrap_95CI": [
+        0.0,
+        0.0
+      ],
+      "case_WTL": [
+        0,
+        4,
+        0
+      ]
+    }
+  },
+  "repeat_noise": {
+    "reference105": {
+      "cases_with_different_repeat_kits": 0,
+      "max_repeat_WA_range": 0.0
+    },
+    "gap101": {
+      "cases_with_different_repeat_kits": 0,
+      "max_repeat_WA_range": 0.0
+    }
+  },
+  "internal_gap_gate_passing": [],
+  "preferred_internal_candidate": null,
+  "website_gate": "PENDING_SEPARATE_DIAGNOSTIC",
+  "default_promoted": false,
+  "analysis_source_sha256": "a04eb5f22b2dce0b76c0fdad445e2c2c3c1925ddc46edf9021866b7eb3e1fad4",
+  "bootstrap": {
+    "seed": 20261213,
+    "resamples": 10000,
+    "unit": "case; average repeats within case"
+  }
+}

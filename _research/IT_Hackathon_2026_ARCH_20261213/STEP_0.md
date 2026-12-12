@@ -29,7 +29,32 @@ Sửa: preload đúng controller dưới đường dẫn gốc trước khi ph�
 
 ## Trạng thái
 
-R2 đang chạy pilot trên acc2/slot1 và acc3/slot1–2; không dùng acc4. Main 180 lượt chưa bắt đầu. Chưa có số liệu đủ để kết luận mất/tăng WA hoặc chọn khe. Chỉ đi tiếp sau báo cáo đủ dữ liệu và cổng G.
+**Pilot R2 đã hoàn tất và thu đủ 8 block / 16 lượt, kiểm manifest cả trước và sau chuyển máy.** Main 180 lượt đang được triển khai, chưa đủ số để chọn khe. Không dùng acc4. Chỉ đi tiếp B/C/D/E sau báo cáo đủ dữ liệu và cổng G.
+
+Máy pilot: Kaggle CPU, 4 CPU logic Xeon @ 2,20 GHz, pin 3 CPU `[0,1,2]`; Python 3.13.18, NumPy 2.3.5, Shapely 2.1.2, psutil 7.2.2. Ba VM: acc2/slot1, acc3/slot1–2. Bốn case `set_000376`, `set_000181`, `set_000046`, `set_000563`, mỗi case lặp seed 42 hai lần; mỗi cặp phương án cùng VM.
+
+| Pilot, 8 lượt mỗi bản | reference105 | gap101 + jitter |
+|---|---:|---:|
+| Tổng bộ | 162 | 162 |
+| Tổng WA (mm²) | 15.926.858,29065 | 15.926.858,29065 |
+| WA thay đổi | — | 0,00% |
+| Lỗi execution / checker nội bộ | 0 / 0 | 0 / 0 |
+| Wall lớn nhất (s) | 91,481 | 92,592 |
+| Bound khoảng hở nhỏ nhất (mm) | 1,0000135764 | 1,0099982009 |
+
+Không có chênh số bộ/WA giữa hai lần lặp trên bốn case. 6/8 nghiệm tham chiếu không đạt **ngưỡng tăng cường 1,0001 mm**; điều này không phải lỗi checker gốc, vốn yêu cầu 1 mm. Ứng viên 8/8 đạt ngưỡng tăng cường.
+
+Đối chiếu worker website, 24 phép kiểm trên đúng byte nghiệm đã đo:
+
+| Nghiệm | Valid | Bị báo GAP_VIOLATION |
+|---|---:|---:|
+| reference105, cuối | 0/8 | 8/8 |
+| gap101, trước jitter | 2/8 | 6/8 |
+| gap101, sau jitter | 8/8 | 0/8 |
+
+Các nghiệm website chấp nhận đều giữ đúng số bộ nội bộ, không có lỗi thực thi diagnostic. Đây là bằng chứng bất đồng giữa hai checker trên pilot và tác dụng của perturbation; **không phải kết quả chấm chính thức** hay bảo đảm trên tập ẩn. Pilot bốn case quá nhỏ để thay cho main 36 case. CI bootstrap quan sát bằng 0 vì toàn bộ cặp hòa, không có nghĩa sai số tổng quát bằng 0.
+
+Số liệu máy đọc: `results/pilot_summary.json`, `results/pilot_site.jsonl`, `results/pilot_site_summary.json`. Snapshot timed R2: archive SHA-256 `fcd7c273ef47817bb4e98148a1455684a36fc319ed1b7e5ec26c7c6e566f3580`; giữ nguyên cho main. Archive 8 block bằng chứng đã chuyển Kaggle và kiểm SHA `00931fb0d9553486d6bfbb7f27447aa9fd5deb3b462eb6d0ef7aa5498e8a241c`.
 
 ## Lệnh kiểm tra chính
 

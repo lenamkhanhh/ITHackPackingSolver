@@ -11,13 +11,25 @@ import bench
 from orchestrate import verify_block
 
 def load_blocks(root, phase):
-    expected={job['job_id'] for job in bench.jobs(phase)}
+    specs={job['job_id']:job for job in bench.jobs(phase)}
+    expected=set(specs)
     found={}
     for path in Path(root).rglob('row.json'):
         doc=json.loads(path.read_text())
         if doc.get('job_id') not in expected or 'rows' not in doc:
             continue
         verify_block(path.parent,doc)
+        spec=specs[doc['job_id']]
+        if any(doc[key]!=spec[key] for key in ('case_id','phase','seed','repeat','profiles')):
+            raise ValueError('Declared schedule drift: '+doc['job_id'])
+        manifest=json.loads((path.parent/'block_manifest.json').read_text())
+        actual={p.relative_to(path.parent).as_posix() for p in path.parent.rglob('*') if p.is_file()}
+        if actual != set(manifest)|{'block_manifest.json','row.json'}:
+            raise ValueError('Unmanifested block artifacts: '+doc['job_id'])
+        for row in doc['rows']:
+            child=path.parent/row['method']/'row.json'
+            if not child.exists() or json.loads(child.read_text()) != row:
+                raise ValueError('Parent/child scored-row disagreement: '+doc['job_id'])
         if doc['job_id'] in found:
             old=found[doc['job_id']][1]
             if old['block_manifest_sha256'] != doc['block_manifest_sha256']:
@@ -83,7 +95,9 @@ def analyze(root, phase):
     return dict(phase=phase,blocks=len(blocks),runs=sum(len(r) for r in by_method.values()),
         summary=summary,comparisons_to_reference105=comparisons,repeat_noise=noise,
         internal_gap_gate_passing=passing,preferred_internal_candidate=passing[0] if passing else None,
-        website_gate='PENDING_SEPARATE_DIAGNOSTIC',default_promoted=False)
+        website_gate='PENDING_SEPARATE_DIAGNOSTIC',default_promoted=False,
+        analysis_source_sha256=bench.sha(Path(__file__)),
+        bootstrap=dict(seed=20261213,resamples=10000,unit='case; average repeats within case'))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()

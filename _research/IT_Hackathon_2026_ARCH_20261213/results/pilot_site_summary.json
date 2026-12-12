@@ -1,0 +1,25 @@
+{
+  "rows": 24,
+  "groups": {
+    "reference105_final": {
+      "total": 8,
+      "valid": 0,
+      "invalid": 8,
+      "errors": 0
+    },
+    "gap101_final": {
+      "total": 8,
+      "valid": 8,
+      "invalid": 0,
+      "errors": 0
+    },
+    "gap101_pre_jitter": {
+      "total": 8,
+      "valid": 2,
+      "invalid": 6,
+      "errors": 0
+    }
+  },
+  "worker_sha256": "707eb94db130da8a1c61be21bbfdb58a635995837cc1f74e9ec36fbf0e9707a2",
+  "diagnostic_only": true
+}

@@ -1,0 +1,936 @@
+{
+  "status": "MAIN_RUNNING",
+  "phase": "G_ONLY",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "local_validation": {
+    "type": "mock, IO and fresh-process imports only; no local native solver",
+    "tests": 18,
+    "result": "PASS"
+  },
+  "website_js_permission": "Explicit user consent received in chat",
+  "allocation_attempts": [
+    {
+      "account": "acc3",
+      "slot": "1",
+      "transport": "direct",
+      "wait_seconds": 90,
+      "result": "TIMEOUT; runtime launcher attempts cancellation when a numeric session ID is available; no benchmark started"
+    },
+    {
+      "account": "acc1",
+      "slot": "1",
+      "transport": "direct",
+      "wait_seconds": 90,
+      "result": "TIMEOUT; no benchmark started"
+    },
+    {
+      "account": "acc2",
+      "slot": "1",
+      "transport": "direct",
+      "wait_seconds": 300,
+      "result": "CONNECTED",
+      "session_id": "4cb1c3d89165a8ba67b7deaf",
+      "kernel_session_id": 381847512,
+      "gpu": false
+    }
+  ],
+  "workers": [
+    {
+      "name": "acc2_1",
+      "account": "acc2",
+      "slot": "1",
+      "session_id": null,
+      "kernel_session_id": null,
+      "purpose": "G-only paired main",
+      "state": "down"
+    },
+    {
+      "name": "acc3_1",
+      "account": "acc3",
+      "slot": "1",
+      "session_id": "bbcf1c0d8a92f46df9aa4e1d",
+      "kernel_session_id": 381860133,
+      "purpose": "G-only paired main",
+      "state": "idle"
+    },
+    {
+      "name": "acc3_2",
+      "account": "acc3",
+      "slot": "2",
+      "session_id": "ccc87a99bd80df510a258003",
+      "kernel_session_id": 381852361,
+      "purpose": "G-only paired main",
+      "state": "busy"
+    },
+    {
+      "name": "acc1_1",
+      "account": "acc1",
+      "slot": "1",
+      "session_id": "1144a0788d6293e283984aa3",
+      "kernel_session_id": 381860089,
+      "purpose": "G-only paired main",
+      "state": "busy"
+    },
+    {
+      "name": "acc1_2",
+      "account": "acc1",
+      "slot": "2",
+      "session_id": "986616c5de3e836884995796",
+      "kernel_session_id": 381860094,
+      "purpose": "G-only paired main",
+      "state": "busy"
+    },
+    {
+      "name": "acc2_2",
+      "account": "acc2",
+      "slot": "2",
+      "session_id": "cc6051de6d21e7809b66d451",
+      "kernel_session_id": 381860132,
+      "purpose": "G-only paired main",
+      "state": "busy"
+    }
+  ],
+  "excluded_accounts": [
+    "acc4"
+  ],
+  "default_promoted": false,
+  "dataset_build_started": false,
+  "source_bundle_sha256": "fcd7c273ef47817bb4e98148a1455684a36fc319ed1b7e5ec26c7c6e566f3580",
+  "cloud_validation": {
+    "tests": 18,
+    "workers": 3,
+    "result": "PASS"
+  },
+  "website_smoke": {
+    "worker_pin_verified": true,
+    "pre_valid": true,
+    "post_valid": true,
+    "n": 18,
+    "official_jury_confirmed": false
+  },
+  "main_started": true,
+  "pilot": {
+    "status": "COLLECTED_HASH_VERIFIED",
+    "runs": 16,
+    "internal_valid": 16,
+    "sum_kits_per_profile": 162,
+    "relative_WA_change": 0.0,
+    "website_reference_invalid": 8,
+    "website_gap_pre_invalid": 6,
+    "website_gap_post_invalid": 0
+  },
+  "jobs": [
+    {
+      "spec": {
+        "job_id": "r2_pilot_set_000376_s42_r0",
+        "phase": "pilot",
+        "case_id": "set_000376",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference105",
+          "gap101"
+        ]
+      },
+      "status": "done",
+      "worker": "acc2_1",
+      "chunk": "r2_initial"
+    },
+    {
+      "spec": {
+        "job_id": "r2_pilot_set_000376_s42_r1",
+        "phase": "pilot",
+        "case_id": "set_000376",
+        "seed": 42,
+        "repeat": 1,
+        "profiles": [
+          "gap101",
+          "reference105"
+        ]
+      },
+      "status": "done",
+      "worker": "acc2_1",
+      "chunk": "r2_initial"
+    },
+    {
+      "spec": {
+        "job_id": "r2_pilot_set_000181_s42_r0",
+        "phase": "pilot",
+        "case_id": "set_000181",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap101",
+          "reference105"
+        ]
+      },
+      "status": "done",
+      "worker": "acc3_1",
+      "chunk": "r2_initial"
+    },
+    {
+      "spec": {
+        "job_id": "r2_pilot_set_000181_s42_r1",
+        "phase": "pilot",
+        "case_id": "set_000181",
+        "seed": 42,
+        "repeat": 1,
+        "profiles": [
+          "reference105",
+          "gap101"
+        ]
+      },
+      "status": "done",
+      "worker": "acc3_1",
+      "chunk": "r2_initial"
+    },
+    {
+      "spec": {
+        "job_id": "r2_pilot_set_000046_s42_r0",
+        "phase": "pilot",
+        "case_id": "set_000046",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference105",
+          "gap101"
+        ]
+      },
+      "status": "done",
+      "worker": "acc3_2",
+      "chunk": "r2_initial"
+    },
+    {
+      "spec": {
+        "job_id": "r2_pilot_set_000046_s42_r1",
+        "phase": "pilot",
+        "case_id": "set_000046",
+        "seed": 42,
+        "repeat": 1,
+        "profiles": [
+          "gap101",
+          "reference105"
+        ]
+      },
+      "status": "done",
+      "worker": "acc3_2",
+      "chunk": "r2_initial"
+    },
+    {
+      "spec": {
+        "job_id": "r2_pilot_set_000563_s42_r0",
+        "phase": "pilot",
+        "case_id": "set_000563",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap101",
+          "reference105"
+        ]
+      },
+      "status": "done",
+      "worker": "acc3_1",
+      "chunk": "acc3_1_1797093421"
+    },
+    {
+      "spec": {
+        "job_id": "r2_pilot_set_000563_s42_r1",
+        "phase": "pilot",
+        "case_id": "set_000563",
+        "seed": 42,
+        "repeat": 1,
+        "profiles": [
+          "reference105",
+          "gap101"
+        ]
+      },
+      "status": "done",
+      "worker": "acc3_1",
+      "chunk": "acc3_1_1797093421"
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000538_s42_r0",
+        "phase": "main",
+        "case_id": "set_000538",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102"
+        ]
+      },
+      "status": "assigned",
+      "worker": "acc3_2",
+      "chunk": "acc3_2_1797094029"
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000037_s42_r0",
+        "phase": "main",
+        "case_id": "set_000037",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120"
+        ]
+      },
+      "status": "assigned",
+      "worker": "acc1_1",
+      "chunk": "acc1_1_1797094085"
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000827_s42_r0",
+        "phase": "main",
+        "case_id": "set_000827",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105"
+        ]
+      },
+      "status": "assigned",
+      "worker": "acc1_1",
+      "chunk": "acc1_1_1797094085"
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000757_s42_r0",
+        "phase": "main",
+        "case_id": "set_000757",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005"
+        ]
+      },
+      "status": "assigned",
+      "worker": "acc1_2",
+      "chunk": "acc1_2_1797094104"
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000890_s42_r0",
+        "phase": "main",
+        "case_id": "set_000890",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101"
+        ]
+      },
+      "status": "assigned",
+      "worker": "acc1_2",
+      "chunk": "acc1_2_1797094104"
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000070_s42_r0",
+        "phase": "main",
+        "case_id": "set_000070",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102"
+        ]
+      },
+      "status": "assigned",
+      "worker": "acc2_2",
+      "chunk": "acc2_2_1797094118"
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000039_s42_r0",
+        "phase": "main",
+        "case_id": "set_000039",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120"
+        ]
+      },
+      "status": "assigned",
+      "worker": "acc2_2",
+      "chunk": "acc2_2_1797094118"
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000353_s42_r0",
+        "phase": "main",
+        "case_id": "set_000353",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105"
+        ]
+      },
+      "status": "assigned",
+      "worker": "acc3_1",
+      "chunk": "acc3_1_1797094138"
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000508_s42_r0",
+        "phase": "main",
+        "case_id": "set_000508",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005"
+        ]
+      },
+      "status": "assigned",
+      "worker": "acc3_1",
+      "chunk": "acc3_1_1797094138"
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000935_s42_r0",
+        "phase": "main",
+        "case_id": "set_000935",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000220_s42_r0",
+        "phase": "main",
+        "case_id": "set_000220",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000944_s42_r0",
+        "phase": "main",
+        "case_id": "set_000944",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000852_s42_r0",
+        "phase": "main",
+        "case_id": "set_000852",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000265_s42_r0",
+        "phase": "main",
+        "case_id": "set_000265",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000740_s42_r0",
+        "phase": "main",
+        "case_id": "set_000740",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000889_s42_r0",
+        "phase": "main",
+        "case_id": "set_000889",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000679_s42_r0",
+        "phase": "main",
+        "case_id": "set_000679",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000074_s42_r0",
+        "phase": "main",
+        "case_id": "set_000074",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000517_s42_r0",
+        "phase": "main",
+        "case_id": "set_000517",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000475_s42_r0",
+        "phase": "main",
+        "case_id": "set_000475",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000859_s42_r0",
+        "phase": "main",
+        "case_id": "set_000859",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000266_s42_r0",
+        "phase": "main",
+        "case_id": "set_000266",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000451_s42_r0",
+        "phase": "main",
+        "case_id": "set_000451",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000567_s42_r0",
+        "phase": "main",
+        "case_id": "set_000567",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000201_s42_r0",
+        "phase": "main",
+        "case_id": "set_000201",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000432_s42_r0",
+        "phase": "main",
+        "case_id": "set_000432",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000607_s42_r0",
+        "phase": "main",
+        "case_id": "set_000607",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000741_s42_r0",
+        "phase": "main",
+        "case_id": "set_000741",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000413_s42_r0",
+        "phase": "main",
+        "case_id": "set_000413",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000967_s42_r0",
+        "phase": "main",
+        "case_id": "set_000967",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000429_s42_r0",
+        "phase": "main",
+        "case_id": "set_000429",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000949_s42_r0",
+        "phase": "main",
+        "case_id": "set_000949",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000162_s42_r0",
+        "phase": "main",
+        "case_id": "set_000162",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap1005",
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000473_s42_r0",
+        "phase": "main",
+        "case_id": "set_000473",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap101",
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000790_s42_r0",
+        "phase": "main",
+        "case_id": "set_000790",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "gap102",
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    },
+    {
+      "spec": {
+        "job_id": "r2_main_set_000537_s42_r0",
+        "phase": "main",
+        "case_id": "set_000537",
+        "seed": 42,
+        "repeat": 0,
+        "profiles": [
+          "reference120",
+          "reference105",
+          "gap1005",
+          "gap101",
+          "gap102"
+        ]
+      },
+      "status": "pending",
+      "worker": null,
+      "chunk": null
+    }
+  ]
+}
