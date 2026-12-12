@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="0.168" timestamp="2026-12-12T23:18:48.560259+07:00" hostname="DESKTOP-AO2PAHJ"><testcase classname="tests.test_orchestration" name="test_state_save_survives_transient_windows_replace_error" time="0.022"><failure message="PermissionError: fixture Windows file scanner transient lock">tests\test_orchestration.py:16: in test_state_save_survives_transient_windows_replace_error
+    o.save()
+orchestrate.py:54: in save
+    tmp.replace(ORCH/'state.json')
+tests\test_orchestration.py:13: in replace
+    calls.append(True);raise PermissionError('fixture Windows file scanner transient lock')
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   PermissionError: fixture Windows file scanner transient lock</failure></testcase><testcase classname="tests.test_orchestration" name="test_source_freeze_rejects_drift_without_rebuilding" time="0.016"><failure message="AttributeError: module 'orchestrate' has no attribute 'verify_frozen'">tests\test_orchestration.py:22: in test_source_freeze_rejects_drift_without_rebuilding
+    o.verify_frozen(tmp_path,frozen)
+    ^^^^^^^^^^^^^^^
+E   AttributeError: module 'orchestrate' has no attribute 'verify_frozen'</failure></testcase><testcase classname="tests.test_orchestration" name="test_case_block_manifest_keeps_failure_rows_but_rejects_changed_bytes" time="0.023"><failure message="AttributeError: module 'orchestrate' has no attribute 'verify_block'">tests\test_orchestration.py:35: in test_case_block_manifest_keeps_failure_rows_but_rejects_changed_bytes
+    o.verify_block(tmp_path,row)
+    ^^^^^^^^^^^^^^
+E   AttributeError: module 'orchestrate' has no attribute 'verify_block'</failure></testcase></testsuite></testsuites>
