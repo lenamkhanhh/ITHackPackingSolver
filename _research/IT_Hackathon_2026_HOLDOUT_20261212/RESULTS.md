@@ -14,3 +14,17 @@ GitHub Actions [run 48976795688](https://github.com/lenamkhanhh/ITHackPackingSol
 | 4 (bộ lớn nhất) | 182 → 186 | −6,94% | 4/16/0 |
 
 Mức dùng vải trên dữ liệu chưa thấy (79,86%) bằng hoặc cao hơn trên 36 ca đã tune (79,34%), nên chưa thấy dấu hiệu overfit. Chưa có bản `current` cũ chạy cùng máy trên 100 input này.
+
+## Tinh chỉnh bản 0/180 (50 input holdout, 10/nhóm, cùng đợt chạy)
+
+[Run 48979071169](https://github.com/lenamkhanhh/ITHackPackingSolver/actions/runs/48979071169), `final_tuned.py`, 300/300 hợp lệ, lâu nhất 110,4 s. Mốc `control` là bản 0/180 hiện tại, chạy lại trong cùng đợt. So với lượt chạy trước trên cùng 50 input, `control` lệch 1 bộ ở 1 input: đó là mức nhiễu giữa hai lần chạy.
+
+| Biến thể | Tổng số bộ | Vải thừa so với control (CI 95%) | Thắng/hòa/thua |
+|---|---|---|---|
+| `one_angle` (chỉ 0°) | 919 → 872 | +18,72% [+14,60; +22,84] | 0/13/37 |
+| `d86` (bắt đầu ở mật độ 86%) | 919 → 912 | +1,96% [−0,72; +6,67] | 1/48/1 |
+| `cap12` (12 s rồi 24 s, tối đa 12 lần) | 919 → 917 | +0,99% [0,00; +2,64] | 0/48/2 |
+| `d78` (bắt đầu ở mật độ 78%) | 919 → 920 | −0,58% [−1,77; 0,00] | 1/49/0 |
+| **`cap40` (40 s rồi 80 s)** | 919 → **923** | **−1,60% [−3,37; −0,25]** | **4/46/0** |
+
+Kết luận: 2 góc (0/180) là điểm tối ưu, vì 8, 4 và 1 góc đều kém hơn. `cap40` là tín hiệu tốt đầu tiên nhưng nhỏ, chỉ hơn 4 bộ trên 50 input, nên cần xác nhận trên 50 input holdout còn lại trước khi đổi mặc định.
