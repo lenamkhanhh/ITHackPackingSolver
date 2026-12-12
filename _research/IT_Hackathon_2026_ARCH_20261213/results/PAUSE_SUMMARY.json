@@ -1,0 +1,24 @@
+{
+  "status": "PAUSED_BY_USER",
+  "sealed_cases": 29,
+  "sealed_timed_runs": 145,
+  "expected_cases": 36,
+  "expected_timed_runs": 180,
+  "rejected_in_sealed_runs": 0,
+  "remaining_case_ids": [
+    "set_000967",
+    "set_000429",
+    "set_000949",
+    "set_000162",
+    "set_000473",
+    "set_000790",
+    "set_000537"
+  ],
+  "unsealed_case_completed_individual_rows": 16,
+  "unsealed_individual_statuses": {
+    "OK": 16
+  },
+  "all_six_kaggle_session_cancellations_acknowledged": true,
+  "github_actions_dispatched": false,
+  "default_promoted": false
+}

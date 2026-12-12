@@ -1,4 +1,6 @@
-# Step 0 — an toàn khe, đang kiểm chứng
+# Step 0 — an toàn khe, tạm dừng khi chưa đủ cohort
+
+**Checkpoint 13/12: dừng theo yêu cầu để chuyển Actions.** Đã thu 29/36 case = 145/180 lượt đủ block, 0 lỗi nội bộ; sáu session Kaggle đã hủy. Xem `HANDOFF_PAUSED_20261213.md`. Phần dưới giữ báo cáo pilot; main chưa có kết luận cuối.
 
 Chưa qua cổng G; chưa triển khai B/C/D/E và chưa đổi solver mặc định.
 
@@ -33,7 +35,7 @@ Sửa riêng điều phối bằng `orchestrate_live.py`: khi trạng thái term
 
 ## Trạng thái
 
-**Pilot R2 đã hoàn tất và thu đủ 8 block / 16 lượt, kiểm manifest cả trước và sau chuyển máy.** Main 180 lượt đang được triển khai, chưa đủ số để chọn khe. Không dùng acc4. Chỉ đi tiếp B/C/D/E sau báo cáo đủ dữ liệu và cổng G.
+**Pilot R2 đã hoàn tất và thu đủ 8 block / 16 lượt, kiểm manifest cả trước và sau chuyển máy.** Main đã tạm dừng ở 145/180 lượt đủ block, chưa đủ số để chọn khe. Không dùng acc4. Chỉ đi tiếp B/C/D/E sau báo cáo đủ dữ liệu và cổng G.
 
 Máy pilot: Kaggle CPU, 4 CPU logic Xeon @ 2,20 GHz, pin 3 CPU `[0,1,2]`; Python 3.13.18, NumPy 2.3.5, Shapely 2.1.2, psutil 7.2.2. Ba VM: acc2/slot1, acc3/slot1–2. Bốn case `set_000376`, `set_000181`, `set_000046`, `set_000563`, mỗi case lặp seed 42 hai lần; mỗi cặp phương án cùng VM.
 

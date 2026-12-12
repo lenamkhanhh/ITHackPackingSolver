@@ -1,5 +1,5 @@
 {
-  "status": "MAIN_RUNNING",
+  "status": "MAIN_PAUSED_BY_USER",
   "phase": "G_ONLY",
   "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
   "local_validation": {
@@ -38,56 +38,62 @@
     {
       "name": "acc2_1",
       "account": "acc2",
+      "owner": "phattruongpo344",
       "slot": "1",
       "session_id": null,
       "kernel_session_id": null,
-      "purpose": "G-only paired main",
-      "state": "down"
+      "state": "down",
+      "chunk": null
     },
     {
       "name": "acc3_1",
       "account": "acc3",
+      "owner": "doduydong",
       "slot": "1",
-      "session_id": "bbcf1c0d8a92f46df9aa4e1d",
-      "kernel_session_id": 381860133,
-      "purpose": "G-only paired main",
-      "state": "idle"
+      "session_id": null,
+      "kernel_session_id": null,
+      "state": "down",
+      "chunk": null
     },
     {
       "name": "acc3_2",
       "account": "acc3",
+      "owner": "doduydong",
       "slot": "2",
-      "session_id": "ccc87a99bd80df510a258003",
-      "kernel_session_id": 381852361,
-      "purpose": "G-only paired main",
-      "state": "busy"
+      "session_id": null,
+      "kernel_session_id": null,
+      "state": "down",
+      "chunk": null
     },
     {
       "name": "acc1_1",
       "account": "acc1",
+      "owner": "khanhss",
       "slot": "1",
-      "session_id": "1144a0788d6293e283984aa3",
-      "kernel_session_id": 381860089,
-      "purpose": "G-only paired main",
-      "state": "busy"
+      "session_id": null,
+      "kernel_session_id": null,
+      "state": "down",
+      "chunk": null
     },
     {
       "name": "acc1_2",
       "account": "acc1",
+      "owner": "khanhss",
       "slot": "2",
-      "session_id": "986616c5de3e836884995796",
-      "kernel_session_id": 381860094,
-      "purpose": "G-only paired main",
-      "state": "busy"
+      "session_id": null,
+      "kernel_session_id": null,
+      "state": "down",
+      "chunk": null
     },
     {
       "name": "acc2_2",
       "account": "acc2",
+      "owner": "phattruongpo344",
       "slot": "2",
-      "session_id": "cc6051de6d21e7809b66d451",
-      "kernel_session_id": 381860132,
-      "purpose": "G-only paired main",
-      "state": "busy"
+      "session_id": null,
+      "kernel_session_id": null,
+      "state": "down",
+      "chunk": null
     }
   ],
   "excluded_accounts": [
@@ -133,6 +139,7 @@
         ]
       },
       "status": "done",
+      "attempts": 0,
       "worker": "acc2_1",
       "chunk": "r2_initial"
     },
@@ -149,6 +156,7 @@
         ]
       },
       "status": "done",
+      "attempts": 0,
       "worker": "acc2_1",
       "chunk": "r2_initial"
     },
@@ -165,6 +173,7 @@
         ]
       },
       "status": "done",
+      "attempts": 0,
       "worker": "acc3_1",
       "chunk": "r2_initial"
     },
@@ -181,6 +190,7 @@
         ]
       },
       "status": "done",
+      "attempts": 0,
       "worker": "acc3_1",
       "chunk": "r2_initial"
     },
@@ -197,6 +207,7 @@
         ]
       },
       "status": "done",
+      "attempts": 0,
       "worker": "acc3_2",
       "chunk": "r2_initial"
     },
@@ -213,6 +224,7 @@
         ]
       },
       "status": "done",
+      "attempts": 0,
       "worker": "acc3_2",
       "chunk": "r2_initial"
     },
@@ -229,6 +241,7 @@
         ]
       },
       "status": "done",
+      "attempts": 0,
       "worker": "acc3_1",
       "chunk": "acc3_1_1797093421"
     },
@@ -245,6 +258,7 @@
         ]
       },
       "status": "done",
+      "attempts": 0,
       "worker": "acc3_1",
       "chunk": "acc3_1_1797093421"
     },
@@ -263,7 +277,8 @@
           "gap102"
         ]
       },
-      "status": "assigned",
+      "status": "done",
+      "attempts": 0,
       "worker": "acc3_2",
       "chunk": "acc3_2_1797094029"
     },
@@ -282,7 +297,8 @@
           "reference120"
         ]
       },
-      "status": "assigned",
+      "status": "done",
+      "attempts": 0,
       "worker": "acc1_1",
       "chunk": "acc1_1_1797094085"
     },
@@ -301,7 +317,8 @@
           "reference105"
         ]
       },
-      "status": "assigned",
+      "status": "done",
+      "attempts": 0,
       "worker": "acc1_1",
       "chunk": "acc1_1_1797094085"
     },
@@ -320,7 +337,8 @@
           "gap1005"
         ]
       },
-      "status": "assigned",
+      "status": "done",
+      "attempts": 0,
       "worker": "acc1_2",
       "chunk": "acc1_2_1797094104"
     },
@@ -339,9 +357,10 @@
           "gap101"
         ]
       },
-      "status": "assigned",
+      "status": "done",
+      "attempts": 1,
       "worker": "acc1_2",
-      "chunk": "acc1_2_1797094104"
+      "chunk": "acc1_2_1797095077"
     },
     {
       "spec": {
@@ -358,7 +377,8 @@
           "gap102"
         ]
       },
-      "status": "assigned",
+      "status": "done",
+      "attempts": 0,
       "worker": "acc2_2",
       "chunk": "acc2_2_1797094118"
     },
@@ -377,7 +397,8 @@
           "reference120"
         ]
       },
-      "status": "assigned",
+      "status": "done",
+      "attempts": 0,
       "worker": "acc2_2",
       "chunk": "acc2_2_1797094118"
     },
@@ -396,7 +417,8 @@
           "reference105"
         ]
       },
-      "status": "assigned",
+      "status": "done",
+      "attempts": 0,
       "worker": "acc3_1",
       "chunk": "acc3_1_1797094138"
     },
@@ -415,7 +437,8 @@
           "gap1005"
         ]
       },
-      "status": "assigned",
+      "status": "done",
+      "attempts": 0,
       "worker": "acc3_1",
       "chunk": "acc3_1_1797094138"
     },
@@ -434,9 +457,10 @@
           "gap101"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc2_1",
+      "chunk": "acc2_1_1797094665"
     },
     {
       "spec": {
@@ -453,9 +477,10 @@
           "gap102"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc2_1",
+      "chunk": "acc2_1_1797094665"
     },
     {
       "spec": {
@@ -472,9 +497,10 @@
           "reference120"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc3_2",
+      "chunk": "acc3_2_1797094764"
     },
     {
       "spec": {
@@ -491,9 +517,10 @@
           "reference105"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 1,
+      "worker": "acc3_2",
+      "chunk": "acc3_2_1797094764"
     },
     {
       "spec": {
@@ -510,9 +537,10 @@
           "gap1005"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc1_1",
+      "chunk": "acc1_1_1797095082"
     },
     {
       "spec": {
@@ -529,9 +557,10 @@
           "gap101"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc3_1",
+      "chunk": "acc3_1_1797095133"
     },
     {
       "spec": {
@@ -548,9 +577,10 @@
           "gap102"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc2_2",
+      "chunk": "acc2_2_1797095133"
     },
     {
       "spec": {
@@ -567,9 +597,10 @@
           "reference120"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc2_1",
+      "chunk": "acc2_1_1797095719"
     },
     {
       "spec": {
@@ -586,9 +617,10 @@
           "reference105"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc3_2",
+      "chunk": "acc3_2_1797096061"
     },
     {
       "spec": {
@@ -605,9 +637,10 @@
           "gap1005"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc1_1",
+      "chunk": "acc1_1_1797096068"
     },
     {
       "spec": {
@@ -624,9 +657,10 @@
           "gap101"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc1_1",
+      "chunk": "acc1_1_1797096068"
     },
     {
       "spec": {
@@ -643,9 +677,10 @@
           "gap102"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc1_2",
+      "chunk": "acc1_2_1797096071"
     },
     {
       "spec": {
@@ -662,9 +697,10 @@
           "reference120"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc1_2",
+      "chunk": "acc1_2_1797096071"
     },
     {
       "spec": {
@@ -681,9 +717,10 @@
           "reference105"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc3_1",
+      "chunk": "acc3_1_1797096075"
     },
     {
       "spec": {
@@ -700,9 +737,10 @@
           "gap1005"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc3_1",
+      "chunk": "acc3_1_1797096075"
     },
     {
       "spec": {
@@ -719,9 +757,10 @@
           "gap101"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc2_2",
+      "chunk": "acc2_2_1797096222"
     },
     {
       "spec": {
@@ -738,9 +777,10 @@
           "gap102"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc2_2",
+      "chunk": "acc2_2_1797096222"
     },
     {
       "spec": {
@@ -757,9 +797,10 @@
           "reference120"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc2_1",
+      "chunk": "acc2_1_1797096558"
     },
     {
       "spec": {
@@ -776,9 +817,10 @@
           "reference105"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc2_1",
+      "chunk": "acc2_1_1797096558"
     },
     {
       "spec": {
@@ -795,9 +837,10 @@
           "gap1005"
         ]
       },
-      "status": "pending",
-      "worker": null,
-      "chunk": null
+      "status": "done",
+      "attempts": 0,
+      "worker": "acc3_2",
+      "chunk": "acc3_2_1797096783"
     },
     {
       "spec": {
@@ -815,6 +858,7 @@
         ]
       },
       "status": "pending",
+      "attempts": 0,
       "worker": null,
       "chunk": null
     },
@@ -834,6 +878,7 @@
         ]
       },
       "status": "pending",
+      "attempts": 0,
       "worker": null,
       "chunk": null
     },
@@ -853,6 +898,7 @@
         ]
       },
       "status": "pending",
+      "attempts": 0,
       "worker": null,
       "chunk": null
     },
@@ -872,6 +918,7 @@
         ]
       },
       "status": "pending",
+      "attempts": 0,
       "worker": null,
       "chunk": null
     },
@@ -891,6 +938,7 @@
         ]
       },
       "status": "pending",
+      "attempts": 0,
       "worker": null,
       "chunk": null
     },
@@ -910,6 +958,7 @@
         ]
       },
       "status": "pending",
+      "attempts": 0,
       "worker": null,
       "chunk": null
     },
@@ -929,8 +978,180 @@
         ]
       },
       "status": "pending",
+      "attempts": 0,
       "worker": null,
       "chunk": null
     }
-  ]
+  ],
+  "session_history": [
+    {
+      "name": "acc2_1",
+      "account": "acc2",
+      "owner": "phattruongpo344",
+      "slot": "1",
+      "session_id": "bc825350f7df7d19c9ffc1bb",
+      "kernel_session_id": 381864453,
+      "state": "busy",
+      "chunk": "acc2_1_1797094665",
+      "first_recorded_utc": "2026-12-12T16:59:24.293237+00:00"
+    },
+    {
+      "name": "acc3_1",
+      "account": "acc3",
+      "owner": "doduydong",
+      "slot": "1",
+      "session_id": "bbcf1c0d8a92f46df9aa4e1d",
+      "kernel_session_id": 381860133,
+      "state": "busy",
+      "chunk": "acc3_1_1797094138",
+      "first_recorded_utc": "2026-12-12T16:59:24.293237+00:00"
+    },
+    {
+      "name": "acc3_2",
+      "account": "acc3",
+      "owner": "doduydong",
+      "slot": "2",
+      "session_id": "cc54d3a87d6af086f82d26a7",
+      "kernel_session_id": 381865405,
+      "state": "idle",
+      "chunk": null,
+      "first_recorded_utc": "2026-12-12T16:59:24.293237+00:00"
+    },
+    {
+      "name": "acc1_1",
+      "account": "acc1",
+      "owner": "khanhss",
+      "slot": "1",
+      "session_id": "1144a0788d6293e283984aa3",
+      "kernel_session_id": 381860089,
+      "state": "busy",
+      "chunk": "acc1_1_1797094085",
+      "first_recorded_utc": "2026-12-12T16:59:24.293237+00:00"
+    },
+    {
+      "name": "acc1_2",
+      "account": "acc1",
+      "owner": "khanhss",
+      "slot": "2",
+      "session_id": "986616c5de3e836884995796",
+      "kernel_session_id": 381860094,
+      "state": "busy",
+      "chunk": "acc1_2_1797094104",
+      "first_recorded_utc": "2026-12-12T16:59:24.293237+00:00"
+    },
+    {
+      "name": "acc2_2",
+      "account": "acc2",
+      "owner": "phattruongpo344",
+      "slot": "2",
+      "session_id": "cc6051de6d21e7809b66d451",
+      "kernel_session_id": 381860132,
+      "state": "busy",
+      "chunk": "acc2_2_1797094118",
+      "first_recorded_utc": "2026-12-12T16:59:24.293237+00:00"
+    },
+    {
+      "name": "acc3_1",
+      "account": "acc3",
+      "owner": "doduydong",
+      "slot": "1",
+      "session_id": "2d61d6066a10ac29c66a74d5",
+      "kernel_session_id": 381872275,
+      "state": "down",
+      "chunk": null,
+      "first_recorded_utc": "2026-12-12T17:20:31.052147+00:00"
+    },
+    {
+      "name": "acc1_1",
+      "account": "acc1",
+      "owner": "khanhss",
+      "slot": "1",
+      "session_id": "1efaf54bfe2be937b1c2a8a3",
+      "kernel_session_id": 381872718,
+      "state": "down",
+      "chunk": null,
+      "first_recorded_utc": "2026-12-12T17:20:31.052147+00:00"
+    },
+    {
+      "name": "acc1_2",
+      "account": "acc1",
+      "owner": "khanhss",
+      "slot": "2",
+      "session_id": "1104e4655bfc47d0b08134ee",
+      "kernel_session_id": 381872723,
+      "state": "down",
+      "chunk": null,
+      "first_recorded_utc": "2026-12-12T17:20:31.052147+00:00"
+    },
+    {
+      "name": "acc2_2",
+      "account": "acc2",
+      "owner": "phattruongpo344",
+      "slot": "2",
+      "session_id": "bbf107758420260347e3344e",
+      "kernel_session_id": 381874142,
+      "state": "busy",
+      "chunk": "acc2_2_1797096222",
+      "first_recorded_utc": "2026-12-12T17:24:40.023242+00:00"
+    },
+    {
+      "name": "acc2_1",
+      "account": "acc2",
+      "owner": "phattruongpo344",
+      "slot": "1",
+      "session_id": "19aeb5b5d51bc68804ba9567",
+      "kernel_session_id": 381876719,
+      "state": "setup",
+      "chunk": null,
+      "first_recorded_utc": "2026-12-12T17:29:10.970231+00:00"
+    },
+    {
+      "name": "acc3_2",
+      "account": "acc3",
+      "owner": "doduydong",
+      "slot": "2",
+      "session_id": "731681283cfbec1d7a5718df",
+      "kernel_session_id": 381878244,
+      "state": "idle",
+      "chunk": null,
+      "first_recorded_utc": "2026-12-12T17:33:10.054681+00:00"
+    }
+  ],
+  "updated_utc": "2026-12-12T17:49:43.498873+00:00",
+  "main_progress": {
+    "sealed_case_blocks": 29,
+    "expected_case_blocks": 36,
+    "sealed_timed_runs": 145,
+    "expected_timed_runs": 180,
+    "rejected": 0
+  },
+  "operator_events": [
+    {
+      "time": 1797094579.179611,
+      "reason": "Clear inherited pilot no-provision backoff on unused acc2_1; five remote native queues remain unchanged",
+      "changed": "workers.acc2_1.next_try",
+      "old": 1797097438.288691,
+      "new": 0
+    },
+    {
+      "time": 1797096030.7545083,
+      "reason": "Terminal snapshot TOCTOU race; recover first completed set_000852 block by manifest; cancel unsealed duplicate",
+      "canonical_chunk": "acc3_2_1797094764",
+      "canceled_duplicate_chunk": "acc3_2_1797095728",
+      "duplicate_job": "job_1797095735_6f33b1",
+      "algorithm_archive_unchanged": true
+    }
+  ],
+  "analysis_reservation": {
+    "account": "acc3",
+    "slot": "2",
+    "session_id": "731681283cfbec1d7a5718df",
+    "kernel_session_id": 381878244,
+    "keeper_job_id": "job_1797097233_fb3670",
+    "keeper_uses_compute": false,
+    "purpose": "Retain one already-running VM for verified analysis after timed jobs finish",
+    "state": "STOPPED_BY_USER_REQUEST"
+  },
+  "kaggle_cleanup_receipt": "results/KAGGLE_PAUSE_RECEIPTS.json",
+  "migration_status": "No GitHub Actions workflow dispatched; handoff only"
 }

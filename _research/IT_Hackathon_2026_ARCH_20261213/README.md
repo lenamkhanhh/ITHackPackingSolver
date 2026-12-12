@@ -1,5 +1,7 @@
 # Architecture experiment — G only
 
+**Đã tạm dừng theo yêu cầu để chuyển sang Actions:** 29/36 case, 145/180 lượt đủ block, 0 lỗi nội bộ; sáu VM Kaggle đã hủy. Đọc [bàn giao đầy đủ](HANDOFF_PAUSED_20261213.md). Chưa dispatch Actions.
+
 Đọc [STEP_0.md](STEP_0.md) để xem số đã đo, phạm vi và cổng còn chờ. Đây là entry nghiên cứu; solver mặc định của repo chưa đổi. Chưa có B/C/D/E.
 
 - [Kế hoạch thực thi](ARCHITECTURE_PLAN.md)

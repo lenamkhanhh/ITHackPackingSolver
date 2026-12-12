@@ -29,7 +29,11 @@ doc.update(updated_utc=now,workers=workers,
                        sealed_timed_runs=sum(len(row['rows']) for row in main),expected_timed_runs=180,
                        rejected=sum(not r['accepted'] for row in main for r in row['rows'])),
     operator_events=state.get('operator_events',[]))
-doc['status']='MAIN_RESULTS_AWAIT_ANALYSIS' if len(main)==36 else 'MAIN_RUNNING'
+doc['jobs']=[dict(spec=job['spec'],status=job['status'],attempts=job['attempts'],
+                  worker=job.get('worker'),chunk=job.get('chunk'))
+             for job in state['jobs'].values()]
+doc['status']=('MAIN_PAUSED_BY_USER' if state.get('paused_by_user') else
+               'MAIN_RESULTS_AWAIT_ANALYSIS' if len(main)==36 else 'MAIN_RUNNING')
 temp=ledger.with_suffix('.json.tmp')
 temp.write_text(json.dumps(doc,indent=2),encoding='utf8')
 for attempt in range(8):

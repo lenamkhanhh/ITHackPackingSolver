@@ -2,6 +2,9 @@ __pycache__/
 .pytest_cache/
 .coverage
 bundle*/
+bundle*.tar.gz
+qualification/green_15.xml
+qualification/green_18.xml
 orch*/
 remote_reports/
 artifacts/
