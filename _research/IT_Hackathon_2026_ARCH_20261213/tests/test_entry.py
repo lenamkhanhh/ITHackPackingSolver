@@ -26,3 +26,25 @@ def test_entry_restores_rotation_and_spacing_after_engine_failure(tmp_path,monke
     with pytest.raises(RuntimeError):v.solve(data,'gap101',seed=42,workdir=tmp_path)
     assert v.warm.native.build_instance is original and v.warm.native.core.baseline is baseline
     assert v.warm.native.core.GAP==1.
+
+def test_margin_failure_uses_captured_safe_baseline(tmp_path,monkeypatch):
+    v=importlib.import_module('solver_v2');data,safe=fixture();_,unsafe=fixture(1.)
+    monkeypatch.setattr(v.warm.native.core,'baseline',lambda data:(copy.deepcopy(safe),{'n':2}))
+    def engine(data,*args):
+        v.warm.native.core.baseline(data)
+        return copy.deepcopy(unsafe),{'n':2,'attempts':[]}
+    monkeypatch.setattr(v.warm,'solve',engine)
+    output,meta=v.solve(data,'gap101',workdir=tmp_path)
+    assert meta['margin_fallback_used'] and meta['margin']['margin_ok'] and meta['n']==2
+    assert v.warm.native.judge(data,output)['valid']
+
+def test_cli_serializes_checked_result_and_forwards_arguments(tmp_path,monkeypatch):
+    import json,sys
+    v=importlib.import_module('solver_v2');data,out=fixture();calls=[]
+    source=tmp_path/'input.json';dest=tmp_path/'output.json';source.write_text(json.dumps(data),encoding='utf-8-sig')
+    def fake(*args):calls.append(args);return out,{'n':2,'attempts':[]}
+    monkeypatch.setattr(v,'solve',fake)
+    monkeypatch.setattr(sys,'argv',['solver_v2.py','--input',str(source),'--output',str(dest),'--profile','gap101','--budget','105','--seed','7','--threads','3'])
+    v.main()
+    assert json.loads(dest.read_text())==out and json.loads(dest.with_suffix('.metrics.json').read_text())['n']==2
+    assert calls[0][1:4]==('gap101',105.,7)

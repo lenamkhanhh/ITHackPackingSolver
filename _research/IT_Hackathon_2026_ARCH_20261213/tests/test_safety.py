@@ -77,3 +77,15 @@ def test_empty_and_circle_only_jitter_are_safe():
     data={'L':10,'W':10,'pieces':[{'id':'c','quantity':1,'radius':1.}]}
     out={'placements':[{'set_id':0,'piece_id':'c','center':[1.,1.]}]}
     result,info=s.micro_jitter(data,out,seed=42);assert result==out and not info['applied']
+
+def test_odd_polygon_count_reports_only_nonzero_pose_changes():
+    s=api();data,out=fixture()
+    out['placements'].append({'set_id':2,'piece_id':'p','vertices':[[6.02,0],[8.02,0],[8.02,2],[6.02,2]]})
+    result,info=s.micro_jitter(data,out,seed=42)
+    assert info['applied'] and info['changed_polygons']==2
+    assert s.check(data,result)['n']==3
+
+def test_expired_jitter_deadline_keeps_checked_incumbent():
+    s=api();data,out=fixture();result,info=s.micro_jitter(data,out,seed=42,deadline=0.)
+    assert result==out and not info['applied']
+    with pytest.raises(ValueError):s.margin_audit(data,out,required=.999)
