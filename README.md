@@ -2,7 +2,25 @@
 
 **Bộ giải xếp rập tự động để giảm vải thừa trong 120 giây.** Solver chính dùng tối ưu hình học trên PackingSolver, điều khiển tìm kiếm và checker độc lập. ML chọn cấu hình đã có thử nghiệm offline riêng, chưa dùng làm mặc định.
 
-Đã có pipeline **JSON đầu vào → tìm bố trí → kiểm tra → JSON đầu ra**. Bản tốt nhất hiện tại là `research_search / local_feasible`; warm-start chưa thắng ổn định. Repo phục vụ team nghiên cứu và viết proposal, chưa phải gói nộp chính thức.
+Đã có pipeline **JSON đầu vào → tìm bố trí → kiểm tra → JSON đầu ra**. Repo phục vụ team nghiên cứu và viết proposal, chưa phải gói nộp chính thức.
+
+## Cập nhật 12/12: bản tốt nhất mới là `final_solver.py`
+
+Vẫn là controller `research_search / local_feasible` trên PackingSolver, chỉ **giới hạn góc xoay về {0°, 180°}**. Trên 36 input đánh giá × 3 seed (Kaggle, hard120, checker giữ nguyên):
+
+| Bản | Tổng số bộ | Vải thừa (CI 95% theo ca) | Thắng/hòa/thua | Hợp lệ |
+|---|---:|---|---|---:|
+| `current` (xoay tự do) | 1.938 | mốc | — | 108/108 |
+| góc 0/90/180/270 | 1.964 | −3,98% [−5,98; −2,22] | 27/80/1 | 108/108 |
+| **góc 0/180** | **1.976** | **−6,20% [−9,22; −3,53]** | **36/72/0** | **108/108** |
+
+Bench mật độ ở số bộ cố định cho cùng kết luận: càng ít góc thì xếp càng đặc (8 góc −2,21 điểm, 4 góc +0,80, 2 góc +1,15). Đã thử thêm 14 hướng engine: Sparrow (patch Rust, add-a-kit, knapsack native), lát ô, khối dọc, ghép cặp, làn mảnh dải, lattice, portfolio, hybrid, kick. Chưa hướng nào thắng `current` trên số bộ. Rủi ro chính là hướng mảnh trong test ẩn. [Kết quả, giới hạn, tái lập](./_research/IT_Hackathon_2026_SPARROW_20261211/RESULTS.md) · [Thiết kế engine + lớp model](./_research/IT_Hackathon_2026_SPARROW_20261211/ENGINE_DESIGN.md).
+
+```bash
+python _research/IT_Hackathon_2026_SPARROW_20261211/final_solver.py --input in.json --output out.json
+```
+
+Phần dưới đây là lịch sử các đợt trước, giữ nguyên để đối chiếu.
 
 ## 1. Đề và dữ liệu
 

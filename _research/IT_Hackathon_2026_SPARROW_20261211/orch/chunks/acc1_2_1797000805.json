@@ -1,0 +1,72 @@
+[
+ {
+  "job_id": "strip__set_000413__42__strip_ps90",
+  "phase": "strip",
+  "case_id": "set_000413",
+  "seed": 42,
+  "method": "strip_ps90"
+ },
+ {
+  "job_id": "strip__set_000967__42__strip_ps90",
+  "phase": "strip",
+  "case_id": "set_000967",
+  "seed": 42,
+  "method": "strip_ps90"
+ },
+ {
+  "job_id": "strip__set_000429__42__strip_ps90",
+  "phase": "strip",
+  "case_id": "set_000429",
+  "seed": 42,
+  "method": "strip_ps90"
+ },
+ {
+  "job_id": "strip__set_000949__42__strip_ps90",
+  "phase": "strip",
+  "case_id": "set_000949",
+  "seed": 42,
+  "method": "strip_ps90"
+ },
+ {
+  "job_id": "strip__set_000162__42__strip_ps90",
+  "phase": "strip",
+  "case_id": "set_000162",
+  "seed": 42,
+  "method": "strip_ps90"
+ },
+ {
+  "job_id": "strip__set_000473__42__strip_ps90",
+  "phase": "strip",
+  "case_id": "set_000473",
+  "seed": 42,
+  "method": "strip_ps90"
+ },
+ {
+  "job_id": "strip__set_000790__42__strip_ps90",
+  "phase": "strip",
+  "case_id": "set_000790",
+  "seed": 42,
+  "method": "strip_ps90"
+ },
+ {
+  "job_id": "strip__set_000537__42__strip_ps90",
+  "phase": "strip",
+  "case_id": "set_000537",
+  "seed": 42,
+  "method": "strip_ps90"
+ },
+ {
+  "job_id": "main__set_000967__314159__current",
+  "phase": "main",
+  "case_id": "set_000967",
+  "seed": 314159,
+  "method": "current"
+ },
+ {
+  "job_id": "main__set_000967__271828__current",
+  "phase": "main",
+  "case_id": "set_000967",
+  "seed": 271828,
+  "method": "current"
+ }
+]

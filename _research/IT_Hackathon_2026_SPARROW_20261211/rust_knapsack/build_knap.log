@@ -1,0 +1,23 @@
+info: downloading installer
+info: profile set to minimal
+info: default host tuple is x86_64-unknown-linux-gnu
+info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+info: downloading 3 components
+info: default toolchain set to stable-x86_64-unknown-linux-gnu
+rustc 1.100.1 (20ddd0171 2026-11-25)
+patched src/optimizer/explore.rs
+added src/optimizer/knapsack.rs
+patched src/optimizer/mod.rs
+patched src/optimizer/explore.rs
+patched src/quantify/tracker.rs
+patched cli/src/cli.rs
+ cli/src/cli.rs            |  21 ++++
+ src/optimizer/explore.rs  |  13 ++-
+ src/optimizer/knapsack.rs | 266 ++++++++++++++++++++++++++++++++++++++++++++++
+ src/optimizer/mod.rs      |   1 +
+ src/quantify/tracker.rs   |  16 +++
+ 5 files changed, 315 insertions(+), 2 deletions(-)
+266d634dbda2e5c7548279ba0578015a754bea05114ada7d3a9c9825e8ba0683  /kaggle/working/sp/_research/IT_Hackathon_2026_SPARROW_20261211/bin/sparrow_knap
+035e744929a0bcb73ced4318500a6de328047d6746d4cdc7dd44cf35415b173b  /kaggle/working/sp/_research/IT_Hackathon_2026_SPARROW_20261211/bin/sparrow_knap.patch
+BUILD_OK

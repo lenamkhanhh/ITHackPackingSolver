@@ -1,0 +1,51 @@
+[
+ {
+  "job_id": "main__set_000679__42__current_r90",
+  "phase": "main",
+  "case_id": "set_000679",
+  "seed": 42,
+  "method": "current_r90"
+ },
+ {
+  "job_id": "main__set_000679__42__swarm_d74_s1000_r90",
+  "phase": "main",
+  "case_id": "set_000679",
+  "seed": 42,
+  "method": "swarm_d74_s1000_r90"
+ },
+ {
+  "job_id": "main__set_000074__42__current_r90",
+  "phase": "main",
+  "case_id": "set_000074",
+  "seed": 42,
+  "method": "current_r90"
+ },
+ {
+  "job_id": "main__set_000074__42__swarm_d74_s1000_r90",
+  "phase": "main",
+  "case_id": "set_000074",
+  "seed": 42,
+  "method": "swarm_d74_s1000_r90"
+ },
+ {
+  "job_id": "main__set_000517__42__current_r90",
+  "phase": "main",
+  "case_id": "set_000517",
+  "seed": 42,
+  "method": "current_r90"
+ },
+ {
+  "job_id": "main__set_000517__42__swarm_d74_s1000_r90",
+  "phase": "main",
+  "case_id": "set_000517",
+  "seed": 42,
+  "method": "swarm_d74_s1000_r90"
+ },
+ {
+  "job_id": "main__set_000475__42__current_r90",
+  "phase": "main",
+  "case_id": "set_000475",
+  "seed": 42,
+  "method": "current_r90"
+ }
+]
