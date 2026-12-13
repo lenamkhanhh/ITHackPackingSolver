@@ -25,7 +25,7 @@ def init():
 def owners(count,weights):
     assigned=[0]*len(weights);result=[]
     for i in range(count):
-        best=min(range(len(weights)),key=lambda j:((assigned[j]+1)/weights[j],j))
+        best=min(range(len(weights)),key=lambda j:((assigned[j]+1)/weights[j] if weights[j]>0 else float('inf'),j))
         result.append(best);assigned[best]+=1
     return result
 
@@ -54,7 +54,8 @@ def package():
     c.freeze();c.git('add','--','e2e26/SOURCES.json');c.git('commit','-m','bench: pin Round2 runtime and prespecified paired epoch')
     c.git('push','origin','main');c.sync();c.private_source()
     target=R/'tools';target.mkdir(exist_ok=True)
-    for name in ['round2_manage.py','round2_analyze.py','manage_e2e.py','analyze_e2e_large.py']:(target/name).write_bytes((B.parent/name).read_bytes())
+    for name in ['round2_manage.py','round2_analyze.py','round2_large.py','manage_e2e.py','analyze_e2e_large.py']:
+        if (B.parent/name).exists():(target/name).write_bytes((B.parent/name).read_bytes())
     write(R/'SOURCE.json',read(c.RUNS/'E2E_SOURCE.json'));write(R/'SYNC.json',read(c.RUNS/'E2E_SYNC.json'))
 
 
@@ -62,7 +63,7 @@ def persist(message):
     paths=[str(R.relative_to(c.PRIVATE)),str((N/'e2e_engine').relative_to(c.PRIVATE)),
         str((N/'CODEX_E2E.md').relative_to(c.PRIVATE)),str((c.RUNS/'E2E_SOURCE.json').relative_to(c.PRIVATE)),
         str((c.RUNS/'E2E_SYNC.json').relative_to(c.PRIVATE))]
-    for path in [*(N.glob('R[123].md')),*(N.glob('R[123]_ROWS.jsonl')),c.RUNS/'PROPOSAL_NOTES.md']:
+    for path in [*(N.glob('R[123].md')),*(N.glob('R[123]_ROWS.jsonl')),c.RUNS/'PROPOSAL_NOTES.md',N/'solve_next.py']:
         if path.exists():paths.append(str(path.relative_to(c.PRIVATE)))
     subprocess.run(['git','add','--',*paths],cwd=c.PRIVATE,check=True)
     subprocess.run(['git','commit','-m',message],cwd=c.PRIVATE,check=True)
@@ -84,7 +85,15 @@ def dispatch():
             assert not state['val_used'][step];state['val_used'][step]=True
         elif plan['cohort']=='confirm46':
             assert not state['confirm46_used'];state['confirm46_used']=True
-        state.setdefault('epochs',{})[epoch]=dict(plan_sha256=plan_sha,started=True)
+        elif step=='large':
+            cohort=plan['cohort'];assert state['current']=='large'
+            assert cohort not in state['large_used']
+            prior={'holdout':None,'reference':'holdout','btc':'reference'}[cohort]
+            if prior:assert state['large_used'].get(prior,{}).get('completed')
+            manifest=read(B/'e2e26/SOURCES.json');pinned=read(R/'FIXED_SOLVER.json')['files']
+            assert all(manifest.get(k)==v for k,v in pinned.items()),'Solver drift during large audits'
+            state['large_used'][cohort]=dict(started=True,second_use=True)
+        state.setdefault('epochs',{})[epoch]=dict(plan_sha256=plan_sha,started=True,source=read(R/'SOURCE.json'),sync=read(R/'SYNC.json'))
         write(R/'STATE.json',state);persist('research: preregister Round2 '+epoch+' before any native dispatch')
     assert state['epochs'][epoch]['plan_sha256']==plan_sha
     target=R/(epoch+'_RUNS.json');runs=read(target) if target.exists() else []
@@ -96,8 +105,12 @@ def dispatch():
         prior=json.loads(c.gh_read('run','list','-R',repo,'--workflow','e2e26-round2.yml','--limit','20','--json','databaseId,headSha,status,url,displayTitle'))
         matches=[r for r in prior if r['headSha']==expected and r['displayTitle']==title]
         if not matches:
+            extra=[]
+            if plan['cohort']=='reference':
+                reuse=read(c.RUNS/'STEP7_BLACKBOX_REUSE.json')[repo]
+                extra=['-f','minh_run='+str(reuse['run_id'])]
             out=subprocess.check_output(['gh','workflow','run','e2e26-round2.yml','-R',repo,'-f','epoch='+epoch,
-                '-f',f'owner={i}','-f','cases='+json.dumps(indices,separators=(',',':')),'-f','data_archive='+plan['data_archive']],text=True)
+                '-f',f'owner={i}','-f','cases='+json.dumps(indices,separators=(',',':')),'-f','data_archive='+plan['data_archive'],*extra],text=True)
             match=re.search(r'https://github.com/[^\s]+/actions/runs/(\d+)',out);assert match,out
             matches=[dict(databaseId=int(match.group(1)),headSha=expected,status='queued',url=match.group(0),displayTitle=title)]
         runs.append(dict(repository=repo,owner=i,cases=len(indices),**matches[0]));write(target,runs);print(json.dumps(runs[-1]),flush=True)
@@ -182,5 +195,25 @@ def plan_r2():
     write(PROTO/'PLAN.json',plan);write(R/(plan['epoch']+'_PLAN.json'),plan)
 
 
+def plan_r3():
+    state=read(R/'STATE.json');assert state['current']=='R3' and state['dev_used']['R3']==0
+    retained=dict(state['retained']);args=retained.get('args',[])
+    retained['gap']=float(args[args.index('--gap')+1]) if '--gap' in args else None
+    write(PROTO/'BASE.json',retained)
+    methods={'control':state['retained']}
+    for name,density in [('periodic90','.9'),('periodic82','.82')]:
+        methods[name]=dict(script='lib/m_arch/round2_periodic.py',budget=120,args=['--density',density])
+    cases=read(c.RUNS/'DEV40.json')['cases']
+    plan=dict(epoch='R3_DEV1',step='R3',cohort='dev',attempt=1,cases=cases,methods=methods,
+        seed=42,checker_sha256=state['checker'],data_dir='e2e26_data',data_archive='e2e26/dev40.tar.enc',
+        repositories=state['repositories'],owners=owners(len(cases),[20,20,20,7,7,7]),
+        selection='Two configurations fixed before any R3 outcomes; no further DEV revisions. MinimalmeanWA amongeligible.',
+        gates='wholepipeline valid+margin,maxwall110,total>=control,BTC>control; one-timeVALCInegative,worstloss<=1',
+        scheduling='block arm2CPUs fullretainedbudget; periodicarm1CPU97s; externalparentbudget120s',
+        periodic='m2/3; k=floor(density*areaUB/m); densities.90/.82 prespecified; max24s strip each; tail addkit',
+        metric_caveat='mm/kit by samecase/seed, different tile k; descriptive not strict matchedk causal evidence')
+    write(PROTO/'PLAN.json',plan);write(R/(plan['epoch']+'_PLAN.json'),plan)
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['init','plan_r1','plan_r2','package','dispatch','collect','validation','finish']);a=p.parse_args();globals()[a.action]()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['init','plan_r1','plan_r2','plan_r3','package','dispatch','collect','validation','finish']);a=p.parse_args();globals()[a.action]()

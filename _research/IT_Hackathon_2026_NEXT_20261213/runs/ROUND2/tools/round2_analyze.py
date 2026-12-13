@@ -16,6 +16,8 @@ def summarize(plan,rows,method,reference='control'):
     maxwall=max(r['execution']['wall_seconds'] for r in own.values())
     valid=all(r['accepted'] and r['margin']['margin_ok'] for r in own.values())
     gates=dict(valid_margin=valid,max_wall110=maxwall<=110,finite_scores=comp is not None)
+    gates['control_valid_margin']=all(r['accepted'] and r['margin']['margin_ok'] for r in ref.values())
+    gates['control_maxwall110']=max(r['execution']['wall_seconds'] for r in ref.values())<=110
     if comp:
         gates.update(total_nondecreasing=comp['kit_delta']>=0,BTC_improves=sources['BTC']['kit_delta']>0)
         if plan['cohort']=='val':gates.update(WA_ci_negative=comp['mean_WA_ci95'][1]<0,worst_loss_le1=comp['worst_kit_delta']>=-1)
@@ -37,6 +39,23 @@ def summarize(plan,rows,method,reference='control'):
             true_minimum_gap_mm=min(gaps) if gaps else None,
             early_abort_cases=sum(v.get('block_abort_s') is not None for v in metrics),
             fallback_cases=sum(v.get('fallback_used',v.get('source')=='timed_original_default') for v in metrics))
+    if plan['step']=='R3':
+        def blocks(meta):
+            found=[]
+            if isinstance(meta,dict):
+                for value in meta.get('blocks',[]):
+                    if 'length' in value and value.get('k',0)>0:found.append(value['length']/value['k'])
+                for value in meta.values():found.extend(blocks(value))
+            elif isinstance(meta,list):
+                for value in meta:found.extend(blocks(value))
+            return found
+        matched=[]
+        for caseid in ids:
+            values=blocks(ref[caseid]['metric'] or {})
+            arms=(own[caseid]['metric'] or {}).get('arms',[])
+            events=[event for arm in arms if arm['arm']=='periodic' for event in arm['metric'].get('periodic_events',[]) if event.get('kept')]
+            if values and events:matched.append(dict(case_id=caseid,control_mm_per_kit=min(values),periodic_mm_per_kit=min(e['mm_per_kit'] for e in events)))
+        diagnostics['mm_per_kit']=dict(pairs=matched,caveat='Samecase/seed; differentk and CPUallocation, descriptive only')
     return dict(comparison=comp,sources=sources,max_wall=maxwall,accepted=sum(r['accepted'] for r in own.values()),
                 cases=len(ids),gates=gates,passed=all(gates.values()),diagnostics=diagnostics,default_comparison=default_comp)
 
