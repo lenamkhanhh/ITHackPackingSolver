@@ -54,7 +54,7 @@ def package():
     c.freeze();c.git('add','--','e2e26/SOURCES.json');c.git('commit','-m','bench: pin Round2 runtime and prespecified paired epoch')
     c.git('push','origin','main');c.sync();c.private_source()
     target=R/'tools';target.mkdir(exist_ok=True)
-    for name in ['round2_manage.py','round2_analyze.py','round2_large.py','round2_watch.py','round2_report.py','round2_audit_r1.py','round2_continue.py','manage_e2e.py','analyze_e2e_large.py']:
+    for name in ['round2_manage.py','round2_analyze.py','round2_large.py','round2_watch.py','round2_report.py','round2_audit_r1.py','round2_continue.py','round2_finish_audits.py','manage_e2e.py','analyze_e2e_large.py']:
         if (B.parent/name).exists():(target/name).write_bytes((B.parent/name).read_bytes())
     write(R/'SOURCE.json',read(c.RUNS/'E2E_SOURCE.json'));write(R/'SYNC.json',read(c.RUNS/'E2E_SYNC.json'))
 

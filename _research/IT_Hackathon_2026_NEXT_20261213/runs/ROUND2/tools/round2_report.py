@@ -17,6 +17,9 @@ def main():
             comp=result['comparison'];btc=result['sources'].get('BTC',{})
             parts.append(f'{method}: {comp["kit_delta"]:+d} bộ,BTC {btc.get("kit_delta",0):+d}; lỗi '+','.join(k for k,v in result['gates'].items() if not v))
         lines.append(f'|{step}|'+ '<br>'.join(parts)+'|'+('Giữ' if state['accepted'][step]['accepted'] else 'Tắt')+'|')
+    lines.extend(['',
+        'R1 vẫn thua mặc định5bộ ở1ca; một fallback muộn chỉ còn9,8s. Raw flag chỉ bao phủ bỏ cold trước khối đầu tiên; báo cáo đã kiểm lại budget thật,giữ nguyên rows và quyết định loại.',
+        'R2 VAL:1239/1245 bộ,BTC+2,ca thua3bộ; CI WA chứa0 nên tắt1.006,không thử lại1.01 trên VAL. R3 tạo dải hợp lệ12/30ca nhưng0ca được chọn ở đầu ra.'])
     lines.extend(['','Duyệt lớn là **lần dùng thứ2** của cùng100/33/790 ca; không phải tập đánh giá mới. Mặc định cũ dùng cache đúng tập con;minh:3 chạy lại cùng máy.',
         '', '| Tập | Mình | Đối chứng | Chênh lệch | Cổng |','|---|---:|---:|---:|---|'])
     for cohort,label in [('holdout','Holdout100'),('reference','Tham chiếu33'),('btc','BTC790')]:

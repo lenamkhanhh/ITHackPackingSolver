@@ -42,6 +42,12 @@
     },
     "reference": {
       "started": true,
+      "second_use": true,
+      "completed": true,
+      "passed": false
+    },
+    "btc": {
+      "started": true,
       "second_use": true
     }
   },
@@ -280,6 +286,48 @@
         "user07080403-lab/geo-sweeps": {
           "parent": "f8e349420870dde9859b8935f041cd61e2c154d1",
           "commit": "e855e29f01ba6a3e878e725c465bfd7892467bcc",
+          "snapshot": "e2e26_snapshot",
+          "files": 311
+        }
+      }
+    },
+    "LARGE_BTC": {
+      "plan_sha256": "413c3257e69aae8316c9893e86e11626d56a59725057159558bb5c20e5148c0e",
+      "started": true,
+      "source": {
+        "public_commit": "eee5d48db1aa4e9e8b305154ee76ca5d4716d640",
+        "files": 323,
+        "private_source": "e2e_engine",
+        "write_vinh_repository": false
+      },
+      "sync": {
+        "wibulord2k7/geo-sweeps": {
+          "parent": "17ca3e9811de4225be641ef2c0ff2d048d3ba5d7",
+          "commit": "1c6d26837991869b2f8a92901c8c5b12f7338a62",
+          "snapshot": "e2e26_snapshot",
+          "files": 311
+        },
+        "KenGieth/geo-sweeps": {
+          "parent": "69fe889bf0fdde761caf5c83592f895b03e01cb7",
+          "commit": "64a2c0f6c8ccd7e88fc04c5a3da63af3d2c36c7d",
+          "snapshot": "e2e26_snapshot",
+          "files": 311
+        },
+        "thegayaic-cpu/geo-sweeps": {
+          "parent": "6b2b67e1adc0d7bb214795c0caa8a8ede02c5531",
+          "commit": "bff8e5f6ed4c135699973e509bd0e7e315608967",
+          "snapshot": "e2e26_snapshot",
+          "files": 311
+        },
+        "lenamkhanh070820072-cloud/geo-sweeps": {
+          "parent": "7c508cdede44df96ecb110ce89c211a1ac650c38",
+          "commit": "e69bdc3cbb9d3863b4abf972109ba41b81f581e2",
+          "snapshot": "e2e26_snapshot",
+          "files": 311
+        },
+        "user07080403-lab/geo-sweeps": {
+          "parent": "e855e29f01ba6a3e878e725c465bfd7892467bcc",
+          "commit": "cb127fedaffade0708feb1111c43ffff5d78506b",
           "snapshot": "e2e26_snapshot",
           "files": 311
         }
