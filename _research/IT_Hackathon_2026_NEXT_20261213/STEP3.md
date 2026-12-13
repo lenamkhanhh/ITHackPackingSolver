@@ -1,6 +1,6 @@
-# Bước 3 — chỉnh tham số Sparrow: chuẩn bị dò
+# Bước 3 — chỉnh tham số Sparrow: đang xác nhận
 
-Trạng thái: chưa có kết quả dò; chưa dùng val.
+Trạng thái: đã dò xong, chưa có kết quả xác nhận; chưa dùng val.
 
 - Engine được giữ vẫn là khối cũ. SIMD, parallel và grow35 đều tắt.
 - Patch tự viết trên Sparrow MIT 6186a79 đọc23tham số qua cờ --tune-file; không lấy code/patch/hằng số tối ưu của đối thủ.
@@ -14,4 +14,19 @@ Trạng thái: chưa có kết quả dò; chưa dùng val.
 - Dự kiến xác nhận10seed ×40ca để còn ít nhất300cặp đo được nếu vài ca không dựng được khối; thống kê vẫn bootstrap theo40ca.
 - Chỉ khi xác nhận khối tốt mới so cả pipeline120s, rồi mới xem xét dùng val một lần.
 
-[Thiết kế đã khóa](./runs/STEP3_SEARCH1_PLAN.json) · [Build](./runs/TUNED_BUILD.json) · [Nguồn và workflow](./e2e_engine/).
+Kết quả dò: 160cặp,148cặp đo được trên37ca; ba ca không dựng được khối ở cả hai nhánh.
+Không có lượt trial thất bại khi đối chứng thành công. Đã kiểm lại độc lập320rows trên3repo.
+Hồi quy có đủ hạng23; quy tắc chọn đã khóa trước lúc đọc rows.
+
+| Tham số | Mặc định upstream | Cấu hình ghép |
+|---|---:|---:|
+| proxy epsilon/diameter | 0,01 | 0,005 |
+| GLS max/min increment | 2 / 1,2 | 1,602278 / 1,114972 |
+| Compression shrink max | 0,0005 | 0,0018803 |
+| Exploration focused samples | 25 | 45 |
+| Compression patience | 100 | 45 |
+
+Đây là lựa chọn từ DEV, chưa phải bằng chứng cải thiện. Proxy epsilon là tham số hàm tối ưu; checker, khe1mm và margin1,0001mm giữ nguyên.
+Đang chuẩn bị400cặp khối/seed mới, bootstrap theo ca; không coi400cặp là400ca độc lập.
+
+[Thiết kế](./runs/STEP3_SEARCH1_PLAN.json) · [Model/thiết lập](./runs/STEP3_SEARCH1_MODEL.json) · [Quy tắc chọn](./runs/STEP3_SELECTION_RULE.json) · [Rows dò](./runs/STEP3_SEARCH1_ROWS.jsonl) · [Xác nhận](./runs/STEP3_CONFIRM_PLAN.json).

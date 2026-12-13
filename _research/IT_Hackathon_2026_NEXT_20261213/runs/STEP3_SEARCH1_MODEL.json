@@ -1,0 +1,413 @@
+{
+  "counts": {
+    "planned_pairs": 160,
+    "finite_pairs": 148,
+    "baseline_failed": 12,
+    "trial_failed": 12,
+    "trial_failed_when_baseline_succeeded": 0
+  },
+  "informative_cases": [
+    {
+      "case_id": "lt_bien_nhieu_dinh_075",
+      "source": "Vinh",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000372",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000153",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000203",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000633",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "lt_rang_long_014",
+      "source": "Vinh",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000056",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000871",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000454",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000765",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000669",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000591",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000893",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000836",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000174",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "lt_bien_nhieu_dinh_088",
+      "source": "Vinh",
+      "pairs": 4
+    },
+    {
+      "case_id": "lt_dinh_thang_hang_026",
+      "source": "Vinh",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000422",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000753",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000624",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "lt_nhieu_loai_002",
+      "source": "Vinh",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000845",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000907",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000405",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000155",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "lt_rap_trai_phai_008",
+      "source": "Vinh",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000094",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000138",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000673",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000974",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000164",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000018",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "lt_luoi_tron_042",
+      "source": "Vinh",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000179",
+      "source": "BTC",
+      "pairs": 4
+    },
+    {
+      "case_id": "lt_chenh_kich_thuoc_040",
+      "source": "Vinh",
+      "pairs": 4
+    },
+    {
+      "case_id": "lt_tron_trong_rap_L_004",
+      "source": "Vinh",
+      "pairs": 4
+    },
+    {
+      "case_id": "set_000204",
+      "source": "BTC",
+      "pairs": 4
+    }
+  ],
+  "rows": 185,
+  "clusters": 37,
+  "rank": 23,
+  "ridge": 1e-06,
+  "effects": [
+    {
+      "parameter": "expl_patience",
+      "coefficient": -0.013288804142001462,
+      "cluster_se": 0.015860828917518693,
+      "t_value": -0.8378379346443637,
+      "selected_for_change": false,
+      "unconstrained_value": 200
+    },
+    {
+      "parameter": "expl_strikes",
+      "coefficient": -0.002679630792781454,
+      "cluster_se": 0.011034089428178226,
+      "t_value": -0.24285019712984798,
+      "selected_for_change": false,
+      "unconstrained_value": 3
+    },
+    {
+      "parameter": "expl_samples",
+      "coefficient": 0.003363876068456413,
+      "cluster_se": 0.01085219499368024,
+      "t_value": 0.30997195225623586,
+      "selected_for_change": false,
+      "unconstrained_value": 50
+    },
+    {
+      "parameter": "expl_focused",
+      "coefficient": -0.015794516399623152,
+      "cluster_se": 0.011039703991114867,
+      "t_value": -1.430701077885342,
+      "selected_for_change": true,
+      "unconstrained_value": 45
+    },
+    {
+      "parameter": "expl_descents",
+      "coefficient": 0.004519775971051646,
+      "cluster_se": 0.016323557574451822,
+      "t_value": 0.2768866988974019,
+      "selected_for_change": false,
+      "unconstrained_value": 3
+    },
+    {
+      "parameter": "cmpr_patience",
+      "coefficient": 0.028058388618367826,
+      "cluster_se": 0.02030527655156165,
+      "t_value": 1.3818274549040748,
+      "selected_for_change": true,
+      "unconstrained_value": 45
+    },
+    {
+      "parameter": "cmpr_strikes",
+      "coefficient": 0.014058160325469627,
+      "cluster_se": 0.022729519104144422,
+      "t_value": 0.618497921625905,
+      "selected_for_change": false,
+      "unconstrained_value": 5
+    },
+    {
+      "parameter": "cmpr_samples",
+      "coefficient": -0.0037016271423064725,
+      "cluster_se": 0.009108115104187716,
+      "t_value": -0.40640978950788004,
+      "selected_for_change": false,
+      "unconstrained_value": 50
+    },
+    {
+      "parameter": "cmpr_focused",
+      "coefficient": -0.014695256989218256,
+      "cluster_se": 0.022604058611196232,
+      "t_value": -0.6501158593678131,
+      "selected_for_change": false,
+      "unconstrained_value": 25
+    },
+    {
+      "parameter": "cmpr_descents",
+      "coefficient": -0.009744217132289026,
+      "cluster_se": 0.008056118650781284,
+      "t_value": -1.2095424055533281,
+      "selected_for_change": false,
+      "unconstrained_value": 3
+    },
+    {
+      "parameter": "shrink_step",
+      "coefficient": -0.006189058718169938,
+      "cluster_se": 0.010589534831790804,
+      "t_value": -0.5844504802599816,
+      "selected_for_change": false,
+      "unconstrained_value": 0.001
+    },
+    {
+      "parameter": "cmpr_shrink_max",
+      "coefficient": -0.01269004877293788,
+      "cluster_se": 0.007453912222323595,
+      "t_value": -1.7024682333838956,
+      "selected_for_change": true,
+      "unconstrained_value": 0.00188030155
+    },
+    {
+      "parameter": "cmpr_shrink_min",
+      "coefficient": 0.01613022625861104,
+      "cluster_se": 0.016184180445580013,
+      "t_value": 0.9966662391617298,
+      "selected_for_change": false,
+      "unconstrained_value": 1e-05
+    },
+    {
+      "parameter": "pool_stddev",
+      "coefficient": -0.02206550100920092,
+      "cluster_se": 0.02924588452855581,
+      "t_value": -0.754482258440707,
+      "selected_for_change": false,
+      "unconstrained_value": 0.25
+    },
+    {
+      "parameter": "large_cutoff",
+      "coefficient": -0.00940164536125423,
+      "cluster_se": 0.013505296855285545,
+      "t_value": -0.6961450356846265,
+      "selected_for_change": false,
+      "unconstrained_value": 0.75
+    },
+    {
+      "parameter": "poles0",
+      "coefficient": 0.00845224128996674,
+      "cluster_se": 0.012057198030552416,
+      "t_value": 0.7010120650377583,
+      "selected_for_change": false,
+      "unconstrained_value": 64
+    },
+    {
+      "parameter": "poles1",
+      "coefficient": 0.017718451413783073,
+      "cluster_se": 0.013653440445633002,
+      "t_value": 1.2977279598015348,
+      "selected_for_change": false,
+      "unconstrained_value": 16
+    },
+    {
+      "parameter": "poles2",
+      "coefficient": 0.008794059165046511,
+      "cluster_se": 0.013785600281883375,
+      "t_value": 0.6379163028978435,
+      "selected_for_change": false,
+      "unconstrained_value": 8
+    },
+    {
+      "parameter": "pole_area",
+      "coefficient": -0.010851464137577222,
+      "cluster_se": 0.02063540822982623,
+      "t_value": -0.5258662206591395,
+      "selected_for_change": false,
+      "unconstrained_value": 0.5
+    },
+    {
+      "parameter": "proxy_epsilon",
+      "coefficient": 0.03797895843717278,
+      "cluster_se": 0.011299995869810096,
+      "t_value": 3.3609710016479006,
+      "selected_for_change": true,
+      "unconstrained_value": 0.005
+    },
+    {
+      "parameter": "gls_max_inc",
+      "coefficient": 0.024457467946131885,
+      "cluster_se": 0.012357279247750689,
+      "t_value": 1.9791952140746283,
+      "selected_for_change": true,
+      "unconstrained_value": 1.60227785
+    },
+    {
+      "parameter": "gls_min_inc",
+      "coefficient": 0.02426239268661269,
+      "cluster_se": 0.013544625549791231,
+      "t_value": 1.7912929816643515,
+      "selected_for_change": true,
+      "unconstrained_value": 1.1149717
+    },
+    {
+      "parameter": "gls_decay",
+      "coefficient": 0.004506340376450658,
+      "cluster_se": 0.007275386737640094,
+      "t_value": 0.6193953035014016,
+      "selected_for_change": false,
+      "unconstrained_value": 0.95
+    }
+  ],
+  "selected_settings": {
+    "expl_patience": 200,
+    "expl_strikes": 3,
+    "expl_samples": 50,
+    "expl_focused": 45,
+    "expl_descents": 3,
+    "cmpr_patience": 45,
+    "cmpr_strikes": 5,
+    "cmpr_samples": 50,
+    "cmpr_focused": 25,
+    "cmpr_descents": 3,
+    "shrink_step": 0.001,
+    "cmpr_shrink_max": 0.00188030155,
+    "cmpr_shrink_min": 1e-05,
+    "pool_stddev": 0.25,
+    "large_cutoff": 0.75,
+    "poles0": 64,
+    "poles1": 16,
+    "poles2": 8,
+    "pole_area": 0.5,
+    "proxy_epsilon": 0.005,
+    "gls_max_inc": 1.60227785,
+    "gls_min_inc": 1.1149717,
+    "gls_decay": 0.95
+  },
+  "selection_rule": "STEP3_SELECTION_RULE.json",
+  "inference": "Exploratory regression; no performance conclusion before fresh-seed confirmation"
+}
