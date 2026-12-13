@@ -72,5 +72,8 @@
   "test_locked_used": false,
   "default_changed": false,
   "proposal_written": false,
-  "current_step": 1
+  "current_step": 2,
+  "retained_engine": "control90",
+  "step1_accepted": false,
+  "step1_stop_reason": "Failed DEV: BTC delta0; actual grow>=30 on23/40. Twelve mandatory >4% skips bound grow coverage to at most28/40 for the measured layouts. No second timing-only retune; code remains OFF. Validation untouched."
 }

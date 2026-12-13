@@ -1,16 +1,23 @@
-# Bước 1 — dành riêng thời gian nén n+1
+# Bước 1 — nén n+1: chưa qua cổng
 
-Trạng thái: đã viết controller và protocol; chưa có kết quả benchmark.
+DEV40 đã khóa trước khi lấy điểm: 28 BTC, 12 bổ sung, seed42, khác family.
+So cặp cùng runner/3CPU, ngoài120s/trong105s, checker và margin giữ nguyên.
 
-- DEV40 khóa trước khi lấy điểm: 28 BTC, 12 bổ sung, seed 42, 40 family khác nhau; loại ca tham chiếu.
-- So cặp `control90` nguyên bản với `grow35`, cùng runner/3 CPU, giới hạn ngoài 120 s, trong 105 s.
-- Trừ ngược 35 s nén, 2 s trượt, 3 s điều phối, 6 s kiểm tra cuối; tìm nghiệm dự phòng 8 s tính trong budget.
-- Dải n+1 dư >4%: không nén, dùng phần thời gian còn lại xếp lại khối đóng góp lớn nhất.
-- Adaptive k4 tắt. Giữ checker SHA-256 `532d81a2…38270f2b` và margin 1,0001 mm.
-- Đã chạy 19 test nhanh bằng giả lập; riêng controller 82% line coverage. Không chạy solver trên laptop.
-- Bản mặc định chưa đổi; chưa đọc input val/test_locked hoặc chạy 40 ca tham chiếu.
+| Bản | Bộ | WA tổng mm² | Hợp lệ / margin | Wall lớn nhất |
+|---|---:|---:|---:|---:|
+| Khối cũ 90% | 986 | 91.426.443 | 40/40 ; 38/40 | 97,85s |
+| Grow35 | 988 | 91.538.926 | 40/40 ; 40/40 | 96,14s |
 
-Cổng dành ≥30 s cho ≥90% ca được tính trên thời gian thực tế, kể cả các ca bỏ nén hoặc dừng sớm.
-Chưa kết luận tăng chất lượng; chờ kiểm tra độc lập toàn bộ đầu ra trên Actions.
+Tăng2 bộ, nhưng **BTC +0**; WA tăng112.484 mm², CI95% chênh WA trung bình theo ca [-14.143,61;22.579,88], chứa0.
+Thắng/hòa/thua1/38/1, ca thua nhiều nhất -1bộ. Không suy từ tổng bộ sang giảm WA vì diện tích mỗi bộ khác nhau.
 
-Mã: [e2e_engine](./e2e_engine/). Trạng thái, hash, receipt: [runs](./runs/).
+23/40ca có grow thực tế≥30s, 21/40≥35s; 1ca tăng bộ nhờ grow (tăng3bộ).
+12ca phải bỏ grow vì dư>4%; 4ca không vào grow; 1ca đạt đích sớm.
+Không lỗi grow, hardkill hoặc warm không hợp lệ. Đã kiểm lại độc lập đủ80đầu ra trên3repo.
+Hai ca xoay chéo trả0bộ ở cả hai bản: log native báo không dựng được bố trí đầu; giữ nguyên để phản ánh giới hạn engine.
+
+**Kết luận: không giữ làm mặc định.** Dành ngược35s chưa giải quyết chất lượng khối.
+Không đổi ngưỡng4% để vượt cổng90%; với12ca bị bỏ hiện tại, tăng riêng thời gian không thể qua cổng đó.
+Dừng sau1/2lượt dev cho phép; chưa dùng val. Sang bước2 từ engine khối cũ, cờ grow35 tắt.
+
+[Rows80lượt](./runs/STEP1_DEV1_ROWS.jsonl) · [Số liệu](./runs/STEP1_DEV1_SUMMARY.json) · [Receipt3repo](./runs/STEP1_DEV1_RECEIPTS.json) · [Mã tái lập](./e2e_engine/).
