@@ -6,7 +6,8 @@ RUNS=ROOT.parent/'packingsolver/_research/IT_Hackathon_2026_NEXT_20261213/runs'
 sys.path.insert(0,str(ROOT/'budget31'))
 from analyze import summarize
 plan=json.loads((ROOT/'e2e26/PLAN.json').read_text())
-tag=f"STEP{plan['step']}_DEV{plan['attempt']}"
+from manage_e2e import run_tag
+tag=run_tag(plan)
 rows=[json.loads(line) for line in (RUNS/(tag+'_ROWS.jsonl')).read_text().splitlines()]
 candidate=plan['methods'][-1];reference=plan['methods'][0]
 result=summarize(plan,rows,candidate=candidate,references=(reference,))

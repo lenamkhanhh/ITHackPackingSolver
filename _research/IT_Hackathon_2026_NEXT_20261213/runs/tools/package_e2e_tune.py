@@ -11,6 +11,8 @@ def call(*args):
 call('add','--','e2e26','lib/m_arch/e2e_tune_block.py','lib/m_arch/stable_blocks.py','.github/workflows/e2e26-tune.yml',
      '.github/workflows/e2e26.yml','lib/m_arch/e2e_tuned_pipeline.py','lib/m_arch/test_e2e_tuned_pipeline.py',
      'lib/m_arch/e2e_pairs.py','lib/m_arch/test_e2e_pairs.py')
+call('add','--','lib/m_arch/e2e_proxy_block.py','lib/m_arch/test_e2e_proxy_block.py',
+     'lib/m_arch/e2e_geometry_pipeline.py','lib/m_arch/test_e2e_geometry_pipeline.py','.github/workflows/e2e26-val.yml')
 call('commit','-m','feat: frozen 23-parameter block search with paired native evidence (GREEN)')
 common.freeze()
 call('add','--','e2e26/SOURCES.json')
@@ -23,6 +25,7 @@ names=['prepare_codex_e2e.py','build_e2e_step1.py','setup_e2e_protocol.py','mana
        'e2e_block_stats.py','test_e2e_block_stats.py','close_e2e_step1.py','set_e2e_step2.py','close_e2e_step2.py',
        'prepare_e2e_tune_search.py','manage_e2e_tune.py','package_e2e_tune.py','freeze_e2e_selection_rule.py',
        'e2e_parameter_model.py','test_e2e_parameter_model.py','select_e2e_parameters.py',
-       'analyze_e2e_confirmation.py','prepare_e2e_step3_pipeline.py']
+       'analyze_e2e_confirmation.py','prepare_e2e_step3_pipeline.py','repair_e2e_step3_permissions.py',
+       'enable_e2e_cohorts.py','prepare_e2e_validation.py']
 for name in names:(target/name).write_bytes((ROOT.parent/name).read_bytes())
 print('Exact runtime and original operator scripts archived in our private research directory')
