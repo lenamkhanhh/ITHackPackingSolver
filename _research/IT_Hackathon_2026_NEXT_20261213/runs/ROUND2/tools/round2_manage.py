@@ -54,7 +54,7 @@ def package():
     c.freeze();c.git('add','--','e2e26/SOURCES.json');c.git('commit','-m','bench: pin Round2 runtime and prespecified paired epoch')
     c.git('push','origin','main');c.sync();c.private_source()
     target=R/'tools';target.mkdir(exist_ok=True)
-    for name in ['round2_manage.py','round2_analyze.py','round2_large.py','manage_e2e.py','analyze_e2e_large.py']:
+    for name in ['round2_manage.py','round2_analyze.py','round2_large.py','round2_watch.py','round2_report.py','round2_audit_r1.py','manage_e2e.py','analyze_e2e_large.py']:
         if (B.parent/name).exists():(target/name).write_bytes((B.parent/name).read_bytes())
     write(R/'SOURCE.json',read(c.RUNS/'E2E_SOURCE.json'));write(R/'SYNC.json',read(c.RUNS/'E2E_SYNC.json'))
 
@@ -168,6 +168,13 @@ def finish():
         for method,result in report['results'].items():
             comp=result['comparison'];btc=result['sources'].get('BTC',{})
             lines.append(f'- {epoch}/{method}: delta kits={comp["kit_delta"] if comp else "nonfinite"},BTC={btc.get("kit_delta")},maxwall={result["max_wall"]:.2f}s; failed={[k for k,v in result["gates"].items() if not v]}.')
+            if comp and '_VAL' in epoch:lines.append(f'  WA meanCI95={comp["mean_WA_ci95"]};worstkitdelta={comp["worst_kit_delta"]}.')
+            if step=='R2':
+                diag=result['diagnostics']['candidate'];ref=result['diagnostics']['control']
+                lines.append(f'  True mingap={diag["true_minimum_gap_mm"]}mm;jitter-repairedcases={diag["jitter_repaired_cases"]};marginfallbackcases={diag["margin_fallback_cases"]} vs{ref["margin_fallback_cases"]}.')
+            if step=='R3':
+                pairs=result['diagnostics'].get('mm_per_kit',{}).get('pairs',[])
+                lines.append(f'  Descriptive strip/block mm-per-kit has{len(pairs)} samecase/seed pairs; different k/CPUallocation,not strict matched-block causal evidence.')
     lines.extend([f'- Evidence: `runs/ROUND2/{step}_*_SUMMARY.json`, receipts, hashes and run URLs.',
                   f'- Rows: `{step}_ROWS.jsonl`; no edits selected from VAL or confirmation outcomes.'])
     assert len(lines)<60;(N/(step+'.md')).write_text('\n'.join(lines)+'\n',encoding='utf8')

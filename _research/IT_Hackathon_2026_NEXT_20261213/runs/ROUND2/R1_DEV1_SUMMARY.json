@@ -65,9 +65,11 @@
         "valid_margin": true,
         "max_wall110": true,
         "finite_scores": true,
+        "control_valid_margin": true,
+        "control_maxwall110": true,
         "total_nondecreasing": true,
         "BTC_improves": true,
-        "fallback35": true,
+        "fallback35": false,
         "default_loss_le1": false
       },
       "passed": false,
@@ -170,9 +172,11 @@
         "valid_margin": true,
         "max_wall110": true,
         "finite_scores": true,
+        "control_valid_margin": true,
+        "control_maxwall110": true,
         "total_nondecreasing": true,
         "BTC_improves": true,
-        "fallback35": true,
+        "fallback35": false,
         "default_loss_le1": false
       },
       "passed": false,
@@ -217,5 +221,6 @@
   "bootstrap_seed": 20261213,
   "seed": 42,
   "locked_read": false,
-  "default_changed": false
+  "default_changed": false,
+  "audit_correction": "Raw child fallback_reserve_met only covered no-certified-block abort. Corrected gate audits every actual fallback budget. Already rejected; no native rerun, parameter change or reselection."
 }

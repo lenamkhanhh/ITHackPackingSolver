@@ -5,6 +5,11 @@ import round2_manage as m
 from analyze_e2e_large import compare
 
 
+def margin_fallback(metric):
+    metric=metric or {}
+    return metric.get('margin_fallback_count',0)>0 or (metric.get('fallback_meta') or {}).get('margin_fallback_used',False)
+
+
 def summarize(plan,rows,method,reference='control'):
     ids=[c['id'] for c in plan['cases']]
     own={r['case_id']:r for r in rows if r['method']==method}
@@ -23,19 +28,22 @@ def summarize(plan,rows,method,reference='control'):
         if plan['cohort']=='val':gates.update(WA_ci_negative=comp['mean_WA_ci95'][1]<0,worst_loss_le1=comp['worst_kit_delta']>=-1)
     default_comp=None
     if plan['step']=='R1':
-        gates['fallback35']=all((r['metric'] or {}).get('fallback_reserve_met',False) for r in own.values())
+        # Audit the actual paid budget, not the old child flag which only
+        # covered aborts before the first certified block. Raw rows stay intact.
+        gates['fallback35']=all((not ((r['metric'] or {}).get('fallback_used') or (r['metric'] or {}).get('source')=='timed_original_default' or (r['metric'] or {}).get('block_abort_s') is not None))
+            or (r['metric'] or {}).get('fallback_seconds',0)>=35 for r in own.values())
         if 'default' in plan['methods']:
             default={r['case_id']:r for r in rows if r['method']=='default'}
             gates['default_loss_le1']=min(own[k]['n']-default[k]['n'] for k in ids)>=-1
             default_comp=compare(ids,own,default)
     if plan['step']=='R2':
-        gates['margin_fallback_no_increase']=sum((r['metric'] or {}).get('margin_fallback_count',0)>0 for r in own.values())<=sum((r['metric'] or {}).get('margin_fallback_count',0)>0 for r in ref.values())
+        gates['margin_fallback_no_increase']=sum(margin_fallback(r['metric']) for r in own.values())<=sum(margin_fallback(r['metric']) for r in ref.values())
     diagnostics={}
     for name,index in [('candidate',own),('control',ref)]:
         metrics=[r['metric'] or {} for r in index.values()]
         gaps=[v['true_minimum_gap_mm'] for v in metrics if v.get('true_minimum_gap_mm') is not None]
         diagnostics[name]=dict(jitter_repaired_cases=sum(v.get('jitter_repaired',False) for v in metrics),
-            margin_fallback_cases=sum(v.get('margin_fallback_count',0)>0 for v in metrics),
+            margin_fallback_cases=sum(margin_fallback(v) for v in metrics),
             true_minimum_gap_mm=min(gaps) if gaps else None,
             early_abort_cases=sum(v.get('block_abort_s') is not None for v in metrics),
             fallback_cases=sum(v.get('fallback_used',v.get('source')=='timed_original_default') for v in metrics))
@@ -56,6 +64,12 @@ def summarize(plan,rows,method,reference='control'):
             events=[event for arm in arms if arm['arm']=='periodic' for event in arm['metric'].get('periodic_events',[]) if event.get('kept')]
             if values and events:matched.append(dict(case_id=caseid,control_mm_per_kit=min(values),periodic_mm_per_kit=min(e['mm_per_kit'] for e in events)))
         diagnostics['mm_per_kit']=dict(pairs=matched,caveat='Samecase/seed; differentk and CPUallocation, descriptive only')
+        metrics=[r['metric'] or {} for r in own.values()]
+        periodic_arms=[arm for metric in metrics for arm in metric.get('arms',[]) if arm['arm']=='periodic']
+        diagnostics['periodic_usage']=dict(arm_safe_cases=sum(arm['safe'] for arm in periodic_arms),
+            arm_process_failures=sum(arm['execution']['status']!='OK' for arm in periodic_arms),
+            kept_strip_cases=sum(any(event.get('kept') for event in arm['metric'].get('periodic_events',[])) for arm in periodic_arms),
+            final_selected_cases=sum(metric.get('source')=='periodic' for metric in metrics))
     return dict(comparison=comp,sources=sources,max_wall=maxwall,accepted=sum(r['accepted'] for r in own.values()),
                 cases=len(ids),gates=gates,passed=all(gates.values()),diagnostics=diagnostics,default_comparison=default_comp)
 

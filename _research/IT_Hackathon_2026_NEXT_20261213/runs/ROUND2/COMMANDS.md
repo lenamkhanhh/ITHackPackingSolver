@@ -15,3 +15,7 @@ All operator commands run from D:/Code/Code/AIO/Code/ZaloAIC unless an explicit 
 - Exact native commands are reconstructed from the frozen PLAN methods plus e2e_engine/e2e26/round2/runner.py. Per-run source commits,assigned cases,input hashes,output manifests,3CPU affinity,wall120s and checker hash are in rows/receipts/run URLs.
 - Default-wrapper equivalence: only3 import directory substitutions differ from FINAL; normalized source equality asserted in DEFAULT_WRAPPER_EQUIVALENCE.json. The protected FINAL files and checker are unchanged.
 - One premature artifact collection attempt while R1 rejudge was still running returned no artifact; waited for completion and downloaded the original runs. No native rerun.
+
+- R1 audit correction: raw fallback_reserve_met flag was scoped to pre-certified-block aborts; re-evaluated actual fallback_seconds. lt_dinh_thang_hang_026 has9.87/9.84s fallback,so full35s requirement also fails. Both methods were already OFF; raw rows unchanged,no rerun or reselection.
+- R2_VAL:98verified rows,49paired cases. Candidate1239 vscontrol1245,BTC+2,worstkitdelta−3,CI crosses0; R2 OFF,VAL consumed once.
+- R3_DEV1: two fixed densities.90/.82 in one paired sweep,no further DEV revisions; baseline remains control90.
