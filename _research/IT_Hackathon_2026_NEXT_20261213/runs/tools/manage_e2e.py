@@ -28,6 +28,8 @@ def names():
                    'lib/m_arch/e2e_pairs.py','lib/m_arch/test_e2e_pairs.py'])
     result.update(['lib/m_arch/e2e_proxy_block.py','lib/m_arch/test_e2e_proxy_block.py',
                    'lib/m_arch/e2e_geometry_pipeline.py','lib/m_arch/test_e2e_geometry_pipeline.py'])
+    result.update(['lib/m_arch/e2e_window_lns.py','lib/m_arch/test_e2e_window_lns.py'])
+    result.update(['lib/m_arch/e2e_lns_probe.py','lib/m_arch/test_e2e_lns_probe.py'])
     result.update(git('ls-files','e2e26').splitlines())
     result.discard('e2e26/SOURCES.json')
     return sorted(result)
@@ -46,11 +48,11 @@ def sync():
         env=dict(os.environ,GIT_INDEX_FILE=str(ROOT/'.git'/f'e2e26-{remote}.index'))
         git('read-tree',parent,env=env)
         lines=[f'{entries[n][0]} {entries[n][1]}\te2e26_snapshot/{n}\n' for n in selected]
-        for wf in ['.github/workflows/e2e26.yml','.github/workflows/e2e26-tune.yml','.github/workflows/e2e26-val.yml']:
+        for wf in ['.github/workflows/e2e26.yml','.github/workflows/e2e26-tune.yml','.github/workflows/e2e26-val.yml','.github/workflows/e2e26-lnsprep.yml','.github/workflows/e2e26-lns.yml']:
             if wf not in entries:continue
             text=subprocess.check_output(['git','show','HEAD:'+wf],cwd=ROOT).decode()
             text=text.replace('    runs-on: ubuntu-24.04\n','    defaults:\n      run:\n        working-directory: e2e26_snapshot\n    runs-on: ubuntu-24.04\n')
-            for path in ['evidence.tar.enc','verified.tar.enc','pilot-artifacts']:
+            for path in ['evidence.tar.enc','verified.tar.enc','pilot-artifacts','source-artifacts','lns-inputs.tar.enc','probe-artifacts']:
                 text=text.replace('path: '+path+'\n','path: e2e26_snapshot/'+path+'\n')
             sha=git('hash-object','-w','--stdin',input=text.encode())
             lines.append(f'100644 {sha}\t{wf}\n')
@@ -63,9 +65,12 @@ def sync():
 def private_source():
     target=RUNS.parent/'e2e_engine'
     workflows=git('ls-files','.github/workflows/e2e26*.yml').splitlines()
+    manifest=json.loads(subprocess.check_output(['git','show','HEAD:e2e26/SOURCES.json'],cwd=ROOT))
     for n in names()+['e2e26/SOURCES.json']+workflows:
         # Copy exact Git blobs (LF), including redistributable native artifacts.
         path=target/n;path.parent.mkdir(parents=True,exist_ok=True)
+        if n in manifest and path.exists() and hashlib.sha256(path.read_bytes()).hexdigest()==manifest[n]:
+            continue
         path.write_bytes(subprocess.check_output(['git','show','HEAD:'+n],cwd=ROOT))
     write(RUNS/'E2E_SOURCE.json',dict(public_commit=git('rev-parse','HEAD'),files=len(names())+1+len(workflows),
        private_source='e2e_engine',write_vinh_repository=False))
