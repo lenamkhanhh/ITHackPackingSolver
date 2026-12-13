@@ -72,7 +72,7 @@
   "test_locked_used": false,
   "default_changed": false,
   "proposal_written": false,
-  "current_step": 3,
+  "current_step": 4,
   "retained_engine": "control90",
   "step1_accepted": false,
   "step1_stop_reason": "Failed DEV: BTC delta0; actual grow>=30 on23/40. Twelve mandatory >4% skips bound grow coverage to at most28/40 for the measured layouts. No second timing-only retune; code remains OFF. Validation untouched.",
@@ -107,5 +107,6 @@
   "step3_finite_confirmation_pairs": 370,
   "step3_independent_measured_cases": 37,
   "step3_pending_fullpipeline": true,
-  "step3_infrastructure_replays": 1
+  "step3_infrastructure_replays": 1,
+  "step3_accepted": false
 }

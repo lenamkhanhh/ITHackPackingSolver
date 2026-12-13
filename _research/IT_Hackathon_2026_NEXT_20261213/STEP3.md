@@ -1,37 +1,29 @@
-# Bước 3 — chỉnh tham số Sparrow: đang xác nhận
+# Bước3 — tham số tốt trung bình, chưa qua cổng hồi quy
 
-Trạng thái: xác nhận độ dài khối đạt; đang chuẩn bị so cả pipeline120s; chưa dùng val.
+Nguồn: Sparrow MIT6186a79,jagua-rs MPL2.0; patch CLI tự viết23tham số,không sao chép đối thủ.
+Năm test Rust cấu hình đạt; các test controller/fallback chạy bằng giả lập, không solve trên laptop.
 
-- Engine được giữ vẫn là khối cũ. SIMD, parallel và grow35 đều tắt.
-- Patch tự viết trên Sparrow MIT 6186a79 đọc23tham số qua cờ --tune-file; không lấy code/patch/hằng số tối ưu của đối thủ.
-- Bản portable và SIMD đã build trên Actions; năm test Rust cấu hình đạt. Thực nghiệm bước3 dùng bản portable.
-- Khóa trước kết quả: DEV40, seed42; mỗi ca chọn khối lớn nhất trong lịch k cũ, rồi so mặc định với4cài đặt ngẫu nhiên.
-- Có160cài đặt ngẫu nhiên, nhưng chỉ40ca độc lập; mỗi cài đặt được so với mặc định trên cùng runner/3CPU.
-- Mỗi native40s; chặn cứng50s mỗi phương pháp,120s toàn cặp, tính cả nạp dữ liệu/kiểm tra/ghi tệp.
-- Đây là đo độ dài khối, chưa phải kết quả solver120s. Cả hai nhánh dùng cùng binary đã patch, chỉ khác tham số.
-- Xếp các cài đặt thành nhiều job Actions; không chia bớt ba CPU của mỗi phương pháp.
-- Sau hồi quy sẽ khóa một cấu hình ghép, xác nhận với binary chỉ sửa deadline trên ít nhất300cặp khối/seed mới.
-- Dự kiến xác nhận10seed ×40ca để còn ít nhất300cặp đo được nếu vài ca không dựng được khối; thống kê vẫn bootstrap theo40ca.
-- Chỉ khi xác nhận khối tốt mới so cả pipeline120s, rồi mới xem xét dùng val một lần.
+Dò DEV40/seed42:160cặp,148cặp đo được/37ca; ba ca không khởi tạo được khối ở cả hai nhánh.
+Hồi quy23biến có đủ hạng; quy tắc chọn sáu biến đã khóa trước khi đọc kết quả.
+Chọn:proxy epsilon0,005;GLSmax/min1,602278/1,114972;compression shrinkmax0,0018803;focused samples45;compression patience45.
+Checker,khe1mm và margin1,0001mm giữ nguyên.
 
-Kết quả dò: 160cặp,148cặp đo được trên37ca; ba ca không dựng được khối ở cả hai nhánh.
-Không có lượt trial thất bại khi đối chứng thành công. Đã kiểm lại độc lập320rows trên3repo.
-Hồi quy có đủ hạng23; quy tắc chọn đã khóa trước lúc đọc rows.
+Xác nhận bằng400cặp khối/seed mới,370cặp đo được/37ca:
+- Khối ngắn hơn2,0588mm/bộ trung bình theo ca;CI95%[-3,6697;-0,7509],tương đối-0,4995%.
+- BTC:280cặp/28ca,ngắn hơn2,3188mm/bộ;CI95%[-3,1966;-1,5406],tương đối-0,5724%.
+- Không phát sinh thất bại khi đối chứng thành công. Seed không được coi là ca độc lập.
 
-| Tham số | Mặc định upstream | Cấu hình ghép |
-|---|---:|---:|
-| proxy epsilon/diameter | 0,01 | 0,005 |
-| GLS max/min increment | 2 / 1,2 | 1,602278 / 1,114972 |
-| Compression shrink max | 0,0005 | 0,0018803 |
-| Exploration focused samples | 25 | 45 |
-| Compression patience | 100 | 45 |
+| Cả pipeline120s | Khối cũ | Tuned | Chênh BTC | Thắng/hòa/thua | Ca thua nhất |
+|---|---:|---:|---:|---|---:|
+| DEV40 hợp lệ sau sửa đóng gói | 982 | 993 | +2 | 6/30/4 | -1 |
+| VAL49 dùng đúng một lần | 1.237 | 1.255 | +7 | 13/30/6 | **-2** |
 
-Đây là lựa chọn từ DEV, chưa phải bằng chứng cải thiện. Proxy epsilon là tham số hàm tối ưu; checker, khe1mm và margin1,0001mm giữ nguyên.
-Xác nhận400cặp khối/seed mới:370cặp đo được trên37ca, không coi400cặp là400ca độc lập.
-Giảm2,0588mm/bộ trung bình theo ca; CI95%[-3,6697;-0,7509]; tương đối-0,4995%.
-Riêng BTC:280cặp/28ca, giảm2,3188mm/bộ; CI95%[-3,1966;-1,5406]; tương đối-0,5724%.
-Không có trial thất bại khi đối chứng thành công.370cặp thắng/hòa/thua233/0/137 theo độ dài, không phải số bộ.
-Chưa giữ làm mặc định: phải qua DEV40 cả pipeline và VAL49 một lần.
-DEV2 đầu bị thiếu quyền chạy binary:40ca chỉ chạy fallback, không tính là đo thuật toán đã tune. Lưu nguyên rows lỗi; REPAIR1 chỉ sửa quyền thực thi/kiểm tra khởi động, giữ nguyên bảy hash engine/config/checker.
+VAL giảm tổng WA11.834.638mm²;CI95% chênh WA trung bình/ca[-611.287,03;-23.572,64].
+Ứng viên49/49hợp lệ và đạt margin;wall lớn nhất103,85s.
+**Không giữ:** không qua cổng không có ca thua quá1bộ. Không chỉnh tiếp theo ca VAL.
+Hai lượt DEV cho phép đã dùng; lượt đầu của DEV2 thiếu quyền chạy binary và chỉ chạy fallback.
+Giữ riêng toàn bộ lỗi;REPAIR1 chỉ sửa quyền thực thi/CLIhelp,bảy hash engine/config/checker không đổi.
 
-[Thiết kế](./runs/STEP3_SEARCH1_PLAN.json) · [Model](./runs/STEP3_SEARCH1_MODEL.json) · [Quy tắc chọn](./runs/STEP3_SELECTION_RULE.json) · [Rows xác nhận800lượt](./runs/STEP3_CONFIRM_ROWS.jsonl) · [CI/gate](./runs/STEP3_CONFIRM_SUMMARY.json).
+Bước4 bắt đầu từ khối cũ; tuned/SIMD/parallel/grow35 đều tắt. Mặc định FINAL chưa đổi.
+
+[Rows xác nhận](./runs/STEP3_CONFIRM_ROWS.jsonl) · [CI khối](./runs/STEP3_CONFIRM_SUMMARY.json) · [DEV](./runs/STEP3_DEV2_REPAIR1_SUMMARY.json) · [VAL](./runs/STEP3_VAL_SUMMARY.json) · [Sửa đóng gói](./runs/STEP3_DEV2_PACKAGING_REPAIR.json).
