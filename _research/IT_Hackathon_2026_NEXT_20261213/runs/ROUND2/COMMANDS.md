@@ -19,3 +19,5 @@ All operator commands run from D:/Code/Code/AIO/Code/ZaloAIC unless an explicit 
 - R1 audit correction: raw fallback_reserve_met flag was scoped to pre-certified-block aborts; re-evaluated actual fallback_seconds. lt_dinh_thang_hang_026 has9.87/9.84s fallback,so full35s requirement also fails. Both methods were already OFF; raw rows unchanged,no rerun or reselection.
 - R2_VAL:98verified rows,49paired cases. Candidate1239 vscontrol1245,BTC+2,worstkitdelta−3,CI crosses0; R2 OFF,VAL consumed once.
 - R3_DEV1: two fixed densities.90/.82 in one paired sweep,no further DEV revisions; baseline remains control90.
+
+- LARGE_REFERENCE one host failed during pip import with binascii.so Input/output error. Input restore/native worker step was SKIPPED,no round2-18 artifact. Saved original job steps/log/artifact list,then gh run rerun49145470172 --job151180100207 only;32completed pairs retained. Same commit/CPU/seed/budget/checker. No whole-cohort rerun.

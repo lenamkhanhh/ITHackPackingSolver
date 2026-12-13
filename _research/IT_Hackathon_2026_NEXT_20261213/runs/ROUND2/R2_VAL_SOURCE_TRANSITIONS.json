@@ -1,0 +1,35 @@
+{
+  "posthoc_report_only": true,
+  "no_retuning": true,
+  "transitions": [
+    {
+      "case_id": "lt_tron_khe_1mm_060",
+      "source": "Vinh",
+      "control_source": "timed_original_default",
+      "candidate_source": "selected_engine",
+      "control_n": 2,
+      "candidate_n": 2,
+      "delta": 0
+    },
+    {
+      "case_id": "lt_tron_khe_1mm_016",
+      "source": "Vinh",
+      "control_source": "timed_original_default",
+      "candidate_source": "selected_engine",
+      "control_n": 2,
+      "candidate_n": 2,
+      "delta": 0
+    },
+    {
+      "case_id": "lt_dinh_thang_hang_021",
+      "source": "Vinh",
+      "control_source": "timed_original_default",
+      "candidate_source": "selected_engine",
+      "control_n": 90,
+      "candidate_n": 90,
+      "delta": 0
+    }
+  ],
+  "delta": 0,
+  "causality": "Association across timed stochastic runs,not a controlled ablation of fallback selection"
+}
