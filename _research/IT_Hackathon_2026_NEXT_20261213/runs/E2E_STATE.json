@@ -57,7 +57,7 @@
     "2": 1,
     "3": 2,
     "4": 1,
-    "5": 0
+    "5": 1
   },
   "validation_used": {
     "1": false,
@@ -109,5 +109,6 @@
   "step3_pending_fullpipeline": true,
   "step3_infrastructure_replays": 1,
   "step3_accepted": false,
-  "step4_accepted": false
+  "step4_accepted": false,
+  "step5_component_used": true
 }
