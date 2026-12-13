@@ -11,6 +11,9 @@ def dispatch(cohort):
     plan=json.loads((c.ROOT/f'e2e26/large/{cohort}.json').read_text());state=json.loads((c.RUNS/'E2E_STATE.json').read_text())
     for path,digest in state['guards'].items():assert c.hashlib.sha256((c.PRIVATE/path).read_bytes()).hexdigest()==digest
     assert state.get('step6_qualified')
+    pinned=json.loads((c.RUNS/'STEP7_FIXED_SOLVER.json').read_text())['files']
+    manifest=json.loads((c.ROOT/'e2e26/SOURCES.json').read_text())
+    assert all(manifest[k]==v for k,v in pinned.items()),'Solver changed during large audit'
     if cohort.startswith('locked'):
         assert state.get('step7_passed') and state.get('frozen_code') and state['current_step']==8
     else:
