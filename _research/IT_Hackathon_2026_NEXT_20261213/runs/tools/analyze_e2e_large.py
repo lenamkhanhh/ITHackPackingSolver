@@ -26,6 +26,7 @@ def analyze(cohort):
     max_wall=max(r['execution']['wall_seconds'] for r in own)
     result=dict(cohort=cohort,cases=len(ids),candidate_kits=sum(r['n'] for r in own),
         accepted=sum(r['accepted'] for r in own),margin_ok=sum(r['margin']['margin_ok'] for r in own),
+        empty_output_cases=sum(r['n']==0 for r in own),
         max_wall=max_wall,budget=120,cpus=3,checker_unchanged=True,default_rerun=False,
         cached_default_is_different_runner=True,comparisons={})
     gates=dict(all_valid_margin=valid,max_wall110=max_wall<=110)
