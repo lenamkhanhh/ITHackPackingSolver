@@ -1,5 +1,5 @@
 {
-  "plan_sha256": "00f1f3deecc3b1a51c78f22577aa71121bdd7bbf433e733a6386456737054cc1",
+  "plan_sha256": "c51715310ee007fb2c1b8752de3e1204d54bc520dc27242ad3779a3b4a4b1dd6",
   "next_directions_sha256": "1f5cc3c7c528b419536e4d1e4d496bf33a4c5d22bcededbef1de8681fb102c8d",
   "private_repository": "lenamkhanhh/ITHackPackingSolver",
   "write_vinh_repository": false,
@@ -78,9 +78,27 @@
   "step1_stop_reason": "Failed DEV: BTC delta0; actual grow>=30 on23/40. Twelve mandatory >4% skips bound grow coverage to at most28/40 for the measured layouts. No second timing-only retune; code remains OFF. Validation untouched.",
   "step2_accepted": false,
   "step2_stop_reason": "Joint SIMD/three1worker/24-40piece candidate loses9kits, BTC loses10; matched BTC block thickness worsens0.333percent. Reject bundle after1/2DEV attempts; individual SIMD effect is not isolated. No validation consumed.",
-  "pending_user_decision": "Step7/8 BTC210 and reference7 overlap locked; question pending. Do not read locked inputs before answer/step8.",
   "validation_policy": "49 canonical val cases: exclude reference set_000075 before any val input/outcome; no replacement.",
   "historical_holdout_policy": "Report100 required cases plus separate95 excluding frozenDEV40 overlap; do not call all100 unseen.",
   "step3_wide_attempts": 1,
-  "STEP3_SEARCH1_source": "cec0be83819283e089b322f9055923acc05c1d60"
+  "STEP3_SEARCH1_source": "cec0be83819283e089b322f9055923acc05c1d60",
+  "plan_revisions": [
+    {
+      "previous_sha256": "00f1f3deecc3b1a51c78f22577aa71121bdd7bbf433e733a6386456737054cc1",
+      "new_sha256": "c51715310ee007fb2c1b8752de3e1204d54bc520dc27242ad3779a3b4a4b1dd6",
+      "reason": "User chose preserve locked; reread amended steps7-8 on2026-12-13"
+    }
+  ],
+  "resolved_split_policy": {
+    "user_approved": true,
+    "step7_btc_cases": 790,
+    "step7_reference_cases": 33,
+    "step8_locked_btc": 210,
+    "step8_locked_other": 90,
+    "step8_locked_reference": 7,
+    "freeze_after_step7": true,
+    "no_old_default_rerun": true,
+    "cached_comparisons_exact_subset": true,
+    "candidate_locked_reference_reused_from_locked_run": true
+  }
 }

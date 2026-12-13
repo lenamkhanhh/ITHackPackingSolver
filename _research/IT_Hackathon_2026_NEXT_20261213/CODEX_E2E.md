@@ -200,18 +200,29 @@ Hướng có cửa vượt minhkoytech.
 
 ### Bước 7: duyệt lớn
 
+**Bỏ ra mọi ca thuộc `test_locked`.** Các ca này chỉ chạy ở Bước 8. Nghĩa là bỏ 7 ca trong 40 ca tham chiếu và 210 ca trong 1.000 ca BTC.
+
 Chạy theo thứ tự, mỗi tập 1 lần:
 1. **Holdout 100 ca** (`HOLDOUT_20261212/PLAN.json`): so cặp với mặc định cũ.
-2. **40 ca tham chiếu**: chạy cùng `minh:3` để so với minhkoytech trên cùng máy. Dùng workflow `minh.yml` đã có trên geo-sweeps, trong đó code của họ chỉ clone lúc chạy.
-3. **Đủ 1.000 ca BTC**: chia đều 3 tài khoản.
+2. **33 ca tham chiếu** (40 ca trừ 7 ca locked): chạy cùng `minh:3` để so với minhkoytech trên cùng máy. Dùng workflow `minh.yml` đã có trên geo-sweeps, trong đó code của họ chỉ clone lúc chạy.
+3. **790 ca BTC** (1.000 ca trừ 210 ca locked): chia đều 3 tài khoản.
+
+Mốc so sánh lấy từ các hàng đã có của mặc định cũ và của `minh:3`, tính trên **đúng tập con này**. Không chạy lại mặc định cũ.
 
 **Đạt khi:**
 - Holdout: CI không chứa 0, không có ca thua quá 1 bộ.
-- 1.000 ca: 100% hợp lệ, tổng bộ > 18.606.
+- 790 ca: 100% hợp lệ, tổng bộ lớn hơn tổng của mặc định cũ trên cùng 790 ca.
+- 33 ca: tổng bộ ≥ tổng của `minh:3` trên cùng 33 ca.
+
+Qua Bước 7 thì **đóng băng code**: ghi commit hash. Sau mốc này không sửa gì nữa.
 
 ### Bước 8: chốt
 
-- Chạy `test_locked` **1 lần duy nhất** và ghi kết quả. Không chỉnh gì sau khi thấy kết quả này.
+- Chạy bằng đúng commit đã đóng băng, **1 lần duy nhất**, gồm:
+  - toàn bộ `test_locked` (210 ca BTC và 90 ca bổ sung);
+  - 7 ca tham chiếu thuộc locked, chạy cùng `minh:3`.
+- Ghép với kết quả Bước 7 để ra số đủ 1.000 ca (so với 18.606) và đủ 40 ca (so với 805). Số này chỉ dùng để báo cáo, không dùng để quyết định chỉnh tiếp.
+- Không chỉnh gì sau khi thấy kết quả này.
 - Viết báo cáo tổng, 1 trang, vào `docs/khanh/`.
 - **Dừng và hỏi anh Khánh** trước khi:
   - đổi mặc định;
