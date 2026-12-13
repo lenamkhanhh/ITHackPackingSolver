@@ -115,5 +115,7 @@
   "step5_accepted": false,
   "step5_stop_reason": "Both component revisions fail ALL actual-mm/sec CI gate; final pipeline loses3 BTC kits. DEV limit reached; VAL untouched.",
   "step6_qualified": true,
-  "STEP7_HOLDOUT_started": true
+  "STEP7_HOLDOUT_started": true,
+  "step7_holdout_completed": true,
+  "step7_holdout_passed": false
 }

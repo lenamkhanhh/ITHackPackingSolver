@@ -40,5 +40,6 @@ names+=['manage_e2e_lns.py','analyze_e2e_lns.py','close_e2e_step4.py']
 names+=['regrade_e2e_lns.py','prepare_e2e_step5_last.py']
 names+=['close_e2e_step5.py']
 names+=['close_e2e_step6.py','prepare_e2e_large.py','manage_e2e_large.py']
+names+=['analyze_e2e_large.py','prepare_e2e_cached.py','pin_e2e_audit_candidate.py','prepare_e2e_blackbox_reuse.py']
 for name in names:(target/name).write_bytes((ROOT.parent/name).read_bytes())
 print('Exact runtime and original operator scripts archived in our private research directory')

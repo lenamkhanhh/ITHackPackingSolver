@@ -1,5 +1,5 @@
 """One evaluation per fixed cohort, data-only collection, no local native work."""
-import argparse,json,math,os,subprocess,tarfile
+import argparse,json,math,os,re,subprocess,tarfile
 from pathlib import Path
 import manage_e2e as c
 
@@ -37,29 +37,43 @@ def dispatch(cohort):
         if any(r['repository']==repo for r in runs):continue
         source=main if i==0 else sync[repo]['commit']
         args=[]
+        minh_artifact_run=None
+        reuse=c.RUNS/'STEP7_BLACKBOX_REUSE.json'
+        if cohort=='reference' and reuse.exists():
+            minh_artifact_run=json.loads(reuse.read_text())[repo]['run_id']
+            args+=['-f','minh_run='+str(minh_artifact_run)]
         if cohort.startswith('locked'):
             source=state['frozen_code']['repositories'][repo]
             data=json.loads((c.RUNS/'LOCKED_PAYLOAD_RUNS.json').read_text())
             args+=['-f','solver_commit='+source,'-f','data_run='+str(next(r['databaseId'] for r in data if r['repository']==repo))]
             if cohort=='locked_reference':
                 baseline=json.loads((c.RUNS/'STEP7_REFERENCE_RUNS.json').read_text())
-                args+=['-f','minh_run='+str(next(r['databaseId'] for r in baseline if r['repository']==repo))]
+                prior=next(r for r in baseline if r['repository']==repo)
+                minh_artifact_run=prior.get('minh_artifact_run',prior['databaseId'])
+                args+=['-f','minh_run='+str(minh_artifact_run)]
         expected_title=f'Large frozen audit {cohort} shard {i}'
         prior=json.loads(c.gh_read('run','list','-R',repo,'--workflow','e2e26-large.yml','--limit','20','--json','databaseId,headSha,status,url,displayTitle'))
         found=[r for r in prior if r['displayTitle']==expected_title and (r['headSha']==source or cohort.startswith('locked'))]
-        batches=list(range(math.ceil(sum(j%3==i for j in range(len(plan['cases'])))/2)))
+        size=1 if cohort in ['reference','locked_reference'] else 2
+        batches=list(range(math.ceil(sum(j%3==i for j in range(len(plan['cases'])))/size)))
         if not found:
-            print(subprocess.check_output(['gh','workflow','run','e2e26-large.yml','-R',repo,'-f','cohort='+cohort,
-                '-f',f'shard={i}','-f','batches='+json.dumps(batches,separators=(',',':')),*args],text=True).strip(),flush=True)
-            prior=json.loads(c.gh_read('run','list','-R',repo,'--workflow','e2e26-large.yml','--limit','20','--json','databaseId,headSha,status,url,displayTitle'))
-            found=[r for r in prior if r['displayTitle']==expected_title]
+            accepted=subprocess.check_output(['gh','workflow','run','e2e26-large.yml','-R',repo,'-f','cohort='+cohort,
+                '-f',f'shard={i}','-f','batches='+json.dumps(batches,separators=(',',':')),*args],text=True).strip()
+            print(accepted,flush=True)
+            direct=re.search(r'https://github.com/[^\s]+/actions/runs/(\d+)',accepted)
+            if direct:
+                found=[dict(databaseId=int(direct.group(1)),headSha=source,status='queued',url=direct.group(0),displayTitle=expected_title)]
+            else:
+                prior=json.loads(c.gh_read('run','list','-R',repo,'--workflow','e2e26-large.yml','--limit','20','--json','databaseId,headSha,status,url,displayTitle'))
+                found=[r for r in prior if r['displayTitle']==expected_title]
         if not found:raise RuntimeError('Dispatch accepted; resume to retrieve receipt')
-        runs.append(dict(repository=repo,shard=i,solver_source_commit=source,**found[0]));c.write(receipt,runs)
+        runs.append(dict(repository=repo,shard=i,solver_source_commit=source,cases_per_job=size,minh_artifact_run=minh_artifact_run,**found[0]));c.write(receipt,runs)
         print(json.dumps(runs[-1]),flush=True)
 
 
 def collect(cohort):
     runs=json.loads((c.RUNS/(tag(cohort)+'_RUNS.json')).read_text());rows=[];receipts=[]
+    assert len(runs)==3,'Need all three original dispatch receipts'
     env=dict(os.environ,MVP_ARTIFACT_KEY=(c.PRIVATE/'.git/ithack-mvp-dataset-20261213-artifact.key').read_text().strip())
     for r in runs:
         dest=c.RUNS.parent/f"remote_reports/{tag(cohort)}/{r['shard']}";dest.mkdir(parents=True,exist_ok=True)
