@@ -26,6 +26,13 @@ Chạy CLI trực tiếp chỉ kiểm chức năng; so sánh công bằng phải
 Workflow `e2e26-large.yml` lưu trong `e2e_engine/.github/workflows/` thực hiện việc đó.
 Không sửa code, seed hay cấu hình của lượt audit đã có kết quả.
 
+## Điều phối 6 tài khoản
+
+790ca được chia132/132/132/132/131/131,trên6repo đã có;không tạo tài khoản/repo mới.
+Đo thực tế:3acc cũ đạt20job đồng thời và xong~14phút;3acc mới cao nhất8job,xong37–38,65phút.
+Chia đều số ca vì vậy tạo đuôi chậm;lượt mới nên chia theo throughput thực tế,không dựa vào số acc.
+Số đo/khuyến nghị nằm ở `runs/SIX_ACCOUNT_THROUGHPUT.json`;không rerun audit này để thử điều phối.
+
 ## Bản code và dữ liệu thực tế
 
 - `runs/STEP7_FIXED_SOLVER.json`:hash80file engine cố định qua cả3cohort.
@@ -69,6 +76,7 @@ Locked300 chưa được đọc;7ca tham chiếu locked là tập con của300,k
 (N/'REPRODUCE.md').write_text(repro,encoding='utf8')
 base=subprocess.check_output(['git','rev-parse','91b6a9f^'],cwd=PRIVATE,text=True).strip()
 files=subprocess.check_output(['git','diff','--name-only',base,'HEAD','--',relative,'README.md','docs/khanh'],cwd=PRIVATE,text=True).splitlines()
+files+=subprocess.check_output(['git','diff','--cached','--name-only','--',relative,'README.md','docs/khanh'],cwd=PRIVATE,text=True).splitlines()
 anticipated=[f'{relative}/STEP7.md',f'{relative}/STEP7_ROWS.jsonl',f'{relative}/REPRODUCE.md',
     f'{relative}/CURRENT_STATUS.md',f'{relative}/runs/IMPLEMENTATION_COMMANDS.md','docs/khanh/CODEX_E2E_REPORT.md']
 files=sorted(set(files+anticipated))
@@ -127,6 +135,13 @@ python _publish/prepare_e2e_large.py pack --cohort btc
 python _publish/package_e2e_tune.py
 python _publish/manage_e2e_large.py dispatch --cohort btc
 python _publish/status_e2e_large.py --cohort btc
+python _publish/manage_e2e_large.py collect --cohort btc
+python _publish/analyze_e2e_large.py --cohort btc
+python _publish/summarize_e2e_throughput.py
+python _publish/inspect_e2e_worst.py
+python _publish/finalize_codex_e2e.py
+python _publish/write_e2e_reproduction_notes.py
+python _publish/verify_e2e_delivery.py
 ```
 
 `prepare_*`, `close_*`,source hashing/sync và packaging chỉ sửa source/metadata hoặc sao chép data;không solve.

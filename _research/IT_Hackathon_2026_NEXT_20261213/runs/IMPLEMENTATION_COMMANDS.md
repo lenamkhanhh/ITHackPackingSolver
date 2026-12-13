@@ -50,6 +50,13 @@ python _publish/prepare_e2e_large.py pack --cohort btc
 python _publish/package_e2e_tune.py
 python _publish/manage_e2e_large.py dispatch --cohort btc
 python _publish/status_e2e_large.py --cohort btc
+python _publish/manage_e2e_large.py collect --cohort btc
+python _publish/analyze_e2e_large.py --cohort btc
+python _publish/summarize_e2e_throughput.py
+python _publish/inspect_e2e_worst.py
+python _publish/finalize_codex_e2e.py
+python _publish/write_e2e_reproduction_notes.py
+python _publish/verify_e2e_delivery.py
 ```
 
 `prepare_*`, `close_*`,source hashing/sync và packaging chỉ sửa source/metadata hoặc sao chép data;không solve.

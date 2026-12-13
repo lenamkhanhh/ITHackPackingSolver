@@ -1,5 +1,5 @@
 {
-  "plan_sha256": "3da4866f51ff57fc501ee6169c9810bd89ed231fb9f78a91f7391f8d6d494806",
+  "plan_sha256": "da91014bea2846d78bbe06c4c1f31d0402ac15bacacc687ce18e65ece4349cf6",
   "next_directions_sha256": "1f5cc3c7c528b419536e4d1e4d496bf33a4c5d22bcededbef1de8681fb102c8d",
   "private_repository": "lenamkhanhh/ITHackPackingSolver",
   "write_vinh_repository": false,
@@ -92,6 +92,11 @@
       "previous_sha256": "c51715310ee007fb2c1b8752de3e1204d54bc520dc27242ad3779a3b4a4b1dd6",
       "new_sha256": "3da4866f51ff57fc501ee6169c9810bd89ed231fb9f78a91f7391f8d6d494806",
       "reason": "Explicit user override authorizes6 existing Actions accounts; no solver/data/seed/budget change"
+    },
+    {
+      "previous_sha256": "3da4866f51ff57fc501ee6169c9810bd89ed231fb9f78a91f7391f8d6d494806",
+      "new_sha256": "da91014bea2846d78bbe06c4c1f31d0402ac15bacacc687ce18e65ece4349cf6",
+      "reason": "Persist already-authorized own-private destination; Vinh is read-only reference; no benchmark changes"
     }
   ],
   "resolved_split_policy": {
@@ -145,5 +150,13 @@
   "step7_reference_passed": false,
   "six_accounts_ready": true,
   "STEP7_BTC_started": true,
-  "btc790_used": true
+  "btc790_used": true,
+  "step7_btc_completed": true,
+  "step7_btc_passed": true,
+  "step7_passed": false,
+  "step7_all_cohorts_completed": true,
+  "task_status": "completed_nonlocked_audit_failed_quality_gates",
+  "step8_status": "blocked_by_step7_quality_gates",
+  "no_more_tuning_on_audit": true,
+  "report_written": true
 }

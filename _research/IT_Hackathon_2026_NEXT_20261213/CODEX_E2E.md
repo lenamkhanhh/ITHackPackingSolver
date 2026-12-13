@@ -53,12 +53,12 @@ Vi phạm là dừng lại hỏi anh Khánh.
 8. Chỉ chỉnh trên **dev**. Val dùng để duyệt, mỗi bước tối đa **1 lần**. Không đọc `test_locked` cho đến bước 8.
 9. 40 ca tham chiếu chỉ dùng để so với minhkoytech ở bước 7, không dùng để chỉnh.
 
-### Báo cáo vào repo Vinh (`docs/khanh/`)
+### Báo cáo vào repo private `lenamkhanhh/ITHackPackingSolver`
 10. Mỗi bước chỉ 1 file `.md` dưới 60 dòng, kèm 1 file rows `.jsonl`.
 11. Metadata, preflight và hash để trong repo private `ITHackPackingSolver`, thư mục `_research/IT_Hackathon_2026_NEXT_20261213/runs/`.
 
 ### Commit và push
-12. Commit và push vào repo private hay repo Vinh: được, theo quy ước đã có.
+12. Theo yêu cầu trực tiếp “pushs repo của mình đừng push của vinh nx”: code/báo cáo/metadata push vào repo private của Khánh; không push vào Vinh. Sáu repo Actions đã cho phép chỉ đồng bộ runtime phục vụ bench, giữ nguyên lịch sử.
 13. Tạo repo public mới, đổi mặc định hoặc nộp bài: **phải hỏi anh Khánh trước**.
 
 ## 2. Cách bench tiết kiệm
@@ -223,7 +223,7 @@ Qua Bước 7 thì **đóng băng code**: ghi commit hash. Sau mốc này không
   - 7 ca tham chiếu thuộc locked, chạy cùng `minh:3`.
 - Ghép với kết quả Bước 7 để ra số đủ 1.000 ca (so với 18.606) và đủ 40 ca (so với 805). Số này chỉ dùng để báo cáo, không dùng để quyết định chỉnh tiếp.
 - Không chỉnh gì sau khi thấy kết quả này.
-- Viết báo cáo tổng, 1 trang, vào `docs/khanh/`.
+- Viết báo cáo tổng, 1 trang, vào `docs/khanh/` của repo private `lenamkhanhh/ITHackPackingSolver`. Báo cáo từng bước nằm trong thư mục NEXT, metadata/rows trong `runs/`.
 - **Dừng và hỏi anh Khánh** trước khi:
   - đổi mặc định;
   - tạo repo public để khai báo theo Điều 9 trước 26/12;

@@ -1,12 +1,16 @@
 # ITHackPackingSolver
 
-**Nghiên cứu E2E 13/12 đang chạy:** [kế hoạch và cổng duyệt](./_research/IT_Hackathon_2026_NEXT_20261213/CODEX_E2E.md), [trạng thái](./_research/IT_Hackathon_2026_NEXT_20261213/runs/E2E_STATE.json), [DEV40 đã khóa](./_research/IT_Hackathon_2026_NEXT_20261213/runs/DEV40.json). Báo cáo và mã tái lập lưu trong repo private này. Giữ nguyên `FINAL_20261213/solve.py`; các số liệu 12/12 dưới đây là lịch sử, không phải kết quả E2E mới.
+**E2E đã duyệt: giữ mặc định cũ.** [Báo cáo 1 trang](./docs/khanh/CODEX_E2E_REPORT.md) · [Từng bước](./_research/IT_Hackathon_2026_NEXT_20261213/STEP7.md) · [Code/tái lập](./_research/IT_Hackathon_2026_NEXT_20261213/REPRODUCE.md).
+
+Mặc định hiện có là [FINAL_20261213/solve.py](./_research/IT_Hackathon_2026_FINAL_20261213/solve.py): PackingSolver, góc hybrid, khe dựng 1,02 mm và micro-jitter; mốc lịch sử 18.606 bộ/1.000 BTC. Bản nghiên cứu Sparrow xếp khối → DP ghép bộ → nén thêm n+1 đã được đóng gói và bench, nhưng chưa qua cổng thay mặc định.
+
+Lượt mới: holdout100 1850→1860 bộ nhưng CI còn chứa0; tham chiếu33 mình683,minh:3702 cùng máy; BTC790 14627→14737 bộ. Checker và120s giữ nguyên, chạy trên6acc Actions được phép.300locked chưa mở;không có số1.000/40mới.Các mục12/12bên dưới là lịch sử.
 
 **Bộ giải xếp rập tự động để giảm vải thừa trong 120 giây.** Solver chính dùng tối ưu hình học trên PackingSolver, điều khiển tìm kiếm và checker độc lập. ML chọn cấu hình đã có thử nghiệm offline riêng, chưa dùng làm mặc định.
 
 Đã có pipeline **JSON đầu vào → tìm bố trí → kiểm tra → JSON đầu ra**. Repo phục vụ team nghiên cứu và viết proposal, chưa phải gói nộp chính thức.
 
-## Cập nhật 12/12: bản tốt nhất mới là `final_solver.py`
+## Lịch sử 12/12: `final_solver.py`
 
 Vẫn là controller `research_search / local_feasible` trên PackingSolver, chỉ **giới hạn góc xoay về {0°, 180°}**. Trên 36 input đánh giá × 3 seed (Kaggle, hard120, checker giữ nguyên):
 

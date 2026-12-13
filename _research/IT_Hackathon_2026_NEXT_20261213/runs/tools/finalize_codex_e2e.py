@@ -38,7 +38,10 @@ Không gọi toàn bộ100ca là chưa từng dùng;đã công bố5DEV+4VAL tr�
 
 Minh33:cache700,fresh{m['reference_kits']};cả33đầu ra đối chứng hợp lệ.
 Ứng viên thắng/hòa/thua {'/'.join(map(str,m['WTL']))}; không thắng tổng bộ → không đạt.
-BTC790:ΔWA tổng{fmt(b['total_WA_delta'])}mm²;nghiệm rỗng={btc.get('empty_output_cases',0)}.
+BTC790: ΔWA tổng {fmt(b['total_WA_delta'])} mm²; nghiệm rỗng={btc.get('empty_output_cases',0)}.
+Thắng/hòa/thua BTC={b['WTL'][0]}/{b['WTL'][1]}/{b['WTL'][2]}; ca thua nhất {b['worst_kit_delta']} bộ (`set_000169`:27 so35).
+Ca này không giữ được khối sau93,3s;fallback chỉ còn10,4s(5,4s engine),không có lượt searchPS nào.
+Đây là chẩn đoán từ artifact,không sửa/rerun theo kết quả audit.
 BTC chia132/132/132/132/131/131ca trên6repo hiện có;không tạo tài khoản/repo mới.
 So với cache có khác runner;chỉ lượtminh33 là ghép cặp vật lý cùng máy. Không suy thành kết quả testẩn.
 
@@ -86,11 +89,13 @@ Entry nghiên cứu qua 14 test hợp đồng và 5 fixture tích hợp (39 mả
 | BTC790,cache đúng790ca |{b['reference_kits']}|{b['candidate_kits']}|{b['kit_delta']:+d}|{'Qua cổng riêng tập790' if btc['passed'] else 'Không qua cổng riêng tập790'}|
 
 Ứng viên hợp lệ/margin: {h['accepted']}/{h['margin_ok']}, {ref['accepted']}/{ref['margin_ok']}, {btc['accepted']}/{btc['margin_ok']}; max wall 790 = {btc['max_wall']:.2f}s.
+BTC790 thắng/hòa/thua={b['WTL'][0]}/{b['WTL'][1]}/{b['WTL'][2]}, nhưng có ca giảm {abs(b['worst_kit_delta'])} bộ; không thể gọi là thắng ổn định.
 Holdout có 5 DEV + 4 VAL trùng; đã báo cáo riêng 100/95/91 ca. CI WA100 = {ci(a['mean_WA_ci95'])} mm²/ca.
 Cache mặc định khác runner; minh33 là so cùng máy. Các tập 100/33/790 chồng nhau, không cộng cỡ mẫu.
 790 ca chạy trên 6 acc đã được anh cho phép; không chạy solver trên laptop, không đổi seed/budget/checker.
 
 **Chốt:** giữ mặc định cũ. Không mở 300 locked, không ghép số 1.000/40 mới, không dùng audit để chỉnh tiếp.
+Vòng DEV mới nên xử lý việc cold-block thất bại kéo fallback quá muộn; chưa áp dụng vào code đang báo cáo.
 Đây là báo cáo nghiên cứu để team review; chưa đưa vào proposal/chưa nộp bài.
 
 [Báo cáo từng bước](../../_research/IT_Hackathon_2026_NEXT_20261213/STEP7.md) · [Tái lập](../../_research/IT_Hackathon_2026_NEXT_20261213/REPRODUCE.md) · [Đề/Drive](https://drive.google.com/drive/u/0/folders/1qbiFZDVQR2JTLp1Ldg--HhynToMFABuj).

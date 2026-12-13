@@ -1,90 +1,90 @@
 {
   "cohort": "btc",
-  "finished_cases": 300,
+  "finished_cases": 790,
   "total_cases": 790,
-  "active_jobs": 78,
+  "active_jobs": 0,
   "repositories": [
     {
       "repository": "lenamkhanhh/geo-sweeps",
       "run_id": 49121410950,
-      "status": "queued",
-      "conclusion": "",
+      "status": "completed",
+      "conclusion": "success",
       "assigned_cases": 132,
-      "finished_cases": 80,
+      "finished_cases": 132,
       "jobs": {
-        "completed": 40,
-        "in_progress": 20,
-        "queued": 6,
+        "completed": 66,
+        "in_progress": 0,
+        "queued": 0,
         "failed": 0
       }
     },
     {
       "repository": "wibulord2k7/geo-sweeps",
       "run_id": 49121416729,
-      "status": "queued",
-      "conclusion": "",
+      "status": "completed",
+      "conclusion": "success",
       "assigned_cases": 132,
-      "finished_cases": 80,
+      "finished_cases": 132,
       "jobs": {
-        "completed": 40,
-        "in_progress": 20,
-        "queued": 6,
+        "completed": 66,
+        "in_progress": 0,
+        "queued": 0,
         "failed": 0
       }
     },
     {
       "repository": "KenGieth/geo-sweeps",
       "run_id": 49121422199,
-      "status": "queued",
-      "conclusion": "",
+      "status": "completed",
+      "conclusion": "success",
       "assigned_cases": 132,
-      "finished_cases": 80,
+      "finished_cases": 132,
       "jobs": {
-        "completed": 40,
-        "in_progress": 20,
-        "queued": 6,
+        "completed": 66,
+        "in_progress": 0,
+        "queued": 0,
         "failed": 0
       }
     },
     {
       "repository": "thegayaic-cpu/geo-sweeps",
       "run_id": 49121427893,
-      "status": "queued",
-      "conclusion": "",
+      "status": "completed",
+      "conclusion": "success",
       "assigned_cases": 132,
-      "finished_cases": 20,
+      "finished_cases": 132,
       "jobs": {
-        "completed": 10,
-        "in_progress": 6,
-        "queued": 50,
+        "completed": 66,
+        "in_progress": 0,
+        "queued": 0,
         "failed": 0
       }
     },
     {
       "repository": "lenamkhanh070820072-cloud/geo-sweeps",
       "run_id": 49121434146,
-      "status": "queued",
-      "conclusion": "",
+      "status": "completed",
+      "conclusion": "success",
       "assigned_cases": 131,
-      "finished_cases": 20,
+      "finished_cases": 131,
       "jobs": {
-        "completed": 10,
-        "in_progress": 6,
-        "queued": 50,
+        "completed": 66,
+        "in_progress": 0,
+        "queued": 0,
         "failed": 0
       }
     },
     {
       "repository": "user07080403-lab/geo-sweeps",
       "run_id": 49121440792,
-      "status": "queued",
-      "conclusion": "",
+      "status": "completed",
+      "conclusion": "success",
       "assigned_cases": 131,
-      "finished_cases": 20,
+      "finished_cases": 131,
       "jobs": {
-        "completed": 10,
-        "in_progress": 6,
-        "queued": 50,
+        "completed": 66,
+        "in_progress": 0,
+        "queued": 0,
         "failed": 0
       }
     }

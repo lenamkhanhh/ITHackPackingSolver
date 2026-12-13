@@ -21,6 +21,13 @@ Chạy CLI trực tiếp chỉ kiểm chức năng; so sánh công bằng phải
 Workflow `e2e26-large.yml` lưu trong `e2e_engine/.github/workflows/` thực hiện việc đó.
 Không sửa code, seed hay cấu hình của lượt audit đã có kết quả.
 
+## Điều phối 6 tài khoản
+
+790ca được chia132/132/132/132/131/131,trên6repo đã có;không tạo tài khoản/repo mới.
+Đo thực tế:3acc cũ đạt20job đồng thời và xong~14phút;3acc mới cao nhất8job,xong37–38,65phút.
+Chia đều số ca vì vậy tạo đuôi chậm;lượt mới nên chia theo throughput thực tế,không dựa vào số acc.
+Số đo/khuyến nghị nằm ở `runs/SIX_ACCOUNT_THROUGHPUT.json`;không rerun audit này để thử điều phối.
+
 ## Bản code và dữ liệu thực tế
 
 - `runs/STEP7_FIXED_SOLVER.json`:hash80file engine cố định qua cả3cohort.
