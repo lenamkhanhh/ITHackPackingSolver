@@ -1,7 +1,7 @@
 {
   "round": 3,
   "final_round": true,
-  "current": "dev",
+  "current": "completed_DEV_then_Round4",
   "deadline_local": "2026-12-14T08:00:00+07:00",
   "plan_sha256": "9c670efc58c77fcb1a34209813399ceb1c89db89f7d8376d6827e55a911910b6",
   "user_gate_clarification": "Apply BOTH section7 V3 gates AND section3 metrics; user explicitly confirmed in chat",
@@ -86,5 +86,7 @@
         }
       }
     }
-  }
+  },
+  "DEV_passed": false,
+  "watchdog_functionally_eligible": true
 }

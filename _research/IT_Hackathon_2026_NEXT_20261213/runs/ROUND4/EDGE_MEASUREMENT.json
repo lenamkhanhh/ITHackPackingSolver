@@ -1,0 +1,651 @@
+{
+  "cases": 40,
+  "Sparrow_cases": 36,
+  "all_four_edges_ge1_share": 0.0,
+  "F2_confirmed": false,
+  "wall_patch_enabled": false,
+  "decision": "F2 not true as stated; final layouts already touch boundaries,skip4B per plan",
+  "actual_solver_runs": 0,
+  "rows": [
+    {
+      "case_id": "lt_bien_nhieu_dinh_075",
+      "edges": {
+        "left": 0.0,
+        "right": 57.61780656625251,
+        "bottom": 0.0,
+        "top": 2.0575873639722886
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "ffb03fd0bcc0179e561e023ebb2e4c58079e8a8067cfd526f51ca89ae9918435",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\0\\round2-0\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000591",
+      "edges": {
+        "left": 0.0,
+        "right": 73.98534517122789,
+        "bottom": 0.0,
+        "top": 2.0933625150162243
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "a448eeee4ff42ffff1d820de8378d20b7ab7c905946b0e3e0dc48f3adc56585e",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\0\\round2-12\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000174",
+      "edges": {
+        "left": 0.0001377189958811087,
+        "right": 143.37636024621042,
+        "bottom": 0.0,
+        "top": 2.0465968408632307
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "dcfd33c653c53e6c743c0d51bb527f9607ff9dd0f8a4d120f6553738f6ef43aa",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\0\\round2-15\\evidence.tar.enc"
+    },
+    {
+      "case_id": "lt_nhieu_loai_002",
+      "edges": {
+        "left": 0.0,
+        "right": 26.409797126821104,
+        "bottom": 0.0,
+        "top": 2.1621580851085582
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "fd54a11130be2b1015d5e30af7d6ec05ea97c5643e5e836c50222d83fe0057d7",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\0\\round2-21\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000405",
+      "edges": {
+        "left": 0.0,
+        "right": 201.71561526840287,
+        "bottom": 0.0,
+        "top": 2.049072070264401
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "6c66137b1aa13f3a891fbeb3e0802d3e116f931b3b43764178633ec5e706246a",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\0\\round2-24\\evidence.tar.enc"
+    },
+    {
+      "case_id": "lt_xoay_cheo_010",
+      "edges": {
+        "left": 548.8687050463432,
+        "right": 0.0,
+        "bottom": 0.0,
+        "top": 6.821210263296962e-13
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "timed_original_default",
+      "output_sha256": "c9ea53d60415f9779936af50d710980f0e8a55e102bbc608f34853d7b4351768",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\0\\round2-27\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000203",
+      "edges": {
+        "left": 8.01770790133105e-05,
+        "right": 136.3699602401175,
+        "bottom": 0.0,
+        "top": 2.0510791573224196
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "0ce0e91ecc6c108f8219215567fc099c0c8ae80e8b96c453e618c373268a753a",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\0\\round2-3\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000164",
+      "edges": {
+        "left": 0.0,
+        "right": 108.36161771429488,
+        "bottom": 0.0,
+        "top": 2.1141369704369026
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "1be90381e5565af874feb0b56c71610d1c8d686f84eb0d00f7693b46d3a192dc",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\0\\round2-33\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000179",
+      "edges": {
+        "left": 0.00013414387436228026,
+        "right": 200.44211117849682,
+        "bottom": 0.0,
+        "top": 2.099970345001111
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "64f9005c78d7288fafa0126b29d123666c3d762ac2d3f3938672871611d2b26b",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\0\\round2-36\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000204",
+      "edges": {
+        "left": 0.00014584271516326908,
+        "right": 86.96303079427798,
+        "bottom": 0.0,
+        "top": 2.1529113339709056
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "285853e001fa396db2659031ac5f7840a281d3baa2e463475cfdfc0f0ea39917",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\0\\round2-39\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000454",
+      "edges": {
+        "left": 0.0,
+        "right": 79.84618753919494,
+        "bottom": 0.0,
+        "top": 2.0523422320738973
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "4828fb663d60eab5dbab5f1c918f05ccc8059e0bcd1432495f44d11cb3ba3c02",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\0\\round2-9\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000372",
+      "edges": {
+        "left": 0.0,
+        "right": 237.22940096017646,
+        "bottom": 0.0,
+        "top": 2.101711644716488
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "a0e086aea0539b011c7b2bd9b2ba9e5a8f6357c5a61cdf84e0885f33c8497d7c",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\1\\round2-1\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000765",
+      "edges": {
+        "left": 0.0,
+        "right": 94.80603715254983,
+        "bottom": 0.0,
+        "top": 2.3769473534848657
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "98d22325febb7cbdf7d250de6eea986b22eee1a0dce35a1bc6dc90d7e119e4fc",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\1\\round2-10\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000893",
+      "edges": {
+        "left": 0.0,
+        "right": 185.1426384540082,
+        "bottom": 0.0,
+        "top": 2.0540842856821655
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "6e081ef89eacf4024435ab897626ceea8ed08a540b7ed24cdfe5d38db2adf14c",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\1\\round2-13\\evidence.tar.enc"
+    },
+    {
+      "case_id": "lt_bien_nhieu_dinh_088",
+      "edges": {
+        "left": 0.0,
+        "right": 54.04657850653712,
+        "bottom": 0.0,
+        "top": 2.0715980933505307
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "ee53808e52ab561f5c6e6e41354cabb6e06868404363e4945739d2ca1961ab05",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\1\\round2-16\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000845",
+      "edges": {
+        "left": 0.0,
+        "right": 35.75732720535507,
+        "bottom": 0.0,
+        "top": 2.0493485611634696
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "227ab9c4db4b7836e8214a1411dcad1f354df78e82945699ce98566d9d6dec15",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\1\\round2-22\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000155",
+      "edges": {
+        "left": 0.0,
+        "right": 272.7947593111903,
+        "bottom": 0.0,
+        "top": 2.069888607491748
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "36afed7b8f4c5791b50cf86529ab6ca3f7ce91cb1779bf30549254b939325d3c",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\1\\round2-25\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000094",
+      "edges": {
+        "left": 0.00021892324129879626,
+        "right": 120.99356474334036,
+        "bottom": 0.0,
+        "top": 2.089081072428826
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "3535257ebb271e548ec7559a04e7f8b3e0a72c57c7b829b9b533ebfa1fdcde0d",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\1\\round2-28\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000018",
+      "edges": {
+        "left": 0.0,
+        "right": 348.15095667089736,
+        "bottom": 0.0,
+        "top": 2.056445032354304
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "83bb81f8b035fbb9ff8bf0aa303c4cd215c95b143f77866548d0c806993ed6bb",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\1\\round2-34\\evidence.tar.enc"
+    },
+    {
+      "case_id": "lt_chenh_kich_thuoc_040",
+      "edges": {
+        "left": 0.0,
+        "right": 463.70945344107713,
+        "bottom": 0.0,
+        "top": 29.811596491839964
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "ca6d540b2a9caa7b844fc8caeb525f1ab07132be9057596cbea1103ce010c3a4",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\1\\round2-37\\evidence.tar.enc"
+    },
+    {
+      "case_id": "lt_tron_khe_1mm_010",
+      "edges": {
+        "left": 0.0,
+        "right": 1154.8999999999996,
+        "bottom": 0.0,
+        "top": 0.0
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "timed_original_default",
+      "output_sha256": "2a8dea42f4ee0b5d0ffdab0236518aef62fc2e05b2ab372fb35b5127d0e81e66",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\1\\round2-4\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000669",
+      "edges": {
+        "left": 0.0,
+        "right": 139.99204527427628,
+        "bottom": 0.0,
+        "top": 2.277858944122954
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "d9f30464f8313ec92421010cb1ed983452122b33c6334dec116ded99b92f6cde",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\2\\round2-11\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000836",
+      "edges": {
+        "left": 3.502553622514171e-05,
+        "right": 39.16251336935875,
+        "bottom": 0.0,
+        "top": 2.103799366580006
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "7645e51967f9c6f1ce4acf784ef9e17d7f74181a78c416113154bab41b5a2a31",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\2\\round2-14\\evidence.tar.enc"
+    },
+    {
+      "case_id": "lt_dinh_thang_hang_026",
+      "edges": {
+        "left": 0.0,
+        "right": 15.639916442413778,
+        "bottom": 0.0,
+        "top": 35.619907336873894
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "timed_original_default",
+      "output_sha256": "0b33543c15d20583e9a20855d9dded932459a2dcc5e3f2f72064d24bbcdfcc3b",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\2\\round2-17\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000153",
+      "edges": {
+        "left": 0.0003323475229848327,
+        "right": 154.4565262578326,
+        "bottom": 0.0,
+        "top": 2.048273164224156
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "f52ea7b5871dbb77cc5d928be4d333982185a3125c9e19b951e5705310fed3af",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\2\\round2-2\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000907",
+      "edges": {
+        "left": 0.000118654059065193,
+        "right": 107.35320199713806,
+        "bottom": 0.0,
+        "top": 2.056337737100421
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "d32485641a3982086b6e94d562aeaf0284e4d165b4df872b59c699d99b9f626c",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\2\\round2-23\\evidence.tar.enc"
+    },
+    {
+      "case_id": "lt_rap_trai_phai_008",
+      "edges": {
+        "left": 0.0,
+        "right": 24.619100267096655,
+        "bottom": 0.0,
+        "top": 2.282625311362608
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "9def173147b6acbb80a8b4b5016384281c7e633a7be4dd74bee8fb7dbeef127d",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\2\\round2-26\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000138",
+      "edges": {
+        "left": 2.7363835783944523e-06,
+        "right": 64.99685132889499,
+        "bottom": 0.0,
+        "top": 2.0673122200562375
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "60c9af22786b50fdeeb93204a88e5cc57f8c0715c80a3f54a6c72f92852d6b4c",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\2\\round2-29\\evidence.tar.enc"
+    },
+    {
+      "case_id": "lt_luoi_tron_042",
+      "edges": {
+        "left": 0.0,
+        "right": 311.6548204394521,
+        "bottom": 0.0,
+        "top": 2.052883999999949
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "98978b7380f28d602916ee61cf1a70e3ea384c9bc5fdc06e4ed50685afe54fa7",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\2\\round2-35\\evidence.tar.enc"
+    },
+    {
+      "case_id": "lt_tron_trong_rap_L_004",
+      "edges": {
+        "left": 0.0,
+        "right": 313.120682734374,
+        "bottom": 0.0,
+        "top": 2.4608449005863804
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "c4ca9a398cbb1b6651d5fe539cd5c6c3139c6da6b179126cb482608b22a5381c",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\2\\round2-38\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000633",
+      "edges": {
+        "left": 0.0,
+        "right": 38.30369642179721,
+        "bottom": 0.0,
+        "top": 2.0480154387955736
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "d91269f6ba4f53f9b736669d4dfe393dc982d54689affd6cc21f0c190ec65111",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\2\\round2-5\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000422",
+      "edges": {
+        "left": 0.0,
+        "right": 462.22175070472986,
+        "bottom": 0.0,
+        "top": 2.0428238594722643
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "9175a5887ac7068f4af3928a9c2440e4d9c012a1a404f86e38b7e4d00465eff0",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\3\\round2-18\\evidence.tar.enc"
+    },
+    {
+      "case_id": "lt_xoay_cheo_026",
+      "edges": {
+        "left": 240.94588197611847,
+        "right": 0.0,
+        "bottom": 0.0,
+        "top": 0.0
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "timed_original_default",
+      "output_sha256": "eaa869e6f4227ab26eaa877f986b2c2d6a88131f7bd01f45e19602731d474dce",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\3\\round2-30\\evidence.tar.enc"
+    },
+    {
+      "case_id": "lt_rang_long_014",
+      "edges": {
+        "left": 0.0,
+        "right": 69.9094412714876,
+        "bottom": 0.0,
+        "top": 2.1953268314573506
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "c5e6d26ccadb38ca5fb2f6fa754c8321e234d298d77d35853a017622282d3045",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\3\\round2-6\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000753",
+      "edges": {
+        "left": 0.0,
+        "right": 22.07699142801357,
+        "bottom": 0.0,
+        "top": 2.101043942992419
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "ff4677e456c20eecfec5eb21fbab8de79161bc32fecfad37dd610f1d8e0b5a2b",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\4\\round2-19\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000673",
+      "edges": {
+        "left": 0.0,
+        "right": 54.14208705793408,
+        "bottom": 0.0,
+        "top": 2.1382805979726527
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "9592867da82d1bb867ca61bd044cfbac9650b272d7bfa4358b2ef7b4aa844baa",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\4\\round2-31\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000056",
+      "edges": {
+        "left": 0.0,
+        "right": 442.3852801274588,
+        "bottom": 0.0,
+        "top": 2.0520633795001686
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "2f55b5b84c346c12aad3f5ff8d1b4a446bdbf1459cf419d695a8d2c3ce99ba79",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\4\\round2-7\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000624",
+      "edges": {
+        "left": 0.00021381381507623587,
+        "right": 51.14329700658618,
+        "bottom": 0.0,
+        "top": 2.065194315984172
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "ee686218e279578e3c6dbc4f8cf4e3db11eedcc1c43a9293a8ff29fc662815c1",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\5\\round2-20\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000974",
+      "edges": {
+        "left": 0.0,
+        "right": 425.6712989417656,
+        "bottom": 0.0,
+        "top": 2.15269863763956
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "75653157178be9bf10dec9bb8ba79374e0dab7e5c0e1075bcd66664dc3b6f80f",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\5\\round2-32\\evidence.tar.enc"
+    },
+    {
+      "case_id": "set_000871",
+      "edges": {
+        "left": 0.0003168083380700182,
+        "right": 150.8983376519136,
+        "bottom": 0.0,
+        "top": 2.0661784622636787
+      },
+      "minimum": 0.0,
+      "touches_boundary": true,
+      "all_edges_atleast1": false,
+      "bounds_ok": true,
+      "source": "blocks",
+      "output_sha256": "935435dc48c2e777eee50a3b0103231cd66efb4549ead2f5729ff8b161c792fb",
+      "original_artifact": "remote_reports\\ROUND4\\F2\\downloads\\5\\round2-8\\evidence.tar.enc"
+    }
+  ]
+}
