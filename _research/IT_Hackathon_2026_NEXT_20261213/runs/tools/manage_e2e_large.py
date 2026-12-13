@@ -11,6 +11,7 @@ def dispatch(cohort):
     plan=json.loads((c.ROOT/f'e2e26/large/{cohort}.json').read_text());state=json.loads((c.RUNS/'E2E_STATE.json').read_text())
     for path,digest in state['guards'].items():assert c.hashlib.sha256((c.PRIVATE/path).read_bytes()).hexdigest()==digest
     assert state.get('step6_qualified')
+    if len(plan['repositories'])>3:assert state.get('six_accounts_ready'),'Additional accounts need successful data-key/CPU preflight'
     pinned=json.loads((c.RUNS/'STEP7_FIXED_SOLVER.json').read_text())['files']
     manifest=json.loads((c.ROOT/'e2e26/SOURCES.json').read_text())
     assert all(manifest[k]==v for k,v in pinned.items()),'Solver changed during large audit'
@@ -55,7 +56,7 @@ def dispatch(cohort):
         prior=json.loads(c.gh_read('run','list','-R',repo,'--workflow','e2e26-large.yml','--limit','20','--json','databaseId,headSha,status,url,displayTitle'))
         found=[r for r in prior if r['displayTitle']==expected_title and (r['headSha']==source or cohort.startswith('locked'))]
         size=1 if cohort in ['reference','locked_reference'] else 2
-        batches=list(range(math.ceil(sum(j%3==i for j in range(len(plan['cases'])))/size)))
+        batches=list(range(math.ceil(sum(j%len(plan['repositories'])==i for j in range(len(plan['cases'])))/size)))
         if not found:
             accepted=subprocess.check_output(['gh','workflow','run','e2e26-large.yml','-R',repo,'-f','cohort='+cohort,
                 '-f',f'shard={i}','-f','batches='+json.dumps(batches,separators=(',',':')),*args],text=True).strip()
@@ -73,7 +74,8 @@ def dispatch(cohort):
 
 def collect(cohort):
     runs=json.loads((c.RUNS/(tag(cohort)+'_RUNS.json')).read_text());rows=[];receipts=[]
-    assert len(runs)==3,'Need all three original dispatch receipts'
+    plan=json.loads((c.ROOT/f'e2e26/large/{cohort}.json').read_text())
+    assert len(runs)==len(plan['repositories']),'Need every original dispatch receipt'
     env=dict(os.environ,MVP_ARTIFACT_KEY=(c.PRIVATE/'.git/ithack-mvp-dataset-20261213-artifact.key').read_text().strip())
     for r in runs:
         dest=c.RUNS.parent/f"remote_reports/{tag(cohort)}/{r['shard']}";dest.mkdir(parents=True,exist_ok=True)

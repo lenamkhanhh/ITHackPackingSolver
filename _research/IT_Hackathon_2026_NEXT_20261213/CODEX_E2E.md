@@ -45,8 +45,8 @@ Vi phạm là dừng lại hỏi anh Khánh.
 
 ### Máy chạy
 4. Không chạy solver trên laptop.
-5. Chỉ bench trên `lenamkhanhh/geo-sweeps`, `KenGieth/geo-sweeps`, `wibulord2k7/geo-sweeps`.
-6. Không dùng các tài khoản tạo ngày 13/12: `thegayaic-cpu`, `lenamkhanh070820072-cloud`, `user07080403-lab`.
+5. Bench được dùng 6 repo hiện có: `lenamkhanhh/geo-sweeps`, `wibulord2k7/geo-sweeps`, `KenGieth/geo-sweeps`, `thegayaic-cpu/geo-sweeps`, `lenamkhanh070820072-cloud/geo-sweeps`, `user07080403-lab/geo-sweeps`.
+6. Anh Khánh đã cho phép thêm 3 acc trên trong chat: “dùng lun đi ko cấm đâu”. Gỡ giới hạn 3 acc cũ; không tạo thêm repo public. Lượt đã xong giữ nguyên; BTC790 chia 6 acc, checker/seed/budget không đổi.
 7. Push vào repo người khác chỉ bằng cách merge thêm file, không ghi đè lịch sử.
 
 ### Data

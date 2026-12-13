@@ -36,7 +36,7 @@ def metadata():
     for cohort,cases in groups.items():
         plan=dict(cohort=cohort,cases=cases,seed=42,budget_seconds=120,cpus=3,
             methods=['next','minh:3'] if cohort=='reference' else ['minh:3'] if cohort=='locked_reference' else ['next'],
-            repositories=['lenamkhanhh/geo-sweeps','wibulord2k7/geo-sweeps','KenGieth/geo-sweeps'],
+            repositories=state['authorized_repositories'] if cohort=='btc' and state.get('six_accounts_user_override',{}).get('authorized') else ['lenamkhanhh/geo-sweeps','wibulord2k7/geo-sweeps','KenGieth/geo-sweeps'],
             checker_sha256='532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b',
             data_dir='large_data/'+('locked' if cohort=='locked_reference' else cohort),
             candidate_locked_reference_reused=cohort=='locked_reference',default_rerun=False)

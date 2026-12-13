@@ -1,0 +1,38 @@
+[
+  {
+    "run": 49120773724,
+    "repository": "thegayaic-cpu/geo-sweeps",
+    "run_id": "49120773724",
+    "data_key_valid": true,
+    "verified_dev_inputs": 40,
+    "available_cpus": 4,
+    "avx2": true,
+    "source_manifest_sha256": "3d9131833bad25471a8d0ccc01bb26518af9604e8a4fac13044f403f05ed6f5f",
+    "solver_executed": false,
+    "locked_inputs_opened": false
+  },
+  {
+    "run": 49120778793,
+    "repository": "lenamkhanh070820072-cloud/geo-sweeps",
+    "run_id": "49120778793",
+    "data_key_valid": true,
+    "verified_dev_inputs": 40,
+    "available_cpus": 4,
+    "avx2": true,
+    "source_manifest_sha256": "3d9131833bad25471a8d0ccc01bb26518af9604e8a4fac13044f403f05ed6f5f",
+    "solver_executed": false,
+    "locked_inputs_opened": false
+  },
+  {
+    "run": 49120784515,
+    "repository": "user07080403-lab/geo-sweeps",
+    "run_id": "49120784515",
+    "data_key_valid": true,
+    "verified_dev_inputs": 40,
+    "available_cpus": 4,
+    "avx2": true,
+    "source_manifest_sha256": "3d9131833bad25471a8d0ccc01bb26518af9604e8a4fac13044f403f05ed6f5f",
+    "solver_executed": false,
+    "locked_inputs_opened": false
+  }
+]

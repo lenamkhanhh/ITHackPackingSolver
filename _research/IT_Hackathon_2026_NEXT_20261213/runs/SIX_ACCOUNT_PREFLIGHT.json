@@ -1,0 +1,35 @@
+{
+  "user_authorized": true,
+  "repositories": [
+    "lenamkhanhh/geo-sweeps",
+    "wibulord2k7/geo-sweeps",
+    "KenGieth/geo-sweeps",
+    "thegayaic-cpu/geo-sweeps",
+    "lenamkhanh070820072-cloud/geo-sweeps",
+    "user07080403-lab/geo-sweeps"
+  ],
+  "configuration": [
+    {
+      "repository": "thegayaic-cpu/geo-sweeps",
+      "permission": "WRITE",
+      "existing_repository": true,
+      "data_key_configured": true,
+      "exit_code": 0
+    },
+    {
+      "repository": "lenamkhanh070820072-cloud/geo-sweeps",
+      "permission": "WRITE",
+      "existing_repository": true,
+      "data_key_configured": true,
+      "exit_code": 0
+    },
+    {
+      "repository": "user07080403-lab/geo-sweeps",
+      "permission": "WRITE",
+      "existing_repository": true,
+      "data_key_configured": true,
+      "exit_code": 0
+    }
+  ],
+  "solver_changed": false
+}

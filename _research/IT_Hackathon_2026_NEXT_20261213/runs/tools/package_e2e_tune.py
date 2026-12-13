@@ -20,10 +20,11 @@ call('add','--','lib/m_arch/e2e_lns_hybrid.py','lib/m_arch/test_e2e_lns_hybrid.p
      'lib/m_arch/e2e_lns_pipeline.py','lib/m_arch/test_e2e_lns_pipeline.py','lib/m_arch/e2e_lns_probe.py')
 call('add','--','.github/workflows/e2e26-qualify.yml')
 call('add','--','.github/workflows/e2e26-large.yml')
-call('commit','-m','feat: freeze geometry validation and bounded window repair contracts (GREEN)')
+call('add','--','.github/workflows/e2e26-capacity.yml')
+call('commit','-m','bench: freeze allowed-cohort data and parallel audit runner (GREEN)')
 common.freeze()
 call('add','--','e2e26/SOURCES.json')
-call('commit','-m','bench: pin complete tuning runtime and frozen random settings')
+call('commit','-m','bench: pin complete reproducible E2E runtime')
 common.git('push','origin','main')
 common.sync()
 common.private_source()
@@ -41,5 +42,7 @@ names+=['regrade_e2e_lns.py','prepare_e2e_step5_last.py']
 names+=['close_e2e_step5.py']
 names+=['close_e2e_step6.py','prepare_e2e_large.py','manage_e2e_large.py']
 names+=['analyze_e2e_large.py','prepare_e2e_cached.py','pin_e2e_audit_candidate.py','prepare_e2e_blackbox_reuse.py']
+names+=['authorize_e2e_six_accounts.py','enable_e2e_six_runner.py']
+names+=['collect_e2e_capacity.py']
 for name in names:(target/name).write_bytes((ROOT.parent/name).read_bytes())
 print('Exact runtime and original operator scripts archived in our private research directory')

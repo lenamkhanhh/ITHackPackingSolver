@@ -1,5 +1,5 @@
 {
-  "plan_sha256": "c51715310ee007fb2c1b8752de3e1204d54bc520dc27242ad3779a3b4a4b1dd6",
+  "plan_sha256": "3da4866f51ff57fc501ee6169c9810bd89ed231fb9f78a91f7391f8d6d494806",
   "next_directions_sha256": "1f5cc3c7c528b419536e4d1e4d496bf33a4c5d22bcededbef1de8681fb102c8d",
   "private_repository": "lenamkhanhh/ITHackPackingSolver",
   "write_vinh_repository": false,
@@ -87,6 +87,11 @@
       "previous_sha256": "00f1f3deecc3b1a51c78f22577aa71121bdd7bbf433e733a6386456737054cc1",
       "new_sha256": "c51715310ee007fb2c1b8752de3e1204d54bc520dc27242ad3779a3b4a4b1dd6",
       "reason": "User chose preserve locked; reread amended steps7-8 on2026-12-13"
+    },
+    {
+      "previous_sha256": "c51715310ee007fb2c1b8752de3e1204d54bc520dc27242ad3779a3b4a4b1dd6",
+      "new_sha256": "3da4866f51ff57fc501ee6169c9810bd89ed231fb9f78a91f7391f8d6d494806",
+      "reason": "Explicit user override authorizes6 existing Actions accounts; no solver/data/seed/budget change"
     }
   ],
   "resolved_split_policy": {
@@ -119,5 +124,24 @@
   "step7_holdout_completed": true,
   "step7_holdout_passed": false,
   "STEP7_REFERENCE_started": true,
-  "reference33_used": true
+  "reference33_used": true,
+  "authorized_repositories": [
+    "lenamkhanhh/geo-sweeps",
+    "wibulord2k7/geo-sweeps",
+    "KenGieth/geo-sweeps",
+    "thegayaic-cpu/geo-sweeps",
+    "lenamkhanh070820072-cloud/geo-sweeps",
+    "user07080403-lab/geo-sweeps"
+  ],
+  "six_accounts_user_override": {
+    "authorized": true,
+    "message": "d\u00f9ng lun \u0111i ko c\u1ea5m \u0111\u00e2u",
+    "previously_excluded_accounts_now_allowed": true,
+    "new_public_repositories_created": false,
+    "reference33_keeps_three_reused_blackbox_repos": true,
+    "BTC790_uses_six": true
+  },
+  "step7_reference_completed": true,
+  "step7_reference_passed": false,
+  "six_accounts_ready": true
 }
