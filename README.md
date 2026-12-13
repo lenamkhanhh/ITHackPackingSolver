@@ -1,5 +1,7 @@
 # ITHackPackingSolver
 
+**Nghiên cứu E2E 13/12 đang chạy:** [kế hoạch và cổng duyệt](./_research/IT_Hackathon_2026_NEXT_20261213/CODEX_E2E.md), [trạng thái](./_research/IT_Hackathon_2026_NEXT_20261213/runs/E2E_STATE.json), [DEV40 đã khóa](./_research/IT_Hackathon_2026_NEXT_20261213/runs/DEV40.json). Báo cáo và mã tái lập lưu trong repo private này. Giữ nguyên `FINAL_20261213/solve.py`; các số liệu 12/12 dưới đây là lịch sử, không phải kết quả E2E mới.
+
 **Bộ giải xếp rập tự động để giảm vải thừa trong 120 giây.** Solver chính dùng tối ưu hình học trên PackingSolver, điều khiển tìm kiếm và checker độc lập. ML chọn cấu hình đã có thử nghiệm offline riêng, chưa dùng làm mặc định.
 
 Đã có pipeline **JSON đầu vào → tìm bố trí → kiểm tra → JSON đầu ra**. Repo phục vụ team nghiên cứu và viết proposal, chưa phải gói nộp chính thức.
