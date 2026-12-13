@@ -1,6 +1,6 @@
 {
   "round": 4,
-  "current": "dev",
+  "current": "val",
   "deadline_local": "2026-12-14T08:00:00+07:00",
   "authorization": "Explicit userovernightV4 replaces V3VAL/large; no locked,no defaultchange,no round5",
   "guards": {
@@ -16,7 +16,7 @@
     "user07080403-lab/geo-sweeps"
   ],
   "dev_used": true,
-  "val_used": false,
+  "val_used": true,
   "large_used": {},
   "smoke_used": false,
   "locked_used": false,
@@ -78,7 +78,57 @@
           "snapshot": "e2e26_snapshot",
           "files": 319
         }
+      },
+      "completed": true
+    },
+    "V4_VAL": {
+      "started": true,
+      "plan_sha256": "baef15de84cd10f235b36fad21423b16a51b07ade50ab8d097ab8c11d2bd7475",
+      "source": {
+        "public_commit": "3e92b9b483202820a5181d671dde4698b512d653",
+        "files": 335,
+        "private_source": "e2e_engine",
+        "write_vinh_repository": false
+      },
+      "sync": {
+        "wibulord2k7/geo-sweeps": {
+          "parent": "11ed736c2624e7d1811704a79af84d104b34d574",
+          "commit": "87d9c37603140870abb5245a41c3dc18878fc5a2",
+          "snapshot": "e2e26_snapshot",
+          "files": 320
+        },
+        "KenGieth/geo-sweeps": {
+          "parent": "84176eb1267762ab2493245b40af9f30ac1239eb",
+          "commit": "397ec5595d371ef2096f958c968806ebeac45730",
+          "snapshot": "e2e26_snapshot",
+          "files": 320
+        },
+        "thegayaic-cpu/geo-sweeps": {
+          "parent": "702076df28f06c544c07441a3e85515f13efac60",
+          "commit": "a78507662baa9e62caad2a4190288022db9cb739",
+          "snapshot": "e2e26_snapshot",
+          "files": 320
+        },
+        "lenamkhanh070820072-cloud/geo-sweeps": {
+          "parent": "3d4b2b47eabf86de665c5870db0904a7061819fb",
+          "commit": "a048d5c8624ac58b1efc718ba9557978e37808e0",
+          "snapshot": "e2e26_snapshot",
+          "files": 320
+        },
+        "user07080403-lab/geo-sweeps": {
+          "parent": "f7c053d0d5882e0a56c4b0d978e4c63decf21463",
+          "commit": "6e84a3c575cb2d3acd3e1cb3116c864776d8ddb6",
+          "snapshot": "e2e26_snapshot",
+          "files": 320
+        }
       }
     }
+  },
+  "selected_flags": {
+    "watchdog": false,
+    "edge": false,
+    "gap": false,
+    "tuned": false,
+    "pairs": false
   }
 }

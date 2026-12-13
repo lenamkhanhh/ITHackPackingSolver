@@ -60,11 +60,11 @@ def sync():
         env=dict(os.environ,GIT_INDEX_FILE=str(ROOT/'.git'/f'e2e26-{remote}.index'))
         git('read-tree',parent,env=env)
         lines=[f'{entries[n][0]} {entries[n][1]}\te2e26_snapshot/{n}\n' for n in selected]
-        for wf in ['.github/workflows/e2e26.yml','.github/workflows/e2e26-tune.yml','.github/workflows/e2e26-val.yml','.github/workflows/e2e26-lnsprep.yml','.github/workflows/e2e26-lns.yml','.github/workflows/e2e26-lnsaudit.yml','.github/workflows/e2e26-large.yml','.github/workflows/e2e26-capacity.yml','.github/workflows/e2e26-round2.yml','.github/workflows/e2e26-round3.yml','.github/workflows/e2e26-round4.yml']:
+        for wf in ['.github/workflows/e2e26.yml','.github/workflows/e2e26-tune.yml','.github/workflows/e2e26-val.yml','.github/workflows/e2e26-lnsprep.yml','.github/workflows/e2e26-lns.yml','.github/workflows/e2e26-lnsaudit.yml','.github/workflows/e2e26-large.yml','.github/workflows/e2e26-capacity.yml','.github/workflows/e2e26-round2.yml','.github/workflows/e2e26-round3.yml','.github/workflows/e2e26-round4.yml','.github/workflows/e2e26-round4-smoke.yml']:
             if wf not in entries:continue
             text=subprocess.check_output(['git','show','HEAD:'+wf],cwd=ROOT).decode()
             text=text.replace('    runs-on: ubuntu-24.04\n','    defaults:\n      run:\n        working-directory: e2e26_snapshot\n    runs-on: ubuntu-24.04\n')
-            for path in ['evidence.tar.enc','verified.tar.enc','pilot-artifacts','source-artifacts','lns-inputs.tar.enc','probe-artifacts','large-artifacts','large-inputs','capacity.json','round2-artifacts','round3-artifacts','round4-artifacts']:
+            for path in ['evidence.tar.enc','verified.tar.enc','pilot-artifacts','source-artifacts','lns-inputs.tar.enc','probe-artifacts','large-artifacts','large-inputs','capacity.json','round2-artifacts','round3-artifacts','round4-artifacts','smoke-artifacts','smoke-evidence.tar.enc','smoke-verified.tar.enc']:
                 text=text.replace('path: '+path+'\n','path: e2e26_snapshot/'+path+'\n')
             sha=git('hash-object','-w','--stdin',input=text.encode())
             lines.append(f'100644 {sha}\t{wf}\n')

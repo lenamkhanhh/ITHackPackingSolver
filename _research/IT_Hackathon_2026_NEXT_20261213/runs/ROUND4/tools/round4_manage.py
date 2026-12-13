@@ -63,6 +63,7 @@ def persist(message):
 
 def package():
     time_guard();c.git('add','--','e2e26/round4','lib/m_arch/round4_solver.py','lib/m_arch/test_round4_solver.py','.github/workflows/e2e26-round4.yml','NOTICE')
+    if (B/'.github/workflows/e2e26-round4-smoke.yml').exists():c.git('add','--','.github/workflows/e2e26-round4-smoke.yml')
     c.git('commit','-m','bench: freeze overnight '+read(PROTO/'PLAN.json')['epoch']+' stack')
     c.freeze();c.git('add','--','e2e26/SOURCES.json');c.git('commit','-m','bench: pin overnightRound4 runtime andfrozencomponents')
     c.git('push','origin','main');c.sync();c.private_source()
