@@ -30,6 +30,13 @@ if plan['step']==2:
         matched_btc_coverage=btc['cases']/28,nonworse_kits=comparison['kit_delta']>=0 and comparison['sources']['BTC']['kit_delta']>=0,
         all_valid_margin=result['gates']['valid_and_margin'],max_wall_110=result['gates']['max_wall_110'],validation_used=False)
     result['acceptance']['dev_pass']=all(result['acceptance'][k] for k in ['continuous_improvement','nonworse_kits','all_valid_margin','max_wall_110'])
+if plan['step']==3:
+    confirmation=json.loads((RUNS/'STEP3_CONFIRM_SUMMARY.json').read_text())
+    result['acceptance']=dict(block_confirmation_pass=confirmation['block_confirmation_pass'],
+        nonworse_kits=comparison['kit_delta']>=0,btc_nondecreasing=comparison['sources']['BTC']['kit_delta']>=0,
+        all_valid_margin=result['gates']['valid_and_margin'],max_wall_110=result['gates']['max_wall_110'],
+        validation_used=False)
+    result['acceptance']['dev_pass']=all(result['acceptance'][k] for k in ['block_confirmation_pass','nonworse_kits','btc_nondecreasing','all_valid_margin','max_wall_110'])
 if plan['step']==1:result['gates']['literal_grow90']=result['acceptance']['literal_grow90']
 else:result['gates'].pop('literal_grow90',None)
 result.update(step=plan['step'],attempt=plan['attempt'],not_validation=True,not_default_promotion=True)

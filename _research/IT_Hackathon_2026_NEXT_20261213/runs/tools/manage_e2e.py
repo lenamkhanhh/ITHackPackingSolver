@@ -21,6 +21,8 @@ def names():
        'lib/m_arch/e2e_parallel.py','lib/m_arch/test_e2e_parallel.py',
        'lib/m_arch/e2e_simd_pipeline.py','lib/m_arch/test_e2e_simd_pipeline.py','lib/m_arch/test_stable_blocks.py',
        'lib/m_arch/e2e_tune_block.py','lib/m_arch/test_e2e_tune_block.py','lib/m_arch/test_e2e_native_options.py'])
+    result.update(['lib/m_arch/e2e_tuned_pipeline.py','lib/m_arch/test_e2e_tuned_pipeline.py',
+                   'lib/m_arch/e2e_pairs.py','lib/m_arch/test_e2e_pairs.py'])
     result.update(git('ls-files','e2e26').splitlines())
     result.discard('e2e26/SOURCES.json')
     return sorted(result)

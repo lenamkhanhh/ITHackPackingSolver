@@ -1,6 +1,6 @@
 # Bước 3 — chỉnh tham số Sparrow: đang xác nhận
 
-Trạng thái: đã dò xong, chưa có kết quả xác nhận; chưa dùng val.
+Trạng thái: xác nhận độ dài khối đạt; đang chuẩn bị so cả pipeline120s; chưa dùng val.
 
 - Engine được giữ vẫn là khối cũ. SIMD, parallel và grow35 đều tắt.
 - Patch tự viết trên Sparrow MIT 6186a79 đọc23tham số qua cờ --tune-file; không lấy code/patch/hằng số tối ưu của đối thủ.
@@ -27,6 +27,10 @@ Hồi quy có đủ hạng23; quy tắc chọn đã khóa trước lúc đọc r
 | Compression patience | 100 | 45 |
 
 Đây là lựa chọn từ DEV, chưa phải bằng chứng cải thiện. Proxy epsilon là tham số hàm tối ưu; checker, khe1mm và margin1,0001mm giữ nguyên.
-Đang chuẩn bị400cặp khối/seed mới, bootstrap theo ca; không coi400cặp là400ca độc lập.
+Xác nhận400cặp khối/seed mới:370cặp đo được trên37ca, không coi400cặp là400ca độc lập.
+Giảm2,0588mm/bộ trung bình theo ca; CI95%[-3,6697;-0,7509]; tương đối-0,4995%.
+Riêng BTC:280cặp/28ca, giảm2,3188mm/bộ; CI95%[-3,1966;-1,5406]; tương đối-0,5724%.
+Không có trial thất bại khi đối chứng thành công.370cặp thắng/hòa/thua233/0/137 theo độ dài, không phải số bộ.
+Chưa giữ làm mặc định: phải qua DEV40 cả pipeline và VAL49 một lần.
 
-[Thiết kế](./runs/STEP3_SEARCH1_PLAN.json) · [Model/thiết lập](./runs/STEP3_SEARCH1_MODEL.json) · [Quy tắc chọn](./runs/STEP3_SELECTION_RULE.json) · [Rows dò](./runs/STEP3_SEARCH1_ROWS.jsonl) · [Xác nhận](./runs/STEP3_CONFIRM_PLAN.json).
+[Thiết kế](./runs/STEP3_SEARCH1_PLAN.json) · [Model](./runs/STEP3_SEARCH1_MODEL.json) · [Quy tắc chọn](./runs/STEP3_SELECTION_RULE.json) · [Rows xác nhận800lượt](./runs/STEP3_CONFIRM_ROWS.jsonl) · [CI/gate](./runs/STEP3_CONFIRM_SUMMARY.json).

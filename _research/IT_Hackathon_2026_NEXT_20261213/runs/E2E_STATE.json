@@ -102,5 +102,9 @@
     "candidate_locked_reference_reused_from_locked_run": true
   },
   "step3_confirmation_used": true,
-  "STEP3_CONFIRM_source": "bf3e017d1df50d6f3b45ee91c7e625fcdc5d9cf0"
+  "STEP3_CONFIRM_source": "bf3e017d1df50d6f3b45ee91c7e625fcdc5d9cf0",
+  "step3_block_confirmation_passed": true,
+  "step3_finite_confirmation_pairs": 370,
+  "step3_independent_measured_cases": 37,
+  "step3_pending_fullpipeline": true
 }
