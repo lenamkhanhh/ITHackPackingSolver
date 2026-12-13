@@ -47,8 +47,30 @@ def dispatch(repair=False):
     print(match.group(0),flush=True)
 
 
-def watch():
-    run=m.read(m.R/'SMOKE_RUNS.json');previous=None
+def prepare_isa():
+    state=m.read(m.R/'STATE.json');assert state['smoke_completed'] and state['smoke_passed'] and not state.get('native_ISA_used')
+    plan=dict(m.read(m.R/'SMOKE_PLAN.json'),epoch='V4_SMOKE_NATIVE_ISA',indices=[5],qemu_native_ISA=True,
+        purpose='Complete missing native no-AVX2 coverage; synthetic only,20s,not a quality evaluation.',
+        caveats=['Native subprocesses emulated as Nehalem; host Python geometry remains on runner CPU.'])
+    m.write(m.PROTO/'SMOKE_PLAN.json',plan);m.write(m.R/'SMOKE_ISA_PLAN.json',plan)
+
+
+def dispatch_isa():
+    m.time_guard();state=m.read(m.R/'STATE.json');assert not state.get('native_ISA_used')
+    plan=m.read(m.PROTO/'SMOKE_PLAN.json');assert plan['indices']==[5] and plan['qemu_native_ISA']
+    assert json.loads(subprocess.check_output(['git','show','HEAD:e2e26/round4/SMOKE_PLAN.json'],cwd=m.B))==plan
+    state['native_ISA_used']=True;state['native_ISA_source']=m.read(m.R/'SOURCE.json');m.write(m.R/'STATE.json',state)
+    m.persist('research: complete native no-AVX2 synthetic coverage without quality reruns')
+    repo=state['repositories'][0];output=subprocess.check_output(['gh','workflow','run','e2e26-round4-smoke.yml','-R',repo,
+        '-f','epoch='+plan['epoch'],'-f','cases=[5]'],text=True)
+    match=re.search(r'https://github.com/[^\s]+/actions/runs/(\d+)',output);assert match,output
+    m.write(m.R/'SMOKE_ISA_RUNS.json',dict(repository=repo,databaseId=int(match.group(1)),url=match.group(0),source=state['native_ISA_source']))
+    print(match.group(0),flush=True)
+
+
+def watch(isa=False):
+    prefix='SMOKE_ISA' if isa else 'SMOKE'
+    run=m.read(m.R/(prefix+'_RUNS.json'));previous=None
     while True:
         try:m.time_guard()
         except RuntimeError:
@@ -60,13 +82,14 @@ def watch():
             done=sum(j['status']=='completed' for j in status['jobs']),total=len(status['jobs']),
             failed=[j['name'] for j in status['jobs'] if j['conclusion']=='failure'])
         if short!=previous:print(json.dumps(short),flush=True)
-        m.write(m.R/'SMOKE_STATUS.json',short);previous=short
+        m.write(m.R/(prefix+'_STATUS.json'),short);previous=short
         if status['status']=='completed':raise SystemExit(0 if status['conclusion']=='success' else 1)
         time.sleep(40)
 
 
-def collect():
-    run=m.read(m.R/'SMOKE_RUNS.json');dest=m.N/'remote_reports/ROUND4/SMOKE';dest.mkdir(parents=True,exist_ok=True)
+def collect(isa=False):
+    prefix='SMOKE_ISA' if isa else 'SMOKE'
+    run=m.read(m.R/(prefix+'_RUNS.json'));dest=m.N/('remote_reports/ROUND4/'+prefix);dest.mkdir(parents=True,exist_ok=True)
     if not (dest/'smoke-verified.tar.enc').exists():subprocess.run(['gh','run','download',str(run['databaseId']),
         '-R',run['repository'],'-n','smoke-verified','-D',str(dest)],check=True)
     env=dict(os.environ,MVP_ARTIFACT_KEY=(m.c.PRIVATE/'.git/ithack-mvp-dataset-20261213-artifact.key').read_text().strip())
@@ -74,9 +97,18 @@ def collect():
         '-in',str(dest/'smoke-verified.tar.enc'),'-out',str(archive),'-pass','env:MVP_ARTIFACT_KEY'],env=env,check=True,capture_output=True)
     with tarfile.open(archive) as tar:tar.extractall(dest,filter='data')
     rows=[json.loads(s) for s in (dest/'smoke_verified/rows.jsonl').read_text().splitlines()]
-    receipt=m.read(dest/'smoke_verified/receipt.json');assert len(rows)==8 and receipt['independently_regraded']
-    (m.R/'SMOKE_ROWS.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rows),encoding='utf8',newline='\n')
-    m.write(m.R/'SMOKE_RECEIPT.json',receipt)
+    receipt=m.read(dest/'smoke_verified/receipt.json');assert len(rows)==(1 if isa else 8) and receipt['independently_regraded']
+    (m.R/(prefix+'_ROWS.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in rows),encoding='utf8',newline='\n')
+    m.write(m.R/(prefix+'_RECEIPT.json'),receipt)
+    if isa:
+        assert rows[0]['native_ISA_emulation']['passed'] and rows[0]['native_ISA_emulation']['cpuid']==dict(AVX=0,AVX2=0)
+        summary=m.read(m.R/'SMOKE_SUMMARY.json');summary.update(native_ISA_verified=True,native_ISA_details=rows[0]['native_ISA_emulation'])
+        summary['limitations']=['Nehalem CPU emulation applies to repository native subprocesses; host Python geometry is not emulated.',
+            'Atomic persistence uses a deliberately sleeping launcher killed at115s; solver budget20s.']
+        summary['groups']['5']=summary['groups']['5'] and rows[0]['passed'];summary['all_passed']=all(summary['groups'].values())
+        m.write(m.R/'SMOKE_SUMMARY.json',summary)
+        state=m.read(m.R/'STATE.json');state['native_ISA_completed']=True;state['native_ISA_passed']=rows[0]['passed'];m.write(m.R/'STATE.json',state)
+        print(json.dumps(summary),flush=True);return
     m.write(m.R/'SMOKE_SUMMARY.json',dict(groups={str(g):all(r['passed'] for r in rows if r['edge_group']==str(g)) for g in range(1,8)},
         all_passed=all(r['passed'] for r in rows),failed=[r['case_id'] for r in rows if not r['passed']],
         limitations=m.read(m.R/'SMOKE_PLAN.json')['caveats']))
@@ -85,6 +117,8 @@ def collect():
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','dispatch','watch','collect','preflight_repair','dispatch_repair']);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','dispatch','watch','collect','preflight_repair','dispatch_repair','prepare_isa','dispatch_isa','watch_isa','collect_isa']);a=p.parse_args()
     if a.action=='dispatch_repair':dispatch(repair=True)
+    elif a.action=='watch_isa':watch(isa=True)
+    elif a.action=='collect_isa':collect(isa=True)
     else:globals()[a.action]()

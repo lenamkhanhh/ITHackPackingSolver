@@ -1,0 +1,17 @@
+{
+  "groups": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true
+  },
+  "all_passed": true,
+  "failed": [],
+  "limitations": [
+    "No AVX2 is forced plain-branch selection, not CPU instruction emulation.",
+    "Atomic persistence uses a deliberately sleeping launcher killed at115s; solver budget20s."
+  ]
+}

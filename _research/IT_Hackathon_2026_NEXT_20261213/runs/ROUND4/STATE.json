@@ -139,5 +139,14 @@
     "write_vinh_repository": false
   },
   "VAL_passed": false,
-  "smoke_repair_used": true
+  "smoke_repair_used": true,
+  "smoke_completed": true,
+  "smoke_passed": true,
+  "native_ISA_used": true,
+  "native_ISA_source": {
+    "public_commit": "76137ae6c0756c0d73d74ef2d243e886f22db82e",
+    "files": 336,
+    "private_source": "e2e_engine",
+    "write_vinh_repository": false
+  }
 }
