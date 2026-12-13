@@ -36,13 +36,27 @@ def main():
     readme=m.c.PRIVATE/'README.md';text=readme.read_text(encoding='utf8')
     heading='**Vòng2 (14/12) đã duyệt: giữ mặc định cũ.** [Báo cáo R1–R3 và duyệt lớn](./docs/khanh/CODEX_E2E_ROUND2_REPORT.md). Checker và120s giữ nguyên;300locked chưa mở.\n\n'
     if '**Vòng2 (14/12)' not in text:readme.write_text(text.replace('# ITHackPackingSolver\n\n','# ITHackPackingSolver\n\n'+heading,1),encoding='utf8')
+    cohort_lines=['# Round2 duyệt lớn','',
+        'Second use of100/33/790; no retuning. Original checker/120s/3CPU/seed42. All R1–R3 features are OFF; this revalidates the unchanged control90 pipeline.',
+        'Olddefault comparisons use historical cache on different hosts as required; minh:3 is paired on the same host.',
+        'Rows label each cohort;100/33 overlapBTC790,so956 rows are not956 independent cases.','',
+        '| Cohort | Candidate/reference kits | Maxwall | Failed gates |','|---|---|---:|---|']
+    combined=[]
     for cohort in ['holdout','reference','btc']:
         summary=m.read(m.R/('LARGE_'+cohort.upper()+'_SUMMARY.json'))
-        (m.N/('ROUND2_'+cohort.upper()+'.md')).write_text('# Round2 '+cohort+'\n\nSecond use; no retuning; original checker/120s/3CPU/seed42.\n\n```json\n'+json.dumps(summary,separators=(',',':'))+'\n```\n',encoding='utf8')
-        (m.N/('ROUND2_'+cohort.upper()+'_ROWS.jsonl')).write_bytes((m.R/('LARGE_'+cohort.upper()+'_ROWS.jsonl')).read_bytes())
+        comp=summary['comparisons']['same_host_minh' if cohort=='reference' else 'cached_default']
+        cohort_lines.append(f'|{cohort}|{comp["candidate_kits"]}/{comp["reference_kits"]}|{summary["maxwall"]:.2f}s|'+','.join(k for k,v in summary['gates'].items() if not v)+'|')
+        for row in map(json.loads,(m.R/('LARGE_'+cohort.upper()+'_ROWS.jsonl')).read_text().splitlines()):
+            combined.append(dict(row,cohort=cohort,epoch='LARGE_'+cohort.upper()))
+    cohort_lines.extend(['',f'Holdout WA meanCI95={hold["comparisons"]["cached_default"]["mean_WA_ci95"]}; overlap with DEV/VAL9cases, exclusion sensitivity included in summary.',
+        'Failed acceptance gates: production default retained; no locked run. Original per-cohort rows and independent receipts are in runs/ROUND2/.',
+        'All final outputs and process logs remain as encrypted Actions artifacts for30days; source,rows,hashes and receipts are committed privately.'])
+    assert len(cohort_lines)<60
+    (m.N/'ROUND2_LARGE.md').write_text('\n'.join(cohort_lines)+'\n',encoding='utf8')
+    (m.N/'ROUND2_LARGE_ROWS.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in combined),encoding='utf8')
     changed=subprocess.check_output(['git','diff','--name-status','ceffd4c','--','_research/IT_Hackathon_2026_NEXT_20261213','docs/khanh/CODEX_E2E_ROUND2_REPORT.md','README.md'],cwd=m.c.PRIVATE,text=True)
     m.write(m.R/'TOUCHED_FILES.json',dict(base='ceffd4c24d6196a5c7f5050ddd416971061f333f',tracked_diff=changed.splitlines(),
-        untracked_owned=['docs/khanh/CODEX_E2E_ROUND2_REPORT.md','NEXT/ROUND2_{HOLDOUT,REFERENCE,BTC}*'],
+        untracked_owned=['docs/khanh/CODEX_E2E_ROUND2_REPORT.md','NEXT/ROUND2_LARGE*'],
         other_existing_dirty_files_not_staged=True))
     print(str(report))
 
