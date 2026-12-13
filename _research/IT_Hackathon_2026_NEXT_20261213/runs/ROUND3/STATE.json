@@ -1,0 +1,90 @@
+{
+  "round": 3,
+  "final_round": true,
+  "current": "dev",
+  "deadline_local": "2026-12-14T08:00:00+07:00",
+  "plan_sha256": "9c670efc58c77fcb1a34209813399ceb1c89db89f7d8376d6827e55a911910b6",
+  "user_gate_clarification": "Apply BOTH section7 V3 gates AND section3 metrics; user explicitly confirmed in chat",
+  "guards": {
+    "_research/IT_Hackathon_2026_FINAL_20261213/solve.py": "ac920007767b04b9a5fc86fa9b71553d0950001b030dfd376bb451143ede8a0d"
+  },
+  "checker": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "repositories": [
+    "lenamkhanhh/geo-sweeps",
+    "wibulord2k7/geo-sweeps",
+    "KenGieth/geo-sweeps",
+    "thegayaic-cpu/geo-sweeps",
+    "lenamkhanh070820072-cloud/geo-sweeps",
+    "user07080403-lab/geo-sweeps"
+  ],
+  "baseline_source": {
+    "public_commit": "eee5d48db1aa4e9e8b305154ee76ca5d4716d640",
+    "files": 323,
+    "private_source": "e2e_engine",
+    "write_vinh_repository": false
+  },
+  "dev_used": 1,
+  "val_used": false,
+  "large_used": {},
+  "locked_used": false,
+  "default_changed": false,
+  "fixed_parameters": {
+    "cut": 65,
+    "reserve": 35,
+    "engine_gap": 1.01,
+    "paid_default_profile": "gap102",
+    "internal_budget": 105,
+    "block_share": 0.9,
+    "max_pieces": 96,
+    "shrink": 0.002,
+    "threads": 3,
+    "seed": 42
+  },
+  "policy": "DEV1 then at most ONE implementation-only repair; no parameter search,no round4",
+  "authorization_override": "User14Dec V4 replaces V3VAL/large. V3 ends after one DEV40. No locked,no default change. Overall hardstop14Dec08:00.",
+  "v3_dev_only": true,
+  "epochs": {
+    "V3_DEV1": {
+      "started": true,
+      "plan_sha256": "8ad1f2d0e4a786b62a8fd5edc018f1991f0e0192bcefa724366b8457e7e33048",
+      "source": {
+        "public_commit": "1ce62370b88b84c3125040c8776be102035e8541",
+        "files": 328,
+        "private_source": "e2e_engine",
+        "write_vinh_repository": false
+      },
+      "sync": {
+        "wibulord2k7/geo-sweeps": {
+          "parent": "099e8d4e0d69540bf9e8a57da16461cd523c82a6",
+          "commit": "78ef26d387f2e80fd3a0a89db448b3ea798800ac",
+          "snapshot": "e2e26_snapshot",
+          "files": 315
+        },
+        "KenGieth/geo-sweeps": {
+          "parent": "88920bb209a01066fc621d7819513afb58517b46",
+          "commit": "bd3fa982fa0bd96ac2e3b006b08a51f123ea8e9c",
+          "snapshot": "e2e26_snapshot",
+          "files": 315
+        },
+        "thegayaic-cpu/geo-sweeps": {
+          "parent": "0483eedb99bf4b1545e9fd9b00b6d1aca97ba0a7",
+          "commit": "10c3b565d288307ee9286255c3ca83cf39a2f470",
+          "snapshot": "e2e26_snapshot",
+          "files": 315
+        },
+        "lenamkhanh070820072-cloud/geo-sweeps": {
+          "parent": "386991bbd895dc7c2836e8facdc16a610fcc89f7",
+          "commit": "573e3fd5d50349c040df55bd9df1e0afa8bcd03c",
+          "snapshot": "e2e26_snapshot",
+          "files": 315
+        },
+        "user07080403-lab/geo-sweeps": {
+          "parent": "31615eccfd89ac14f2eb19bc218b16ffd7c7b021",
+          "commit": "6ac70884f71d76ff00283fd4f18486461f64a137",
+          "snapshot": "e2e26_snapshot",
+          "files": 315
+        }
+      }
+    }
+  }
+}

@@ -317,8 +317,193 @@ Nếu qua cổng, ghi commit hash rồi làm Bước 8 như cũ: chạy 300 ca l
 
 Nếu không qua cổng, giữ mặc định cũ, viết báo cáo ngắn rồi dừng.
 
-## 7. Khi nào dừng hẳn
+## 7. Vòng 3 (thêm ngày 14/12): vòng cuối, xong là dừng
 
-- Hết các bước.
-- Hoặc tới 24/12 mà bản mới chưa qua Bước 7: giữ mặc định cũ và chỉ báo cáo.
-- Hoặc gặp bất kỳ việc nào ở luật 13.
+**Mục tiêu:** đưa bản control90 có fallback thành mặc định mới, an toàn. Vòng này không nhằm vượt minhkoytech.
+
+**Lý do:** ở cả hai vòng, bản này hơn mặc định cũ 110 bộ trên 790 ca BTC. Nó chưa qua cổng vì còn ca thua nặng do fallback chạy trễ. R1 ở vòng 2 chưa sửa được, vì mốc cắt chỉ được kiểm trước khối đầu tiên.
+
+**Bản xuất phát:** đúng bản đã chạy duyệt lớn ở vòng 2, tức control90 có fallback, R1–R3 tắt.
+
+**Chỉ làm 2 việc dưới đây.** Không thêm hướng mới, không chỉnh tham số khác.
+
+### Việc V3a: mốc cắt có hiệu lực ở mọi thời điểm
+
+Bộ hẹn giờ phải chạy độc lập với vòng lặp khối. Ví dụ một luồng watchdog, hoặc `deadline` truyền xuống mọi lần gọi Sparrow. Mốc cắt có hiệu lực:
+- ở mọi khối, không riêng khối đầu tiên;
+- trong lúc đang chạy nén hoặc grow, cả khi Sparrow đang chạy dở.
+
+**Quy tắc chuyển sang fallback:**
+- Mốc cắt mặc định là 65 s. Ở vòng 2, mốc 55 s và 65 s cho kết quả như nhau.
+- Tới mốc mà nhánh khối chưa có lời giải hợp lệ qua `margin_audit` thì dừng tiến trình con Sparrow ngay và chạy fallback.
+- Fallback phải luôn có **≥ 35 s**. Đây là ràng buộc cứng, tính từ thời gian thực còn lại chứ không từ ước lượng.
+- Nếu nhánh khối đã có lời giải hợp lệ thì vẫn giữ 35 s cuối. Dùng phần thời gian đó chạy fallback nếu lời giải khối ít hơn ước lượng của mặc định. Nếu không ít hơn thì dùng nó để nén tiếp.
+
+**Test bắt buộc, chạy trước khi bench:**
+1. Mock khối thứ 2 hoặc 3 bị treo tới giây 95. Fallback vẫn phải nhận ≥ 35 s.
+2. Mock Sparrow không trả kết quả. Tiến trình con bị dừng và không để lại tiến trình mồ côi.
+3. Mock nhánh khối hợp lệ nhưng ít bộ hơn. Đầu ra phải là lời giải tốt hơn trong hai lời giải.
+
+**Ghi vào log:** `block_abort_s`, `abort_stage` (cho biết đang ở khối nào hoặc pha nào), `fallback_seconds`, `fallback_used`, `chosen` (block hoặc fallback).
+
+### Việc V3b: gộp khe dựng 1,01 mm
+
+- Dùng khe 1,01 mm cho mọi ca, vì đã qua DEV ở vòng 2.
+- Không dùng 1,006 mm.
+- Checker, ngưỡng `margin_audit` ≥ 1,0001 mm và `micro_jitter` giữ nguyên.
+
+### Cách bench vòng 3
+
+1. **DEV40, đúng 1 lượt**, gồm 3 bản: mặc định cũ, control90 của vòng 2, và V3 (V3a + V3b).
+
+   **Đạt khi:**
+   - 100% hợp lệ, wall lớn nhất ≤ 110 s.
+   - `fallback_seconds` ≥ 35 ở mọi ca có dùng fallback.
+   - Không ca nào thua mặc định cũ quá 1 bộ.
+   - Tổng bộ không kém control90.
+
+   Không đạt thì được sửa **1 lần**. Chỉ sửa lỗi cài đặt (ví dụ watchdog không dừng được tiến trình), không chỉnh tham số. Lần 2 vẫn không đạt thì dừng vòng 3.
+
+2. **VAL, 1 lần.** Đạt khi không ca nào thua mặc định cũ quá 1 bộ và tổng bộ ≥ mặc định cũ.
+
+3. **Duyệt lớn, 1 lần** trên holdout 100, 790 ca BTC và 33 ca tham chiếu. Ghi rõ đây là **lần dùng thứ 3** của các tập này.
+
+   **Cổng để thay mặc định:**
+   - 100% hợp lệ, margin ≥ 1,0001 mm, wall lớn nhất ≤ 110 s.
+   - 790 ca BTC: tổng bộ lớn hơn mặc định cũ, và CI 95% bootstrap theo ca của chênh số bộ nằm hẳn trên 0.
+   - 790 ca BTC và holdout 100: **không ca nào thua mặc định cũ quá 1 bộ**.
+   - Holdout 100: tổng bộ ≥ mặc định cũ.
+   - 33 ca so với `minh:3`: chỉ ghi số để báo cáo, không phải cổng.
+
+4. **Qua cổng:** ghi commit hash, rồi chạy 300 ca locked đúng 1 lần như Bước 8. Sau đó ghép số đủ 1.000 ca BTC (so với 18.606) và đủ 40 ca (so với 805). **Dừng và hỏi anh Khánh** trước khi đổi mặc định.
+
+5. **Không qua cổng:** giữ mặc định cũ, viết báo cáo rồi dừng hẳn.
+
+### Báo cáo vòng 3
+
+- Viết 1 file `docs/khanh/CODEX_E2E_ROUND3_REPORT.md`, dưới 40 dòng.
+- Báo cáo gồm:
+  - bảng DEV, VAL và duyệt lớn;
+  - danh sách ca thua mặc định cũ;
+  - lý do chọn block hay fallback ở những ca đó.
+- Thêm 3–5 dòng vào `runs/PROPOSAL_NOTES.md`:
+  - kết quả vòng 3;
+  - tóm tắt các hướng đã tắt ở cả 3 vòng (mỗi hướng một dòng: ý tưởng, số đo, lý do tắt), để đưa vào proposal làm phần "đã thử và loại".
+
+**Hạn:** xong trước 16/12 23:59 để kịp buổi họp viết proposal ngày 17/12. Quá hạn thì dừng ở bước đang làm và báo cáo những gì đã có.
+
+## 8. Vòng 4: chạy qua đêm 14/12, anh Khánh đã duyệt
+
+Vòng 4 **thay phần duyệt lớn của Vòng 3**. Vòng 3 chỉ làm tới hết DEV40 (V3a, V3b), sau đó chuyển sang mục này. Không chạy duyệt lớn hai lần.
+
+### Ba phát hiện dẫn tới vòng này
+
+**F1. Cổng cũ quá chặt với solver ngẫu nhiên.**
+- Cổng "không ca nào thua quá 1 bộ" có thể trượt ngay cả khi so một bản với chính nó (A/A). Ví dụ: repo dpvinh chạy lại đúng một bản đã lệch 4 bộ trên 40 ca.
+- Vì cổng này, nhiều thành phần cho lợi tổng đã bị tắt, gồm:
+  - tham số Sparrow ở Bước 3 (VAL +18 bộ, khối ngắn hơn 0,5%);
+  - ghép cặp ở Bước 4 (DEV +10, VAL +5);
+  - khe 1,006 mm (VAL +6), khe 1,01 mm (DEV +3).
+- Vòng 4 sẽ **chồng các thành phần này lại** và dùng cổng mới tính theo nhiễu A/A.
+
+**F2. Có thể đang bỏ phí khe sát mép vải.**
+- Checker chỉ đòi mảnh nằm trong `[0,L]×[0,W]`. Mảnh **được chạm mép vải**, khe 1 mm chỉ áp dụng giữa hai mảnh với nhau.
+- `m_rot/sparrow_warm.py` dựng `strip_height = W`. Theo ghi chú trong `e2e_proxy_block.py`, jagua 2.0.0 phình mỗi mảnh ra SEP/2 và thu dải vào SEP/2.
+- Nếu đúng như vậy, đường chính (khối, grow, nén) đang để mảnh cách mép khoảng 1–2 mm ở cả 4 cạnh, tức mất khoảng 0,1–0,17% diện tích dùng được.
+- `padded_warm` trong `e2e_proxy_block.py` đã có cách sửa nhưng chưa đưa vào đường chính.
+
+**F3. Mục tiêu thực ra chỉ là số bộ n.**
+- Checker tính `WA = L·W − n·kit_area`, nên với cùng n thì cách xếp nào cũng ra cùng WA.
+- Mọi thời gian còn lại chỉ nên dồn vào việc thêm được bộ thứ n+1.
+- Thuật toán không cần tối ưu WA nữa. Trong báo cáo chỉ cần so số bộ và WA tổng.
+
+### 4A. Đo nhiễu A/A, không chạy thêm
+
+Dùng các rows đã có trong `runs/`: những cặp cùng cấu hình, cùng ca nhưng khác lượt hoặc khác runner, ví dụ control90 đã chạy lại nhiều lần qua các vòng. Tính:
+- phân phối |Δn| theo ca;
+- phân vị 95% của mức thua ở từng ca (gọi là `q95`);
+- độ lệch chuẩn của tổng DEV40 (gọi là `SD_AA`).
+
+Ghi vào `runs/ROUND4/AA_NOISE.json`.
+
+**Cổng mới cho cả vòng:**
+- Tổng Δn > 2·SD_AA.
+- CI bootstrap theo ca của Δn không chứa giá trị âm lớn hơn nhiễu.
+- Ca thua nặng nhất ≤ max(2, q95).
+- 100% hợp lệ, margin giữa các mảnh ≥ 1,0001 mm, wall lớn nhất ≤ 110 s.
+
+### 4B. Sửa khe sát mép
+
+1. **Kiểm trước, không chạy solver.** Lấy output của control90 đã có, đo khoảng cách nhỏ nhất từ mảnh tới 4 mép vải. Nếu gần như luôn ≥ 1 mm thì F2 đúng.
+2. **Sửa ở mọi lần gọi Sparrow** (khối, grow, nén, window): dải trong nới thêm đúng phần jagua đã thu vào, rồi dịch tọa độ về. Chỉ áp dụng cho mép vải. Khe giữa hai mảnh giữ nguyên.
+3. **Test bắt buộc:**
+   - Mảnh chạm mép (khoảng cách 0) phải qua checker.
+   - Không mảnh nào vượt ra ngoài mép (sai số ≤ 1e-6).
+   - `margin_audit` giữa các mảnh vẫn ≥ 1,0001 mm.
+   - Đọc lại file JSON đã ghi rồi chấm lại.
+4. **Nếu đo ở bước 1 thấy mảnh đã sát mép** thì ghi "F2 không đúng" rồi bỏ qua 4B.
+
+### 4C. Chồng các thành phần, mỗi thành phần có một cờ
+
+Bản stack = control90, cộng thêm:
+1. V3a: bộ giám sát mốc cắt 65 s, fallback còn ≥ 35 s. Lấy theo kết quả Vòng 3.
+2. 4B: sát mép.
+3. Khe dựng 1,01 mm.
+4. Bộ tham số Sparrow đã chọn ở Bước 3. Dùng đúng bộ đã đóng băng, không dò lại.
+5. Ghép cặp ở Bước 4. Dùng đúng cấu hình cũ.
+
+### 4D. Một lượt DEV40 duy nhất
+
+Chạy 7 cấu hình × 40 ca trên 6 acc:
+- control90;
+- stack đủ 5 thành phần;
+- 5 bản stack bỏ bớt 1 thành phần (leave-one-out).
+
+**Cách chọn:** thành phần nào mà bỏ đi không làm giảm tổng (Δ ≤ 0) thì loại ra. Kết quả là bản stack cuối.
+
+Không có lượt chỉnh thứ 2. Nếu cả 6 bản stack đều không hơn control90 thì dừng ở đây và báo cáo.
+
+### 4E. VAL, 1 lần
+
+Chạy bản stack cuối so với control90. Áp dụng cổng mới ở 4A.
+
+### 4F. Duyệt lớn, 1 lần
+
+Chạy holdout 100, 33 ca tham chiếu cùng `minh:3`, và 790 ca BTC.
+- Ghi rõ đây là lần dùng thứ 3 của các tập này.
+- Cổng như 4A, tính trên 790 ca và trên holdout.
+- 33 ca so với minh chỉ ghi số, không phải cổng.
+
+**Không chạy 300 ca locked.** Không đổi mặc định. Sáng anh Khánh quyết.
+
+### 4G. Kiểm tra edge case cho vòng chung kết
+
+Chỉ chạy smoke test trên Actions, ngân sách 10–20 s mỗi input tự tạo. Mỗi mục ghi **pass/fail**. Chỉ sửa khi solver crash hoặc ghi output sai.
+
+1. L, W khác 6000×1500, kể cả W > L. Định dạng đề cho phép L, W thay đổi.
+2. Có mảnh tròn (`radius`). BTC chưa có, nhưng checker hỗ trợ.
+3. Mảnh không đặt vừa ở góc xoay nào (bề rộng nhỏ nhất > W). Phải ra `{"placements": []}` hợp lệ, không crash.
+4. 40 mảnh/bộ với chặn trên 44 bộ (khoảng 1.760 mảnh trên tấm). Mảnh 256 đỉnh, rất lõm.
+5. Máy 1–2 lõi; máy không có AVX2.
+6. Độ chính xác khi ghi tọa độ. Checker đòi sai số khớp phép xoay ≤ 1e-6 mm, nên phải ghi đủ chữ số và chấm lại sau khi đọc file ra.
+7. Ghi sớm một output hợp lệ (ghi atomic), để có bị kill ở 115–120 s vẫn còn kết quả.
+
+### Báo cáo sáng
+
+**Hạn: 08:00 ngày 14/12.** Tới hạn mà chưa xong thì dừng ở bước đang chạy và báo cáo phần đã có.
+
+- File `docs/khanh/CODEX_E2E_ROUND4_REPORT.md`, dưới 50 dòng, gồm:
+  - kết quả A/A;
+  - kết quả đo F2;
+  - bảng leave-one-out;
+  - kết quả VAL và duyệt lớn;
+  - bảng edge case;
+  - đề xuất bước tiếp.
+- Rows và metadata để ở `runs/ROUND4/`.
+- Commit và push lên repo private.
+
+## 9. Khi nào dừng hẳn
+
+- Xong Vòng 4, hoặc tới 08:00 ngày 14/12.
+- Gặp bất kỳ việc nào ở luật 13.
+- Không tự mở Vòng 5.
