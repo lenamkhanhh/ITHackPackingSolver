@@ -30,6 +30,9 @@ def names():
                    'lib/m_arch/e2e_geometry_pipeline.py','lib/m_arch/test_e2e_geometry_pipeline.py'])
     result.update(['lib/m_arch/e2e_window_lns.py','lib/m_arch/test_e2e_window_lns.py'])
     result.update(['lib/m_arch/e2e_lns_probe.py','lib/m_arch/test_e2e_lns_probe.py'])
+    result.update(['lib/m_arch/e2e_solver.py','lib/m_arch/test_e2e_solver.py'])
+    result.update(['lib/m_arch/e2e_lns_hybrid.py','lib/m_arch/test_e2e_lns_hybrid.py',
+                   'lib/m_arch/e2e_lns_pipeline.py','lib/m_arch/test_e2e_lns_pipeline.py'])
     result.update(git('ls-files','e2e26').splitlines())
     result.discard('e2e26/SOURCES.json')
     return sorted(result)
@@ -48,7 +51,7 @@ def sync():
         env=dict(os.environ,GIT_INDEX_FILE=str(ROOT/'.git'/f'e2e26-{remote}.index'))
         git('read-tree',parent,env=env)
         lines=[f'{entries[n][0]} {entries[n][1]}\te2e26_snapshot/{n}\n' for n in selected]
-        for wf in ['.github/workflows/e2e26.yml','.github/workflows/e2e26-tune.yml','.github/workflows/e2e26-val.yml','.github/workflows/e2e26-lnsprep.yml','.github/workflows/e2e26-lns.yml']:
+        for wf in ['.github/workflows/e2e26.yml','.github/workflows/e2e26-tune.yml','.github/workflows/e2e26-val.yml','.github/workflows/e2e26-lnsprep.yml','.github/workflows/e2e26-lns.yml','.github/workflows/e2e26-lnsaudit.yml']:
             if wf not in entries:continue
             text=subprocess.check_output(['git','show','HEAD:'+wf],cwd=ROOT).decode()
             text=text.replace('    runs-on: ubuntu-24.04\n','    defaults:\n      run:\n        working-directory: e2e26_snapshot\n    runs-on: ubuntu-24.04\n')
