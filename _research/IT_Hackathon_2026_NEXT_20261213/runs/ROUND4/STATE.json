@@ -18,7 +18,7 @@
   "dev_used": true,
   "val_used": true,
   "large_used": {},
-  "smoke_used": false,
+  "smoke_used": true,
   "locked_used": false,
   "default_changed": false,
   "full_flags": {
@@ -130,5 +130,11 @@
     "gap": false,
     "tuned": false,
     "pairs": false
+  },
+  "smoke_source": {
+    "public_commit": "995d5e4b5306aad76b8621acaf033fb7f71410bd",
+    "files": 336,
+    "private_source": "e2e_engine",
+    "write_vinh_repository": false
   }
 }
