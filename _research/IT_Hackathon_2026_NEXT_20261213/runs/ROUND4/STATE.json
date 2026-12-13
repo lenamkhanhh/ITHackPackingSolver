@@ -1,6 +1,6 @@
 {
   "round": 4,
-  "current": "quality_stopped_VAL",
+  "current": "stopped_round4_complete",
   "deadline_local": "2026-12-14T08:00:00+07:00",
   "authorization": "Explicit userovernightV4 replaces V3VAL/large; no locked,no defaultchange,no round5",
   "guards": {
@@ -149,5 +149,9 @@
     "private_source": "e2e_engine",
     "write_vinh_repository": false
   },
-  "native_ISA_harness_repair": true
+  "native_ISA_harness_repair": true,
+  "native_ISA_completed": true,
+  "native_ISA_passed": true,
+  "completed_at": "2026-12-13T20:34:27.194524+00:00",
+  "no_round5": true
 }

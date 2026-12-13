@@ -1,5 +1,7 @@
 # ITHackPackingSolver
 
+**Vòng4 (14/12): giữ mặc định cũ.** [Báo cáo stack/leave-one-out, A/A và smoke](./docs/khanh/CODEX_E2E_ROUND4_REPORT.md). DEV40 không vượt nhiễu; VAL 1.246→1.242 bộ, BTC hòa, không duyệt lớn. Vòng3 chỉ chạy DEV. Checker/120s giữ nguyên; locked chưa mở.
+
 **Vòng2 (14/12) đã duyệt: giữ mặc định cũ.** [Báo cáo R1–R3 và duyệt lớn](./docs/khanh/CODEX_E2E_ROUND2_REPORT.md). Checker và120s giữ nguyên;300locked chưa mở.
 
 **Vòng1 (13/12): giữ mặc định cũ.** [Báo cáo Vòng1](./docs/khanh/CODEX_E2E_REPORT.md) · [Từng bước](./_research/IT_Hackathon_2026_NEXT_20261213/STEP7.md) · [Code/tái lập](./_research/IT_Hackathon_2026_NEXT_20261213/REPRODUCE.md).

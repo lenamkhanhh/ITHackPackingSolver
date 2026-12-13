@@ -1,0 +1,26 @@
+{
+  "V4_DEV1": {
+    "evaluated_commit": "ab3695e5e332d5cd57dffa94d00f6e797879ec27",
+    "unchanged_runtime_files": {
+      "lib/m_arch/round4_solver.py": "f6af8cafc37fa333efbc47182178028becaff061e2ca2af611d2cd07f4e5e872",
+      "lib/m_arch/e2e_solver.py": "3d4ca422500ef7f36671288610a17dd195884bef294212a163add248d1fefeb6",
+      "lib/m_check/checker.py": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+      "budget31v2/native/sparrow_deadline": "6e6de7de4a9f98fcffefa8c2e36a33c24292ba76521768c4d8bdc5db13b3b206",
+      "lib/m_warm/bin/rebuilt_irregular": "98a30deb3fde63738f89ac77cb487b10a21f659f995416d711b398107a205286",
+      "e2e26/tune_configs/selected.json": "d392e806c83d92673e30a66df6236b21edc11c2535b553cdf2ff5dd3e48933a0",
+      "e2e26/tuned-native/sparrow_tuned_plain": "c7c7e52fb3462918ad20fdc943aaa69dc167523f51092b81cae04fcc1f87cac7"
+    }
+  },
+  "V4_VAL": {
+    "evaluated_commit": "3e92b9b483202820a5181d671dde4698b512d653",
+    "unchanged_runtime_files": {
+      "lib/m_arch/round4_solver.py": "f6af8cafc37fa333efbc47182178028becaff061e2ca2af611d2cd07f4e5e872",
+      "lib/m_arch/e2e_solver.py": "3d4ca422500ef7f36671288610a17dd195884bef294212a163add248d1fefeb6",
+      "lib/m_check/checker.py": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+      "budget31v2/native/sparrow_deadline": "6e6de7de4a9f98fcffefa8c2e36a33c24292ba76521768c4d8bdc5db13b3b206",
+      "lib/m_warm/bin/rebuilt_irregular": "98a30deb3fde63738f89ac77cb487b10a21f659f995416d711b398107a205286",
+      "e2e26/tune_configs/selected.json": "d392e806c83d92673e30a66df6236b21edc11c2535b553cdf2ff5dd3e48933a0",
+      "e2e26/tuned-native/sparrow_tuned_plain": "c7c7e52fb3462918ad20fdc943aaa69dc167523f51092b81cae04fcc1f87cac7"
+    }
+  }
+}
