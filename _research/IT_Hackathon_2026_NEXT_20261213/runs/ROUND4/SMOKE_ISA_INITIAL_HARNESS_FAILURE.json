@@ -1,0 +1,211 @@
+{
+  "run": {
+    "repository": "lenamkhanhh/geo-sweeps",
+    "databaseId": 49159611827,
+    "url": "https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49159611827",
+    "source": {
+      "public_commit": "76137ae6c0756c0d73d74ef2d243e886f22db82e",
+      "files": 336,
+      "private_source": "e2e_engine",
+      "write_vinh_repository": false
+    }
+  },
+  "status": {
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "completedAt": "2026-12-13T20:27:19Z",
+        "conclusion": "success",
+        "databaseId": 151225156525,
+        "name": "smoke (5)",
+        "startedAt": "2026-12-13T20:26:49Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-13T20:26:50Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-13T20:26:49Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:26:52Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-13T20:26:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:26:53Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 3,
+            "startedAt": "2026-12-13T20:26:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:26:58Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install numpy==2.3.5 shapely==2.1.2 psutil==7.2.2 spyrrow==0.10.0",
+            "number": 4,
+            "startedAt": "2026-12-13T20:26:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:11Z",
+            "conclusion": "success",
+            "name": "Install CPU emulation for native no-AVX2 coverage",
+            "number": 5,
+            "startedAt": "2026-12-13T20:26:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:15Z",
+            "conclusion": "success",
+            "name": "Run chmod +x lib/m_warm/bin/rebuilt_irregular lib/m_rot/bin/sparrow_target budget31v2/native/sparrow_deadline e2e26/tuned-native/sparrow_tuned_plain",
+            "number": 6,
+            "startedAt": "2026-12-13T20:27:11Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:15Z",
+            "conclusion": "success",
+            "name": "Archive synthetic input and final output",
+            "number": 7,
+            "startedAt": "2026-12-13T20:27:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:16Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 8,
+            "startedAt": "2026-12-13T20:27:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:16Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 15,
+            "startedAt": "2026-12-13T20:27:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:17Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 16,
+            "startedAt": "2026-12-13T20:27:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:17Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 17,
+            "startedAt": "2026-12-13T20:27:17Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49159611827/job/151225156525"
+      },
+      {
+        "completedAt": "2026-12-13T20:27:40Z",
+        "conclusion": "failure",
+        "databaseId": 151225345474,
+        "name": "rejudge",
+        "startedAt": "2026-12-13T20:27:22Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-13T20:27:25Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-13T20:27:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:29Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-13T20:27:25Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:29Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 3,
+            "startedAt": "2026-12-13T20:27:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:35Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install numpy==2.3.5 shapely==2.1.2 psutil==7.2.2",
+            "number": 4,
+            "startedAt": "2026-12-13T20:27:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:36Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@v4",
+            "number": 5,
+            "startedAt": "2026-12-13T20:27:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:37Z",
+            "conclusion": "failure",
+            "name": "Run python e2e26/round4/smoke.py verify",
+            "number": 6,
+            "startedAt": "2026-12-13T20:27:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:37Z",
+            "conclusion": "skipped",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 7,
+            "startedAt": "2026-12-13T20:27:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:37Z",
+            "conclusion": "skipped",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 13,
+            "startedAt": "2026-12-13T20:27:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:37Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 14,
+            "startedAt": "2026-12-13T20:27:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-13T20:27:37Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "startedAt": "2026-12-13T20:27:37Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49159611827/job/151225345474"
+      }
+    ],
+    "status": "completed"
+  },
+  "reason": "20s wrapper route completes using checked shelf baseline and does not call native search. PS --help is unsupported. Rejudge correctly rejected missing search coverage.",
+  "repair_scope": "Synthetic harness only: explicit PS2s+Sparrow5s native searches after fast wrapper, total same-input execution\u226420s; no production/source/quality parameter change."
+}

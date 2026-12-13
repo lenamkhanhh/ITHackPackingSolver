@@ -144,9 +144,10 @@
   "smoke_passed": true,
   "native_ISA_used": true,
   "native_ISA_source": {
-    "public_commit": "76137ae6c0756c0d73d74ef2d243e886f22db82e",
+    "public_commit": "3cf7513fd6a948051b120ea88dc151f35e0b4550",
     "files": 336,
     "private_source": "e2e_engine",
     "write_vinh_repository": false
-  }
+  },
+  "native_ISA_harness_repair": true
 }

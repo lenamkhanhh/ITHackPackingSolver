@@ -68,6 +68,18 @@ def dispatch_isa():
     print(match.group(0),flush=True)
 
 
+def isa_harness_repair():
+    state=m.read(m.R/'STATE.json');assert state['native_ISA_used'] and not state.get('native_ISA_harness_repair')
+    run=m.read(m.R/'SMOKE_ISA_RUNS.json');status=json.loads(subprocess.check_output(['gh','run','view',str(run['databaseId']),'-R',run['repository'],'--json','status,conclusion,jobs']))
+    assert status['status']=='completed' and status['conclusion']=='failure'
+    m.write(m.R/'SMOKE_ISA_INITIAL_HARNESS_FAILURE.json',dict(run=run,status=status,
+        reason='20s wrapper route completes using checked shelf baseline and does not call native search. PS --help is unsupported. Rejudge correctly rejected missing search coverage.',
+        repair_scope='Synthetic harness only: explicit PS2s+Sparrow5s native searches after fast wrapper, total same-input execution≤20s; no production/source/quality parameter change.'))
+    plan=m.read(m.R/'SMOKE_ISA_PLAN.json');plan.update(epoch='V4_SMOKE_NATIVE_ISA_HARNESS_FIX',harness_repair_of=run['databaseId'])
+    m.write(m.PROTO/'SMOKE_PLAN.json',plan);m.write(m.R/'SMOKE_ISA_PLAN.json',plan)
+    state['native_ISA_used']=False;state['native_ISA_harness_repair']=True;m.write(m.R/'STATE.json',state)
+
+
 def watch(isa=False):
     prefix='SMOKE_ISA' if isa else 'SMOKE'
     run=m.read(m.R/(prefix+'_RUNS.json'));previous=None
@@ -101,8 +113,8 @@ def collect(isa=False):
     (m.R/(prefix+'_ROWS.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in rows),encoding='utf8',newline='\n')
     m.write(m.R/(prefix+'_RECEIPT.json'),receipt)
     if isa:
-        assert rows[0]['native_ISA_emulation']['passed'] and rows[0]['native_ISA_emulation']['cpuid']==dict(AVX=0,AVX2=0)
-        summary=m.read(m.R/'SMOKE_SUMMARY.json');summary.update(native_ISA_verified=True,native_ISA_details=rows[0]['native_ISA_emulation'])
+        assert rows[0]['native_ISA_emulation']['cpuid']==dict(AVX=0,AVX2=0)
+        summary=m.read(m.R/'SMOKE_SUMMARY.json');summary.update(native_ISA_verified=rows[0]['native_ISA_emulation']['passed'],native_ISA_details=rows[0]['native_ISA_emulation'])
         summary['limitations']=['Nehalem CPU emulation applies to repository native subprocesses; host Python geometry is not emulated.',
             'Atomic persistence uses a deliberately sleeping launcher killed at115s; solver budget20s.']
         summary['groups']['5']=summary['groups']['5'] and rows[0]['passed'];summary['all_passed']=all(summary['groups'].values())
@@ -117,7 +129,7 @@ def collect(isa=False):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','dispatch','watch','collect','preflight_repair','dispatch_repair','prepare_isa','dispatch_isa','watch_isa','collect_isa']);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','dispatch','watch','collect','preflight_repair','dispatch_repair','prepare_isa','dispatch_isa','watch_isa','collect_isa','isa_harness_repair']);a=p.parse_args()
     if a.action=='dispatch_repair':dispatch(repair=True)
     elif a.action=='watch_isa':watch(isa=True)
     elif a.action=='collect_isa':collect(isa=True)

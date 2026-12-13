@@ -35,7 +35,9 @@ def main():
     for group,description in enumerate(descriptions,1):
         selected=[r for r in rows if r['edge_group']==str(group)]
         result='PASS' if selected and all(r['passed'] for r in selected) else ('FAIL' if selected else 'CHƯA XONG')
-        if group==5:result+=' nhánh plain; chưa xác nhận CPU thật thiếu AVX2'
+        if group==5:
+            summary=m.read(m.R/'SMOKE_SUMMARY.json') if (m.R/'SMOKE_SUMMARY.json').exists() else {}
+            result+='; native QEMU Nehalem,CPUID AVX/AVX2=0 (Python host)' if summary.get('native_ISA_verified') else '; nhánh plain, thiếu kiểm chứng ISA'
         if group==7:result+=' (solver20s rồi launcher ngủ; không giả là solver chạy115s)'
         lines.append('|'+description+'|'+result+'|')
     lines.extend(['', 'Kết luận: giữ mặc định cũ; các thành phần thử chưa đủ bằng chứng để bật. Không retune hoặc mở Vòng5; giao anh Khánh quyết định sau báo cáo.',
