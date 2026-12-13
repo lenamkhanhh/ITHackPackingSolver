@@ -1,0 +1,14 @@
+{
+  "run_id": 49091068017,
+  "url": "https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49091068017",
+  "result": "success",
+  "upstream_commit": "6186a79ecc33ba74a4b559b74eb68910c830e073",
+  "rust": "1.100.1",
+  "features": [
+    "simd"
+  ],
+  "rustc_bootstrap": 1,
+  "rustflags": "-C target-cpu=x86-64-v3",
+  "executed_on_laptop": false,
+  "binary_sha256": "16c54edcc40440e2ae51e29e393168283f6c50d77c5bde4846abf7b700575df8"
+}
