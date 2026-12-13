@@ -1,0 +1,24 @@
+"""Commit only owned tuning paths, freeze exact Git blobs, sync allowed runners."""
+import subprocess
+from pathlib import Path
+import manage_e2e as common
+ROOT=common.ROOT
+def call(*args):
+    result=subprocess.run(['git',*args],cwd=ROOT,capture_output=True,text=True)
+    if result.returncode:
+        print(result.stderr);result.check_returncode()
+    print(result.stdout.strip())
+call('add','--','e2e26','lib/m_arch/e2e_tune_block.py','lib/m_arch/stable_blocks.py','.github/workflows/e2e26-tune.yml')
+call('commit','-m','feat: frozen 23-parameter block search with paired native evidence (GREEN)')
+common.freeze()
+call('add','--','e2e26/SOURCES.json')
+call('commit','-m','bench: pin complete tuning runtime and frozen random settings')
+common.git('push','origin','main')
+common.sync()
+common.private_source()
+target=common.RUNS/'tools';target.mkdir(exist_ok=True)
+names=['prepare_codex_e2e.py','build_e2e_step1.py','setup_e2e_protocol.py','manage_e2e.py','analyze_e2e.py',
+       'e2e_block_stats.py','test_e2e_block_stats.py','close_e2e_step1.py','set_e2e_step2.py','close_e2e_step2.py',
+       'prepare_e2e_tune_search.py','manage_e2e_tune.py','package_e2e_tune.py']
+for name in names:(target/name).write_bytes((ROOT.parent/name).read_bytes())
+print('Exact runtime and original operator scripts archived in our private research directory')
