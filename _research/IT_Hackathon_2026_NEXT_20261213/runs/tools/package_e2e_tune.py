@@ -18,6 +18,8 @@ call('add','--','lib/m_arch/e2e_lns_probe.py','lib/m_arch/test_e2e_lns_probe.py'
 call('add','--','lib/m_arch/e2e_solver.py','lib/m_arch/test_e2e_solver.py','.github/workflows/e2e26-lnsaudit.yml')
 call('add','--','lib/m_arch/e2e_lns_hybrid.py','lib/m_arch/test_e2e_lns_hybrid.py',
      'lib/m_arch/e2e_lns_pipeline.py','lib/m_arch/test_e2e_lns_pipeline.py','lib/m_arch/e2e_lns_probe.py')
+call('add','--','.github/workflows/e2e26-qualify.yml')
+call('add','--','.github/workflows/e2e26-large.yml')
 call('commit','-m','feat: freeze geometry validation and bounded window repair contracts (GREEN)')
 common.freeze()
 call('add','--','e2e26/SOURCES.json')
@@ -36,5 +38,7 @@ names=['prepare_codex_e2e.py','build_e2e_step1.py','setup_e2e_protocol.py','mana
 names+=['collect_e2e_lns_inputs.py']
 names+=['manage_e2e_lns.py','analyze_e2e_lns.py','close_e2e_step4.py']
 names+=['regrade_e2e_lns.py','prepare_e2e_step5_last.py']
+names+=['close_e2e_step5.py']
+names+=['close_e2e_step6.py','prepare_e2e_large.py','manage_e2e_large.py']
 for name in names:(target/name).write_bytes((ROOT.parent/name).read_bytes())
 print('Exact runtime and original operator scripts archived in our private research directory')

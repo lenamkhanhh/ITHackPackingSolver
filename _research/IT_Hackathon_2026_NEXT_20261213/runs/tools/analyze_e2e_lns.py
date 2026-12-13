@@ -22,6 +22,9 @@ for source in ['ALL','BTC','Vinh']:
         WTL=[int(sum(delta>1e-6)),int(sum(abs(delta)<=1e-6)),int(sum(delta< -1e-6))])
 result['component_pass']=valid and all(result['comparisons'][s]['ci95'][0]>0 for s in ['ALL','BTC'])
 result['full_pipeline_not_yet_validated']=True
-result['selected_window_cases']=sum(bool((r['metric'] or {}).get('native',{}).get('selected_windows')) for r in rows if r['method']==candidate)
+def has_window(row):
+    native=(row['metric'] or {}).get('native',{})
+    return bool(native.get('selected_windows') or any(e.get('info',{}).get('selected_windows') for e in native.get('events',[])))
+result['selected_window_cases']=sum(has_window(r) for r in rows if r['method']==candidate)
 (R/(tag+'_SUMMARY.json')).write_text(json.dumps(result,indent=2),encoding='utf8')
 print(json.dumps(result,indent=2))

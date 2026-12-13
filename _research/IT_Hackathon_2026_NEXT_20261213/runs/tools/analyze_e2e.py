@@ -38,6 +38,12 @@ if plan['step']==3:
         all_valid_margin=result['gates']['valid_and_margin'],max_wall_110=result['gates']['max_wall_110'],
         validation_used=False)
     result['acceptance']['dev_pass']=all(result['acceptance'][k] for k in ['block_confirmation_pass','nonworse_kits','btc_nondecreasing','all_valid_margin','max_wall_110'])
+if plan['step']==5:
+    component=json.loads((RUNS/'STEP5_COMPONENT2_SUMMARY.json').read_text())
+    gates=dict(component_pass=component['component_pass'],nonworse_kits=comparison['kit_delta']>=0,
+        btc_improves=comparison['sources']['BTC']['kit_delta']>0,wa_not_increased=comparison['mean_case_wa_delta']<=0,
+        all_valid_margin=result['gates']['valid_and_margin'],max_wall_110=result['gates']['max_wall_110'])
+    result['acceptance']=dict(**gates,validation_used=False,dev_pass=all(gates.values()))
 if plan['step']==1:result['gates']['literal_grow90']=result['acceptance']['literal_grow90']
 else:result['gates'].pop('literal_grow90',None)
 result.update(step=plan['step'],attempt=plan['attempt'],not_validation=True,not_default_promotion=True)

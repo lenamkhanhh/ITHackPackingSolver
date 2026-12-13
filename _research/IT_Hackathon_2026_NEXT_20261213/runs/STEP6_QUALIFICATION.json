@@ -1,0 +1,148 @@
+{
+  "qualified": true,
+  "runs": [
+    49108485316,
+    49108870818
+  ],
+  "receipts": [
+    {
+      "run_id": 49108485316,
+      "fixture": "circles",
+      "valid": true,
+      "n": 5,
+      "margin": {
+        "checker_valid": true,
+        "margin_ok": true,
+        "minimum_gap_lower_bound_mm": 1.0213863519020379,
+        "nearby_minimum_observed_mm": 1.0213863519020379,
+        "nearby_pairs": 15,
+        "search_radius_mm": 1.05,
+        "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+      },
+      "wall": 55.497832405,
+      "cpus": [
+        0,
+        1,
+        2
+      ],
+      "no_avx2_is_route_injection_not_non_avx_hardware": true,
+      "native_failure_is_injected": true,
+      "source_manifest_sha256": "31efa5ed715b5ca9d32c1a9f8f2003149166a1551fd3c1a5c75c523d5aca9788"
+    },
+    {
+      "run_id": 49108485316,
+      "fixture": "native_termination",
+      "valid": true,
+      "n": 21,
+      "margin": {
+        "checker_valid": true,
+        "margin_ok": true,
+        "minimum_gap_lower_bound_mm": 1.019771428789113,
+        "nearby_minimum_observed_mm": 1.019771428789113,
+        "nearby_pairs": 56,
+        "search_radius_mm": 1.05,
+        "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+      },
+      "wall": 52.098411641999995,
+      "cpus": [
+        0,
+        1,
+        2
+      ],
+      "no_avx2_is_route_injection_not_non_avx_hardware": true,
+      "native_failure_is_injected": true,
+      "source_manifest_sha256": "31efa5ed715b5ca9d32c1a9f8f2003149166a1551fd3c1a5c75c523d5aca9788"
+    },
+    {
+      "run_id": 49108485316,
+      "fixture": "plain_without_avx2_route",
+      "valid": true,
+      "n": 21,
+      "margin": {
+        "checker_valid": true,
+        "margin_ok": true,
+        "minimum_gap_lower_bound_mm": 1.019771428789113,
+        "nearby_minimum_observed_mm": 1.019771428789113,
+        "nearby_pairs": 56,
+        "search_radius_mm": 1.05,
+        "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+      },
+      "wall": 55.304809465,
+      "cpus": [
+        0,
+        1,
+        2
+      ],
+      "no_avx2_is_route_injection_not_non_avx_hardware": true,
+      "native_failure_is_injected": true,
+      "source_manifest_sha256": "31efa5ed715b5ca9d32c1a9f8f2003149166a1551fd3c1a5c75c523d5aca9788"
+    },
+    {
+      "run_id": 49108485316,
+      "fixture": "one_piece",
+      "valid": true,
+      "n": 21,
+      "margin": {
+        "checker_valid": true,
+        "margin_ok": true,
+        "minimum_gap_lower_bound_mm": 1.019771428789113,
+        "nearby_minimum_observed_mm": 1.019771428789113,
+        "nearby_pairs": 56,
+        "search_radius_mm": 1.05,
+        "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+      },
+      "wall": 55.45340478899999,
+      "cpus": [
+        0,
+        1,
+        2
+      ],
+      "no_avx2_is_route_injection_not_non_avx_hardware": true,
+      "native_failure_is_injected": true,
+      "source_manifest_sha256": "31efa5ed715b5ca9d32c1a9f8f2003149166a1551fd3c1a5c75c523d5aca9788"
+    },
+    {
+      "run_id": 49108870818,
+      "fixture": "many_small_pieces",
+      "valid": true,
+      "n": 13,
+      "margin": {
+        "checker_valid": true,
+        "margin_ok": true,
+        "minimum_gap_lower_bound_mm": 1.019968473400482,
+        "nearby_minimum_observed_mm": 1.019968473400482,
+        "nearby_pairs": 1762,
+        "search_radius_mm": 1.05,
+        "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+      },
+      "wall": 58.46522181900001,
+      "cpus": [
+        0,
+        1,
+        2
+      ],
+      "no_avx2_is_route_injection_not_non_avx_hardware": true,
+      "native_failure_is_injected": true,
+      "source_manifest_sha256": "2dc43a7a8ee5d439359207bfec456ad6e4553317710a46a16b6cda1be0f59cb7"
+    }
+  ],
+  "logs": [
+    {
+      "run_id": 49108485316,
+      "log_sha256": "5bc8fc999eb5368c75873846d38079c747a4bbf4083aa812493990132a0586fc"
+    },
+    {
+      "run_id": 49108870818,
+      "log_sha256": "ee6a6ea0ea039d749e214a7989409a7ddf4919b10486e1072aa14c9c1ffe2d40"
+    }
+  ],
+  "contracts": 14,
+  "engine_unchanged_between_fixture_epochs": true,
+  "changed_files": [
+    "e2e26/qualify_runtime.py"
+  ],
+  "invalid_fixture_first_run": "3types x20 =60 pieces violated unchanged maximum40; corrected to3x13=39; parser now runs before search",
+  "no_avx2_test": "Route injection on normal hardware; not physical non-AVX2 hardware",
+  "native_failure_test": "Injected native error; timed real default fallback exercised",
+  "default_promoted": false
+}
