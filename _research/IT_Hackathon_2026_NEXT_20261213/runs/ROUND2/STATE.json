@@ -6,7 +6,7 @@
     "_research/IT_Hackathon_2026_FINAL_20261213/solve.py": "ac920007767b04b9a5fc86fa9b71553d0950001b030dfd376bb451143ede8a0d"
   },
   "checker": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
-  "current": "large",
+  "current": "complete_failed_gates",
   "retained": {
     "script": "lib/m_arch/e2e_solver.py",
     "budget": 120,
@@ -48,7 +48,9 @@
     },
     "btc": {
       "started": true,
-      "second_use": true
+      "second_use": true,
+      "completed": true,
+      "passed": true
     }
   },
   "accepted": {
@@ -333,5 +335,6 @@
         }
       }
     }
-  }
+  },
+  "large_passed": false
 }

@@ -1,0 +1,63 @@
+{
+  "evaluation_rows": 1494,
+  "unique_case_ids": 822,
+  "own_rows": 1461,
+  "external_blackbox_rows": 33,
+  "independently_regraded": true,
+  "own_valid": 1461,
+  "own_margin_ok": 1461,
+  "own_empty": 0,
+  "own_maxwall": 107.271959995,
+  "phase_totals": {
+    "R1_DEV1": {
+      "rows": 160,
+      "accepted": 160,
+      "margin_ok": 160,
+      "maxwall": 99.54990721800002
+    },
+    "R2_DEV1": {
+      "rows": 160,
+      "accepted": 160,
+      "margin_ok": 160,
+      "maxwall": 104.23246646400003
+    },
+    "R2_VAL": {
+      "rows": 98,
+      "accepted": 98,
+      "margin_ok": 98,
+      "maxwall": 107.271959995
+    },
+    "R3_DEV1": {
+      "rows": 120,
+      "accepted": 120,
+      "margin_ok": 120,
+      "maxwall": 102.27529969800003
+    },
+    "LARGE_HOLDOUT": {
+      "rows": 100,
+      "accepted": 100,
+      "margin_ok": 100,
+      "maxwall": 99.40170105800001
+    },
+    "LARGE_REFERENCE": {
+      "rows": 66,
+      "accepted": 66,
+      "margin_ok": 66,
+      "maxwall": 104.74712954000006
+    },
+    "LARGE_BTC": {
+      "rows": 790,
+      "accepted": 790,
+      "margin_ok": 790,
+      "maxwall": 101.83984857799999
+    }
+  },
+  "runtime_pins_preserved": true,
+  "all39_workflows_finished": true,
+  "one_setup_only_IO_recovery": true,
+  "default_unchanged": true,
+  "checker_unchanged": true,
+  "locked_not_opened": true,
+  "large_failed_gates": true,
+  "no_native_solver_or_build_on_laptop": true
+}

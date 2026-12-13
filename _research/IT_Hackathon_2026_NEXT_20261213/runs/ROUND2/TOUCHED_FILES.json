@@ -1,0 +1,419 @@
+{
+  "base_commit": "ceffd4c24d6196a5c7f5050ddd416971061f333f",
+  "changed_files": [
+    {
+      "status": "M",
+      "path": "README.md"
+    },
+    {
+      "status": "M",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/CODEX_E2E.md"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/R1.md"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/R1_ROWS.jsonl"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/R2.md"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/R2_ROWS.jsonl"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/R3.md"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/R3_ROWS.jsonl"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/ROUND2_LARGE.md"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/ROUND2_LARGE_ROWS.jsonl"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/.github/workflows/e2e26-round2.yml"
+    },
+    {
+      "status": "M",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/NOTICE"
+    },
+    {
+      "status": "M",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/e2e26/SOURCES.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/e2e26/round2/BASE.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/e2e26/round2/PLAN.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/e2e26/round2/SELECTED.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/e2e26/round2/runner.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/e2e26/round2/solve_next.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/lib/m_arch/round2_gap.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/lib/m_arch/round2_periodic.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/lib/m_arch/round2_solver.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/lib/m_arch/test_round2_gap.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/lib/m_arch/test_round2_periodic.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine/lib/m_arch/test_round2_solver.py"
+    },
+    {
+      "status": "M",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/E2E_SOURCE.json"
+    },
+    {
+      "status": "M",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/E2E_SYNC.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/PROPOSAL_NOTES.md"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/COMMANDS.md"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/CONTINUATION.md"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/DEFAULT_WRAPPER_EQUIVALENCE.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/FINAL_AUDIT.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/FINAL_PREFLIGHT.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/FINAL_RUN_STATUS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/FIXED_SOLVER.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/GUARD_AUDIT.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_BTC_PLAN.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_BTC_RECEIPTS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_BTC_ROWS.jsonl"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_BTC_RUNS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_BTC_STATUS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_BTC_SUMMARY.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_HOLDOUT_PLAN.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_HOLDOUT_RECEIPTS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_HOLDOUT_ROWS.jsonl"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_HOLDOUT_RUNS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_HOLDOUT_STATUS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_HOLDOUT_SUMMARY.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_REFERENCE_HARDWARE_RECOVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_REFERENCE_PLAN.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_REFERENCE_PRE_SOLVER_IO_FAILURE.txt"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_REFERENCE_RECEIPTS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_REFERENCE_ROWS.jsonl"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_REFERENCE_RUNS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_REFERENCE_STATUS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/LARGE_REFERENCE_SUMMARY.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R1_DEV1_PLAN.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R1_DEV1_RECEIPTS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R1_DEV1_ROWS.jsonl"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R1_DEV1_RUNS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R1_DEV1_SUMMARY.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_DEV1_PLAN.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_DEV1_RECEIPTS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_DEV1_ROWS.jsonl"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_DEV1_RUNS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_DEV1_STATUS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_DEV1_SUMMARY.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_VAL_PACKAGE_AUDIT.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_VAL_PLAN.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_VAL_RECEIPTS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_VAL_ROWS.jsonl"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_VAL_RUNS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_VAL_SOURCE_TRANSITIONS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_VAL_STATUS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R2_VAL_SUMMARY.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R3_DEV1_PLAN.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R3_DEV1_RECEIPTS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R3_DEV1_ROWS.jsonl"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R3_DEV1_RUNS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R3_DEV1_STATUS.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/R3_DEV1_SUMMARY.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/REPRODUCE.md"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/SOURCE.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/STATE.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/SYNC.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/TOUCHED_FILES.json"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/tools/analyze_e2e_large.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/tools/manage_e2e.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/tools/round2_analyze.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/tools/round2_audit_r1.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/tools/round2_continue.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/tools/round2_final_audit.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/tools/round2_finish_audits.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/tools/round2_large.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/tools/round2_manage.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/tools/round2_report.py"
+    },
+    {
+      "status": "A",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2/tools/round2_watch.py"
+    },
+    {
+      "status": "M",
+      "path": "_research/IT_Hackathon_2026_NEXT_20261213/solve_next.py"
+    },
+    {
+      "status": "A",
+      "path": "docs/khanh/CODEX_E2E_ROUND2_REPORT.md"
+    }
+  ],
+  "count": 98,
+  "scope": [
+    "README.md",
+    "docs/khanh/CODEX_E2E_ROUND2_REPORT.md",
+    "_research/IT_Hackathon_2026_NEXT_20261213/R1.md",
+    "_research/IT_Hackathon_2026_NEXT_20261213/R2.md",
+    "_research/IT_Hackathon_2026_NEXT_20261213/R3.md",
+    "_research/IT_Hackathon_2026_NEXT_20261213/R1_ROWS.jsonl",
+    "_research/IT_Hackathon_2026_NEXT_20261213/R2_ROWS.jsonl",
+    "_research/IT_Hackathon_2026_NEXT_20261213/R3_ROWS.jsonl",
+    "_research/IT_Hackathon_2026_NEXT_20261213/ROUND2_LARGE.md",
+    "_research/IT_Hackathon_2026_NEXT_20261213/ROUND2_LARGE_ROWS.jsonl",
+    "_research/IT_Hackathon_2026_NEXT_20261213/runs/ROUND2",
+    "_research/IT_Hackathon_2026_NEXT_20261213/e2e_engine",
+    "_research/IT_Hackathon_2026_NEXT_20261213/solve_next.py",
+    "_research/IT_Hackathon_2026_NEXT_20261213/CODEX_E2E.md",
+    "_research/IT_Hackathon_2026_NEXT_20261213/runs/PROPOSAL_NOTES.md",
+    "_research/IT_Hackathon_2026_NEXT_20261213/runs/E2E_SOURCE.json",
+    "_research/IT_Hackathon_2026_NEXT_20261213/runs/E2E_SYNC.json"
+  ],
+  "other_existing_dirty_files_not_staged_or_reverted": true,
+  "actual_source_provenance": "Per-epoch source/sync commits in STATE.json; runtime digest in e2e_engine/e2e26/SOURCES.json"
+}

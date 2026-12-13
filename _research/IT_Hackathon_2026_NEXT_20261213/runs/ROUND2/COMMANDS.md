@@ -21,3 +21,12 @@ All operator commands run from D:/Code/Code/AIO/Code/ZaloAIC unless an explicit 
 - R3_DEV1: two fixed densities.90/.82 in one paired sweep,no further DEV revisions; baseline remains control90.
 
 - LARGE_REFERENCE one host failed during pip import with binascii.so Input/output error. Input restore/native worker step was SKIPPED,no round2-18 artifact. Saved original job steps/log/artifact list,then gh run rerun49145470172 --job151180100207 only;32completed pairs retained. Same commit/CPU/seed/budget/checker. No whole-cohort rerun.
+
+- round2_continue.py executed R3 gates,thenholdout,thenreference. Stopped on hostsetupI/O failure; no automaticnative rerun.
+- gh run view49145470172 --log-failed; jobsteps/APIartifactaudit; gh run rerun49145470172 --job151180100207. Only never-executedcase18 retried. Original10artifactIDs/digests/start-endtimestamps retained; GitHub carried-forward checkIDs changed. Other22pairs unchanged.
+- python -u _publish/round2_finish_audits.py resumed originalreferencecollection andthenBTC790. No new caseorparameter selection.Verified BTC14737vs14627,+110,worst−5; all790validmargin.
+- python -u _publish/round2_final_audit.py verified1494rows,822uniqueIDs,1461/1461ownvalidmargin,0empty,max107.27196s,all39workflowterminal,sourceruntimepins andprotecteddefault/checker. No localnativebuild/solver.
+- python -u _publish/round2_report.py generated onepageprivate report,oneconciselarge report pluscohort-labeledrows,andREADMEstatus. 18unit tests passed across newmodules; remotequalification repeatedsame18tests beforelargeaudits.
+- Final Git operations use explicitownedpaths only; git -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol diff --cached --check; secretpatternscan fromstdin(not logged); gitcommit/pushownprivate/main. Exactchangedfiles are inTOUCHED_FILES.json; otherexistingdirtyfiles untouched.
+
+- Final preflight recognized existing WindowsCRLF endings rather than rewriting source/input/outputbytes.98owned files changed since Round1; final20files staged,other historicaluntracked/dirtyfiles excluded.
