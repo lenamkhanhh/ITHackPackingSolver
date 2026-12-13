@@ -1,0 +1,44 @@
+{
+  "round": 2,
+  "plan_sha256": "5dcde2aa8c78bcb0dfed98d546f2d3c5135bbde4fdf20eab3d4ab168e191d05d",
+  "authorization": "User14Dec explicit R1->R2->R3 then large audits second use",
+  "guards": {
+    "_research/IT_Hackathon_2026_FINAL_20261213/solve.py": "ac920007767b04b9a5fc86fa9b71553d0950001b030dfd376bb451143ede8a0d"
+  },
+  "checker": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "current": "R1",
+  "retained": {
+    "script": "lib/m_arch/e2e_solver.py",
+    "budget": 120,
+    "args": []
+  },
+  "repositories": [
+    "lenamkhanhh/geo-sweeps",
+    "wibulord2k7/geo-sweeps",
+    "KenGieth/geo-sweeps",
+    "thegayaic-cpu/geo-sweeps",
+    "lenamkhanh070820072-cloud/geo-sweeps",
+    "user07080403-lab/geo-sweeps"
+  ],
+  "dev_used": {
+    "R1": 1,
+    "R2": 0,
+    "R3": 0
+  },
+  "val_used": {
+    "R1": false,
+    "R2": false,
+    "R3": false
+  },
+  "confirm46_used": false,
+  "locked_used": false,
+  "default_changed": false,
+  "large_used": {},
+  "accepted": {},
+  "epochs": {
+    "R1_DEV1": {
+      "plan_sha256": "205cb5d8ff50560c80b6a41d1d90c7781510d6abf1b366a7eb75b7f90e6f0a92",
+      "started": true
+    }
+  }
+}

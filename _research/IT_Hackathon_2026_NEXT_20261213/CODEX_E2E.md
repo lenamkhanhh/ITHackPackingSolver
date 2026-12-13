@@ -39,7 +39,7 @@ Plan nằm ở `geo-sweeps/lib/m_run/PLAN_MINH40.json`. Rows tham chiếu nằm 
 Vi phạm là dừng lại hỏi anh Khánh.
 
 ### Code
-1. Không chép code, patch hay bảng hằng số của repo `minhkoytech/it-hackathon-2026-nesting` (không có LICENSE). Chỉ dùng ý tưởng.
+1. Không chép code, patch hay bảng hằng số của repo `minhkoytech/it-hackathon-2026-nesting`, `ChiThanh-07/IT-Hackathon-2026` hay bất kỳ repo đối thủ nào khác. Các repo này đều không có LICENSE. Chỉ dùng ý tưởng.
 2. Mọi thứ viết trên Sparrow gốc (JeroenGar, MIT, commit 6186a79), jagua-rs (MPL-2.0) và code của mình. Ghi nguồn vào `NOTICE`.
 3. Không sửa checker. Không nới margin. Đầu ra luôn qua `margin_audit` ≥ 1,0001 mm và `micro_jitter`, có fallback về bản mặc định.
 
@@ -238,7 +238,86 @@ Mỗi bước qua cổng thì thêm 2–3 dòng vào `runs/PROPOSAL_NOTES.md`:
 
 Bước 4 và 5 là phần sáng tạo của nhóm. Ghi rõ khác minhkoytech ở chỗ nào.
 
-## 6. Khi nào dừng hẳn
+## 6. Vòng 2 (thêm ngày 14/12)
+
+Vòng 1 không qua Bước 7. Kết quả của bản control90 có fallback:
+- 790 ca BTC: 14.737 so với 14.627 (+110), nhưng `set_000169` mất 8 bộ.
+- 33 ca tham chiếu: 683 so với 702 của `minh:3`.
+
+Vòng 2 làm 3 việc dưới đây, đúng thứ tự, bắt đầu từ bản control90 có fallback. Mọi luật ở mục 1–3 vẫn giữ.
+
+### Việc R1: chuyển sang fallback sớm
+
+**Lỗi cần sửa:** ở `set_000169`, khối cold chạy tới giây 93,3 mới thất bại. Fallback chỉ còn 10,4 s, không đủ cho một lượt search PS nào.
+
+**Cách sửa:**
+- Đặt mốc cắt: nếu tới mốc mà khối chưa có lời giải hợp lệ thì bỏ nhánh khối, chuyển sang fallback ngay.
+- Fallback phải còn ít nhất 35 s.
+- Chọn mốc cắt trên DEV40, thử nhiều nhất 2 giá trị, ví dụ 55 s và 65 s.
+- Ghi vào log: `block_abort_s`, `fallback_seconds`, `fallback_used`.
+
+**Đạt khi:**
+- DEV40 không ca nào thua bản mặc định quá 1 bộ.
+- Tổng DEV40 không kém control90.
+
+Sau khi đạt, chạy lại đúng 46 ca BTC790 đã thua ở vòng 1, **1 lần**, để xác nhận đã hết ca mất nhiều bộ. Ghi rõ 46 ca này là tập đã dùng; không chỉnh tiếp theo kết quả của nó.
+
+### Việc R2: khe dựng nhỏ hơn
+
+**Ý tưởng:** repo ChiThanh-07 dựng với khe 1,006 mm, và 1,010 mm khi có mảnh tròn. Mình và minhkoytech đều dùng 1,02 mm. Theo minhkoytech, khe chiếm khoảng 1,4% hao hụt.
+
+**Cách thử:**
+- Chỉ đổi khe dùng khi **dựng** lời giải.
+- Không đổi checker, không nới ngưỡng `margin_audit` ≥ 1,0001 mm. Luật 3 giữ nguyên.
+- Quét trên DEV40, 1 lượt: khe 1,02 / 1,01 / 1,006. Ca có mảnh tròn hoặc mảnh xấp xỉ cung tròn thì dùng nhiều nhất 1,01.
+- Ghi vào log:
+  - khe nhỏ nhất thật đo bằng checker;
+  - số ca `micro_jitter` phải sửa;
+  - số ca rớt về fallback vì margin.
+
+**Đạt khi:**
+- 100% hợp lệ.
+- Khe nhỏ nhất thật ≥ 1,0001 mm trên mọi ca.
+- Số ca phải fallback vì margin không tăng.
+- DEV40 tốt hơn ở ca BTC.
+
+Nếu 1,006 mm chỉ qua cổng nhờ `micro_jitter` sửa nhiều ca thì chọn 1,01 mm.
+
+### Việc R3: lát lặp theo chu kỳ
+
+**Ý tưởng:** xếp dày một dải ngắn rồi lặp lại cho kín chiều dài. Repo ChiThanh-07 có ý này. Tự viết lại, không đọc code của họ.
+
+**Cách làm:**
+1. Với m = 2, 3: xếp k bộ vào dải dài 6000/m × 1500 mm bằng Sparrow strip packing. Bài nhỏ đi nhiều nên chạy nhanh hơn.
+2. Tịnh tiến nguyên dải đó m lần dọc chiều dài, giữ khe giữa các dải.
+3. Phần đuôi còn lại thì lấp bằng nén n+1 hoặc bằng nhánh khối hiện có.
+4. Bỏ qua m nào cho m·k vượt ngưỡng mật độ ước lượng (dùng chặn trên diện tích).
+5. Chạy song song với nhánh khối. Lấy lời giải tốt hơn sau `margin_audit`.
+
+**Thước đo:**
+- mm mỗi bộ của dải lặp so với khối hiện tại, trên cùng ca và seed.
+- Số bộ cuối cùng.
+
+**Đạt khi:** qua cổng chung ở mục 3, với tối đa 2 lần chỉnh trên DEV40.
+
+Ghi vào `runs/PROPOSAL_NOTES.md` cho cả việc đạt lẫn không đạt. Đây là ý khác hẳn cách xếp khối của minhkoytech, nên đáng đưa vào proposal làm hướng nghiên cứu.
+
+### Duyệt lớn của vòng 2
+
+Gộp các việc R1–R3 đã qua cổng. Việc nào không qua thì để sau cờ tắt.
+
+Chạy lại như Bước 7, mỗi tập 1 lần:
+- holdout 100 ca;
+- 33 ca tham chiếu cùng `minh:3`;
+- 790 ca BTC.
+
+Ghi rõ đây là lần dùng thứ 2 của các tập này. Cổng giữ như Bước 7.
+
+Nếu qua cổng, ghi commit hash rồi làm Bước 8 như cũ: chạy 300 ca locked đúng 1 lần, sau đó dừng lại hỏi anh Khánh.
+
+Nếu không qua cổng, giữ mặc định cũ, viết báo cáo ngắn rồi dừng.
+
+## 7. Khi nào dừng hẳn
 
 - Hết các bước.
 - Hoặc tới 24/12 mà bản mới chưa qua Bước 7: giữ mặc định cũ và chỉ báo cáo.
