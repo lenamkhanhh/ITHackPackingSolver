@@ -1,0 +1,18 @@
+{
+  "original_tag": "STEP3_DEV2",
+  "replay_tag": "STEP3_DEV2_REPAIR1",
+  "reason": "Missing executable permission; no intended native candidate ran",
+  "fixed": "Executable mode, per-job chmod, global CLIhelp smoke",
+  "unchanged_engine_hashes": {
+    "lib/m_arch/e2e_tuned_pipeline.py": "e8f0a7bf0d1ccb29960389fa173aed31e512f3c3640518270badf50648894ac8",
+    "lib/m_arch/sblocks.py": "ffcabcec75b37ac12bce38f29bd6cf42e336ce4eea6895e7b59b5e76bff7707d",
+    "lib/m_arch/stable_blocks.py": "da25b33915e822b3688b50ce485ebe2944eb198f29501768187481466125c3db",
+    "lib/m_arch/budget31_fixes.py": "d46543820d68fab61fa62e8720346034b0dda3bf1275551da06d968cc0fc9f0d",
+    "e2e26/tuned-native/sparrow_tuned_plain": "c7c7e52fb3462918ad20fdc943aaa69dc167523f51092b81cae04fcc1f87cac7",
+    "e2e26/tune_configs/selected.json": "d392e806c83d92673e30a66df6236b21edc11c2535b553cdf2ff5dd3e48933a0",
+    "lib/m_check/checker.py": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
+  },
+  "unchanged_seed": 42,
+  "unchanged_data": true,
+  "dev_revision_still": 2
+}

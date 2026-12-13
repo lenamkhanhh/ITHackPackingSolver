@@ -32,5 +32,6 @@ Giảm2,0588mm/bộ trung bình theo ca; CI95%[-3,6697;-0,7509]; tương đối-
 Riêng BTC:280cặp/28ca, giảm2,3188mm/bộ; CI95%[-3,1966;-1,5406]; tương đối-0,5724%.
 Không có trial thất bại khi đối chứng thành công.370cặp thắng/hòa/thua233/0/137 theo độ dài, không phải số bộ.
 Chưa giữ làm mặc định: phải qua DEV40 cả pipeline và VAL49 một lần.
+DEV2 đầu bị thiếu quyền chạy binary:40ca chỉ chạy fallback, không tính là đo thuật toán đã tune. Lưu nguyên rows lỗi; REPAIR1 chỉ sửa quyền thực thi/kiểm tra khởi động, giữ nguyên bảy hash engine/config/checker.
 
 [Thiết kế](./runs/STEP3_SEARCH1_PLAN.json) · [Model](./runs/STEP3_SEARCH1_MODEL.json) · [Quy tắc chọn](./runs/STEP3_SELECTION_RULE.json) · [Rows xác nhận800lượt](./runs/STEP3_CONFIRM_ROWS.jsonl) · [CI/gate](./runs/STEP3_CONFIRM_SUMMARY.json).
