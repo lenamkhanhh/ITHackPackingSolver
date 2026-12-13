@@ -1,5 +1,5 @@
 """One synthetic edge-case suite on own Actions; never reads contest instances."""
-import argparse,json,os,re,subprocess,tarfile,time
+import argparse,hashlib,json,os,re,subprocess,tarfile,time
 import round4_manage as m
 
 
@@ -13,8 +13,27 @@ def prepare():
     m.write(m.PROTO/'SMOKE_PLAN.json',plan);m.write(m.R/'SMOKE_PLAN.json',plan)
 
 
-def dispatch():
-    m.time_guard();state=m.read(m.R/'STATE.json');assert not state['smoke_used']
+def preflight_repair():
+    state=m.read(m.R/'STATE.json');assert state['smoke_used'] and not state.get('smoke_repair_used')
+    run=m.read(m.R/'SMOKE_RUNS.json')
+    status=json.loads(subprocess.check_output(['gh','run','view',str(run['databaseId']),'-R',run['repository'],'--json','status,conclusion,jobs']))
+    assert status['status']=='completed' and status['conclusion']=='failure'
+    assert len([j for j in status['jobs'] if j['name'].startswith('smoke (') and j['conclusion']=='failure'])==8
+    log=subprocess.check_output(['gh','run','view',str(run['databaseId']),'-R',run['repository'],'--log-failed'])
+    assert log.count(b'checker.InputError: Expected 1..30 piece types')==8
+    m.write(m.R/'SMOKE_INITIAL_PREFLIGHT_FAILURE.json',dict(run=run,status=status,log_sha256=hashlib.sha256(log).hexdigest(),
+        solver_executions=0,reason='All8 workers failed in fixtures() before input creation or run_process. Fixturehad40types,violatingimmutablechecker30typeslimit; repairedto20typesx2. Circle radius mustbeinteger13.',
+        repair_scope='Only syntheticfixture schema; no solver or quality parameters changed.'))
+    plan=m.read(m.R/'SMOKE_PLAN.json');plan['epoch']='V4_SMOKE1_FIXTURE_REPAIR';plan['repair_of']=run['databaseId']
+    m.write(m.PROTO/'SMOKE_PLAN.json',plan);m.write(m.R/'SMOKE_PLAN.json',plan)
+
+
+def dispatch(repair=False):
+    m.time_guard();state=m.read(m.R/'STATE.json')
+    if repair:
+        assert state['smoke_used'] and not state.get('smoke_repair_used') and (m.R/'SMOKE_INITIAL_PREFLIGHT_FAILURE.json').exists()
+        state['smoke_repair_used']=True
+    else:assert not state['smoke_used']
     plan=m.read(m.PROTO/'SMOKE_PLAN.json')
     blob=subprocess.check_output(['git','show','HEAD:e2e26/round4/SMOKE_PLAN.json'],cwd=m.B)
     assert json.loads(blob)==plan
@@ -66,4 +85,6 @@ def collect():
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','dispatch','watch','collect']);a=p.parse_args();globals()[a.action]()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','dispatch','watch','collect','preflight_repair','dispatch_repair']);a=p.parse_args()
+    if a.action=='dispatch_repair':dispatch(repair=True)
+    else:globals()[a.action]()
