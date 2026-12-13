@@ -46,11 +46,15 @@ def plan_r1():
 
 def package():
     c.git('add','--','e2e26/round2','lib/m_arch/round2_solver.py','lib/m_arch/test_round2_solver.py','.github/workflows/e2e26-round2.yml')
+    if read(R/'STATE.json')['current'] in ['R2','R3','large']:
+        c.git('add','--','lib/m_arch/round2_gap.py','lib/m_arch/test_round2_gap.py','NOTICE')
+    if read(R/'STATE.json')['current'] in ['R3','large']:
+        c.git('add','--','lib/m_arch/round2_periodic.py','lib/m_arch/test_round2_periodic.py')
     c.git('commit','-m','feat: own early cold-abort controller and frozen Round2 paired protocol')
     c.freeze();c.git('add','--','e2e26/SOURCES.json');c.git('commit','-m','bench: pin Round2 runtime and prespecified paired epoch')
     c.git('push','origin','main');c.sync();c.private_source()
     target=R/'tools';target.mkdir(exist_ok=True)
-    for name in ['round2_manage.py','manage_e2e.py']:(target/name).write_bytes((B.parent/name).read_bytes())
+    for name in ['round2_manage.py','round2_analyze.py','manage_e2e.py','analyze_e2e_large.py']:(target/name).write_bytes((B.parent/name).read_bytes())
     write(R/'SOURCE.json',read(c.RUNS/'E2E_SOURCE.json'));write(R/'SYNC.json',read(c.RUNS/'E2E_SYNC.json'))
 
 
@@ -58,6 +62,8 @@ def persist(message):
     paths=[str(R.relative_to(c.PRIVATE)),str((N/'e2e_engine').relative_to(c.PRIVATE)),
         str((N/'CODEX_E2E.md').relative_to(c.PRIVATE)),str((c.RUNS/'E2E_SOURCE.json').relative_to(c.PRIVATE)),
         str((c.RUNS/'E2E_SYNC.json').relative_to(c.PRIVATE))]
+    for path in [*(N.glob('R[123].md')),*(N.glob('R[123]_ROWS.jsonl')),c.RUNS/'PROPOSAL_NOTES.md']:
+        if path.exists():paths.append(str(path.relative_to(c.PRIVATE)))
     subprocess.run(['git','add','--',*paths],cwd=c.PRIVATE,check=True)
     subprocess.run(['git','commit','-m',message],cwd=c.PRIVATE,check=True)
     subprocess.run(['git','-c','http.postBuffer=524288000','-c','http.version=HTTP/1.1','push','origin','main'],cwd=c.PRIVATE,check=True)
@@ -114,5 +120,67 @@ def collect():
     print(json.dumps(dict(epoch=epoch,rows=len(rows),receipts=len(receipts))))
 
 
+def validation():
+    old=read(PROTO/'PLAN.json');assert old['cohort']=='dev'
+    summary=read(R/(old['epoch']+'_SUMMARY.json'));selected=summary['selected'];assert selected
+    state=read(R/'STATE.json');assert not state['val_used'][old['step']]
+    plan=dict(old,epoch=old['step']+'_VAL',cohort='val',attempt=1,cases=read(c.RUNS/'VAL49.json')['cases'],
+        methods={'control':old['methods']['control'],selected:old['methods'][selected]},
+        data_dir='val49_data',data_archive='e2e26/val49.tar.enc',
+        selection='One frozen candidate from DEV; no validation retuning',
+        gates='allvalid+margin,maxwall110,total>=control,BTC>control,WAcaseCI<0,worstkitloss<=1')
+    plan['owners']=owners(len(plan['cases']),[20,20,20,7,7,7])
+    write(PROTO/'PLAN.json',plan);write(R/(plan['epoch']+'_PLAN.json'),plan)
+
+
+def finish():
+    plan=read(PROTO/'PLAN.json');step=plan['step'];summary=read(R/(plan['epoch']+'_SUMMARY.json'))
+    state=read(R/'STATE.json');assert state['current']==step
+    selected=summary['selected']
+    assert not (plan['cohort']=='dev' and selected),'Eligible DEV candidate requires validation first'
+    if step=='R1' and plan['cohort']=='val' and selected:raise RuntimeError('Run confirm46 once before retaining R1')
+    accepted=plan['cohort']=='val' and selected is not None
+    state['accepted'][step]=dict(accepted=accepted,method=plan['methods'][selected] if accepted else None,epoch=plan['epoch'])
+    if accepted:state['retained']=plan['methods'][selected]
+    state['current']={'R1':'R2','R2':'R3','R3':'large'}[step]
+    write(R/'STATE.json',state)
+    # One concise report and one combined rows file per research step.
+    epochs=[e for e in state['epochs'] if e.startswith(step+'_') and (R/(e+'_ROWS.jsonl')).exists()]
+    (N/(step+'_ROWS.jsonl')).write_text(''.join((R/(e+'_ROWS.jsonl')).read_text() for e in epochs),encoding='utf8')
+    lines=[f'# Round2 {step}',f'- Decision: {"retained" if accepted else "OFF; did not pass gates"}.',
+           '- DEV40 seed42; paired on same host,3CPUs,hard120s; bootstrap10000 by case.',
+           '- Checker unchanged,margin>=1.0001; default unchanged; test_locked not read.']
+    for epoch in epochs:
+        report=read(R/(epoch+'_SUMMARY.json'))
+        for method,result in report['results'].items():
+            comp=result['comparison'];btc=result['sources'].get('BTC',{})
+            lines.append(f'- {epoch}/{method}: delta kits={comp["kit_delta"] if comp else "nonfinite"},BTC={btc.get("kit_delta")},maxwall={result["max_wall"]:.2f}s; failed={[k for k,v in result["gates"].items() if not v]}.')
+    lines.extend([f'- Evidence: `runs/ROUND2/{step}_*_SUMMARY.json`, receipts, hashes and run URLs.',
+                  f'- Rows: `{step}_ROWS.jsonl`; no edits selected from VAL or confirmation outcomes.'])
+    assert len(lines)<60;(N/(step+'.md')).write_text('\n'.join(lines)+'\n',encoding='utf8')
+    if step=='R3':
+        notes=c.RUNS/'PROPOSAL_NOTES.md'
+        with notes.open('a',encoding='utf8') as f:f.write('\nRound2 R3: independently written periodic-strip experiment; '+('passed' if accepted else 'failed')+' gates. Metrics in R3.md; not an approved proposal claim. Holdout effects pending separate large audit. Source: own code on MIT Sparrow and MPL jagua-rs.\n')
+
+
+def plan_r2():
+    state=read(R/'STATE.json');assert state['current']=='R2' and state['dev_used']['R2']==0
+    retained=state['retained'];cut=[]
+    if retained['script'].endswith('round2_solver.py'):cut=retained['args']
+    elif retained['script']!='lib/m_arch/e2e_solver.py':raise RuntimeError('Unknown retained R1')
+    methods={'control':dict(script='lib/m_arch/round2_gap.py',budget=120,args=cut)}
+    for name,value in [('gap102','1.02'),('gap101','1.01'),('gap1006','1.006')]:
+        methods[name]=dict(script='lib/m_arch/round2_gap.py',budget=120,args=[*cut,'--gap',value])
+    cases=read(c.RUNS/'DEV40.json')['cases']
+    plan=dict(epoch='R2_DEV1',step='R2',cohort='dev',attempt=1,cases=cases,methods=methods,
+        seed=42,checker_sha256=state['checker'],data_dir='e2e26_data',data_archive='e2e26/dev40.tar.enc',
+        repositories=state['repositories'],owners=owners(len(cases),[20,20,20,7,7,7]),
+        selection='One prespecified sweep; leastmeanWA amongeligible; prefer1.01 if1.006 needsmorejitterrepairs',
+        gates='valid+margin,maxwall110,total>=control,BTC>control; marginfallback count no increase',
+        arc_rule='Explicit radius or polygon>=12vertices conservatively treated as arc: candidategap1.010',
+        gap_scope='cold construction only,original PS fallback gap102 unchanged')
+    write(PROTO/'PLAN.json',plan);write(R/(plan['epoch']+'_PLAN.json'),plan)
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['init','plan_r1','package','dispatch','collect']);a=p.parse_args();globals()[a.action]()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['init','plan_r1','plan_r2','package','dispatch','collect','validation','finish']);a=p.parse_args();globals()[a.action]()

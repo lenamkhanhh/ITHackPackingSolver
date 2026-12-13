@@ -31,7 +31,7 @@ def names():
     result.update(['lib/m_arch/e2e_window_lns.py','lib/m_arch/test_e2e_window_lns.py'])
     result.update(['lib/m_arch/e2e_lns_probe.py','lib/m_arch/test_e2e_lns_probe.py'])
     result.update(['lib/m_arch/e2e_solver.py','lib/m_arch/test_e2e_solver.py'])
-    result.update(['lib/m_arch/round2_solver.py','lib/m_arch/test_round2_solver.py'])
+    result.update(git('ls-files','lib/m_arch/round2*.py','lib/m_arch/test_round2*.py').splitlines())
     result.update(['lib/m_arch/e2e_lns_hybrid.py','lib/m_arch/test_e2e_lns_hybrid.py',
                    'lib/m_arch/e2e_lns_pipeline.py','lib/m_arch/test_e2e_lns_pipeline.py'])
     result.update(git('ls-files','e2e26').splitlines())

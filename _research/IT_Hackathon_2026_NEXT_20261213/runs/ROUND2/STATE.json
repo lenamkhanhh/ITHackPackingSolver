@@ -6,7 +6,7 @@
     "_research/IT_Hackathon_2026_FINAL_20261213/solve.py": "ac920007767b04b9a5fc86fa9b71553d0950001b030dfd376bb451143ede8a0d"
   },
   "checker": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
-  "current": "R1",
+  "current": "R2",
   "retained": {
     "script": "lib/m_arch/e2e_solver.py",
     "budget": 120,
@@ -22,7 +22,7 @@
   ],
   "dev_used": {
     "R1": 1,
-    "R2": 0,
+    "R2": 1,
     "R3": 0
   },
   "val_used": {
@@ -34,11 +34,61 @@
   "locked_used": false,
   "default_changed": false,
   "large_used": {},
-  "accepted": {},
+  "accepted": {
+    "R1": {
+      "accepted": false,
+      "method": null,
+      "epoch": "R1_DEV1"
+    }
+  },
   "epochs": {
     "R1_DEV1": {
       "plan_sha256": "205cb5d8ff50560c80b6a41d1d90c7781510d6abf1b366a7eb75b7f90e6f0a92",
-      "started": true
+      "started": true,
+      "completed": true,
+      "selected": null
+    },
+    "R2_DEV1": {
+      "plan_sha256": "d945b800ce27274ade88a60977fdde09f359ce590305423e33b2ce693cc3221b",
+      "started": true,
+      "source": {
+        "public_commit": "01ed8fb7b7275c02251365beab5c3705501c08a9",
+        "files": 318,
+        "private_source": "e2e_engine",
+        "write_vinh_repository": false
+      },
+      "sync": {
+        "wibulord2k7/geo-sweeps": {
+          "parent": "c1593674e995879e92342fd6767225c0a3343afc",
+          "commit": "00ddd7012401ca103c004d29da198e78db3f88a8",
+          "snapshot": "e2e26_snapshot",
+          "files": 306
+        },
+        "KenGieth/geo-sweeps": {
+          "parent": "3d489b55c0939fdf007fa2198eceacb5edabf596",
+          "commit": "1523a1f8b28f69485a5d4b50c7b9cd44887eac13",
+          "snapshot": "e2e26_snapshot",
+          "files": 306
+        },
+        "thegayaic-cpu/geo-sweeps": {
+          "parent": "01865ec653f85f7308dc4d93125e26eec9a4948c",
+          "commit": "2bb8eb283751975185b1161a276fdc9ddc838ed3",
+          "snapshot": "e2e26_snapshot",
+          "files": 306
+        },
+        "lenamkhanh070820072-cloud/geo-sweeps": {
+          "parent": "ab19a650a7ca7b38e8d2924e0327a86b4dbf4e8a",
+          "commit": "1bce18d5c5cf5c5b5ccdfd009866c5b930794f0d",
+          "snapshot": "e2e26_snapshot",
+          "files": 306
+        },
+        "user07080403-lab/geo-sweeps": {
+          "parent": "a867be16b5004d9c02e257d4d24d1afe17da2de2",
+          "commit": "c680942c67c367c200a53ca87e85d191a295636b",
+          "snapshot": "e2e26_snapshot",
+          "files": 306
+        }
+      }
     }
   }
 }
