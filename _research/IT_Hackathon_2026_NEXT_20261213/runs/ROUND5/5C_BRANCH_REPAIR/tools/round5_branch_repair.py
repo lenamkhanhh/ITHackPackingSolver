@@ -167,7 +167,8 @@ def finish(cohort):
     expected=['smoke','val'] if not read(R/'val_SUMMARY.json')['passed'] else ['smoke','val','reference','btc']
     assert set(s['epochs'])==set(expected)
     assert runtime()==read(R/'FROZEN_AFTER_SMOKE.json')['runtime']
-    assert all(hashlib.sha256((B/k).read_bytes()).hexdigest()==v for k,v in runtime().items())
+    assert subprocess.run(['git','diff','--quiet','HEAD','--',*runtime()],cwd=B).returncode==0
+    assert all(hashlib.sha256((N/'e2e_engine'/k).read_bytes()).hexdigest()==v for k,v in runtime().items())
     proof={}
     for name in expected:
         assert s['epochs'][name]['completed']
@@ -198,7 +199,10 @@ def finish(cohort):
 def watch(cohort):
     """Read-only polling between authorized collection/reporting milestones."""
     import time
-    completed=set();last={}
+    state=read(R/'STATE.json')
+    labels={'reference':'**33 tham chiếu sau sửa, với minh:3**','btc':'**BTC790 sau sửa, với control90**'}
+    report_text=(c.PRIVATE/'docs/khanh/CODEX_E2E_ROUND5_REPORT.md').read_text(encoding='utf8')
+    completed={name for name in labels if state['epochs'].get(name,{}).get('completed') and labels[name] in report_text}
     while len(completed)<2:
         guard()
         for name in ['reference','btc']:

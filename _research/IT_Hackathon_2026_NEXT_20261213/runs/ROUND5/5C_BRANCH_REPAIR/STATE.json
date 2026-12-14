@@ -21,9 +21,10 @@
     "btc": {
       "prepared": true,
       "dispatched": true,
-      "completed": false
+      "completed": true,
+      "passed": false
     }
   },
   "authorized": true,
-  "stopped": false
+  "stopped": true
 }

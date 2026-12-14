@@ -53,3 +53,7 @@ CI95% Δn=[3.0, 113.0]; ΔWA=-6774150.23mm², CI95% ΔWA=[-20894517.261172608, 1
 CI95% Δn=[-28.0, -14.0]; ΔWA=+7420214.44mm², CI95% ΔWA=[4975937.695891375, 10023531.181811715]. CI báo cáo trên tập đã tái sử dụng; không suy rộng thành thắng tổng quát. Đã xong lượt đối chiếu được duyệt; dừng sau BTC790, không mở hướng mới.
 
 Actions: 5 fork bị GitHub tự tắt để giảm compute; đã bật lại bằng phiên chủ repo, xác nhận Actions Enabled trên cả 5. Sáu repo sẵn sàng; giữ nguyên lượt BTC đang chạy để không lặp ca.
+
+**BTC790 sau sửa, với control90**
+14742→14669 bộ (Δ-73), W/T/L=[30, 652, 108], thua tối đa 1; hợp lệ+margin 790/790, wall max 96.40s.
+CI95% Δn=[-97.0, -49.0]; ΔWA=+26689144.16mm², CI95% ΔWA=[16020152.117335087, 36845017.912770845]. CI báo cáo trên tập đã tái sử dụng; không suy rộng thành thắng tổng quát. Hoàn tất và dừng; không mở locked, không đổi mặc định.
