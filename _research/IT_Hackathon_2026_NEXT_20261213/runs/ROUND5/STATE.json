@@ -1,6 +1,6 @@
 {
   "round": 5,
-  "current": "stopped_after_5C_exception_VAL_fail",
+  "current": "completed_5C_exception_stopped",
   "started_at": "2026-12-14T12:11:56+07:00",
   "diagnostic_deadline": "2026-12-14T14:11:56+07:00",
   "deadline": "2026-12-16T23:59:00+07:00",
@@ -311,5 +311,9 @@
   "5C_exception_reports": {
     "val": true
   },
-  "stop_required": true
+  "stop_required": true,
+  "exception_completed": true,
+  "completed_at": "2026-12-14T07:16:39.892046+00:00",
+  "new_direction_allowed": false,
+  "unconditional_win_claim": false
 }

@@ -1,0 +1,452 @@
+[
+  {
+    "case_id": "lt_dinh_thang_hang_021",
+    "source": "Vinh",
+    "control_n": 90,
+    "candidate_n": 85,
+    "delta": -5,
+    "candidate_wall": 101.92994372700002,
+    "valid": true,
+    "margin": {
+      "checker_valid": true,
+      "margin_ok": true,
+      "minimum_gap_lower_bound_mm": 1.0206838089364278,
+      "nearby_minimum_observed_mm": 1.0206838089364278,
+      "nearby_pairs": 798,
+      "search_radius_mm": 1.05,
+      "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+    },
+    "engine_source": {
+      "n": 85,
+      "block_k": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        4,
+        1
+      ],
+      "source": "dense_blocks"
+    },
+    "joint_block_choices": [
+      {
+        "k": 1,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 2,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 3,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 4,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 4,
+        "rows": 2,
+        "height": 749
+      },
+      {
+        "k": 4,
+        "rows": 3,
+        "height": 499
+      }
+    ],
+    "compression_spec": {
+      "k": 4,
+      "rows": 2,
+      "height": 749
+    },
+    "input_sha256": "cf86e8aa13092eb6ae80889dad40b5ff8a004d06804acc574a6502425203d64e"
+  },
+  {
+    "case_id": "lt_rang_long_044",
+    "source": "Vinh",
+    "control_n": 21,
+    "candidate_n": 20,
+    "delta": -1,
+    "candidate_wall": 99.51770386200002,
+    "valid": true,
+    "margin": {
+      "checker_valid": true,
+      "margin_ok": true,
+      "minimum_gap_lower_bound_mm": 1.021789895852745,
+      "nearby_minimum_observed_mm": 1.021789895852745,
+      "nearby_pairs": 168,
+      "search_radius_mm": 1.05,
+      "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+    },
+    "engine_source": {
+      "n": 20,
+      "block_k": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "source": "dense_blocks"
+    },
+    "joint_block_choices": [
+      {
+        "k": 1,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 2,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 3,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 4,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 4,
+        "rows": 2,
+        "height": 749
+      },
+      {
+        "k": 4,
+        "rows": 3,
+        "height": 499
+      }
+    ],
+    "compression_spec": {
+      "k": 2,
+      "rows": 1,
+      "height": 1500
+    },
+    "input_sha256": "3f71d31c78faab7a76f235fe0034afabfbb7f5f5d787a82daa97f60f2e897616"
+  },
+  {
+    "case_id": "lt_tron_khe_1mm_060",
+    "source": "Vinh",
+    "control_n": 2,
+    "candidate_n": 1,
+    "delta": -1,
+    "candidate_wall": 0.7652164410000069,
+    "valid": true,
+    "margin": {
+      "checker_valid": true,
+      "margin_ok": true,
+      "minimum_gap_lower_bound_mm": 1.05,
+      "nearby_minimum_observed_mm": 36.046152176579426,
+      "nearby_pairs": 2,
+      "search_radius_mm": 1.05,
+      "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+    },
+    "engine_source": "baseline",
+    "joint_block_choices": [
+      {
+        "k": 1,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 2,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 3,
+        "rows": 1,
+        "height": 1500
+      }
+    ],
+    "compression_spec": null,
+    "input_sha256": "aafdda5fe2a54ed7cc6e1d247667562b2cbe73985dd44341f8ee25d153ff1d1e"
+  },
+  {
+    "case_id": "lt_tron_khe_1mm_016",
+    "source": "Vinh",
+    "control_n": 2,
+    "candidate_n": 1,
+    "delta": -1,
+    "candidate_wall": 0.9160900349999963,
+    "valid": true,
+    "margin": {
+      "checker_valid": true,
+      "margin_ok": true,
+      "minimum_gap_lower_bound_mm": 1.05,
+      "nearby_minimum_observed_mm": 76.7691766157925,
+      "nearby_pairs": 2,
+      "search_radius_mm": 1.05,
+      "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+    },
+    "engine_source": "baseline",
+    "joint_block_choices": [
+      {
+        "k": 1,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 2,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 3,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 4,
+        "rows": 1,
+        "height": 1500
+      }
+    ],
+    "compression_spec": null,
+    "input_sha256": "be3c572eab7a25a468679b6b76c0e590f7f2b3bae87d45655e4a3d3a1b5fd536"
+  },
+  {
+    "case_id": "set_000615",
+    "source": "BTC",
+    "control_n": 10,
+    "candidate_n": 9,
+    "delta": -1,
+    "candidate_wall": 99.65169586899992,
+    "valid": true,
+    "margin": {
+      "checker_valid": true,
+      "margin_ok": true,
+      "minimum_gap_lower_bound_mm": 1.0223639699619451,
+      "nearby_minimum_observed_mm": 1.0223639699619451,
+      "nearby_pairs": 471,
+      "search_radius_mm": 1.05,
+      "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+    },
+    "engine_source": {
+      "n": 9,
+      "block_k": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source": "dense_blocks"
+    },
+    "joint_block_choices": [
+      {
+        "k": 1,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 2,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 3,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 3,
+        "rows": 2,
+        "height": 749
+      },
+      {
+        "k": 3,
+        "rows": 3,
+        "height": 499
+      }
+    ],
+    "compression_spec": {
+      "k": 3,
+      "rows": 1,
+      "height": 1500
+    },
+    "input_sha256": "c65a2bffe7dec179c33325495ea8c900a00e3ff16917daa8790a6f3153096137"
+  },
+  {
+    "case_id": "set_000719",
+    "source": "BTC",
+    "control_n": 27,
+    "candidate_n": 26,
+    "delta": -1,
+    "candidate_wall": 100.64142606999997,
+    "valid": true,
+    "margin": {
+      "checker_valid": true,
+      "margin_ok": true,
+      "minimum_gap_lower_bound_mm": 1.0208891565817928,
+      "nearby_minimum_observed_mm": 1.0208891565817928,
+      "nearby_pairs": 1299,
+      "search_radius_mm": 1.05,
+      "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+    },
+    "engine_source": {
+      "n": 26,
+      "block_k": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source": "dense_blocks"
+    },
+    "joint_block_choices": [
+      {
+        "k": 1,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 2,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 3,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 3,
+        "rows": 2,
+        "height": 749
+      },
+      {
+        "k": 3,
+        "rows": 3,
+        "height": 499
+      }
+    ],
+    "compression_spec": {
+      "k": 1,
+      "rows": 1,
+      "height": 1500
+    },
+    "input_sha256": "f89424a416768707e07ad35ad952ea584b943d8b3bd81b251a416e2135192ae4"
+  },
+  {
+    "case_id": "lt_nhieu_loai_034",
+    "source": "Vinh",
+    "control_n": 45,
+    "candidate_n": 44,
+    "delta": -1,
+    "candidate_wall": 104.78290174400001,
+    "valid": true,
+    "margin": {
+      "checker_valid": true,
+      "margin_ok": true,
+      "minimum_gap_lower_bound_mm": 1.0215073608402843,
+      "nearby_minimum_observed_mm": 1.0215073608402843,
+      "nearby_pairs": 3247,
+      "search_radius_mm": 1.05,
+      "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+    },
+    "engine_source": {
+      "n": 44,
+      "block_k": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "source": "dense_blocks"
+    },
+    "joint_block_choices": [
+      {
+        "k": 1,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 2,
+        "rows": 1,
+        "height": 1500
+      },
+      {
+        "k": 2,
+        "rows": 2,
+        "height": 749
+      },
+      {
+        "k": 2,
+        "rows": 3,
+        "height": 499
+      }
+    ],
+    "compression_spec": {
+      "k": 2,
+      "rows": 2,
+      "height": 749
+    },
+    "input_sha256": "87b4d6fc51b5c263aeb7c06408162f427ac4ee386bb41eb4d0bdb18e9b9bc32e"
+  }
+]

@@ -36,3 +36,5 @@ Qua cổng mới chạy 33 tham chiếu cùng minh:3 và BTC790, mỗi tập 1 l
 1246→1261 bộ (Δ+15), W/T/L=[8, 34, 7], thua tối đa 5; hợp lệ+margin 49/49, wall max 107.67s.
 CI95% tổng Δn=[-7.0, 42.0]; ΔWA=+2549657.92mm², CI95% ΔWA=[-4527811.74, 10998205.92]. CI chứa 0: chưa chứng minh tốt hơn.
 FAIL điều kiện ngoại lệ → dừng, không chạy 33 tham chiếu/BTC790.
+
+Đã hoàn tất ngoại lệ đúng số lượt được duyệt và dừng; không triển khai phá–sửa cục bộ hoặc mở hướng mới.
