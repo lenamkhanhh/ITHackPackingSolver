@@ -46,7 +46,7 @@ def plan(component,cohort):
     elif cohort=='btc':methods=dict(control=method([]),stack=method(candidate))
     p=dict(epoch=epoch,component=component,cohort=cohort,cases=cases,methods=methods,seed=42,
         checker_sha256=state['checker'],data_dir=data_dir,data_archive=archive,repositories=state['repositories'],
-        owners=owners(len(cases),[20,20,20,7,7,7]),noise_gate=state['noise_gate'],previous_components=previous,candidate_components=candidate,
+        owners=owners(len(cases),[20,0,0,0,0,0] if state.get('active_owner_indices')==[0] else ([20,20,20,0,0,0] if cohort=='reference' else [20,20,20,7,7,7])),noise_gate=state['noise_gate'],previous_components=previous,candidate_components=candidate,
         selection='No parameter search; frozen AA gates DEV andVAL; BTC reportedseparately; samehost paired120s,3CPU. Native minhreusedpinnedblackboxonly. No locked/default change.',
         gate_at_btc='Total>=freshcontrol90; worstcase loss<=2; allvalid/margin/wall110',
         reference_use='New stack audit only after VAL; historical structural diagnosis does not tune percase rules.')
@@ -57,7 +57,9 @@ def package():
     time_guard();c.git('add','--','e2e26/round5','lib/m_arch/round5*.py','lib/m_arch/test_round5*.py','.github/workflows/e2e26-round5.yml','NOTICE')
     c.git('commit','-m','bench: freeze '+read(PROTO/'PLAN.json')['epoch']+' geometric component')
     c.freeze();c.git('add','--','e2e26/SOURCES.json');c.git('commit','-m','bench: pin Round5 source and licensed native runtime');c.git('push','origin','main')
-    c.sync();c.private_source();write(R/'SOURCE.json',read(c.RUNS/'E2E_SOURCE.json'));write(R/'SYNC.json',read(c.RUNS/'E2E_SYNC.json'))
+    if read(R/'STATE.json').get('active_owner_indices')==[0]:write(c.RUNS/'E2E_SYNC.json',{})
+    else:c.sync()
+    c.private_source();write(R/'SOURCE.json',read(c.RUNS/'E2E_SOURCE.json'));write(R/'SYNC.json',read(c.RUNS/'E2E_SYNC.json'))
     t=R/'tools';t.mkdir(exist_ok=True)
     for name in ['round5_diag.py','round5_manage.py','round5_analyze.py','round5_watch.py','round5_report.py','round5_continue.py','manage_e2e.py','round4_analyze.py','round4_manage.py']:
         if (B.parent/name).exists():(t/name).write_bytes((B.parent/name).read_bytes())
@@ -81,14 +83,23 @@ def dispatch():
     for owner,repo in enumerate(p['repositories']):
         indices=[i for i,v in enumerate(p['owners']) if v==owner]
         if not indices or any(r['repository']==repo for r in runs):continue
+        unavailable_path=R/(epoch+'_UNAVAILABLE.json');unavailable=read(unavailable_path) if unavailable_path.exists() else {}
+        if repo in unavailable:continue
         expected=source if owner==0 else sync[repo]['commit'];title=f'Round5 {epoch} account {owner}'
         prior=json.loads(c.gh_read('run','list','-R',repo,'--workflow','e2e26-round5.yml','--limit','15','--json','databaseId,headSha,status,url,displayTitle'))
         matches=[r for r in prior if r['headSha']==expected and r['displayTitle']==title]
         if not matches:
             extra=[]
             if p['cohort']=='reference':extra=['-f','minh_run='+str(read(c.RUNS/'STEP7_BLACKBOX_REUSE.json')[repo if owner<3 else p['repositories'][0]]['run_id'])]
-            text=subprocess.check_output(['gh','workflow','run','e2e26-round5.yml','-R',repo,'-f','epoch='+epoch,'-f',f'owner={owner}',
-                '-f','cases='+json.dumps(indices,separators=(',',':')),'-f','data_archive='+p['data_archive'],*extra],text=True)
+            command=['gh','workflow','run','e2e26-round5.yml','-R',repo,'-f','epoch='+epoch,'-f',f'owner={owner}',
+                '-f','cases='+json.dumps(indices,separators=(',',':')),'-f','data_archive='+p['data_archive'],*extra]
+            response=subprocess.run(command,capture_output=True,text=True)
+            if response.returncode:
+                if 'Actions has been disabled' in response.stderr:
+                    unavailable[repo]=dict(error=response.stderr.strip(),cases=indices,native_started=False);write(unavailable_path,unavailable)
+                    print(json.dumps(dict(repository=repo,not_dispatched='Actions disabled',cases=len(indices))),flush=True);continue
+                raise RuntimeError(response.stderr)
+            text=response.stdout
             match=re.search(r'https://github.com/[^\s]+/actions/runs/(\d+)',text);assert match,text
             matches=[dict(databaseId=int(match.group(1)),headSha=expected,status='queued',url=match.group(0),displayTitle=title)]
         runs.append(dict(repository=repo,owner=owner,cases=len(indices),**matches[0]));write(out,runs);print(json.dumps(runs[-1]),flush=True)
@@ -96,10 +107,10 @@ def dispatch():
 
 def collect():
     p=read(PROTO/'PLAN.json');epoch=p['epoch'];runs=read(R/(epoch+'_RUNS.json'));rows=[];receipts=[]
-    assert len(runs)==len(set(p['owners']))
+    assert runs
     env=dict(os.environ,MVP_ARTIFACT_KEY=(c.PRIVATE/'.git/ithack-mvp-dataset-20261213-artifact.key').read_text().strip())
     for run in runs:
-        dest=N/f"remote_reports/ROUND5/{epoch}/{run['owner']}";dest.mkdir(parents=True,exist_ok=True)
+        dest=N/f"remote_reports/ROUND5/{epoch}/{run['databaseId']}";dest.mkdir(parents=True,exist_ok=True)
         if not (dest/'verified.tar.enc').exists():subprocess.run(['gh','run','download',str(run['databaseId']),'-R',run['repository'],'-n','round5-verified','-D',str(dest)],check=True)
         archive=dest/'verified.tar.gz';subprocess.run(['openssl','enc','-d','-aes-256-cbc','-pbkdf2','-iter','200000','-in',str(dest/'verified.tar.enc'),'-out',str(archive),'-pass','env:MVP_ARTIFACT_KEY'],env=env,check=True,capture_output=True)
         with tarfile.open(archive) as tar:tar.extractall(dest,filter='data')
