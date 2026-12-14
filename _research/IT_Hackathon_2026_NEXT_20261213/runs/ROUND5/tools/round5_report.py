@@ -11,7 +11,10 @@ def report(component):
     lines=[f"**{component} — "+('chèn trọn bộ vào lỗ, mảnh cũ cố định.' if component=='5B' else 'khối chung k=1..4, dải theo hình học và nén khối lâu hơn.'),
         f"DEV40: {v['reference_kits']}→{v['candidate_kits']} (Δ{v['kit_delta']:+d}), BTC {d['sources']['BTC']['kit_delta']:+d}, CI tổng95% {v['kit_delta_sum_CI95']}, thua tối đa {v['worst_loss']}; {'PASS' if dev['passed'] else 'FAIL'} A/A; wall {d['maxwall']:.2f}s."]
     if component=='5B':
-        mechanism=dev['mechanism'];lines.append(f"Chèn lỗ: thử {mechanism['holes_attempted_cases']}/40 ca, thêm {mechanism['holes_added_kits']} bộ so với layout trước chèn; đây là số đo cơ chế, không thay cho Δ với control.")
+        mechanism=dev['mechanism'];note=''
+        if cs['dev_used']==2:
+            first=m.read(m.R/'V5_5B_DEV1_SUMMARY.json')['results']['stack'];note=f"DEV1 Δ{first['comparison']['kit_delta']:+d}, wall {first['maxwall']:.2f}s; sửa đúng một lỗi kiểm lặp/thiếu giờ chấm. "
+        lines.append(note+f"Chèn lỗ: thử {mechanism['holes_attempted_cases']}/40 ca, thêm {mechanism['holes_added_kits']} bộ so với layout trước chèn; không quy Δ do nhiễu cho cơ chế này.")
     else:lines.append('Không đổi khe hoặc bộ tham số Sparrow; chỉ đổi cấu trúc khối/dải và phân bổ thời gian nén, giữ checker/margin và output atomic.')
     vp=m.R/f'V5_{component}_VAL_SUMMARY.json'
     if vp.exists():

@@ -10,3 +10,9 @@ Mục 9–10 mới đã được lưu cùng báo cáo; hạn 23:59 ngày 16/12 (
 Vấn đề chính cần giải là mật độ/khả năng tận dụng lỗ bên trong, không chỉ lấp đuôi; vì vậy tiếp tục đúng thứ tự 5B rồi 5C.
 DIAG.json có chiều dài đuôi, mật độ, số khối và k/khối từ stdout hoặc DP tái dựng; chiều dài làm tròn và nén toàn dải làm số khối chỉ là kế hoạch trước nén.
 Không đọc code đối thủ hoặc chép hằng số; dùng output/stdout đã lưu, đoán hình học được ghi rõ giới hạn.
+
+**5B — chèn trọn bộ vào lỗ, mảnh cũ cố định.
+DEV40: 986→986 (Δ+0), BTC +0, CI tổng95% [0.0, 0.0], thua tối đa 0; FAIL A/A; wall 106.92s.
+DEV1 Δ+1, wall 112.91s; sửa đúng một lỗi kiểm lặp/thiếu giờ chấm. Chèn lỗ: thử 38/40 ca, thêm 0 bộ so với layout trước chèn; không quy Δ do nhiễu cho cơ chế này.
+VAL và 33 tham chiếu/BTC790: không chạy vì DEV chưa qua cổng; không bật thành phần này.
+Thành phần để OFF; giữ stack trước đó. Không dùng reference/locked để chỉnh; mặc định giữ nguyên.
