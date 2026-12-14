@@ -1,5 +1,7 @@
 # ITHackPackingSolver
 
+**Vòng 5 (14/12): chưa đạt mục tiêu vượt minh.** [Báo cáo 5A–5C](./docs/khanh/CODEX_E2E_ROUND5_REPORT.md): 5B hòa control, 5C +4 bộ nhưng BTC hòa; cả hai trượt A/A, chưa chạy VAL/duyệt lớn. Checker, locked và mặc định giữ nguyên.
+
 **Vòng4 (14/12): giữ mặc định cũ.** [Báo cáo stack/leave-one-out, A/A và smoke](./docs/khanh/CODEX_E2E_ROUND4_REPORT.md). DEV40 không vượt nhiễu; VAL 1.246→1.242 bộ, BTC hòa, không duyệt lớn. Vòng3 chỉ chạy DEV. Checker/120s giữ nguyên; locked chưa mở.
 
 **Vòng2 (14/12) đã duyệt: giữ mặc định cũ.** [Báo cáo R1–R3 và duyệt lớn](./docs/khanh/CODEX_E2E_ROUND2_REPORT.md). Checker và120s giữ nguyên;300locked chưa mở.

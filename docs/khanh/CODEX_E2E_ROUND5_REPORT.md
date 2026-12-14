@@ -19,6 +19,10 @@ Thành phần để OFF; giữ stack trước đó. Không dùng reference/locke
 
 **5C — khối chung k=1..4, dải theo hình học và nén khối lâu hơn.
 DEV40: 991→995 (Δ+4), BTC +0, CI tổng95% [-4.0, 16.0], thua tối đa 1; FAIL A/A; wall 107.59s.
-Không đổi khe hoặc bộ tham số Sparrow; chỉ đổi cấu trúc khối/dải và phân bổ thời gian nén, giữ checker/margin và output atomic.
+196/203 khối lạnh hợp lệ; nén 37 ca khoảng 39s/khối, 36 khối chọn nén ngắn hơn; chưa chuyển thành đủ số bộ tăng. Không đổi khe/tham số Sparrow; giữ output atomic.
 VAL và 33 tham chiếu/BTC790: không chạy vì DEV chưa qua cổng; không bật thành phần này.
 Thành phần để OFF; giữ stack trước đó. Không dùng reference/locked để chỉnh; mặc định giữ nguyên.
+
+Mục tiêu 10.5 chưa đạt: không stack nào đủ cổng để chạy mới 33 tham chiếu/BTC790; số 684/700 vẫn chỉ là mốc cũ.
+Hai thiết kế đã bị loại; không phát hiện lỗi cài đặt ở 5C để dùng lượt sửa. Đang chờ Khánh duyệt hướng/lượt DEV mới theo mục 10.4, không tự nới cổng.
+Đề xuất đã ghi trong NEXT_ACTION_PROPOSAL.json: phá–sửa cục bộ, dời tối đa 3 mảnh cũ, chỉ nhận đủ n+1; chưa triển khai hoặc chạy.

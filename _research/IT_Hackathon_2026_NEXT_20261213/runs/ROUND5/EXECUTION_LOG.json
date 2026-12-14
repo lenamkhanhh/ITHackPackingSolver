@@ -1,0 +1,44 @@
+{
+  "commands": [
+    "round5_diag.py collect/analyze (old allowed reference outputs only)",
+    "round5 native cargo build+test and fixed-hole pytest on Actions; first type error fixed before any DEV",
+    "round5_manage.py plan/package/dispatch/collect for 5B_DEV1,5B_DEV2,5C_DEV1",
+    "round5_infra.py transferred exactly29unstarted cases after5repos Actions disabled; original11not repeated",
+    "round5_watch.py read-only status while native work ran",
+    "round5_analyze.py fixed AA casebootstrap10000 seed20261213; BTC reported separately",
+    "round5_report.py 5B/5C appended5lines each and pushed private",
+    "Native preflight9/10/11passed synthetic tests; no extra quality cohort",
+    "python -m py_compile for new Python files; no native solver/build on laptop",
+    "Final exactguard hashes,row/receipt/hostpairs,privatevisibility,scopedwhitespace/secret scan and remoteSHA checks"
+  ],
+  "source_repositories": "Only existing authorizedruntime repositories; after HTTP422disabled peers, only existing ownrepo used with normal20job concurrency.",
+  "touched_runtime": [
+    "e2e26/round5/*",
+    "lib/m_arch/round5_holes.py",
+    "lib/m_arch/round5_solver.py",
+    "lib/m_arch/round5_dense.py",
+    "lib/m_arch/test_round5_holes.py",
+    "lib/m_arch/test_round5_dense.py",
+    ".github/workflows/e2e26-round5*.yml",
+    "NOTICE",
+    "e2e26/SOURCES.json"
+  ],
+  "touched_private": [
+    "CODEX_E2E.md (user update committed as requested)",
+    "docs/khanh/CODEX_E2E_ROUND5_REPORT.md",
+    "README.md",
+    "runs/ROUND5/*",
+    "e2e_engine reproducible source snapshot",
+    "runs/E2E_SOURCE.json",
+    "runs/E2E_SYNC.json"
+  ],
+  "untouched": [
+    "Production FINAL_20261213/solve.py",
+    "checker.py",
+    "DEV40/VAL49 lists and input bytes",
+    "locked data",
+    "Sparrow frozen parameter configs and binaries"
+  ],
+  "unused_draft": "Future large-cohort sharding draft was not evaluated or shipped; restored tested runner/operator. Ifnew stack passesVAL later, orchestration sharding is needed for790cases on oneaccount.",
+  "pending": "Additional design/newDEV explicitly requested from user; no new heuristic or dataset run started without reply."
+}

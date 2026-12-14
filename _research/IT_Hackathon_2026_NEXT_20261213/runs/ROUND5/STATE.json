@@ -1,6 +1,6 @@
 {
   "round": 5,
-  "current": "components_exhausted",
+  "current": "awaiting_additional_direction_authorization",
   "started_at": "2026-12-14T12:11:56+07:00",
   "diagnostic_deadline": "2026-12-14T14:11:56+07:00",
   "deadline": "2026-12-16T23:59:00+07:00",
@@ -272,5 +272,9 @@
   ],
   "runner_capacity_change": "Other5existing repos returned HTTP422 Actions disabled; use only existing own authorized repo at normal concurrency. No account/repository creation or policy changes.",
   "VAL_common_section3": true,
-  "VAL_policy_rationale": "Section10.4 explicitly overrides DEV with AA; general section3 VAL conditions remain, consistent with user earlier instruction to apply both numerical gates. Frozen before any Round5VAL input evaluation."
+  "VAL_policy_rationale": "Section10.4 explicitly overrides DEV with AA; general section3 VAL conditions remain, consistent with user earlier instruction to apply both numerical gates. Frozen before any Round5VAL input evaluation.",
+  "next_decision_required": true,
+  "authorization_request": "Additional local cavity repair allowing atmost3oldpieces moved plus one newDEV, outside current3directions/trialcaps; waiting for explicit user reply.",
+  "checkpoint_at": "2026-12-14T06:26:40.605773+00:00",
+  "target_reached": false
 }
