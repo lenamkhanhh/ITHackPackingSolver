@@ -32,3 +32,7 @@ Chỉ smoke3 ca rồi VAL49 đúng1 lần chia6 acc; xong dừng, không tự ch
 **Control90 thật — SMOKE**
 131→131 bộ (Δ+0), CI95%=[0.0, 0.0]; thua tối đa 0, wall max 101.94s; gate PASS. CI chứa 0; chưa chứng minh tăng số bộ.
 Max so với control90 thực chạy: 131→131 (+0); độc lập kiểm file gốc, mất nghiệm 0/3. Source/rows: runs/ROUND5/5C_REAL_CONTROL90/.
+
+**Control90 thật — VAL**
+1239→1168 bộ (Δ-71), CI95%=[-242.0, 26.0]; thua tối đa 81, wall max 109.02s; gate FAIL. CI chứa 0; chưa chứng minh tăng số bộ.
+Max so với control90 thực chạy: 1167→1168 (+1); độc lập kiểm file gốc, mất nghiệm 1/49. Source/rows: runs/ROUND5/5C_REAL_CONTROL90/.

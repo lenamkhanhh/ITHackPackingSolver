@@ -89,6 +89,8 @@ def analyze(cohort):
         actual_control90_preserved=all(x.get('n_preserved') for x in floors),exact_control_output_when_equal=all(x.get('exact_if_equal') for x in floors),
         original_control90_budget=all(x.get('internal_budget')==105 and x.get('engine')=='control90' for x in floors))
     s['internal_control90_total']=sum(x.get('n',0) for x in floors);s['optional_gain_over_internal_control90']=s['own_kits']-s['internal_control90_total']
+    s['functional_preservation_passed']=all(s['gates'][k] for k in ['actual_control90_present','actual_control90_valid','actual_control90_preserved','exact_control_output_when_equal','original_control90_budget'])
+    s['performance_gate_passed']=all(v for k,v in s['gates'].items() if not k.startswith(('actual_control90','exact_control_output','original_control90')))
     s['internal_control90_losses']=[x['case_id'] for x in own if not x.get('internal_control90',{}).get('n_preserved')]
     if cohort=='smoke':
         ownmap={x['case_id']:x for x in own};ref={x['case_id']:x for x in rows if x['method']=='control'};s['comparison']=m.comparison([x['id'] for x in p['cases']],ownmap,ref)
