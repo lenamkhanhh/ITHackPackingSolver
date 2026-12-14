@@ -15,11 +15,12 @@
     "reference": {
       "prepared": true,
       "dispatched": true,
-      "completed": false
+      "completed": true,
+      "passed": false
     },
     "btc": {
       "prepared": true,
-      "dispatched": false,
+      "dispatched": true,
       "completed": false
     }
   },

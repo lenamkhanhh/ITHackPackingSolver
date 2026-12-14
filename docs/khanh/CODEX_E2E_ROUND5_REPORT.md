@@ -47,3 +47,7 @@ Smoke duy nhất lt_dinh_thang_hang_021: 92 bộ, margin 1,0197287mm, wall 95,78
 **VAL49 sửa ghép nhánh**
 1245→1290 bộ (Δ+45), W/T/L=[10, 33, 6], thua tối đa 2; hợp lệ+margin 49/49, wall max 96.64s. BTC Δ-2.
 CI95% Δn=[3.0, 113.0]; ΔWA=-6774150.23mm², CI95% ΔWA=[-20894517.261172608, 1656465.4736034407]. CI báo cáo trên tập đã tái sử dụng; không suy rộng thành thắng tổng quát. PASS cổng ngoại lệ; chạy 33 tham chiếu và BTC790 mỗi tập 1 lần.
+
+**33 tham chiếu sau sửa, với minh:3**
+701→680 bộ (Δ-21), W/T/L=[0, 14, 19], thua tối đa 2; hợp lệ+margin 33/33, wall max 93.38s.
+CI95% Δn=[-28.0, -14.0]; ΔWA=+7420214.44mm², CI95% ΔWA=[4975937.695891375, 10023531.181811715]. CI báo cáo trên tập đã tái sử dụng; không suy rộng thành thắng tổng quát. Đã xong lượt đối chiếu được duyệt; dừng sau BTC790, không mở hướng mới.

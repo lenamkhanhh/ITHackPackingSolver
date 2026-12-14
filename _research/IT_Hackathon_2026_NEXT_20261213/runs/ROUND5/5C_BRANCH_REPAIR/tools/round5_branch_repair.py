@@ -167,6 +167,7 @@ def finish(cohort):
     expected=['smoke','val'] if not read(R/'val_SUMMARY.json')['passed'] else ['smoke','val','reference','btc']
     assert set(s['epochs'])==set(expected)
     assert runtime()==read(R/'FROZEN_AFTER_SMOKE.json')['runtime']
+    assert all(hashlib.sha256((B/k).read_bytes()).hexdigest()==v for k,v in runtime().items())
     proof={}
     for name in expected:
         assert s['epochs'][name]['completed']
@@ -194,5 +195,22 @@ def finish(cohort):
     remote=subprocess.check_output(['git','ls-remote','origin','refs/heads/main'],cwd=c.PRIVATE,text=True).split()[0];assert sha==remote
     print(json.dumps(dict(commit=sha,pushed=True,stopped=True,proof=proof)),flush=True)
 
+def watch(cohort):
+    """Read-only polling between authorized collection/reporting milestones."""
+    import time
+    completed=set();last={}
+    while len(completed)<2:
+        guard()
+        for name in ['reference','btc']:
+            if name in completed:continue
+            status(name);states=read(R/f'{name}_STATUS.json')
+            if any(x['status']=='completed' and x['conclusion']!='success' for x in states):
+                raise RuntimeError('Infrastructure failure; no automatic rerun: '+name)
+            if all(x['status']=='completed' for x in states):
+                collect(name);analyze(name);report(name);completed.add(name)
+                print('MILESTONE completed '+name,flush=True)
+        if len(completed)<2:time.sleep(55)
+    finish('btc')
+
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('action',choices=['prepare','package','dispatch','status','collect','analyze','report','finish']);a.add_argument('cohort',choices=['smoke','val','reference','btc']);args=a.parse_args();globals()[args.action](args.cohort)
+    a=argparse.ArgumentParser();a.add_argument('action',choices=['prepare','package','dispatch','status','collect','analyze','report','finish','watch']);a.add_argument('cohort',choices=['smoke','val','reference','btc']);args=a.parse_args();globals()[args.action](args.cohort)
