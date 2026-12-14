@@ -1,6 +1,6 @@
 {
   "round": 5,
-  "current": "5C",
+  "current": "components_exhausted",
   "started_at": "2026-12-14T12:11:56+07:00",
   "diagnostic_deadline": "2026-12-14T14:11:56+07:00",
   "deadline": "2026-12-16T23:59:00+07:00",
@@ -39,7 +39,10 @@
       "dev_used": 1,
       "val_used": false,
       "accepted": false,
-      "audits": {}
+      "audits": {},
+      "dev_passed": false,
+      "last_DEV_epoch": "V5_5C_DEV1",
+      "report_completed": true
     }
   },
   "accepted_stack": [],
@@ -260,7 +263,8 @@
         "private_source": "e2e_engine",
         "write_vinh_repository": false
       },
-      "sync": {}
+      "sync": {},
+      "completed": true
     }
   },
   "active_owner_indices": [

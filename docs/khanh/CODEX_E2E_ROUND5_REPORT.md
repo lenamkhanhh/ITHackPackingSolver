@@ -16,3 +16,9 @@ DEV40: 986→986 (Δ+0), BTC +0, CI tổng95% [0.0, 0.0], thua tối đa 0; FAIL
 DEV1 Δ+1, wall 112.91s; sửa đúng một lỗi kiểm lặp/thiếu giờ chấm. Chèn lỗ: thử 38/40 ca, thêm 0 bộ so với layout trước chèn; không quy Δ do nhiễu cho cơ chế này.
 VAL và 33 tham chiếu/BTC790: không chạy vì DEV chưa qua cổng; không bật thành phần này.
 Thành phần để OFF; giữ stack trước đó. Không dùng reference/locked để chỉnh; mặc định giữ nguyên.
+
+**5C — khối chung k=1..4, dải theo hình học và nén khối lâu hơn.
+DEV40: 991→995 (Δ+4), BTC +0, CI tổng95% [-4.0, 16.0], thua tối đa 1; FAIL A/A; wall 107.59s.
+Không đổi khe hoặc bộ tham số Sparrow; chỉ đổi cấu trúc khối/dải và phân bổ thời gian nén, giữ checker/margin và output atomic.
+VAL và 33 tham chiếu/BTC790: không chạy vì DEV chưa qua cổng; không bật thành phần này.
+Thành phần để OFF; giữ stack trước đó. Không dùng reference/locked để chỉnh; mặc định giữ nguyên.
