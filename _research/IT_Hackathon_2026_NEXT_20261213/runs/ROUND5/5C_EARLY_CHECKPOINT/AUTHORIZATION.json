@@ -1,0 +1,8 @@
+{
+  "user_request": "Fix early checkpoint; smoke previous81-kit drop first, then one additional VAL49 on6accounts; unchanged checker120s, no locked/default change.",
+  "smoke_cases": [
+    "lt_bien_nhieu_dinh_043"
+  ],
+  "smoke_checks": "Functional preservation only; no parameter selection from smoke",
+  "stop_after_VAL": true
+}
