@@ -95,6 +95,8 @@ def analyze(cohort):
         original_control90_budget=all(x.get('internal_budget')==105 and x.get('engine')=='control90' for x in floors))
     available=[(row,floor) for row,floor in zip(own,floors) if floor.get('available')]
     s['internal_control90_cases']=len(available)
+    s['internal_control90_completed_cases']=sum(floor.get('control90_completed') is True for row,floor in available)
+    s['early_checkpoint_recovered_cases']=sum(floor.get('control90_completed') is False for row,floor in available)
     s['internal_control90_total']=sum(floor['n'] for row,floor in available)
     s['own_kits_on_internal_control_cases']=sum(row['n'] for row,floor in available)
     s['optional_gain_over_internal_control90']=s['own_kits_on_internal_control_cases']-s['internal_control90_total']
@@ -111,7 +113,7 @@ def report(cohort):
     p=c.PRIVATE/'docs/khanh/CODEX_E2E_ROUND5_REPORT.md';text=p.read_text(encoding='utf8');s=read(R/f'{cohort}_SUMMARY.json')
     marker='**Checkpoint sớm — '+cohort.upper()+'**';assert marker not in text
     v=s['comparison'];ci=v['kit_delta_sum_CI95'];note='CI chứa 0; chưa chứng minh tăng số bộ.' if ci[0]<=0<=ci[1] else 'CI chỉ phản ánh lượt đo trên tập đã tái sử dụng.'
-    block='\n'+marker+'\n'+f"{v['reference_kits']}→{v['candidate_kits']} bộ (Δ{v['kit_delta']:+d}), CI95%={ci}; thua tối đa {v['worst_loss']}, wall max {s['maxwall']:.2f}s; gate {'PASS' if s['passed'] else 'FAIL'}. {note}\n"+f"Max so với control90 thực chạy: {s['internal_control90_total']}→{s.get('own_kits_on_internal_control_cases',s['own_kits'])} (+{s['optional_gain_over_internal_control90']}) trên{s.get('internal_control90_cases',s['cases'])}/{s['cases']} ca có file control; độc lập kiểm file gốc, mất nghiệm {len(s['internal_control90_losses'])}/{s['cases']}. Source/rows: runs/ROUND5/5C_EARLY_CHECKPOINT/.\n"
+    block='\n'+marker+'\n'+f"{v['reference_kits']}→{v['candidate_kits']} bộ (Δ{v['kit_delta']:+d}), CI95%={ci}; thua tối đa {v['worst_loss']}, wall max {s['maxwall']:.2f}s; gate {'PASS' if s['passed'] else 'FAIL'}. {note}\n"+f"Max so với control90 thực chạy: {s['internal_control90_total']}→{s.get('own_kits_on_internal_control_cases',s['own_kits'])} (+{s['optional_gain_over_internal_control90']}) trên {s.get('internal_control90_cases',s['cases'])}/{s['cases']} ca có file control; độc lập kiểm file gốc, mất nghiệm {len(s['internal_control90_losses'])}/{s['cases']}. Nhánh trả xong {s['internal_control90_completed_cases']}, lấy checkpoint sớm {s['early_checkpoint_recovered_cases']}; checkpoint sớm chỉ chứng nhận nghiệm đã ghi, không coi là nhánh đã chạy xong. Source/rows: runs/ROUND5/5C_EARLY_CHECKPOINT/.\n"
     # Compact only redundant historical prose; all old measured results remain.
     if len((text+block).splitlines())>=60:
         lines=[line for line in text.splitlines() if line.strip()]
@@ -128,7 +130,13 @@ def finish(cohort):
         assert state['epochs'][name]['completed'];p=read(R/f'{name}_PLAN.json');runs=read(R/f'{name}_RUNS.json');indices=[i for run in runs for i in run['indices']];assert sorted(indices)==list(range(len(p['cases']))) and len(indices)==len(set(indices))
         for run in runs:
             x=json.loads(c.gh_read('run','view',str(run['databaseId']),'-R',run['repository'],'--json','status,conclusion,headSha'));assert x['status']=='completed' and x['conclusion']=='success' and x['headSha']==run['headSha']
-        proof[name]=dict(cases=len(p['cases']),runs=[x['databaseId'] for x in runs],accounts=len(runs),passed=read(R/f'{name}_SUMMARY.json')['passed'],independent_control90_regrade=True)
+        source=read(R/f'{name}_SOURCE.json')['public_commit']
+        manifest=json.loads(subprocess.check_output(['git','show',source+':e2e26/SOURCES.json'],cwd=B))
+        assert all(manifest.get(k)==v for k,v in frozen.items())
+        plan_blob=subprocess.check_output(['git','show',source+':e2e26/round5/PLAN.json'],cwd=B)
+        rows=[json.loads(line) for line in (R/f'{name}_ROWS.jsonl').read_text(encoding='utf8').splitlines()]
+        assert all(row['plan_sha256']==hashlib.sha256(plan_blob).hexdigest() for row in rows)
+        proof[name]=dict(cases=len(p['cases']),rows=len(rows),source=source,runs=[x['databaseId'] for x in runs],accounts=len(runs),passed=read(R/f'{name}_SUMMARY.json')['passed'],independent_control90_regrade=True)
     write(R/'FINAL_VERIFICATION.json',dict(cohorts=proof,checker_unchanged=True,default_unchanged=True,locked_used=False,new_public_repositories=0,native_work_on_laptop=False,stopped=True,no_additional_audits=True))
     write(R/'EXECUTION_LOG.json',dict(changed=['round5_dense.py: observe existing margin audit and publish early certified bundle; no extra audit inside observer','test_round5_dense.py:13pass1skip local mocks/geometry','round5_solver.py: recover bundle after cut and reuse only an exact unchanged readback certificate','round5/runner.py: archive atomic control bundle and independently regrade internalcontrol90','New operator, plans/source snapshots/rows/receipts/report'],commands=['Scoped source, plan, metadata and Git reads','python -m pytest lib/m_arch/test_round5_dense.py -q (no native solver on laptop)','prepare/package/six-account sync/dispatch/status/collect/analyze/report smoke then val once','Git-normalized frozen source and exact private LF hash verification','Scoped whitespace/key checks; private commit/push and remoteSHA verification'],seed=42,CPUs=3,total_budget_seconds=120,wall_gate_seconds=110,original_control_internal_budget_seconds=105,extra_branch_budget=False))
     state.update(stopped=True,finished_at=datetime.datetime.now(datetime.timezone.utc).isoformat());write(R/'STATE.json',state);persist('research: finish real-control90 smoke and oneVAL49; stop')

@@ -37,6 +37,10 @@ Max so với control90 thực chạy: 131→131 (+0); độc lập kiểm file g
 1239→1168 bộ (Δ-71), CI95%=[-242.0, 26.0]; thua tối đa 81, wall max 109.02s; gate FAIL. CI chứa 0; chưa chứng minh tăng số bộ.
 Max trên48/49 ca có file control90: 1167→1167 (+0); 1 ca thiếu file là FAIL, không tính thành lợi ích +1. Source/rows: runs/ROUND5/5C_REAL_CONTROL90/.
 
-**Lỗi còn lại sau VAL — chưa sửa hoặc đo lại.**
+**Chẩn đoán lỗi của lượt VAL trước.**
 lt_bien_nhieu_dinh_043: control riêng82 bộ,2952 mảnh, wall108,86s; wrapper bị cắt107s trước checkpoint control nên trả minimum1 bộ (−81).
-Checkpoint hiện ghi sau base.solve và kiểm duyệt lặp; cần ghi nghiệm control đã chứng nhận sớm trong nhánh. VAL duy nhất đã tiêu thụ; giữ hash đã đo, không chạy thêm.
+Ở bản trước, checkpoint ghi sau base.solve và kiểm duyệt lặp nên quá muộn. Lượt VAL đó đã kết thúc FAIL; kết quả lượt sửa checkpoint được duyệt riêng ghi dưới đây.
+
+**Checkpoint sớm — SMOKE**
+82→82 bộ (Δ+0), CI95%=[0.0, 0.0]; thua tối đa 0, wall max 106.68s; gate PASS. CI chứa 0; chưa chứng minh tăng số bộ.
+Max so với control90 thực chạy: 82→82 (+0) trên 1/1 ca có file control; độc lập kiểm file gốc, mất nghiệm 0/1. Nhánh trả xong 1, lấy checkpoint sớm 0; checkpoint sớm chỉ chứng nhận nghiệm đã ghi, không coi là nhánh đã chạy xong. Source/rows: runs/ROUND5/5C_EARLY_CHECKPOINT/.
