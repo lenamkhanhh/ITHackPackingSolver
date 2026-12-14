@@ -4,3 +4,9 @@
 Giữ checker, seed 42, 3 CPU, budget 120s, margin ≥1,0001 và wall ≤110s; mặc định không đổi, locked chưa mở.
 Cổng DEV/VAL lấy nguyên A/A Vòng 4; chỉ sửa tối đa một lỗi cài đặt mỗi thành phần, không dò thêm tham số Sparrow.
 Mục 9–10 mới đã được lưu cùng báo cáo; hạn 23:59 ngày 16/12 (Asia/Saigon).
+
+5A hoàn tất từ output cũ, không chạy lại solver: 684/700 bộ; 15 ca thua, 18 ca hòa (sửa số 18 ca thua trong giao việc).
+12/15 ca thua không đủ diện tích ở đuôi để bù số bộ thiếu; 3/15 chỉ đủ điều kiện diện tích, chưa chứng minh đặt được hình học.
+Vấn đề chính cần giải là mật độ/khả năng tận dụng lỗ bên trong, không chỉ lấp đuôi; vì vậy tiếp tục đúng thứ tự 5B rồi 5C.
+DIAG.json có chiều dài đuôi, mật độ, số khối và k/khối từ stdout hoặc DP tái dựng; chiều dài làm tròn và nén toàn dải làm số khối chỉ là kế hoạch trước nén.
+Không đọc code đối thủ hoặc chép hằng số; dùng output/stdout đã lưu, đoán hình học được ghi rõ giới hạn.

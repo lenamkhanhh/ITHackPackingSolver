@@ -1,0 +1,3341 @@
+{
+  "own_kits": 684,
+  "minh_kits": 700,
+  "losses": 15,
+  "ties": 18,
+  "cases": [
+    {
+      "case": {
+        "id": "set_000075",
+        "file": "set_000075.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "5c084428562faed36406efe6030e1001a5af0f4d0ac9aa64a6bc3c6c38aa9d57",
+        "split": "val",
+        "input_sha256": "7cb61747fa5906a3a36a0cb556441cbcb7af5d65413dadba0497cfcad49cda43"
+      },
+      "index": 3,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000075",
+      "run": {
+        "repository": "lenamkhanhh/geo-sweeps",
+        "owner": 0,
+        "cases": 11,
+        "databaseId": 49145470172,
+        "headSha": "c3f47305d7ef249fb8880c6c6dd9a8c63065cc18",
+        "status": "queued",
+        "url": "https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49145470172",
+        "displayTitle": "Round2 LARGE_REFERENCE account 0"
+      },
+      "own": {
+        "case_id": "set_000075",
+        "source": "BTC",
+        "family": "5c084428562faed36406efe6030e1001a5af0f4d0ac9aa64a6bc3c6c38aa9d57",
+        "method": "next",
+        "seed": 42,
+        "split": "val",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 95.44363586999998,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 27,
+        "WA": 1848660.018088499,
+        "utilization": 0.7945933313235001,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0213643262520473,
+          "nearby_minimum_observed_mm": 1.0213643262520473,
+          "nearby_pairs": 802,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 27,
+            "WA": 1848660.018088499,
+            "utilization": 0.7945933313235001,
+            "proposed_kits": 27,
+            "placement_count": 432,
+            "checked_pairs": 799,
+            "max_rigid_residual_mm": 3.701375270816176e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 221.44,
+                  "kits_per_m": 4.5158
+                },
+                {
+                  "k": 2,
+                  "length": 434.32,
+                  "kits_per_m": 4.6049
+                },
+                {
+                  "k": 3,
+                  "length": 652.31,
+                  "kits_per_m": 4.599
+                },
+                {
+                  "k": 4,
+                  "length": 866.74,
+                  "kits_per_m": 4.615
+                }
+              ],
+              "composed": {
+                "n": 27,
+                "valid": true,
+                "extent": 5857.89
+              },
+              "grow": []
+            },
+            "elapsed": 93.14912741600006,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0213752774087732,
+              "nearby_minimum_observed_mm": 1.0213752774087732,
+              "nearby_pairs": 802,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 432,
+            "max_abs_angle_rad": 9.976851851851853e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0213643262520473,
+              "nearby_minimum_observed_mm": 1.0213643262520473,
+              "nearby_pairs": 802,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 94.83741232299997,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 27,
+          "WA": 1848660.018088499,
+          "utilization": 0.7945933313235001,
+          "proposed_kits": 27,
+          "placement_count": 432,
+          "checked_pairs": 799,
+          "max_rigid_residual_mm": 3.653931044024875e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.0213643262520473,
+            "nearby_minimum_observed_mm": 1.0213643262520473,
+            "nearby_pairs": 802,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "lenamkhanhh/geo-sweeps",
+        "run_id": "49145470172",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "7cb61747fa5906a3a36a0cb556441cbcb7af5d65413dadba0497cfcad49cda43",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000075",
+        "source": "BTC",
+        "family": "5c084428562faed36406efe6030e1001a5af0f4d0ac9aa64a6bc3c6c38aa9d57",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "val",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.444905248,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 28,
+        "WA": 1583795.5743139982,
+        "utilization": 0.8240227139651113,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0249796484372924,
+          "nearby_minimum_observed_mm": 1.0249796484372924,
+          "nearby_pairs": 943,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "lenamkhanhh/geo-sweeps",
+        "run_id": "49145470172",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "7cb61747fa5906a3a36a0cb556441cbcb7af5d65413dadba0497cfcad49cda43",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000200",
+        "file": "set_000200.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000200",
+        "split": "external_nonlocked",
+        "input_sha256": "72e06a2c29916bebdfdbef635c948595cd9f2efd17031d10aa30521f240883ca"
+      },
+      "index": 6,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000200",
+      "run": {
+        "repository": "lenamkhanhh/geo-sweeps",
+        "owner": 0,
+        "cases": 11,
+        "databaseId": 49145470172,
+        "headSha": "c3f47305d7ef249fb8880c6c6dd9a8c63065cc18",
+        "status": "queued",
+        "url": "https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49145470172",
+        "displayTitle": "Round2 LARGE_REFERENCE account 0"
+      },
+      "own": {
+        "case_id": "set_000200",
+        "source": "BTC",
+        "family": "set_000200",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 92.9813601730001,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 20,
+        "WA": 1799421.1311299996,
+        "utilization": 0.8000643187633334,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.021690735752933,
+          "nearby_minimum_observed_mm": 1.021690735752933,
+          "nearby_pairs": 698,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 20,
+            "WA": 1799421.1311299996,
+            "utilization": 0.8000643187633334,
+            "proposed_kits": 20,
+            "placement_count": 340,
+            "checked_pairs": 698,
+            "max_rigid_residual_mm": 3.6662903532026344e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 292.39,
+                  "kits_per_m": 3.42
+                },
+                {
+                  "k": 2,
+                  "length": 594.19,
+                  "kits_per_m": 3.3659
+                },
+                {
+                  "k": 3,
+                  "length": 902.81,
+                  "kits_per_m": 3.3229
+                },
+                {
+                  "k": 4,
+                  "length": 1193.31,
+                  "kits_per_m": 3.352
+                }
+              ],
+              "composed": {
+                "n": 20,
+                "valid": true,
+                "extent": 5861.87
+              },
+              "grow": []
+            },
+            "elapsed": 91.99979457400002,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0218383144655063,
+              "nearby_minimum_observed_mm": 1.0218383144655063,
+              "nearby_pairs": 698,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 340,
+            "max_abs_angle_rad": 9.970588235294117e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.021690735752933,
+              "nearby_minimum_observed_mm": 1.021690735752933,
+              "nearby_pairs": 698,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 92.63545439300003,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 20,
+          "WA": 1799421.1311299996,
+          "utilization": 0.8000643187633334,
+          "proposed_kits": 20,
+          "placement_count": 340,
+          "checked_pairs": 698,
+          "max_rigid_residual_mm": 4.548894372360918e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.021690735752933,
+            "nearby_minimum_observed_mm": 1.021690735752933,
+            "nearby_pairs": 698,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "ip-10-0-136-16",
+        "repository": "lenamkhanhh/geo-sweeps",
+        "run_id": "49145470172",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "72e06a2c29916bebdfdbef635c948595cd9f2efd17031d10aa30521f240883ca",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000200",
+        "source": "BTC",
+        "family": "set_000200",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.44232881799985,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 21,
+        "WA": 1439392.1876864992,
+        "utilization": 0.8400675347015001,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.019677684181055,
+          "nearby_minimum_observed_mm": 1.019677684181055,
+          "nearby_pairs": 773,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "ip-10-0-136-16",
+        "repository": "lenamkhanhh/geo-sweeps",
+        "run_id": "49145470172",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "72e06a2c29916bebdfdbef635c948595cd9f2efd17031d10aa30521f240883ca",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000275",
+        "file": "set_000275.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000275",
+        "split": "external_nonlocked",
+        "input_sha256": "5287f3b7695491fc1c05b133249b3a8d219151004ea06d7990cdbc328e24c5e0"
+      },
+      "index": 9,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000275",
+      "run": {
+        "repository": "lenamkhanhh/geo-sweeps",
+        "owner": 0,
+        "cases": 11,
+        "databaseId": 49145470172,
+        "headSha": "c3f47305d7ef249fb8880c6c6dd9a8c63065cc18",
+        "status": "queued",
+        "url": "https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49145470172",
+        "displayTitle": "Round2 LARGE_REFERENCE account 0"
+      },
+      "own": {
+        "case_id": "set_000275",
+        "source": "BTC",
+        "family": "set_000275",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 94.79413505299999,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 13,
+        "WA": 2191549.5800795006,
+        "utilization": 0.7564944911022777,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0215680937211438,
+          "nearby_minimum_observed_mm": 1.0215680937211438,
+          "nearby_pairs": 621,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 13,
+            "WA": 2191549.5800795006,
+            "utilization": 0.7564944911022777,
+            "proposed_kits": 13,
+            "placement_count": 247,
+            "checked_pairs": 617,
+            "max_rigid_residual_mm": 3.6450773090749405e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 445.49,
+                  "kits_per_m": 2.2447
+                },
+                {
+                  "k": 2,
+                  "length": 868.88,
+                  "kits_per_m": 2.3018
+                },
+                {
+                  "k": 3,
+                  "length": 1301.91,
+                  "kits_per_m": 2.3043
+                },
+                {
+                  "k": 4,
+                  "length": 1747.46,
+                  "kits_per_m": 2.289
+                }
+              ],
+              "composed": {
+                "n": 13,
+                "valid": true,
+                "extent": 5634.42
+              },
+              "grow": []
+            },
+            "elapsed": 93.228880425,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0215026443479887,
+              "nearby_minimum_observed_mm": 1.0215026443479887,
+              "nearby_pairs": 621,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 246,
+            "max_abs_angle_rad": 9.959514170040485e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0215680937211438,
+              "nearby_minimum_observed_mm": 1.0215680937211438,
+              "nearby_pairs": 621,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 94.31117589800002,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 13,
+          "WA": 2191549.5800795006,
+          "utilization": 0.7564944911022777,
+          "proposed_kits": 13,
+          "placement_count": 247,
+          "checked_pairs": 617,
+          "max_rigid_residual_mm": 3.701375270816176e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.0215680937211438,
+            "nearby_minimum_observed_mm": 1.0215680937211438,
+            "nearby_pairs": 621,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "lenamkhanhh/geo-sweeps",
+        "run_id": "49145470172",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "5287f3b7695491fc1c05b133249b3a8d219151004ea06d7990cdbc328e24c5e0",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000275",
+        "source": "BTC",
+        "family": "set_000275",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.33123581000001,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 14,
+        "WA": 1667822.6247010008,
+        "utilization": 0.8146863750332222,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.027312682347843,
+          "nearby_minimum_observed_mm": 1.027312682347843,
+          "nearby_pairs": 603,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "lenamkhanhh/geo-sweeps",
+        "run_id": "49145470172",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "5287f3b7695491fc1c05b133249b3a8d219151004ea06d7990cdbc328e24c5e0",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000325",
+        "file": "set_000325.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000325",
+        "split": "external_nonlocked",
+        "input_sha256": "94c410f934319fc5927893704814ae6b49c2f01098b0726d14b3c17fcdcdae7c"
+      },
+      "index": 10,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000325",
+      "run": {
+        "repository": "wibulord2k7/geo-sweeps",
+        "owner": 1,
+        "cases": 11,
+        "databaseId": 49145477179,
+        "headSha": "17ca3e9811de4225be641ef2c0ff2d048d3ba5d7",
+        "status": "queued",
+        "url": "https://github.com/wibulord2k7/geo-sweeps/actions/runs/49145477179",
+        "displayTitle": "Round2 LARGE_REFERENCE account 1"
+      },
+      "own": {
+        "case_id": "set_000325",
+        "source": "BTC",
+        "family": "set_000325",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 93.921355909,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 19,
+        "WA": 1806415.5040624999,
+        "utilization": 0.7992871662152778,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0213414360863724,
+          "nearby_minimum_observed_mm": 1.0213414360863724,
+          "nearby_pairs": 869,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 19,
+            "WA": 1806415.5040624999,
+            "utilization": 0.7992871662152778,
+            "proposed_kits": 19,
+            "placement_count": 418,
+            "checked_pairs": 823,
+            "max_rigid_residual_mm": 4.548894372360918e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 302.15,
+                  "kits_per_m": 3.3096
+                },
+                {
+                  "k": 2,
+                  "length": 602.98,
+                  "kits_per_m": 3.3169
+                },
+                {
+                  "k": 3,
+                  "length": 911.54,
+                  "kits_per_m": 3.2911
+                },
+                {
+                  "k": 4,
+                  "length": 1230.75,
+                  "kits_per_m": 3.25
+                }
+              ],
+              "composed": {
+                "n": 19,
+                "valid": true,
+                "extent": 5738.06
+              },
+              "grow": []
+            },
+            "elapsed": 91.80204834800008,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0215007180405828,
+              "nearby_minimum_observed_mm": 1.0215007180405828,
+              "nearby_pairs": 868,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 418,
+            "max_abs_angle_rad": 9.976076555023923e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0213414360863724,
+              "nearby_minimum_observed_mm": 1.0213414360863724,
+              "nearby_pairs": 869,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 93.34157791300004,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 19,
+          "WA": 1806415.5040624999,
+          "utilization": 0.7992871662152778,
+          "proposed_kits": 19,
+          "placement_count": 418,
+          "checked_pairs": 823,
+          "max_rigid_residual_mm": 3.701375270816176e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.0213414360863724,
+            "nearby_minimum_observed_mm": 1.0213414360863724,
+            "nearby_pairs": 869,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "wibulord2k7/geo-sweeps",
+        "run_id": "49145477179",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "94c410f934319fc5927893704814ae6b49c2f01098b0726d14b3c17fcdcdae7c",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000325",
+        "source": "BTC",
+        "family": "set_000325",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.62721758400005,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 20,
+        "WA": 1427805.7937499993,
+        "utilization": 0.8413549118055557,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0203000000001339,
+          "nearby_minimum_observed_mm": 1.0203000000001339,
+          "nearby_pairs": 859,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "wibulord2k7/geo-sweeps",
+        "run_id": "49145477179",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "94c410f934319fc5927893704814ae6b49c2f01098b0726d14b3c17fcdcdae7c",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000375",
+        "file": "set_000375.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000375",
+        "split": "external_nonlocked",
+        "input_sha256": "f0d97cd7d78b2b81390f1fbd1f0e6b3c37e0d0e6ced294c07a3416b35898503f"
+      },
+      "index": 12,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000375",
+      "run": {
+        "repository": "lenamkhanhh/geo-sweeps",
+        "owner": 0,
+        "cases": 11,
+        "databaseId": 49145470172,
+        "headSha": "c3f47305d7ef249fb8880c6c6dd9a8c63065cc18",
+        "status": "queued",
+        "url": "https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49145470172",
+        "displayTitle": "Round2 LARGE_REFERENCE account 0"
+      },
+      "own": {
+        "case_id": "set_000375",
+        "source": "BTC",
+        "family": "set_000375",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 97.888804705,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 26,
+        "WA": 1545757.1829529982,
+        "utilization": 0.8282492018941113,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0211578576850993,
+          "nearby_minimum_observed_mm": 1.0211578576850993,
+          "nearby_pairs": 2110,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 26,
+            "WA": 1545757.1829529982,
+            "utilization": 0.8282492018941113,
+            "proposed_kits": 26,
+            "placement_count": 780,
+            "checked_pairs": 2089,
+            "max_rigid_residual_mm": 3.6450773090749405e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 229.57,
+                  "kits_per_m": 4.3561
+                },
+                {
+                  "k": 2,
+                  "length": 472.3,
+                  "kits_per_m": 4.2346
+                },
+                {
+                  "k": 3,
+                  "length": 688.36,
+                  "kits_per_m": 4.3582
+                }
+              ],
+              "composed": {
+                "n": 26,
+                "valid": true,
+                "extent": 5972.82
+              },
+              "grow": []
+            },
+            "elapsed": 93.769846433,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.021196397795072,
+              "nearby_minimum_observed_mm": 1.021196397795072,
+              "nearby_pairs": 2110,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 780,
+            "max_abs_angle_rad": 9.987179487179487e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0211578576850993,
+              "nearby_minimum_observed_mm": 1.0211578576850993,
+              "nearby_pairs": 2110,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 96.955071382,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 26,
+          "WA": 1545757.1829529982,
+          "utilization": 0.8282492018941113,
+          "proposed_kits": 26,
+          "placement_count": 780,
+          "checked_pairs": 2089,
+          "max_rigid_residual_mm": 4.553154302471009e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.0211578576850993,
+            "nearby_minimum_observed_mm": 1.0211578576850993,
+            "nearby_pairs": 2110,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "lenamkhanhh/geo-sweeps",
+        "run_id": "49145470172",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "f0d97cd7d78b2b81390f1fbd1f0e6b3c37e0d0e6ced294c07a3416b35898503f",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000375",
+        "source": "BTC",
+        "family": "set_000375",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.55986051699998,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 27,
+        "WA": 1259055.5361434985,
+        "utilization": 0.8601049404285002,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.020126403538725,
+          "nearby_minimum_observed_mm": 1.020126403538725,
+          "nearby_pairs": 2416,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "lenamkhanhh/geo-sweeps",
+        "run_id": "49145470172",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "f0d97cd7d78b2b81390f1fbd1f0e6b3c37e0d0e6ced294c07a3416b35898503f",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000400",
+        "file": "set_000400.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000400",
+        "split": "external_nonlocked",
+        "input_sha256": "47e17a151feeb517af52954c6a8de3be9176592e9eb7793f337c5099df5d09cb"
+      },
+      "index": 13,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000400",
+      "run": {
+        "repository": "wibulord2k7/geo-sweeps",
+        "owner": 1,
+        "cases": 11,
+        "databaseId": 49145477179,
+        "headSha": "17ca3e9811de4225be641ef2c0ff2d048d3ba5d7",
+        "status": "queued",
+        "url": "https://github.com/wibulord2k7/geo-sweeps/actions/runs/49145477179",
+        "displayTitle": "Round2 LARGE_REFERENCE account 1"
+      },
+      "own": {
+        "case_id": "set_000400",
+        "source": "BTC",
+        "family": "set_000400",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 96.34791884499998,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 31,
+        "WA": 1442341.0677474989,
+        "utilization": 0.839739881361389,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0210830661330283,
+          "nearby_minimum_observed_mm": 1.0210830661330283,
+          "nearby_pairs": 1071,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 31,
+            "WA": 1442341.0677474989,
+            "utilization": 0.839739881361389,
+            "proposed_kits": 31,
+            "placement_count": 558,
+            "checked_pairs": 932,
+            "max_rigid_residual_mm": 3.6490641481814315e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 196.6,
+                  "kits_per_m": 5.0864
+                },
+                {
+                  "k": 2,
+                  "length": 386.89,
+                  "kits_per_m": 5.1694
+                },
+                {
+                  "k": 3,
+                  "length": 569.89,
+                  "kits_per_m": 5.2642
+                },
+                {
+                  "k": 4,
+                  "length": 762.98,
+                  "kits_per_m": 5.2426
+                }
+              ],
+              "composed": {
+                "n": 31,
+                "valid": true,
+                "extent": 5901.2
+              },
+              "grow": []
+            },
+            "elapsed": 93.81221756600002,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0210943193414934,
+              "nearby_minimum_observed_mm": 1.0210943193414934,
+              "nearby_pairs": 1069,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 558,
+            "max_abs_angle_rad": 9.982078853046595e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0210830661330283,
+              "nearby_minimum_observed_mm": 1.0210830661330283,
+              "nearby_pairs": 1071,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 95.730268179,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 31,
+          "WA": 1442341.0677474989,
+          "utilization": 0.839739881361389,
+          "proposed_kits": 31,
+          "placement_count": 558,
+          "checked_pairs": 932,
+          "max_rigid_residual_mm": 3.6662903532026344e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.0210830661330283,
+            "nearby_minimum_observed_mm": 1.0210830661330283,
+            "nearby_pairs": 1071,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "wibulord2k7/geo-sweeps",
+        "run_id": "49145477179",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "47e17a151feeb517af52954c6a8de3be9176592e9eb7793f337c5099df5d09cb",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000400",
+        "source": "BTC",
+        "family": "set_000400",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.45181412600002,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 32,
+        "WA": 1198545.6183199985,
+        "utilization": 0.8668282646311113,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0201061744887125,
+          "nearby_minimum_observed_mm": 1.0201061744887125,
+          "nearby_pairs": 1257,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "wibulord2k7/geo-sweeps",
+        "run_id": "49145477179",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "47e17a151feeb517af52954c6a8de3be9176592e9eb7793f337c5099df5d09cb",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000450",
+        "file": "set_000450.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000450",
+        "split": "external_nonlocked",
+        "input_sha256": "47f7bd989e2ed44e6f22d2b24540eeca16cb0a1d94f61f4fefeecc0da9d6e7fb"
+      },
+      "index": 15,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000450",
+      "run": {
+        "repository": "lenamkhanhh/geo-sweeps",
+        "owner": 0,
+        "cases": 11,
+        "databaseId": 49145470172,
+        "headSha": "c3f47305d7ef249fb8880c6c6dd9a8c63065cc18",
+        "status": "queued",
+        "url": "https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49145470172",
+        "displayTitle": "Round2 LARGE_REFERENCE account 0"
+      },
+      "own": {
+        "case_id": "set_000450",
+        "source": "BTC",
+        "family": "set_000450",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 97.59747413399998,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 28,
+        "WA": 2070313.2052139994,
+        "utilization": 0.7699651994206668,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0211542513536254,
+          "nearby_minimum_observed_mm": 1.0211542513536254,
+          "nearby_pairs": 1035,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 28,
+            "WA": 2070313.2052139994,
+            "utilization": 0.7699651994206668,
+            "proposed_kits": 28,
+            "placement_count": 476,
+            "checked_pairs": 993,
+            "max_rigid_residual_mm": 3.653931044024875e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 216.0,
+                  "kits_per_m": 4.6297
+                },
+                {
+                  "k": 2,
+                  "length": 416.86,
+                  "kits_per_m": 4.7977
+                },
+                {
+                  "k": 3,
+                  "length": 631.43,
+                  "kits_per_m": 4.7511
+                }
+              ],
+              "composed": {
+                "n": 28,
+                "valid": true,
+                "extent": 5848.84
+              },
+              "grow": []
+            },
+            "elapsed": 94.87381755199999,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0214811115822018,
+              "nearby_minimum_observed_mm": 1.0214811115822018,
+              "nearby_pairs": 1035,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 476,
+            "max_abs_angle_rad": 9.978991596638655e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0211542513536254,
+              "nearby_minimum_observed_mm": 1.0211542513536254,
+              "nearby_pairs": 1035,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 96.930820111,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 28,
+          "WA": 2070313.2052139994,
+          "utilization": 0.7699651994206668,
+          "proposed_kits": 28,
+          "placement_count": 476,
+          "checked_pairs": 993,
+          "max_rigid_residual_mm": 4.570154315443183e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.0211542513536254,
+            "nearby_minimum_observed_mm": 1.0211542513536254,
+            "nearby_pairs": 1035,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "lenamkhanhh/geo-sweeps",
+        "run_id": "49145470172",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "47f7bd989e2ed44e6f22d2b24540eeca16cb0a1d94f61f4fefeecc0da9d6e7fb",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000450",
+        "source": "BTC",
+        "family": "set_000450",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.74712954000006,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 29,
+        "WA": 1822824.3911144994,
+        "utilization": 0.7974639565428334,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0243114700663394,
+          "nearby_minimum_observed_mm": 1.0243114700663394,
+          "nearby_pairs": 1160,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "lenamkhanhh/geo-sweeps",
+        "run_id": "49145470172",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "47f7bd989e2ed44e6f22d2b24540eeca16cb0a1d94f61f4fefeecc0da9d6e7fb",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000475",
+        "file": "set_000475.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000475",
+        "split": "external_nonlocked",
+        "input_sha256": "cfcc84ba10fe99a97e954a29c7ff2150d48fa94824ea9fdb3c293c69a4d4218d"
+      },
+      "index": 16,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000475",
+      "run": {
+        "repository": "wibulord2k7/geo-sweeps",
+        "owner": 1,
+        "cases": 11,
+        "databaseId": 49145477179,
+        "headSha": "17ca3e9811de4225be641ef2c0ff2d048d3ba5d7",
+        "status": "queued",
+        "url": "https://github.com/wibulord2k7/geo-sweeps/actions/runs/49145477179",
+        "displayTitle": "Round2 LARGE_REFERENCE account 1"
+      },
+      "own": {
+        "case_id": "set_000475",
+        "source": "BTC",
+        "family": "set_000475",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 97.36958293900005,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 32,
+        "WA": 1588220.0099999998,
+        "utilization": 0.82353111,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0205390594728787,
+          "nearby_minimum_observed_mm": 1.0205390594728787,
+          "nearby_pairs": 1590,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 32,
+            "WA": 1588220.0099999998,
+            "utilization": 0.82353111,
+            "proposed_kits": 32,
+            "placement_count": 800,
+            "checked_pairs": 1472,
+            "max_rigid_residual_mm": 5.457634303799725e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 191.54,
+                  "kits_per_m": 5.2208
+                },
+                {
+                  "k": 2,
+                  "length": 367.26,
+                  "kits_per_m": 5.4457
+                },
+                {
+                  "k": 3,
+                  "length": 559.11,
+                  "kits_per_m": 5.3657
+                }
+              ],
+              "composed": {
+                "n": 32,
+                "valid": true,
+                "extent": 5891.37
+              },
+              "grow": [
+                {
+                  "target": 33,
+                  "start_width": 6113.4,
+                  "seconds": 5.0,
+                  "rc": "timeout",
+                  "log": [
+                    "[WARN] [00:00:00] <main> [MAIN] overriding RNG seed: 142",
+                    "[WARN] [00:00:00] <main> [MAIN] overriding separator worker count: 3",
+                    "[INFO] [00:00:00] <main> [OPT] warm starting from provided initial solution",
+                    "[INFO] [00:00:00] <main> [EXPL] starting optimization with initial width: 6113.360 (83.352%)"
+                  ],
+                  "end_width": null,
+                  "fit": false
+                }
+              ]
+            },
+            "elapsed": 96.09261694499997,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0207830243946505,
+              "nearby_minimum_observed_mm": 1.0207830243946505,
+              "nearby_pairs": 1593,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 800,
+            "max_abs_angle_rad": 9.9875e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0205390594728787,
+              "nearby_minimum_observed_mm": 1.0205390594728787,
+              "nearby_pairs": 1590,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 96.98770998799995,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 32,
+          "WA": 1588220.0099999998,
+          "utilization": 0.82353111,
+          "proposed_kits": 32,
+          "placement_count": 800,
+          "checked_pairs": 1472,
+          "max_rigid_residual_mm": 4.570154315443183e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.0205390594728787,
+            "nearby_minimum_observed_mm": 1.0205390594728787,
+            "nearby_pairs": 1590,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "wibulord2k7/geo-sweeps",
+        "run_id": "49145477179",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "cfcc84ba10fe99a97e954a29c7ff2150d48fa94824ea9fdb3c293c69a4d4218d",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000475",
+        "source": "BTC",
+        "family": "set_000475",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 103.89377012500006,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 33,
+        "WA": 1356601.8853124995,
+        "utilization": 0.8492664571875,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0203333998946702,
+          "nearby_minimum_observed_mm": 1.0203333998946702,
+          "nearby_pairs": 1569,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "wibulord2k7/geo-sweeps",
+        "run_id": "49145477179",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "cfcc84ba10fe99a97e954a29c7ff2150d48fa94824ea9fdb3c293c69a4d4218d",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000600",
+        "file": "set_000600.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000600",
+        "split": "external_nonlocked",
+        "input_sha256": "717d2696089e222aaf0ae85ce471f225a5bfd13409df2f0b4fd27c1a7c97dc7b"
+      },
+      "index": 20,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000600",
+      "run": {
+        "repository": "KenGieth/geo-sweeps",
+        "owner": 2,
+        "cases": 11,
+        "databaseId": 49145483916,
+        "headSha": "69fe889bf0fdde761caf5c83592f895b03e01cb7",
+        "status": "queued",
+        "url": "https://github.com/KenGieth/geo-sweeps/actions/runs/49145483916",
+        "displayTitle": "Round2 LARGE_REFERENCE account 2"
+      },
+      "own": {
+        "case_id": "set_000600",
+        "source": "BTC",
+        "family": "set_000600",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 94.03533850400001,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 31,
+        "WA": 1479858.5382670015,
+        "utilization": 0.8355712735258887,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0213893861939254,
+          "nearby_minimum_observed_mm": 1.0213893861939254,
+          "nearby_pairs": 1461,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 31,
+            "WA": 1479858.5382670015,
+            "utilization": 0.8355712735258887,
+            "proposed_kits": 31,
+            "placement_count": 682,
+            "checked_pairs": 1408,
+            "max_rigid_residual_mm": 3.639754730461873e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 232.34,
+                  "kits_per_m": 4.3039
+                },
+                {
+                  "k": 2,
+                  "length": 375.47,
+                  "kits_per_m": 5.3266
+                },
+                {
+                  "k": 3,
+                  "length": 605.05,
+                  "kits_per_m": 4.9583
+                },
+                {
+                  "k": 4,
+                  "length": 757.65,
+                  "kits_per_m": 5.2795
+                }
+              ],
+              "composed": {
+                "n": 31,
+                "valid": true,
+                "extent": 5874.78
+              },
+              "grow": []
+            },
+            "elapsed": 92.19910845,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0214265323519889,
+              "nearby_minimum_observed_mm": 1.0214265323519889,
+              "nearby_pairs": 1461,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 682,
+            "max_abs_angle_rad": 9.985337243401758e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0213893861939254,
+              "nearby_minimum_observed_mm": 1.0213893861939254,
+              "nearby_pairs": 1461,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 93.539625435,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 31,
+          "WA": 1479858.5382670015,
+          "utilization": 0.8355712735258887,
+          "proposed_kits": 31,
+          "placement_count": 682,
+          "checked_pairs": 1408,
+          "max_rigid_residual_mm": 3.6450773090749405e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.0213893861939254,
+            "nearby_minimum_observed_mm": 1.0213893861939254,
+            "nearby_pairs": 1461,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "KenGieth/geo-sweeps",
+        "run_id": "49145483916",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "717d2696089e222aaf0ae85ce471f225a5bfd13409df2f0b4fd27c1a7c97dc7b",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000600",
+        "source": "BTC",
+        "family": "set_000600",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.08176392600001,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 33,
+        "WA": 994688.1213810015,
+        "utilization": 0.8894790976243332,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.021403493432868,
+          "nearby_minimum_observed_mm": 1.021403493432868,
+          "nearby_pairs": 1701,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "KenGieth/geo-sweeps",
+        "run_id": "49145483916",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "717d2696089e222aaf0ae85ce471f225a5bfd13409df2f0b4fd27c1a7c97dc7b",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000675",
+        "file": "set_000675.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000675",
+        "split": "external_nonlocked",
+        "input_sha256": "72ae893e05ea55320e0d7ac359e896df008eab4fd7109338154ca1477dd12282"
+      },
+      "index": 22,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000675",
+      "run": {
+        "repository": "wibulord2k7/geo-sweeps",
+        "owner": 1,
+        "cases": 11,
+        "databaseId": 49145477179,
+        "headSha": "17ca3e9811de4225be641ef2c0ff2d048d3ba5d7",
+        "status": "queued",
+        "url": "https://github.com/wibulord2k7/geo-sweeps/actions/runs/49145477179",
+        "displayTitle": "Round2 LARGE_REFERENCE account 1"
+      },
+      "own": {
+        "case_id": "set_000675",
+        "source": "BTC",
+        "family": "set_000675",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 92.866619895,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 25,
+        "WA": 1563853.8729249993,
+        "utilization": 0.826238458563889,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0210644005472813,
+          "nearby_minimum_observed_mm": 1.0210644005472813,
+          "nearby_pairs": 842,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 25,
+            "WA": 1563853.8729249993,
+            "utilization": 0.826238458563889,
+            "proposed_kits": 25,
+            "placement_count": 500,
+            "checked_pairs": 842,
+            "max_rigid_residual_mm": 4.560245342902722e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 231.64,
+                  "kits_per_m": 4.3171
+                },
+                {
+                  "k": 2,
+                  "length": 493.17,
+                  "kits_per_m": 4.0554
+                },
+                {
+                  "k": 3,
+                  "length": 742.09,
+                  "kits_per_m": 4.0426
+                },
+                {
+                  "k": 4,
+                  "length": 972.12,
+                  "kits_per_m": 4.1147
+                }
+              ],
+              "composed": {
+                "n": 25,
+                "valid": true,
+                "extent": 5811.03
+              },
+              "grow": []
+            },
+            "elapsed": 91.587887061,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0212037689409579,
+              "nearby_minimum_observed_mm": 1.0212037689409579,
+              "nearby_pairs": 842,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 500,
+            "max_abs_angle_rad": 9.98e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0210644005472813,
+              "nearby_minimum_observed_mm": 1.0210644005472813,
+              "nearby_pairs": 842,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 92.40683858199999,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 25,
+          "WA": 1563853.8729249993,
+          "utilization": 0.826238458563889,
+          "proposed_kits": 25,
+          "placement_count": 500,
+          "checked_pairs": 842,
+          "max_rigid_residual_mm": 4.547828766355817e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.0210644005472813,
+            "nearby_minimum_observed_mm": 1.0210644005472813,
+            "nearby_pairs": 842,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "ip-10-0-137-243",
+        "repository": "wibulord2k7/geo-sweeps",
+        "run_id": "49145477179",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "72ae893e05ea55320e0d7ac359e896df008eab4fd7109338154ca1477dd12282",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000675",
+        "source": "BTC",
+        "family": "set_000675",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.00524851,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 26,
+        "WA": 1266408.0278419992,
+        "utilization": 0.8592879969064445,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.035610280930647,
+          "nearby_minimum_observed_mm": 1.035610280930647,
+          "nearby_pairs": 1018,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "ip-10-0-137-243",
+        "repository": "wibulord2k7/geo-sweeps",
+        "run_id": "49145477179",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "72ae893e05ea55320e0d7ac359e896df008eab4fd7109338154ca1477dd12282",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000700",
+        "file": "set_000700.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000700",
+        "split": "external_nonlocked",
+        "input_sha256": "9a7edfec99dab4cffba34e040c629e959c9834966501cd3b41f54b56ea6c36b5"
+      },
+      "index": 23,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000700",
+      "run": {
+        "repository": "KenGieth/geo-sweeps",
+        "owner": 2,
+        "cases": 11,
+        "databaseId": 49145483916,
+        "headSha": "69fe889bf0fdde761caf5c83592f895b03e01cb7",
+        "status": "queued",
+        "url": "https://github.com/KenGieth/geo-sweeps/actions/runs/49145483916",
+        "displayTitle": "Round2 LARGE_REFERENCE account 2"
+      },
+      "own": {
+        "case_id": "set_000700",
+        "source": "BTC",
+        "family": "set_000700",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 92.528643432,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 28,
+        "WA": 1795421.1702579996,
+        "utilization": 0.8005087588602223,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.021092538171861,
+          "nearby_minimum_observed_mm": 1.021092538171861,
+          "nearby_pairs": 760,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 28,
+            "WA": 1795421.1702579996,
+            "utilization": 0.8005087588602223,
+            "proposed_kits": 28,
+            "placement_count": 308,
+            "checked_pairs": 745,
+            "max_rigid_residual_mm": 4.553154302471009e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 229.43,
+                  "kits_per_m": 4.3586
+                },
+                {
+                  "k": 2,
+                  "length": 426.88,
+                  "kits_per_m": 4.6852
+                },
+                {
+                  "k": 3,
+                  "length": 631.2,
+                  "kits_per_m": 4.7529
+                },
+                {
+                  "k": 4,
+                  "length": 843.16,
+                  "kits_per_m": 4.7441
+                }
+              ],
+              "composed": {
+                "n": 28,
+                "valid": true,
+                "extent": 5897.9
+              },
+              "grow": []
+            },
+            "elapsed": 91.52471854299998,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0211878647970951,
+              "nearby_minimum_observed_mm": 1.0211878647970951,
+              "nearby_pairs": 760,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 308,
+            "max_abs_angle_rad": 9.967532467532467e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.021092538171861,
+              "nearby_minimum_observed_mm": 1.021092538171861,
+              "nearby_pairs": 760,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 92.19158143399997,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 28,
+          "WA": 1795421.1702579996,
+          "utilization": 0.8005087588602223,
+          "proposed_kits": 28,
+          "placement_count": 308,
+          "checked_pairs": 745,
+          "max_rigid_residual_mm": 3.6450773090749405e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.021092538171861,
+            "nearby_minimum_observed_mm": 1.021092538171861,
+            "nearby_pairs": 760,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "ip-10-0-138-56",
+        "repository": "KenGieth/geo-sweeps",
+        "run_id": "49145483916",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "9a7edfec99dab4cffba34e040c629e959c9834966501cd3b41f54b56ea6c36b5",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000700",
+        "source": "BTC",
+        "family": "set_000700",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.261079771,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 29,
+        "WA": 1538114.7834815,
+        "utilization": 0.8290983573909444,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0260481795357423,
+          "nearby_minimum_observed_mm": 1.0260481795357423,
+          "nearby_pairs": 798,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "ip-10-0-138-56",
+        "repository": "KenGieth/geo-sweeps",
+        "run_id": "49145483916",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "9a7edfec99dab4cffba34e040c629e959c9834966501cd3b41f54b56ea6c36b5",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000725",
+        "file": "set_000725.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000725",
+        "split": "external_nonlocked",
+        "input_sha256": "a4782058a871ed98a3dc39f70c070fc633cb1bc8a8d6edd513fdad4813ca9606"
+      },
+      "index": 24,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000725",
+      "run": {
+        "repository": "lenamkhanhh/geo-sweeps",
+        "owner": 0,
+        "cases": 11,
+        "databaseId": 49145470172,
+        "headSha": "c3f47305d7ef249fb8880c6c6dd9a8c63065cc18",
+        "status": "queued",
+        "url": "https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49145470172",
+        "displayTitle": "Round2 LARGE_REFERENCE account 0"
+      },
+      "own": {
+        "case_id": "set_000725",
+        "source": "BTC",
+        "family": "set_000725",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 95.69959365,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 32,
+        "WA": 1718784.3839680012,
+        "utilization": 0.8090239573368887,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0209535543637718,
+          "nearby_minimum_observed_mm": 1.0209535543637718,
+          "nearby_pairs": 1456,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 32,
+            "WA": 1718784.3839680012,
+            "utilization": 0.8090239573368887,
+            "proposed_kits": 32,
+            "placement_count": 672,
+            "checked_pairs": 1362,
+            "max_rigid_residual_mm": 4.548894372360918e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 237.57,
+                  "kits_per_m": 4.2093
+                },
+                {
+                  "k": 2,
+                  "length": 364.19,
+                  "kits_per_m": 5.4916
+                },
+                {
+                  "k": 3,
+                  "length": 545.86,
+                  "kits_per_m": 5.4959
+                }
+              ],
+              "composed": {
+                "n": 32,
+                "valid": true,
+                "extent": 5832.91
+              },
+              "grow": []
+            },
+            "elapsed": 94.058278461,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0211017771787658,
+              "nearby_minimum_observed_mm": 1.0211017771787658,
+              "nearby_pairs": 1456,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 672,
+            "max_abs_angle_rad": 9.985119047619047e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0209535543637718,
+              "nearby_minimum_observed_mm": 1.0209535543637718,
+              "nearby_pairs": 1456,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 95.24013985600001,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 32,
+          "WA": 1718784.3839680012,
+          "utilization": 0.8090239573368887,
+          "proposed_kits": 32,
+          "placement_count": 672,
+          "checked_pairs": 1362,
+          "max_rigid_residual_mm": 3.653931044024875e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.0209535543637718,
+            "nearby_minimum_observed_mm": 1.0209535543637718,
+            "nearby_pairs": 1456,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "lenamkhanhh/geo-sweeps",
+        "run_id": "49145470172",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "a4782058a871ed98a3dc39f70c070fc633cb1bc8a8d6edd513fdad4813ca9606",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000725",
+        "source": "BTC",
+        "family": "set_000725",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.18865450399998,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 33,
+        "WA": 1491246.395967001,
+        "utilization": 0.8343059560036665,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0203998707191886,
+          "nearby_minimum_observed_mm": 1.0203998707191886,
+          "nearby_pairs": 1470,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "lenamkhanhh/geo-sweeps",
+        "run_id": "49145470172",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "a4782058a871ed98a3dc39f70c070fc633cb1bc8a8d6edd513fdad4813ca9606",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000775",
+        "file": "set_000775.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000775",
+        "split": "external_nonlocked",
+        "input_sha256": "4587f556b747f86794e5f374a6bad5356324e09de5bc230243a295c5bd27a90c"
+      },
+      "index": 26,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000775",
+      "run": {
+        "repository": "KenGieth/geo-sweeps",
+        "owner": 2,
+        "cases": 11,
+        "databaseId": 49145483916,
+        "headSha": "69fe889bf0fdde761caf5c83592f895b03e01cb7",
+        "status": "queued",
+        "url": "https://github.com/KenGieth/geo-sweeps/actions/runs/49145483916",
+        "displayTitle": "Round2 LARGE_REFERENCE account 2"
+      },
+      "own": {
+        "case_id": "set_000775",
+        "source": "BTC",
+        "family": "set_000775",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 96.61195257700001,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 17,
+        "WA": 1814998.8331544986,
+        "utilization": 0.7983334629828335,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0209218855063316,
+          "nearby_minimum_observed_mm": 1.0209218855063316,
+          "nearby_pairs": 718,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 17,
+            "WA": 1814998.8331544986,
+            "utilization": 0.7983334629828335,
+            "proposed_kits": 17,
+            "placement_count": 323,
+            "checked_pairs": 716,
+            "max_rigid_residual_mm": 4.570154315443183e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 351.49,
+                  "kits_per_m": 2.845
+                },
+                {
+                  "k": 2,
+                  "length": 694.57,
+                  "kits_per_m": 2.8795
+                },
+                {
+                  "k": 3,
+                  "length": 1010.14,
+                  "kits_per_m": 2.9699
+                },
+                {
+                  "k": 4,
+                  "length": 1384.15,
+                  "kits_per_m": 2.8899
+                }
+              ],
+              "composed": {
+                "n": 17,
+                "valid": true,
+                "extent": 5748.3
+              },
+              "grow": [
+                {
+                  "target": 18,
+                  "start_width": 6076.0,
+                  "seconds": 5.0,
+                  "rc": "timeout",
+                  "log": [
+                    "[WARN] [00:00:00] <main> [MAIN] overriding RNG seed: 142",
+                    "[WARN] [00:00:00] <main> [MAIN] overriding separator worker count: 3",
+                    "[INFO] [00:00:00] <main> [OPT] warm starting from provided initial solution",
+                    "[INFO] [00:00:00] <main> [EXPL] starting optimization with initial width: 6075.951 (83.473%)"
+                  ],
+                  "end_width": null,
+                  "fit": false
+                }
+              ]
+            },
+            "elapsed": 95.795506324,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.021087703510791,
+              "nearby_minimum_observed_mm": 1.021087703510791,
+              "nearby_pairs": 718,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 322,
+            "max_abs_angle_rad": 9.969040247678018e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0209218855063316,
+              "nearby_minimum_observed_mm": 1.0209218855063316,
+              "nearby_pairs": 718,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 96.305218641,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 17,
+          "WA": 1814998.8331544986,
+          "utilization": 0.7983334629828335,
+          "proposed_kits": 17,
+          "placement_count": 323,
+          "checked_pairs": 716,
+          "max_rigid_residual_mm": 2.9558577807620168e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.0209218855063316,
+            "nearby_minimum_observed_mm": 1.0209218855063316,
+            "nearby_pairs": 718,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "KenGieth/geo-sweeps",
+        "run_id": "49145483916",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "4587f556b747f86794e5f374a6bad5356324e09de5bc230243a295c5bd27a90c",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000775",
+        "source": "BTC",
+        "family": "set_000775",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.10275707400001,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 18,
+        "WA": 1392351.705692999,
+        "utilization": 0.8452942549230001,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0204960162452303,
+          "nearby_minimum_observed_mm": 1.0204960162452303,
+          "nearby_pairs": 819,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "KenGieth/geo-sweeps",
+        "run_id": "49145483916",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "4587f556b747f86794e5f374a6bad5356324e09de5bc230243a295c5bd27a90c",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000825",
+        "file": "set_000825.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000825",
+        "split": "external_nonlocked",
+        "input_sha256": "eb7fc41cece82627e76896840518d7abaddd3e2eab72135178cd868304108539"
+      },
+      "index": 28,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000825",
+      "run": {
+        "repository": "wibulord2k7/geo-sweeps",
+        "owner": 1,
+        "cases": 11,
+        "databaseId": 49145477179,
+        "headSha": "17ca3e9811de4225be641ef2c0ff2d048d3ba5d7",
+        "status": "queued",
+        "url": "https://github.com/wibulord2k7/geo-sweeps/actions/runs/49145477179",
+        "displayTitle": "Round2 LARGE_REFERENCE account 1"
+      },
+      "own": {
+        "case_id": "set_000825",
+        "source": "BTC",
+        "family": "set_000825",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 93.54239672199992,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 12,
+        "WA": 1765351.2513900008,
+        "utilization": 0.8038498609566666,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.021168622713382,
+          "nearby_minimum_observed_mm": 1.021168622713382,
+          "nearby_pairs": 869,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 12,
+            "WA": 1765351.2513900008,
+            "utilization": 0.8038498609566666,
+            "proposed_kits": 12,
+            "placement_count": 372,
+            "checked_pairs": 869,
+            "max_rigid_residual_mm": 3.749942721349417e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 473.48,
+                  "kits_per_m": 2.112
+                },
+                {
+                  "k": 2,
+                  "length": 938.13,
+                  "kits_per_m": 2.1319
+                },
+                {
+                  "k": 3,
+                  "length": 1418.61,
+                  "kits_per_m": 2.1147
+                }
+              ],
+              "composed": {
+                "n": 12,
+                "valid": true,
+                "extent": 5632.22
+              },
+              "grow": []
+            },
+            "elapsed": 92.206575993,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0211886311924976,
+              "nearby_minimum_observed_mm": 1.0211886311924976,
+              "nearby_pairs": 869,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 372,
+            "max_abs_angle_rad": 9.973118279569892e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.021168622713382,
+              "nearby_minimum_observed_mm": 1.021168622713382,
+              "nearby_pairs": 869,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 93.10805696199998,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 12,
+          "WA": 1765351.2513900008,
+          "utilization": 0.8038498609566666,
+          "proposed_kits": 12,
+          "placement_count": 372,
+          "checked_pairs": 869,
+          "max_rigid_residual_mm": 4.5563466363436756e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.021168622713382,
+            "nearby_minimum_observed_mm": 1.021168622713382,
+            "nearby_pairs": 869,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "wibulord2k7/geo-sweeps",
+        "run_id": "49145477179",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "eb7fc41cece82627e76896840518d7abaddd3e2eab72135178cd868304108539",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000825",
+        "source": "BTC",
+        "family": "set_000825",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.38566397600005,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 13,
+        "WA": 1162463.855672501,
+        "utilization": 0.8708373493697221,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0202723628162094,
+          "nearby_minimum_observed_mm": 1.0202723628162094,
+          "nearby_pairs": 944,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "wibulord2k7/geo-sweeps",
+        "run_id": "49145477179",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "eb7fc41cece82627e76896840518d7abaddd3e2eab72135178cd868304108539",
+        "budget_seconds": 120
+      }
+    },
+    {
+      "case": {
+        "id": "set_000925",
+        "file": "set_000925.json",
+        "source": "BTC",
+        "group": "BTC",
+        "family": "set_000925",
+        "split": "external_nonlocked",
+        "input_sha256": "7be51c83f5559f7f2908cbf64fa2574f6bfa1ca5798097b932d43b28832a07f0"
+      },
+      "index": 31,
+      "destination": "D:\\Code\\Code\\AIO\\Code\\ZaloAIC\\_publish\\packingsolver\\_research\\IT_Hackathon_2026_NEXT_20261213\\remote_reports\\ROUND5\\DIAG\\set_000925",
+      "run": {
+        "repository": "wibulord2k7/geo-sweeps",
+        "owner": 1,
+        "cases": 11,
+        "databaseId": 49145477179,
+        "headSha": "17ca3e9811de4225be641ef2c0ff2d048d3ba5d7",
+        "status": "queued",
+        "url": "https://github.com/wibulord2k7/geo-sweeps/actions/runs/49145477179",
+        "displayTitle": "Round2 LARGE_REFERENCE account 1"
+      },
+      "own": {
+        "case_id": "set_000925",
+        "source": "BTC",
+        "family": "set_000925",
+        "method": "next",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 96.31139917799999,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 17,
+        "WA": 1589747.0863535004,
+        "utilization": 0.8233614348496111,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.020782558988262,
+          "nearby_minimum_observed_mm": 1.020782558988262,
+          "nearby_pairs": 700,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": {
+          "engine": "control90",
+          "default_promoted": false,
+          "requested_budget": 120.0,
+          "internal_budget": 105.0,
+          "no_avx2_plain_fallback": false,
+          "engine_meta": {
+            "checker_version": "1.0.1",
+            "valid": true,
+            "n": 17,
+            "WA": 1589747.0863535004,
+            "utilization": 0.8233614348496111,
+            "proposed_kits": 17,
+            "placement_count": 357,
+            "checked_pairs": 673,
+            "max_rigid_residual_mm": 4.550669827864439e-12,
+            "epsilon_mm": 1e-06,
+            "gap_mm": 1.0,
+            "errors": [],
+            "source": "blocks",
+            "log": {
+              "ks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "blocks": [
+                {
+                  "k": 1,
+                  "length": 357.73,
+                  "kits_per_m": 2.7954
+                },
+                {
+                  "k": 2,
+                  "length": 674.21,
+                  "kits_per_m": 2.9664
+                },
+                {
+                  "k": 3,
+                  "length": 1025.75,
+                  "kits_per_m": 2.9247
+                },
+                {
+                  "k": 4,
+                  "length": 1376.15,
+                  "kits_per_m": 2.9067
+                }
+              ],
+              "composed": {
+                "n": 17,
+                "valid": true,
+                "extent": 5752.35
+              },
+              "grow": [
+                {
+                  "target": 18,
+                  "start_width": 6092.0,
+                  "seconds": 4.5,
+                  "rc": "0",
+                  "log": [
+                    "[WARN] [00:00:00] <main> [MAIN] overriding RNG seed: 142",
+                    "[WARN] [00:00:00] <main> [MAIN] overriding separator worker count: 3",
+                    "[INFO] [00:00:00] <main> [OPT] warm starting from provided initial solution",
+                    "[INFO] [00:00:00] <main> [EXPL] starting optimization with initial width: 6092.037 (85.862%)"
+                  ],
+                  "end_width": 6079.9,
+                  "fit": false
+                }
+              ]
+            },
+            "elapsed": 95.15669624099996,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.0208918607504847,
+              "nearby_minimum_observed_mm": 1.0208918607504847,
+              "nearby_pairs": 700,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "source": "selected_engine",
+          "jitter": {
+            "applied": true,
+            "changed_polygons": 356,
+            "max_abs_angle_rad": 9.971988795518206e-07,
+            "margin": {
+              "checker_valid": true,
+              "margin_ok": true,
+              "minimum_gap_lower_bound_mm": 1.020782558988262,
+              "nearby_minimum_observed_mm": 1.020782558988262,
+              "nearby_pairs": 700,
+              "search_radius_mm": 1.05,
+              "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+            }
+          },
+          "elapsed": 95.92367210099997,
+          "checker_version": "1.0.1",
+          "valid": true,
+          "n": 17,
+          "WA": 1589747.0863535004,
+          "utilization": 0.8233614348496111,
+          "proposed_kits": 17,
+          "placement_count": 357,
+          "checked_pairs": 673,
+          "max_rigid_residual_mm": 4.570154315443183e-12,
+          "epsilon_mm": 1e-06,
+          "gap_mm": 1.0,
+          "errors": [],
+          "margin": {
+            "checker_valid": true,
+            "margin_ok": true,
+            "minimum_gap_lower_bound_mm": 1.020782558988262,
+            "nearby_minimum_observed_mm": 1.020782558988262,
+            "nearby_pairs": 700,
+            "search_radius_mm": 1.05,
+            "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+          }
+        },
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "wibulord2k7/geo-sweeps",
+        "run_id": "49145477179",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "7be51c83f5559f7f2908cbf64fa2574f6bfa1ca5798097b932d43b28832a07f0",
+        "budget_seconds": 120
+      },
+      "reference": {
+        "case_id": "set_000925",
+        "source": "BTC",
+        "family": "set_000925",
+        "method": "minh:3",
+        "seed": 42,
+        "split": "external_nonlocked",
+        "group": "BTC",
+        "execution": {
+          "status": "OK",
+          "returncode": 0,
+          "wall_seconds": 104.25701289699998,
+          "budget_seconds": 120,
+          "effective_affinity": [
+            0,
+            1,
+            2
+          ]
+        },
+        "accepted": true,
+        "n": 18,
+        "WA": 1153849.8561390005,
+        "utilization": 0.871794460429,
+        "margin": {
+          "checker_valid": true,
+          "margin_ok": true,
+          "minimum_gap_lower_bound_mm": 1.0208045542614934,
+          "nearby_minimum_observed_mm": 1.0208045542614934,
+          "nearby_pairs": 892,
+          "search_radius_mm": 1.05,
+          "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"
+        },
+        "checker_errors": [],
+        "metric": null,
+        "cpus": [
+          0,
+          1,
+          2
+        ],
+        "hostname": "runnervmdxvd2",
+        "repository": "wibulord2k7/geo-sweeps",
+        "run_id": "49145477179",
+        "plan_sha256": "51ea54ad288af280756cd91deab4a00188ffde72392b070cc920da5e81d3d4ca",
+        "source_manifest_sha256": "51881151233a4dc9d1d715c6475b0f691d7a80b18fbcf15165b1fac2d292581e",
+        "input_sha256": "7be51c83f5559f7f2908cbf64fa2574f6bfa1ca5798097b932d43b28832a07f0",
+        "budget_seconds": 120
+      }
+    }
+  ],
+  "existing_outputs_only": true
+}
