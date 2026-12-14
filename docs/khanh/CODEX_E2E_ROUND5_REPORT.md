@@ -38,3 +38,8 @@ CI95% tổng Δn=[-7.0, 42.0]; ΔWA=+2549657.92mm², CI95% ΔWA=[-4527811.74, 10
 FAIL điều kiện ngoại lệ → dừng, không chạy 33 tham chiếu/BTC790.
 
 Đã hoàn tất ngoại lệ đúng số lượt được duyệt và dừng; không triển khai phá–sửa cục bộ hoặc mở hướng mới.
+
+**5C — sửa ghép nhánh theo duyệt mới của Khánh.**
+Dựng baseline đầy đủ khe 1,02 trước khối, ghi atomic; chọn max nghiệm qua margin và dành ≥35s cho fallback, rút nén khối nếu cần. Không đổi thuật dựng khối/native/checker.
+Smoke duy nhất lt_dinh_thang_hang_021: 92 bộ, margin 1,0197287mm, wall 95,78s; baseline an toàn 90, fallback nâng 92. 7 unit test qua, 1 native test bỏ qua trên laptop.
+Đóng băng sau smoke; VAL49 mới chỉ 1 lượt, cổng ngoại lệ cũ; CI báo cáo riêng, không mở locked/đổi mặc định. Metadata/rows: runs/ROUND5/5C_BRANCH_REPAIR/.

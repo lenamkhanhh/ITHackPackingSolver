@@ -2,6 +2,12 @@
   "epochs": {
     "smoke": {
       "prepared": true,
+      "dispatched": true,
+      "completed": true,
+      "passed": true
+    },
+    "val": {
+      "prepared": true,
       "dispatched": false,
       "completed": false
     }
