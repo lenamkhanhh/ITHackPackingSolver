@@ -1,31 +1,31 @@
-# Vòng 5 — vượt minh
+# Vòng 5 — kết quả và VAL ngoại lệ (đã dừng)
 
-5A đang đo trên output cũ; mốc 684/700 được xác nhận. Rows thực: 15 ca thua, 18 ca hòa.
+5A đã đo trên output cũ; mốc 684/700 được xác nhận. Rows thực: 15 ca thua, 18 ca hòa.
 Giữ checker, seed 42, 3 CPU, budget 120s, margin ≥1,0001 và wall ≤110s; mặc định không đổi, locked chưa mở.
-Cổng DEV/VAL giữ A/A Vòng 4, VAL đồng thời giữ mục 3 (CI WA âm, thua ≤1 bộ); chỉ sửa tối đa một lỗi cài đặt mỗi thành phần, không dò thêm tham số Sparrow.
+Cổng ban đầu, trước ngoại lệ bên dưới: DEV/VAL giữ A/A Vòng 4, VAL đồng thời giữ mục 3 (CI WA âm, thua ≤1 bộ); chỉ sửa tối đa một lỗi cài đặt mỗi thành phần, không dò thêm tham số Sparrow.
 Mục 9–10 mới đã được lưu cùng báo cáo; hạn 23:59 ngày 16/12 (Asia/Saigon).
 
 5A hoàn tất từ output cũ, không chạy lại solver: 684/700 bộ; 15 ca thua, 18 ca hòa (sửa số 18 ca thua trong giao việc).
 12/15 ca thua không đủ diện tích ở đuôi để bù số bộ thiếu; 3/15 chỉ đủ điều kiện diện tích, chưa chứng minh đặt được hình học.
-Vấn đề chính cần giải là mật độ/khả năng tận dụng lỗ bên trong, không chỉ lấp đuôi; vì vậy tiếp tục đúng thứ tự 5B rồi 5C.
+Vấn đề chính cần giải là mật độ/khả năng tận dụng lỗ bên trong, không chỉ lấp đuôi; kết quả này được dùng để triển khai 5B rồi 5C.
 DIAG.json có chiều dài đuôi, mật độ, số khối và k/khối từ stdout hoặc DP tái dựng; chiều dài làm tròn và nén toàn dải làm số khối chỉ là kế hoạch trước nén.
 Không đọc code đối thủ hoặc chép hằng số; dùng output/stdout đã lưu, đoán hình học được ghi rõ giới hạn.
 
-**5B — chèn trọn bộ vào lỗ, mảnh cũ cố định.
+**5B — chèn trọn bộ vào lỗ, mảnh cũ cố định.**
 DEV40: 986→986 (Δ+0), BTC +0, CI tổng95% [0.0, 0.0], thua tối đa 0; FAIL A/A; wall 106.92s.
 DEV1 Δ+1, wall 112.91s; sửa đúng một lỗi kiểm lặp/thiếu giờ chấm. Chèn lỗ: thử 38/40 ca, thêm 0 bộ so với layout trước chèn; không quy Δ do nhiễu cho cơ chế này.
 VAL và 33 tham chiếu/BTC790: không chạy vì DEV chưa qua cổng; không bật thành phần này.
 Thành phần để OFF; giữ stack trước đó. Không dùng reference/locked để chỉnh; mặc định giữ nguyên.
 
-**5C — khối chung k=1..4, dải theo hình học và nén khối lâu hơn.
+**5C — khối chung k=1..4, dải theo hình học và nén khối lâu hơn.**
 DEV40: 991→995 (Δ+4), BTC +0, CI tổng95% [-4.0, 16.0], thua tối đa 1; FAIL A/A; wall 107.59s.
 196/203 khối lạnh hợp lệ; nén 37 ca khoảng 39s/khối, 36 khối chọn nén ngắn hơn; chưa chuyển thành đủ số bộ tăng. Không đổi khe/tham số Sparrow; giữ output atomic.
-VAL và 33 tham chiếu/BTC790: không chạy vì DEV chưa qua cổng; không bật thành phần này.
+DEV không qua cổng; VAL sau đó chạy đúng một lần theo ngoại lệ bên dưới. Không chạy 33 tham chiếu/BTC790.
 Thành phần để OFF; giữ stack trước đó. Không dùng reference/locked để chỉnh; mặc định giữ nguyên.
 
 Mục tiêu 10.5 chưa đạt: không stack nào đủ cổng để chạy mới 33 tham chiếu/BTC790; số 684/700 vẫn chỉ là mốc cũ.
-Hai thiết kế đã bị loại; không phát hiện lỗi cài đặt ở 5C để dùng lượt sửa. Đang chờ Khánh duyệt hướng/lượt DEV mới theo mục 10.4, không tự nới cổng.
-Đề xuất đã ghi trong NEXT_ACTION_PROPOSAL.json: phá–sửa cục bộ, dời tối đa 3 mảnh cũ, chỉ nhận đủ n+1; chưa triển khai hoặc chạy.
+Hai thiết kế đã bị loại; không phát hiện lỗi cài đặt ở 5C để dùng lượt sửa. Trước ngoại lệ đã chờ Khánh duyệt; sau đó chỉ được chạy VAL của bản 5C cố định, không mở hướng mới.
+Đề xuất phá–sửa cục bộ trong NEXT_ACTION_PROPOSAL.json đã bị Khánh từ chối; không triển khai hoặc chạy.
 
 **Ngoại lệ Khánh duyệt 14/12 — chỉ dùng lại bản 5C đã đóng băng.**
 Không triển khai phá–sửa cục bộ. Cho phép đúng 1 VAL49 dù DEV chưa qua A/A; giữ seed 42, 3 CPU, budget 120s và mọi byte thuật toán/native của DEV.
