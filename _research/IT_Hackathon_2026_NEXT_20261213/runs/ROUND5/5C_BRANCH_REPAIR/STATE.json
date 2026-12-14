@@ -14,6 +14,11 @@
     },
     "reference": {
       "prepared": true,
+      "dispatched": true,
+      "completed": false
+    },
+    "btc": {
+      "prepared": true,
       "dispatched": false,
       "completed": false
     }
