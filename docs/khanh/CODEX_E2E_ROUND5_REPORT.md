@@ -56,4 +56,4 @@ Actions: 5 fork bị GitHub tự tắt để giảm compute; đã bật lại b�
 
 **BTC790 sau sửa, với control90**
 14742→14669 bộ (Δ-73), W/T/L=[30, 652, 108], thua tối đa 1; hợp lệ+margin 790/790, wall max 96.40s.
-CI95% Δn=[-97.0, -49.0]; ΔWA=+26689144.16mm², CI95% ΔWA=[16020152.117335087, 36845017.912770845]. CI báo cáo trên tập đã tái sử dụng; không suy rộng thành thắng tổng quát. Hoàn tất và dừng; không mở locked, không đổi mặc định.
+CI95% Δn=[-97.0, -49.0]; ΔWA=+26689144.16mm², CI95% ΔWA=[16020152.117335087, 36845017.912770845]. CI báo cáo trên tập đã tái sử dụng; không suy rộng thành thắng tổng quát. Chưa đạt mục tiêu 10.5; hoàn tất và dừng, không mở locked/đổi mặc định. Max chỉ bảo toàn baseline/fallback thực chạy; không bảo đảm bằng một lượt control90 riêng đủ ngân sách.
