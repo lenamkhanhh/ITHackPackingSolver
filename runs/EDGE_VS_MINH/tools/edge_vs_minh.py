@@ -106,8 +106,9 @@ def report():
         status=row['execution']['status'];suffix='' if status=='OK' else '; '+status
         if row.get('native_ISA') and row['native_ISA']['invocations']==0:suffix+='; ISA chưa chạy native'
         if row.get('native_ISA') and 132 in row['native_ISA']['exit_codes']:suffix+='; native SIGILL'
+        if row['valid'] and not row['expected_count_ok']:suffix+='; rỗng dù input xếp được'
         return f"{row['n']}, {'Đ' if row['valid'] else 'S'}, {errors}{suffix}"
-    lines=['# Edge smoke: mặc định của mình và Minh',f"Minh commit `{rows[0]['minh_commit']}`; clone trên Actions, build `bash scripts/build_sparrow.sh` theo README (rc={rows[0]['minh_build_returncode']}); không sửa/commit mã Minh.",f"Mình: production solve.py `{plan['own_default_sha256'][:12]}`; giữ nguyên dependency/checker.11 input (8 ca4G đúng SHA +3 ca nhẹ), mỗi ca20/120s, cùng runner và affinity1–3 CPU cho từng cặp.",'Bảng: mỗi ô là `n, hợp lệ Đ/S, lỗi`; n vẫn ghi theo checker nếu process crash/timeout; đó không phải nghiệm được chấp nhận hoàn tất.','| Ca / giây | Mình (n, hợp lệ, lỗi) | Minh (n, hợp lệ, lỗi) |','|---|---|---|']
+    lines=['# Edge smoke: mặc định của mình và Minh',f"Minh commit `{rows[0]['minh_commit']}`; clone trên Actions, build `bash scripts/build_sparrow.sh` theo [README](https://github.com/minhkoytech/it-hackathon-2026-nesting/blob/{rows[0]['minh_commit']}/README.md) (rc={rows[0]['minh_build_returncode']}); không sửa/commit mã Minh.",f"Mình: production solve.py `{plan['own_default_sha256'][:12]}`; giữ nguyên dependency/checker.11 input (8 ca4G đúng SHA +3 ca nhẹ), mỗi ca20/120s, cùng runner và affinity1–3 CPU cho từng cặp.",'Bảng: mỗi ô là `n, hợp lệ Đ/S, lỗi`; n vẫn ghi theo checker nếu process crash/timeout; đó không phải nghiệm được chấp nhận hoàn tất.','| Ca / giây | Mình (n, hợp lệ, lỗi) | Minh (n, hợp lệ, lỗi) |','|---|---|---|']
     for case in plan['cases']:
         for budget in [20,120]:lines.append('| '+case['id']+f' / {budget} | '+cell(lookup[(case['id'],budget,'own')])+' | '+cell(lookup[(case['id'],budget,'minh')])+' |')
     for method in ['own','minh']:
@@ -116,8 +117,11 @@ def report():
     partial=sum(any(not o['json_parse_ok'] for o in r['observations']) for r in rows)
     residual={m:max((r['max_rigid_residual_mm'] for r in rows if r['method']==m and r['valid']),default=None) for m in ['own','minh']}
     lines.append(f"Đọc lại file: sai số rigid lớn nhất (mm)={residual}; {partial} lượt quan sát thấy JSON chưa parse được khi đang ghi. Đây là quan sát polling, không phải chứng minh atomic.")
-    lines+=['ISA: QEMU Nehalem chỉ cho ELF native, CPUID AVX/AVX2=0; Python và /proc/cpuinfo vẫn của host, không ép lựa chọn binary. Không xem native không được gọi là PASS no-AVX2.',
-        'Ghi file: quan sát trực tiếp, không dựng checkpoint hộ. Ca nhóm7 cắt tại115s khi budget120s (20s ở mốc20); nếu solver đã thoát thì chưa kiểm được ngắt giữa chừng. Rows có thời điểm xuất hiện JSON và chấm lại file đầu/cuối; không chứng minh atomic chỉ từ quan sát polling.',
+    early={m:lookup[('early_atomic_kill115',120,m)] for m in ['own','minh']}
+    early_text=', '.join(f"{m}={r['first_output_seconds']:.2f}s" for m,r in early.items())
+    lines+=['ISA: QEMU Nehalem chỉ cho ELF native, CPUID AVX/AVX2=0; Python và /proc/cpuinfo vẫn của host, không ép chọn binary. Minh có rc132 (SIGILL) ở cả20/120s rồi native rc0; top-level vẫn rc0, file đúng. Mình native rc0. Đây chưa phải giả lập toàn bộ host.',
+        f'Nhóm7: quan sát trực tiếp, không dựng checkpoint hộ;120s cắt tại115s nếu còn chạy. Lần đầu thấy JSON: {early_text}; cả2 đã thoát trước115s nên CHƯA kiểm ngắt giữa chừng, không chứng minh atomic. Null quan sát ở ca khác có thể do polling50ms bỏ lỡ lúc solver thoát.',
+        'Kết luận: chưa thấy top-level crash/timeout hoặc file sai checker; Minh heavy120s trả0 dù20s trả14 (mình12 ở cả2 mốc): hợp lệ rỗng, FAIL kỳ vọng có nghiệm. Chỉ báo hiện tượng, không sửa hoặc suy đoán nguyên nhân từ số bộ.',
         'Rows/receipt/input/hash/source harness: `runs/EDGE_VS_MINH/`. Chỉ smoke độ bền, không kết luận thắng chất lượng; không chạy tập khác/locked, không đổi mặc định. Xong và dừng.']
     assert len(lines)<40,len(lines);(P/'docs/khanh/EDGE_VS_MINH.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
     write(R/'FINAL_VERIFICATION.json',dict(rows=44,independently_rejudged=True,default_unchanged=True,checker_unchanged=True,no_minhs_code_committed=True,locked_used=False,solver_changes=False,additional_quality_bench=False,stopped=True))
