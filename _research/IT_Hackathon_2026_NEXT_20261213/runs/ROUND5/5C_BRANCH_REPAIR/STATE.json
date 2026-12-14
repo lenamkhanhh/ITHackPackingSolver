@@ -8,8 +8,9 @@
     },
     "val": {
       "prepared": true,
-      "dispatched": false,
-      "completed": false
+      "dispatched": true,
+      "completed": true,
+      "passed": true
     }
   },
   "authorized": true,

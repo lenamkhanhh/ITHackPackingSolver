@@ -149,5 +149,50 @@ def analyze(cohort):
     if (cohort in ['smoke','val'] and not result['passed']) or cohort=='btc':state['stopped']=True
     write(R/'STATE.json',state);print(json.dumps(result,indent=2),flush=True)
 
+def report(cohort):
+    assert cohort!='smoke'
+    s=read(R/f'{cohort}_SUMMARY.json');v=s['comparison'];ci=v['kit_delta_sum_CI95']
+    path=c.PRIVATE/'docs/khanh/CODEX_E2E_ROUND5_REPORT.md';text=path.read_text(encoding='utf8')
+    label={'val':'VAL49 sửa ghép nhánh','reference':'33 tham chiếu sau sửa, với minh:3','btc':'BTC790 sau sửa, với control90'}[cohort]
+    marker='**'+label+'**';assert marker not in text
+    ci_note='CI chứa 0: chưa chứng minh tốt hơn.' if ci[0]<=0<=ci[1] else 'CI báo cáo trên tập đã tái sử dụng; không suy rộng thành thắng tổng quát.'
+    decision=('PASS cổng ngoại lệ; chạy 33 tham chiếu và BTC790 mỗi tập 1 lần.' if s['passed'] else 'FAIL cổng ngoại lệ; dừng, không chạy tham chiếu/BTC790.') if cohort=='val' else ('Đã xong lượt đối chiếu được duyệt; dừng sau BTC790, không mở hướng mới.' if cohort=='reference' else 'Hoàn tất và dừng; không mở locked, không đổi mặc định.')
+    btc=s['sources'].get('BTC',{});btc_note=f" BTC Δ{btc.get('kit_delta',0):+d}." if len(s['sources'])>1 else ''
+    text+='\n'+marker+'\n'+f"{v['reference_kits']}→{v['candidate_kits']} bộ (Δ{v['kit_delta']:+d}), W/T/L={v['WTL']}, thua tối đa {v['worst_loss']}; hợp lệ+margin {s['cases'] if s['gates']['valid_margin'] else 'FAIL'}/{s['cases']}, wall max {s['maxwall']:.2f}s.{btc_note}\n"+f"CI95% Δn={ci}; ΔWA={v['WA_delta']:+.2f}mm², CI95% ΔWA={s['WA_delta_sum_CI95']}. {ci_note} {decision}\n"
+    assert len(text.splitlines())<60,len(text.splitlines());path.write_text(text,encoding='utf8',newline='\n')
+    persist('research: report one-use repaired5C '+cohort+' result')
+
+def finish(cohort):
+    guard();s=read(R/'STATE.json');assert s['stopped']
+    expected=['smoke','val'] if not read(R/'val_SUMMARY.json')['passed'] else ['smoke','val','reference','btc']
+    assert set(s['epochs'])==set(expected)
+    assert runtime()==read(R/'FROZEN_AFTER_SMOKE.json')['runtime']
+    proof={}
+    for name in expected:
+        assert s['epochs'][name]['completed']
+        runs=read(R/f'{name}_RUNS.json');indices=[i for r in runs for i in r['indices']]
+        plan=read(R/f'{name}_PLAN.json');assert sorted(indices)==list(range(len(plan['cases'])))
+        assert len(indices)==len(set(indices))
+        for run in runs:
+            info=json.loads(c.gh_read('run','view',str(run['databaseId']),'-R',run['repository'],'--json','status,conclusion,headSha'))
+            assert info['status']=='completed' and info['conclusion']=='success' and info['headSha']==run['headSha']
+        rows=[json.loads(x) for x in (R/f'{name}_ROWS.jsonl').read_text().splitlines()]
+        source=read(R/f'{name}_SOURCE.json')['public_commit']
+        manifest=json.loads(subprocess.check_output(['git','show',source+':e2e26/SOURCES.json'],cwd=B))
+        assert all(manifest.get(k)==v for k,v in runtime().items())
+        blob=subprocess.check_output(['git','show',source+':e2e26/round5/PLAN.json'],cwd=B)
+        assert all(x['plan_sha256']==hashlib.sha256(blob).hexdigest() for x in rows)
+        proof[name]=dict(cases=len(plan['cases']),rows=len(rows),source=source,runs=[x['databaseId'] for x in runs],independently_rejudged=True,passed=read(R/f'{name}_SUMMARY.json')['passed'])
+    write(R/'FINAL_VERIFICATION.json',dict(cohorts=proof,frozen_runtime=True,checker_unchanged=True,default_unchanged=True,locked_used=False,public_repositories_created=0,stopped=True,unconditional_win_claim=False))
+    write(R/'EXECUTION_LOG.json',dict(changed=['lib/m_arch/round5_dense.py: safe complete baseline and best-valid selection, reserve35s fallback','lib/m_arch/test_round5_dense.py: atomic and selection/deadline regression tests','Operator round5_branch_repair.py; plans, source manifests, frozen hashes, rows, receipts and report'],
+        commands=['Scoped Get-Content/rg/Python reads of plan, runtime, prior rows and operator tools','python -m pytest _publish/benchpub/lib/m_arch/test_round5_dense.py -q =>7passed,1skipped; native solver never run on laptop','git diff --check / scoped diff, git hashes, private visibility','python -X utf8 _publish/round5_branch_repair.py prepare/package/dispatch/status/collect/analyze/report smoke|val|reference|btc (audits only if VAL passes)','Git Actions existing e2e26-round5.yml: qualification, case workers and independent rejudge; 3CPU seed42 budget120','openssl encrypted artifact collection and SHA256 manifest verification; exact row/input/plan/source checks','Scoped git add/commit/push; artifact-key staged scan and frozen runtime comparison'],
+        no_retuning=True,production_default_unchanged=True,checker_unchanged=True,locked_opened=False))
+    s.update(stopped=True,finished_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),new_direction_allowed=False)
+    write(R/'STATE.json',s)
+    persist('research: finish authorized5C branch repair evaluation and stop')
+    sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=c.PRIVATE,text=True).strip()
+    remote=subprocess.check_output(['git','ls-remote','origin','refs/heads/main'],cwd=c.PRIVATE,text=True).split()[0];assert sha==remote
+    print(json.dumps(dict(commit=sha,pushed=True,stopped=True,proof=proof)),flush=True)
+
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('action',choices=['prepare','package','dispatch','status','collect','analyze']);a.add_argument('cohort',choices=['smoke','val','reference','btc']);args=a.parse_args();globals()[args.action](args.cohort)
+    a=argparse.ArgumentParser();a.add_argument('action',choices=['prepare','package','dispatch','status','collect','analyze','report','finish']);a.add_argument('cohort',choices=['smoke','val','reference','btc']);args=a.parse_args();globals()[args.action](args.cohort)

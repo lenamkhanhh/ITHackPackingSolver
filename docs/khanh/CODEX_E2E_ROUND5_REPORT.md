@@ -24,7 +24,7 @@ DEV không qua cổng; VAL sau đó chạy đúng một lần theo ngoại lệ 
 Thành phần để OFF; giữ stack trước đó. Không dùng reference/locked để chỉnh; mặc định giữ nguyên.
 
 Mục tiêu 10.5 chưa đạt: không stack nào đủ cổng để chạy mới 33 tham chiếu/BTC790; số 684/700 vẫn chỉ là mốc cũ.
-Hai thiết kế đã bị loại; không phát hiện lỗi cài đặt ở 5C để dùng lượt sửa. Trước ngoại lệ đã chờ Khánh duyệt; sau đó chỉ được chạy VAL của bản 5C cố định, không mở hướng mới.
+Hai thiết kế ban đầu chưa qua cổng; sau VAL phát hiện lỗi ghép nhánh 5C, Khánh duyệt sửa riêng và đo lại theo mục cuối.
 Đề xuất phá–sửa cục bộ trong NEXT_ACTION_PROPOSAL.json đã bị Khánh từ chối; không triển khai hoặc chạy.
 
 **Ngoại lệ Khánh duyệt 14/12 — chỉ dùng lại bản 5C đã đóng băng.**
@@ -43,3 +43,7 @@ FAIL điều kiện ngoại lệ → dừng, không chạy 33 tham chiếu/BTC79
 Dựng baseline đầy đủ khe 1,02 trước khối, ghi atomic; chọn max nghiệm qua margin và dành ≥35s cho fallback, rút nén khối nếu cần. Không đổi thuật dựng khối/native/checker.
 Smoke duy nhất lt_dinh_thang_hang_021: 92 bộ, margin 1,0197287mm, wall 95,78s; baseline an toàn 90, fallback nâng 92. 7 unit test qua, 1 native test bỏ qua trên laptop.
 Đóng băng sau smoke; VAL49 mới chỉ 1 lượt, cổng ngoại lệ cũ; CI báo cáo riêng, không mở locked/đổi mặc định. Metadata/rows: runs/ROUND5/5C_BRANCH_REPAIR/.
+
+**VAL49 sửa ghép nhánh**
+1245→1290 bộ (Δ+45), W/T/L=[10, 33, 6], thua tối đa 2; hợp lệ+margin 49/49, wall max 96.64s. BTC Δ-2.
+CI95% Δn=[3.0, 113.0]; ΔWA=-6774150.23mm², CI95% ΔWA=[-20894517.261172608, 1656465.4736034407]. CI báo cáo trên tập đã tái sử dụng; không suy rộng thành thắng tổng quát. PASS cổng ngoại lệ; chạy 33 tham chiếu và BTC790 mỗi tập 1 lần.
