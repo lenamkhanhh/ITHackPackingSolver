@@ -1,0 +1,20 @@
+{
+  "changed": [
+    "lib/m_arch/round5_dense.py: safe complete baseline and best-valid selection, reserve35s fallback",
+    "lib/m_arch/test_round5_dense.py: atomic and selection/deadline regression tests",
+    "Operator round5_branch_repair.py; plans, source manifests, frozen hashes, rows, receipts and report"
+  ],
+  "commands": [
+    "Scoped Get-Content/rg/Python reads of plan, runtime, prior rows and operator tools",
+    "python -m pytest _publish/benchpub/lib/m_arch/test_round5_dense.py -q =>7passed,1skipped; native solver never run on laptop",
+    "git diff --check / scoped diff, git hashes, private visibility",
+    "python -X utf8 _publish/round5_branch_repair.py prepare/package/dispatch/status/collect/analyze/report smoke|val|reference|btc (audits only if VAL passes)",
+    "Git Actions existing e2e26-round5.yml: qualification, case workers and independent rejudge; 3CPU seed42 budget120",
+    "openssl encrypted artifact collection and SHA256 manifest verification; exact row/input/plan/source checks",
+    "Scoped git add/commit/push; artifact-key staged scan and frozen runtime comparison"
+  ],
+  "no_retuning": true,
+  "production_default_unchanged": true,
+  "checker_unchanged": true,
+  "locked_opened": false
+}
