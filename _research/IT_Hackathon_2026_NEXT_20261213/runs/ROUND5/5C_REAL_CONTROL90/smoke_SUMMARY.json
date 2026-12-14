@@ -37,5 +37,8 @@
     "candidate_total_WA": 3605505.3478730004,
     "reference_total_WA": 3605505.3478730004,
     "WA_delta": 0.0
-  }
+  },
+  "internal_control90_cases": 3,
+  "own_kits_on_internal_control_cases": 131,
+  "internal_control_comparison_scope": "Only cases with an archived real internal control90 output; missing control outputs are failures, not zero-kit controls."
 }

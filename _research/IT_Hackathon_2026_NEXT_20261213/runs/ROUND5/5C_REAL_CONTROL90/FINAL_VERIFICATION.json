@@ -32,5 +32,12 @@
   "new_public_repositories": 0,
   "native_work_on_laptop": false,
   "stopped": true,
-  "no_additional_audits": true
+  "no_additional_audits": true,
+  "requested_preservation_met": false,
+  "internal_control_available_cases": 48,
+  "total_VAL_cases": 49,
+  "failed_case": "lt_bien_nhieu_dinh_043",
+  "failure": "Parent watchdog cuts before late control90 checkpoint; checked minimum retained instead",
+  "VAL_runs_consumed": 1,
+  "post_VAL_solver_edits": false
 }

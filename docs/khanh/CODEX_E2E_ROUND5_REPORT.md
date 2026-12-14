@@ -35,4 +35,8 @@ Max so với control90 thực chạy: 131→131 (+0); độc lập kiểm file g
 
 **Control90 thật — VAL**
 1239→1168 bộ (Δ-71), CI95%=[-242.0, 26.0]; thua tối đa 81, wall max 109.02s; gate FAIL. CI chứa 0; chưa chứng minh tăng số bộ.
-Max so với control90 thực chạy: 1167→1168 (+1); độc lập kiểm file gốc, mất nghiệm 1/49. Source/rows: runs/ROUND5/5C_REAL_CONTROL90/.
+Max trên48/49 ca có file control90: 1167→1167 (+0); 1 ca thiếu file là FAIL, không tính thành lợi ích +1. Source/rows: runs/ROUND5/5C_REAL_CONTROL90/.
+
+**Lỗi còn lại sau VAL — chưa sửa hoặc đo lại.**
+lt_bien_nhieu_dinh_043: control riêng82 bộ,2952 mảnh, wall108,86s; wrapper bị cắt107s trước checkpoint control nên trả minimum1 bộ (−81).
+Checkpoint hiện ghi sau base.solve và kiểm duyệt lặp; cần ghi nghiệm control đã chứng nhận sớm trong nhánh. VAL duy nhất đã tiêu thụ; giữ hash đã đo, không chạy thêm.

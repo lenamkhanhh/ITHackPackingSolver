@@ -88,7 +88,11 @@ def analyze(cohort):
     s['gates'].update(actual_control90_present=all(x.get('available') for x in floors),actual_control90_valid=all(x.get('valid_margin') for x in floors),
         actual_control90_preserved=all(x.get('n_preserved') for x in floors),exact_control_output_when_equal=all(x.get('exact_if_equal') for x in floors),
         original_control90_budget=all(x.get('internal_budget')==105 and x.get('engine')=='control90' for x in floors))
-    s['internal_control90_total']=sum(x.get('n',0) for x in floors);s['optional_gain_over_internal_control90']=s['own_kits']-s['internal_control90_total']
+    available=[(row,floor) for row,floor in zip(own,floors) if floor.get('available')]
+    s['internal_control90_cases']=len(available)
+    s['internal_control90_total']=sum(floor['n'] for row,floor in available)
+    s['own_kits_on_internal_control_cases']=sum(row['n'] for row,floor in available)
+    s['optional_gain_over_internal_control90']=s['own_kits_on_internal_control_cases']-s['internal_control90_total']
     s['functional_preservation_passed']=all(s['gates'][k] for k in ['actual_control90_present','actual_control90_valid','actual_control90_preserved','exact_control_output_when_equal','original_control90_budget'])
     s['performance_gate_passed']=all(v for k,v in s['gates'].items() if not k.startswith(('actual_control90','exact_control_output','original_control90')))
     s['internal_control90_losses']=[x['case_id'] for x in own if not x.get('internal_control90',{}).get('n_preserved')]
@@ -102,7 +106,7 @@ def report(cohort):
     p=c.PRIVATE/'docs/khanh/CODEX_E2E_ROUND5_REPORT.md';text=p.read_text(encoding='utf8');s=read(R/f'{cohort}_SUMMARY.json')
     marker='**Control90 thật — '+cohort.upper()+'**';assert marker not in text
     v=s['comparison'];ci=v['kit_delta_sum_CI95'];note='CI chứa 0; chưa chứng minh tăng số bộ.' if ci[0]<=0<=ci[1] else 'CI chỉ phản ánh lượt đo trên tập đã tái sử dụng.'
-    block='\n'+marker+'\n'+f"{v['reference_kits']}→{v['candidate_kits']} bộ (Δ{v['kit_delta']:+d}), CI95%={ci}; thua tối đa {v['worst_loss']}, wall max {s['maxwall']:.2f}s; gate {'PASS' if s['passed'] else 'FAIL'}. {note}\n"+f"Max so với control90 thực chạy: {s['internal_control90_total']}→{s['own_kits']} (+{s['optional_gain_over_internal_control90']}); độc lập kiểm file gốc, mất nghiệm {len(s['internal_control90_losses'])}/{s['cases']}. Source/rows: runs/ROUND5/5C_REAL_CONTROL90/.\n"
+    block='\n'+marker+'\n'+f"{v['reference_kits']}→{v['candidate_kits']} bộ (Δ{v['kit_delta']:+d}), CI95%={ci}; thua tối đa {v['worst_loss']}, wall max {s['maxwall']:.2f}s; gate {'PASS' if s['passed'] else 'FAIL'}. {note}\n"+f"Max so với control90 thực chạy: {s['internal_control90_total']}→{s.get('own_kits_on_internal_control_cases',s['own_kits'])} (+{s['optional_gain_over_internal_control90']}) trên{s.get('internal_control90_cases',s['cases'])}/{s['cases']} ca có file control; độc lập kiểm file gốc, mất nghiệm {len(s['internal_control90_losses'])}/{s['cases']}. Source/rows: runs/ROUND5/5C_REAL_CONTROL90/.\n"
     # Compact only redundant historical prose; all old measured results remain.
     if len((text+block).splitlines())>=60:
         lines=[line for line in text.splitlines() if line.strip()]

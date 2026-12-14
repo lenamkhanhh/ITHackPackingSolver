@@ -17,5 +17,10 @@
   "total_budget_seconds": 120,
   "wall_gate_seconds": 110,
   "original_control_internal_budget_seconds": 105,
-  "extra_branch_budget": false
+  "extra_branch_budget": false,
+  "post_VAL_actions": [
+    "Read failure rows only; no solver/native/VAL rerun",
+    "Corrected matched-control denominator:48 available cases; missing file is failure, not zero-kit comparator",
+    "Updated report/README/proof; frozen algorithm unchanged"
+  ]
 }

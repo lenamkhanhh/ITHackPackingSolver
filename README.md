@@ -1,6 +1,6 @@
 # ITHackPackingSolver
 
-**Vòng 5 (14/12): sửa lỗi ghép nhánh qua VAL, nhưng chưa đạt mục tiêu trên 33 tham chiếu và BTC790; đã dừng.** [Báo cáo, CI và kết quả](./docs/khanh/CODEX_E2E_ROUND5_REPORT.md). Checker/mặc định giữ nguyên, locked chưa mở; 6 repo Actions đã bật lại.
+**Vòng 5 (14/12): lượt giữ control90 thật chưa qua VAL — giữ48/49 ca, một ca bị watchdog cắt trước checkpoint; đã dừng.** [Báo cáo, CI và lỗi còn lại](./docs/khanh/CODEX_E2E_ROUND5_REPORT.md). Checker/mặc định giữ nguyên; locked chưa mở. VAL chia6 acc, không chạy lại.
 
 **Vòng4 (14/12): giữ mặc định cũ.** [Báo cáo stack/leave-one-out, A/A và smoke](./docs/khanh/CODEX_E2E_ROUND4_REPORT.md). DEV40 không vượt nhiễu; VAL 1.246→1.242 bộ, BTC hòa, không duyệt lớn. Vòng3 chỉ chạy DEV. Checker/120s giữ nguyên; locked chưa mở.
 

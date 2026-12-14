@@ -96,10 +96,13 @@
   ],
   "passed": false,
   "internal_control90_total": 1167,
-  "optional_gain_over_internal_control90": 1,
+  "optional_gain_over_internal_control90": 0,
   "functional_preservation_passed": false,
   "performance_gate_passed": false,
   "internal_control90_losses": [
     "lt_bien_nhieu_dinh_043"
-  ]
+  ],
+  "internal_control90_cases": 48,
+  "own_kits_on_internal_control_cases": 1167,
+  "internal_control_comparison_scope": "Only cases with an archived real internal control90 output; missing control outputs are failures, not zero-kit controls."
 }
