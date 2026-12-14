@@ -31,3 +31,8 @@ Hai thiết kế đã bị loại; không phát hiện lỗi cài đặt ở 5C 
 Không triển khai phá–sửa cục bộ. Cho phép đúng 1 VAL49 dù DEV chưa qua A/A; giữ seed 42, 3 CPU, budget 120s và mọi byte thuật toán/native của DEV.
 Cổng VAL riêng: tổng Δn>0, thua tối đa 2, 100% hợp lệ, margin ≥1,0001mm, wall ≤110s; CI báo cáo riêng, không dùng làm cổng và không gọi là thắng nếu chứa 0.
 Qua cổng mới chạy 33 tham chiếu cùng minh:3 và BTC790, mỗi tập 1 lần; không qua thì dừng. Xong dừng, không mở hướng mới; locked/mặc định giữ nguyên.
+
+**VAL49 theo ngoại lệ**
+1246→1261 bộ (Δ+15), W/T/L=[8, 34, 7], thua tối đa 5; hợp lệ+margin 49/49, wall max 107.67s.
+CI95% tổng Δn=[-7.0, 42.0]; ΔWA=+2549657.92mm², CI95% ΔWA=[-4527811.74, 10998205.92]. CI chứa 0: chưa chứng minh tốt hơn.
+FAIL điều kiện ngoại lệ → dừng, không chạy 33 tham chiếu/BTC790.

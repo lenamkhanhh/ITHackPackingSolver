@@ -1,6 +1,6 @@
 {
   "round": 5,
-  "current": "5C_VAL",
+  "current": "stopped_after_5C_exception_VAL_fail",
   "started_at": "2026-12-14T12:11:56+07:00",
   "diagnostic_deadline": "2026-12-14T14:11:56+07:00",
   "deadline": "2026-12-16T23:59:00+07:00",
@@ -42,7 +42,8 @@
       "audits": {},
       "dev_passed": false,
       "last_DEV_epoch": "V5_5C_DEV1",
-      "report_completed": true
+      "report_completed": true,
+      "val_passed": false
     }
   },
   "accepted_stack": [],
@@ -275,7 +276,8 @@
         "private_source": "e2e_engine",
         "write_vinh_repository": false
       },
-      "sync": {}
+      "sync": {},
+      "completed": true
     }
   },
   "active_owner_indices": [
@@ -305,5 +307,9 @@
     "VAL_section3_old_gate": false,
     "component_unchanged": true,
     "after_audits": "stopregardlessofresult"
-  }
+  },
+  "5C_exception_reports": {
+    "val": true
+  },
+  "stop_required": true
 }

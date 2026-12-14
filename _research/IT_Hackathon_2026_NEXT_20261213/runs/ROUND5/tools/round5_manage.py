@@ -12,9 +12,10 @@ FEATURES={'5B':'holes','5C':'dense'}
 def assert_frozen_5C():
     original=json.loads(subprocess.check_output(['git','show','8ebda977861c3098f3f4cdca06cf7b3696e1bf9b:e2e26/SOURCES.json'],cwd=B))
     runtime={k:v for k,v in original.items() if k.startswith(('lib/','budget31/','budget31v2/','budget31v3/','budget31v4/','e2e26/tuned-native/','e2e26/tune_configs/','e2e26/round5/native'))}
-    changed=subprocess.check_output(['git','diff','HEAD','--name-only','--',*runtime],cwd=B).strip();assert not changed,'Frozen runtime working-tree drift'
-    for name,digest in runtime.items():
-        assert hashlib.sha256(subprocess.check_output(['git','show','HEAD:'+name],cwd=B)).hexdigest()==digest,'Frozen algorithm drift: '+name
+    # Git compares the committed blobs actually checked out by Actions. This
+    # avoids launching hundreds of individual git-show processes on the laptop.
+    assert subprocess.run(['git','diff','--quiet','HEAD','--',*runtime],cwd=B).returncode==0,'Frozen runtime working-tree drift'
+    assert subprocess.run(['git','diff','--quiet','8ebda977861c3098f3f4cdca06cf7b3696e1bf9b','HEAD','--',*runtime],cwd=B).returncode==0,'Frozen algorithm drift'
     return runtime
 
 
