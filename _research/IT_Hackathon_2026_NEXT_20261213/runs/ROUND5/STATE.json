@@ -1,0 +1,49 @@
+{
+  "round": 5,
+  "current": "5A",
+  "started_at": "2026-12-14T12:11:56+07:00",
+  "diagnostic_deadline": "2026-12-14T14:11:56+07:00",
+  "deadline": "2026-12-16T23:59:00+07:00",
+  "plan_sha256": "3e6bd683a429f147df6cb987b3cc3a4cd15aed698a0924c3b3fe30fab168a152",
+  "guards": {
+    "_research/IT_Hackathon_2026_FINAL_20261213/solve.py": "ac920007767b04b9a5fc86fa9b71553d0950001b030dfd376bb451143ede8a0d"
+  },
+  "checker": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "repositories": [
+    "lenamkhanhh/geo-sweeps",
+    "wibulord2k7/geo-sweeps",
+    "KenGieth/geo-sweeps",
+    "thegayaic-cpu/geo-sweeps",
+    "lenamkhanh070820072-cloud/geo-sweeps",
+    "user07080403-lab/geo-sweeps"
+  ],
+  "components": {
+    "5B": {
+      "dev_used": 0,
+      "val_used": false,
+      "accepted": false,
+      "audits": {}
+    },
+    "5C": {
+      "dev_used": 0,
+      "val_used": false,
+      "accepted": false,
+      "audits": {}
+    }
+  },
+  "accepted_stack": [],
+  "locked_used": false,
+  "default_changed": false,
+  "new_public_repositories": false,
+  "noise_gate": {
+    "total_threshold": 8.32666399786453,
+    "CI_sum_lower_floor": -8.32666399786453,
+    "worst_loss_limit": 2
+  },
+  "seed": 42,
+  "CPUs": 3,
+  "budget": 120,
+  "wall_ceiling": 110,
+  "selection": "Each component one DEV; only concrete implementation error permits one repair. AA gate frozenfromR4 inclcasebootstrap and BTC increase; oneVAL. Acceptedstack reference33+BTC790 once. No retuning Sparrow flags,gap,parameters.",
+  "reference_diagnostic_exception": "Latest section10.1 permits structural diagnosis on existing allowed33 reference outputs; no percase tuning."
+}

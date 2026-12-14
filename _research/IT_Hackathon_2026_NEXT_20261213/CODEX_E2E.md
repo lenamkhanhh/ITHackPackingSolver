@@ -502,8 +502,57 @@ Chỉ chạy smoke test trên Actions, ngân sách 10–20 s mỗi input tự t�
 - Rows và metadata để ở `runs/ROUND4/`.
 - Commit và push lên repo private.
 
-## 9. Khi nào dừng hẳn
+## 9. Khi nào dừng
 
-- Xong Vòng 4, hoặc tới 08:00 ngày 14/12.
-- Gặp bất kỳ việc nào ở luật 13.
-- Không tự mở Vòng 5.
+Mục này thay cho mục 9 cũ. Vòng 5 chạy liên tục cho tới khi đạt mục tiêu ở 10.5 hoặc hết hạn 23:59 ngày 16/12. Vẫn dừng ngay nếu gặp việc nào ở luật 13.
+
+## 10. Vòng 5: vượt minh (anh Khánh giao sáng 14/12)
+
+Bốn vòng tinh chỉnh tham số đều nằm trong nhiễu. Vòng 5 không thử cờ, khe hay tham số Sparrow nữa. Chỉ làm ba việc dưới đây, theo thứ tự.
+
+### 10.1 Chẩn đoán (5A), tối đa 2 giờ
+
+- Lấy 18 ca tham chiếu mình thua minh. Clone code minh lúc chạy chỉ để đo; không chép code vào repo.
+- Với mỗi ca, ghi:
+  - số bộ của hai bên;
+  - số khối và số bộ trong mỗi khối;
+  - mật độ trong khối (diện tích mảnh / diện tích bao của khối);
+  - phần vải thừa ở cuối tấm.
+- Kết luận chỗ thua chủ yếu nằm ở mật độ khối hay ở phần thừa cuối tấm.
+- Ghi kết quả vào `runs/ROUND5/DIAG.json`, kèm 5 dòng tóm tắt.
+
+### 10.2 Chèn thêm bộ vào lỗ (5B)
+
+- Chạy sau khi đã có layout n bộ hợp lệ, dùng phần thời gian còn lại; output n bộ đã được ghi atomic trước đó.
+- Thử đặt từng mảnh của bộ thứ n+1, từ mảnh lớn đến mảnh nhỏ, vào khoảng trống ở bất kỳ khối nào. Các mảnh cũ giữ cố định; dùng va chạm của jagua-rs và khe ≥ margin hiện hành.
+- Được phép tách cục bộ trong một cửa sổ quanh mảnh mới, miễn các mảnh cũ vẫn hợp lệ.
+- Chỉ nhận khi đặt đủ cả bộ. Nhận được thì thử tiếp n+2.
+- Test bắt buộc:
+  - output qua checker;
+  - không mảnh nào ra ngoài tấm;
+  - kiểm lại sau khi đọc lại JSON;
+  - hết giờ thì vẫn còn layout n bộ.
+
+### 10.3 Khối đặc hơn (5C)
+
+- Thử khối gồm k bộ xếp chung (k = 1..4) và dồn nén lâu hơn trong khối. Với mỗi ca, chọn k theo diện tích và theo thời gian còn lại.
+- Thử thêm vài chiều rộng dải cho khối, rồi chọn theo số bộ cuối cùng.
+- Đây là ý tưởng tự viết lại; không chép code hay bảng hằng số của minh.
+
+### 10.4 Quy trình đo cho mỗi thành phần 5B, 5C
+
+- DEV40 1 lượt. Nếu qua cổng A/A của Vòng 4 (tổng Δ > 8,33, thua tối đa ≤ 2) thì chạy VAL49 1 lần.
+- Qua VAL thì gộp thành phần đó vào stack.
+- Với mỗi stack mới qua VAL: chạy 33 ca tham chiếu so với minh:3 và BTC790, mỗi stack một lần.
+- Thành phần trượt DEV40 được sửa lỗi cài đặt tối đa 1 lần, rồi mới bỏ.
+- Mỗi khi xong một thành phần, thêm 3–5 dòng vào `docs/khanh/CODEX_E2E_ROUND5_REPORT.md` và push.
+
+### 10.5 Mục tiêu dừng
+
+Dừng khi có một stack đạt đủ ba điều:
+
+- 33 ca tham chiếu: tổng số bộ ≥ minh:3;
+- BTC790: không giảm so với control90, thua tối đa mỗi ca ≤ 2;
+- 100% output hợp lệ, margin ≥ 1,0001, wall ≤ 110 s.
+
+Đạt mục tiêu thì báo cáo và dừng. Không đổi mặc định, không mở locked, không tạo repo public; ba việc này để anh Khánh quyết.
