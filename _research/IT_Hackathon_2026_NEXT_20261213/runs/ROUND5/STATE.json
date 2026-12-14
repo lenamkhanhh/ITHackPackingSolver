@@ -36,7 +36,7 @@
       "report_completed": true
     },
     "5C": {
-      "dev_used": 0,
+      "dev_used": 1,
       "val_used": false,
       "accepted": false,
       "audits": {}
@@ -250,10 +250,23 @@
       },
       "sync": {},
       "completed": true
+    },
+    "V5_5C_DEV1": {
+      "started": true,
+      "plan_sha256": "9fb75de370396e5f8cd1c8eb0d30851a5c5e05fcd8304ea1115dadbcf9bfa73d",
+      "source": {
+        "public_commit": "8ebda977861c3098f3f4cdca06cf7b3696e1bf9b",
+        "files": 352,
+        "private_source": "e2e_engine",
+        "write_vinh_repository": false
+      },
+      "sync": {}
     }
   },
   "active_owner_indices": [
     0
   ],
-  "runner_capacity_change": "Other5existing repos returned HTTP422 Actions disabled; use only existing own authorized repo at normal concurrency. No account/repository creation or policy changes."
+  "runner_capacity_change": "Other5existing repos returned HTTP422 Actions disabled; use only existing own authorized repo at normal concurrency. No account/repository creation or policy changes.",
+  "VAL_common_section3": true,
+  "VAL_policy_rationale": "Section10.4 explicitly overrides DEV with AA; general section3 VAL conditions remain, consistent with user earlier instruction to apply both numerical gates. Frozen before any Round5VAL input evaluation."
 }

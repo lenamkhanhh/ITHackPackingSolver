@@ -1,5 +1,6 @@
 """Frozen case bootstrap gates and explicit final objective, no search."""
 import json
+import numpy as np
 import round5_manage as m
 from round4_analyze import comparison,result
 
@@ -26,6 +27,13 @@ def analyze():
             cs['audits'][cohort].update(completed=True,passed=summary['passed'])
             s['target_reached']=cs['audits']['reference']['passed'] and summary['passed'];s['current']='target_reached' if s['target_reached'] else ('5C' if c=='5B' else 'components_exhausted')
         else:
+            if cohort=='val' and s.get('VAL_common_section3',False):
+                ref={r['case_id']:r for r in rows if r['method']=='control'}
+                delta=np.asarray([own[i]['WA']-ref[i]['WA'] for i in ids],float)
+                boot=np.random.default_rng(20261213).choice(delta,(10000,len(ids)),replace=True).sum(axis=1)
+                ci=np.quantile(boot,[.025,.975]).tolist();value['WA_delta_sum_CI95']=ci
+                value['gates'].update(VAL_section3_WA_CI_negative=ci[1]<0,VAL_section3_worstloss_le1=value['comparison']['worst_loss']<=1)
+                value['passed']=all(value['gates'].values())
             summary['passed']=value['passed']
             if cohort=='dev':
                 cs['dev_passed']=summary['passed'];cs['last_DEV_epoch']=epoch
