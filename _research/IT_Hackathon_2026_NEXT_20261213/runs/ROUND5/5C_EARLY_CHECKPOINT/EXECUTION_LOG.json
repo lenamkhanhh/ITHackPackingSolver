@@ -1,0 +1,22 @@
+{
+  "changed": [
+    "round5_dense.py: observe existing margin audit and publish early certified bundle; no extra audit inside observer",
+    "test_round5_dense.py:13pass1skip local mocks/geometry",
+    "round5_solver.py: recover bundle after cut and reuse only an exact unchanged readback certificate",
+    "round5/runner.py: archive atomic control bundle and independently regrade internalcontrol90",
+    "New operator, plans/source snapshots/rows/receipts/report"
+  ],
+  "commands": [
+    "Scoped source, plan, metadata and Git reads",
+    "python -m pytest lib/m_arch/test_round5_dense.py -q (no native solver on laptop)",
+    "prepare/package/six-account sync/dispatch/status/collect/analyze/report smoke then val once",
+    "Git-normalized frozen source and exact private LF hash verification",
+    "Scoped whitespace/key checks; private commit/push and remoteSHA verification"
+  ],
+  "seed": 42,
+  "CPUs": 3,
+  "total_budget_seconds": 120,
+  "wall_gate_seconds": 110,
+  "original_control_internal_budget_seconds": 105,
+  "extra_branch_budget": false
+}
