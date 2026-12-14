@@ -1,0 +1,18 @@
+{
+  "authorized": true,
+  "recorded_at": "2026-12-14T06:59:14.526010+00:00",
+  "instruction": "Khanh explicitly rejects local cavity repair. Permit frozen5C oneVAL49 despitefailedDEVAA. IfVAL totaldelta>0,worstloss<=2,100%valid,margin>=1.0001,wall<=110s, runreference33withminh3 andBTC790 exactlyonce each. ReportCI, no winclaimifCIincludes0. Thenstop. No newdirection,locked,defaultchange,newpublicrepo.",
+  "frozen_DEV_commit": "8ebda977861c3098f3f4cdca06cf7b3696e1bf9b",
+  "VAL_gate": {
+    "total_delta_strictly_positive": true,
+    "worstloss_max": 2,
+    "valid_fraction": 1,
+    "margin_min": 1.0001,
+    "maxwall_seconds": 110
+  },
+  "CI_gate": false,
+  "AA_threshold_gate": false,
+  "VAL_section3_old_gate": false,
+  "component_unchanged": true,
+  "after_audits": "stopregardlessofresult"
+}

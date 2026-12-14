@@ -27,7 +27,20 @@ def analyze():
             cs['audits'][cohort].update(completed=True,passed=summary['passed'])
             s['target_reached']=cs['audits']['reference']['passed'] and summary['passed'];s['current']='target_reached' if s['target_reached'] else ('5C' if c=='5B' else 'components_exhausted')
         else:
-            if cohort=='val' and s.get('VAL_common_section3',False):
+            if cohort=='val' and c=='5C' and s.get('5C_VAL_exception',{}).get('authorized'):
+                ref={r['case_id']:r for r in rows if r['method']=='control'}
+                delta=np.asarray([own[i]['WA']-ref[i]['WA'] for i in ids],float)
+                boot=np.random.default_rng(20261213).choice(delta,(10000,len(ids)),replace=True).sum(axis=1)
+                value['WA_delta_sum_CI95']=np.quantile(boot,[.025,.975]).tolist()
+                value['original_AA_gates_report_only']=value['gates']
+                value['gates']=dict(total_delta_positive=value['comparison']['kit_delta']>0,
+                    worst_loss_le2=value['comparison']['worst_loss']<=2,valid_margin=value['gates']['valid_margin'],
+                    maxwall110=value['gates']['maxwall110'],valid_control=value['gates']['valid_control'])
+                value['passed']=all(value['gates'].values())
+                summary['explicit_user_exception']=True
+                summary['CI_is_report_only_not_a_gate']=True
+                summary['positive_delta_statistically_supported']=value['comparison']['kit_delta_sum_CI95'][0]>0
+            elif cohort=='val' and s.get('VAL_common_section3',False):
                 ref={r['case_id']:r for r in rows if r['method']=='control'}
                 delta=np.asarray([own[i]['WA']-ref[i]['WA'] for i in ids],float)
                 boot=np.random.default_rng(20261213).choice(delta,(10000,len(ids)),replace=True).sum(axis=1)
@@ -42,7 +55,7 @@ def analyze():
                 cs['val_passed']=summary['passed'];cs['accepted']=summary['passed']
                 if summary['passed']:
                     s['accepted_stack']=p['candidate_components'];s['current']=c+'_REFERENCE'
-                else:s['current']='5C' if c=='5B' else 'components_exhausted'
+                else:s['current']='stopped_after_5C_exception_VAL_fail' if c=='5C' and s.get('5C_VAL_exception',{}).get('authorized') else ('5C' if c=='5B' else 'components_exhausted')
     metrics=[r.get('metric') or {} for r in own.values()]
     summary['mechanism']=dict(holes_added_kits=sum(v.get('holes',{}).get('added_kits',0) for v in metrics),
         holes_attempted_cases=sum(bool(v.get('holes',{}).get('events')) for v in metrics),

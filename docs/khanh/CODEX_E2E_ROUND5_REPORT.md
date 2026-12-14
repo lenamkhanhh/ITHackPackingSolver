@@ -26,3 +26,8 @@ Thành phần để OFF; giữ stack trước đó. Không dùng reference/locke
 Mục tiêu 10.5 chưa đạt: không stack nào đủ cổng để chạy mới 33 tham chiếu/BTC790; số 684/700 vẫn chỉ là mốc cũ.
 Hai thiết kế đã bị loại; không phát hiện lỗi cài đặt ở 5C để dùng lượt sửa. Đang chờ Khánh duyệt hướng/lượt DEV mới theo mục 10.4, không tự nới cổng.
 Đề xuất đã ghi trong NEXT_ACTION_PROPOSAL.json: phá–sửa cục bộ, dời tối đa 3 mảnh cũ, chỉ nhận đủ n+1; chưa triển khai hoặc chạy.
+
+**Ngoại lệ Khánh duyệt 14/12 — chỉ dùng lại bản 5C đã đóng băng.**
+Không triển khai phá–sửa cục bộ. Cho phép đúng 1 VAL49 dù DEV chưa qua A/A; giữ seed 42, 3 CPU, budget 120s và mọi byte thuật toán/native của DEV.
+Cổng VAL riêng: tổng Δn>0, thua tối đa 2, 100% hợp lệ, margin ≥1,0001mm, wall ≤110s; CI báo cáo riêng, không dùng làm cổng và không gọi là thắng nếu chứa 0.
+Qua cổng mới chạy 33 tham chiếu cùng minh:3 và BTC790, mỗi tập 1 lần; không qua thì dừng. Xong dừng, không mở hướng mới; locked/mặc định giữ nguyên.

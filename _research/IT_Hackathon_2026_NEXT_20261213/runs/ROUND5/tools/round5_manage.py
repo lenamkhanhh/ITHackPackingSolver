@@ -9,6 +9,15 @@ write=lambda p,x:Path(p).write_text(json.dumps(x,indent=2,allow_nan=False),encod
 FEATURES={'5B':'holes','5C':'dense'}
 
 
+def assert_frozen_5C():
+    original=json.loads(subprocess.check_output(['git','show','8ebda977861c3098f3f4cdca06cf7b3696e1bf9b:e2e26/SOURCES.json'],cwd=B))
+    runtime={k:v for k,v in original.items() if k.startswith(('lib/','budget31/','budget31v2/','budget31v3/','budget31v4/','e2e26/tuned-native/','e2e26/tune_configs/','e2e26/round5/native'))}
+    changed=subprocess.check_output(['git','diff','HEAD','--name-only','--',*runtime],cwd=B).strip();assert not changed,'Frozen runtime working-tree drift'
+    for name,digest in runtime.items():
+        assert hashlib.sha256(subprocess.check_output(['git','show','HEAD:'+name],cwd=B)).hexdigest()==digest,'Frozen algorithm drift: '+name
+    return runtime
+
+
 def time_guard():
     if datetime.datetime.now(datetime.timezone.utc)>=datetime.datetime.fromisoformat(read(R/'STATE.json')['deadline']):raise RuntimeError('Round5 deadline; no new native jobs, cancel owned active epoch and report')
 
@@ -32,7 +41,8 @@ def plan(component,cohort):
         cases=read(c.RUNS/'DEV40.json')['cases'];epoch=f"V5_{component}_DEV{cs['dev_used']+1}"
         archive='e2e26/dev40.tar.enc';data_dir='e2e26_data'
     elif cohort=='val':
-        assert cs.get('dev_passed') and not cs['val_used'];cases=read(c.RUNS/'VAL49.json')['cases'];epoch=f'V5_{component}_VAL'
+        exception=component=='5C' and state.get('5C_VAL_exception',{}).get('authorized')
+        assert (cs.get('dev_passed') or exception) and not cs['val_used'];cases=read(c.RUNS/'VAL49.json')['cases'];epoch=f'V5_{component}_VAL'
         archive='e2e26/val49.tar.enc';data_dir='val49_data'
     else:
         assert cs['accepted'] and cohort not in cs['audits']
@@ -50,11 +60,16 @@ def plan(component,cohort):
         selection='No parameter search; frozen AA gates DEV andVAL; BTC reportedseparately; samehost paired120s,3CPU. Native minhreusedpinnedblackboxonly. No locked/default change.',
         gate_at_btc='Total>=freshcontrol90; worstcase loss<=2; allvalid/margin/wall110',
         reference_use='New stack audit only after VAL; historical structural diagnosis does not tune percase rules.')
+    if state.get('5C_VAL_exception',{}).get('authorized') and component=='5C':
+        p.update(user_exception=state['5C_VAL_exception'],frozen_DEV_source='8ebda977861c3098f3f4cdca06cf7b3696e1bf9b',
+            frozen_runtime=assert_frozen_5C(),selection='Explicit userexception: oneVAL despiteDEVfail. Advance iff totalDelta>0,worstloss<=2,100%valid/margin,wall110. CI reportonly, never treat crossing0aswin. Thenreference33+BTC790 once andstop.')
     write(PROTO/'PLAN.json',p);write(R/(epoch+'_PLAN.json'),p)
 
 
 def package():
-    time_guard();c.git('add','--','e2e26/round5','lib/m_arch/round5*.py','lib/m_arch/test_round5*.py','.github/workflows/e2e26-round5.yml','NOTICE')
+    time_guard()
+    if read(R/'STATE.json').get('5C_VAL_exception',{}).get('authorized'):assert_frozen_5C()
+    c.git('add','--','e2e26/round5','lib/m_arch/round5*.py','lib/m_arch/test_round5*.py','.github/workflows/e2e26-round5.yml','NOTICE')
     c.git('commit','-m','bench: freeze '+read(PROTO/'PLAN.json')['epoch']+' geometric component')
     c.freeze();c.git('add','--','e2e26/SOURCES.json');c.git('commit','-m','bench: pin Round5 source and licensed native runtime');c.git('push','origin','main')
     if read(R/'STATE.json').get('active_owner_indices')==[0]:write(c.RUNS/'E2E_SYNC.json',{})
@@ -68,6 +83,8 @@ def package():
 def dispatch():
     time_guard();p=read(PROTO/'PLAN.json');s=read(R/'STATE.json');epoch=p['epoch'];cs=s['components'][p['component']]
     assert not s['locked_used'] and not s['default_changed']
+    if s.get('5C_VAL_exception',{}).get('authorized'):
+        runtime=assert_frozen_5C();manifest=read(B/'e2e26/SOURCES.json');assert all(manifest.get(k)==v for k,v in runtime.items())
     blob=subprocess.check_output(['git','show','HEAD:e2e26/round5/PLAN.json'],cwd=B);assert json.loads(blob)==p
     digest=hashlib.sha256(blob).hexdigest()
     for path,expected in s['guards'].items():assert hashlib.sha256((c.PRIVATE/path).read_bytes()).hexdigest()==expected
@@ -81,28 +98,29 @@ def dispatch():
     assert s['epochs'][epoch]['plan_sha256']==digest
     out=R/(epoch+'_RUNS.json');runs=read(out) if out.exists() else [];source=read(R/'SOURCE.json')['public_commit'];sync=read(R/'SYNC.json')
     for owner,repo in enumerate(p['repositories']):
-        indices=[i for i,v in enumerate(p['owners']) if v==owner]
-        if not indices or any(r['repository']==repo for r in runs):continue
+        all_indices=[i for i,v in enumerate(p['owners']) if v==owner]
         unavailable_path=R/(epoch+'_UNAVAILABLE.json');unavailable=read(unavailable_path) if unavailable_path.exists() else {}
         if repo in unavailable:continue
-        expected=source if owner==0 else sync[repo]['commit'];title=f'Round5 {epoch} account {owner}'
-        prior=json.loads(c.gh_read('run','list','-R',repo,'--workflow','e2e26-round5.yml','--limit','15','--json','databaseId,headSha,status,url,displayTitle'))
-        matches=[r for r in prior if r['headSha']==expected and r['displayTitle']==title]
-        if not matches:
-            extra=[]
-            if p['cohort']=='reference':extra=['-f','minh_run='+str(read(c.RUNS/'STEP7_BLACKBOX_REUSE.json')[repo if owner<3 else p['repositories'][0]]['run_id'])]
-            command=['gh','workflow','run','e2e26-round5.yml','-R',repo,'-f','epoch='+epoch,'-f',f'owner={owner}',
-                '-f','cases='+json.dumps(indices,separators=(',',':')),'-f','data_archive='+p['data_archive'],*extra]
-            response=subprocess.run(command,capture_output=True,text=True)
-            if response.returncode:
-                if 'Actions has been disabled' in response.stderr:
-                    unavailable[repo]=dict(error=response.stderr.strip(),cases=indices,native_started=False);write(unavailable_path,unavailable)
-                    print(json.dumps(dict(repository=repo,not_dispatched='Actions disabled',cases=len(indices))),flush=True);continue
-                raise RuntimeError(response.stderr)
-            text=response.stdout
-            match=re.search(r'https://github.com/[^\s]+/actions/runs/(\d+)',text);assert match,text
-            matches=[dict(databaseId=int(match.group(1)),headSha=expected,status='queued',url=match.group(0),displayTitle=title)]
-        runs.append(dict(repository=repo,owner=owner,cases=len(indices),**matches[0]));write(out,runs);print(json.dumps(runs[-1]),flush=True)
+        for shard,offset in enumerate(range(0,len(all_indices),160)):
+            time_guard();indices=all_indices[offset:offset+160]
+            if any(r['repository']==repo and r.get('shard',0)==shard for r in runs):continue
+            expected=source if owner==0 else sync[repo]['commit'];title=f'Round5 {epoch} account {owner}'+(f' chunk {shard}' if shard else '')
+            prior=json.loads(c.gh_read('run','list','-R',repo,'--workflow','e2e26-round5.yml','--limit','25','--json','databaseId,headSha,status,url,displayTitle'))
+            matches=[r for r in prior if r['headSha']==expected and r['displayTitle']==title]
+            if not matches:
+                extra=[]
+                if p['cohort']=='reference':extra=['-f','minh_run='+str(read(c.RUNS/'STEP7_BLACKBOX_REUSE.json')[repo]['run_id'])]
+                response=subprocess.run(['gh','workflow','run','e2e26-round5.yml','-R',repo,'-f','epoch='+epoch,'-f',f'owner={owner}',
+                    '-f','chunk='+str(shard),'-f','cases='+json.dumps(indices,separators=(',',':')),'-f','data_archive='+p['data_archive'],*extra],capture_output=True,text=True)
+                if response.returncode:
+                    if 'Actions has been disabled' in response.stderr:
+                        unavailable[repo]=dict(error=response.stderr.strip(),cases=all_indices,native_started=False);write(unavailable_path,unavailable)
+                        print(json.dumps(dict(repository=repo,not_dispatched='Actions disabled',cases=len(all_indices))),flush=True);break
+                    raise RuntimeError(response.stderr)
+                match=re.search(r'https://github.com/[^\s]+/actions/runs/(\d+)',response.stdout);assert match,response.stdout
+                matches=[dict(databaseId=int(match.group(1)),headSha=expected,status='queued',url=match.group(0),displayTitle=title)]
+            runs.append(dict(repository=repo,owner=owner,shard=shard,cases=len(indices),indices=indices,**matches[0]));write(out,runs);print(json.dumps(runs[-1]),flush=True)
+
 
 
 def collect():

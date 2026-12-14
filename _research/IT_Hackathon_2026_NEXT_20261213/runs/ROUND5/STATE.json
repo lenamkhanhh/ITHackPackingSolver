@@ -1,6 +1,6 @@
 {
   "round": 5,
-  "current": "awaiting_additional_direction_authorization",
+  "current": "5C_VAL",
   "started_at": "2026-12-14T12:11:56+07:00",
   "diagnostic_deadline": "2026-12-14T14:11:56+07:00",
   "deadline": "2026-12-16T23:59:00+07:00",
@@ -37,7 +37,7 @@
     },
     "5C": {
       "dev_used": 1,
-      "val_used": false,
+      "val_used": true,
       "accepted": false,
       "audits": {},
       "dev_passed": false,
@@ -265,6 +265,17 @@
       },
       "sync": {},
       "completed": true
+    },
+    "V5_5C_VAL": {
+      "started": true,
+      "plan_sha256": "2577bbdb775edb7b271182c4b1074d349cf23c3666657338ea73f13b6203fca3",
+      "source": {
+        "public_commit": "cf3f02b01ca1b1b6691f337104fc9ae37ab9e09a",
+        "files": 352,
+        "private_source": "e2e_engine",
+        "write_vinh_repository": false
+      },
+      "sync": {}
     }
   },
   "active_owner_indices": [
@@ -273,8 +284,26 @@
   "runner_capacity_change": "Other5existing repos returned HTTP422 Actions disabled; use only existing own authorized repo at normal concurrency. No account/repository creation or policy changes.",
   "VAL_common_section3": true,
   "VAL_policy_rationale": "Section10.4 explicitly overrides DEV with AA; general section3 VAL conditions remain, consistent with user earlier instruction to apply both numerical gates. Frozen before any Round5VAL input evaluation.",
-  "next_decision_required": true,
-  "authorization_request": "Additional local cavity repair allowing atmost3oldpieces moved plus one newDEV, outside current3directions/trialcaps; waiting for explicit user reply.",
+  "next_decision_required": false,
+  "authorization_request": "Resolved:localrepairrejected; frozen5CVALexceptionapproved.",
   "checkpoint_at": "2026-12-14T06:26:40.605773+00:00",
-  "target_reached": false
+  "target_reached": false,
+  "5C_VAL_exception": {
+    "authorized": true,
+    "recorded_at": "2026-12-14T06:59:14.526010+00:00",
+    "instruction": "Khanh explicitly rejects local cavity repair. Permit frozen5C oneVAL49 despitefailedDEVAA. IfVAL totaldelta>0,worstloss<=2,100%valid,margin>=1.0001,wall<=110s, runreference33withminh3 andBTC790 exactlyonce each. ReportCI, no winclaimifCIincludes0. Thenstop. No newdirection,locked,defaultchange,newpublicrepo.",
+    "frozen_DEV_commit": "8ebda977861c3098f3f4cdca06cf7b3696e1bf9b",
+    "VAL_gate": {
+      "total_delta_strictly_positive": true,
+      "worstloss_max": 2,
+      "valid_fraction": 1,
+      "margin_min": 1.0001,
+      "maxwall_seconds": 110
+    },
+    "CI_gate": false,
+    "AA_threshold_gate": false,
+    "VAL_section3_old_gate": false,
+    "component_unchanged": true,
+    "after_audits": "stopregardlessofresult"
+  }
 }
