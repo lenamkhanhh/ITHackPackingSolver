@@ -1,6 +1,6 @@
 # ITHackPackingSolver
 
-**Vòng 5 (14/12): lượt giữ control90 thật chưa qua VAL — giữ48/49 ca, một ca bị watchdog cắt trước checkpoint; đã dừng.** [Báo cáo, CI và lỗi còn lại](./docs/khanh/CODEX_E2E_ROUND5_REPORT.md). Checker/mặc định giữ nguyên; locked chưa mở. VAL chia6 acc, không chạy lại.
+**Vòng 5 (14/12): sửa checkpoint sớm giữ control nội bộ49/49 ca; ca từng mất81 bộ đã giữ82. VAL49 mới:1243/1249 (−6), CI95%[−22,+4], chưa qua cổng; đã dừng,5C vẫn OFF.** [Báo cáo và chẩn đoán các ca thua](./docs/khanh/CODEX_E2E_ROUND5_REPORT.md). Hợp lệ+margin49/49, wall max106,00s; checker/mặc định giữ nguyên, locked chưa mở. VAL mới chạy đúng1 lần trên6 acc.
 
 **Vòng4 (14/12): giữ mặc định cũ.** [Báo cáo stack/leave-one-out, A/A và smoke](./docs/khanh/CODEX_E2E_ROUND4_REPORT.md). DEV40 không vượt nhiễu; VAL 1.246→1.242 bộ, BTC hòa, không duyệt lớn. Vòng3 chỉ chạy DEV. Checker/120s giữ nguyên; locked chưa mở.
 

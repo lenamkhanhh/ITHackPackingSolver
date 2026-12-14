@@ -44,3 +44,10 @@ lt_bien_nhieu_dinh_043: control riêng82 bộ,2952 mảnh, wall108,86s; wrapper 
 **Checkpoint sớm — SMOKE**
 82→82 bộ (Δ+0), CI95%=[0.0, 0.0]; thua tối đa 0, wall max 106.68s; gate PASS. CI chứa 0; chưa chứng minh tăng số bộ.
 Max so với control90 thực chạy: 82→82 (+0) trên 1/1 ca có file control; độc lập kiểm file gốc, mất nghiệm 0/1. Nhánh trả xong 1, lấy checkpoint sớm 0; checkpoint sớm chỉ chứng nhận nghiệm đã ghi, không coi là nhánh đã chạy xong. Source/rows: runs/ROUND5/5C_EARLY_CHECKPOINT/.
+
+**Checkpoint sớm — VAL**
+1249→1243 bộ (Δ-6), CI95%=[-22.0, 4.0]; thua tối đa 7, wall max 106.00s; gate FAIL. CI chứa 0; chưa chứng minh tăng số bộ.
+Max so với control90 thực chạy: 1243→1243 (+0) trên 49/49 ca có file control; độc lập kiểm file gốc, mất nghiệm 0/49. Nhánh trả xong 49, lấy checkpoint sớm 0; checkpoint sớm chỉ chứng nhận nghiệm đã ghi, không coi là nhánh đã chạy xong. Source/rows: runs/ROUND5/5C_EARLY_CHECKPOINT/.
+W/T/L=[2, 45, 2]; hợp lệ+margin49/49, BTC29 Δ-1; ΔWA=+1292260.85mm², CI95% ΔWA=[-1457146.5679292455, 5060744.180336894].
+Ca cũ mất81 giữ82 bộ; ca mới lt_xoay_cheo_039: control nội bộ6, final6, control riêng13; nội bộ thiếu khối k4 và không grow, control riêng có k4 rồi grow9→13. Không phải mất checkpoint; chưa đủ log để kết luận nguyên nhân thiếu k4.
+Sửa giữ nghiệm đạt kiểm chức năng, chưa đạt cổng hiệu năng;5C tăng0 so với control nội bộ. Đã chạy VAL đúng1 lần trên6 acc, dừng và giữ OFF; không đo thêm, mở locked hoặc đổi mặc định.

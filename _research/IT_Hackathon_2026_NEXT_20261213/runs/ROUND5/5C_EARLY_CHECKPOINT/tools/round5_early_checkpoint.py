@@ -14,7 +14,7 @@ m.runtime=runtime
 def persist(message):
     for name in ['round5_early_checkpoint.py','round5_branch_repair.py']:
         dest=R/'tools'/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes((B.parent/name).read_bytes())
-    paths=[R,N/'e2e_engine',c.RUNS/'E2E_SOURCE.json',c.RUNS/'E2E_SYNC.json',c.PRIVATE/'docs/khanh/CODEX_E2E_ROUND5_REPORT.md']
+    paths=[R,N/'e2e_engine',c.RUNS/'E2E_SOURCE.json',c.RUNS/'E2E_SYNC.json',c.PRIVATE/'docs/khanh/CODEX_E2E_ROUND5_REPORT.md',c.PRIVATE/'README.md']
     rel=[p.relative_to(c.PRIVATE).as_posix() for p in paths]
     staged=subprocess.check_output(['git','diff','--cached','--name-only'],cwd=c.PRIVATE,text=True).splitlines()
     assert all(any(k==p or k.startswith(p+'/') for p in rel) for k in staged),staged
@@ -114,6 +114,10 @@ def report(cohort):
     marker='**Checkpoint sớm — '+cohort.upper()+'**';assert marker not in text
     v=s['comparison'];ci=v['kit_delta_sum_CI95'];note='CI chứa 0; chưa chứng minh tăng số bộ.' if ci[0]<=0<=ci[1] else 'CI chỉ phản ánh lượt đo trên tập đã tái sử dụng.'
     block='\n'+marker+'\n'+f"{v['reference_kits']}→{v['candidate_kits']} bộ (Δ{v['kit_delta']:+d}), CI95%={ci}; thua tối đa {v['worst_loss']}, wall max {s['maxwall']:.2f}s; gate {'PASS' if s['passed'] else 'FAIL'}. {note}\n"+f"Max so với control90 thực chạy: {s['internal_control90_total']}→{s.get('own_kits_on_internal_control_cases',s['own_kits'])} (+{s['optional_gain_over_internal_control90']}) trên {s.get('internal_control90_cases',s['cases'])}/{s['cases']} ca có file control; độc lập kiểm file gốc, mất nghiệm {len(s['internal_control90_losses'])}/{s['cases']}. Nhánh trả xong {s['internal_control90_completed_cases']}, lấy checkpoint sớm {s['early_checkpoint_recovered_cases']}; checkpoint sớm chỉ chứng nhận nghiệm đã ghi, không coi là nhánh đã chạy xong. Source/rows: runs/ROUND5/5C_EARLY_CHECKPOINT/.\n"
+    if cohort=='val':
+        block+=f"W/T/L={v['WTL']}; hợp lệ+margin49/49, BTC29 Δ{s['sources']['BTC']['kit_delta']:+d}; ΔWA={v['WA_delta']:+.2f}mm², CI95% ΔWA={s['WA_delta_sum_CI95']}.\n"
+        block+='Ca cũ mất81 giữ82 bộ; ca mới lt_xoay_cheo_039: control nội bộ6, final6, control riêng13; nội bộ thiếu khối k4 và không grow, control riêng có k4 rồi grow9→13. Không phải mất checkpoint; chưa đủ log để kết luận nguyên nhân thiếu k4.\n'
+        block+='Sửa giữ nghiệm đạt kiểm chức năng, chưa đạt cổng hiệu năng;5C tăng0 so với control nội bộ. Đã chạy VAL đúng1 lần trên6 acc, dừng và giữ OFF; không đo thêm, mở locked hoặc đổi mặc định.\n'
     # Compact only redundant historical prose; all old measured results remain.
     if len((text+block).splitlines())>=60:
         lines=[line for line in text.splitlines() if line.strip()]
