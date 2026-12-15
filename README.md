@@ -6,19 +6,20 @@ Repo private của team. Đọc file này là đủ để biết kết quả hi�
 
 ## Kết quả chính
 
-Bản mặc định: [`solver/solve.py`](solver/solve.py), chốt ngày 13/12/2026.
+Bản mặc định: [`solver/solve.py`](solver/solve.py) (`parity_i1`, chốt ngày 15/12/2026; bản cũ giữ tại [`solver/solve_legacy.py`](solver/solve_legacy.py)).
 
-Đo trên đủ **1000 input BTC**, GitHub Actions Ubuntu, 3 CPU mỗi lượt, giới hạn 120 s, chấm bằng checker nội bộ.
+Đo trên đủ **1000 input BTC** (790 ca không khóa + 210 ca khóa chạy đúng một lần), GitHub Actions Ubuntu, 3 CPU mỗi lượt, giới hạn 120 s, chấm bằng checker nội bộ.
 
 | Chỉ số | Giá trị |
 |---|---:|
 | Output hợp lệ | **1000 / 1000**, không ca nào quá giờ |
-| Tổng số bộ | **18.606** |
-| **Độ phủ vải trung bình** (tiêu chí chính của team) | **80,32%** |
-| Trung vị / thấp nhất / cao nhất | 80,6% / 69,6% / 90,0% |
-| Số ca phủ ≥ 80% | 582 / 1000 |
-| Thời gian trung bình / lớn nhất | 90,5 s / 92,4 s |
-| Khe nhỏ nhất giữa hai mảnh | 1,0196 mm (yêu cầu ≥ 1 mm) |
+| Tổng số bộ | **18.812** |
+| **Độ phủ vải trung bình** (tiêu chí chính của team) | **81,17%** |
+| Trung vị / thấp nhất / cao nhất | 81,4% / 68,0% / 88,9% |
+| Số ca phủ ≥ 80% | 679 / 1000 |
+| Thời gian p50 / p99 / max | **99,0 s / 103,1 s / 103,9 s** |
+| Khe nhỏ nhất giữa hai mảnh | 1,0044 mm (yêu cầu ≥ 1 mm) |
+| So với bản cũ | **+197 bộ**, CI 95% **[+166; +228]**, gồm 210 ca khóa **+40** |
 
 Độ phủ của một ca = số bộ × diện tích một bộ ÷ diện tích tấm. Vải thừa (WA) = diện tích tấm − số bộ × diện tích một bộ, nên phủ cao hơn cũng là WA thấp hơn.
 
@@ -70,6 +71,10 @@ python checker/checker.py --input in.json --output out.json
 ```
 
 ## Thuật toán
+
+Bản mặc định mới (`parity_i1`, trong `solver/parity_i1/`): dựng khối Sparrow lần lượt (áp tham số STEP3 và nới đệm biên); ghép khối theo profile cạnh có xoay 180°; nén dải `n+1` chỉ dùng pha nén với đệm mép (`pad_warm`, khe `1,005 mm` + micro-jitter); lịch thời gian 103/107 s (hạn cứng nén 103 s, hoàn thiện 107 s, ghi output atomic sớm).
+
+Bản cũ (`solver/solve_legacy.py`, giữ làm dự phòng):
 
 1. Xếp nhanh theo hộp bao để có ngay một nghiệm hợp lệ.
 2. Chuyển bài toán "tối đa bao nhiêu bộ" thành nhiều lần hỏi "có xếp vừa N bộ không", giải bằng engine [PackingSolver](https://github.com/fontanf/packingsolver) (mã nguồn mở, của Florian Fontan).
