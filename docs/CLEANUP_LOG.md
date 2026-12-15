@@ -16,6 +16,8 @@ Recover a removed path without rewriting history: `git restore --source=7f06be0c
 
 Base HEAD tracked files: 28,729; logical blob bytes: 7,395,249,690. This measures HEAD content, not historical .git storage.
 
+Current cleanup HEAD: 2,111 files / 68,141,165 logical blob bytes. Verification: [CLEANUP_VERIFICATION.md](CLEANUP_VERIFICATION.md); strict kit-count gate not met, PR remains draft.
+
 ## Removed paths
 
 26,637 original paths below are outside the retained closure. Renames are listed separately in cleanup_map.json.
