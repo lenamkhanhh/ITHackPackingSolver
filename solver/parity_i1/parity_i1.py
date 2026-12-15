@@ -36,8 +36,10 @@ import traceback
 from typing import Any, Callable
 
 import numpy as np
+from shapely import affinity
 from shapely.geometry import Point, Polygon
 from shapely.geometry.polygon import orient as orient_polygon
+from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
@@ -63,6 +65,13 @@ FINAL_HARD_END_S = 107.0
 PROXY_DEFAULT_DELTA = 0.25
 PROXY_MIN_REMAINING_S = 25.0
 PROXY_RESERVE_S = 20.0
+SMALLKIT_TOTAL_PIECES_THRESHOLD = 1800  # U * npk >= 1800 with U >= 50 (BTC790 max is 1428, U <= 44)
+SMALLKIT_MIN_U_FOR_TOTAL = 50
+SMALLKIT_TINY_KIT_MIN_U = 64  # or U >= 64 with U * npk >= 400 and default 4 * npk < 32
+SMALLKIT_TINY_KIT_MIN_PIECES = 400
+SMALLKIT_TARGET_PIECES: tuple[int, ...] = (32, 64, 96, 160)
+SMALLKIT_PAIR_SEP = max(SEP + 0.005, 1.026)
+SMALLKIT_PAIR_BUDGET_S = 4.0
 
 # Exact STEP3 selected parameter set (e2e26/tune_configs/selected.json, sha256 d392e806...)
 STEP3_TUNE_PARAMS: dict[str, int | float] = {
@@ -707,6 +716,283 @@ def _make_one_block_i1(
     return blk
 
 
+# ---------------------------------------------------------------------------
+# Small-kit mode: ks scaling (~32/64/96/160 pieces) & 1-type 0+180 pair unit
+# ---------------------------------------------------------------------------
+
+def is_smallkit_instance(ub: int, npk: int) -> bool:
+    """Return True iff the instance qualifies for small-kit mode.
+
+    Threshold (explicit, zero overlap with BTC790 where U <= 44 and U * npk <= 1428):
+      - U * npk >= 1800 and U >= 50, OR
+      - U >= 64, U * npk >= 400, and 4 * npk < 32 (default k <= 4 yields < 32 pieces/block).
+    """
+    ub_i = int(ub)
+    npk_i = int(npk)
+    if ub_i <= 0 or npk_i <= 0:
+        return False
+    total_pieces = ub_i * npk_i
+    if total_pieces >= SMALLKIT_TOTAL_PIECES_THRESHOLD and ub_i >= SMALLKIT_MIN_U_FOR_TOTAL:
+        return True
+    if ub_i >= SMALLKIT_TINY_KIT_MIN_U and total_pieces >= SMALLKIT_TINY_KIT_MIN_PIECES and 4 * npk_i < 32:
+        return True
+    return False
+
+
+def select_block_ks(ub: int, npk: int, max_pieces: int) -> tuple[list[int], bool]:
+    """Select C1 block kit counts ks; preserve legacy path verbatim outside small-kit mode."""
+    ub_i = int(ub)
+    npk_i = max(1, int(npk))
+    if not is_smallkit_instance(ub_i, npk_i):
+        ks = [k for k in range(1, 5) if k * npk_i <= max_pieces and k <= ub_i] or [1]
+        return ks, False
+
+    picked: list[int] = []
+    for target in SMALLKIT_TARGET_PIECES:
+        k = max(1, int(round(target / npk_i)))
+        if k > ub_i:
+            k = ub_i
+        if k >= 1 and k not in picked:
+            picked.append(k)
+    return (sorted(picked) if picked else [1]), True
+
+
+def _pair_min_x_clearance(fixed: Any, moving: Any, dy: float, sep: float) -> float:
+    """Smallest x-shift placing moving + (dx, dy) right of fixed with distance >= sep."""
+    fx0, fy0, fx1, fy1 = fixed.bounds
+    mx0, my0, mx1, my1 = moving.bounds
+    if my0 + dy >= fy1 + sep or my1 + dy <= fy0 - sep:
+        return 0.0
+    hi = fx1 - mx0 + sep + 0.5
+    mw = max(1.0, mx1 - mx0)
+    step = max(1.0, 0.12 * mw)
+    x = hi
+    lo_lim = fx0 - mx1 - sep
+    lo = lo_lim
+    hit = False
+    while x > lo_lim:
+        nx = x - step
+        if fixed.distance(affinity.translate(moving, xoff=nx, yoff=dy)) < sep:
+            lo = nx
+            hi = x
+            hit = True
+            break
+        x = nx
+    if not hit:
+        return 0.0
+    for _ in range(16):
+        mid = 0.5 * (lo + hi)
+        if fixed.distance(affinity.translate(moving, xoff=mid, yoff=dy)) >= sep:
+            hi = mid
+        else:
+            lo = mid
+    return float(hi)
+
+
+def _pair_min_y_period(u_geom: Any, u_h: float, sep: float) -> float:
+    """Smallest positive vertical period step_y so copies at r*step_y clear each other by >= sep."""
+    hi = u_h + sep + 0.5
+    step = max(1.0, 0.12 * max(1.0, u_h))
+    y = hi
+    lo = 0.0
+    while y > 0.0:
+        ny = max(0.0, y - step)
+        if ny <= 0.0 or u_geom.distance(affinity.translate(u_geom, xoff=0.0, yoff=ny)) < sep:
+            lo = ny
+            hi = y
+            break
+        y = ny
+    for _ in range(16):
+        mid = 0.5 * (lo + hi)
+        if mid > 0.0 and u_geom.distance(affinity.translate(u_geom, xoff=0.0, yoff=mid)) >= sep:
+            hi = mid
+        else:
+            lo = mid
+    step_y = float(hi)
+    # Guard against non-adjacent row collisions for deeply concave shapes
+    max_r = max(1, int(math.ceil((u_h + sep) / max(step_y, 1e-3))))
+    for r in range(2, min(max_r + 1, 12)):
+        if u_geom.distance(affinity.translate(u_geom, xoff=0.0, yoff=r * step_y)) < sep:
+            lo2, hi2 = step_y, u_h + sep + 0.5
+            for _ in range(14):
+                mid = 0.5 * (lo2 + hi2)
+                if u_geom.distance(affinity.translate(u_geom, xoff=0.0, yoff=r * mid)) >= sep:
+                    hi2 = mid
+                else:
+                    lo2 = mid
+            step_y = float(hi2)
+    return step_y
+
+
+def build_single_type_pair_blocks(
+    data: dict[str, Any],
+    ub: int,
+    deadline: float | None = None,
+) -> tuple[dict[int, dict[str, Any]], list[dict[str, Any]]]:
+    """For 1-piece-type small kits, build validated column block(s) from a tight (piece + 180-deg piece) unit."""
+    pieces = data.get("pieces") or []
+    if len(pieces) != 1 or int(ub) < 2:
+        return {}, []
+
+    p = pieces[0]
+    q = max(1, int(p["quantity"]))
+    L = float(data["L"])
+    W = float(data["W"])
+    sep = float(SMALLKIT_PAIR_SEP)
+    is_circle = "radius" in p
+    step_r = q // math.gcd(2, q)
+
+    if is_circle:
+        r = float(p["radius"])
+        if 2.0 * r > min(L, W):
+            return {}, []
+        angles = [0.0]
+        fracs = (0.0, 0.5, 0.52)
+        verts = None
+    else:
+        verts = np.asarray(p["vertices"], dtype=float)
+        n_v = len(verts)
+        edge_items: list[tuple[float, float]] = []
+        for i in range(n_v):
+            vx, vy = verts[(i + 1) % n_v] - verts[i]
+            elen = float(math.hypot(vx, vy))
+            if elen > 1e-9:
+                ang = math.degrees(math.atan2(vy, vx)) % 180.0
+                edge_items.append((elen, ang))
+        edge_items.sort(reverse=True)
+        edge_angles = set()
+        for _, ang in edge_items[:16]:
+            edge_angles.add(round(ang, 3))
+            edge_angles.add(round((ang + 90.0) % 180.0, 3))
+        grid_step = 10 if n_v <= 48 else 15
+        angles = sorted(set(float(a) for a in range(0, 180, grid_step)) | edge_angles)
+        fracs = (-0.5, -0.25, 0.0, 0.25, 0.5)
+
+    def _eval_candidate(ang: float, frac: float) -> tuple[Any, ...] | None:
+        if is_circle:
+            rad = float(p["radius"])
+            A = Point(rad, rad).buffer(rad, quad_segs=24)
+            B = A
+            ang0, ang1 = 0.0, 0.0
+            lo0 = np.array([-rad, -rad], dtype=float)
+            lo1 = lo0
+        else:
+            assert verts is not None
+            ang0 = float(ang % 360.0)
+            ang1 = float((ang + 180.0) % 360.0)
+            v0 = core.transform(verts, ang0, (0.0, 0.0))
+            lo0 = v0.min(axis=0)
+            A = Polygon(v0 - lo0)
+            v1 = core.transform(verts, ang1, (0.0, 0.0))
+            lo1 = v1.min(axis=0)
+            B = Polygon(v1 - lo1)
+
+        ah = float(A.bounds[3] - A.bounds[1])
+        dy = float(frac * ah)
+        dx = _pair_min_x_clearance(A, B, dy, sep)
+        B_pos = affinity.translate(B, xoff=dx, yoff=dy)
+        ux0 = min(A.bounds[0], B_pos.bounds[0])
+        uy0 = min(A.bounds[1], B_pos.bounds[1])
+        A2 = affinity.translate(A, xoff=-ux0, yoff=-uy0)
+        B2 = affinity.translate(B_pos, xoff=-ux0, yoff=-uy0)
+        u_w = float(max(A2.bounds[2], B2.bounds[2]))
+        u_h = float(max(A2.bounds[3], B2.bounds[3]))
+        if not (math.isfinite(u_w) and math.isfinite(u_h)) or u_h > W + 1e-9 or u_w > L + 1e-9:
+            return None
+
+        u_geom = unary_union([A2, B2])
+        step_y = _pair_min_y_period(u_geom, u_h, sep)
+        if not math.isfinite(step_y) or step_y <= 1e-6:
+            return None
+        rows_raw = 1 + int(math.floor((W - u_h) / step_y))
+        rows_valid = (rows_raw // step_r) * step_r
+        if rows_valid < 1:
+            return None
+
+        col_sample = unary_union([affinity.translate(u_geom, yoff=r_i * step_y) for r_i in range(min(3, rows_valid))])
+        step_x = _pair_min_x_clearance(col_sample, col_sample, 0.0, sep)
+        if not math.isfinite(step_x) or step_x <= 1e-6:
+            return None
+        cols = 1 + int(math.floor((L - u_w) / step_x))
+        if cols < 1:
+            return None
+
+        est_kits = (2 * rows_valid * cols) // q
+        tA = [float(-lo0[0] - ux0), float(-lo0[1] - uy0)]
+        tB = [float(-lo1[0] + dx - ux0), float(-lo1[1] + dy - uy0)]
+        return (est_kits, ang0, ang1, frac, u_w, u_h, step_x, step_y, rows_valid, cols, tA, tB)
+
+    best: tuple[Any, ...] | None = None
+    for ang in angles:
+        if deadline is not None and time.perf_counter() >= deadline:
+            break
+        for frac in fracs:
+            if deadline is not None and time.perf_counter() >= deadline:
+                break
+            cand = _eval_candidate(ang, frac)
+            if cand is not None and (best is None or cand[0] > best[0]):
+                best = cand
+
+    if best is None:
+        return {}, []
+
+    # Local angle/offset refinement around winning polygon candidate
+    if not is_circle and (deadline is None or time.perf_counter() < deadline):
+        a0, f0 = float(best[1]), float(best[3])
+        for da in (-6.0, -4.0, -2.0, -1.0, 1.0, 2.0, 4.0, 6.0):
+            if deadline is not None and time.perf_counter() >= deadline:
+                break
+            for df in (-0.15, -0.075, 0.0, 0.075, 0.15):
+                if deadline is not None and time.perf_counter() >= deadline:
+                    break
+                cand = _eval_candidate((a0 + da) % 180.0, f0 + df)
+                if cand is not None and cand[0] > best[0]:
+                    best = cand
+
+    _, ang0, ang1, _, u_w, _, step_x, step_y, rows_valid, cols, tA, tB = best
+    k_col = (2 * rows_valid) // q
+    if k_col < 1 or k_col > int(ub):
+        return {}, []
+
+    pieces_per_col = 2 * rows_valid
+    max_nc = min(cols, 4, max(1, 260 // max(1, pieces_per_col)), max(1, int(ub) // k_col))
+    col_counts = [1] if max_nc <= 1 else [1, max_nc]
+
+    out_blocks: dict[int, dict[str, Any]] = {}
+    events: list[dict[str, Any]] = []
+    for nc in col_counts:
+        k_blk = k_col * nc
+        est_w = u_w + (nc - 1) * step_x
+        if k_blk > int(ub) or est_w > L + 1e-6:
+            continue
+        placed = []
+        for c_i in range(nc):
+            ox = c_i * step_x
+            for r_i in range(rows_valid):
+                oy = r_i * step_y
+                placed.append(
+                    {"item_id": 0, "transformation": {"rotation": ang0, "translation": [tA[0] + ox, tA[1] + oy]}}
+                )
+                placed.append(
+                    {"item_id": 0, "transformation": {"rotation": ang1, "translation": [tB[0] + ox, tB[1] + oy]}}
+                )
+        res = {
+            "name": "kit",
+            "min_item_separation": sep,
+            "strip_height": W,
+            "solution": {"strip_width": float(est_w), "layout": {"placed_items": placed}},
+        }
+        blk, reason = _validate_and_wrap_block_reason(data, k_blk, res)
+        if blk is not None:
+            blk["raw_solution"] = None
+            out_blocks[k_blk] = blk
+            events.append({"tag": "smallkit_pair180", "k": k_blk, "ok": True, "length": round(blk["length"], 2)})
+        else:
+            events.append({"tag": "smallkit_pair180", "k": k_blk, "ok": False, "reason": reason or "invalid"})
+
+    return out_blocks, events
+
+
 def build_blocks_c1_i1(
     data: dict[str, Any],
     ks: list[int],
@@ -1162,9 +1448,10 @@ def _solve_core(
 
     npk = sum(int(p["quantity"]) for p in data["pieces"])
     ub = math.floor(float(data["L"]) * float(data["W"]) / core.kit_area(data))
-    ks = [k for k in range(1, 5) if k * npk <= max_pieces and k <= ub] or [1]
+    ks, smallkit_used = select_block_ks(ub, npk, max_pieces)
     log["ks"] = ks
     log["ub"] = int(ub)
+    log["smallkit_used"] = bool(smallkit_used)
 
     blocks_by_k: dict[int, dict[str, Any]] = {}
     blocks: list[dict[str, Any]] = []
@@ -1241,6 +1528,18 @@ def _solve_core(
                 )
                 c1_events.extend(ev1)
             timings["c1_r1_s"] = round(time.perf_counter() - t_c1_0, 3)
+
+            if smallkit_used and len(data["pieces"]) == 1 and work_deadline - time.perf_counter() >= 3.0:
+                try:
+                    pair_deadline = min(work_deadline - 2.0, time.perf_counter() + SMALLKIT_PAIR_BUDGET_S)
+                    pair_blocks, pair_events = build_single_type_pair_blocks(data, ub, deadline=pair_deadline)
+                    c1_events.extend(pair_events)
+                    for pk, pblk in pair_blocks.items():
+                        prev = blocks_by_k.get(pk)
+                        if prev is None or pblk["length"] < prev["length"]:
+                            blocks_by_k[pk] = pblk
+                except Exception as exc:  # noqa: BLE001
+                    c1_events.append({"tag": "smallkit_pair180", "ok": False, "reason": f"exception:{type(exc).__name__}"})
 
             # Part A2 & A3: rescue ONLY when C1 r1 produced no blocks at all
             if not blocks_by_k:
@@ -1489,6 +1788,7 @@ def _solve_core(
         best_v,
         source=src,
         c1_mode=c1_mode,
+        smallkit_used=bool(smallkit_used),
         flags=flags,
         workers=workers,
         sparrow_ok=log.get("sparrow_ok", True),
@@ -1548,6 +1848,7 @@ def solve(
             v_empty,
             source="unplaceable_fast_exit",
             c1_mode=c1_mode,
+            smallkit_used=False,
             flags={"i1a": bool(use_i1a), "i1b": bool(use_i1b), "i1c": bool(use_i1c), "i1d": bool(use_i1d)},
             workers=resolve_workers(threads),
             sparrow_ok=True,

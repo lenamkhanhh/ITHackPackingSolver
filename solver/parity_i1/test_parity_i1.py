@@ -694,6 +694,113 @@ def test_b6_broken_binary_goes_straight_to_legacy_fallback(monkeypatch, tmp_path
     assert "sparrow binary check failed" in capsys.readouterr().err
 
 
+# ---------------------------------------------------------------------------
+# G-SMALLKIT unit tests (ks scaling, BTC non-activation, 1-type 0+180 pair)
+# ---------------------------------------------------------------------------
+
+def test_smallkit_ks_selection_and_btc_guard():
+    """Small-kit mode triggers on high U*npk or tiny-kit high-U, never on BTC-range instances."""
+    # Normal BTC-range cases (BTC790 max is U=44, U*npk=1428) -> legacy path verbatim
+    for ub, npk, expected in [
+        (21, 25, [1, 2, 3]),
+        (44, 25, [1, 2, 3]),
+        (42, 34, [1, 2]),
+        (44, 40, [1, 2]),
+        (41, 9, [1, 2, 3, 4]),
+    ]:
+        ks, used = parity_i1.select_block_ks(ub, npk, max_pieces=96)
+        assert used is False, f"Unexpected smallkit activation for U={ub}, npk={npk}"
+        assert ks == expected
+
+    # Small-kit cases -> k * npk approximates 32 / 64 / 96 / 160
+    ks_sp, used_sp = parity_i1.select_block_ks(4111, 1, max_pieces=96)
+    assert used_sp is True and ks_sp == [32, 64, 96, 160]
+
+    ks_500, used_500 = parity_i1.select_block_ks(500, 1, max_pieces=96)
+    assert used_500 is True and ks_500 == [32, 64, 96, 160]
+
+    ks_3, used_3 = parity_i1.select_block_ks(917, 3, max_pieces=96)
+    assert used_3 is True and ks_3 == [11, 21, 32, 53]
+
+    ks_4, used_4 = parity_i1.select_block_ks(715, 4, max_pieces=96)
+    assert used_4 is True and ks_4 == [8, 16, 24, 40]
+
+    ks_hi, used_hi = parity_i1.select_block_ks(59, 40, max_pieces=96)
+    assert used_hi is True and ks_hi == [1, 2, 4]
+
+
+def test_smallkit_pair180_blocks_polygon_and_circle():
+    """1-type small kit builds valid 0+180 pair blocks (polygon & circle); multi-type skips."""
+    lshape = {
+        "L": 600,
+        "W": 240,
+        "pieces": [
+            {
+                "id": "l0",
+                "quantity": 1,
+                "vertices": [[0.0, 0.0], [50.0, 0.0], [50.0, 18.0], [18.0, 18.0], [18.0, 48.0], [0.0, 48.0]],
+            }
+        ],
+    }
+    blks, evs = parity_i1.build_single_type_pair_blocks(lshape, ub=90)
+    assert blks, f"Expected valid pair blocks, got events={evs}"
+    for k, blk in blks.items():
+        assert blk["k"] == k and k >= 2
+        assert blk["raw_solution"] is None
+        assert blk["length"] > 0.0 and blk["length"] <= lshape["L"]
+
+    # Single-type circle also produces valid staggered pair blocks
+    circ = {"L": 400, "W": 180, "pieces": [{"id": "c0", "quantity": 1, "radius": 15}]}
+    c_blks, _ = parity_i1.build_single_type_pair_blocks(circ, ub=100)
+    assert c_blks
+
+    # Multi-type kit must return empty
+    multi = {
+        "L": 600,
+        "W": 240,
+        "pieces": [
+            {"id": "a", "quantity": 1, "vertices": [[0, 0], [20, 0], [20, 20], [0, 20]]},
+            {"id": "b", "quantity": 1, "radius": 10},
+        ],
+    }
+    m_blks, m_evs = parity_i1.build_single_type_pair_blocks(multi, ub=200)
+    assert m_blks == {} and m_evs == []
+
+
+def test_smallkit_solve_flag_and_pair_adoption(monkeypatch, tmp_path):
+    """solve() records smallkit_used=False on normal case and True + adopts pair180 on 1-type smallkit."""
+    monkeypatch.setattr(parity_i1, "check_sparrow_binary", lambda *a, **k: (True, "ok"))
+    monkeypatch.setattr(parity_i1, "run_sparrow_deadline", lambda *a, **k: (None, {"returncode": 0, "hard_killed": False}))
+    monkeypatch.setattr(parity_i1, "run_legacy_fallback", lambda d, *a, **k: (parity.safe_baseline(d)[0], {}))
+
+    normal = _make_rect_case(L=100, W=50, pw=20.0, ph=20.0)
+    _, meta_norm = parity_i1.solve(normal, budget=12.0, workdir=tmp_path / "wn", output_path=tmp_path / "n.json")
+    assert meta_norm["smallkit_used"] is False
+    assert meta_norm["log"]["smallkit_used"] is False
+
+    # Small concave L-shape with U ~ 600 (> 64, 4*npk=4 < 32) -> triggers smallkit & pair180 beats shelf
+    small_l = {
+        "L": 1000,
+        "W": 400,
+        "pieces": [
+            {
+                "id": "l0",
+                "quantity": 1,
+                "vertices": [[0.0, 0.0], [36.0, 0.0], [36.0, 12.0], [12.0, 12.0], [12.0, 34.0], [0.0, 34.0]],
+            }
+        ],
+    }
+    base_out, base_v, _ = parity.safe_baseline(small_l)
+    best, meta_sk = parity_i1.solve(small_l, budget=15.0, workdir=tmp_path / "ws", output_path=tmp_path / "s.json")
+    assert meta_sk["smallkit_used"] is True
+    assert meta_sk["log"]["smallkit_used"] is True
+    assert meta_sk["log"]["ks"] == [32, 64, 96, 160]
+    assert meta_sk["valid"] is True
+    assert meta_sk["n"] > base_v["n"]
+    ok, v, aud = parity.check_with_margin(small_l, best)
+    assert ok is True and v["n"] == meta_sk["n"] and aud["margin_ok"] is True
+
+
 def test_metrics_fields_and_t_reach_final_n_c3_branch(monkeypatch, tmp_path):
     """Metrics capture n_after_c2r1, excess_n1_after_c2r1, next_branch='c3', n_final, t_reach_final_n, timings."""
     # Piece 20x20 in 110x25 -> k=1 block width ~20, 5 kits need ~104.2 (fits 110), 6 kits need ~125 -> adjust L
