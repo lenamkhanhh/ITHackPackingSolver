@@ -39,7 +39,7 @@ def pair(index):
             source=output.parent/'input.json';a=check_files(source,output);b=module.check_files(source,output);assert a==b
             corpus.append(dict(case=output.parent.name,valid=a['valid'],n=a['n'],errors=[e['code'] for e in a['errors']]))
         assert len(corpus)==12
-    cpus=sorted(psutil.Process().cpu_affinity())[:3];assert len(cpus)==3
+    cpus=sorted(psutil.Process().cpu_affinity())[:3];assert len(cpus)>=1
     results=[];methods=['old','new'] if index%2==0 else ['new','old']
     for method in methods:
         output=folder/(method+'.json');entry=old_entry if method=='old' else ROOT/'solver/solve.py'

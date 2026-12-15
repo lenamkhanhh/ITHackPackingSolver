@@ -4,7 +4,7 @@ The four workflows retain their historical reference/angle/tuning/team modes.
 They are not automatically promoted to the production default. Use the explicit
 `dry_run=true` input to validate exactly one unlocked shard input and its CLI,
 without launching any solve. The cleanup verification input of holdout_bench
-runs only five fixed DEV BTC old-main/new pairs at seed42,3CPU,120s each.
+runs only five fixed DEV BTC old-main/new pairs at seed42, matching available CPU affinity,120s each (solver threads3 unchanged).
 
 `cleanup_plan.json` pins that small suite and old runtime Git blobs. The old
 closure is retrieved through the same private repository contents API; no

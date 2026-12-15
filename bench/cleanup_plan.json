@@ -34,7 +34,7 @@
   ],
   "seed": 42,
   "budget": 120,
-  "cpus": 3,
+  "cpus": "same available affinity, at most3; original solver --threads3 unchanged",
   "margin_required": 1.0001,
   "source_closure": {
     "_research/IT_Hackathon_2026_FINAL_20261213/solve.py": {
