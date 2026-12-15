@@ -24,12 +24,13 @@ Trong `solver/parity_i1/parity_i1.py` (chỉ sửa phần chọn `ks`/khối + g
   - Hợp lệ: **50/50** (`min_gap_lb_mm >= 1.0044 mm`), `0` crash, wall max `103.40 s` (ĐẠT).
   - Δ ghép cặp: **`−2` bộ** (`old = 981`, `new = 979`, W/T/L = `0/48/2`, 95% bootstrap CI `[−5.0, +0.0]`).
   - **Phân tích nguyên nhân 2 ca lệch −1 (`set_000390`: `15 -> 14`, `set_000412`: `21 -> 20`)**: trên cả 2 ca này `smallkit_used = False`, `ks` giống hệt (`[1, 2, 3]` và `[1, 2, 3, 4]`), `baseline_s` và `c1_r1_s` gần như y hệt (`0.165 s` vs `0.165 s`, `57.404 s` vs `57.422 s`), đường thực thi khi `smallkit_used = False` **giống hệt `main fd8f502`** (chỉ khác đúng 2 dòng gán cờ `smallkit_used=False`). Đây là nhiễu A/A tự nhiên của Sparrow `--workers 3` giới hạn theo đồng hồ thực trên 2 ca sát biên `14/15` và `20/21` (khớp với phân bố lịch sử trong `results/i1_btc/BTC790_FIX_ROWS.jsonl`).
-  - **Hành động theo luật spec**: vì cổng cứng `Δ ≥ −1` trên lượt đo `BTC50` này ghi nhận `−2`, **chưa mở PR vào `main`** và báo cáo đầy đủ số liệu để quyết định (chấp nhận nhiễu A/A trên đường không đổi hoặc chạy bổ sung đối chứng).
+- **Trạng thái cuối (hậu-merge `origin/main fbaff1d`)**: Gate chấp nhận `G-SMALLKIT` (chênh `−2` ở `BTC50` là nhiễu A/A trên đường bất biến `smallkit_used = 0/50`), đã merge `origin/main` (PR #4 binary portable + PR #5 metrics/early-exit) vào `g/smallkit` và **ĐẠT TOÀN BỘ** lượt kiểm chứng hậu-merge (xem mục 4 bên dưới): `pytest` **107/107**, `smallkit4` `serialization_precision = 3,428` (`≥ 2900`), `btc10` **Δ = +0** (`10/10` hợp lệ, `smallkit_used = 0/10`). Đủ điều kiện mở PR vào `main` (không merge).
 
 ## Link các lượt chạy GitHub Actions
 
-- **Lượt 1 (`smallkit4` ghép cặp)**: [49614652448](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49614652448) (`smallkit4_s0`, `smallkit4_s1`)
-- **Lượt 2 (`pytest` Linux + `thanh20` + `btc50` ghép cặp, 16/16 job xanh)**: [49616442249](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49616442249)
+- **Lượt 1 (`smallkit4` ghép cặp vs `fd8f502`)**: [49614652448](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49614652448) (`smallkit4_s0`, `smallkit4_s1`)
+- **Lượt 2 (`pytest` Linux + `thanh20` + `btc50` ghép cặp vs `fd8f502`, 16/16 job xanh)**: [49616442249](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49616442249)
+- **Lượt 3 (hậu-merge `origin/main fbaff1d`: `pytest` 107/107 + `smallkit4` + `btc10` với binary portable mới, 6/6 job xanh)**: [49628707735](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49628707735)
 
 ## 1. Bộ `smallkit4`: `serialization_precision` + 3 ca tự tạo (`U ≥ 500`, ghép cặp, 3 CPU, 120 s)
 
@@ -83,11 +84,24 @@ Chọn top 20 theo `(-manifest.U, -(manifest.U * manifest.total_qty), set, file)
   - `set_000390` (`U=17, npk=28`): `old = 15` (`c2_profile_plus1`, `c1_extended=True`, `98.05 s`) vs `new = 14` (`c2_blocks`, `c3_ran=True`, `101.16 s`).
   - `set_000412` (`U=25, npk=17`): `old = 21` (`c3_i1d`, `101.18 s`) vs `new = 20` (`c2_blocks`, `c3_ran=True`, `100.88 s`).
 
+## 4. Kiểm chứng hậu-merge `origin/main` (`fbaff1d`: PR #4 portable binaries + PR #5 metrics/early-exit)
+
+Run [49628707735](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49628707735) trên `lenamkhanhh/geo-sweeps` (nhánh `g-smallkit-eval`, commit `8115526`), dùng đúng binary portable của `main fbaff1d` (`sparrow_i1` `sha256: f7cfebb1...`, `rebuilt_irregular` `sha256: f92b744b...`), ghép cặp giữa `main fbaff1d` và `g/smallkit` sau merge (`981c919`), `3 CPU`, `120 s`, `seed = 42`:
+
+- **Linux `pytest -v solver/ checker/`**: **107/107 PASSED** (`15.66 s`), `sparrow_i1 --help` OK, `validate_inputs.py` **3/3 hợp lệ**.
+- **`smallkit4` hậu-merge** (`results/smallkit/POSTMERGE_SMALLKIT4_ROWS.jsonl`):
+  - `serialization_precision`: `2,343 -> 3,428` (**+1,085**, **≥ 2,900 ĐẠT**), `smallkit_01_single_lshape`: `756 -> 1,056` (**+300**), `smallkit_02_two_poly_kit`: `694 -> 738` (**+44**), `smallkit_03_mixed_circle_poly`: `463 -> 568` (**+105**).
+  - Tổng: `4,256 -> 5,790` (**+1,534**, `4/0/0`), `8/8` hợp lệ, `smallkit_used = 4/4`, wall max `105.46 s`.
+- **`btc10` hậu-merge** (10 ca BTC790 không khóa đầu tiên `set_000000`..`set_000013`, `results/smallkit/POSTMERGE_BTC10_ROWS.jsonl`):
+  - `old = 208`, `new = 208`, **Δ = +0** (W/T/L = `1/8/1`, **≥ −2 ĐẠT**), **10/10 hợp lệ** (`100%`), `smallkit_used = 0/10`, wall max `103.01 s`.
+
 ## Tệp kết quả trong `results/smallkit/`
 
 - `results/smallkit/SUMMARY.md`: báo cáo này.
-- `results/smallkit/SMALLKIT4_ROWS.jsonl`: 8 dòng ghép cặp `smallkit4`.
-- `results/smallkit/THANH20_ROWS.jsonl`: 40 dòng ghép cặp `thanh20`.
-- `results/smallkit/BTC50_ROWS.jsonl`: 100 dòng ghép cặp `btc50`.
+- `results/smallkit/SMALLKIT4_ROWS.jsonl`: 8 dòng ghép cặp `smallkit4` (vs `fd8f502`).
+- `results/smallkit/THANH20_ROWS.jsonl`: 40 dòng ghép cặp `thanh20` (vs `fd8f502`).
+- `results/smallkit/BTC50_ROWS.jsonl`: 100 dòng ghép cặp `btc50` (vs `fd8f502`).
+- `results/smallkit/POSTMERGE_SMALLKIT4_ROWS.jsonl`: 8 dòng ghép cặp `smallkit4` hậu-merge (vs `main fbaff1d`).
+- `results/smallkit/POSTMERGE_BTC10_ROWS.jsonl`: 20 dòng ghép cặp `btc10` hậu-merge (vs `main fbaff1d`).
 - `results/smallkit/gen_smallkit_cases.py` và `results/smallkit/cases/*.json`: generator và 3 ca kit nhỏ `U >= 500`.
 - `results/smallkit/manifests/*.json` và `results/smallkit/run_smallkit_bench.py`: manifest và harness đo ghép cặp.
