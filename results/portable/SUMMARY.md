@@ -2,7 +2,7 @@
 
 - **Nhánh / commit đo**: `g/portable` tại commit `7eac58e` (đối chiếu với `main` tại `fd8f502`).
 - **Nguồn binary portable**: dùng lại artifact đã kiểm hash từ build run [`49605705908`](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49605705908) (`codex/parallel-1` `build.sh` / `build.yml`), xuất và xác minh SHA-256 qua run [`49612392340`](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49612392340). Chi tiết nguồn & lệnh build xem [`solver/parity_i1/bin/BUILD.md`](../../solver/parity_i1/bin/BUILD.md).
-- **Unit test trên Linux (`pytest -v solver/ checker/`)**: **102/102 PASSED** trong `13.52 s`, `sha256sum -c SHA256SUMS` OK, `sparrow_i1 --help` OK ([run `49615466393`](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49615466393), log tại [`pytest.log`](pytest.log)).
+- **Unit test trên Linux (`pytest -v solver/ checker/`)**: **102/102 PASSED** trong `13.52 s`, `sha256sum -c SHA256SUMS` OK, `sparrow_i1 --help` OK ([run `49615466393`](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49615466393), log tại [`pytest.txt`](pytest.txt)).
 - **Trạng thái các cổng**:
   - **4 container (`ubuntu:20.04`, `ubuntu:22.04`, `ubuntu:24.04`, `debian:12`)**: **ĐẠT** — `16/16` lượt hợp lệ (`valid=true`, `margin_ok=true` ≥ `1.0001 mm`, `rc=0`), `sparrow_ok=true` `16/16`, `0` lỗi `ldd` trên cả 3 binary, `0/12` ca BTC rơi về shelf (`source` toàn bộ là `c2_blocks` hoặc `c3_i1d`), `unplaceable` thoát nhanh `n=0` trong `0.11–0.16 s`.
   - **So cặp 30 ca BTC790 không khóa đầu tiên (Ubuntu 24.04, 3 CPU, seed 42, budget 120 s)**: **ĐẠT** — tổng `portable = 565` vs `main = 567`, **Δ = `-2`** (ngưỡng ≥ `−2`, W/T/L = `2/24/4`), `30/30` hợp lệ, `sparrow_ok=true` `30/30`, wall max **`103.43 s`** (ngưỡng ≤ `110 s`).
