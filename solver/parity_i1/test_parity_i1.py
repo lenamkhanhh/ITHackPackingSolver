@@ -970,3 +970,112 @@ def test_early_exit_skips_r2_and_cli_outputs_metrics(monkeypatch, tmp_path, caps
         parity_i1.solve(data, budget=30.0, workdir=tmp_path / "wbad", early_exit_excess=-0.01)
 
 
+# ---------------------------------------------------------------------------
+# FE-KS unit tests (PARITY_KS_MODE = v1 / v2 / default)
+# ---------------------------------------------------------------------------
+
+def test_fe_ks_select_block_ks_modes(monkeypatch):
+    """PARITY_KS_MODE selects ks for npk <= 20 only, leaving npk > 20 and smallkit untouched."""
+    monkeypatch.delenv("PARITY_KS_MODE", raising=False)
+    assert parity_i1.select_block_ks(30, 15, 96) == ([1, 2, 3, 4], False)
+    assert parity_i1.select_block_ks(30, 20, 96) == ([1, 2, 3, 4], False)
+
+    # V1: npk <= 20 -> [1, 2, 3, 4]; npk > 20 -> legacy; smallkit -> untouched
+    monkeypatch.setenv("PARITY_KS_MODE", "v1")
+    assert parity_i1.select_block_ks(30, 12, 96) == ([1, 2, 3, 4], False)
+    assert parity_i1.select_block_ks(30, 20, 96) == ([1, 2, 3, 4], False)
+    assert parity_i1.select_block_ks(3, 12, 96) == ([1, 2, 3], False)
+    assert parity_i1.select_block_ks(30, 25, 96) == ([1, 2, 3], False)
+    assert parity_i1.select_block_ks(4111, 1, 96) == ([32, 64, 96, 160], True)
+
+    # V2: npk <= 20 -> [1, 2, 4, 6] with k*npk <= 120; npk > 20 -> legacy; smallkit -> untouched
+    monkeypatch.setenv("PARITY_KS_MODE", "v2")
+    assert parity_i1.select_block_ks(30, 12, 96) == ([1, 2, 4, 6], False)
+    assert parity_i1.select_block_ks(30, 20, 96) == ([1, 2, 4, 6], False)
+    assert parity_i1.select_block_ks(5, 15, 96) == ([1, 2, 4], False)
+    assert parity_i1.select_block_ks(30, 21, 96) == ([1, 2, 3, 4], False)
+    assert parity_i1.select_block_ks(30, 35, 96) == ([1, 2], False)
+    assert parity_i1.select_block_ks(4111, 1, 96) == ([32, 64, 96, 160], True)
+
+    # Invalid mode raises ValueError
+    monkeypatch.setenv("PARITY_KS_MODE", "bad_mode")
+    with pytest.raises(ValueError):
+        parity_i1.select_block_ks(30, 15, 96)
+
+
+def test_fe_ks_c1_time_allocation(monkeypatch, tmp_path):
+    """V1/V2 give k=1 fixed 5s and split remainder evenly across k>1 when npk <= 20; control/npk>20 unchanged."""
+    def _make_kit(npk: int, L: int = 120, W: int = 50):
+        return {
+            "L": L,
+            "W": W,
+            "pieces": [{"id": "p0", "quantity": npk, "vertices": [[0.0, 0.0], [4.0, 0.0], [4.0, 4.0], [0.0, 4.0]]}],
+        }
+
+    def run_and_capture(data, env_mode):
+        if env_mode is None:
+            monkeypatch.delenv("PARITY_KS_MODE", raising=False)
+        else:
+            monkeypatch.setenv("PARITY_KS_MODE", env_mode)
+        clock = {"t": 0.0}
+        calls = []
+
+        def fake_clock():
+            return clock["t"]
+
+        def fake_sparrow(doc, folder, seconds, seed, workers=1, **kwargs):
+            k = int(doc["items"][0]["demand"]) // int(data["pieces"][0]["quantity"])
+            calls.append((k, round(float(seconds), 2)))
+            clock["t"] += float(seconds)
+            return None, {"returncode": 0, "hard_killed": False}
+
+        def fake_baseline(_d):
+            empty = {"placements": []}
+            _, v, aud = parity.check_with_margin(_d, empty)
+            return empty, v, aud
+
+        monkeypatch.setattr(parity_i1.time, "perf_counter", fake_clock)
+        monkeypatch.setattr(parity_i1, "check_sparrow_binary", lambda *a, **k: (True, "ok"))
+        monkeypatch.setattr(parity, "safe_baseline", fake_baseline)
+        monkeypatch.setattr(parity_i1, "run_sparrow_deadline", fake_sparrow)
+        monkeypatch.setattr(parity_i1, "run_legacy_fallback", lambda d, *a, **k: ({"placements": []}, {}))
+
+        # Only inspect C1 r1 calls (stop before proxy by using early_exit_excess=0 and capturing first len(ks) calls)
+        _, meta = parity_i1.solve(
+            data,
+            budget=120.0,
+            seed=42,
+            workdir=tmp_path / f"w_{env_mode}_{data['pieces'][0]['quantity']}",
+            output_path=tmp_path / f"o_{env_mode}_{data['pieces'][0]['quantity']}.json",
+            early_exit_excess=0.0,
+        )
+        return calls[: len(meta["log"]["ks"])], meta
+
+    # npk = 12 (<= 20, U ~ 31 -> not smallkit)
+    data12 = _make_kit(12, L=120, W=50)
+    c_ctrl, m_ctrl = run_and_capture(data12, None)
+    assert m_ctrl["log"]["ks"] == [1, 2, 3, 4]
+    assert [k for k, _ in c_ctrl] == [1, 2, 3, 4]
+    assert all(math.isclose(s, 15.0, abs_tol=0.1) for _, s in c_ctrl)
+
+    c_v1, m_v1 = run_and_capture(data12, "v1")
+    assert m_v1["log"]["ks"] == [1, 2, 3, 4]
+    assert c_v1[0] == (1, 5.0)
+    assert [k for k, _ in c_v1[1:]] == [2, 3, 4]
+    assert all(math.isclose(s, 55.0 / 3.0, abs_tol=0.1) for _, s in c_v1[1:])
+
+    c_v2, m_v2 = run_and_capture(data12, "v2")
+    assert m_v2["log"]["ks"] == [1, 2, 4, 6]
+    assert c_v2[0] == (1, 5.0)
+    assert [k for k, _ in c_v2[1:]] == [2, 4, 6]
+    assert all(math.isclose(s, 55.0 / 3.0, abs_tol=0.1) for _, s in c_v2[1:])
+
+    # npk = 25 (> 20) -> V2 must keep exact legacy ks=[1,2,3] and even split 20s each
+    data25 = _make_kit(25, L=200, W=50)
+    c_big, m_big = run_and_capture(data25, "v2")
+    assert m_big["log"]["ks"] == [1, 2, 3]
+    assert [k for k, _ in c_big] == [1, 2, 3]
+    assert all(math.isclose(s, 20.0, abs_tol=0.1) for _, s in c_big)
+
+
+

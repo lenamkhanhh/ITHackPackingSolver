@@ -72,6 +72,9 @@ SMALLKIT_TINY_KIT_MIN_PIECES = 400
 SMALLKIT_TARGET_PIECES: tuple[int, ...] = (32, 64, 96, 160)
 SMALLKIT_PAIR_SEP = max(SEP + 0.005, 1.026)
 SMALLKIT_PAIR_BUDGET_S = 4.0
+FE_KS_MAX_NPK = 20
+FE_KS_K1_FIXED_S = 5.0
+FE_KS_V2_MAX_PIECES = 120
 
 # Exact STEP3 selected parameter set (e2e26/tune_configs/selected.json, sha256 d392e806...)
 STEP3_TUNE_PARAMS: dict[str, int | float] = {
@@ -739,22 +742,46 @@ def is_smallkit_instance(ub: int, npk: int) -> bool:
     return False
 
 
-def select_block_ks(ub: int, npk: int, max_pieces: int) -> tuple[list[int], bool]:
-    """Select C1 block kit counts ks; preserve legacy path verbatim outside small-kit mode."""
+def get_ks_mode(ks_mode: str | None = None) -> str:
+    """Resolve PARITY_KS_MODE env var: '' (default/control), 'v1', or 'v2'."""
+    raw = os.environ.get("PARITY_KS_MODE", "") if ks_mode is None else str(ks_mode)
+    mode = raw.strip().lower()
+    if mode in ("", "default", "control"):
+        return ""
+    if mode in ("v1", "v2"):
+        return mode
+    raise ValueError(f"Unsupported PARITY_KS_MODE: {raw!r}")
+
+
+def select_block_ks(
+    ub: int,
+    npk: int,
+    max_pieces: int,
+    ks_mode: str | None = None,
+) -> tuple[list[int], bool]:
+    """Select C1 block kit counts ks; preserve legacy path verbatim unless small-kit or PARITY_KS_MODE applies."""
     ub_i = int(ub)
     npk_i = max(1, int(npk))
-    if not is_smallkit_instance(ub_i, npk_i):
-        ks = [k for k in range(1, 5) if k * npk_i <= max_pieces and k <= ub_i] or [1]
+    if is_smallkit_instance(ub_i, npk_i):
+        picked: list[int] = []
+        for target in SMALLKIT_TARGET_PIECES:
+            k = max(1, int(round(target / npk_i)))
+            if k > ub_i:
+                k = ub_i
+            if k >= 1 and k not in picked:
+                picked.append(k)
+        return (sorted(picked) if picked else [1]), True
+
+    mode = get_ks_mode(ks_mode)
+    if mode == "v1" and npk_i <= FE_KS_MAX_NPK:
+        ks = [k for k in (1, 2, 3, 4) if k <= ub_i] or [1]
+        return ks, False
+    if mode == "v2" and npk_i <= FE_KS_MAX_NPK:
+        ks = [k for k in (1, 2, 4, 6) if k * npk_i <= FE_KS_V2_MAX_PIECES and k <= ub_i] or [1]
         return ks, False
 
-    picked: list[int] = []
-    for target in SMALLKIT_TARGET_PIECES:
-        k = max(1, int(round(target / npk_i)))
-        if k > ub_i:
-            k = ub_i
-        if k >= 1 and k not in picked:
-            picked.append(k)
-    return (sorted(picked) if picked else [1]), True
+    ks = [k for k in range(1, 5) if k * npk_i <= max_pieces and k <= ub_i] or [1]
+    return ks, False
 
 
 def _pair_min_x_clearance(fixed: Any, moving: Any, dy: float, sep: float) -> float:
@@ -1008,6 +1035,7 @@ def build_blocks_c1_i1(
     reject_reasons: Counter[str] | None = None,
     proxy_delta: float | None = None,
     proxy_meta_out: list[dict[str, Any]] | None = None,
+    k1_fixed_seconds: float | None = None,
 ) -> tuple[dict[int, dict[str, Any]], list[dict[str, Any]]]:
     """Run C1 block construction with I1a/I1b options, reason tracking, and optional outer-proxy mode."""
     best_by_k: dict[int, dict[str, Any]] = dict(existing_blocks or {})
@@ -1042,7 +1070,10 @@ def build_blocks_c1_i1(
         seed_off = 0 if round_tag == "r1" else (200 if round_tag == "proxy" else 100)
         for idx, k in enumerate(ks):
             left = c1_deadline - time.perf_counter()
-            per = left / (len(ks) - idx)
+            if k1_fixed_seconds is not None and k == 1 and len(ks) > 1:
+                per = min(float(k1_fixed_seconds), left)
+            else:
+                per = left / (len(ks) - idx)
             if per < 4.0:
                 if reject_reasons is not None:
                     reject_reasons["budget_too_small"] += 1
@@ -1448,8 +1479,11 @@ def _solve_core(
 
     npk = sum(int(p["quantity"]) for p in data["pieces"])
     ub = math.floor(float(data["L"]) * float(data["W"]) / core.kit_area(data))
-    ks, smallkit_used = select_block_ks(ub, npk, max_pieces)
+    ks_mode = get_ks_mode()
+    ks, smallkit_used = select_block_ks(ub, npk, max_pieces, ks_mode=ks_mode)
+    k1_fixed_s = FE_KS_K1_FIXED_S if (ks_mode in ("v1", "v2") and not smallkit_used and npk <= FE_KS_MAX_NPK) else None
     log["ks"] = ks
+    log["ks_mode"] = ks_mode or "control"
     log["ub"] = int(ub)
     log["smallkit_used"] = bool(smallkit_used)
 
@@ -1525,6 +1559,7 @@ def _solve_core(
                     use_i1b=use_i1b,
                     workers=workers,
                     reject_reasons=reject_reasons,
+                    k1_fixed_seconds=k1_fixed_s,
                 )
                 c1_events.extend(ev1)
             timings["c1_r1_s"] = round(time.perf_counter() - t_c1_0, 3)
@@ -1678,6 +1713,7 @@ def _solve_core(
                             use_i1b=use_i1b,
                             workers=workers,
                             reject_reasons=reject_reasons,
+                            k1_fixed_seconds=k1_fixed_s,
                         )
                         c1_events.extend(ev2)
                         timings["c1_r2_s"] = round(time.perf_counter() - t_ext0, 3)
@@ -1788,6 +1824,7 @@ def _solve_core(
         best_v,
         source=src,
         c1_mode=c1_mode,
+        ks_mode=ks_mode or "control",
         smallkit_used=bool(smallkit_used),
         flags=flags,
         workers=workers,
@@ -1848,6 +1885,7 @@ def solve(
             v_empty,
             source="unplaceable_fast_exit",
             c1_mode=c1_mode,
+            ks_mode=get_ks_mode() or "control",
             smallkit_used=False,
             flags={"i1a": bool(use_i1a), "i1b": bool(use_i1b), "i1c": bool(use_i1c), "i1d": bool(use_i1d)},
             workers=resolve_workers(threads),
