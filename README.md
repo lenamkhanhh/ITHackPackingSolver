@@ -21,6 +21,8 @@ Bản mặc định: [`solver/solve.py`](solver/solve.py) (`parity_i1`, chốt n
 | Khe nhỏ nhất giữa hai mảnh | 1,0044 mm (yêu cầu ≥ 1 mm) |
 | So với bản cũ | **+197 bộ**, CI 95% **[+166; +228]**, gồm 210 ca khóa **+40** |
 
+Số liệu chi tiết: [results/i1_btc/BTC_FIX_SUMMARY.md](results/i1_btc/BTC_FIX_SUMMARY.md) (1000 ca BTC ghép cặp bản mới với bản cũ trên cùng máy; rows ở `BTC790_FIX_ROWS.jsonl` và `BTC210_ROWS.jsonl`), [results/i1/I1_SUMMARY.md](results/i1/I1_SUMMARY.md) (33 ca tham chiếu × 3 seed so với minh, DEV40, ablation). Bench chạy trên GitHub Actions của 6 repo `geo-sweeps`, 3 CPU mỗi job, seed 42, giới hạn 120 s.
+
 Độ phủ của một ca = số bộ × diện tích một bộ ÷ diện tích tấm. Vải thừa (WA) = diện tích tấm − số bộ × diện tích một bộ, nên phủ cao hơn cũng là WA thấp hơn.
 
 ## So với các đội khác
