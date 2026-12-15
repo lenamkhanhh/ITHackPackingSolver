@@ -1,0 +1,90 @@
+{
+  "status": "BLOCKED_MISSING_RETAINED_METRICS",
+  "solver_runs": 0,
+  "cases": 1000,
+  "total_final_kits": 18812,
+  "wall_mean_seconds": 99.656523,
+  "source_sha256": {
+    "results/i1_btc/BTC790_FIX_ROWS.jsonl": "9e55ddae1e0fb93460109f0912a99dc33dee91748bbf23aa586e86965220accd",
+    "results/i1_btc/BTC210_ROWS.jsonl": "0845945cfa38c93f8749c97b3eaf322607836cd33d7441bc22fd9f7edc026b18"
+  },
+  "field_presence": {
+    "n_after_c2_round1": 0,
+    "round1_n_plus_1_excess_fraction": 0,
+    "n_final_achieved_at_s": 0
+  },
+  "available_timing_keys": {
+    "baseline_s": 1000,
+    "c1_r1_s": 1000,
+    "c2_s": 1000,
+    "c3_s": 1000,
+    "final_s": 1000,
+    "total_s": 1000,
+    "c1_r2_s": 590
+  },
+  "final_source_stages": {
+    "c3_i1d": 44,
+    "c2_blocks": 939,
+    "c2_profile_plus1": 17
+  },
+  "n_after_round1_known": false,
+  "round1_excess_known": false,
+  "final_kit_achievement_time_known": false,
+  "baseline_vs_final_counts_reconstructed": false,
+  "bins": [
+    {
+      "excess": "<=0.5%",
+      "cases": null,
+      "cases_improved": null,
+      "extra_kits": null
+    },
+    {
+      "excess": "0.5-1%",
+      "cases": null,
+      "cases_improved": null,
+      "extra_kits": null
+    },
+    {
+      "excess": "1-2%",
+      "cases": null,
+      "cases_improved": null,
+      "extra_kits": null
+    },
+    {
+      "excess": ">2%",
+      "cases": null,
+      "cases_improved": null,
+      "extra_kits": null
+    }
+  ],
+  "counterfactuals": [
+    {
+      "threshold_fraction": 0.005,
+      "lost_kits": null,
+      "wall_mean_seconds": null,
+      "finished_under65": null
+    },
+    {
+      "threshold_fraction": 0.01,
+      "lost_kits": null,
+      "wall_mean_seconds": null,
+      "finished_under65": null
+    },
+    {
+      "threshold_fraction": 0.015,
+      "lost_kits": null,
+      "wall_mean_seconds": null,
+      "finished_under65": null
+    },
+    {
+      "threshold_fraction": 0.02,
+      "lost_kits": null,
+      "wall_mean_seconds": null,
+      "finished_under65": null
+    }
+  ],
+  "recommended_X": null,
+  "reason": "Work directories containing process.log and output.metrics.json were removed after each case; workflow uploaded only flattened btc_*.jsonl. Final n/source/timings cannot recover round1 counterfactuals.",
+  "locked_input_read": false,
+  "locked_result_metadata": "Existing aggregate-result rows only; no per-case locked diagnostics written"
+}

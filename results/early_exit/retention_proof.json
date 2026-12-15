@@ -1,0 +1,74 @@
+[
+  {
+    "run_id": "49551502253",
+    "workflow_commit": "f979e5012e6853d61c7f5eadee44ad8d9e04faf6",
+    "code_sha256": "f0fc8b65b56e47aeb52306a4a789d8c1309390f819b2fe46850971a2df4bb3d0",
+    "workflow_sha256": "a6fa74b66b0d929f3b50fc64cb1c01689adb22535bfb9fb944a83c04c0605ceb",
+    "work_deleted": [
+      {
+        "line": 234,
+        "text": "shutil.rmtree(work_base, ignore_errors=True)"
+      },
+      {
+        "line": 243,
+        "text": "shutil.rmtree(work_base, ignore_errors=True)"
+      }
+    ],
+    "row_metrics": [
+      {
+        "line": 175,
+        "text": "\"source_stage\": meta.get(\"source\"),"
+      },
+      {
+        "line": 176,
+        "text": "\"c3_ran\": meta.get(\"c3_ran\"),"
+      },
+      {
+        "line": 177,
+        "text": "\"timings\": meta.get(\"timings\"),"
+      }
+    ],
+    "uploaded": [
+      {
+        "line": 149,
+        "text": "path: btc_*.jsonl"
+      }
+    ]
+  },
+  {
+    "run_id": "49559556757",
+    "workflow_commit": "f992c2018c37da4e29063488b247e24b8d3f03b3",
+    "code_sha256": "d03d818d652d29fdc64f271a979723fe6291acddedc69f478e2cc7be560d4361",
+    "workflow_sha256": "a6fa74b66b0d929f3b50fc64cb1c01689adb22535bfb9fb944a83c04c0605ceb",
+    "work_deleted": [
+      {
+        "line": 240,
+        "text": "shutil.rmtree(work_base, ignore_errors=True)"
+      },
+      {
+        "line": 249,
+        "text": "shutil.rmtree(work_base, ignore_errors=True)"
+      }
+    ],
+    "row_metrics": [
+      {
+        "line": 180,
+        "text": "\"source_stage\": meta.get(\"source\"),"
+      },
+      {
+        "line": 181,
+        "text": "\"c3_ran\": meta.get(\"c3_ran\"),"
+      },
+      {
+        "line": 182,
+        "text": "\"timings\": meta.get(\"timings\"),"
+      }
+    ],
+    "uploaded": [
+      {
+        "line": 149,
+        "text": "path: btc_*.jsonl"
+      }
+    ]
+  }
+]
