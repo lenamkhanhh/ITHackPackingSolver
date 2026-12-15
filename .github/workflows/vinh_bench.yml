@@ -1,37 +1,38 @@
-name: Team solver (Vinh) on the same 50 practice inputs
-
+name: Team solver (Vinh; preserved source)
 on:
   workflow_dispatch:
-
+    inputs:
+      dry_run:
+        description: Validate one unlocked shard input and CLI without solving
+        type: boolean
+        default: false
 permissions:
   contents: read
-
 jobs:
   practice:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false
+      max-parallel: 20
       matrix:
-        shard: [0, 1, 2, 3, 4]
+        shard: ${{ fromJSON(inputs.dry_run && '[0]' || '[0,1,2,3,4]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
-      - name: Install
+          python-version: '3.12'
+      - name: Install pinned dependencies
         run: |
-          python -m pip install -q numpy==2.3.5 shapely==2.1.2 psutil==7.2.2
-          python -m pip install -q -r _research/IT_Hackathon_2026_HOLDOUT_20261212/vinh_solver/requirements.txt
-      - name: Run shard
+          python -m pip install -q -r requirements.lock.txt
+          chmod +x solver/PS_WARM/bin/rebuilt_irregular solver/PS_WARM/bin/warm_runner
+          python -m pip install -q -r bench/vinh_solver/requirements.txt
+      - name: Run one dry shard or historical plan
         run: |
-          python -u _research/IT_Hackathon_2026_HOLDOUT_20261212/gha_bench.py --plan PLAN_PRACTICE.json \
-            --data _research/IT_Hackathon_2026_HOLDOUT_20261212/practice_inputs \
-            --vinh _research/IT_Hackathon_2026_HOLDOUT_20261212/vinh_solver --shard ${{ matrix.shard }} --shards 5 \
-            --variant vinh --solver-args VINH --out rows_practice_vinh_${{ matrix.shard }}.jsonl
+          python -u bench/gha_bench.py --data bench/data/practice --shard ${{ matrix.shard }} --shards 5 --plan PLAN_PRACTICE.json --vinh bench/vinh_solver --variant vinh --solver-args=VINH --work bench/work/practice --out rows.jsonl ${{ inputs.dry_run && '--dry-run' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: practice-vinh-${{ matrix.shard }}
-          path: rows_practice_vinh_${{ matrix.shard }}.jsonl
+          name: practice-${{ matrix.shard }}
+          path: rows.jsonl
           if-no-files-found: warn

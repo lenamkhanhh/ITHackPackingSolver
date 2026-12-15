@@ -1,8 +1,0 @@
-{
-  "evidence": "V5_5B_DEV1_SUMMARY.json",
-  "kind": "deadline verification accounting",
-  "maxwall": 112.90583825899998,
-  "detail": "Threecases exceed110s; nativeengine returnsnormally and no holes accepted. Repeated checks of unchanged layout after deadline consume unaccounted time.",
-  "fix": "Cache unchanged kit count/certification; one final full JSON readback checker+margin; reserve measured validation cost for optional postprocess. Native hole algorithm,binary,gap,Sparrowparameters,seeds unchanged.",
-  "native_binary_unchanged": "6965e5e32c648fd61b97b815038cde487e8632d2c3714ce6ade6e2d0e77f07f4"
-}

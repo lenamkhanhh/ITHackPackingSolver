@@ -1,8 +1,0 @@
-# Raw per-run outputs and transfer bundles stay local (orch/collected ~554 MB); rows.jsonl keeps every scored row.
-orch/collected/
-orch/state.json.tmp
-orch/STOP
-bundle/
-analysis/waste_fig/masks.pkl
-# Kaggle capacity reports list account names and notebook inventories.
-remote_reports/capacity/
