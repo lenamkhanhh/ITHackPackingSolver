@@ -1,7 +1,0 @@
-{
-  "registered_utc": "2026-12-10T07:03:48.620304+00:00",
-  "registered_after_main_runs": 36,
-  "seed": 271828,
-  "rule": "After main completes, repeat ALL discordant evaluation inputs: both candidate wins and candidate losses. Do not select only wins. Fresh baseline and candidate, same CPU group/hard120, reverse method order relative to each primary case.",
-  "purpose": "Post-selection conditional confirmation; report separately. Does not replace or relax the original predeclared eight-case stability gate, and is not an unbiased estimate over all inputs."
-}

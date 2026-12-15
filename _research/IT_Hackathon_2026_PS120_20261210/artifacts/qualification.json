@@ -1,8 +1,0 @@
-{
-  "status": "PASS",
-  "tests": 13,
-  "solver_statement_coverage": 84.78260869565217,
-  "solver_sha256": "0fcfc6ef4bf19fba795e373efd5ac69756c11634dbc9c322364c66a79a30d2f3",
-  "test_sha256": "41575917194da676856d9349f95e20833aeeefbe182ea7ab962ec6aa24ebae58",
-  "command": "python -m coverage run --source=solver -m pytest test_solver.py -q --basetemp .tmp_tests"
-}

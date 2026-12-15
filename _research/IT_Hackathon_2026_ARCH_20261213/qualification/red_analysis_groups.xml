@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.436" timestamp="2026-12-13T00:30:54.267627+07:00" hostname="DESKTOP-AO2PAHJ"><testcase classname="tests.test_analysis_groups" name="test_input_groups_weight_edges_by_demand_and_treat_circles_analytically" time="0.305"><failure message="AttributeError: module 'report_step0' has no attribute 'source_features'">tests\test_analysis_groups.py:10: in test_input_groups_weight_edges_by_demand_and_treat_circles_analytically
-    features=report.source_features(data,2)
-             ^^^^^^^^^^^^^^^^^^^^^^
-E   AttributeError: module 'report_step0' has no attribute 'source_features'</failure></testcase><testcase classname="tests.test_analysis_groups" name="test_group_report_retains_rejected_runs_in_waste_area" time="0.001"><failure message="AttributeError: module 'report_step0' has no attribute 'group_breakdown'">tests\test_analysis_groups.py:25: in test_group_report_retains_rejected_runs_in_waste_area
-    group=report.group_breakdown(methods,features)['area_group']['0']
-          ^^^^^^^^^^^^^^^^^^^^^^
-E   AttributeError: module 'report_step0' has no attribute 'group_breakdown'</failure></testcase></testsuite></testsuites>
