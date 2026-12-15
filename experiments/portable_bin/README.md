@@ -1,0 +1,12 @@
+# Tái lập trên Actions
+
+Dùng Python 3.12, Git, OpenSSL và gh. Chạy lệnh từ gốc repo private. Không chạy probe hoặc solver trên máy cá nhân. Các workflow ở đây là mẫu, không tự kích hoạt trong repo private.
+
+1. Lấy các commit 40777b4 (solver và lock), 7f06be0 (warm_runner.cpp và warm_target.cmake trước cleanup) và db30f6c (rows T1, REF33 và DEV40). Không cần checkout nhánh khác.
+2. Đặt PARALLEL_OUT là thư mục tạm ngoài checkout, PARALLEL_KEY_FILE trỏ tới file khóa tương ứng với secret MVP_ARTIFACT_KEY. Không in khóa. Chạy `python experiments/portable_bin/render.py build a lenamkhanhh/geo-sweeps`. Dùng nhãn mới thay a nếu nhánh đã tồn tại.
+3. Trong thư mục được in ra, chỉ đưa .github/workflows và bundle.enc lên nhánh Actions độc lập trùng tên codex/parallel-1-build-a của repo tương ứng. Đợt này dùng `git init -b`, `git add` đúng hai đường dẫn, `git commit -m` và `git push` tới ref mới. Không push main. Tool không tự push. Chờ build thành công. Chỉ dùng hai artifact mã hóa native-rust và native-ps, không commit binary mới. Nếu dựng lại, cập nhật run-id trong matrix.yml và SHA-256 kỳ vọng trong matrix.sh theo log build đã kiểm tra.
+4. Render tương tự với `matrix a OWNER/geo-sweeps` cho sáu chủ repo trong rows T1. Mỗi workflow chia lịch theo thứ tự repo T1, chạy tối đa ba job đồng thời. Chờ job khác nhường đủ chỗ để tổng không vượt tám trên mỗi tài khoản. Trong container tạm, probe độc lập chạy main trước, sau đó thay ba file trong bản sao dùng một lần. Các entry 0–9 là mười cặp riêng trên Ubuntu 24.04, entry tên image là hai ca kiểm tra tương thích.
+5. Với C3, dùng `c3 b OWNER/geo-sweeps` thay cho matrix, không cần build portable. Cần artifact prep T1 còn hạn và secret tương ứng. Render lấy đúng ID và tên từng dải, tải từ run của chính repo đó.
+6. Theo dõi bằng `gh run list`, `gh run view` hoặc `gh api`. Tải từng lượt bằng `gh run download RUN -R OWNER/geo-sweeps -D OUT/OWNER`, tách OUT theo thí nghiệm. Chạy `python experiments/portable_bin/collect.py OUT` hoặc `python experiments/c3_exact/summary.py OUT`. Các script chỉ đọc metadata và ghi rows. Với phân tích thoát sớm, dùng `python experiments/early_exit/sample.py`.
+
+Bản đo dùng run build 49605705908. Artifact hết hạn sau 30 ngày, rows sau 14 ngày trên Actions. Bản sao rows lưu trong results của repo private. Yêu cầu Python và thư viện trong container theo requirements.lock.txt. Kết quả còn phụ thuộc runner, lịch luồng, toolchain và phiên bản image tại thời điểm chạy.
