@@ -1,6 +1,6 @@
 """Default solver (15/12/2026): parity_i1 (all I1a-I1d enabled, 103s C3 / 107s final caps, 120s budget).
 
-Usage: python solver/solve.py --input in.json --output out.json [--budget 120] [--seed 42] [--threads 3]
+Usage: python solver/solve.py --input in.json --output out.json [--budget 120] [--seed 42] [--threads N]
 Legacy default (PackingSolver hybrid gap102) is preserved at solver/solve_legacy.py.
 """
 from __future__ import annotations
@@ -8,6 +8,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import sys
+import traceback
 
 SOLVER_DIR = Path(__file__).resolve().parent
 PARITY_I1_DIR = SOLVER_DIR / "parity_i1"
@@ -31,19 +32,8 @@ import parity_i1  # noqa: E402
 
 
 def _normalize_args(argv: list[str]) -> list[str]:
-    """Accept legacy --threads flag cleanly and apply measured defaults (budget=120, seed=42, all I1 ON)."""
-    out: list[str] = []
-    i = 0
-    while i < len(argv):
-        tok = argv[i]
-        if tok == "--threads":
-            i += 2
-            continue
-        if tok.startswith("--threads="):
-            i += 1
-            continue
-        out.append(tok)
-        i += 1
+    """Preserve --threads if explicitly passed and apply measured defaults (budget=120, seed=42)."""
+    out = list(argv)
     if "--budget" not in out and not any(a.startswith("--budget=") for a in out):
         out += ["--budget", "120"]
     if "--seed" not in out and not any(a.startswith("--seed=") for a in out):
@@ -52,5 +42,11 @@ def _normalize_args(argv: list[str]) -> list[str]:
 
 
 if __name__ == "__main__":
-    sys.argv = [sys.argv[0]] + _normalize_args(sys.argv[1:])
-    raise SystemExit(parity_i1.main())
+    try:
+        sys.argv = [sys.argv[0]] + _normalize_args(sys.argv[1:])
+        raise SystemExit(parity_i1.main())
+    except SystemExit:
+        raise
+    except BaseException:  # noqa: BLE001
+        traceback.print_exc(file=sys.stderr)
+        raise SystemExit(0)

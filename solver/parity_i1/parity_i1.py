@@ -1,19 +1,27 @@
-"""Parity I1 solver: parity.py + 4 individually toggleable changes (I1a, I1b, I1c, I1d).
+"""Parity I1 solver: parity.py + 4 individually toggleable changes (I1a, I1b, I1c, I1d) + ROBUST1 fixes.
 
-Does NOT modify parity.py, solver/, checker/, or safety.py.
+Does NOT modify parity.py, checker/, or safety.py.
 
 Flags (all ON by default, individually toggleable via kwargs or CLI --[no-]i1a..d):
 - I1a: STEP3 tuned Sparrow parameters (e2e26/tune_configs/selected.json) applied ONLY to C1 block building.
 - I1b: Pad strip_height = W + 2*sep (and warm items by +sep) during C1 block building, unpad by -sep on readback,
        verify all pieces lie within [0, W] via unchanged checker + margin >= 1.0001 mm.
-- I1c: Full-budget utilization targeting ~105s wall (internal_budget <= 109s, final_reserve=3s, hard cap <= 110s),
+- I1c: Full-budget utilization targeting ~105s wall (internal_budget <= 107s, C3 cap 103s, hard cap 107s),
        giving all extra seconds to C3 compression while preserving early atomic output writes.
 - I1d: New C3 compression using the Part A winner (V2p-s1005: compress-only -e 0, pad_warm, min_item_separation=1.005,
        micro-jitter when gap < 1.0001 mm), keeping excess <= 2% trigger and using all remaining time.
+
+ROBUST1 additions:
+- Part A: C1 rejection reason logging, outer-proxy retry when C1 r1 produces no blocks (>= 25s left),
+          and legacy solver_v2 fallback when still no blocks (or < 25s left).
+- Part B: crash-proof main()/C2/C3 + safe SIGINT fallback on Windows, fast unplaceable check,
+          W > L axis swap with original-input validation, early exit at upper bound U,
+          cgroup/affinity CPU core detection (--threads override), and Sparrow binary self-check.
 """
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import copy
 import json
@@ -24,9 +32,12 @@ import signal
 import subprocess
 import sys
 import time
-from typing import Any
+import traceback
+from typing import Any, Callable
 
 import numpy as np
+from shapely.geometry import Point, Polygon
+from shapely.geometry.polygon import orient as orient_polygon
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
@@ -49,6 +60,9 @@ I1D_SEP = 1.005
 C3_HARD_END_S = 103.0
 C3_MIN_RUN_S = 5.0
 FINAL_HARD_END_S = 107.0
+PROXY_DEFAULT_DELTA = 0.25
+PROXY_MIN_REMAINING_S = 25.0
+PROXY_RESERVE_S = 20.0
 
 # Exact STEP3 selected parameter set (e2e26/tune_configs/selected.json, sha256 d392e806...)
 STEP3_TUNE_PARAMS: dict[str, int | float] = {
@@ -90,6 +104,245 @@ def _sparrow_exe(for_grow: bool = False) -> str:
             if val and Path(val).exists():
                 return val
     return str(ROOT / "bin" / "sparrow_i1")
+
+
+# ---------------------------------------------------------------------------
+# ROBUST1 Part B helpers: core detection (B5), binary self-check (B6),
+# piece-fit precheck (B2), and W > L axis rotation (B3)
+# ---------------------------------------------------------------------------
+
+def detect_available_cpus(cgroup_cpu_max_path: str | Path = "/sys/fs/cgroup/cpu.max") -> int:
+    """Detect usable CPU count via sched_getaffinity (or cpu_count), bounded by cgroup cpu.max if readable."""
+    avail: int | None = None
+    if hasattr(os, "sched_getaffinity"):
+        try:
+            avail = len(os.sched_getaffinity(0))
+        except OSError:
+            avail = None
+    if not avail or avail < 1:
+        avail = os.cpu_count() or 1
+
+    try:
+        p = Path(cgroup_cpu_max_path)
+        if p.is_file():
+            parts = p.read_text(encoding="utf-8").strip().split()
+            if len(parts) >= 2 and parts[0] != "max":
+                quota = int(parts[0])
+                period = int(parts[1])
+                if quota > 0 and period > 0:
+                    cg_cpus = max(1, quota // period)
+                    avail = min(avail, cg_cpus)
+    except (OSError, ValueError):
+        pass
+
+    return max(1, int(avail))
+
+
+def resolve_workers(
+    threads: int | None = None,
+    cgroup_cpu_max_path: str | Path = "/sys/fs/cgroup/cpu.max",
+) -> int:
+    """Resolve Sparrow/legacy worker count: explicit --threads wins; otherwise max(1, min(3, available_cpus))."""
+    if threads is not None:
+        return max(1, int(threads))
+    return max(1, min(3, detect_available_cpus(cgroup_cpu_max_path)))
+
+
+def check_sparrow_binary(exe: str | None = None, timeout: float = 3.0) -> tuple[bool, str]:
+    """Quick startup self-check of the Sparrow binary (`--help`, timeout 3s)."""
+    target = exe or _sparrow_exe(for_grow=False)
+    if not target or not Path(target).exists():
+        return False, f"binary_not_found:{target}"
+    try:
+        proc = subprocess.run(
+            [target, "--help"],
+            capture_output=True,
+            text=True,
+            timeout=float(timeout),
+        )
+        if proc.returncode == 0:
+            return True, "ok"
+        detail = (proc.stderr or proc.stdout or "").strip().splitlines()
+        msg = detail[0][:160] if detail else f"rc={proc.returncode}"
+        return False, f"rc={proc.returncode}:{msg}"
+    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+        return False, f"{type(exc).__name__}:{exc}"
+
+
+def piece_fits_sheet(piece: dict[str, Any], L: float, W: float, tol: float = 1e-6) -> bool:
+    """Return True iff piece fits inside L x W at some integer rotation in 0..179 deg (step 1 deg)."""
+    if "radius" in piece:
+        return 2.0 * float(piece["radius"]) <= min(float(L), float(W)) + tol
+    verts = np.asarray(piece["vertices"], dtype=float)
+    if verts.ndim != 2 or verts.shape[0] < 3:
+        return False
+    angles = np.deg2rad(np.arange(180, dtype=float))
+    c = np.cos(angles)
+    s = np.sin(angles)
+    xs = np.outer(c, verts[:, 0]) - np.outer(s, verts[:, 1])
+    ys = np.outer(s, verts[:, 0]) + np.outer(c, verts[:, 1])
+    widths = xs.max(axis=1) - xs.min(axis=1)
+    heights = ys.max(axis=1) - ys.min(axis=1)
+    return bool(np.any((widths <= float(L) + tol) & (heights <= float(W) + tol)))
+
+
+def all_pieces_fit_sheet(data: dict[str, Any]) -> tuple[bool, list[str]]:
+    """Check every piece type in data fits sheet L x W; return (all_fit, unplaceable_ids)."""
+    L = float(data["L"])
+    W = float(data["W"])
+    bad: list[str] = []
+    for p in data.get("pieces", []):
+        if not piece_fits_sheet(p, L, W):
+            bad.append(str(p.get("id", "?")))
+    return len(bad) == 0, bad
+
+
+def rotate_instance_w_gt_l(data: dict[str, Any]) -> dict[str, Any]:
+    """Map [0, L] x [0, W] -> [0, W] x [0, L] via proper -90 deg rotation (preserves CCW & rigid geometry)."""
+    out = copy.deepcopy(data)
+    out["L"] = data["W"]
+    out["W"] = data["L"]
+    for p in out.get("pieces", []):
+        if "vertices" in p:
+            # Proper -90 deg rotation: (x, y) -> (y, -x), det = +1, CCW preserved
+            p["vertices"] = [[float(y), -float(x)] for x, y in p["vertices"]]
+    return out
+
+
+def unrotate_output_w_gt_l(output: dict[str, Any], orig_L: float) -> dict[str, Any]:
+    """Inverse proper +90 deg map from [0, W] x [0, L] back to [0, L] x [0, W]: (u, v) -> (orig_L - v, u)."""
+    L = float(orig_L)
+    out = copy.deepcopy(output)
+    for pl in out.get("placements", []):
+        if "center" in pl:
+            u, v = float(pl["center"][0]), float(pl["center"][1])
+            pl["center"] = [L - v, u]
+        elif "vertices" in pl:
+            pl["vertices"] = [[L - float(v), float(u)] for u, v in pl["vertices"]]
+    return out
+
+
+def rotate_output_w_gt_l(output: dict[str, Any], orig_L: float) -> dict[str, Any]:
+    """Forward proper -90 deg map from [0, L] x [0, W] to [0, W] x [0, L]: (x, y) -> (y, orig_L - x)."""
+    L = float(orig_L)
+    out = copy.deepcopy(output)
+    for pl in out.get("placements", []):
+        if "center" in pl:
+            x, y = float(pl["center"][0]), float(pl["center"][1])
+            pl["center"] = [y, L - x]
+        elif "vertices" in pl:
+            pl["vertices"] = [[float(y), L - float(x)] for x, y in pl["vertices"]]
+    return out
+
+
+# ---------------------------------------------------------------------------
+# ROBUST1 Part A2 helper: outer-containment polygon proxy for Sparrow
+# ---------------------------------------------------------------------------
+
+def build_outer_proxy_polygon(
+    vertices: list[list[float]],
+    delta: float = PROXY_DEFAULT_DELTA,
+    max_attempts: int = 4,
+) -> tuple[list[list[float]], float, float]:
+    """Build a simplified CCW outer-proxy polygon containing the original polygon.
+
+    Uses buffer(d) then Douglas-Peucker simplify(tol < d). Verifies proxy.contains(orig),
+    increasing d if containment fails. Returns (ccw_vertices, d_used, min_clearance_mm).
+    """
+    orig = Polygon(vertices)
+    d = float(delta)
+    for _ in range(max_attempts):
+        tol = 0.9 * d  # strictly < d
+        buf = orig.buffer(d, join_style=2, mitre_limit=10.0)
+        if not isinstance(buf, Polygon):
+            buf = buf.convex_hull
+        simp = buf.simplify(tol, preserve_topology=True)
+        if isinstance(simp, Polygon) and simp.interiors:
+            simp = Polygon(simp.exterior)
+        if isinstance(simp, Polygon) and simp.is_valid and simp.contains(orig):
+            simp = orient_polygon(simp, sign=1.0)
+            coords = [[float(x), float(y)] for x, y in list(simp.exterior.coords)[:-1]]
+            min_clr = float(simp.exterior.distance(orig))
+            if len(coords) >= 3:
+                return coords, d, min_clr
+        d *= 1.5
+    # Guaranteed safe fallback: unsimplified mitre buffer(d)
+    buf = orig.buffer(d, join_style=2, mitre_limit=10.0)
+    if not isinstance(buf, Polygon):
+        buf = buf.convex_hull
+    if buf.interiors:
+        buf = Polygon(buf.exterior)
+    buf = orient_polygon(buf, sign=1.0)
+    coords = [[float(x), float(y)] for x, y in list(buf.exterior.coords)[:-1]]
+    min_clr = float(buf.exterior.distance(orig))
+    return coords, d, min_clr
+
+
+def build_proxy_instance_doc(
+    data: dict[str, Any],
+    k: int,
+    delta: float = PROXY_DEFAULT_DELTA,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Build a Sparrow instance_doc where polygons are replaced by outer proxies and circles inflated by delta.
+
+    Sets min_item_separation = max(1.02 - 2*delta, 1.02 - 2*min_clearance) so that valid proxy
+    layouts maintain >= 1.02 mm true clearance between original shapes.
+    """
+    items = []
+    min_clearance = float(delta)
+    max_delta_used = float(delta)
+    orig_verts_total = 0
+    proxy_verts_total = 0
+
+    for idx, p in enumerate(data["pieces"]):
+        if "radius" in p:
+            rot: dict[str, Any] = {"mode": "discrete", "angles": [0.0]}
+            r_proxy = float(p["radius"]) + float(delta)
+            pts = core.shape_polygon({"radius": r_proxy})
+            shape_pts = [list(map(float, v)) for v in pts]
+            # Approximate inscribed polygon chord error vs true circle of radius r
+            orig_c = Point(0.0, 0.0).buffer(float(p["radius"]), quad_segs=32)
+            p_poly = Polygon(shape_pts)
+            clr = float(p_poly.exterior.distance(orig_c)) if p_poly.contains(orig_c) else 0.0
+            min_clearance = min(min_clearance, clr)
+        else:
+            if sw.ROT_STEP:
+                rot = {"mode": "stepped", "step": float(sw.ROT_STEP)}
+            else:
+                rot = {"mode": "continuous"}
+            orig_verts_total += len(p["vertices"])
+            shape_pts, d_used, clr = build_outer_proxy_polygon(p["vertices"], delta=delta)
+            proxy_verts_total += len(shape_pts)
+            max_delta_used = max(max_delta_used, d_used)
+            min_clearance = min(min_clearance, clr)
+
+        items.append(
+            dict(
+                id=idx,
+                orientation={"rotation": rot},
+                shape={"type": "simple_polygon", "data": shape_pts},
+                min_quality=None,
+                demand=int(k) * int(p["quantity"]),
+            )
+        )
+
+    base_sep = max(0.02, 1.02 - 2.0 * float(delta))
+    safe_sep = max(base_sep, 1.02 - 2.0 * max(0.0, min_clearance))
+    doc = dict(
+        name="kit",
+        min_item_separation=float(safe_sep),
+        items=items,
+        strip_height=float(data["W"]),
+    )
+    info = {
+        "delta": float(delta),
+        "max_delta_used": round(max_delta_used, 4),
+        "min_clearance_mm": round(min_clearance, 4),
+        "min_item_separation": round(safe_sep, 4),
+        "orig_verts_total": orig_verts_total,
+        "proxy_verts_total": proxy_verts_total,
+    }
+    return doc, info
 
 
 # ---------------------------------------------------------------------------
@@ -215,7 +468,7 @@ def _normalize_x_and_align_y(
 
 
 # ---------------------------------------------------------------------------
-# Sparrow subprocess runner (adds optional --tune-file for I1a & compress buffer for I1c)
+# Sparrow subprocess runner (adds --tune-file, safe SIGINT/ValueError fallback)
 # ---------------------------------------------------------------------------
 
 def run_sparrow_deadline(
@@ -230,8 +483,9 @@ def run_sparrow_deadline(
     exact_geom: bool = False,
     tune_params: dict[str, Any] | None = None,
     compress_io_reserve: int = 2,
+    startup_reserve: int = 2,
 ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
-    """Run Sparrow in an isolated folder with strict SIGINT -> SIGKILL deadline enforcement."""
+    """Run Sparrow in an isolated folder with strict SIGINT -> terminate/kill deadline enforcement."""
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "input.json").write_text(json.dumps(doc), encoding="utf-8")
 
@@ -252,7 +506,7 @@ def run_sparrow_deadline(
         e_arg = 0
         c_arg = max(1, int(run_s) - int(compress_io_reserve))
     else:
-        usable = max(2, int(run_s) - 2)
+        usable = max(2, int(run_s) - int(startup_reserve))
         e_arg = max(1, int(round(0.8 * usable)))
         c_arg = max(1, usable - e_arg)
 
@@ -267,7 +521,7 @@ def run_sparrow_deadline(
         "-s",
         str(int(seed)),
         "--workers",
-        str(int(workers)),
+        str(max(1, int(workers))),
     ]
     if tune_params is not None:
         tune_path = folder / "tune.json"
@@ -287,15 +541,21 @@ def run_sparrow_deadline(
             sent_sig = True
             try:
                 proc.send_signal(signal.SIGINT)
-            except OSError:
-                pass
+            except (OSError, ValueError):
+                try:
+                    proc.terminate()
+                except OSError:
+                    pass
             rem = max(0.2, min(2.0, run_s - (time.perf_counter() - t0)))
             try:
                 proc.wait(timeout=rem)
                 rc = int(proc.returncode)
             except subprocess.TimeoutExpired:
                 hard_killed = True
-                proc.kill()
+                try:
+                    proc.kill()
+                except OSError:
+                    pass
                 try:
                     proc.wait(timeout=1.0)
                 except subprocess.TimeoutExpired:
@@ -324,8 +584,101 @@ def run_sparrow_deadline(
 
 
 # ---------------------------------------------------------------------------
-# C1 block construction with I1a (STEP3 tune) + I1b (pad_warm strip height)
+# C1 block construction with reason tracking (A1), I1a/I1b, and proxy support (A2)
 # ---------------------------------------------------------------------------
+
+def _validate_and_wrap_block_reason(
+    data: dict[str, Any],
+    k: int,
+    res: dict[str, Any] | None,
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Validate block on original shapes via original checker + margin >= 1.0001 mm; return (block, reject_reason)."""
+    if res is None:
+        return None, "res_none"
+    try:
+        tile, w, h = st.tile_from_result(data, res)
+    except Exception:  # noqa: BLE001
+        return None, "tile_from_result_error"
+    if h > float(data["W"]) + 1e-6:
+        return None, "block_height_exceeds_W"
+    if w <= 0.0 or not math.isfinite(w):
+        return None, "block_width_invalid"
+    wide = dict(data, L=int(math.ceil(max(float(data["L"]), w + 20.0))))
+    doc = st.warm_doc(wide, tile, k)
+    out = sb.to_output(wide, doc)
+    ok, verdict, audit = parity.check_with_margin(wide, out)
+    if not verdict.get("valid"):
+        return None, "checker_invalid"
+    if not audit.get("margin_ok"):
+        return None, "margin_fail"
+    if not ok or verdict.get("n") != k:
+        return None, "kit_count_mismatch"
+    return {"k": int(k), "items": tile, "length": float(w), "raw_solution": res}, None
+
+
+def _classify_sparrow_none_reason(info: dict[str, Any] | None) -> str:
+    if not isinstance(info, dict):
+        return "sparrow_no_result"
+    if info.get("hard_killed") or info.get("returncode") == "timeout":
+        return "sparrow_timeout"
+    rc = info.get("returncode")
+    if rc not in (0, None):
+        return f"sparrow_error_rc_{rc}"
+    if info.get("output_exists"):
+        return "sparrow_output_parse_error"
+    return "sparrow_no_output"
+
+
+def _make_one_block_i1_with_reason(
+    data: dict[str, Any],
+    k: int,
+    seconds: float,
+    seed: int,
+    folder: Path,
+    workers: int = 1,
+    warm_doc: dict[str, Any] | None = None,
+    compress_only: bool = False,
+    use_i1a: bool = True,
+    use_i1b: bool = True,
+    base_doc_override: dict[str, Any] | None = None,
+) -> tuple[dict[str, Any] | None, str | None]:
+    if seconds < 4.0:
+        return None, "budget_too_small"
+    if base_doc_override is not None:
+        base_doc = copy.deepcopy(base_doc_override)
+    elif warm_doc is not None:
+        base_doc = copy.deepcopy(warm_doc)
+    else:
+        base_doc = sw.instance_doc(data, k)
+    sep = float(base_doc.get("min_item_separation", SEP))
+    call_doc = pad_doc_warm(base_doc, sep) if use_i1b else base_doc
+    call_kwargs: dict[str, Any] = {
+        "seconds": seconds,
+        "seed": seed,
+        "workers": workers,
+        "compress_only": compress_only,
+        "tune_params": STEP3_TUNE_PARAMS if use_i1a else None,
+    }
+    if base_doc_override is not None:
+        # Leave extra room for Sparrow preprocessing on simplified high-vertex proxy instances
+        call_kwargs["startup_reserve"] = 5 if seconds >= 9.0 else 3
+    res, info = run_sparrow_deadline(call_doc, folder, **call_kwargs)
+    if res is None:
+        return None, _classify_sparrow_none_reason(info)
+    if use_i1b:
+        res = unpad_sparrow_result(res, strip_h=float(data["W"]), sep=sep)
+        if res is None:
+            return None, "unpad_failed"
+        raw_items = res.get("solution", {}).get("layout", {}).get("placed_items") or []
+        if not raw_items:
+            return None, "empty_placed_items"
+        norm_items, _, _, _ = _normalize_x_and_align_y(data, raw_items)
+        y_ok, _, _ = check_items_within_y_bounds(data, norm_items, tol=1e-6)
+        if not y_ok:
+            return None, "y_bounds_exceeded"
+        res["solution"]["layout"]["placed_items"] = norm_items
+    return _validate_and_wrap_block_reason(data, k, res)
+
 
 def _make_one_block_i1(
     data: dict[str, Any],
@@ -339,34 +692,19 @@ def _make_one_block_i1(
     use_i1a: bool = True,
     use_i1b: bool = True,
 ) -> dict[str, Any] | None:
-    if seconds < 4.0:
-        return None
-    base_doc = copy.deepcopy(warm_doc) if warm_doc is not None else sw.instance_doc(data, k)
-    sep = float(base_doc.get("min_item_separation", SEP))
-    call_doc = pad_doc_warm(base_doc, sep) if use_i1b else base_doc
-    res, _ = run_sparrow_deadline(
-        call_doc,
+    blk, _ = _make_one_block_i1_with_reason(
+        data,
+        k,
+        seconds,
+        seed,
         folder,
-        seconds=seconds,
-        seed=seed,
         workers=workers,
+        warm_doc=warm_doc,
         compress_only=compress_only,
-        tune_params=STEP3_TUNE_PARAMS if use_i1a else None,
+        use_i1a=use_i1a,
+        use_i1b=use_i1b,
     )
-    if res is None:
-        return None
-    if use_i1b:
-        res = unpad_sparrow_result(res, strip_h=float(data["W"]), sep=sep)
-        if res is None:
-            return None
-        # Validate boundary against [0, W] (after tile_from_result rigid normalization, checked inside _validate_and_wrap_block)
-        raw_items = res.get("solution", {}).get("layout", {}).get("placed_items") or []
-        norm_items, _, _, _ = _normalize_x_and_align_y(data, raw_items)
-        y_ok, _, _ = check_items_within_y_bounds(data, norm_items, tol=1e-6)
-        if not y_ok:
-            return None
-        res["solution"]["layout"]["placed_items"] = norm_items
-    return parity._validate_and_wrap_block(data, k, res)
+    return blk
 
 
 def build_blocks_c1_i1(
@@ -380,70 +718,100 @@ def build_blocks_c1_i1(
     round_tag: str = "r1",
     use_i1a: bool = True,
     use_i1b: bool = True,
+    workers: int = 3,
+    reject_reasons: Counter[str] | None = None,
+    proxy_delta: float | None = None,
+    proxy_meta_out: list[dict[str, Any]] | None = None,
 ) -> tuple[dict[int, dict[str, Any]], list[dict[str, Any]]]:
-    """Run C1 block construction with I1a/I1b options, mirroring parity.build_blocks_c1."""
+    """Run C1 block construction with I1a/I1b options, reason tracking, and optional outer-proxy mode."""
     best_by_k: dict[int, dict[str, Any]] = dict(existing_blocks or {})
     events: list[dict[str, Any]] = []
     remaining = c1_deadline - time.perf_counter()
     if remaining < 5.0 or not ks:
         return best_by_k, events
 
-    def record(blk: dict[str, Any] | None, k: int, tag: str) -> None:
+    eff_workers = max(1, int(workers))
+
+    def record(blk: dict[str, Any] | None, k: int, tag: str, reason: str | None = None) -> None:
         if blk is None:
-            events.append({"tag": tag, "k": k, "ok": False})
+            rkey = reason or "unknown_reject"
+            events.append({"tag": tag, "k": k, "ok": False, "reason": rkey})
+            if reject_reasons is not None:
+                reject_reasons[rkey] += 1
             return
         events.append({"tag": tag, "k": k, "ok": True, "length": round(blk["length"], 2)})
         prev = best_by_k.get(k)
         if prev is None or blk["length"] < prev["length"]:
             best_by_k[k] = blk
 
+    def _make_base_doc(k: int) -> dict[str, Any] | None:
+        if proxy_delta is None:
+            return None
+        pdoc, pinfo = build_proxy_instance_doc(data, k, delta=proxy_delta)
+        if proxy_meta_out is not None:
+            proxy_meta_out.append({"k": int(k), **pinfo})
+        return pdoc
+
     if mode == "A":
-        seed_off = 0 if round_tag == "r1" else 100
+        seed_off = 0 if round_tag == "r1" else (200 if round_tag == "proxy" else 100)
         for idx, k in enumerate(ks):
             left = c1_deadline - time.perf_counter()
             per = left / (len(ks) - idx)
             if per < 4.0:
+                if reject_reasons is not None:
+                    reject_reasons["budget_too_small"] += 1
+                events.append({"tag": f"{round_tag}_A", "k": k, "ok": False, "reason": "budget_too_small"})
                 break
-            warm = best_by_k[k].get("raw_solution") if (round_tag != "r1" and k in best_by_k) else None
+            warm = best_by_k[k].get("raw_solution") if (round_tag not in ("r1", "proxy") and k in best_by_k) else None
             try:
-                blk = _make_one_block_i1(
+                base_override = _make_base_doc(k)
+                blk, reason = _make_one_block_i1_with_reason(
                     data,
                     k,
                     per,
                     seed + seed_off + idx,
                     folder / f"c1_{round_tag}_A_k{k}",
-                    workers=3,
+                    workers=eff_workers,
                     warm_doc=warm,
                     use_i1a=use_i1a,
                     use_i1b=use_i1b,
+                    base_doc_override=base_override,
                 )
-                record(blk, k, f"{round_tag}_A")
-            except Exception:  # noqa: BLE001
-                record(None, k, f"{round_tag}_A")
+                record(blk, k, f"{round_tag}_A", reason)
+            except Exception as exc:  # noqa: BLE001
+                record(None, k, f"{round_tag}_A", f"exception:{type(exc).__name__}")
     elif mode == "B":
-        with ThreadPoolExecutor(max_workers=3) as pool:
-            futs = {
-                pool.submit(
-                    _make_one_block_i1,
+        seed_off = 0 if round_tag == "r1" else (200 if round_tag == "proxy" else 100)
+        with ThreadPoolExecutor(max_workers=eff_workers) as pool:
+            futs = {}
+            for k in ks[:eff_workers]:
+                try:
+                    base_override = _make_base_doc(k)
+                except Exception as exc:  # noqa: BLE001
+                    record(None, k, f"{round_tag}_B", f"exception:{type(exc).__name__}")
+                    continue
+                fut = pool.submit(
+                    _make_one_block_i1_with_reason,
                     data,
                     k,
                     max(4.0, c1_deadline - time.perf_counter()),
-                    seed + 100 * (0 if round_tag == "r1" else 1) + k,
+                    seed + seed_off + k,
                     folder / f"c1_{round_tag}_B_k{k}",
                     1,
-                    best_by_k[k].get("raw_solution") if (round_tag != "r1" and k in best_by_k) else None,
+                    best_by_k[k].get("raw_solution") if (round_tag not in ("r1", "proxy") and k in best_by_k) else None,
                     False,
                     use_i1a,
                     use_i1b,
-                ): k
-                for k in ks[:3]
-            }
+                    base_override,
+                )
+                futs[fut] = k
             for fut in as_completed(futs):
                 k = futs[fut]
                 try:
-                    record(fut.result(), k, f"{round_tag}_B")
-                except Exception:  # noqa: BLE001
-                    record(None, k, f"{round_tag}_B")
+                    blk, reason = fut.result()
+                    record(blk, k, f"{round_tag}_B", reason)
+                except Exception as exc:  # noqa: BLE001
+                    record(None, k, f"{round_tag}_B", f"exception:{type(exc).__name__}")
     else:
         raise ValueError(f"Unsupported C1 mode: {mode}")
 
@@ -537,120 +905,156 @@ def _run_c3_attempt_i1(
     final_deadline: float | None = None,
     use_i1d: bool = True,
     use_i1c: bool = True,
+    workers: int = 3,
 ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
     """Run C3 compression: V2p-s1005 (pad_warm, sep=1.005, -e 0, jitter) if use_i1d else legacy parity C3."""
-    L = float(data["L"])
-    placed, length, n_kits, c2_method = parity.compose_blocks_c2(
-        data, blocks, variants, target_n=target_n, fallback_budget=3.0, deadline=deadline
-    )
-    if placed is None or n_kits != target_n:
-        return None, {"target": target_n, "ran": False, "reason": "cannot_compose_target"}
+    try:
+        L = float(data["L"])
+        placed, length, n_kits, c2_method = parity.compose_blocks_c2(
+            data, blocks, variants, target_n=target_n, fallback_budget=3.0, deadline=deadline
+        )
+        if placed is None or n_kits != target_n:
+            return None, {"target": target_n, "ran": False, "reason": "cannot_compose_target"}
 
-    run_ok, excess = parity.should_run_c3(length, L)
-    event: dict[str, Any] = {
-        "target": target_n,
-        "start_width": round(length, 3),
-        "excess": round(excess, 6),
-        "c2_method": c2_method,
-        "ran": False,
-        "mode": "v2p_s1005" if use_i1d else "parity_c3_c4",
-        "exact_geom": not use_i1d,
-    }
+        run_ok, excess = parity.should_run_c3(length, L)
+        event: dict[str, Any] = {
+            "target": target_n,
+            "start_width": round(length, 3),
+            "excess": round(excess, 6),
+            "c2_method": c2_method,
+            "ran": False,
+            "mode": "v2p_s1005" if use_i1d else "parity_c3_c4",
+            "exact_geom": not use_i1d,
+        }
 
-    if length <= L + 1e-6:
+        if length <= L + 1e-6:
+            sdoc = st.warm_doc(data, placed, target_n)
+            out = sb.to_output(data, sdoc)
+            ok, verdict, _ = parity.check_with_margin(data, out)
+            if ok and verdict.get("n") == target_n:
+                event.update(ran=False, direct_profile_fit=True, fit=True, valid=True, n=target_n)
+                return out, event
+
+        if not run_ok:
+            event["reason"] = f"excess>{C3_MAX_EXCESS:.2%}"
+            return None, event
+
+        # Enforce hard C3 deadline (<= 103.0s): never open a Sparrow run with < C3_MIN_RUN_S left
+        rem_sparrow = min(float(seconds), float(deadline) - time.perf_counter())
+        if rem_sparrow < C3_MIN_RUN_S:
+            event["reason"] = "c3_deadline_reached"
+            return None, event
+
+        eff_workers = max(1, int(workers))
+
+        if not use_i1d:
+            # Exact parity.py C3 behavior
+            sdoc = st.warm_doc(data, placed, target_n)
+            res, info = run_sparrow_deadline(
+                sdoc,
+                folder,
+                seconds=rem_sparrow,
+                seed=seed,
+                workers=eff_workers,
+                target_width=L,
+                shrink_step=SHRINK,
+                exact_geom=True,
+                tune_params=None,
+            )
+            event["ran"] = True
+            event.update(info)
+            if res is None:
+                event.update(fit=False, end_width=None)
+                return None, event
+            if final_deadline is not None and time.perf_counter() >= final_deadline:
+                event.update(fit=False, valid=False, reason="final_deadline_exceeded")
+                return None, event
+            end_w = float(res["solution"]["strip_width"])
+            event["end_width"] = round(end_w, 3)
+            if end_w > L + 1e-6:
+                event["fit"] = False
+                return None, event
+            out = sb.to_output(data, res)
+            ok, verdict, _ = parity.check_with_margin(data, out)
+            if final_deadline is not None and time.perf_counter() >= final_deadline:
+                event.update(fit=True, valid=False, reason="final_deadline_exceeded")
+                return None, event
+            event.update(fit=True, valid=ok, n=int(verdict.get("n", 0)))
+            if ok and verdict.get("n", 0) >= target_n:
+                return out, event
+            return None, event
+
+        # I1d: V2p-s1005 (compress-only -e 0, pad_warm with sep=1.005, NO --tune-file, micro-jitter rescue)
         sdoc = st.warm_doc(data, placed, target_n)
-        out = sb.to_output(data, sdoc)
-        ok, verdict, _ = parity.check_with_margin(data, out)
-        if ok and verdict.get("n") == target_n:
-            event.update(ran=False, direct_profile_fit=True, fit=True, valid=True, n=target_n)
-            return out, event
+        sdoc["solution"]["strip_width"] = float(max(length, float(sdoc["solution"]["strip_width"])))
+        sdoc["min_item_separation"] = I1D_SEP
+        padded_doc = pad_doc_warm(sdoc, sep=I1D_SEP)
 
-    if not run_ok:
-        event["reason"] = f"excess>{C3_MAX_EXCESS:.2%}"
-        return None, event
-
-    # Enforce hard C3 deadline (<= 103.0s): never open a Sparrow run with < C3_MIN_RUN_S left
-    rem_sparrow = min(float(seconds), float(deadline) - time.perf_counter())
-    if rem_sparrow < C3_MIN_RUN_S:
-        event["reason"] = "c3_deadline_reached"
-        return None, event
-
-    if not use_i1d:
-        # Exact parity.py C3 behavior
-        sdoc = st.warm_doc(data, placed, target_n)
         res, info = run_sparrow_deadline(
-            sdoc,
+            padded_doc,
             folder,
             seconds=rem_sparrow,
             seed=seed,
-            workers=3,
-            target_width=L,
-            shrink_step=SHRINK,
-            exact_geom=True,
+            workers=eff_workers,
+            target_width=None,
+            shrink_step=None,
+            compress_only=True,
+            exact_geom=False,
             tune_params=None,
+            compress_io_reserve=2,
         )
         event["ran"] = True
+        event["min_item_separation"] = I1D_SEP
         event.update(info)
-        if res is None:
+        if res is None or "solution" not in res:
             event.update(fit=False, end_width=None)
             return None, event
         if final_deadline is not None and time.perf_counter() >= final_deadline:
             event.update(fit=False, valid=False, reason="final_deadline_exceeded")
             return None, event
-        end_w = float(res["solution"]["strip_width"])
-        event["end_width"] = round(end_w, 3)
-        if end_w > L + 1e-6:
-            event["fit"] = False
-            return None, event
-        out = sb.to_output(data, res)
-        ok, verdict, _ = parity.check_with_margin(data, out)
-        if final_deadline is not None and time.perf_counter() >= final_deadline:
-            event.update(fit=True, valid=False, reason="final_deadline_exceeded")
-            return None, event
-        event.update(fit=True, valid=ok, n=int(verdict.get("n", 0)))
-        if ok and verdict.get("n", 0) >= target_n:
-            return out, event
-        return None, event
 
-    # I1d: V2p-s1005 (compress-only -e 0, pad_warm with sep=1.005, NO --tune-file, micro-jitter rescue)
-    sdoc = st.warm_doc(data, placed, target_n)
-    sdoc["solution"]["strip_width"] = float(max(length, float(sdoc["solution"]["strip_width"])))
-    sdoc["min_item_separation"] = I1D_SEP
-    padded_doc = pad_doc_warm(sdoc, sep=I1D_SEP)
+        unpadded_items = unpad_placed_items(res["solution"]["layout"]["placed_items"], sep=I1D_SEP)
+        out, vinfo = _validate_and_jitter_candidate(
+            data,
+            unpadded_items,
+            target_n=target_n,
+            seed=seed,
+            deadline=final_deadline,
+        )
+        event.update(vinfo)
+        return out, event
+    except Exception as exc:  # noqa: BLE001
+        return None, {"target": target_n, "ran": False, "error": f"{type(exc).__name__}: {exc}"}
 
-    res, info = run_sparrow_deadline(
-        padded_doc,
-        folder,
-        seconds=rem_sparrow,
-        seed=seed,
-        workers=3,
-        target_width=None,
-        shrink_step=None,
-        compress_only=True,
-        exact_geom=False,
-        tune_params=None,
-        compress_io_reserve=2,
-    )
-    event["ran"] = True
-    event["min_item_separation"] = I1D_SEP
-    event.update(info)
-    if res is None or "solution" not in res:
-        event.update(fit=False, end_width=None)
-        return None, event
-    if final_deadline is not None and time.perf_counter() >= final_deadline:
-        event.update(fit=False, valid=False, reason="final_deadline_exceeded")
-        return None, event
 
-    unpadded_items = unpad_placed_items(res["solution"]["layout"]["placed_items"], sep=I1D_SEP)
-    out, vinfo = _validate_and_jitter_candidate(
+# ---------------------------------------------------------------------------
+# Legacy fallback helper (A3 / B6 / zero-kit)
+# ---------------------------------------------------------------------------
+
+def run_legacy_fallback(
+    data: dict[str, Any],
+    budget: float,
+    seed: int,
+    workdir: Path,
+    threads: int,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Invoke legacy solver_v2 (solve_legacy path) bounded by remaining budget.
+
+    Compensates for solver_v2 (5s) + PS_DEEP (8s) internal reserves so actual wall time
+    tracks the requested budget without leaving ~13s unused, while never exceeding 105s.
+    """
+    import solver_v2 as default_solver  # noqa: E402
+
+    fb_budget = min(105.0, float(budget) + 11.0)
+    return default_solver.solve(
         data,
-        unpadded_items,
-        target_n=target_n,
+        profile="gap102",
+        budget=fb_budget,
         seed=seed,
-        deadline=final_deadline,
+        workdir=workdir,
+        threads=max(1, int(threads)),
+        rot_mode="hybrid",
     )
-    event.update(vinfo)
-    return out, event
 
 
 # ---------------------------------------------------------------------------
@@ -684,10 +1088,10 @@ def compute_deadlines(start: float, budget: float, use_i1c: bool) -> tuple[float
 
 
 # ---------------------------------------------------------------------------
-# Full parity_i1.py solve pipeline
+# Full parity_i1.py solve pipeline (with ROBUST1 Part A + Part B)
 # ---------------------------------------------------------------------------
 
-def solve(
+def _solve_core(
     data: dict[str, Any],
     budget: float = 120.0,
     seed: int = 42,
@@ -699,6 +1103,8 @@ def solve(
     use_i1b: bool = True,
     use_i1c: bool = True,
     use_i1d: bool = True,
+    threads: int | None = None,
+    output_transform: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     start = time.perf_counter()
     internal_budget, hard_deadline, work_deadline, c1_target_end = compute_deadlines(start, budget, use_i1c=use_i1c)
@@ -707,16 +1113,30 @@ def solve(
     folder.mkdir(parents=True, exist_ok=True)
     out_p = Path(output_path) if output_path is not None else None
 
+    workers = resolve_workers(threads)
     flags = {"i1a": bool(use_i1a), "i1b": bool(use_i1b), "i1c": bool(use_i1c), "i1d": bool(use_i1d)}
     timings: dict[str, float] = {}
-    log: dict[str, Any] = {"c1_mode": c1_mode, "flags": flags, "c4_exact_geom": not use_i1d}
+    reject_reasons: Counter[str] = Counter()
+    proxy_reject_reasons: Counter[str] = Counter()
+    log: dict[str, Any] = {
+        "c1_mode": c1_mode,
+        "flags": flags,
+        "workers": workers,
+        "c4_exact_geom": not use_i1d,
+    }
+
+    def write_atomic(cand: dict[str, Any]) -> None:
+        if out_p is None:
+            return
+        to_write = output_transform(cand) if output_transform is not None else cand
+        parity.atomic_write_json(out_p, to_write)
 
     # 1. Phase 0: safe baseline + immediate atomic write
     t_base0 = time.perf_counter()
     best, best_v, best_audit = parity.safe_baseline(data)
     best_n = int(best_v.get("n", 0))
     src = "baseline"
-    parity.atomic_write_json(out_p, best)
+    write_atomic(best)
     timings["baseline_s"] = round(time.perf_counter() - t_base0, 3)
     log["baseline"] = {"n": best_n, "valid": bool(best_v.get("valid")), "margin_ok": bool(best_audit.get("margin_ok"))}
 
@@ -727,7 +1147,7 @@ def solve(
             best, best_v, best_audit = cand, v, aud
             best_n = int(v["n"])
             src = cand_src
-            parity.atomic_write_json(out_p, best)
+            write_atomic(best)
             return True
         return False
 
@@ -735,132 +1155,252 @@ def solve(
     ub = math.floor(float(data["L"]) * float(data["W"]) / core.kit_area(data))
     ks = [k for k in range(1, 5) if k * npk <= max_pieces and k <= ub] or [1]
     log["ks"] = ks
+    log["ub"] = int(ub)
 
-    # 2. Phase C1 (~60s mark): block building with optional I1a + I1b
-    t_c1_0 = time.perf_counter()
     blocks_by_k: dict[int, dict[str, Any]] = {}
-    c1_events: list[dict[str, Any]] = []
-    if c1_target_end - t_c1_0 >= 5.0:
-        blocks_by_k, ev1 = build_blocks_c1_i1(
-            data,
-            ks,
-            c1_target_end,
-            seed,
-            folder,
-            mode=c1_mode,
-            round_tag="r1",
-            use_i1a=use_i1a,
-            use_i1b=use_i1b,
-        )
-        c1_events.extend(ev1)
-    timings["c1_r1_s"] = round(time.perf_counter() - t_c1_0, 3)
-
-    # 3. Phase C2: edge-profile block composition
-    t_c2_0 = time.perf_counter()
-    blocks = [blocks_by_k[k] for k in sorted(blocks_by_k)]
+    blocks: list[dict[str, Any]] = []
     variants: list[dict[str, Any]] = []
+    c1_events: list[dict[str, Any]] = []
     c2_info: dict[str, Any] = {}
-
-    def run_c2_and_adopt(tag: str) -> list[dict[str, Any]]:
-        nonlocal blocks, variants
-        blocks = [blocks_by_k[k] for k in sorted(blocks_by_k)]
-        if not blocks:
-            return []
-        variants = parity._prepare_block_variants(data, blocks)
-        placed, comp_len, comp_n, method = parity.compose_blocks_c2(
-            data, blocks, variants, target_n=None, fallback_budget=5.0, deadline=work_deadline
-        )
-        c2_info[tag] = {"n": comp_n, "length": round(comp_len, 2) if math.isfinite(comp_len) else None, "method": method}
-        if placed is not None and comp_len <= float(data["L"]) + 1e-6:
-            doc = st.warm_doc(data, placed, comp_n)
-            update_incumbent(sb.to_output(data, doc), "c2_blocks")
-        if best_n + 1 <= ub:
-            p_plus, len_plus, n_plus, m_plus = parity.compose_blocks_c2(
-                data, blocks, variants, target_n=best_n + 1, fallback_budget=2.0, deadline=work_deadline
-            )
-            if p_plus is not None and n_plus == best_n + 1 and len_plus <= float(data["L"]) + 1e-6:
-                doc_p = st.warm_doc(data, p_plus, n_plus)
-                if update_incumbent(sb.to_output(data, doc_p), "c2_profile_plus1"):
-                    c2_info[f"{tag}_plus1"] = {"n": n_plus, "length": round(len_plus, 2), "method": m_plus}
-        return variants
-
-    if blocks:
-        run_c2_and_adopt("r1")
-    timings["c2_s"] = round(time.perf_counter() - t_c2_0, 3)
-    log["c2"] = c2_info
-
-    # 4. Phase C3: conditional compression (excess <= 2%); reallocate to C1 if excess > 2%
-    t_c3_0 = time.perf_counter()
     c3_events: list[dict[str, Any]] = []
     c3_ran = False
     c1_extended = False
+    legacy_fallback_ran = False
 
-    if blocks and best_n + 1 <= ub:
-        rem = work_deadline - time.perf_counter()
-        p_n1, len_n1, n_n1, _ = parity.compose_blocks_c2(
-            data, blocks, variants, target_n=best_n + 1, fallback_budget=2.0, deadline=work_deadline
-        )
-        can_c3, excess_n1 = parity.should_run_c3(len_n1, float(data["L"]))
-        log["c3_initial_excess"] = round(excess_n1, 6) if math.isfinite(excess_n1) else None
-
-        if not can_c3 and rem >= 12.0:
-            c1_extended = True
-            t_ext0 = time.perf_counter()
-            ext_deadline = work_deadline - 4.0
-            blocks_by_k, ev2 = build_blocks_c1_i1(
+    def _invoke_legacy(tag: str) -> None:
+        nonlocal legacy_fallback_ran
+        if legacy_fallback_ran:
+            return
+        rem_fb = hard_deadline - time.perf_counter() - 3.0
+        if rem_fb <= 5.0:
+            log[f"{tag}_skipped"] = f"rem_fb={round(rem_fb, 2)}<=5.0"
+            return
+        legacy_fallback_ran = True
+        t_fb0 = time.perf_counter()
+        try:
+            cand_fb, _ = run_legacy_fallback(
                 data,
-                ks,
-                ext_deadline,
-                seed,
-                folder,
-                mode=c1_mode,
-                existing_blocks=blocks_by_k,
-                round_tag="r2",
-                use_i1a=use_i1a,
-                use_i1b=use_i1b,
+                budget=rem_fb,
+                seed=seed,
+                workdir=folder / f"legacy_{tag}",
+                threads=workers,
             )
-            c1_events.extend(ev2)
-            timings["c1_r2_s"] = round(time.perf_counter() - t_ext0, 3)
-            run_c2_and_adopt("r2")
-            c3_events.append(
-                {
-                    "target": best_n + 1,
-                    "ran": False,
-                    "reallocated_to_c1": True,
-                    "excess": round(excess_n1, 6) if math.isfinite(excess_n1) else None,
-                }
-            )
-        elif can_c3 and rem >= C3_MIN_RUN_S:
-            attempt_idx = 0
-            while best_n + 1 <= ub:
-                rem_now = work_deadline - time.perf_counter()
-                min_needed = C3_MIN_RUN_S if attempt_idx == 0 else max(C3_MIN_RUN_S, C3_N2_MIN_SECONDS)
-                if rem_now < min_needed:
-                    break
-                target = best_n + 1
-                out_c3, ev = _run_c3_attempt_i1(
-                    data,
-                    blocks,
-                    variants,
-                    target,
-                    seconds=rem_now,
-                    seed=seed + 500 + attempt_idx,
-                    folder=folder / f"c3_{attempt_idx}",
-                    deadline=work_deadline,
-                    final_deadline=hard_deadline,
-                    use_i1d=use_i1d,
-                    use_i1c=use_i1c,
-                )
-                c3_events.append(ev)
-                if ev.get("ran"):
-                    c3_ran = True
-                attempt_idx += 1
-                if out_c3 is not None and time.perf_counter() < hard_deadline and update_incumbent(out_c3, "c3_i1d" if use_i1d else "c3_grow"):
-                    continue
-                break
+            adopted = update_incumbent(cand_fb, tag)
+            log[tag] = {"ran": True, "adopted": adopted, "n": best_n, "budget": round(rem_fb, 2)}
+        except Exception as exc:  # noqa: BLE001
+            log[f"{tag}_error"] = f"{type(exc).__name__}: {exc}"
+        timings[f"{tag}_s"] = round(time.perf_counter() - t_fb0, 3)
 
-    timings["c3_s"] = round(time.perf_counter() - t_c3_0, 3)
+    # B4: Early exit if baseline already reached upper bound U (or U == 0)
+    reached_ub = bool(ub == 0 or (ub >= 1 and best_n >= ub))
+    if reached_ub:
+        log["reached_ub"] = True
+        log["sparrow_ok"] = True
+    else:
+        # B6: Sparrow binary startup self-check
+        sparrow_ok, sparrow_msg = check_sparrow_binary()
+        log["sparrow_ok"] = bool(sparrow_ok)
+        if not sparrow_ok:
+            log["sparrow_check_error"] = sparrow_msg
+            print(
+                f"[parity_i1] WARNING: sparrow binary check failed ({sparrow_msg}); "
+                "using legacy solver_v2 fallback directly",
+                file=sys.stderr,
+                flush=True,
+            )
+            _invoke_legacy("sparrow_check_fallback")
+        else:
+            # 2. Phase C1 (~60s mark): block building with optional I1a + I1b + A1 reason logging
+            t_c1_0 = time.perf_counter()
+            if c1_target_end - t_c1_0 >= 5.0:
+                blocks_by_k, ev1 = build_blocks_c1_i1(
+                    data,
+                    ks,
+                    c1_target_end,
+                    seed,
+                    folder,
+                    mode=c1_mode,
+                    round_tag="r1",
+                    use_i1a=use_i1a,
+                    use_i1b=use_i1b,
+                    workers=workers,
+                    reject_reasons=reject_reasons,
+                )
+                c1_events.extend(ev1)
+            timings["c1_r1_s"] = round(time.perf_counter() - t_c1_0, 3)
+
+            # Part A2 & A3: rescue ONLY when C1 r1 produced no blocks at all
+            if not blocks_by_k:
+                rem_after_c1 = work_deadline - time.perf_counter()
+                if rem_after_c1 >= PROXY_MIN_REMAINING_S:
+                    t_px0 = time.perf_counter()
+                    proxy_ks = [k for k in (1, 2) if k <= ub and k * npk <= max_pieces] or [1]
+                    proxy_deadline = work_deadline - PROXY_RESERVE_S
+                    proxy_meta: list[dict[str, Any]] = []
+                    blocks_by_k, ev_px = build_blocks_c1_i1(
+                        data,
+                        proxy_ks,
+                        proxy_deadline,
+                        seed,
+                        folder,
+                        mode=c1_mode,
+                        round_tag="proxy",
+                        use_i1a=False,
+                        use_i1b=use_i1b,
+                        workers=workers,
+                        reject_reasons=proxy_reject_reasons,
+                        proxy_delta=PROXY_DEFAULT_DELTA,
+                        proxy_meta_out=proxy_meta,
+                    )
+                    c1_events.extend(ev_px)
+                    timings["c1_proxy_s"] = round(time.perf_counter() - t_px0, 3)
+                    log["c1_proxy"] = {
+                        "ran": True,
+                        "ks": proxy_ks,
+                        "blocks_found": sorted(blocks_by_k.keys()),
+                        "meta": proxy_meta,
+                    }
+                else:
+                    log["c1_proxy"] = {"ran": False, "reason": f"rem_s={round(rem_after_c1, 2)}<{PROXY_MIN_REMAINING_S}"}
+
+                # A3: if still no blocks after proxy (or < 25s left), fall back to legacy solver_v2
+                if not blocks_by_k:
+                    _invoke_legacy("legacy_fallback")
+
+            # 3. Phase C2: edge-profile block composition (wrapped in try per B1)
+            t_c2_0 = time.perf_counter()
+            blocks = [blocks_by_k[k] for k in sorted(blocks_by_k)]
+
+            def run_c2_and_adopt(tag: str) -> list[dict[str, Any]]:
+                nonlocal blocks, variants
+                try:
+                    blocks = [blocks_by_k[k] for k in sorted(blocks_by_k)]
+                    if not blocks:
+                        return []
+                    variants = parity._prepare_block_variants(data, blocks)
+                    placed, comp_len, comp_n, method = parity.compose_blocks_c2(
+                        data, blocks, variants, target_n=None, fallback_budget=5.0, deadline=work_deadline
+                    )
+                    c2_info[tag] = {
+                        "n": comp_n,
+                        "length": round(comp_len, 2) if math.isfinite(comp_len) else None,
+                        "method": method,
+                    }
+                    if placed is not None and comp_len <= float(data["L"]) + 1e-6:
+                        doc = st.warm_doc(data, placed, comp_n)
+                        update_incumbent(sb.to_output(data, doc), "c2_blocks")
+                    if best_n + 1 <= ub:
+                        p_plus, len_plus, n_plus, m_plus = parity.compose_blocks_c2(
+                            data, blocks, variants, target_n=best_n + 1, fallback_budget=2.0, deadline=work_deadline
+                        )
+                        if p_plus is not None and n_plus == best_n + 1 and len_plus <= float(data["L"]) + 1e-6:
+                            doc_p = st.warm_doc(data, p_plus, n_plus)
+                            if update_incumbent(sb.to_output(data, doc_p), "c2_profile_plus1"):
+                                c2_info[f"{tag}_plus1"] = {"n": n_plus, "length": round(len_plus, 2), "method": m_plus}
+                    return variants
+                except Exception as exc:  # noqa: BLE001
+                    c2_info[f"{tag}_error"] = f"{type(exc).__name__}: {exc}"
+                    return variants
+
+            if blocks and best_n < ub:
+                run_c2_and_adopt("r1")
+            timings["c2_s"] = round(time.perf_counter() - t_c2_0, 3)
+            log["c2"] = c2_info
+
+            # B4: check if C2 reached U
+            if ub >= 1 and best_n >= ub:
+                reached_ub = True
+                log["reached_ub"] = True
+
+            # 4. Phase C3: conditional compression (excess <= 2%); reallocate to C1 if excess > 2%
+            t_c3_0 = time.perf_counter()
+            if blocks and best_n + 1 <= ub and not reached_ub:
+                try:
+                    rem = work_deadline - time.perf_counter()
+                    p_n1, len_n1, n_n1, _ = parity.compose_blocks_c2(
+                        data, blocks, variants, target_n=best_n + 1, fallback_budget=2.0, deadline=work_deadline
+                    )
+                    can_c3, excess_n1 = parity.should_run_c3(len_n1, float(data["L"]))
+                    log["c3_initial_excess"] = round(excess_n1, 6) if math.isfinite(excess_n1) else None
+
+                    if not can_c3 and rem >= 12.0:
+                        c1_extended = True
+                        t_ext0 = time.perf_counter()
+                        ext_deadline = work_deadline - 4.0
+                        blocks_by_k, ev2 = build_blocks_c1_i1(
+                            data,
+                            ks,
+                            ext_deadline,
+                            seed,
+                            folder,
+                            mode=c1_mode,
+                            existing_blocks=blocks_by_k,
+                            round_tag="r2",
+                            use_i1a=use_i1a,
+                            use_i1b=use_i1b,
+                            workers=workers,
+                            reject_reasons=reject_reasons,
+                        )
+                        c1_events.extend(ev2)
+                        timings["c1_r2_s"] = round(time.perf_counter() - t_ext0, 3)
+                        run_c2_and_adopt("r2")
+                        c3_events.append(
+                            {
+                                "target": best_n + 1,
+                                "ran": False,
+                                "reallocated_to_c1": True,
+                                "excess": round(excess_n1, 6) if math.isfinite(excess_n1) else None,
+                            }
+                        )
+                        if ub >= 1 and best_n >= ub:
+                            reached_ub = True
+                            log["reached_ub"] = True
+                    elif can_c3 and rem >= C3_MIN_RUN_S:
+                        attempt_idx = 0
+                        while best_n + 1 <= ub:
+                            rem_now = work_deadline - time.perf_counter()
+                            min_needed = C3_MIN_RUN_S if attempt_idx == 0 else max(C3_MIN_RUN_S, C3_N2_MIN_SECONDS)
+                            if rem_now < min_needed:
+                                break
+                            target = best_n + 1
+                            out_c3, ev = _run_c3_attempt_i1(
+                                data,
+                                blocks,
+                                variants,
+                                target,
+                                seconds=rem_now,
+                                seed=seed + 500 + attempt_idx,
+                                folder=folder / f"c3_{attempt_idx}",
+                                deadline=work_deadline,
+                                final_deadline=hard_deadline,
+                                use_i1d=use_i1d,
+                                use_i1c=use_i1c,
+                                workers=workers,
+                            )
+                            c3_events.append(ev)
+                            if ev.get("ran"):
+                                c3_ran = True
+                            attempt_idx += 1
+                            if out_c3 is not None and time.perf_counter() < hard_deadline and update_incumbent(out_c3, "c3_i1d" if use_i1d else "c3_grow"):
+                                if ub >= 1 and best_n >= ub:
+                                    reached_ub = True
+                                    log["reached_ub"] = True
+                                    break
+                                continue
+                            break
+                except Exception as exc:  # noqa: BLE001
+                    c3_events.append({"target": best_n + 1, "ran": False, "error": f"{type(exc).__name__}: {exc}"})
+
+            timings["c3_s"] = round(time.perf_counter() - t_c3_0, 3)
+
+            # Fallback when baseline + C1/C2/C3 still produced 0 kits
+            if not best.get("placements") and not reached_ub:
+                _invoke_legacy("timed_original_default")
+
     log["c1_events"] = c1_events
+    log["c1_reject_reasons"] = dict(reject_reasons)
+    if proxy_reject_reasons:
+        log["c1_proxy_reject_reasons"] = dict(proxy_reject_reasons)
     log["c1_extended"] = c1_extended
     log["blocks"] = [
         {"k": b["k"], "length": round(b["length"], 2), "kits_per_m": round(1000.0 * b["k"] / b["length"], 4)}
@@ -869,32 +1409,10 @@ def solve(
     log["c3"] = c3_events
     log["c3_ran"] = c3_ran
 
-    # Fallback when baseline + C1 produced 0 kits
-    if not best.get("placements"):
-        rem_fb = hard_deadline - time.perf_counter() - 2.0
-        if rem_fb > 5.0:
-            try:
-                import solver_v2 as default_solver  # noqa: E402
-
-                cand_fb, _ = default_solver.solve(
-                    data,
-                    profile="gap102",
-                    budget=rem_fb,
-                    seed=seed,
-                    workdir=folder / "default_fallback",
-                    threads=3,
-                    rot_mode="hybrid",
-                )
-                if update_incumbent(cand_fb, "timed_original_default"):
-                    log["default_fallback"] = {"n": best_n}
-            except Exception as exc:  # noqa: BLE001
-                log["default_fallback_error"] = str(exc)
-
     # 5. Final reserve (hard stop at hard_deadline = 107.0s):
-    # If finalization is not finished by hard_deadline, discard new candidate and keep previously written atomic best.
     t_fin0 = time.perf_counter()
     jitter_info: dict[str, Any] = {"applied": False}
-    if src != "baseline" and best.get("placements") and time.perf_counter() < hard_deadline - 1.5:
+    if src not in ("baseline", "legacy_fallback", "sparrow_check_fallback", "timed_original_default") and best.get("placements") and time.perf_counter() < hard_deadline - 1.5:
         try:
             cand_j, jmeta = safety.micro_jitter(data, best, seed, deadline=hard_deadline - 0.5)
             if time.perf_counter() < hard_deadline:
@@ -902,7 +1420,7 @@ def solve(
                 if ok_j and int(vj.get("n", 0)) == best_n and time.perf_counter() < hard_deadline:
                     best, best_v, best_audit = cand_j, vj, aud_j
                     jitter_info = jmeta
-                    parity.atomic_write_json(out_p, best)
+                    write_atomic(best)
                 else:
                     jitter_info = {"applied": False, "discarded_after_final_deadline": True}
             else:
@@ -915,9 +1433,9 @@ def solve(
         if not ok_final:
             best, best_v, best_audit = parity.safe_baseline(data)
             src = "baseline_fallback"
-        parity.atomic_write_json(out_p, best)
+        write_atomic(best)
     elif out_p is not None and not out_p.exists():
-        parity.atomic_write_json(out_p, best)
+        write_atomic(best)
     timings["final_s"] = round(time.perf_counter() - t_fin0, 3)
     elapsed = time.perf_counter() - start
     timings["total_s"] = round(elapsed, 3)
@@ -927,6 +1445,9 @@ def solve(
         source=src,
         c1_mode=c1_mode,
         flags=flags,
+        workers=workers,
+        sparrow_ok=log.get("sparrow_ok", True),
+        c1_reject_reasons=dict(reject_reasons),
         c3_ran=c3_ran,
         c1_extended=c1_extended,
         c4_exact_geom=not use_i1d,
@@ -940,40 +1461,184 @@ def solve(
     return best, meta
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", required=True)
-    parser.add_argument("--output", required=True)
-    parser.add_argument("--budget", type=float, default=120.0)
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--c1-mode", default=DEFAULT_C1_MODE, choices=["A", "B"])
-    parser.add_argument("--max-block-pieces", type=int, default=96)
-    parser.add_argument("--i1a", action=argparse.BooleanOptionalAction, default=True, help="Enable I1a STEP3 parameters")
-    parser.add_argument("--i1b", action=argparse.BooleanOptionalAction, default=True, help="Enable I1b padded block strip height")
-    parser.add_argument("--i1c", action=argparse.BooleanOptionalAction, default=True, help="Enable I1c ~105s wall budget")
-    parser.add_argument("--i1d", action=argparse.BooleanOptionalAction, default=True, help="Enable I1d V2p-s1005 C3 compression")
-    args = parser.parse_args()
+def solve(
+    data: dict[str, Any],
+    budget: float = 120.0,
+    seed: int = 42,
+    workdir: Path | str | None = None,
+    output_path: Path | str | None = None,
+    c1_mode: str = DEFAULT_C1_MODE,
+    max_pieces: int = 96,
+    use_i1a: bool = True,
+    use_i1b: bool = True,
+    use_i1c: bool = True,
+    use_i1d: bool = True,
+    threads: int | None = None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    start = time.perf_counter()
+    out_p = Path(output_path) if output_path is not None else None
+    folder = Path(workdir or "work")
+    folder.mkdir(parents=True, exist_ok=True)
 
-    data = json.loads(Path(args.input).read_text(encoding="utf-8-sig"))
-    out = Path(args.output)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    best, meta = solve(
+    # B2: Fast check for pieces that cannot fit the sheet in any rotation
+    fits_all, bad_ids = all_pieces_fit_sheet(data)
+    if not fits_all:
+        empty: dict[str, Any] = {"placements": []}
+        parity.atomic_write_json(out_p, empty)
+        _, v_empty, aud_empty = parity.check_with_margin(data, empty)
+        elapsed = time.perf_counter() - start
+        meta = dict(
+            v_empty,
+            source="unplaceable_fast_exit",
+            c1_mode=c1_mode,
+            flags={"i1a": bool(use_i1a), "i1b": bool(use_i1b), "i1c": bool(use_i1c), "i1d": bool(use_i1d)},
+            workers=resolve_workers(threads),
+            sparrow_ok=True,
+            c1_reject_reasons={},
+            c3_ran=False,
+            c1_extended=False,
+            c4_exact_geom=not use_i1d,
+            internal_budget=float(budget),
+            timings={"total_s": round(elapsed, 3)},
+            jitter={"applied": False},
+            margin=aud_empty,
+            elapsed=elapsed,
+            log={"unplaceable_pieces": bad_ids, "c1_reject_reasons": {}, "sparrow_ok": True},
+        )
+        return empty, meta
+
+    # B3: When W > L, solve on swapped W x L (proper -90 deg rotation) and transform output back
+    if float(data["W"]) > float(data["L"]):
+        orig_L = float(data["L"])
+        swapped_data = rotate_instance_w_gt_l(data)
+        best_rot, meta_rot = _solve_core(
+            swapped_data,
+            budget=budget,
+            seed=seed,
+            workdir=folder / "swapped",
+            output_path=out_p,
+            c1_mode=c1_mode,
+            max_pieces=max_pieces,
+            use_i1a=use_i1a,
+            use_i1b=use_i1b,
+            use_i1c=use_i1c,
+            use_i1d=use_i1d,
+            threads=threads,
+            output_transform=lambda cand: unrotate_output_w_gt_l(cand, orig_L),
+        )
+        best_orig = unrotate_output_w_gt_l(best_rot, orig_L)
+        ok_orig, v_orig, aud_orig = parity.check_with_margin(data, best_orig)
+        if ok_orig:
+            parity.atomic_write_json(out_p, best_orig)
+            meta_out = dict(meta_rot)
+            meta_out.update(v_orig)
+            meta_out["margin"] = aud_orig
+            meta_out["w_gt_l_swapped"] = True
+            meta_out.setdefault("log", {})["w_gt_l_swapped"] = True
+            return best_orig, meta_out
+
+        # Swapped result failed original checker -> fall back to unswapped path with remaining budget
+        rem_budget = max(1.0, float(budget) - (time.perf_counter() - start))
+        best_fb, meta_fb = _solve_core(
+            data,
+            budget=rem_budget,
+            seed=seed,
+            workdir=folder / "unswapped_fallback",
+            output_path=out_p,
+            c1_mode=c1_mode,
+            max_pieces=max_pieces,
+            use_i1a=use_i1a,
+            use_i1b=use_i1b,
+            use_i1c=use_i1c,
+            use_i1d=use_i1d,
+            threads=threads,
+        )
+        meta_fb["w_gt_l_swapped"] = False
+        meta_fb.setdefault("log", {})["w_gt_l_swap_failed_original_checker"] = True
+        return best_fb, meta_fb
+
+    return _solve_core(
         data,
-        budget=args.budget,
-        seed=args.seed,
-        workdir=out.parent / "work",
-        output_path=out,
-        c1_mode=args.c1_mode,
-        max_pieces=args.max_block_pieces,
-        use_i1a=args.i1a,
-        use_i1b=args.i1b,
-        use_i1c=args.i1c,
-        use_i1d=args.i1d,
+        budget=budget,
+        seed=seed,
+        workdir=folder,
+        output_path=out_p,
+        c1_mode=c1_mode,
+        max_pieces=max_pieces,
+        use_i1a=use_i1a,
+        use_i1b=use_i1b,
+        use_i1c=use_i1c,
+        use_i1d=use_i1d,
+        threads=threads,
     )
-    parity.atomic_write_json(out, best)
-    out.with_suffix(".metrics.json").write_text(json.dumps(meta, indent=2, default=str), encoding="utf-8")
-    print(json.dumps({k: v for k, v in meta.items() if k != "log"}, default=str), flush=True)
-    return 0
+
+
+def _extract_output_arg(argv: list[str]) -> Path | None:
+    for i, tok in enumerate(argv):
+        if tok == "--output" and i + 1 < len(argv):
+            return Path(argv[i + 1])
+        if tok.startswith("--output="):
+            return Path(tok.split("=", 1)[1])
+    return None
+
+
+def _has_valid_existing_output(path: Path) -> bool:
+    if not path.is_file():
+        return False
+    try:
+        obj = json.loads(path.read_text(encoding="utf-8"))
+        return isinstance(obj, dict) and isinstance(obj.get("placements"), list)
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def main() -> int:
+    out_hint = _extract_output_arg(sys.argv[1:])
+    try:
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument("--input", required=True)
+        parser.add_argument("--output", required=True)
+        parser.add_argument("--budget", type=float, default=120.0)
+        parser.add_argument("--seed", type=int, default=42)
+        parser.add_argument("--threads", type=int, default=None)
+        parser.add_argument("--c1-mode", default=DEFAULT_C1_MODE, choices=["A", "B"])
+        parser.add_argument("--max-block-pieces", type=int, default=96)
+        parser.add_argument("--i1a", action=argparse.BooleanOptionalAction, default=True, help="Enable I1a STEP3 parameters")
+        parser.add_argument("--i1b", action=argparse.BooleanOptionalAction, default=True, help="Enable I1b padded block strip height")
+        parser.add_argument("--i1c", action=argparse.BooleanOptionalAction, default=True, help="Enable I1c ~105s wall budget")
+        parser.add_argument("--i1d", action=argparse.BooleanOptionalAction, default=True, help="Enable I1d V2p-s1005 C3 compression")
+        args = parser.parse_args()
+
+        out = Path(args.output)
+        out_hint = out
+        out.parent.mkdir(parents=True, exist_ok=True)
+        data = json.loads(Path(args.input).read_text(encoding="utf-8-sig"))
+        best, meta = solve(
+            data,
+            budget=args.budget,
+            seed=args.seed,
+            workdir=out.parent / "work",
+            output_path=out,
+            c1_mode=args.c1_mode,
+            max_pieces=args.max_block_pieces,
+            use_i1a=args.i1a,
+            use_i1b=args.i1b,
+            use_i1c=args.i1c,
+            use_i1d=args.i1d,
+            threads=args.threads,
+        )
+        parity.atomic_write_json(out, best)
+        out.with_suffix(".metrics.json").write_text(json.dumps(meta, indent=2, default=str), encoding="utf-8")
+        print(json.dumps({k: v for k, v in meta.items() if k != "log"}, default=str), flush=True)
+        return 0
+    except BaseException:  # noqa: BLE001
+        traceback.print_exc(file=sys.stderr)
+        if out_hint is not None and not _has_valid_existing_output(out_hint):
+            try:
+                parity.atomic_write_json(out_hint, {"placements": []})
+            except Exception:  # noqa: BLE001
+                traceback.print_exc(file=sys.stderr)
+        return 0
 
 
 if __name__ == "__main__":
