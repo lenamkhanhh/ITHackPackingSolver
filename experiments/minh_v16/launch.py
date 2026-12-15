@@ -43,4 +43,3 @@ def launch(i):
     g('-c','credential.helper=','-c','credential.helper=!gh auth git-credential','push','https://github.com/'+owner+'/geo-sweeps.git','HEAD:refs/heads/codex/minh-v16-run')
     print(owner,cases[i::6],flush=True)
 with cf.ThreadPoolExecutor(6) as pool:list(pool.map(launch,range(6)))
-
