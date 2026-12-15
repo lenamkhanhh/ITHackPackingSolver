@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import json
 import math
+import os
 from pathlib import Path
 import sys
+import time
 
 import pytest
 
@@ -106,6 +108,8 @@ def test_all_flags_off_matches_parity(monkeypatch, tmp_path):
 
     monkeypatch.setattr(parity, "run_sparrow_deadline", fake_run_parity)
     monkeypatch.setattr(parity_i1, "run_sparrow_deadline", fake_run_i1)
+    monkeypatch.setattr(parity_i1, "check_sparrow_binary", lambda *a, **k: (True, "ok"))
+    monkeypatch.setattr(parity_i1, "resolve_workers", lambda threads=None, **k: 3 if threads is None else max(1, int(threads)))
 
     out_p = tmp_path / "p.json"
     out_i = tmp_path / "i.json"
@@ -217,6 +221,7 @@ def test_deadline_exhausted_still_writes_valid_output(monkeypatch, tmp_path):
         return None, {"returncode": "timeout", "hard_killed": True, "exact_geom": False}
 
     monkeypatch.setattr(parity_i1, "run_sparrow_deadline", never_called_or_timeout)
+    monkeypatch.setattr(parity_i1, "check_sparrow_binary", lambda *a, **k: (True, "ok"))
     out_path = tmp_path / "timeout_out.json"
     best, meta = parity_i1.solve(
         data,
@@ -259,6 +264,7 @@ def test_c3_does_not_open_after_103s(monkeypatch, tmp_path):
 
     monkeypatch.setattr(parity_i1.time, "perf_counter", fake_clock)
     monkeypatch.setattr(parity_i1, "run_sparrow_deadline", fake_sparrow)
+    monkeypatch.setattr(parity_i1, "check_sparrow_binary", lambda *a, **k: (True, "ok"))
 
     out_path = tmp_path / "c3_cap.json"
     best, meta = parity_i1.solve(
@@ -336,6 +342,7 @@ def test_finalization_past_107s_keeps_previous_valid_output(monkeypatch, tmp_pat
 
     monkeypatch.setattr(parity_i1.time, "perf_counter", fake_clock)
     monkeypatch.setattr(parity_i1, "run_sparrow_deadline", fake_sparrow)
+    monkeypatch.setattr(parity_i1, "check_sparrow_binary", lambda *a, **k: (True, "ok"))
 
     out_path = tmp_path / "final_cap.json"
     best, meta = parity_i1.solve(
@@ -357,3 +364,332 @@ def test_finalization_past_107s_keeps_previous_valid_output(monkeypatch, tmp_pat
     assert verdict["n"] == 2
     assert meta["n"] == 2
     assert any(ev.get("reason") == "final_deadline_exceeded" for ev in meta["log"]["c3"])
+
+
+# ---------------------------------------------------------------------------
+# ROBUST1 unit tests (Part A: A1-A3, Part B: B1-B6; no Sparrow calls)
+# ---------------------------------------------------------------------------
+
+def test_a1_a3_no_blocks_logs_reasons_and_calls_legacy_fallback(monkeypatch, tmp_path):
+    """A1/A3: when C1 (and proxy) produce no blocks, reasons are counted and legacy fallback is called & adopted."""
+    data = _make_rect_case(L=100, W=50, pw=20.0, ph=20.0)
+    sparrow_calls = []
+    legacy_calls = []
+
+    def fail_sparrow(doc, folder, seconds, seed, workers=1, **kwargs):
+        sparrow_calls.append({"sep": doc.get("min_item_separation"), "seconds": seconds})
+        return None, {"returncode": "timeout", "hard_killed": True, "output_exists": False}
+
+    # Build a valid 6-kit candidate (better than baseline if needed, or strictly better than fake baseline)
+    def fake_baseline(_data):
+        empty = {"placements": []}
+        _, v, aud = parity.check_with_margin(_data, empty)
+        return empty, v, aud
+
+    def fake_legacy(_data, budget, seed, workdir, threads):
+        legacy_calls.append({"budget": budget, "seed": seed, "threads": threads})
+        # Return valid 2-kit layout
+        placed = [
+            {"item_id": 0, "transformation": {"rotation": 0.0, "translation": [0.0, 0.0]}},
+            {"item_id": 0, "transformation": {"rotation": 0.0, "translation": [22.0, 0.0]}},
+        ]
+        out = sb.to_output(_data, st.warm_doc(_data, placed, 2))
+        return out, {"n": 2}
+
+    monkeypatch.setattr(parity_i1, "check_sparrow_binary", lambda *a, **k: (True, "ok"))
+    monkeypatch.setattr(parity_i1, "run_sparrow_deadline", fail_sparrow)
+    monkeypatch.setattr(parity, "safe_baseline", fake_baseline)
+    monkeypatch.setattr(parity_i1, "run_legacy_fallback", fake_legacy)
+
+    out_path = tmp_path / "a3_out.json"
+    best, meta = parity_i1.solve(data, budget=120.0, seed=42, workdir=tmp_path / "work", output_path=out_path)
+
+    assert len(legacy_calls) == 1
+    assert meta["n"] == 2
+    assert meta["source"] == "legacy_fallback"
+    assert meta["valid"] is True
+    assert meta["log"]["c1_reject_reasons"].get("sparrow_timeout", 0) >= 1
+    assert meta["log"]["c1_proxy"]["ran"] is True
+    assert out_path.exists()
+
+
+def test_a2_outer_proxy_contains_original():
+    """A2: outer proxy simplifies polygons while strictly containing the original shape."""
+    from shapely.geometry import Polygon
+
+    # Serrated rectangle with many teeth
+    verts = []
+    for i in range(20):
+        x = i * 2.0
+        verts.append([x, 0.0])
+        verts.append([x + 1.0, 0.12])
+    verts.extend([[40.0, 0.0], [40.0, 20.0], [0.0, 20.0]])
+    orig = Polygon(verts)
+    proxy_verts, d_used, min_clr = parity_i1.build_outer_proxy_polygon(verts, delta=0.25)
+    proxy = Polygon(proxy_verts)
+    assert proxy.is_valid
+    assert proxy.contains(orig)
+    assert d_used >= 0.25
+    assert min_clr > 0.0
+
+    data = {"L": 200, "W": 80, "pieces": [{"id": "ser", "quantity": 1, "vertices": verts}, {"id": "c", "quantity": 1, "radius": 5}]}
+    doc, info = parity_i1.build_proxy_instance_doc(data, k=1, delta=0.25)
+    assert doc["min_item_separation"] >= 1.02 - 2.0 * 0.25 - 1e-9
+    assert info["min_clearance_mm"] >= 0.0
+
+
+def test_b1_main_exception_exits_zero_and_writes_valid_output(monkeypatch, tmp_path, capsys):
+    """B1: unhandled exception in main() still exits 0, logs traceback to stderr, and guarantees valid JSON output."""
+    inp = tmp_path / "in.json"
+    inp.write_text(json.dumps(_make_rect_case()), encoding="utf-8")
+
+    # Case 1: no existing output -> writes {"placements": []}
+    out1 = tmp_path / "out1.json"
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("synthetic boom")
+
+    monkeypatch.setattr(parity_i1, "solve", boom)
+    monkeypatch.setattr(sys, "argv", ["parity_i1.py", "--input", str(inp), "--output", str(out1)])
+    rc = parity_i1.main()
+    assert rc == 0
+    assert json.loads(out1.read_text(encoding="utf-8")) == {"placements": []}
+    assert "synthetic boom" in capsys.readouterr().err
+
+    # Case 2: valid existing atomic output -> preserved untouched
+    out2 = tmp_path / "out2.json"
+    existing = {"placements": [{"piece_id": "p0", "vertices": [[0, 0], [20, 0], [20, 20], [0, 20]]}]}
+    out2.write_text(json.dumps(existing), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["parity_i1.py", "--input", str(inp), "--output", str(out2)])
+    rc2 = parity_i1.main()
+    assert rc2 == 0
+    assert json.loads(out2.read_text(encoding="utf-8")) == existing
+
+
+def test_b1_sigint_valueerror_falls_back_to_terminate(monkeypatch, tmp_path):
+    """B1: ValueError from send_signal(SIGINT) (Windows) falls back to terminate()/kill() cleanly."""
+    import subprocess as sp
+
+    events = {"terminated": False, "killed": False}
+
+    class FakeProc:
+        returncode = 0
+
+        def wait(self, timeout=None):
+            if not events["terminated"]:
+                raise sp.TimeoutExpired(cmd="fake", timeout=timeout or 1.0)
+            return 0
+
+        def send_signal(self, sig):
+            raise ValueError("SIGINT unsupported on Windows")
+
+        def terminate(self):
+            events["terminated"] = True
+
+        def kill(self):
+            events["killed"] = True
+
+    monkeypatch.setattr(parity_i1.subprocess, "Popen", lambda *a, **k: FakeProc())
+    res, info = parity_i1.run_sparrow_deadline(
+        {"name": "kit", "strip_height": 50.0, "items": []},
+        tmp_path / "sig_test",
+        seconds=2.0,
+        seed=42,
+        workers=1,
+    )
+    assert res is None
+    assert info["stop_signal_sent"] is True
+    assert events["terminated"] is True
+
+
+def test_b1_c2_and_c3_exceptions_keep_incumbent(monkeypatch, tmp_path):
+    """B1: exceptions inside C2 or C3 are caught and the valid incumbent is preserved."""
+    data = _make_rect_case(L=100, W=50, pw=20.0, ph=20.0)
+
+    def fake_sparrow(doc, folder, seconds, seed, workers=1, **kwargs):
+        k = int(doc["items"][0]["demand"])
+        return _fake_block_solution(k, parity.SEP, padded=True, strip_h=float(data["W"])), {"returncode": 0, "hard_killed": False}
+
+    monkeypatch.setattr(parity_i1, "check_sparrow_binary", lambda *a, **k: (True, "ok"))
+    monkeypatch.setattr(parity_i1, "run_sparrow_deadline", fake_sparrow)
+    monkeypatch.setattr(parity, "_prepare_block_variants", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("c2 crash")))
+
+    best, meta = parity_i1.solve(data, budget=60.0, seed=42, workdir=tmp_path / "work", output_path=tmp_path / "out.json")
+    assert meta["valid"] is True
+    assert meta["n"] >= 1
+    assert "r1_error" in meta["log"]["c2"]
+
+    # Also verify _run_c3_attempt_i1 catches internal exceptions cleanly
+    monkeypatch.setattr(parity, "compose_blocks_c2", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("c3 crash")))
+    cand_c3, ev_c3 = parity_i1._run_c3_attempt_i1(
+        data, [], [], target_n=2, seconds=20.0, seed=42, folder=tmp_path / "c3e", deadline=time.perf_counter() + 20.0
+    )
+    assert cand_c3 is None
+    assert "c3 crash" in ev_c3.get("error", "")
+
+
+def test_b2_unplaceable_piece_fast_empty_exit(monkeypatch, tmp_path):
+    """B2: piece that cannot fit sheet in any rotation exits fast with empty placements and no solver calls."""
+    called = {"sparrow": 0, "legacy": 0}
+    monkeypatch.setattr(parity_i1, "run_sparrow_deadline", lambda *a, **k: (called.__setitem__("sparrow", 1), None)[1])
+    monkeypatch.setattr(parity_i1, "run_legacy_fallback", lambda *a, **k: (called.__setitem__("legacy", 1), None)[1])
+
+    # Unplaceable circle (diameter 60 > min(100, 50))
+    data_circ = {"L": 100, "W": 50, "pieces": [{"id": "big_c", "quantity": 1, "radius": 30}]}
+    out_c = tmp_path / "unp_c.json"
+    best_c, meta_c = parity_i1.solve(data_circ, budget=120.0, workdir=tmp_path / "wc", output_path=out_c)
+    assert best_c == {"placements": []}
+    assert json.loads(out_c.read_text(encoding="utf-8")) == {"placements": []}
+    assert meta_c["source"] == "unplaceable_fast_exit"
+    assert meta_c["elapsed"] < 2.0
+
+    # Unplaceable polygon (200x10 bar cannot fit 100x50 even diagonally, max diag = sqrt(100^2+50^2) ~ 111.8)
+    data_poly = {
+        "L": 100,
+        "W": 50,
+        "pieces": [{"id": "long_bar", "quantity": 1, "vertices": [[0, 0], [200, 0], [200, 10], [0, 10]]}],
+    }
+    best_p, meta_p = parity_i1.solve(data_poly, budget=120.0, workdir=tmp_path / "wp", output_path=tmp_path / "unp_p.json")
+    assert best_p == {"placements": []}
+    assert meta_p["source"] == "unplaceable_fast_exit"
+    assert meta_p["elapsed"] < 2.0
+    assert called == {"sparrow": 0, "legacy": 0}
+
+
+def test_b3_w_gt_l_axis_swap_roundtrip_and_checker(monkeypatch, tmp_path):
+    """B3: W > L rotation + inverse rotation restores exact coordinates and passes original checker."""
+    orig_data = {
+        "L": 60,
+        "W": 150,
+        "pieces": [
+            {"id": "poly", "quantity": 1, "vertices": [[0.0, 0.0], [20.0, 0.0], [20.0, 10.0], [0.0, 10.0]]},
+            {"id": "circ", "quantity": 1, "radius": 8.0},
+        ],
+    }
+    orig_out = {
+        "placements": [
+            {"set_id": 0, "piece_id": "poly", "vertices": [[5.0, 10.0], [25.0, 10.0], [25.0, 20.0], [5.0, 20.0]]},
+            {"set_id": 0, "piece_id": "circ", "center": [40.0, 90.0]},
+        ]
+    }
+    ok0, v0, aud0 = parity.check_with_margin(orig_data, orig_out)
+    assert ok0 is True and v0["n"] == 1
+
+    # Forward -> inverse roundtrip exactness
+    swapped_data = parity_i1.rotate_instance_w_gt_l(orig_data)
+    assert swapped_data["L"] == 150 and swapped_data["W"] == 60
+    swapped_out = parity_i1.rotate_output_w_gt_l(orig_out, orig_L=orig_data["L"])
+    ok_sw, v_sw, _ = parity.check_with_margin(swapped_data, swapped_out)
+    assert ok_sw is True and v_sw["n"] == 1
+
+    recovered = parity_i1.unrotate_output_w_gt_l(swapped_out, orig_L=orig_data["L"])
+    assert math.isclose(recovered["placements"][1]["center"][0], 40.0, abs_tol=1e-9)
+    assert math.isclose(recovered["placements"][1]["center"][1], 90.0, abs_tol=1e-9)
+    for p_rec, p_ori in zip(recovered["placements"][0]["vertices"], orig_out["placements"][0]["vertices"]):
+        assert math.isclose(p_rec[0], p_ori[0], abs_tol=1e-9)
+        assert math.isclose(p_rec[1], p_ori[1], abs_tol=1e-9)
+    ok_rec, v_rec, _ = parity.check_with_margin(orig_data, recovered)
+    assert ok_rec is True and v_rec["n"] == 1
+
+    # End-to-end solve() on W > L uses swapped path and passes original checker
+    monkeypatch.setattr(parity_i1, "check_sparrow_binary", lambda *a, **k: (True, "ok"))
+    monkeypatch.setattr(parity_i1, "run_sparrow_deadline", lambda *a, **k: (None, {"returncode": 0, "hard_killed": False}))
+    monkeypatch.setattr(parity_i1, "run_legacy_fallback", lambda d, *a, **k: (parity.safe_baseline(d)[0], {}))
+    out_p = tmp_path / "w_gt_l.json"
+    best, meta = parity_i1.solve(orig_data, budget=15.0, workdir=tmp_path / "wgtl", output_path=out_p)
+    assert meta["w_gt_l_swapped"] is True
+    ok_f, v_f, aud_f = parity.check_with_margin(orig_data, json.loads(out_p.read_text(encoding="utf-8")))
+    assert ok_f is True and v_f["n"] >= 1 and aud_f["margin_ok"] is True
+
+
+def test_b4_reached_upper_bound_exits_early(monkeypatch, tmp_path):
+    """B4: when valid incumbent reaches U = floor(L*W / kit_area), exit immediately without Sparrow."""
+    # Sheet 42 x 20, piece 20 x 20 -> U = floor(840/400) = 2; baseline packs 2 cleanly (20 + 1.021 + 20 = 41.021 <= 42)
+    data = _make_rect_case(L=42, W=20, pw=20.0, ph=20.0)
+    sparrow_called = {"n": 0}
+    monkeypatch.setattr(
+        parity_i1,
+        "run_sparrow_deadline",
+        lambda *a, **k: (sparrow_called.__setitem__("n", sparrow_called["n"] + 1), (None, {}))[1],
+    )
+    out_p = tmp_path / "ub.json"
+    best, meta = parity_i1.solve(data, budget=120.0, workdir=tmp_path / "wub", output_path=out_p)
+    assert meta["n"] == 2
+    assert meta["valid"] is True
+    assert meta["log"].get("reached_ub") is True
+    assert sparrow_called["n"] == 0
+    assert out_p.exists()
+
+
+def test_b5_cpu_detection_cgroup_and_threads_override(monkeypatch, tmp_path):
+    """B5: detect_available_cpus uses sched_getaffinity/cpu_count + cgroup cpu.max; --threads takes priority."""
+    cg = tmp_path / "cpu.max"
+    cg.write_text("200000 100000\n", encoding="utf-8")
+
+    monkeypatch.setattr(os, "cpu_count", lambda: 8)
+    if hasattr(os, "sched_getaffinity"):
+        monkeypatch.setattr(os, "sched_getaffinity", lambda pid: {0, 1, 2, 3})
+
+    # cgroup caps 4/8 -> 2
+    assert parity_i1.detect_available_cpus(cg) == 2
+    assert parity_i1.resolve_workers(None, cgroup_cpu_max_path=cg) == 2
+
+    # cgroup "max" -> min(3, affinity_or_cpu_count) = 3
+    cg.write_text("max 100000\n", encoding="utf-8")
+    assert parity_i1.resolve_workers(None, cgroup_cpu_max_path=cg) == 3
+
+    # cgroup 1 core -> 1
+    cg.write_text("100000 100000\n", encoding="utf-8")
+    assert parity_i1.resolve_workers(None, cgroup_cpu_max_path=cg) == 1
+
+    # Explicit --threads overrides detection
+    assert parity_i1.resolve_workers(3, cgroup_cpu_max_path=cg) == 3
+    assert parity_i1.resolve_workers(1, cgroup_cpu_max_path=cg) == 1
+
+    # solve.py preserves --threads
+    import solve as default_solve
+
+    norm = default_solve._normalize_args(["--input", "a.json", "--output", "b.json", "--threads", "2"])
+    assert "--threads" in norm and norm[norm.index("--threads") + 1] == "2"
+
+
+def test_b6_broken_binary_goes_straight_to_legacy_fallback(monkeypatch, tmp_path, capsys):
+    """B6: broken Sparrow binary logs sparrow_ok=False, warns stderr, skips C1/C2/C3, and runs legacy fallback."""
+    # Direct check_sparrow_binary against a nonexistent file
+    ok_missing, msg_missing = parity_i1.check_sparrow_binary(str(tmp_path / "no_such_bin"))
+    assert ok_missing is False and "binary_not_found" in msg_missing
+
+    data = _make_rect_case(L=100, W=50, pw=20.0, ph=20.0)
+    sparrow_called = {"n": 0}
+    legacy_calls = []
+
+    def fake_baseline(_data):
+        empty = {"placements": []}
+        _, v, aud = parity.check_with_margin(_data, empty)
+        return empty, v, aud
+
+    def fake_legacy(_data, budget, seed, workdir, threads):
+        legacy_calls.append({"budget": budget, "threads": threads})
+        placed = [{"item_id": 0, "transformation": {"rotation": 0.0, "translation": [0.0, 0.0]}}]
+        return sb.to_output(_data, st.warm_doc(_data, placed, 1)), {"n": 1}
+
+    monkeypatch.setattr(parity_i1, "check_sparrow_binary", lambda *a, **k: (False, "OSError:Exec format error"))
+    monkeypatch.setattr(
+        parity_i1,
+        "run_sparrow_deadline",
+        lambda *a, **k: (sparrow_called.__setitem__("n", sparrow_called["n"] + 1), (None, {}))[1],
+    )
+    monkeypatch.setattr(parity, "safe_baseline", fake_baseline)
+    monkeypatch.setattr(parity_i1, "run_legacy_fallback", fake_legacy)
+
+    out_p = tmp_path / "b6.json"
+    best, meta = parity_i1.solve(data, budget=120.0, workdir=tmp_path / "wb6", output_path=out_p)
+    assert sparrow_called["n"] == 0
+    assert len(legacy_calls) == 1
+    assert legacy_calls[0]["budget"] > 90.0  # full remaining budget, not truncated to 20s
+    assert meta["log"]["sparrow_ok"] is False
+    assert meta["sparrow_ok"] is False
+    assert meta["source"] == "sparrow_check_fallback"
+    assert meta["n"] == 1
+    assert "sparrow binary check failed" in capsys.readouterr().err
+
