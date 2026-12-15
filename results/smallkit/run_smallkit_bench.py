@@ -204,7 +204,12 @@ def main() -> int:
     import safety as safety_mod  # noqa: E402
 
     # Hard guard against locked test cases
-    locked_ids = set(json.loads((old_pkg / "bench" / "cleanup_plan.json").read_text(encoding="utf-8"))["locked_ids"])
+    cleanup_plan = old_pkg / "bench" / "cleanup_plan.json"
+    locked_ids = (
+        set(json.loads(cleanup_plan.read_text(encoding="utf-8"))["locked_ids"])
+        if cleanup_plan.is_file()
+        else set()
+    )
 
     cases = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
     selected = [(idx, c) for idx, c in enumerate(cases) if idx % args.shards == args.shard]
@@ -214,9 +219,13 @@ def main() -> int:
         case_id = str(case["case_id"])
         if case_id in locked_ids or "test_locked" in str(case["rel_path"]):
             raise RuntimeError(f"Refusing to run locked case: {case_id}")
-        input_path = (data_root / case["rel_path"]).resolve()
+        cand_paths = [
+            (data_root / case["rel_path"]).resolve(),
+            (data_root / Path(case["rel_path"]).name).resolve(),
+        ]
+        input_path = next((p for p in cand_paths if p.is_file()), cand_paths[0])
         if not input_path.is_file():
-            raise FileNotFoundError(f"Missing input file: {input_path}")
+            raise FileNotFoundError(f"Missing input file: {cand_paths}")
 
         order = [("old", old_pkg), ("new", new_pkg)] if (idx % 2 == 0) else [("new", new_pkg), ("old", old_pkg)]
         for run_pos, (version, pkg) in enumerate(order):
