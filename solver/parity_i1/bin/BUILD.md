@@ -10,15 +10,17 @@ This document records the exact upstream sources, patches, build environment, AB
 
 | Binary | SHA-256 | Linking / Max Symbol Version |
 | --- | --- | --- |
-| `solver/parity_i1/bin/sparrow_i1` | `f7cfebb1668366abbaf4b2650261445e07d7ca65adefe37a899375e9101688d7` | musl `static-pie`, 0 `NEEDED` shared libraries |
+| `solver/parity_i1/bin/sparrow_i1` | `91a57d10c5ccc2c492310fdc86d61ed8a3ad8fd5a09845a5dcc1e89edfd0c1fa` | `GLIBC_2.17` max (`libm`, `libpthread`, `libc`, `libdl`) |
 | `solver/PS_WARM/bin/rebuilt_irregular` | `f92b744b7a6ca4dd0574fc410ff025d911ba0e7c68003b36205709f34b33e0f4` | `GLIBC_2.25` max (`libz`, `libpthread`, `libm`, `libc`, `ld-linux-x86-64`); `libstdc++` and `libgcc` statically linked |
 | `solver/PS_WARM/bin/warm_runner` | `cbdde1da43b46bec5591a72a09fda885ae1695722fe63c19190b5367861b8f5c` | `GLIBC_2.25` max (`libz`, `libpthread`, `libm`, `libc`, `ld-linux-x86-64`); `libstdc++` and `libgcc` statically linked |
 
-Provenance: built on GitHub Actions (`ubuntu-24.04`) via `lenamkhanhh/geo-sweeps` run [`49605705908`](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49605705908) using the build recipe from branch `codex/parallel-1` (`experiments/portable_bin/build.sh` / `build.yml`), and verified/exported via run [`49612392340`](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49612392340).
+Sparrow P was built in [run 49695037542](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49695037542) on Ubuntu 24.04 with Rust 1.100.1. The target applies to Sparrow only. The PS binaries still require glibc 2.25.
+
+PS binaries were built on GitHub Actions (`ubuntu-24.04`) via `lenamkhanhh/geo-sweeps` run [`49605705908`](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49605705908) using the build recipe from branch `codex/parallel-1` (`experiments/portable_bin/build.sh` / `build.yml`), and verified/exported via run [`49612392340`](https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49612392340).
 
 ---
 
-## 1. `solver/parity_i1/bin/sparrow_i1` (Rust / musl static PIE)
+## 1. `solver/parity_i1/bin/sparrow_i1` (Rust / glibc 2.17 PIE)
 
 - **Upstream**: [JeroenGar/sparrow](https://github.com/JeroenGar/sparrow) (MIT), pinned commit `6186a79ecc33ba74a4b559b74eb68910c830e073` (depends on [jagua-rs](https://github.com/JeroenGar/jagua-rs), MPL-2.0, pinned via `Cargo.lock`).
 - **Patches & Lockfile** (stored in `solver/parity_i1/bin/`, checksums in `SHA256SUMS`):
@@ -30,8 +32,10 @@ Provenance: built on GitHub Actions (`ubuntu-24.04`) via `lenamkhanhh/geo-sweeps
 ### Build commands (Ubuntu 24.04 x86-64)
 
 ```bash
-rustup target add x86_64-unknown-linux-musl
-sudo apt-get update -qq && sudo apt-get install -y musl-tools
+rustup toolchain install 1.100.1
+export RUSTUP_TOOLCHAIN=1.100.1
+python3 -m pip install ziglang==0.13.0
+cargo install cargo-zigbuild --version 0.25.0 --locked
 
 git clone -q https://github.com/JeroenGar/sparrow sp
 git -C sp checkout 6186a79ecc33ba74a4b559b74eb68910c830e073
@@ -42,12 +46,14 @@ git -C sp apply "$b/combined.patch"
 python3 "$b/tune_patch.py" sp
 python3 "$b/parity_c4_patch.py" sp
 
-cargo build --manifest-path sp/Cargo.toml --locked --release \
+cargo zigbuild --manifest-path sp/Cargo.toml --locked --release \
   --bin sparrow --features=only_final_svg \
-  --target x86_64-unknown-linux-musl
+  --target x86_64-unknown-linux-gnu.2.17
 
-cp sp/target/x86_64-unknown-linux-musl/release/sparrow solver/parity_i1/bin/sparrow_i1
-! readelf -d solver/parity_i1/bin/sparrow_i1 | grep NEEDED
+cp sp/target/x86_64-unknown-linux-gnu/release/sparrow solver/parity_i1/bin/sparrow_i1
+readelf -d "$b/sparrow_i1" | grep NEEDED
+objdump -T "$b/sparrow_i1" | grep -oE 'GLIBC_[0-9.]+' | sort -Vu | tail -1
+(cd "$b" && sha256sum -c SHA256SUMS)
 ```
 
 ---
