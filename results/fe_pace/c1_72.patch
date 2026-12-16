@@ -1,0 +1,11 @@
+--- a/solver/parity_i1/parity_i1.py
++++ b/solver/parity_i1/parity_i1.py
+@@ -1411,6 +1411,8 @@
+         final_reserve = 5.0 if internal_budget >= 15.0 else min(1.0, internal_budget * 0.2)
+         hard_deadline = start + internal_budget
+         work_deadline = hard_deadline - final_reserve
++    if use_i1c and b >= 120:
++        return internal_budget, hard_deadline, work_deadline, min(start+72.0, work_deadline-31.0)
+     c3_reserve = C3_MIN_SECONDS if internal_budget >= 80.0 else internal_budget * 0.35
+     c1_cap = 60.0 if use_i1c else min(60.0, internal_budget * 0.57)
+     c1_target_end = min(start + min(c1_cap, internal_budget * 0.57), work_deadline - c3_reserve - 5.0)
