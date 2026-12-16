@@ -44,6 +44,10 @@ from shapely.ops import unary_union
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 sys.path.insert(0, str(ROOT))
+import gap_b  # noqa: E402
+import gap_e  # noqa: E402
+import gap_l  # noqa: E402
+import gap_t  # noqa: E402
 import parity  # noqa: E402
 import safety  # noqa: E402
 import sblocks as sb  # noqa: E402
@@ -1008,6 +1012,8 @@ def build_blocks_c1_i1(
     reject_reasons: Counter[str] | None = None,
     proxy_delta: float | None = None,
     proxy_meta_out: list[dict[str, Any]] | None = None,
+    slot_weights: list[float] | None = None,
+    pool_by_k: dict[int, list[dict[str, Any]]] | None = None,
 ) -> tuple[dict[int, dict[str, Any]], list[dict[str, Any]]]:
     """Run C1 block construction with I1a/I1b options, reason tracking, and optional outer-proxy mode."""
     best_by_k: dict[int, dict[str, Any]] = dict(existing_blocks or {})
@@ -1026,6 +1032,8 @@ def build_blocks_c1_i1(
                 reject_reasons[rkey] += 1
             return
         events.append({"tag": tag, "k": k, "ok": True, "length": round(blk["length"], 2)})
+        if pool_by_k is not None:
+            pool_by_k.setdefault(int(k), []).append(blk)
         prev = best_by_k.get(k)
         if prev is None or blk["length"] < prev["length"]:
             best_by_k[k] = blk
@@ -1040,9 +1048,14 @@ def build_blocks_c1_i1(
 
     if mode == "A":
         seed_off = 0 if round_tag == "r1" else (200 if round_tag == "proxy" else 100)
+        use_w = slot_weights is not None and len(slot_weights) == len(ks)
         for idx, k in enumerate(ks):
             left = c1_deadline - time.perf_counter()
-            per = left / (len(ks) - idx)
+            if use_w:
+                rem_w = sum(slot_weights[idx:])
+                per = left * (slot_weights[idx] / rem_w) if rem_w > 0 else (left / (len(ks) - idx))
+            else:
+                per = left / (len(ks) - idx)
             if per < 4.0:
                 if reject_reasons is not None:
                     reject_reasons["budget_too_small"] += 1
@@ -1192,24 +1205,30 @@ def _run_c3_attempt_i1(
     use_i1d: bool = True,
     use_i1c: bool = True,
     workers: int = 3,
+    use_gap_e: bool = False,
+    placed_override: tuple[list[dict[str, Any]] | None, float, int, str] | None = None,
+    max_excess: float = C3_MAX_EXCESS,
 ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
-    """Run C3 compression: V2p-s1005 (pad_warm, sep=1.005, -e 0, jitter) if use_i1d else legacy parity C3."""
+    """Run C3 compression: V2p-s1005 (or gap_e two-stage when use_gap_e) if use_i1d else legacy parity C3."""
     try:
         L = float(data["L"])
-        placed, length, n_kits, c2_method = parity.compose_blocks_c2(
-            data, blocks, variants, target_n=target_n, fallback_budget=3.0, deadline=deadline
-        )
+        if placed_override is not None:
+            placed, length, n_kits, c2_method = placed_override
+        else:
+            placed, length, n_kits, c2_method = parity.compose_blocks_c2(
+                data, blocks, variants, target_n=target_n, fallback_budget=3.0, deadline=deadline
+            )
         if placed is None or n_kits != target_n:
             return None, {"target": target_n, "ran": False, "reason": "cannot_compose_target"}
 
-        run_ok, excess = parity.should_run_c3(length, L)
+        run_ok, excess = parity.should_run_c3(length, L, max_excess=max_excess)
         event: dict[str, Any] = {
             "target": target_n,
             "start_width": round(length, 3),
             "excess": round(excess, 6),
             "c2_method": c2_method,
             "ran": False,
-            "mode": "v2p_s1005" if use_i1d else "parity_c3_c4",
+            "mode": ("gap_e_two_stage" if use_gap_e else "v2p_s1005") if use_i1d else "parity_c3_c4",
             "exact_geom": not use_i1d,
         }
 
@@ -1222,7 +1241,7 @@ def _run_c3_attempt_i1(
                 return out, event
 
         if not run_ok:
-            event["reason"] = f"excess>{C3_MAX_EXCESS:.2%}"
+            event["reason"] = f"excess>{max_excess:.2%}"
             return None, event
 
         # Enforce hard C3 deadline (<= 103.0s): never open a Sparrow run with < C3_MIN_RUN_S left
@@ -1232,6 +1251,29 @@ def _run_c3_attempt_i1(
             return None, event
 
         eff_workers = max(1, int(workers))
+
+        if use_i1d and use_gap_e:
+            out_e, ev_e = gap_e.run_two_stage_c3(
+                data=data,
+                placed=placed,
+                start_length=length,
+                target_n=target_n,
+                rem_sparrow=rem_sparrow,
+                seed=seed,
+                folder=folder,
+                deadline=deadline,
+                final_deadline=final_deadline,
+                workers=eff_workers,
+                sep=I1D_SEP,
+                pad_fn=pad_doc_warm,
+                unpad_items_fn=unpad_placed_items,
+                normalize_fn=_normalize_x_and_align_y,
+                y_bounds_fn=check_items_within_y_bounds,
+                validate_jitter_fn=_validate_and_jitter_candidate,
+                run_sparrow_fn=run_sparrow_deadline,
+            )
+            ev_e["c2_method"] = c2_method
+            return out_e, ev_e
 
         if not use_i1d:
             # Exact parity.py C3 behavior
@@ -1391,6 +1433,10 @@ def _solve_core(
     use_i1d: bool = True,
     threads: int | None = None,
     early_exit_excess: float | None = None,
+    use_gap_b: bool = False,
+    use_gap_e: bool = False,
+    use_gap_t: bool = False,
+    use_gap_l: bool = False,
     output_transform: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     if early_exit_excess is not None:
@@ -1406,12 +1452,14 @@ def _solve_core(
 
     workers = resolve_workers(threads)
     flags = {"i1a": bool(use_i1a), "i1b": bool(use_i1b), "i1c": bool(use_i1c), "i1d": bool(use_i1d)}
+    gap_flags = {"b": bool(use_gap_b), "e": bool(use_gap_e), "t": bool(use_gap_t), "l": bool(use_gap_l)}
     timings: dict[str, float] = {}
     reject_reasons: Counter[str] = Counter()
     proxy_reject_reasons: Counter[str] = Counter()
     log: dict[str, Any] = {
         "c1_mode": c1_mode,
         "flags": flags,
+        "gap_flags": gap_flags,
         "workers": workers,
         "c4_exact_geom": not use_i1d,
         "early_exit_excess": early_exit_excess,
@@ -1511,12 +1559,27 @@ def _solve_core(
             _invoke_legacy("sparrow_check_fallback")
         else:
             # 2. Phase C1 (~60s mark): block building with optional I1a + I1b + A1 reason logging
+            c1_slot_weights: list[float] | None = None
+            if use_gap_t:
+                c1_target_end, c1_slot_weights, gap_t_sched = gap_t.choose_c1_schedule(
+                    npk, ub, ks, start, work_deadline, c1_target_end
+                )
+                log["gap_t"] = {"c1_schedule": gap_t_sched}
+
+            raw_pool_by_k: dict[int, list[dict[str, Any]]] = {}
+            diverse_pool_by_k: dict[int, list[dict[str, Any]]] = {}
+
             t_c1_0 = time.perf_counter()
             if c1_target_end - t_c1_0 >= 5.0:
+                if use_gap_b and (c1_target_end - t_c1_0) >= 24.0:
+                    # Keep exact same C1 budget: 80% primary (3-worker) + 20% parallel diverse wave (3x1-worker)
+                    primary_end = t_c1_0 + 0.80 * (c1_target_end - t_c1_0)
+                else:
+                    primary_end = c1_target_end
                 blocks_by_k, ev1 = build_blocks_c1_i1(
                     data,
                     ks,
-                    c1_target_end,
+                    primary_end,
                     seed,
                     folder,
                     mode=c1_mode,
@@ -1525,8 +1588,55 @@ def _solve_core(
                     use_i1b=use_i1b,
                     workers=workers,
                     reject_reasons=reject_reasons,
+                    slot_weights=c1_slot_weights,
+                    pool_by_k=raw_pool_by_k if use_gap_b else None,
                 )
                 c1_events.extend(ev1)
+
+                # Direction B: parallel diverse wave within the remaining C1 budget (zero extra time)
+                rem_div = c1_target_end - time.perf_counter()
+                if use_gap_b and blocks_by_k and rem_div >= 6.0:
+                    ranked_ks = sorted(
+                        blocks_by_k.keys(),
+                        key=lambda kk: (-(float(kk) / max(1e-6, float(blocks_by_k[kk]["length"]))), -kk),
+                    )
+                    div_targets = [ranked_ks[0]]
+                    if len(ranked_ks) >= 2:
+                        div_targets.append(ranked_ks[1])
+                    while len(div_targets) < max(1, workers):
+                        div_targets.append(ranked_ks[len(div_targets) % len(ranked_ks)])
+                    div_targets = div_targets[: max(1, workers)]
+                    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+                        futs = {
+                            pool.submit(
+                                _make_one_block_i1_with_reason,
+                                data,
+                                dk,
+                                max(4.0, c1_target_end - time.perf_counter()),
+                                seed + 301 + d_i * 17,
+                                folder / f"c1_div_i{d_i}_k{dk}",
+                                1,
+                                None,
+                                False,
+                                use_i1a,
+                                use_i1b,
+                                None,
+                            ): (d_i, dk)
+                            for d_i, dk in enumerate(div_targets)
+                        }
+                        for fut in as_completed(futs):
+                            d_i, dk = futs[fut]
+                            try:
+                                dblk, dreason = fut.result()
+                                if dblk is not None:
+                                    c1_events.append({"tag": "r1_div", "k": dk, "ok": True, "length": round(dblk["length"], 2)})
+                                    raw_pool_by_k.setdefault(int(dk), []).append(dblk)
+                                    if dblk["length"] < blocks_by_k[dk]["length"]:
+                                        blocks_by_k[dk] = dblk
+                                else:
+                                    c1_events.append({"tag": "r1_div", "k": dk, "ok": False, "reason": dreason or "div_fail"})
+                            except Exception as exc:  # noqa: BLE001
+                                c1_events.append({"tag": "r1_div", "k": dk, "ok": False, "reason": f"exception:{type(exc).__name__}"})
             timings["c1_r1_s"] = round(time.perf_counter() - t_c1_0, 3)
 
             if smallkit_used and len(data["pieces"]) == 1 and work_deadline - time.perf_counter() >= 3.0:
@@ -1535,6 +1645,8 @@ def _solve_core(
                     pair_blocks, pair_events = build_single_type_pair_blocks(data, ub, deadline=pair_deadline)
                     c1_events.extend(pair_events)
                     for pk, pblk in pair_blocks.items():
+                        if use_gap_b:
+                            raw_pool_by_k.setdefault(int(pk), []).append(pblk)
                         prev = blocks_by_k.get(pk)
                         if prev is None or pblk["length"] < prev["length"]:
                             blocks_by_k[pk] = pblk
@@ -1563,6 +1675,7 @@ def _solve_core(
                         reject_reasons=proxy_reject_reasons,
                         proxy_delta=PROXY_DEFAULT_DELTA,
                         proxy_meta_out=proxy_meta,
+                        pool_by_k=raw_pool_by_k if use_gap_b else None,
                     )
                     c1_events.extend(ev_px)
                     timings["c1_proxy_s"] = round(time.perf_counter() - t_px0, 3)
@@ -1579,9 +1692,62 @@ def _solve_core(
                 if not blocks_by_k:
                     _invoke_legacy("legacy_fallback")
 
+            # Direction L: bounded local destroy-and-repack inside individual blocks
+            if use_gap_l and blocks_by_k:
+                t_l0 = time.perf_counter()
+                try:
+                    blocks_by_k, gap_l_info = gap_l.refine_blocks_local(
+                        data,
+                        blocks_by_k,
+                        validate_fn=_validate_and_wrap_block_reason,
+                        work_deadline=work_deadline,
+                        pool_by_k=raw_pool_by_k if use_gap_b else None,
+                    )
+                    log["gap_l"] = gap_l_info
+                except Exception as exc:  # noqa: BLE001
+                    log["gap_l"] = {"ran": False, "error": f"{type(exc).__name__}:{exc}"}
+                timings["gap_l_s"] = round(time.perf_counter() - t_l0, 3)
+
+            # Direction B: build deduplicated diverse pool (<= 3 candidates/k, always keeping shortest)
+            def _refresh_diverse_pool() -> None:
+                nonlocal diverse_pool_by_k
+                if not use_gap_b or not blocks_by_k:
+                    diverse_pool_by_k = {}
+                    return
+                for kk, blk in blocks_by_k.items():
+                    raw_pool_by_k.setdefault(int(kk), []).append(blk)
+                with_comp = gap_b.build_composite_subblocks(
+                    data, {k: [v] for k, v in blocks_by_k.items()}, ks, _validate_and_wrap_block_reason
+                )
+                merged: dict[int, list[dict[str, Any]]] = {}
+                for kk in set(raw_pool_by_k) | set(with_comp):
+                    merged[kk] = list(raw_pool_by_k.get(kk, [])) + list(with_comp.get(kk, []))
+                diverse_pool_by_k = gap_b.select_diverse_pool(data, merged, max_per_k=gap_b.MAX_CANDIDATES_PER_K)
+
+            if use_gap_b and blocks_by_k:
+                _refresh_diverse_pool()
+
             # 3. Phase C2: edge-profile block composition (wrapped in try per B1)
             t_c2_0 = time.perf_counter()
             blocks = [blocks_by_k[k] for k in sorted(blocks_by_k)]
+
+            def _compose_c2(target_n: int | None, fallback_budget: float) -> tuple[list[dict[str, Any]] | None, float, int, str, dict[str, Any] | None]:
+                if use_gap_b and diverse_pool_by_k:
+                    p, l_val, n_k, m_used, b_diag = gap_b.compose_with_diversity(
+                        data,
+                        diverse_pool_by_k,
+                        blocks,
+                        variants,
+                        target_n=target_n,
+                        ub=ub,
+                        fallback_budget=fallback_budget,
+                        deadline=work_deadline,
+                    )
+                    return p, l_val, n_k, m_used, b_diag
+                p, l_val, n_k, m_used = parity.compose_blocks_c2(
+                    data, blocks, variants, target_n=target_n, fallback_budget=fallback_budget, deadline=work_deadline
+                )
+                return p, l_val, n_k, m_used, None
 
             def run_c2_and_adopt(tag: str) -> list[dict[str, Any]]:
                 nonlocal blocks, variants
@@ -1590,21 +1756,21 @@ def _solve_core(
                     if not blocks:
                         return []
                     variants = parity._prepare_block_variants(data, blocks)
-                    placed, comp_len, comp_n, method = parity.compose_blocks_c2(
-                        data, blocks, variants, target_n=None, fallback_budget=5.0, deadline=work_deadline
-                    )
+                    placed, comp_len, comp_n, method, b_diag_fit = _compose_c2(target_n=None, fallback_budget=5.0)
                     c2_info[tag] = {
                         "n": comp_n,
                         "length": round(comp_len, 2) if math.isfinite(comp_len) else None,
                         "method": method,
                     }
+                    if b_diag_fit is not None:
+                        log.setdefault("gap_b", {})[f"{tag}_fit"] = b_diag_fit
                     if placed is not None and comp_len <= float(data["L"]) + 1e-6:
                         doc = st.warm_doc(data, placed, comp_n)
                         update_incumbent(sb.to_output(data, doc), "c2_blocks")
                     if best_n + 1 <= ub:
-                        p_plus, len_plus, n_plus, m_plus = parity.compose_blocks_c2(
-                            data, blocks, variants, target_n=best_n + 1, fallback_budget=2.0, deadline=work_deadline
-                        )
+                        p_plus, len_plus, n_plus, m_plus, b_diag_p1 = _compose_c2(target_n=best_n + 1, fallback_budget=2.0)
+                        if b_diag_p1 is not None:
+                            log.setdefault("gap_b", {})[f"{tag}_plus1"] = b_diag_p1
                         if p_plus is not None and n_plus == best_n + 1 and len_plus <= float(data["L"]) + 1e-6:
                             doc_p = st.warm_doc(data, p_plus, n_plus)
                             if update_incumbent(sb.to_output(data, doc_p), "c2_profile_plus1"):
@@ -1625,21 +1791,133 @@ def _solve_core(
                 reached_ub = True
                 log["reached_ub"] = True
 
-            # 4. Phase C3: conditional compression (excess <= 2%); reallocate to C1 if excess > 2%
+            # 4. Phase C3: conditional compression (or adaptive T / two-stage E)
             t_c3_0 = time.perf_counter()
             if blocks and best_n + 1 <= ub and not reached_ub:
                 try:
                     rem = work_deadline - time.perf_counter()
                     t_ex0 = time.perf_counter()
-                    p_n1, len_n1, n_n1, _ = parity.compose_blocks_c2(
-                        data, blocks, variants, target_n=best_n + 1, fallback_budget=2.0, deadline=work_deadline
-                    )
+                    p_n1, len_n1, n_n1, m_n1, b_diag_n1 = _compose_c2(target_n=best_n + 1, fallback_budget=2.0)
                     timings["excess_check_s"] = round(time.perf_counter() - t_ex0, 3)
                     can_c3, excess_n1 = parity.should_run_c3(len_n1, float(data["L"]))
                     excess_n1_after_c2r1 = float(excess_n1) if math.isfinite(excess_n1) else None
                     log["c3_initial_excess"] = round(excess_n1, 6) if math.isfinite(excess_n1) else None
+                    if b_diag_n1 is not None:
+                        L_f = float(data["L"])
+                        orig_l = b_diag_n1.get("orig_len")
+                        after_l = b_diag_n1.get("after_len")
+                        log.setdefault("gap_b", {})["n1_strip"] = {
+                            **b_diag_n1,
+                            "excess_before": round(orig_l / L_f - 1.0, 6) if orig_l is not None else None,
+                            "excess_after": round(after_l / L_f - 1.0, 6) if after_l is not None else None,
+                        }
 
-                    if (
+                    def _run_c3_loop(initial_override: tuple[list[dict[str, Any]] | None, float, int, str] | None, max_ex: float) -> None:
+                        nonlocal c3_ran, reached_ub
+                        attempt_idx = 0
+                        while best_n + 1 <= ub:
+                            rem_now = work_deadline - time.perf_counter()
+                            min_needed = C3_MIN_RUN_S if attempt_idx == 0 else max(C3_MIN_RUN_S, C3_N2_MIN_SECONDS)
+                            if rem_now < min_needed:
+                                break
+                            target = best_n + 1
+                            ov = initial_override if (attempt_idx == 0 and initial_override is not None and initial_override[2] == target) else None
+                            if ov is None and use_gap_b and diverse_pool_by_k:
+                                pp, ll, nn, mm, _ = _compose_c2(target_n=target, fallback_budget=2.0)
+                                ov = (pp, ll, nn, mm)
+                            out_c3, ev = _run_c3_attempt_i1(
+                                data,
+                                blocks,
+                                variants,
+                                target,
+                                seconds=rem_now,
+                                seed=seed + 500 + attempt_idx,
+                                folder=folder / f"c3_{attempt_idx}",
+                                deadline=work_deadline,
+                                final_deadline=hard_deadline,
+                                use_i1d=use_i1d,
+                                use_i1c=use_i1c,
+                                workers=workers,
+                                use_gap_e=use_gap_e,
+                                placed_override=ov,
+                                max_excess=max_ex,
+                            )
+                            c3_events.append(ev)
+                            if ev.get("ran"):
+                                c3_ran = True
+                            attempt_idx += 1
+                            cand_src = ("c3_gap_e" if use_gap_e else "c3_i1d") if use_i1d else "c3_grow"
+                            if out_c3 is not None and time.perf_counter() < hard_deadline and update_incumbent(out_c3, cand_src):
+                                if ub >= 1 and best_n >= ub:
+                                    reached_ub = True
+                                    log["reached_ub"] = True
+                                    break
+                                continue
+                            break
+
+                    n1_ov = (p_n1, len_n1, n_n1, m_n1) if use_gap_b else None
+
+                    if use_gap_t:
+                        c1_prog = gap_t.compute_c1_progress(blocks_by_k)
+                        t_dec = gap_t.decide_post_c2_action(
+                            npk=npk,
+                            ub=ub,
+                            best_n=best_n,
+                            excess_n1=excess_n1,
+                            c1_progress=c1_prog,
+                            rem_work_s=rem,
+                            early_exit_excess=early_exit_excess,
+                        )
+                        log.setdefault("gap_t", {}).update({"c1_progress": c1_prog, "decision": t_dec})
+                        act = t_dec["action"]
+                        if act == "early_exit":
+                            early_exit_triggered = True
+                            next_branch = "none"
+                            log["early_exit"] = {"triggered": True, "reason": t_dec["reason"], "excess": float(excess_n1) if math.isfinite(excess_n1) else None}
+                            c3_events.append({"target": best_n + 1, "ran": False, "early_exit": True, "gap_t_reason": t_dec["reason"], "excess": round(excess_n1, 6) if math.isfinite(excess_n1) else None})
+                        elif act == "c3":
+                            next_branch = "c3"
+                            _run_c3_loop(n1_ov, max_ex=float(t_dec.get("c3_max_excess", C3_MAX_EXCESS)))
+                        elif act == "focused_r2":
+                            next_branch = "r2"
+                            c1_extended = True
+                            t_ext0 = time.perf_counter()
+                            r2_end = min(work_deadline - 4.0, time.perf_counter() + float(t_dec["r2_budget_s"]))
+                            r2_ks = [k for k in t_dec["r2_ks"] if k in ks] or ks[:2]
+                            blocks_by_k, ev2 = build_blocks_c1_i1(
+                                data,
+                                r2_ks,
+                                r2_end,
+                                seed,
+                                folder,
+                                mode=c1_mode,
+                                existing_blocks=blocks_by_k,
+                                round_tag="r2",
+                                use_i1a=use_i1a,
+                                use_i1b=use_i1b,
+                                workers=workers,
+                                reject_reasons=reject_reasons,
+                                pool_by_k=raw_pool_by_k if use_gap_b else None,
+                            )
+                            c1_events.extend(ev2)
+                            timings["c1_r2_s"] = round(time.perf_counter() - t_ext0, 3)
+                            if use_gap_b:
+                                _refresh_diverse_pool()
+                            t_c2r2_0 = time.perf_counter()
+                            run_c2_and_adopt("r2")
+                            timings["c2_r2_s"] = round(time.perf_counter() - t_c2r2_0, 3)
+                            if ub >= 1 and best_n >= ub:
+                                reached_ub = True
+                                log["reached_ub"] = True
+                            elif best_n + 1 <= ub:
+                                p_r2, len_r2, n_r2, m_r2, _ = _compose_c2(target_n=best_n + 1, fallback_budget=2.0)
+                                _, ex_r2 = parity.should_run_c3(len_r2, float(data["L"]))
+                                log.setdefault("gap_t", {})["excess_after_focused_r2"] = round(ex_r2, 6) if math.isfinite(ex_r2) else None
+                                post_cap = float(t_dec.get("post_r2_c3_max_excess", 0.011))
+                                if math.isfinite(ex_r2) and ex_r2 <= post_cap + 1e-12 and (work_deadline - time.perf_counter()) >= C3_MIN_RUN_S:
+                                    next_branch = "r2+c3"
+                                    _run_c3_loop((p_r2, len_r2, n_r2, m_r2) if use_gap_b else None, max_ex=post_cap)
+                    elif (
                         early_exit_excess is not None
                         and math.isfinite(excess_n1)
                         and excess_n1 > early_exit_excess + 1e-12
@@ -1678,9 +1956,12 @@ def _solve_core(
                             use_i1b=use_i1b,
                             workers=workers,
                             reject_reasons=reject_reasons,
+                            pool_by_k=raw_pool_by_k if use_gap_b else None,
                         )
                         c1_events.extend(ev2)
                         timings["c1_r2_s"] = round(time.perf_counter() - t_ext0, 3)
+                        if use_gap_b:
+                            _refresh_diverse_pool()
                         t_c2r2_0 = time.perf_counter()
                         run_c2_and_adopt("r2")
                         timings["c2_r2_s"] = round(time.perf_counter() - t_c2r2_0, 3)
@@ -1697,38 +1978,7 @@ def _solve_core(
                             log["reached_ub"] = True
                     elif can_c3 and rem >= C3_MIN_RUN_S:
                         next_branch = "c3"
-                        attempt_idx = 0
-                        while best_n + 1 <= ub:
-                            rem_now = work_deadline - time.perf_counter()
-                            min_needed = C3_MIN_RUN_S if attempt_idx == 0 else max(C3_MIN_RUN_S, C3_N2_MIN_SECONDS)
-                            if rem_now < min_needed:
-                                break
-                            target = best_n + 1
-                            out_c3, ev = _run_c3_attempt_i1(
-                                data,
-                                blocks,
-                                variants,
-                                target,
-                                seconds=rem_now,
-                                seed=seed + 500 + attempt_idx,
-                                folder=folder / f"c3_{attempt_idx}",
-                                deadline=work_deadline,
-                                final_deadline=hard_deadline,
-                                use_i1d=use_i1d,
-                                use_i1c=use_i1c,
-                                workers=workers,
-                            )
-                            c3_events.append(ev)
-                            if ev.get("ran"):
-                                c3_ran = True
-                            attempt_idx += 1
-                            if out_c3 is not None and time.perf_counter() < hard_deadline and update_incumbent(out_c3, "c3_i1d" if use_i1d else "c3_grow"):
-                                if ub >= 1 and best_n >= ub:
-                                    reached_ub = True
-                                    log["reached_ub"] = True
-                                    break
-                                continue
-                            break
+                        _run_c3_loop(n1_ov, max_ex=C3_MAX_EXCESS)
                 except Exception as exc:  # noqa: BLE001
                     c3_events.append({"target": best_n + 1, "ran": False, "error": f"{type(exc).__name__}: {exc}"})
 
@@ -1790,6 +2040,7 @@ def _solve_core(
         c1_mode=c1_mode,
         smallkit_used=bool(smallkit_used),
         flags=flags,
+        gap_flags=gap_flags,
         workers=workers,
         sparrow_ok=log.get("sparrow_ok", True),
         c1_reject_reasons=dict(reject_reasons),
@@ -1827,6 +2078,10 @@ def solve(
     use_i1d: bool = True,
     threads: int | None = None,
     early_exit_excess: float | None = None,
+    use_gap_b: bool = False,
+    use_gap_e: bool = False,
+    use_gap_t: bool = False,
+    use_gap_l: bool = False,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     if early_exit_excess is not None:
         early_exit_excess = float(early_exit_excess)
@@ -1890,6 +2145,10 @@ def solve(
             use_i1d=use_i1d,
             threads=threads,
             early_exit_excess=early_exit_excess,
+            use_gap_b=use_gap_b,
+            use_gap_e=use_gap_e,
+            use_gap_t=use_gap_t,
+            use_gap_l=use_gap_l,
             output_transform=lambda cand: unrotate_output_w_gt_l(cand, orig_L),
         )
         best_orig = unrotate_output_w_gt_l(best_rot, orig_L)
@@ -1920,6 +2179,10 @@ def solve(
             use_i1d=use_i1d,
             threads=threads,
             early_exit_excess=early_exit_excess,
+            use_gap_b=use_gap_b,
+            use_gap_e=use_gap_e,
+            use_gap_t=use_gap_t,
+            use_gap_l=use_gap_l,
         )
         meta_fb["w_gt_l_swapped"] = False
         meta_fb.setdefault("log", {})["w_gt_l_swap_failed_original_checker"] = True
@@ -1939,6 +2202,10 @@ def solve(
         use_i1d=use_i1d,
         threads=threads,
         early_exit_excess=early_exit_excess,
+        use_gap_b=use_gap_b,
+        use_gap_e=use_gap_e,
+        use_gap_t=use_gap_t,
+        use_gap_l=use_gap_l,
     )
 
 
@@ -1982,6 +2249,10 @@ def main() -> int:
             default=None,
             help="Exit after C2 round 1 (skipping r2/C3) if the (n+1)-kit strip excess > X (default: disabled)",
         )
+        parser.add_argument("--gap-b", action=argparse.BooleanOptionalAction, default=False, help="Enable gap_1216 B: block diversity + shift DP")
+        parser.add_argument("--gap-e", action=argparse.BooleanOptionalAction, default=False, help="Enable gap_1216 E: two-stage C3 compression")
+        parser.add_argument("--gap-t", action=argparse.BooleanOptionalAction, default=False, help="Enable gap_1216 T: adaptive time budgeting")
+        parser.add_argument("--gap-l", action=argparse.BooleanOptionalAction, default=False, help="Enable gap_1216 L: local destroy-and-repack")
         args = parser.parse_args()
 
         out = Path(args.output)
@@ -2002,6 +2273,10 @@ def main() -> int:
             use_i1d=args.i1d,
             threads=args.threads,
             early_exit_excess=args.early_exit_excess,
+            use_gap_b=args.gap_b,
+            use_gap_e=args.gap_e,
+            use_gap_t=args.gap_t,
+            use_gap_l=args.gap_l,
         )
         parity.atomic_write_json(out, best)
         out.with_suffix(".metrics.json").write_text(json.dumps(meta, indent=2, default=str), encoding="utf-8")
