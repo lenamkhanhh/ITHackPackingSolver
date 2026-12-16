@@ -20,4 +20,3 @@ for label in ('P','MM'):
              libc=sp.check_output(['ldd','--version']).decode().splitlines()[0])
     with open('rows.jsonl','a') as f:print(json.dumps(row),file=f)
     print('compat',label,v['n'],ok,flush=True)
-

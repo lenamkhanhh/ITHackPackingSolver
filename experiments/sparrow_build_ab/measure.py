@@ -77,4 +77,3 @@ if idx<2:
     cmd=['docker','run','--rm','-v',str(root)+':/w','-w','/w',image,'bash','-ec',
          './uv python install 3.12 && ./uv venv --python 3.12 && ./uv pip install -r requirements.lock.txt && .venv/bin/python compat.py '+case]
     sp.run(cmd,check=True)
-
