@@ -1,0 +1,13 @@
+{
+  "run": 49695037542,
+  "url": "https://github.com/lenamkhanhh/geo-sweeps/actions/runs/49695037542",
+  "head": "1d54476e839283b2839153dd780d3a731b804847",
+  "upstream": "6186a79ecc33ba74a4b559b74eb68910c830e073",
+  "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "1.100.1 (3acc79c0c 2026-11-05)",
+  "ziglang": "0.13.0",
+  "cargo_zigbuild": "0.25.0",
+  "allocator_MM": "mimalloc =0.1.48, libmimalloc-sys 0.1.49",
+  "P_target": "x86_64-unknown-linux-gnu.2.17",
+  "MM_target": "x86_64-unknown-linux-musl"
+}

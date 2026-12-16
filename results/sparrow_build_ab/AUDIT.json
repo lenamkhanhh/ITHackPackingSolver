@@ -1,0 +1,17 @@
+{
+  "solver_rows": 800,
+  "micro_rows": 40,
+  "compat_rows": 4,
+  "solver_all_valid_margin": true,
+  "solver_crash_timeout": 0,
+  "compat_all_native_ubuntu2004": true,
+  "build_runs": 1,
+  "solver_cases": 200,
+  "variants": 4,
+  "seed": 42,
+  "budget_seconds": 120,
+  "bootstrap_samples": 10000,
+  "bootstrap_seed": 0,
+  "new_solver_runs_local": 0,
+  "metadata_network_failure_recovered_without_rerun": true
+}
