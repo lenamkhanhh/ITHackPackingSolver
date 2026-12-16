@@ -1,5 +1,5 @@
 """Read archived measurements, validate all pairs, and bootstrap over cases."""
-import json,os,re
+import json,os,re,hashlib
 from pathlib import Path
 import numpy as np
 root=Path(os.environ['SPARROW_AB_OUT'])
@@ -12,11 +12,18 @@ table={(r['case'],r['variant']):r for r in solver}
 assert len(table)==800
 cases=sorted({r['case'] for r in solver})
 assert len(cases)==200
+reference=[json.loads(l) for l in Path('results/i1_btc/BTC790_FIX_ROWS.jsonl').read_text().splitlines()]
+reference=sorted((r for r in reference if r['method']=='parity_i1'),key=lambda r:r['case_index'])
+expected=[r['case_id'] for r in reference[300:500]]
+assert set(expected)==set(cases) and all(r['split']!='test_locked' for r in reference[300:500])
+proof=json.loads(Path('results/sparrow_build_ab/binaries.json').read_text())
 labels=['G','M','P','MM']
 for c in cases:
     base=table[c,'G']
     for k in labels:
         r=table[c,k]
+        assert r['sha256']==proof[k]['sha256']
+        assert r['input_sha256']==hashlib.sha256(Path('bench/data/btc/'+c+'.json').read_bytes()).hexdigest()
         assert (r['input_sha256'],r['repo'],r['run'],r['cpus'])==(base['input_sha256'],base['repo'],base['run'],base['cpus'])
         assert len(r['cpus'])==3
 valid=lambda r:r['valid'] and r['margin_ok'] and not r['timeout'] and r['returncode']==0
