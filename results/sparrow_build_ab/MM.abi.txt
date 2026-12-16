@@ -1,0 +1,33 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+native/MM: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, BuildID[sha1]=a0e723b44e30d85121542ac0d54a0a4f48adbf4f, not stripped
+
+Dynamic section at offset 0x25db98 contains 20 entries:
+  Tag        Type                         Name/Value
+ 0x000000000000000c (INIT)               0x12000
+ 0x000000000000000d (FINI)               0x1e70f2
+ 0x0000000000000019 (INIT_ARRAY)         0x24fca0
+ 0x000000000000001b (INIT_ARRAYSZ)       16 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x24fcb0
+ 0x000000000000001c (FINI_ARRAYSZ)       16 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x298
+ 0x0000000000000005 (STRTAB)             0x2d0
+ 0x0000000000000006 (SYMTAB)             0x2b8
+ 0x000000000000000a (STRSZ)              1 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x25dd18
+ 0x0000000000000007 (RELA)               0x2d8
+ 0x0000000000000008 (RELASZ)             69624 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
+ 0x000000006ffffff9 (RELACOUNT)          2901
+ 0x0000000000000000 (NULL)               0x0
+
+native/MM:     file format elf64-x86-64
+
+DYNAMIC SYMBOL TABLE:
+no symbols
+
+
