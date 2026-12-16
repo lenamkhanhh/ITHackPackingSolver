@@ -1,0 +1,28 @@
+name: Verify packing
+on:
+  push:
+    branches: ['validation/packing-1216']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r requirements.lock.txt
+      - run: python -m pytest -q solver/ checker/
+      - name: Solve and verify one development case
+        run: |
+          python experiments/gap_1216/run_gap_1216.py --stage smoke --items set_000006 --variants C,B --data-dir bench/data/btc --pkg . --out-dir report --cpus "$(python -c 'import psutil; print(min(3,len(psutil.Process().cpu_affinity())))')" --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID"
+          python - <<'PY'
+          import json
+          rows = [json.loads(line) for line in open("report/rows.jsonl")]
+          assert len(rows)==2 and {r['variant'] for r in rows}=={'C','B'}
+          assert all(r['valid'] and r['margin_ok'] and r['checker_valid'] and not r['crashed'] and not r['timeout'] and r['wall_s'] <= 110 for r in rows)
+          PY

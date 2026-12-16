@@ -1571,11 +1571,10 @@ def _solve_core(
 
             t_c1_0 = time.perf_counter()
             if c1_target_end - t_c1_0 >= 5.0:
-                if use_gap_b and (c1_target_end - t_c1_0) >= 24.0:
-                    # Keep exact same C1 budget: 80% primary (3-worker) + 20% parallel diverse wave (3x1-worker)
-                    primary_end = t_c1_0 + 0.80 * (c1_target_end - t_c1_0)
-                else:
-                    primary_end = c1_target_end
+                primary_end = c1_target_end
+                # Preserve the primary search and reserve 32s for downstream stages.
+                if use_gap_b:
+                    c1_target_end = max(primary_end, min(primary_end + 6.5, work_deadline - 32.0))
                 blocks_by_k, ev1 = build_blocks_c1_i1(
                     data,
                     ks,
