@@ -4,6 +4,13 @@ Bộ giải xếp rập lên vải cho IT Hackathon 2026: xếp được càng n
 
 Repo private của team. Đọc file này là đủ để biết kết quả hiện tại; các thư mục khác chỉ cần khi muốn chạy lại hoặc xem chi tiết.
 
+## Dành cho team viết proposal
+
+- [Bản thảo proposal](docs/PROPOSAL_DRAFT.md) · [Đề và tài liệu BTC](https://drive.google.com/drive/folders/1qbiFZDVQR2JTLp1Ldg--HhynToMFABuj)
+- [M1 và các hướng đã thử](docs/reports/M1.md) · [Mã nghiên cứu](experiments/m1/README.md) · [Dữ liệu và cách kiểm số](results/m1/README.md)
+
+**M1 là mốc nghiên cứu.** Trên 790 ca phát triển × 3 seed, M1 tăng 222 bộ so với W (+0,499%), độ phủ trung bình từ 81,37% lên 81,80%, thời gian trung bình từ 68,53 xuống 63,37 giây. Kết quả 1.000 ca bên dưới thuộc phiên bản lịch sử. Không có kết quả M1 trên 210 ca khóa.
+
 ## Kết quả chính
 
 Bản mặc định: [`solver/solve.py`](solver/solve.py) (`parity_i1`, chốt ngày 15/12/2026; bản cũ giữ tại [`solver/solve_legacy.py`](solver/solve_legacy.py)).
@@ -25,7 +32,7 @@ Số liệu chi tiết: [results/i1_btc/BTC_FIX_SUMMARY.md](results/i1_btc/BTC_F
 
 Độ phủ của một ca = số bộ × diện tích một bộ ÷ diện tích tấm. Vải thừa (WA) = diện tích tấm − số bộ × diện tích một bộ, nên phủ cao hơn cũng là WA thấp hơn.
 
-## So với các đội khác
+## So sánh lịch sử trước khi dùng parity_i1
 
 | Bộ giải | Dữ liệu | Số bộ | Độ phủ TB | Ghi chú |
 |---|---|---:|---:|---|
@@ -35,7 +42,7 @@ Số liệu chi tiết: [results/i1_btc/BTC_FIX_SUMMARY.md](results/i1_btc/BTC_F
 | **Team mình** | 33 ca tham chiếu | 684 | 81,2% | cùng máy, cùng 120 s |
 | **minhkoytech** (đội mạnh nhất đã biết) | 33 ca tham chiếu | **700** | **82,9%** | cùng máy, cùng 120 s |
 
-Minh hơn mình khoảng 2,3% số bộ, tức khoảng 1,7 điểm phần trăm độ phủ. Ước trên 1000 ca thì minh vào khoảng 82%; đây là suy ra, chưa đo trực tiếp.
+Bảng này dùng bản cũ ở vòng 5. Xem [phép đo ghép cặp với Minh v16](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/8159f5ff49c2451aa68011f5a3267fcec83ea719/results/minh_v16/SUMMARY.md) để đối chiếu phiên bản sau. Chưa đo M1 trực tiếp với Minh v16.
 
 Chỗ minh hơn là **độ đặc bên trong mỗi khối xếp**, không phải phần vải thừa cuối tấm. Ở các ca dễ, minh có 7/33 ca phủ trên 85%, mình chỉ có 1/33. Chi tiết: [docs/reports/CODEX_E2E_ROUND5_REPORT.md](docs/reports/CODEX_E2E_ROUND5_REPORT.md), phần 5A.
 
@@ -101,12 +108,13 @@ Mọi thay đổi đều qua cùng một quy trình: chạy 40 ca dev một lầ
 | Chèn thêm bộ vào lỗ trong khối | 0 bộ trên 38 ca | lỗ quá vụn |
 | Khối đặc hơn (5C) | +45 val | −73 trên 790 BTC, tranh giờ với nhánh chính |
 
-Kết luận sau 5 vòng: tinh chỉnh quanh kiến trúc hiện tại đã chạm trần. Muốn lên khoảng 82% phải dựng lại phần xếp trong khối. Báo cáo từng vòng nằm trong [docs/reports/](docs/reports/).
+Các vòng sau thử khởi tạo khối từ nghiệm nhỏ và nén toàn tấm bằng gradient giải tích. Xem [kết quả theo từng bước](docs/reports/M1.md). Báo cáo từng vòng nằm trong [docs/reports/](docs/reports/).
 
 ## Bản đồ repo
 
 | Thư mục | Nội dung |
 |---|---|
+| [experiments/m1/](experiments/m1/README.md) | Mã thử nghiệm và hướng dẫn chạy tách biệt |
 | `solver/` | bản mặc định và mọi file nó cần để chạy |
 | `checker/` | checker độc lập, đặc tả và bộ ca đúng/sai |
 | `bench/` | harness chạy bench trên GitHub Actions, plan và chia tập dev/val/khóa |
