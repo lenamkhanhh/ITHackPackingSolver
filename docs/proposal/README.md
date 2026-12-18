@@ -2,7 +2,7 @@
 
 [Đọc bản dàn trang](BOLT.pdf) · [Nguồn XeLaTeX](BOLT.tex) · [Nội dung Word cho mẫu S1](BOLT.docx) · [Mẫu gốc](https://docs.google.com/document/d/1MsSBKgikpohKFWonOSFVT1WQr196bjm5/edit)
 
-Bản PDF là bản biên tập mới nhất, gồm 15 trang kể cả bìa. Xem kết quả ở trang 4, quy trình ở trang 6–9, khảo sát dữ liệu ở trang 10–13 và đối chứng theo nhóm ở trang 14. Bản Word chỉ có nội dung A2 và phần B để chuyển vào mẫu BTC, có phần diễn giải dài hơn và không đồng bộ tự động với LaTeX. Mục A3 chuyển thẳng sang A5 theo mẫu gốc. Tên nhóm, danh sách thành viên, ngày và chữ ký còn trống.
+Bản PDF là bản biên tập mới nhất, gồm 19 trang kể cả bìa. Xem kết quả ở trang 4, quy trình ở trang 6–9, khảo sát dữ liệu ở trang 10–13, đối chứng MULTI17 ở trang 14 và [kết quả NestBench](../../results/g2/nest4100/README.md) ở trang 15–18. Bản Word chỉ có nội dung A2 và phần B để chuyển vào mẫu BTC, có phần diễn giải dài hơn và không đồng bộ tự động với LaTeX. Mục A3 chuyển thẳng sang A5 theo mẫu gốc. Tên nhóm, danh sách thành viên, ngày và chữ ký còn trống.
 
 ## Sửa bản LaTeX
 

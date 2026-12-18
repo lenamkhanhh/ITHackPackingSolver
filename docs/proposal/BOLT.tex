@@ -98,8 +98,11 @@ Thành phố Hồ Chí Minh, tháng 12 năm 2026
 \entry{3.3}{Hai sơ đồ cùng số bộ có thể khó khác nhau}{12}
 \entry{3.4}{Kích thước cực hạn và chi phí kiểm tra}{13}
 \entry{3.5}{Từ khảo sát dữ liệu đến kiểm thử thuật toán}{14}
-\entry{4}{Đánh giá và lựa chọn phiên bản}{14}
-\major{B6}{Sản phẩm của đề tài}{14}
+\entry{3.6}{Kiểm thử G2 trên NestBench}{15}
+\entry{3.7}{Kết quả trên 21 nhóm hình tổng hợp}{16}
+\entry{3.8}{Mười nhóm biên và trường hợp xoay chéo}{17}
+\entry{4}{Đánh giá và lựa chọn phiên bản}{18}
+\major{B6}{Sản phẩm của đề tài}{18}
 \newpage
 
 \spacingpage{1.0}{3}
@@ -427,7 +430,7 @@ BoundStress có 61,9\% ca với \(U>30\), gần gấp đôi NestBench-Syn (32,5\
 \endgroup
 \spacingpage{1.09}{4}
 \sect{3.5}{Từ khảo sát dữ liệu đến kiểm thử thuật toán}
-Khảo sát trên 5.100 tệp cho biết nhóm cần thử những dạng hình nào. Để đo tác dụng của bước nén xuyên khối, nhóm dùng một tập phát triển riêng là MULTI17 [6, 8]. Kết quả dưới đây chỉ áp dụng cho 880 ca của tập này.
+Khảo sát trên 5.100 tệp cho biết nhóm cần thử những dạng hình nào. Để đo tác dụng của bước nén xuyên khối, nhóm dùng một tập phát triển riêng là MULTI17 [6, 8]. Hình 14 chỉ áp dụng cho 880 ca của tập này. Mục 3.6 trình bày phép đo riêng trên NestBench.
 
 \textbf{Phương pháp.} Với phép đo riêng trên MULTI17 [6, 8], nhóm chia dữ liệu theo họ trước khi chọn ca. Tập phát triển gồm 480 ca rập may, 240 ca thử thách hình học, 80 ca biên và 80 ca chuyển đổi từ ESICUP. Trong nhóm rập may, 320 ca lấy từ FittedGenes và 160 ca chuyển từ GarmentCodeData. Mỗi ca có một nghiệm mẫu hợp lệ và một bản cố ý ghi sai mã mảnh để thử bộ kiểm tra.
 
@@ -445,8 +448,137 @@ Khảo sát trên 5.100 tệp cho biết nhóm cần thử những dạng hình 
 \captn{Hình 14}{Chênh lệch tổng số bộ của G2 so với F4 trên từng nhóm qua ba lần lặp [6]. Các nhóm có số ca khác nhau. Độ dài thanh cho thấy đóng góp vào tổng số bộ tăng thêm.}
 
 Trong 32 bộ tăng thêm ở nhóm rập, 30 bộ đến từ FittedGenes. Hai nhóm GarmentCodeData tăng tổng cộng 2 bộ. Kết quả vì vậy phụ thuộc vào nguồn rập. Trên 24 ca hình hỗn hợp, G2 thắng 22 lượt, hòa 49 và thua một lượt, tăng 21 bộ. Với 24 ca chỉ xếp được ít bộ, cả 72 lượt đều hòa.
+
+\subt{Điều gì còn cần kiểm tra?}
+MULTI17 cho phép so hai phiên bản trên cùng một rập. Khảo sát của Thành đặt ra câu hỏi khác. Khi giữ nguyên G2 và thay đổi hình dạng đầu vào, những nhóm nào còn nhiều ca phủ thấp? Nhóm dùng lại phân loại của NestBench để đối chiếu trực tiếp các biểu đồ ở mục 3.2–3.4 với kết quả xếp thực tế.
+
+\newpage
+\spacingpage{1.20}{5}
+\sect{3.6}{Kiểm thử G2 trên NestBench}
+\textbf{Phạm vi.} Nhóm đối chiếu mã định danh tệp Git của \href{https://github.com/ChiThanh-07/IT-Hackathon-2026/tree/9384dd4ef7229348bc03238a4c182673d4de7677/NestBench-4100}{NestBench-4100, bản 9384dd4} với danh sách kiểm thử giữ kín trước khi lấy đầu vào. Có 90 ca BoundStress trùng dữ liệu giữ kín, mỗi nhóm 9 ca. Nhóm loại 90 ca này trước khi chạy, giữ đủ 3.100 ca tổng hợp và 910 ca biên.
+
+\textbf{Thiết lập.} Mỗi ca chạy G2 đúng một lượt với hạt giống 42, ba lõi CPU và giới hạn 120 giây. Cả 4.010 đầu ra đều qua bộ kiểm tra và ngưỡng khe nội bộ. Khe nhỏ nhất có cận dưới 1,001694 mm. Không lượt nào quá hạn hoặc gặp lỗi tiến trình.
+
+\begin{center}
+\begin{tikzpicture}[x=.091cm,y=.86cm,font=\small]
+\foreach \v in {0,20,40,60,80,100}{
+\draw[black!17] (\v,-.45)--(\v,3.48);
+\node[below] at (\v,-.5){\v};}
+\foreach \y/\lab/\n/\clr/\val in {3/Syn-Morph/74.81/ink/{74,81},2/Syn-Adv/60.66/blue/{60,66},1/Syn-Disk/80.50/sea/{80,50},0/BoundStress/67.53/rust/{67,53}}{
+\node[anchor=east] at (-2,\y){\lab};
+\fill[\clr!83] (0,\y-.28) rectangle (\n,\y+.28);
+\node[anchor=west] at (\n+1,\y){\val\%};}
+\end{tikzpicture}
+\end{center}
+\captn{Hình 15}{Độ phủ trung bình của G2 trên từng tập. Mỗi ca có trọng số như nhau trong tập của nó. Trung bình chung tính trên 4.010 ca, bao gồm cả 46 ca xếp được 0 bộ.}
+\captn{Bảng 5}{Số bộ cộng qua các ca. Cột dưới 50\% đếm các ca dùng chưa tới nửa diện tích tấm. P95 là phân vị 95 của thời gian chạy.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Tập & Ca & Bộ & Dưới 50\% & Giây TB & Giây P95\\\midrule
+Syn-Morph & 1.000 & 17.222 & 0 & 66,21 & 86,61\\
+Syn-Adv & 2.000 & 34.143 & 472 & 69,52 & 85,00\\
+Syn-Disk & 100 & 1.951 & 0 & 61,03 & 67,69\\
+BoundStress & 910 & 31.970 & 187 & 61,97 & 97,60\\
+\midrule
+Toàn tập đã chạy & 4.010 & 85.286 & 659 & 66,77 & 87,99\\\bottomrule
+\end{tabular*}}
+
+G2 sử dụng trung bình \textbf{66,24\%} diện tích tấm, trung vị 68,88\%. Tổng diện tích thừa là 12.183,05 m² trên 4.010 tấm mô phỏng. Lượt lâu nhất mất 108,09 giây. Tỷ lệ hợp lệ chỉ cho biết kết quả đúng quy cách. Một sơ đồ trống vẫn có thể hợp lệ và chịu toàn bộ diện tích thừa.
+
+Đây là phép đo một phiên bản với một hạt giống. Chênh lệch so với mức 79,55\% trên MULTI17 phụ thuộc cả vào cách chọn dữ liệu. Muốn đo mức cải thiện của G2 trên NestBench, cần chạy cùng một đối chứng trên chính các ca này.
+
+\newpage
+\spacingpage{1.06}{3}
+\sect{3.7}{Kết quả trên 21 nhóm hình tổng hợp}
+\captn{Bảng 6}{Các nhóm trong mỗi tập được xếp theo độ phủ tăng dần. Cột 0 bộ đếm số đầu vào không tạo được bộ hoàn chỉnh. Giây TB là thời gian trung bình mỗi ca.}
+{\small\renewcommand{\arraystretch}{1.06}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Nhóm & Ca & Bộ & Phủ (\%) & 0 bộ & Giây TB\\\midrule
+\multicolumn{6}{@{}l}{\textbf{Syn-Morph-1000}}\\
+Hình sao và biên tự do & 125 & 1.441 & 68,46 & 0 & 63,50\\
+Mảnh lồng trong hốc lõm & 125 & 3.122 & 69,16 & 0 & 67,48\\
+Thanh mảnh đan xen & 125 & 1.444 & 72,36 & 0 & 68,39\\
+Mảnh nghiêng, cạnh xiên & 125 & 1.895 & 74,22 & 0 & 71,16\\
+Bẫy khi chọn vị trí & 125 & 2.728 & 74,32 & 0 & 68,46\\
+Biên cong nhiều đỉnh & 125 & 991 & 76,26 & 0 & 64,67\\
+Hình tròn nhiều kích thước & 125 & 1.649 & 78,87 & 0 & 60,24\\
+Mảnh vụn rất nhỏ & 125 & 3.952 & 84,79 & 0 & 65,82\\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Syn-Adv-2000}}\\
+Hốc hẹp & 250 & 3.979 & 41,97 & 0 & 62,26\\
+Ngưỡng độ phủ 82\% & 250 & 5.657 & 45,30 & 0 & 61,58\\
+Đường biên răng cưa & 250 & 2.027 & 58,01 & 0 & 84,44\\
+Nhiều loại chi tiết & 250 & 4.184 & 62,46 & 0 & 64,24\\
+Đa giác rất nhiều đỉnh & 250 & 2.495 & 63,40 & 0 & 81,53\\
+Đĩa tròn và đa giác lõm & 250 & 3.849 & 68,34 & 0 & 61,35\\
+Góc xoay khác bội của 90° & 250 & 4.922 & 69,81 & 0 & 72,66\\
+Nhiều thanh mảnh xoay tự do & 250 & 7.030 & 76,01 & 0 & 68,08\\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Syn-Disk-100}}\\
+Đĩa đều, lưới lục giác & 20 & 276 & 75,45 & 0 & 59,14\\
+Đĩa lớn và đĩa nhỏ & 20 & 227 & 76,69 & 0 & 61,36\\
+Nhiều đĩa nhỏ & 20 & 794 & 82,88 & 0 & 64,94\\
+Đĩa gần bằng khổ vải & 20 & 303 & 83,27 & 0 & 59,46\\
+Đĩa lồng nhiều cấp & 20 & 351 & 84,19 & 0 & 60,26\\
+\bottomrule\end{tabular*}}\par
+
+\subt{Hai nhóm chiếm phần lớn số ca phủ thấp}
+Trong 659 ca phủ dưới 50\% của cả bốn tập, 223 ca thuộc nhóm hốc hẹp và 227 ca thuộc nhóm ngưỡng độ phủ 82\%. Hai nhóm này chiếm 68,3\% số ca phủ thấp. Mốc 82\% là tên kịch bản do tác giả dữ liệu đặt, không phải mức tối ưu đã được chứng minh.
+
+Nhật ký ghi nhận 399/500 lượt ở hai nhóm này kích hoạt điều kiện dừng sớm. Chưa thể kết luận kéo dài thời gian sẽ giúp xếp thêm bộ. Để phân biệt hạn chế của cách dựng khối với hạn chế của điều kiện dừng, cần giữ cùng bố cục sau ghép và chỉ thay quyết định có nén tiếp hay không.
+
+Cả 100 ca thuần tròn đều đạt ít nhất 50\% độ phủ. Với biên răng cưa, G2 mất trung bình 84,4 giây và đạt 58,01\%.
+
+\newpage
+\spacingpage{1.10}{4}
+\sect{3.8}{Mười nhóm biên và trường hợp xoay chéo}
+\captn{Bảng 7}{Kết quả trên 910 ca BoundStress của Vinh [9]. Mỗi nhóm gồm 91 ca được phép đo. Các ca giữ kín không tham gia tính trung bình.}
+{\small\renewcommand{\arraystretch}{1.06}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Nhóm & Ca & Bộ & Phủ (\%) & 0 bộ & Giây TB\\\midrule
+\multicolumn{6}{@{}l}{\textbf{BoundStress-1000}}\\
+Xoay chéo & 91 & 446 & 11,30 & 46 & 29,27\\
+Chênh lệch kích thước & 91 & 1.702 & 42,36 & 0 & 67,36\\
+Đĩa tròn cách nhau 1 mm & 91 & 253 & 55,75 & 0 & 31,35\\
+Hình tròn trong rập chữ L & 91 & 5.182 & 65,03 & 0 & 62,37\\
+Lưới hình tròn & 91 & 1.238 & 77,81 & 0 & 59,72\\
+Đường biên nhiều đỉnh & 91 & 4.833 & 78,15 & 0 & 78,59\\
+Nhiều loại mảnh & 91 & 4.040 & 81,23 & 0 & 74,16\\
+Răng lồng nhau & 91 & 2.522 & 83,93 & 0 & 73,61\\
+Rập trái và phải & 91 & 3.232 & 85,58 & 0 & 70,93\\
+Đỉnh thẳng hàng & 91 & 8.522 & 94,14 & 0 & 72,29\\
+\bottomrule\end{tabular*}}\par
+
+\subt{Vì sao 46 ca hợp lệ lại không có bộ nào?}
+Cả 46 trường hợp đều thuộc nhóm xoay chéo. Bước kiểm tra ban đầu của G2 chỉ thử các góc nguyên từ \(0^\circ\) đến \(179^\circ\). Khi không tìm thấy góc vừa, chương trình trả ngay sơ đồ trống. Việc này xảy ra trước bước dựng khối.
+
+Ở ca \texttt{lt\_xoay\_cheo\_026}, góc nguyên tốt nhất vẫn cần khổ 1.510,59 mm. Xoay theo chiều kim đồng hồ khoảng \(2{,}21^\circ\) để cạnh dài nằm ngang cho khung bao xấp xỉ \(2.879\times1.500\) mm. Phép đo trực tiếp từ tọa độ cho thấy mỗi ca trong 46 ca bị loại có một hướng đặt vừa một mảnh, cũng là một bộ ở nhóm này.
+
+Kết quả trong bảng vẫn giữ nguyên 46 điểm 0. Nếu chỉ đặt được một bộ ở mỗi ca này và giữ nguyên mọi ca khác, độ phủ trung bình toàn tập sẽ tăng khoảng 0,535 điểm phần trăm. Đây là ước tính theo diện tích, chưa phải kết quả chạy bản sửa.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\foreach \x/\a/\c/\lab in {0/.2109/rust/{Góc nguyên gần nhất},7.6/0/ink/{Xoay theo cạnh dài}}{
+\begin{scope}[shift={(\x,0)}]
+\fill[\c!12] (0,0) rectangle (5.76,3);
+\draw[draw=\c,thick,rotate=\a] (0,0) rectangle (5.76,3);
+\draw[black,dashed] (-.15,3)--(5.98,3);
+\node at (2.88,1.55){\lab};
+\end{scope}}
+\node at (2.88,.95){Vượt 10,59 mm};
+\node at (10.48,.95){Vừa khổ 1.500 mm};
+\end{tikzpicture}
+\end{center}
+\captn{Hình 16}{Cùng mảnh dài 2.879 mm ở hai hướng đặt. Nét đứt là mép vải. Độ lệch góc chỉ khoảng \(0{,}21^\circ\) nhưng làm thay đổi kết luận của bộ lọc.}
+\newpage
+\spacingpage{1.25}{6}
 \subt{4. Đánh giá và lựa chọn phiên bản}
-Ở lượt so cặp mới nhất [6], biến thể tốt nhất sau G2 tăng 0,023 điểm phần trăm độ phủ nhưng tốn thêm 7,90 giây mỗi lượt. Khoảng tin cậy 95\% từ −0,027 đến +0,072 điểm còn chứa 0. Nhóm chọn G2 làm mốc cho lần kiểm tra tiếp theo.
+Trong phép so cặp trên MULTI17 [6], biến thể tốt nhất sau G2 tăng 0,023 điểm phần trăm độ phủ nhưng tốn thêm 7,90 giây mỗi lượt. Khoảng tin cậy 95\% từ −0,027 đến +0,072 điểm còn chứa 0. Nhóm chọn G2 làm mốc cho lần kiểm tra tiếp theo.
+\subt{Thứ tự kiểm chứng tiếp theo}
+\textbf{Xoay chéo.} Trước khi loại một mảnh, nhóm dự kiến kiểm tra thêm các hướng trùng cạnh của bao lồi. Phép thử cần theo dõi cả những mảnh vốn được chấp nhận, để bảo đảm bước kiểm tra mới không làm mất nghiệm đã có.
+
+\textbf{Hốc hẹp và ngưỡng mật độ.} Hai nhóm này chiếm 450 trong 659 ca có độ phủ dưới 50\%. Nhóm dự kiến lưu lại dải sau ghép, thử lại bước nén trong cùng phần thời gian còn lại và đếm những trường hợp thực sự xếp thêm được nguyên bộ. Nếu dải ban đầu đã quá dài, cần xem lại cách chọn khối trước khi tăng thời gian nén.
+
+\textbf{Đánh giá.} Nhóm sẽ báo cáo riêng từng loại hình, so sánh cả số bộ, diện tích thừa và thời gian. Kết quả của một hạt giống trên tập phát triển chỉ dùng để chọn vấn đề cần kiểm tra. Các phép thử tiếp theo cần lặp lại trên nhiều hạt giống trước khi chọn bản thay thế.
+
 \sect{B6}{Sản phẩm của đề tài}
 Một chương trình xếp rập chạy ngoại tuyến, nhận và xuất JSON theo đề thi, kèm bộ kiểm tra hình học độc lập và báo cáo đối chứng. Nếu vào chung kết, nhóm sẽ phát triển thêm theo yêu cầu công bố tại thời điểm thi và khai báo các thành phần sử dụng lại theo thể lệ [4].
 \vfill\hfill\begin{minipage}{78mm}\centering

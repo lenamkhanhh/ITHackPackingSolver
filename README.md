@@ -6,7 +6,7 @@ Tối ưu khối và nén sơ đồ cắt vải để xếp tối đa số bộ 
 
 [Đề thi và mẫu S1](https://drive.google.com/drive/folders/1qbiFZDVQR2JTLp1Ldg--HhynToMFABuj) · [Proposal PDF](docs/proposal/BOLT.pdf) · [LaTeX và bản Word S1](docs/proposal/README.md) · [Lịch sử thử nghiệm](docs/EXPERIMENTS.md)
 
-**Đọc nhanh [thuyết minh 15 trang kể cả bìa](docs/proposal/BOLT.pdf)** · tr. 4 kết quả · tr. 6–9 thuật toán · tr. 10–13 EDA của Thành · tr. 14 đối chứng theo nhóm.
+**Đọc nhanh [thuyết minh 19 trang kể cả bìa](docs/proposal/BOLT.pdf)** · tr. 4 kết quả · tr. 6–9 thuật toán · tr. 10–13 EDA của Thành · tr. 14 đối chứng theo nhóm · tr. 15–18 NestBench và giới hạn.
 
 ## Cách BOLT tìm thêm một bộ
 
@@ -45,6 +45,10 @@ Mỗi dòng là một thí nghiệm riêng. Không cộng các mức tăng. Số
 
 **Vì sao dừng ở G2?** Trong lượt abc2, C tăng thêm 29 bộ so với G2 chạy lại, nhưng khoảng tin cậy 95% chứa 0 và tốn thêm 7,90 giây/lượt. [Bảng theo nhóm và dữ liệu ghép cặp](results/g2/README.md) · [Các hướng đã thử và mã lưu trữ](docs/EXPERIMENTS.md) · [Ghi chú kỹ thuật cho proposal](docs/PROPOSAL_DRAFT.md).
 
+
+## G2 trên dữ liệu EDA của Thành và Vinh
+
+[4.010 ca, 31 nhóm, seed 42](results/g2/nest4100/README.md) · **85.286 bộ, phủ 66,24%**, 4.010 đầu ra hợp lệ, trung bình 66,77 giây. Loại 90 ca trùng tập khóa trước khi chạy. Có 46 ca xoay chéo trả 0 bộ do bộ lọc chỉ thử góc nguyên. Các ca đó vẫn nằm trong mẫu. Đây là phép đo G2 riêng, chưa có đối chứng trên cùng tập.
 
 ## Dữ liệu và kiểm chứng
 
