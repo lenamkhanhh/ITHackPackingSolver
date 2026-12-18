@@ -1,4 +1,5 @@
 % !TeX program = xelatex
+\RequirePackage{fix-cm}
 \documentclass[12pt,a4paper]{article}
 \usepackage[left=24mm,right=23mm,top=25mm,bottom=24mm,headheight=16pt,headsep=9mm,footskip=12mm]{geometry}
 \usepackage{fontspec,graphicx,booktabs,tabularx,fancyhdr,tikz,amsmath}
@@ -159,7 +160,7 @@ Trên tập phát triển MULTI17, G2 bổ sung bước nén qua đường ghép
 Lấy mẫu lại 10.000 lần theo 492 họ đầu vào cho khoảng tin cậy 95\% của mức tăng độ phủ từ 0,055 đến 0,202 điểm phần trăm. Nhóm đã dùng tập này để chọn phương pháp. Mức tăng trên dữ liệu thi chưa biết vẫn cần được kiểm chứng.
 \newpage
 \sect{B4}{Tài liệu tham khảo}
-{\small\setlength{\parskip}{5pt}
+{\small\setlength{\parskip}{3pt}
 \refitem{1}{Nguyễn Hữu Trí và cộng sự (2023). \href{https://vjol.info.vn/hufi/vi/article/view/82651/}{Thiết kế ứng dụng lập tác nghiệp cắt trên nền tảng MS Excel vận dụng vào công tác giảng dạy ngành công nghệ may}. \emph{Tạp chí Khoa học Công nghệ và Thực phẩm}, 23(2), 80–91.}
 \refitem{2}{G. D. da Fonseca và Y. Gerard (2024). \href{https://doi.org/10.4230/LIPIcs.SoCG.2024.84}{Shadoks Approach to Knapsack Polygonal Packing (CG Challenge)}. \emph{SoCG 2024}, LIPIcs 293, bài 84.}
 \refitem{3}{J. Gardeyn, G. Vanden Berghe và T. Wauters (2025). \emph{An open-source heuristic to reboot 2D nesting research}. \href{https://arxiv.org/abs/2509.13329}{arXiv:2509.13329}.}
@@ -167,7 +168,7 @@ Lấy mẫu lại 10.000 lần theo 492 họ đầu vào cho khoảng tin cậy 
 \refitem{5}{Nhóm nghiên cứu (2026). \emph{Đối chứng trên 1.000 đầu vào của ban tổ chức và thử nghiệm nén đa khởi tạo trên 790 đầu vào}. Báo cáo nội bộ BTC\_FIX\_SUMMARY và M1.}
 \refitem{6}{Nhóm nghiên cứu (2026). \emph{Tác dụng của bước nén qua đường ghép trên MULTI17}. Báo cáo nội bộ G2, dữ liệu ghép cặp cg3 và abc2, tháng 12/2026.}
 \refitem{7}{Nhóm dữ liệu (2026). \emph{Xây dựng hệ sinh thái dữ liệu kiểm thử mở rộng (NestBench-4100) và phân tích, kiểm định EDA}. Báo cáo nội bộ EDA\_TEST, Bảng 2.1.}
-\refitem{8}{\href{https://github.com/fittedgenes/GarmentCode-Nesting}{FittedGenes, \emph{GarmentCode-Nesting}}. M. Korosteleva và cộng sự, \href{https://doi.org/10.3929/ethz-b-000690432}{\emph{GarmentCodeData v2}}, ETH Zürich. \href{https://github.com/ESICUP/datasets}{ESICUP, \emph{2D irregular datasets}}. Các nguồn hình học dùng trong thử nghiệm [6].}}
+\refitem{8}{\href{https://github.com/fittedgenes/GarmentCode-Nesting}{FittedGenes, \emph{GarmentCode-Nesting}}. M. Korosteleva và cộng sự, \href{https://doi.org/10.3929/ethz-b-000690432}{\emph{GarmentCodeData v2}}, ETH Zürich. \href{https://github.com/ESICUP/datasets}{ESICUP, \emph{2D irregular datasets}}. Các nguồn hình học dùng trong thử nghiệm [6].}\refitem{9}{VinhTg (2026). \href{https://github.com/VinhTg/xep-rap-song-song}{\emph{xep-rap-song-song}}. Nguồn của bộ BoundStress theo [7].}}
 \vspace{2mm}
 \sect{B5}{Kế hoạch và phương pháp nghiên cứu}
 \subt{B5.1 \quad Mục tiêu}
@@ -180,10 +181,44 @@ Trên cùng một đầu vào, thêm một bộ làm giảm đúng \(A\) đơn v
 Khi so nhiều đầu vào, một bộ lớn và một bộ nhỏ có giá trị diện tích khác nhau. Nhóm ưu tiên giảm tổng \(WA\), sau đó mới xét thời gian nếu hòa [4]. Phương án sai hoặc quá hạn chịu toàn bộ diện tích tấm. Vì thế nhóm kiểm tra tính hợp lệ trước khi so số bộ và luôn dành thời gian ghi kết quả.
 
 \subt{Điều kiện để công nhận một sơ đồ}
-Mỗi loại phải có đúng \(nq_i\) bản sao. Mảnh được tịnh tiến và xoay tự do, giữ nguyên kích thước và không lật gương. Mọi mảnh phải nằm trọn trong tấm. Khoảng cách tối thiểu 1~mm áp dụng giữa hai mảnh, không áp dụng cho khoảng cách tới mép vải. Chương trình phải hoàn tất trong 120 giây, kể cả thời gian ghi tệp.
+Mỗi loại phải có đúng \(nq_i\) bản sao. Mảnh được tịnh tiến và xoay tự do, giữ nguyên kích thước và không lật gương. Mảnh phải nằm trong tấm, được chạm mép và phải cách mảnh khác ít nhất 1~mm. Thời gian 120 giây bao gồm cả ghi tệp.
 \newpage
 \sect{B5.2}{Nội dung nghiên cứu}
-\subt{1. Dựng khối và ghép đủ bộ}
+\edition{PHƯƠNG PHÁP \quad / \quad BOLT}
+\subt{1. Từ định mức rập đến sơ đồ cắt}
+Đầu vào quy định số lượng của từng loại chi tiết. Chẳng hạn, một bộ cần một thân trước, một thân sau và hai tay áo. Với 14 thân trước, 14 thân sau và 27 tay áo, chỉ có 13 bộ hoàn chỉnh. Bộ giải phải bố trí chính xác các mảnh của 13 bộ hoặc tìm chỗ cho chiếc tay áo còn thiếu để nhận 14 bộ.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,
+box/.style={draw=#1,fill=#1!6,rounded corners=2pt,align=center,minimum height=1.24cm,inner sep=4pt},
+flow/.style={->,>=stealth,thick,draw=note}]
+\node[box=ink,minimum width=15.4cm] (src) at (7.7,0){\textbf{Đầu vào JSON}\\Kích thước tấm, hình dạng và số mảnh mỗi loại};
+\node[box=ink,minimum width=5.1cm] (safe) at (2.55,-2.12){\textbf{Nghiệm ban đầu}\\Lưu sơ đồ đủ bộ};
+\node[box=sea,minimum width=9.65cm] (c1) at (10.58,-2.12){\textbf{C1 \quad Dựng khối}\\Xếp chung một hoặc nhiều bộ rập};
+\node[box=sea,minimum width=9.65cm] (c2) at (10.58,-4.19){\textbf{C2 \quad Ghép theo biên}\\Tìm sơ đồ vừa tấm và dải thử thêm một bộ};
+\node[box=ink,minimum width=5.1cm] (inc) at (2.55,-4.19){\textbf{Sơ đồ tốt nhất}\\Giữ \(n\) bộ hợp lệ};
+\node[box=rust,minimum width=9.65cm] (c3) at (10.58,-6.34){\textbf{C3 \quad Nén dải \(n+1\)}\\Chọn cách dịch và xoay theo độ dư};
+\node[box=sea,minimum width=9.65cm] (test) at (10.58,-8.42){\textbf{Kiểm tra phương án mới}\\Đủ loại, đúng số lượng, trong biên, đạt khe};
+\node[box=ink,minimum width=5.1cm] (out) at (2.55,-8.42){\textbf{Kết quả JSON}\\Ghi sơ đồ tốt nhất};
+\draw[flow] (2.55,-.62)--(safe.north);
+\draw[flow] (10.58,-.62)--(c1.north);
+\draw[flow] (safe)--(inc);\draw[flow] (c1)--(c2);
+\draw[flow] (c2)--(inc);
+\draw[flow] (c2)--node[right]{\footnotesize Còn thời gian và có dải phù hợp}(c3);
+\draw[flow] (c3)--(test);
+\draw[flow] (inc)--node[left,align=right]{\footnotesize Luôn có thể\\\footnotesize trả nghiệm cũ}(out);
+\draw[flow] (test)--(out);
+\end{tikzpicture}
+\end{center}
+\captn{Hình 2}{Luồng chính của BOLT. Nhánh trái giữ sơ đồ hợp lệ. Nhánh phải tìm cách tăng sản lượng. Một ứng viên bị loại không làm mất kết quả đã ghi.}
+\subt{Bộ giải dùng 120 giây như thế nào?}
+Ba bước cùng dùng một đồng hồ. Sau khi ghép, nếu số bộ đã đạt cận diện tích thì không cần nén thêm. Nếu còn cơ hội, chương trình chỉ cấp cho nhánh mới phần thời gian có thể dùng sau khi chừa thời gian kiểm tra và ghi tệp. Giới hạn 22 giây ở bước nén qua biên nằm trong 120 giây đó.
+
+\textbf{Trường hợp riêng.} Với các dạng hình lặp đều như chữ nhật hoặc hình tròn, nhóm thử mẫu xếp chuyên biệt. Sơ đồ trên mô tả đường đi của rập đa giác thông thường. Mọi nhánh đều phải trả cùng định dạng và thỏa cùng điều kiện hình học.
+\newpage
+\pdfbookmark[2]{C1 và C2 – Dựng và ghép khối}{pipe28}
+\edition{C1 VÀ C2 \quad / \quad DỰNG VÀ GHÉP KHỐI}
+\subt{1.1 \quad Tại sao xếp nhiều bộ chung một khối?}
 \textbf{Mục tiêu.} Tạo sớm một sơ đồ hợp lệ và giữ lại một cách ghép nhiều hơn một bộ để thử nén trong thời gian còn lại.
 
 \textbf{Phương pháp.} Chương trình đọc tệp JSON, tính diện tích các đa giác và hình tròn, rồi kiểm tra số lượng từng loại. Với một bộ có \(u\) mảnh, khối \(k\) bộ chứa \(ku\) mảnh. Nhóm thử xếp các khối nhỏ trước và dùng lại bố cục của chúng khi dựng khối lớn. Cách này giảm số vị trí phải tìm từ đầu khi một kiểu rập xuất hiện nhiều lần.
@@ -205,7 +240,31 @@ Khi ghép hai khối, chương trình xét phần lồi và phần lõm dọc th
 \draw[dashed,note] (13.24,1.9)--(14.14,1.9)--(14.14,0)--(13.24,0);
 \end{tikzpicture}
 \end{center}
-\captn{Hình 2}{Minh họa với hai khối bậc thang. Đưa phần nhô vào hốc đối diện làm giảm chiều dài ghép. Khe giữa hai khối được vẽ rộng để dễ quan sát.}
+\captn{Hình 3}{Minh họa với hai khối bậc thang. Đưa phần nhô vào hốc đối diện làm giảm chiều dài ghép. Khe giữa hai khối được vẽ rộng để dễ quan sát.}
+\subt{1.2 \quad Chọn kích thước khối}
+Với \(u\) mảnh mỗi bộ, cấu hình thông thường xét \(k=1,2,3,4\), giới hạn \(ku\leq96\) và không vượt cận diện tích. Ví dụ, bộ có 40 mảnh chỉ thử khối một và hai bộ ở bước này. Con số 96 giới hạn một lần dựng khối. Chương trình có thể lặp lại khối để tạo sơ đồ lớn hơn. Bộ rất ít mảnh có cách chọn kích thước riêng.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \start/\kk/\clr in {0/1/ink,3/2/sea,7/3/rust}{
+\begin{scope}[shift={(\start,0)}]
+\foreach \j in {1,...,\kk}{
+\begin{scope}[shift={({1.66*(\j-1)},0)}]
+\filldraw[draw=\clr,fill=\clr!16] (0,0)--(.92,0)--(.92,.59)--(.58,.59)--(.58,1.51)--(0,1.51)--cycle;
+\filldraw[draw=\clr,fill=\clr!36] (1.58,1.51)--(.66,1.51)--(.66,.67)--(1,.67)--(1,0)--(1.58,0)--cycle;
+\end{scope}}
+\node at ({.83*\kk},-.4){\(k=\kk\)};
+\end{scope}}
+\draw[->,note,thick] (1.95,.76)--(2.67,.76);
+\draw[->,note,thick] (6.42,.76)--(6.87,.76);
+\end{tikzpicture}
+\end{center}
+\captn{Hình 4}{Ví dụ minh họa một bộ gồm hai chi tiết. Ghép khối nhỏ tạo bố cục ban đầu cho khối lớn. Sau đó Sparrow có thể dời và xoay từng chi tiết để rút ngắn khối.}
+\subt{1.3 \quad Đo tác dụng của cách khởi tạo}
+Trên 790 ca BTC, mỗi ca chạy ba lần, bản khởi tạo khối lớn bằng các khối nhỏ đạt 44.486 bộ so với 44.378 bộ ở đối chứng [5]. Khoảng tin cậy 95\% của chênh lệch là 77 đến 140 bộ. Bảng 1 dùng lượt chạy khác của bản này, đạt 44.488 bộ. Nhóm chỉ so các phương án được đo trong cùng lượt.
+\newpage
+\pdfbookmark[2]{C3 – Nén dải}{pipe12}
+\edition{C3 \quad / \quad NÉN ĐỂ THÊM TRỌN MỘT BỘ}
 \subt{2. Nén dải có thêm một bộ}
 \textbf{Mục tiêu.} Dành thời gian cho những dải có khả năng vừa tấm. Với dải dài \(\ell\), nhóm dùng tỷ lệ vượt chiều dài \(e=(\ell-L)/L\). Bảng 2 mô tả các ngưỡng đã thử trong G2 [6].
 
@@ -220,14 +279,73 @@ Khi ghép hai khối, chương trình xét phần lồi và phần lõm dọc th
 \bottomrule
 \end{tabularx}}
 
-\textbf{Kiểm chứng.} Nhóm sẽ cho các phương pháp nén cùng nhận một bố cục sau ghép, cùng thời gian còn lại và cùng hạt giống. Chỉ số cần đo là tỷ lệ dải đưa được cả bộ mới vào tấm. Một dải ngắn hơn nhưng còn vượt mép vẫn được ghi là chưa đạt.
+\subt{2.1 \quad Từ va chạm đến điều chỉnh vị trí}
+Khi ép chiều dài dải về \(L\), một số mảnh có thể chồng lên nhau. Mỗi mảnh có ba biến \((x_i,y_i,\theta_i)\). Bộ nén dùng diện tích giao làm tín hiệu điều chỉnh. Đạo hàm theo hai tọa độ cho biết dịch mảnh theo hướng nào làm giảm phần giao. Đạo hàm theo góc giúp tìm cách xoay mảnh quanh điểm đặt.
+
+Nhóm dùng Rust để tính đạo hàm và L-BFGS-B để cập nhật các biến. Ba lần khởi tạo gồm một bố cục gốc và hai biến thể dịch nhẹ. Nếu một lần dừng ở hốc hẹp, hai lần còn lại có thể tiếp cận hốc từ hướng khác. Cuối cùng, bộ kiểm tra đo khe thực tế vì diện tích giao bằng 0 vẫn có thể ứng với hai mảnh chạm nhau.
+\subt{2.2 \quad Cùng một đầu vào sau C2, bước nào giúp nhiều nhất?}
+\begin{center}
+\begin{tikzpicture}[x=.145cm,y=.8cm,font=\sffamily\small]
+\foreach \y/\lab/\n/\clr in {3/C3 gốc/0/ink,2/Đạo hàm số/6/note,1/Đạo hàm giải tích/57/sea,0/Ba khởi tạo/63/blue}{
+\node[anchor=east] at (-2,\y){\lab};
+\fill[\clr!78] (0,\y-.27) rectangle (\n,\y+.27);
+\node[anchor=west] at (\n+1,\y){+\n};}
+\draw[note] (0,-.48)--(0,3.48);
+\end{tikzpicture}
+\end{center}
+\captn{Hình 5}{Số bộ tăng so với 8.872 bộ của C3 gốc. Nhóm giữ nguyên đầu ra C2 trên 156 ca, mỗi ca ba hạt giống [5]. Các thanh đều so với cùng một mốc.}
+Đổi từ đạo hàm số sang đạo hàm giải tích giúp tăng 51 bộ trong phép thử này. Thêm hai lần khởi tạo tăng tiếp 6 bộ. Phần lớn lợi ích đến từ cách tính đạo hàm. Phép đo riêng bước nén không phản ánh thời gian dựng và ghép khối.
+\newpage
+\pdfbookmark[2]{Đối chứng từng bước}{pipe19}
+\edition{ĐỐI CHỨNG \quad / \quad TỪNG BƯỚC VÀ TOÀN QUY TRÌNH}
+\subt{2.3 \quad Nghiệm cuối đến từ đâu?}
+Trên 2.640 lượt G2, nhóm ghi lại nhánh tạo ra sơ đồ cuối cùng [6]. Nếu một lần nén chỉ làm ngắn dải mà chưa xếp thêm được bộ nào, kết quả có thể vẫn mang tên bước ghép ban đầu.
+\begin{center}
+\begin{tikzpicture}[x=.0049cm,y=.81cm,font=\sffamily\small]
+\foreach \y/\lab/\n/\clr in {4/Ghép khối/1866/ink,3/Xếp chuyên biệt/331/blue,2/Nghiệm ban đầu/233/note,1/Nén đa khởi tạo/162/sea,0/Nén qua đường ghép/48/rust}{
+\node[anchor=east] at (-40,\y){\lab};
+\fill[\clr!80] (0,\y-.28) rectangle (\n,\y+.28);
+\node[anchor=west] at (\n+12,\y){\n};}
+\draw[note] (0,-.45)--(0,4.45);
+\end{tikzpicture}
+\end{center}
+\captn{Hình 6}{Nguồn của từng nghiệm G2, tính theo lượt. Nhóm ghép khối gộp 1.831 kết quả thông thường và 35 kết quả ghép thêm trực tiếp. Ba nhánh chuyên biệt lần lượt có 204, 102 và 25 kết quả.}
+\subt{2.4 \quad Vì sao 48 lượt nén thành công lại đi cùng mức tăng 72 bộ?}
+Con số 48 đếm số lượt mà nhánh nén qua đường ghép trực tiếp cung cấp nghiệm cuối. Con số 72 là hiệu tổng số bộ giữa G2 và F4, bao gồm những lần các nhánh khác tìm được bố cục khác nhau. Hai bản chạy riêng theo giới hạn thời gian thực. Muốn quy mức tăng cho một bước cụ thể, cần giữ nguyên trạng thái đầu vào của bước đó.
+
+\captn{Bảng 3}{G2 so với F4 trên cùng ca và hạt giống [6]. Thắng và thua xét theo số bộ.}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Hạt giống & Thắng & Hòa & Thua & Chênh số bộ & Thêm giây/lượt\\\midrule
+42 & 44 & 818 & 18 & +26 & 5,81\\
+43 & 36 & 828 & 16 & +21 & 5,85\\
+44 & 45 & 815 & 20 & +25 & 6,12\\\midrule
+Tất cả & 125 & 2.461 & 54 & +72 & 5,92\\\bottomrule
+\end{tabular*}}
+Trong 2.640 cặp, hơn 93\% hòa về số bộ. Với những ca này, rút ngắn thời gian có giá trị trực tiếp khi hai phương án để thừa cùng diện tích vải. Đây cũng là lý do nhóm theo dõi cả chi phí của lần nén không thành công.
 \newpage
 \subt{3. Khảo sát dữ liệu và kiểm tra độ ổn định}
-\textbf{Mục tiêu.} Đo độ ổn định khi gặp dạng mảnh ít xuất hiện trong dữ liệu công khai.
+\sect{3.1}{Những dạng mảnh còn thiếu trong tập công khai}
+Trong 1.000 đầu vào của ban tổ chức, mảnh nhiều đỉnh nhất có 96 đỉnh. Không ca nào có hình tròn. Một chương trình bỏ qua đường tròn vẫn có thể vượt qua cả 1.000 ca này. Nhóm vì thế khảo sát thêm 4.100 đầu vào, tách riêng các ca thay đổi hình dạng và các ca đẩy một ràng buộc đến giới hạn [7].
 
-Trong 1.000 đầu vào công khai, nhóm dữ liệu chưa gặp hình tròn hoặc mảnh có từ 120 đỉnh [7]. Đề cho phép cả hình tròn và đa giác tới 256 đỉnh [4]. Nhóm khảo sát thêm 3.100 ca NestBench-Syn và 1.000 ca BoundStress.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[draw=ink,fill=ink!5,minimum width=15.6cm,minimum height=.84cm] (all) at (7.8,0){\textbf{5.100 đầu vào}\quad 1.000 BTC và 4.100 ca bổ sung};
+\node[draw=sea,fill=sea!7,minimum width=10cm,minimum height=.86cm] (syn) at (5,-1.48){\textbf{NestBench-Syn}\quad 3.100 ca tổng hợp};
+\node[draw=rust,fill=rust!7,minimum width=5.1cm,minimum height=.86cm] (bound) at (13.05,-1.48){\textbf{BoundStress}\quad 1.000 ca};
+\draw[note] (all.south)--(7.8,-.73)-|(syn.north) (7.8,-.73)-|(bound.north);
+\foreach \x/\lab/\count in {1.58/Morph/1.000,5/Adv/2.000,8.42/Disk/100}{
+\node[draw=sea,minimum width=3.16cm,minimum height=1.12cm,align=center] (c) at (\x,-2.94){\textbf{\lab}\\\count\ ca};
+\draw[sea] (\x,-1.91)--(c.north);}
+\node[draw=rust,minimum width=5.1cm,minimum height=1.12cm,align=center] (z) at (13.05,-2.94){\textbf{10 kịch bản biên}\\100 ca mỗi kịch bản};
+\draw[rust] (bound.south)--(z.north);
+\end{tikzpicture}
+\end{center}
+\captn{Hình 7}{Cấu trúc phần bổ sung NestBench-4100, dựng lại theo [7]. Tập BTC là mốc đối chiếu chung. Hình 8–13 trích các biểu đồ của Thành từ [7, Hình 3.1–3.6].}
 
-\captn{Bảng 3}{Tỷ lệ đầu vào có từng đặc điểm (\%), theo [7]. Một đầu vào có thể thuộc nhiều dòng. Cột cuối gộp hai tập bổ sung, không tính dữ liệu BTC.}
+\textbf{Chọn mẫu.} Morph thay đổi biên dạng, độ lõm và tỷ lệ giữa các mảnh. Adv tạo hốc hẹp, cạnh xiên và biên răng cưa để thử cách chọn vị trí. Disk chỉ gồm hình tròn. BoundStress lấy từ bộ kiểm thử của VinhTg [9], có cả mảnh cao đúng khổ vải và cặp rập dễ bị lật nhầm.
+
+\captn{Bảng 4}{Tỷ lệ đầu vào có từng đặc điểm (\%), theo [7, Bảng 2.1]. Một ca có thể thuộc nhiều dòng. Cột cuối gộp hai tập bổ sung theo số ca.}
 {\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
 Đặc điểm & BTC & NestBench-Syn & BoundStress & Gộp\\
@@ -237,10 +355,60 @@ Có hình tròn & 0,0 & 57,9 & 55,0 & 57,2\\
 Có mảnh từ 120 đỉnh & 0,0 & 22,0 & 15,0 & 20,3\\
 Cận trên \(U>30\) bộ/tấm & 22,1 & 32,5 & 61,9 & 39,7\\\bottomrule
 \end{tabular*}}
-\captn{Ghi chú}{Độ đặc của một mảnh bằng diện tích mảnh chia cho diện tích bao lồi của nó. Bảng này mô tả 5.100 đầu vào, không đo hiệu quả của thuật toán.}
+
+\textbf{Kiểm tra đầu vào.} Theo báo cáo của Thành [7], cả 5.100 tệp qua kiểm tra khổ vải, số mảnh và hình học. Cả 7.427 loại hình tròn có bán kính nguyên dương. Không có tệp trùng sau khi chuẩn hóa JSON và so SHA-256. Phép kiểm này vẫn có thể bỏ sót hai mẫu cùng một rập nhưng khác tỷ lệ hoặc thứ tự mảnh. Vì vậy, khi đo thuật toán, nhóm tách dữ liệu theo họ.
+
+\newcommand{\edafig}[3]{\par\addvspace{3mm}\noindent\includegraphics[width=\linewidth]{eda/fig#1.pdf}\par\nobreak\captn{Hình #2}{#3}}
+\newpage
+\begingroup\linespread{1.03}\fontsize{12}{13.2}\selectfont\setlength{\parskip}{4pt}
+\sect{3.2}{Hình dạng thay đổi như thế nào?}
+\textbf{NestBench-Syn so với BTC.} Trong các hình dưới đây, Gen\_test và Gen\_test\_2 lần lượt là Morph và Adv. Cột Circle là Disk. Trong ma trận bên phải, một ca có thể xuất hiện ở nhiều dòng.
+\edafig{1}{8}{Thành phần hình học và tỷ lệ ca theo từng đặc điểm [7]. Màu đậm trong ma trận biểu thị tỷ lệ mẫu lớn.}
+Trong tập tổng hợp, 54,7\% số ca trộn đa giác với hình tròn và 3,2\% chỉ có hình tròn. Tỷ lệ hai nhóm cộng lại là 57,9\%. Tuy vậy, BTC có nhiều ca chênh lệch diện tích từ 20 lần trở lên hơn tập tổng hợp (97,8\% so với 47,9\%). Do đó vẫn cần giữ tập gốc khi thử ghép mảnh lớn với mảnh nhỏ.
+\edafig{2}{9}{Sáu phân phối trên BTC và NestBench-Syn [7]. Nét đứt đỏ chỉ trung vị của tập tổng hợp. Ô dưới bên phải chỉ có dữ liệu bổ sung vì BTC không có hình tròn.}
+Độ đặc là tỷ số giữa diện tích mảnh và diện tích bao lồi. Mảnh có hốc sâu thường có độ đặc thấp. Ở hàng dưới, độ đặc trung bình giảm từ 0,88 xuống 0,66. Với những mảnh này, hình chữ nhật bao ngoài che mất phần hốc mà khối bên cạnh có thể tận dụng.
+
+\newpage
+\sect{3.3}{Hai sơ đồ cùng số bộ có thể khó khác nhau}
+\edafig{3}{10}{Mỗi điểm là một đầu vào [7]. Bên trái so tỷ lệ cạnh song song với trục và độ đặc trung bình. Bên phải so cận trên số bộ với số mảnh tương ứng.}
+\subt{Độ lõm và hướng cạnh}
+Ở hình bên trái, các điểm BTC tập trung phía trên bên phải. Tập tổng hợp bổ sung nhiều điểm ở góc dưới bên trái, nơi các mảnh vừa lõm vừa có ít cạnh song song với trục. Khi hai cạnh xiên gần song song, một góc xoay nhỏ có thể quyết định liệu mảnh có lọt qua miệng hốc. Nhóm dùng dạng này để kiểm tra bước nén có điều chỉnh góc xoay.
+
+\subt{Số bộ và số mảnh}
+Với diện tích một bộ là \(A\), cận theo diện tích là \(U=\lfloor LW/A\rfloor\). Nếu mỗi bộ có \(u\) mảnh, một sơ đồ ở cận đó cần đặt \(Uu\) mảnh. Sơ đồ 30 bộ có thể cần 120 mảnh khi \(u=4\), hoặc 1.200 mảnh khi \(u=40\). Đây là lượng công việc giả định ở cận trên. Khe cắt và hình dạng có thể làm số bộ thực tế thấp hơn.
+\edafig{4}{11}{Mười kịch bản BoundStress, mỗi kịch bản 100 ca [7, 9]. Đọc ngang từng dòng để thấy chỉ tiêu nào được đẩy tới giới hạn. Cột cuối dùng thang logarit.}
+Ở nhóm chênh lệch kích thước, trung vị tỷ lệ diện tích khoảng 10.140 lần. Nhóm này thử khả năng lấp hốc bằng mảnh nhỏ. Nhóm rập trái–phải thử khả năng giữ đúng chiều của rập.
+
+\newpage
+\sect{3.4}{Kích thước cực hạn và chi phí kiểm tra}
+\edafig{5}{12}{Phân phối của BoundStress và BTC [7]. Hai ô trên cho thấy phần đuôi của các ca nhiều bộ và nhiều mảnh. Hai ô dưới cho thấy số đỉnh và bán kính.}
+Cận số bộ lớn nhất tăng từ 44 lên 280. Số mảnh tối đa theo cận tăng từ 1.428 lên 7.240. Cần đo riêng chi phí kiểm va chạm và ghi hàng nghìn tọa độ ở các ca này.
+
+Ở cực còn lại, một đĩa bán kính 750 mm có đường kính bằng đúng khổ vải 1.500 mm. Nếu áp dụng khe giữa hai mảnh cho cả mép tấm, bộ giải sẽ loại sai đĩa này trước khi bắt đầu xếp.
+\edafig{6}{13}{Đối chiếu ba nguồn [7]. VinhTg chỉ BoundStress, Gen Suite chỉ NestBench-Syn. Cột cuối là tỷ lệ ca có cận số bộ lớn hơn 30.}
+BoundStress có 61,9\% ca với \(U>30\), gần gấp đôi NestBench-Syn (32,5\%). Ngược lại, NestBench-Syn có nhiều ca lõm sâu hơn (54,7\% so với 20,1\%). Đây là tỷ lệ do cách tạo mẫu, không phải tần suất gặp tại xưởng.
+
+\newpage
+\endgroup
+\sect{3.5}{Từ khảo sát dữ liệu đến kiểm thử thuật toán}
+Khảo sát trên 5.100 tệp cho biết nhóm cần thử những dạng hình nào. Để đo tác dụng của bước nén xuyên khối, nhóm dùng một tập phát triển riêng là MULTI17 [6, 8]. Kết quả dưới đây chỉ áp dụng cho 880 ca của tập này.
 
 \textbf{Phương pháp.} Với phép đo riêng trên MULTI17 [6, 8], nhóm chia dữ liệu theo họ trước khi chọn ca. Tập phát triển gồm 480 ca rập may, 240 ca thử thách hình học, 80 ca biên và 80 ca chuyển đổi từ ESICUP. Trong nhóm rập may, 320 ca lấy từ FittedGenes và 160 ca chuyển từ GarmentCodeData. Mỗi ca có một nghiệm mẫu hợp lệ và một bản cố ý ghi sai mã mảnh để thử bộ kiểm tra.
 
+
+\subt{Nhóm nào hưởng lợi từ việc nén xuyên khối?}
+\begin{center}
+\begin{tikzpicture}[x=.26cm,y=.78cm,font=\sffamily\small]
+\foreach \y/\lab/\n/\clr in {3/Rập may/32/sea,2/Thử thách hình học/25/blue,1/Ca biên/17/ink,0/ESICUP/-2/rust}{
+\node[anchor=east] at (-3,\y){\lab};
+\fill[\clr!80] (0,\y-.27) rectangle (\n,\y+.27);
+\node[anchor=west] at ({max(0,\n)+.3},\y){\ifnum\n>0 +\fi\n};}
+\draw[note] (0,-.5)--(0,3.5);
+\end{tikzpicture}
+\end{center}
+\captn{Hình 14}{Chênh lệch tổng số bộ của G2 so với F4 trên từng nhóm qua ba lần lặp [6]. Các nhóm có số ca khác nhau. Độ dài thanh cho thấy đóng góp vào tổng số bộ tăng thêm.}
+
+Trong 32 bộ tăng thêm ở nhóm rập, 30 bộ đến từ FittedGenes. Hai nhóm GarmentCodeData tăng tổng cộng 2 bộ. Kết quả vì vậy phụ thuộc vào nguồn rập. Trên 24 ca hình hỗn hợp, G2 thắng 22 lượt, hòa 49 và thua một lượt, tăng 21 bộ. Với 24 ca chỉ xếp được ít bộ, cả 72 lượt đều hòa.
 \subt{4. Đánh giá và lựa chọn phiên bản}
 Ở lượt so cặp mới nhất [6], biến thể tốt nhất sau G2 tăng 0,023 điểm phần trăm độ phủ nhưng tốn thêm 7,90 giây mỗi lượt. Khoảng tin cậy 95\% từ −0,027 đến +0,072 điểm còn chứa 0. Nhóm chọn G2 làm mốc cho lần kiểm tra tiếp theo.
 \sect{B6}{Sản phẩm của đề tài}
