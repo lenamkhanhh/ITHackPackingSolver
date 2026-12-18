@@ -1,76 +1,109 @@
 % !TeX program = xelatex
 \RequirePackage{fix-cm}
 \documentclass[12pt,a4paper]{article}
-\usepackage[left=24mm,right=23mm,top=25mm,bottom=24mm,headheight=16pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[left=28mm,right=28mm,top=28mm,bottom=28mm,headheight=24pt,headsep=9mm,footskip=10.4mm]{geometry}
 \usepackage{fontspec,graphicx,booktabs,tabularx,fancyhdr,tikz,amsmath}
 \usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={BOLT – Tối ưu khối và nén sơ đồ cắt vải},pdfsubject={IT Hackathon 2026 – Mẫu S1},pdflang={vi-VN}}
-\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
-\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
-\definecolor{ink}{HTML}{142D48}
-\definecolor{sea}{HTML}{00675F}
-\definecolor{note}{HTML}{415567}
-\definecolor{rust}{HTML}{994022}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\definecolor{ink}{HTML}{121C8A}
+\definecolor{sea}{HTML}{009B87}
+\definecolor{note}{HTML}{333333}
+\definecolor{rust}{HTML}{DF7600}
+\definecolor{blue}{HTML}{275DE9}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\small\color{ink}\textbf{BOLT}\quad\color{note}IT Hackathon 2026}
-\fancyhead[R]{\sffamily\small\color{note}Thuyết minh đề tài \quad/\quad Mẫu S1}
-\fancyfoot[L]{\small\itshape\color{note}Tối ưu khối và nén sơ đồ cắt vải}
-\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage}
-\renewcommand{\headrulewidth}{0.45pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
-\linespread{1.13}\raggedbottom\emergencystretch=2em
-\renewcommand{\arraystretch}{1.27}
-\newcommand{\sect}[2]{\par\addvspace{10pt}\phantomsection\pdfbookmark[1]{#1. #2}{#1}{\color{ink}\fontsize{17}{20}\selectfont\bfseries\textcolor{sea}{#1.}\enspace #2\par}\nobreak}
-\newcommand{\subt}[1]{\par\addvspace{8pt}{\color{ink}\fontsize{13}{16}\selectfont\bfseries #1\par}\nobreak}
-\newcommand{\captn}[2]{\par{\small\color{note}\textbf{\color{ink}#1.}\enspace #2\par}}
+\fancyhead[L]{\raisebox{-5pt}{\includegraphics[height=6mm]{fit.pdf}}}
+\fancyhead[R]{Trường Đại học Khoa học Tự nhiên - ĐHQG HCM}
+\fancyfoot[L]{\raisebox{-5.5pt}{\includegraphics[width=10mm]{hcmus.pdf}}}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.25}\raggedbottom\emergencystretch=2em
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\spacingpage}[2]{\linespread{#1}\normalsize\setlength{\parskip}{#2pt}}
+\newcommand{\sect}[2]{\par\addvspace{11pt}\phantomsection\pdfbookmark[1]{#1. #2}{#1}{\fontsize{17.28}{20.5}\selectfont\bfseries #1\quad #2\par}\nobreak}
+\newcommand{\subt}[1]{\par\addvspace{9pt}{\fontsize{14.4}{16.8}\selectfont\bfseries #1\par}\nobreak}
+\newcommand{\captn}[2]{\par{\small #1: #2\par}}
 \newcommand{\field}[1]{\textbf{#1}\enspace\dotfill}
 \newcommand{\refitem}[2]{\par\hangindent=8mm\noindent\makebox[8mm][l]{\textbf{[#1]}}#2\par}
-\newcommand{\edition}[1]{{\sffamily\small\bfseries\color{sea}#1\par}}
+\newcommand{\edition}[1]{{\large\bfseries#1\par}}
 % Điền các thông tin cá nhân vào bản riêng trước khi nộp.
 \newcommand{\Team}{\makebox[94mm]{\dotfill}}
 \newcommand{\Members}{\makebox[94mm]{\dotfill}}
 \newcommand{\Leader}{\makebox[94mm]{\dotfill}}
 \begin{document}
-\thispagestyle{empty}
-\begin{minipage}{25mm}\includegraphics[width=21mm]{iu.png}\end{minipage}%
-\begin{minipage}{108mm}
-{\small\bfseries ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\\TRƯỜNG ĐẠI HỌC QUỐC TẾ}
-\end{minipage}\hfill{\sffamily\bfseries Mẫu S1}
-\par\vspace{3mm}{\color{ink}\hrule height .8pt}
-\vspace{14mm}
-\edition{HỒ SƠ ĐĂNG KÝ \enspace / \enspace IT HACKATHON 2026}
-\vspace{2mm}
-{\fontsize{15}{18}\selectfont\bfseries THUYẾT MINH ĐỀ TÀI THAM GIA VÒNG LOẠI\par}
-\vspace{10mm}
-{\fontsize{54}{56}\selectfont\bfseries\color{ink}BOLT\par}
-{\fontsize{22}{27}\selectfont\bfseries\color{ink}Tối ưu khối và nén sơ đồ cắt vải để xếp\\tối đa số bộ rập hoàn chỉnh\par}
-\vspace{2mm}
-{\large\itshape\color{note}\textbf{B}lock \textbf{O}ptimization and \textbf{L}ayout \textbf{T}ightening\\for Complete-Set Garment Nesting\par}
-\vspace{8mm}
-% Họa tiết bìa cách điệu từ hai mảnh đối đầu, không biểu diễn nghiệm đo.
-\begin{tikzpicture}[x=1cm,y=1cm,line join=round]
-\draw[ink,line width=.7pt] (0,0) rectangle (16,3.3);
-\foreach \j in {0,1,...,4}{
-\begin{scope}[shift={(\j*3.2,0)}]
-\foreach \a/\t in {0/sea,180/ink}{
-\begin{scope}[rotate around={\a:(1.6,1.65)}]
-\path[draw=\t,fill=\t!9,line width=.7pt] (.07,.08)--(1.48,.08)--(1.48,1.55)
- .. controls (1.35,1.91) and (1.14,2.12) .. (1.42,2.61)
- --(1.02,3.19)--(.67,3.10) .. controls (.62,2.8) and (.33,2.68) .. (.07,2.67)--cycle;
-\draw[\t,densely dashed,line width=.4pt] (.15,.16)--(1.40,.16)--(1.40,1.54)
- .. controls (1.26,1.91) and (1.05,2.12) .. (1.33,2.60)--(.99,3.10);
-\draw[\t,thin,->] (.73,.6)--(.73,2.31);
+\pagenumbering{roman}\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\foreach \d/\col/\width in {8/black/.6,10/ink/6,12/black/.6}{
+\draw[\col,line width=\width pt] ([xshift=\d mm,yshift=-\d mm]current page.north west) rectangle ([xshift=-\d mm,yshift=\d mm]current page.south east);}
+\foreach \x/\y/\corner in {1/-1/north west,-1/-1/north east,1/1/south west,-1/1/south east}{
+\begin{scope}[shift={(current page.\corner)},x=\x mm,y=\y mm]
+\draw[fill=white,line width=.6pt] (8,8) rectangle (16,16);
+\fill[ink] (9,9) rectangle (15,15);
+\fill[white] (10,10) rectangle (14,14);
+\fill[ink] (11,11) rectangle (13,13);
 \end{scope}}
-\end{scope}}
-\end{tikzpicture}
+\end{tikzpicture}%
+\begin{center}
+\vspace*{-11mm}
+{\fontsize{14.4}{20}\selectfont\bfseries
+ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\\
+TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN\\
+KHOA CÔNG NGHỆ THÔNG TIN\par}
+\vspace{3mm}
+\includegraphics[width=54mm]{hcmus.pdf}\par
+\vspace{6mm}
+{\fontsize{14.4}{20}\selectfont\bfseries HỒ SƠ ĐĂNG KÝ DỰ THI\par}
+\vspace{6mm}
+{\fontsize{14.4}{20}\selectfont\bfseries THUYẾT MINH ĐỀ TÀI VÒNG LOẠI\par}
+\vspace{4mm}
+{\fontsize{19}{25.9}\selectfont\bfseries
+BOLT\\
+TỐI ƯU KHỐI VÀ NÉN SƠ ĐỒ CẮT VẢI ĐỂ\\
+XẾP TỐI ĐA SỐ BỘ RẬP HOÀN CHỈNH\par}
+\vspace{3mm}
+{\large\itshape Block Optimization and Layout Tightening\\for Complete-Set Garment Nesting\par}
+\vspace{7mm}
+{\large\begin{tabular}{@{}r l@{}}
+\textbf{Cuộc thi:}& IT Hackathon 2026\\
+\textbf{Tên nhóm:}& \Team\\
+\textbf{Nhóm trưởng:}& \Leader\\
+\textbf{Thành viên tham gia:}& \Members\\
+\end{tabular}\par}
 \vfill
-{\large\textbf{Tên nhóm}\hfill\Team\par\vspace{5mm}\textbf{Nhóm trưởng}\hfill\Leader\par\vspace{5mm}\textbf{Thành viên tham gia}\hfill\Members\par}
-\vspace{7mm}
-\textbf{Hồ sơ gồm}\quad Thuyết minh đề tài tham gia vòng loại IT Hackathon 2026.
-\vspace{7mm}
-{\color{ink}\hrule}\vspace{2mm}
-{\small\sffamily Thành phố Hồ Chí Minh\hfill Tháng 12 năm 2026}
+Thành phố Hồ Chí Minh, tháng 12 năm 2026
+\end{center}
 \newpage
+\pagenumbering{arabic}
+\pdfbookmark[1]{Mục lục}{toc}
+{\fontsize{17.28}{20.5}\selectfont\bfseries MỤC LỤC\par}
+\vspace{6mm}
+\newcommand{\entry}[3]{\par\noindent\hyperlink{page.#3}{\makebox[16mm][l]{#1}#2\dotfill\makebox[8mm][r]{#3}}\par}
+\newcommand{\major}[3]{\par\addvspace{9pt}{\bfseries\entry{#1}{#2}{#3}}}
+\major{A}{Thông tin chung}{2}
+\major{B}{Mô tả đề tài}{3}
+\entry{B1}{Tổng quan tình hình nghiên cứu trong và ngoài nước}{3}
+\entry{B2}{Ý tưởng khoa học, tính cấp thiết và tính mới}{3}
+\entry{B3}{Kết quả nghiên cứu sơ khởi}{4}
+\entry{B4}{Tài liệu tham khảo}{5}
+\major{B5}{Kế hoạch và phương pháp nghiên cứu}{5}
+\entry{B5.1}{Mục tiêu}{5}
+\entry{B5.2}{Nội dung nghiên cứu}{6}
+\entry{1}{Từ định mức rập đến sơ đồ cắt}{6}
+\entry{1.1}{Dựng khối và ghép theo biên}{7}
+\entry{2}{Nén dải có thêm một bộ}{8}
+\entry{2.3}{Đối chứng từng bước và toàn quy trình}{9}
+\entry{3}{Khảo sát dữ liệu và kiểm tra độ ổn định}{10}
+\entry{3.2}{Hình dạng thay đổi như thế nào?}{11}
+\entry{3.3}{Hai sơ đồ cùng số bộ có thể khó khác nhau}{12}
+\entry{3.4}{Kích thước cực hạn và chi phí kiểm tra}{13}
+\entry{3.5}{Từ khảo sát dữ liệu đến kiểm thử thuật toán}{14}
+\entry{4}{Đánh giá và lựa chọn phiên bản}{14}
+\major{B6}{Sản phẩm của đề tài}{14}
+\newpage
+
+\spacingpage{1.0}{3}
+\noindent\includegraphics[height=10mm]{iu.png}\quad\raisebox{3mm}{\textbf{TRƯỜNG ĐẠI HỌC QUỐC TẾ}}\hfill\raisebox{3mm}{\textbf{Mẫu S1}}\par
 {\centering\bfseries\large THUYẾT MINH\\ĐỀ TÀI THAM GIA VÒNG LOẠI IT HACKATHON 2026\par}
 \vspace{4mm}
 \edition{A. \quad THÔNG TIN CHUNG}
@@ -95,12 +128,13 @@
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cllllll@{}}
 \toprule
 TT & Họ và tên & Mã số sinh viên & Khoa & Trường & Email & Số điện thoại\\\midrule
-1 &&&&&&\\[4mm]\midrule
-2 &&&&&&\\[4mm]\midrule
-3 &&&&&&\\[4mm]\midrule
-4 &&&&&&\\[4mm]\bottomrule
+1 &&&&&&\\[2.4mm]\midrule
+2 &&&&&&\\[2.4mm]\midrule
+3 &&&&&&\\[2.4mm]\midrule
+4 &&&&&&\\[2.4mm]\bottomrule
 \end{tabular*}}
 \newpage
+\spacingpage{1.08}{4}
 \edition{B. \quad MÔ TẢ ĐỀ TÀI}
 \sect{B1}{Tổng quan tình hình nghiên cứu trong và ngoài nước}
 Một sơ đồ cắt áo còn chỗ cho vài chiếc túi nhưng lại thiếu chỗ cho thân trước. Dù người giác sơ đồ lấp hết các khoảng trống bằng túi áo, số áo may được vẫn giữ nguyên. Với định mức từng loại chi tiết đã biết, câu hỏi có ích cho người cắt là liệu có thể bố trí thêm \emph{trọn một bộ} trên cùng tấm vải hay không.
@@ -122,19 +156,20 @@ Nhóm kế thừa công cụ xếp dải và xử lý va chạm của Sparrow [3
 
 Lợi ích cần kiểm chứng là diện tích vải thừa giảm được khi tăng số bộ. Nếu triển khai ở xưởng may, nhóm còn phải xét hướng sợi và chiều hoa văn. Đề vòng loại cho phép xoay tự do nên kết quả dưới đây chỉ áp dụng trong điều kiện đó.
 \newpage
+\spacingpage{1.12}{4}
 \sect{B3}{Kết quả nghiên cứu sơ khởi}
 \subt{Cách đưa bộ thứ 14 vào tấm vải dài 6 m}
 Mỗi bộ của ca \texttt{fg\_0388} có bốn mảnh. Với hạt giống 44, hai phiên bản đều ghép vừa 13 bộ. Dải thử cho 14 bộ dài 6.096,2 mm. Sau khi cho phép các mảnh dịch qua đường ghép, chiều dài còn 5.983,1 mm. Cả 56 mảnh nằm trong tấm, cận dưới của khe nhỏ nhất là 1,027 mm [6].
 
 \begin{center}
-\begin{tikzpicture}[x=.086cm,y=1cm,font=\sffamily\small]
+\begin{tikzpicture}[x=.085cm,y=1cm,font=\small]
 \draw[note] (0,0)--(160,0);
 \foreach \x/\num in {0/5950,50/6000,100/6050,150/6100}{
 \draw[note] (\x,0)--(\x,-.09) node[below=2pt]{\num};}
 \fill[ink!18] (0,1.30) rectangle (50,1.86);
 \fill[rust] (50,1.30) rectangle (146.19,1.86);
 \fill[sea] (0,.35) rectangle (33.11,.91);
-\draw[ink,dashed,thick] (50,0)--(50,2.06) node[above,font=\sffamily\small\bfseries]{Mép tấm};
+\draw[ink,dashed,thick] (50,0)--(50,2.06) node[above,font=\small\bfseries]{Mép tấm};
 \node[anchor=east,text=white] at (145,1.58){Trước nén \ \ 6.096,2};
 \node[anchor=west,text=sea] at (53,.64){Sau nén \ \ 5.983,1};
 \node[anchor=east,text=note] at (161,2.2){Chiều dài (mm)};
@@ -159,6 +194,7 @@ Trên tập phát triển MULTI17, G2 bổ sung bước nén qua đường ghép
 
 Lấy mẫu lại 10.000 lần theo 492 họ đầu vào cho khoảng tin cậy 95\% của mức tăng độ phủ từ 0,055 đến 0,202 điểm phần trăm. Nhóm đã dùng tập này để chọn phương pháp. Mức tăng trên dữ liệu thi chưa biết vẫn cần được kiểm chứng.
 \newpage
+\spacingpage{1.08}{4}
 \sect{B4}{Tài liệu tham khảo}
 {\small\setlength{\parskip}{3pt}
 \refitem{1}{Nguyễn Hữu Trí và cộng sự (2023). \href{https://vjol.info.vn/hufi/vi/article/view/82651/}{Thiết kế ứng dụng lập tác nghiệp cắt trên nền tảng MS Excel vận dụng vào công tác giảng dạy ngành công nghệ may}. \emph{Tạp chí Khoa học Công nghệ và Thực phẩm}, 23(2), 80–91.}
@@ -183,13 +219,13 @@ Khi so nhiều đầu vào, một bộ lớn và một bộ nhỏ có giá trị
 \subt{Điều kiện để công nhận một sơ đồ}
 Mỗi loại phải có đúng \(nq_i\) bản sao. Mảnh được tịnh tiến và xoay tự do, giữ nguyên kích thước và không lật gương. Mảnh phải nằm trong tấm, được chạm mép và phải cách mảnh khác ít nhất 1~mm. Thời gian 120 giây bao gồm cả ghi tệp.
 \newpage
+\spacingpage{1.25}{5}
 \sect{B5.2}{Nội dung nghiên cứu}
-\edition{PHƯƠNG PHÁP \quad / \quad BOLT}
 \subt{1. Từ định mức rập đến sơ đồ cắt}
 Đầu vào quy định số lượng của từng loại chi tiết. Chẳng hạn, một bộ cần một thân trước, một thân sau và hai tay áo. Với 14 thân trước, 14 thân sau và 27 tay áo, chỉ có 13 bộ hoàn chỉnh. Bộ giải phải bố trí chính xác các mảnh của 13 bộ hoặc tìm chỗ cho chiếc tay áo còn thiếu để nhận 14 bộ.
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,
+\begin{tikzpicture}[scale=.94,x=1cm,y=1cm,transform shape,font=\small,
 box/.style={draw=#1,fill=#1!6,rounded corners=2pt,align=center,minimum height=1.24cm,inner sep=4pt},
 flow/.style={->,>=stealth,thick,draw=note}]
 \node[box=ink,minimum width=15.4cm] (src) at (7.7,0){\textbf{Đầu vào JSON}\\Kích thước tấm, hình dạng và số mảnh mỗi loại};
@@ -216,17 +252,17 @@ Ba bước cùng dùng một đồng hồ. Sau khi ghép, nếu số bộ đã �
 
 \textbf{Trường hợp riêng.} Với các dạng hình lặp đều như chữ nhật hoặc hình tròn, nhóm thử mẫu xếp chuyên biệt. Sơ đồ trên mô tả đường đi của rập đa giác thông thường. Mọi nhánh đều phải trả cùng định dạng và thỏa cùng điều kiện hình học.
 \newpage
+\spacingpage{1.19}{5}
 \pdfbookmark[2]{C1 và C2 – Dựng và ghép khối}{pipe28}
-\edition{C1 VÀ C2 \quad / \quad DỰNG VÀ GHÉP KHỐI}
 \subt{1.1 \quad Tại sao xếp nhiều bộ chung một khối?}
-\textbf{Mục tiêu.} Tạo sớm một sơ đồ hợp lệ và giữ lại một cách ghép nhiều hơn một bộ để thử nén trong thời gian còn lại.
+\textbf{\textcolor{ink}{Mục tiêu.}} Tạo sớm một sơ đồ hợp lệ và giữ lại một cách ghép nhiều hơn một bộ để thử nén trong thời gian còn lại.
 
 \textbf{Phương pháp.} Chương trình đọc tệp JSON, tính diện tích các đa giác và hình tròn, rồi kiểm tra số lượng từng loại. Với một bộ có \(u\) mảnh, khối \(k\) bộ chứa \(ku\) mảnh. Nhóm thử xếp các khối nhỏ trước và dùng lại bố cục của chúng khi dựng khối lớn. Cách này giảm số vị trí phải tìm từ đầu khi một kiểu rập xuất hiện nhiều lần.
 
 Khi ghép hai khối, chương trình xét phần lồi và phần lõm dọc theo hai đường biên. Cách ghép tốt có thể tiết kiệm chiều dài ngay cả khi diện tích từng khối không đổi. Nhóm lưu sơ đồ vừa tấm và giữ riêng dải ứng viên có đủ \(n+1\) bộ.
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\begin{tikzpicture}[scale=.94,x=1cm,y=1cm,transform shape,font=\small]
 \foreach \s/\gap/\lab in {0/2.94/Ghép theo khung,8/2.04/Ghép theo biên}{
 \begin{scope}[shift={(\s,0)}]
 \filldraw[fill=ink!12,draw=ink,thick] (0,0)--(2.8,0)--(2.8,.9)--(1.9,.9)--(1.9,1.9)--(0,1.9)--cycle;
@@ -245,7 +281,7 @@ Khi ghép hai khối, chương trình xét phần lồi và phần lõm dọc th
 Với \(u\) mảnh mỗi bộ, cấu hình thông thường xét \(k=1,2,3,4\), giới hạn \(ku\leq96\) và không vượt cận diện tích. Ví dụ, bộ có 40 mảnh chỉ thử khối một và hai bộ ở bước này. Con số 96 giới hạn một lần dựng khối. Chương trình có thể lặp lại khối để tạo sơ đồ lớn hơn. Bộ rất ít mảnh có cách chọn kích thước riêng.
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\begin{tikzpicture}[scale=.94,x=1cm,y=1cm,transform shape,font=\small]
 \foreach \start/\kk/\clr in {0/1/ink,3/2/sea,7/3/rust}{
 \begin{scope}[shift={(\start,0)}]
 \foreach \j in {1,...,\kk}{
@@ -263,10 +299,10 @@ Với \(u\) mảnh mỗi bộ, cấu hình thông thường xét \(k=1,2,3,4\), 
 \subt{1.3 \quad Đo tác dụng của cách khởi tạo}
 Trên 790 ca BTC, mỗi ca chạy ba lần, bản khởi tạo khối lớn bằng các khối nhỏ đạt 44.486 bộ so với 44.378 bộ ở đối chứng [5]. Khoảng tin cậy 95\% của chênh lệch là 77 đến 140 bộ. Bảng 1 dùng lượt chạy khác của bản này, đạt 44.488 bộ. Nhóm chỉ so các phương án được đo trong cùng lượt.
 \newpage
+\spacingpage{1.25}{5}
 \pdfbookmark[2]{C3 – Nén dải}{pipe12}
-\edition{C3 \quad / \quad NÉN ĐỂ THÊM TRỌN MỘT BỘ}
 \subt{2. Nén dải có thêm một bộ}
-\textbf{Mục tiêu.} Dành thời gian cho những dải có khả năng vừa tấm. Với dải dài \(\ell\), nhóm dùng tỷ lệ vượt chiều dài \(e=(\ell-L)/L\). Bảng 2 mô tả các ngưỡng đã thử trong G2 [6].
+\textbf{\textcolor{ink}{Mục tiêu.}} Dành thời gian cho những dải có khả năng vừa tấm. Với dải dài \(\ell\), nhóm dùng tỷ lệ vượt chiều dài \(e=(\ell-L)/L\). Bảng 2 mô tả các ngưỡng đã thử trong G2 [6].
 
 \captn{Bảng 2}{Cách xử lý dải ứng viên khi còn thời gian.}
 {\small\begin{tabularx}{\linewidth}{@{}p{32mm}X@{}}
@@ -285,7 +321,7 @@ Khi ép chiều dài dải về \(L\), một số mảnh có thể chồng lên 
 Nhóm dùng Rust để tính đạo hàm và L-BFGS-B để cập nhật các biến. Ba lần khởi tạo gồm một bố cục gốc và hai biến thể dịch nhẹ. Nếu một lần dừng ở hốc hẹp, hai lần còn lại có thể tiếp cận hốc từ hướng khác. Cuối cùng, bộ kiểm tra đo khe thực tế vì diện tích giao bằng 0 vẫn có thể ứng với hai mảnh chạm nhau.
 \subt{2.2 \quad Cùng một đầu vào sau C2, bước nào giúp nhiều nhất?}
 \begin{center}
-\begin{tikzpicture}[x=.145cm,y=.8cm,font=\sffamily\small]
+\begin{tikzpicture}[x=.145cm,y=.8cm,font=\small]
 \foreach \y/\lab/\n/\clr in {3/C3 gốc/0/ink,2/Đạo hàm số/6/note,1/Đạo hàm giải tích/57/sea,0/Ba khởi tạo/63/blue}{
 \node[anchor=east] at (-2,\y){\lab};
 \fill[\clr!78] (0,\y-.27) rectangle (\n,\y+.27);
@@ -297,11 +333,10 @@ Nhóm dùng Rust để tính đạo hàm và L-BFGS-B để cập nhật các bi
 Đổi từ đạo hàm số sang đạo hàm giải tích giúp tăng 51 bộ trong phép thử này. Thêm hai lần khởi tạo tăng tiếp 6 bộ. Phần lớn lợi ích đến từ cách tính đạo hàm. Phép đo riêng bước nén không phản ánh thời gian dựng và ghép khối.
 \newpage
 \pdfbookmark[2]{Đối chứng từng bước}{pipe19}
-\edition{ĐỐI CHỨNG \quad / \quad TỪNG BƯỚC VÀ TOÀN QUY TRÌNH}
 \subt{2.3 \quad Nghiệm cuối đến từ đâu?}
 Trên 2.640 lượt G2, nhóm ghi lại nhánh tạo ra sơ đồ cuối cùng [6]. Nếu một lần nén chỉ làm ngắn dải mà chưa xếp thêm được bộ nào, kết quả có thể vẫn mang tên bước ghép ban đầu.
 \begin{center}
-\begin{tikzpicture}[x=.0049cm,y=.81cm,font=\sffamily\small]
+\begin{tikzpicture}[x=.0046cm,y=.81cm,font=\small]
 \foreach \y/\lab/\n/\clr in {4/Ghép khối/1866/ink,3/Xếp chuyên biệt/331/blue,2/Nghiệm ban đầu/233/note,1/Nén đa khởi tạo/162/sea,0/Nén qua đường ghép/48/rust}{
 \node[anchor=east] at (-40,\y){\lab};
 \fill[\clr!80] (0,\y-.28) rectangle (\n,\y+.28);
@@ -329,7 +364,7 @@ Trong 2.640 cặp, hơn 93\% hòa về số bộ. Với những ca này, rút ng
 Trong 1.000 đầu vào của ban tổ chức, mảnh nhiều đỉnh nhất có 96 đỉnh. Không ca nào có hình tròn. Một chương trình bỏ qua đường tròn vẫn có thể vượt qua cả 1.000 ca này. Nhóm vì thế khảo sát thêm 4.100 đầu vào, tách riêng các ca thay đổi hình dạng và các ca đẩy một ràng buộc đến giới hạn [7].
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\begin{tikzpicture}[scale=.94,x=1cm,y=1cm,transform shape,font=\small]
 \node[draw=ink,fill=ink!5,minimum width=15.6cm,minimum height=.84cm] (all) at (7.8,0){\textbf{5.100 đầu vào}\quad 1.000 BTC và 4.100 ca bổ sung};
 \node[draw=sea,fill=sea!7,minimum width=10cm,minimum height=.86cm] (syn) at (5,-1.48){\textbf{NestBench-Syn}\quad 3.100 ca tổng hợp};
 \node[draw=rust,fill=rust!7,minimum width=5.1cm,minimum height=.86cm] (bound) at (13.05,-1.48){\textbf{BoundStress}\quad 1.000 ca};
@@ -358,9 +393,9 @@ Cận trên \(U>30\) bộ/tấm & 22,1 & 32,5 & 61,9 & 39,7\\\bottomrule
 
 \textbf{Kiểm tra đầu vào.} Theo báo cáo của Thành [7], cả 5.100 tệp qua kiểm tra khổ vải, số mảnh và hình học. Cả 7.427 loại hình tròn có bán kính nguyên dương. Không có tệp trùng sau khi chuẩn hóa JSON và so SHA-256. Phép kiểm này vẫn có thể bỏ sót hai mẫu cùng một rập nhưng khác tỷ lệ hoặc thứ tự mảnh. Vì vậy, khi đo thuật toán, nhóm tách dữ liệu theo họ.
 
-\newcommand{\edafig}[3]{\par\addvspace{3mm}\noindent\includegraphics[width=\linewidth]{eda/fig#1.pdf}\par\nobreak\captn{Hình #2}{#3}}
+\newcommand{\edafig}[3]{\par\addvspace{2mm}{\centering\includegraphics[width=.945\linewidth]{eda/fig#1.pdf}\par}\nobreak\captn{Hình #2}{#3}}
 \newpage
-\begingroup\linespread{1.03}\fontsize{12}{13.2}\selectfont\setlength{\parskip}{4pt}
+\begingroup\linespread{1.11}\fontsize{12}{14.5}\selectfont\setlength{\parskip}{4pt}
 \sect{3.2}{Hình dạng thay đổi như thế nào?}
 \textbf{NestBench-Syn so với BTC.} Trong các hình dưới đây, Gen\_test và Gen\_test\_2 lần lượt là Morph và Adv. Cột Circle là Disk. Trong ma trận bên phải, một ca có thể xuất hiện ở nhiều dòng.
 \edafig{1}{8}{Thành phần hình học và tỷ lệ ca theo từng đặc điểm [7]. Màu đậm trong ma trận biểu thị tỷ lệ mẫu lớn.}
@@ -390,6 +425,7 @@ BoundStress có 61,9\% ca với \(U>30\), gần gấp đôi NestBench-Syn (32,5\
 
 \newpage
 \endgroup
+\spacingpage{1.09}{4}
 \sect{3.5}{Từ khảo sát dữ liệu đến kiểm thử thuật toán}
 Khảo sát trên 5.100 tệp cho biết nhóm cần thử những dạng hình nào. Để đo tác dụng của bước nén xuyên khối, nhóm dùng một tập phát triển riêng là MULTI17 [6, 8]. Kết quả dưới đây chỉ áp dụng cho 880 ca của tập này.
 
@@ -398,7 +434,7 @@ Khảo sát trên 5.100 tệp cho biết nhóm cần thử những dạng hình 
 
 \subt{Nhóm nào hưởng lợi từ việc nén xuyên khối?}
 \begin{center}
-\begin{tikzpicture}[x=.26cm,y=.78cm,font=\sffamily\small]
+\begin{tikzpicture}[x=.26cm,y=.78cm,font=\small]
 \foreach \y/\lab/\n/\clr in {3/Rập may/32/sea,2/Thử thách hình học/25/blue,1/Ca biên/17/ink,0/ESICUP/-2/rust}{
 \node[anchor=east] at (-3,\y){\lab};
 \fill[\clr!80] (0,\y-.27) rectangle (\n,\y+.27);
@@ -416,6 +452,6 @@ Một chương trình xếp rập chạy ngoại tuyến, nhận và xuất JSON
 \vfill\hfill\begin{minipage}{78mm}\centering
 \textit{Ngày ...... tháng ...... năm ............}\\
 \textbf{Nhóm trưởng}\\
-\small\textit{(Họ tên, chữ ký)}\par\vspace{16mm}
+\small\textit{(Họ tên, chữ ký)}\par\vspace{13mm}
 \end{minipage}
 \end{document}

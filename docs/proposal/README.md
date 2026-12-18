@@ -2,18 +2,18 @@
 
 [Đọc bản dàn trang](BOLT.pdf) · [Nguồn XeLaTeX](BOLT.tex) · [Nội dung Word cho mẫu S1](BOLT.docx) · [Mẫu gốc](https://docs.google.com/document/d/1MsSBKgikpohKFWonOSFVT1WQr196bjm5/edit)
 
-Bản PDF là bản biên tập mới nhất, gồm 14 trang. Xem kết quả ở trang 4, quy trình ở trang 6–9, khảo sát dữ liệu ở trang 10–13 và đối chứng theo nhóm ở trang 14. Bản Word chỉ có nội dung A2 và phần B để chuyển vào mẫu BTC, có phần diễn giải dài hơn và không đồng bộ tự động với LaTeX. Mục A3 chuyển thẳng sang A5 theo mẫu gốc. Tên nhóm, danh sách thành viên, ngày và chữ ký còn trống.
+Bản PDF là bản biên tập mới nhất, gồm 15 trang kể cả bìa. Xem kết quả ở trang 4, quy trình ở trang 6–9, khảo sát dữ liệu ở trang 10–13 và đối chứng theo nhóm ở trang 14. Bản Word chỉ có nội dung A2 và phần B để chuyển vào mẫu BTC, có phần diễn giải dài hơn và không đồng bộ tự động với LaTeX. Mục A3 chuyển thẳng sang A5 theo mẫu gốc. Tên nhóm, danh sách thành viên, ngày và chữ ký còn trống.
 
 ## Sửa bản LaTeX
 
-Đặt BOLT.tex, iu.png và cả thư mục [eda/](eda/) cạnh nhau. Logo lấy từ mẫu S1. Trên Overleaf chọn XeLaTeX và tệp chính `BOLT.tex`. Trên máy riêng chạy hai lượt để cập nhật mục lục PDF.
+Đặt BOLT.tex, iu.png, fit.pdf, hcmus.pdf và cả thư mục [eda/](eda/) cạnh nhau. Logo Đại học Quốc tế lấy từ mẫu S1. Logo FIT và HCMUS trích từ báo cáo EDA của Thành. Số trang trong mục lục tính từ trang sau bìa. Trên Overleaf chọn XeLaTeX và tệp chính `BOLT.tex`. Trên máy riêng chạy hai lượt để cập nhật mục lục PDF.
 
 ```sh
 xelatex -halt-on-error BOLT.tex
 xelatex -halt-on-error BOLT.tex
 ```
 
-Bản đã kiểm tra dùng Times New Roman và Arial trên Windows. Máy thiếu hai phông này dùng TeX Gyre Termes và Heros, cần kiểm tra lại ngắt trang. Sửa `\Team`, `\Leader`, `\Members` ở đầu tệp và phần A3, A5 trên bản riêng. Đừng đưa thông tin cá nhân hay chữ ký lên Git.
+Bản PDF dùng TeX Gyre Termes trong bộ tex-gyre, lề hai bên 28 mm. Biên dịch hai lượt để hiện đúng khung bìa và liên kết mục lục. Sửa `\Team`, `\Leader`, `\Members` ở đầu tệp và phần A3, A5 trên bản riêng. Đừng đưa thông tin cá nhân hay chữ ký lên Git.
 
 ## Trước khi nộp
 
@@ -22,4 +22,4 @@ Bản đã kiểm tra dùng Times New Roman và Arial trên Windows. Máy thiế
 - Điều 10 yêu cầu khai báo công cụ AI theo mẫu BTC. Đội cần đối chiếu lịch sử thực tế, gồm Codex (mã, kiểm thử, phân tích và soạn thảo), Gemini và Claude theo phần việc đã dùng. Kiểm tra giấy phép [thành phần bên thứ ba](../../THIRD_PARTY.md) và dữ liệu.
 - Bảng 1 lấy từ [BTC1000](../../results/i1_btc/BTC_FIX_SUMMARY.md), [M1](../reports/M1.md), [G2](../reports/G2.md). Bảng 4 tóm lược Bảng 2.1 trong EDA_TEST của Thành. Hai tập phục vụ hai câu hỏi khác nhau.
 
-Bố cục dùng một cột, chữ có chân, đầu trang và đường kẻ mảnh như báo cáo EDA. Tham khảo [booktabs](https://ctan.org/pkg/booktabs) cho bảng và [Rougier và cộng sự](https://doi.org/10.1371/journal.pcbi.1003833) cho cách trình bày hình. Họa tiết bìa và Hình 2–4 là minh họa. Sáu hình 8–13 lấy từ EDA_TEST.pdf của Thành (trang PDF 6–8), giữ nguyên chú thích trong biểu đồ. Bảng khảo sát dựa trên báo cáo, chưa chạy lại kiểm toán trên 5.100 JSON. Hình 1 dùng chiều dài đo trong [dữ liệu ghép cặp](../../results/g2/cg3_pairs.csv).
+Bố cục dùng một cột, chữ có chân, đầu trang và đường kẻ mảnh như báo cáo EDA. Tham khảo [booktabs](https://ctan.org/pkg/booktabs) cho bảng và [Rougier và cộng sự](https://doi.org/10.1371/journal.pcbi.1003833) cho cách trình bày hình. Hình 2–4 là minh họa. Sáu hình 8–13 lấy từ EDA_TEST.pdf của Thành (trang PDF 6–8), giữ nguyên chú thích trong biểu đồ. Bảng khảo sát dựa trên báo cáo, chưa chạy lại kiểm toán trên 5.100 JSON. Hình 1 dùng chiều dài đo trong [dữ liệu ghép cặp](../../results/g2/cg3_pairs.csv).

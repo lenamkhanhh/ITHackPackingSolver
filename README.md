@@ -6,7 +6,7 @@ Tối ưu khối và nén sơ đồ cắt vải để xếp tối đa số bộ 
 
 [Đề thi và mẫu S1](https://drive.google.com/drive/folders/1qbiFZDVQR2JTLp1Ldg--HhynToMFABuj) · [Proposal PDF](docs/proposal/BOLT.pdf) · [LaTeX và bản Word S1](docs/proposal/README.md) · [Lịch sử thử nghiệm](docs/EXPERIMENTS.md)
 
-**Đọc nhanh [thuyết minh 14 trang](docs/proposal/BOLT.pdf)** · tr. 4 kết quả · tr. 6–9 thuật toán · tr. 10–13 EDA của Thành · tr. 14 đối chứng theo nhóm.
+**Đọc nhanh [thuyết minh 15 trang kể cả bìa](docs/proposal/BOLT.pdf)** · tr. 4 kết quả · tr. 6–9 thuật toán · tr. 10–13 EDA của Thành · tr. 14 đối chứng theo nhóm.
 
 ## Cách BOLT tìm thêm một bộ
 
