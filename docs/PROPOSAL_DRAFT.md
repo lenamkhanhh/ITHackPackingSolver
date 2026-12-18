@@ -1,14 +1,16 @@
-# Xếp rập theo khối và nén thêm một bộ trong 120 giây
+# BOLT: Block Optimization and Layout Tightening for Complete-Set Garment Nesting
 
-**IT Hackathon 2026 · Vòng loại · Bản thảo ngày 17/12/2026**
+**Ghi chú kỹ thuật cho nhóm · 18/12/2026** · [Thuyết minh theo mẫu S1](proposal/BOLT.pdf) · [Nguồn LaTeX và Word](proposal/README.md)
+
+Mốc nghiên cứu [G2](reports/G2.md) cho phép dịch mảnh qua đường ghép khi dải dư trên 1% đến 6%. Trên MULTI17 DEV, G2 tăng 72 bộ so với F4 qua ba seed, độ phủ tăng từ 79,43% lên 79,55%, tốn thêm 5,92 giây/lượt. Đây là phép đo trên dữ liệu phát triển. Các mục dưới ghi lại quá trình hình thành phương pháp, gồm cả cấu hình cũ.
 
 ## Kết quả chính
 
 Trên 1.000 ca của ban tổ chức, phiên bản xếp theo khối đã đặt được **18.812 bộ hoàn chỉnh**, tăng 197 bộ so với bộ giải cũ khi cùng chạy trên một máy cho từng ca. Độ phủ trung bình tăng từ 80,36% lên 81,17%. Cả 1.000 phương án đều hợp lệ. Thời gian lớn nhất là 103,87 giây.
 
-Trong một thử nghiệm tiếp theo trên 200 ca phát triển, điều kiện thoát sớm 1% giảm thời gian trung bình từ 99,86 xuống **68,16 giây**. Cấu hình này đang được đánh giá riêng. Kết quả 1.000 ca ở trên thuộc phiên bản trước khi bổ sung điều kiện thoát sớm.
+Trong một thử nghiệm tiếp theo trên 200 ca phát triển, điều kiện thoát sớm 1% giảm thời gian trung bình từ 99,86 xuống **68,16 giây**. Đây là phép đo riêng. Kết quả 1.000 ca ở trên thuộc phiên bản trước khi bổ sung điều kiện thoát sớm.
 
-Ở bước nghiên cứu mới nhất, trên 790 ca phát triển chạy với ba seed, **M1 nâng độ phủ trung bình từ 81,37% lên 81,80%** so với W và giảm thời gian trung bình từ 68,53 xuống 63,37 giây. Đây là phép đo riêng trên dữ liệu phát triển. Đội chưa chạy M1 trên tập khóa.
+Trong phép so trước G2, trên 790 ca phát triển chạy với ba seed, **M1 nâng độ phủ trung bình từ 81,37% lên 81,80%** so với W và giảm thời gian trung bình từ 68,53 xuống 63,37 giây. Đây là phép đo riêng trên dữ liệu phát triển. Đội chưa chạy M1 trên tập khóa.
 
 ## 1. Từ diện tích vải thừa đến mục tiêu n + 1
 
@@ -18,7 +20,7 @@ Mỗi ca yêu cầu đặt nhiều bộ rập hoàn chỉnh nhất lên tấm v�
 
 Ví dụ, nếu dải chứa thêm một bộ dài 6.045 mm thì chỉ cần thu ngắn 45 mm, tương đương 0,75% chiều dài tấm. Bộ giải sẽ thử nén. Nếu dải dài 6.090 mm, mức dư là 1,5%. Bản mặc định vẫn thử nén, còn cấu hình thoát sớm 1% giữ nghiệm đã kiểm tra và kết thúc.
 
-## 2. Cách tạo và cải thiện nghiệm
+## 2. Cách tạo và cải thiện nghiệm của bản mặc định
 
 1. **Giữ một nghiệm hợp lệ từ sớm.** Bộ giải xếp theo kệ, kiểm tra hình học và ghi kết quả bằng cách thay tệp nguyên tử. Khi tìm được phương án tốt hơn, bộ giải chỉ thay nghiệm đã lưu sau khi kiểm tra lại.
 2. **Tạo khối bằng Sparrow (C1).** Với bộ rập thông thường, đội thử các khối từ một đến bốn bộ, có xét giới hạn số mảnh và cận trên diện tích. Mỗi lần dựng khối dùng tối đa ba luồng trong cấu hình đo. Đệm biên giúp các mảnh tận dụng mép vải. Với bộ nhỏ và cận trên lớn, đội chọn khối theo mục tiêu 32, 64, 96 và 160 mảnh.
@@ -40,7 +42,7 @@ Các phép đo ghép cặp chạy từng cấu hình trên cùng runner cho mỗ
 
 Đây là ba phép thử khác nhau với các mốc đối chứng riêng. Không cộng các mức tăng. Trên 11 tình huống biên, ROBUST1 trả về phương án hợp lệ ở cả hai cấu hình 1 CPU và 3 CPU.
 
-### Kiểm tra lại trên phiên bản hiện tại
+### Kiểm tra lại trên phiên bản mặc định
 
 Sau khi thay binary và bổ sung xử lý bộ nhỏ, đội kiểm tra lại 790 ca BTC không khóa và 100 ca Thành. Mọi lượt đều hợp lệ. Bản hiện tại `be1ceda` giảm 16 bộ trên BTC790 và 13 bộ trên Thành100 so với `fd8f502`. Vì vậy, đội giữ riêng số liệu từng phiên bản.
 

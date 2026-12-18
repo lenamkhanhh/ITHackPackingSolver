@@ -1,0 +1,25 @@
+# BOLT · Thuyết minh vòng loại
+
+[Đọc bản dàn trang](BOLT.pdf) · [Nguồn XeLaTeX](BOLT.tex) · [Nội dung Word cho mẫu S1](BOLT.docx) · [Mẫu gốc](https://docs.google.com/document/d/1MsSBKgikpohKFWonOSFVT1WQr196bjm5/edit)
+
+Bản PDF là bản biên tập mới nhất. Bản Word chỉ có nội dung A2 và phần B để chuyển vào mẫu BTC, có phần diễn giải dài hơn và không đồng bộ tự động với LaTeX. Mục A3 chuyển thẳng sang A5 theo mẫu gốc. Tên nhóm, danh sách thành viên, ngày và chữ ký còn trống.
+
+## Sửa bản LaTeX
+
+Dùng `BOLT.tex` và `iu.png` trong cùng thư mục. Logo lấy từ mẫu S1. Trên Overleaf chọn XeLaTeX và tệp chính `BOLT.tex`. Trên máy riêng chạy hai lượt để cập nhật mục lục PDF.
+
+```sh
+xelatex -halt-on-error BOLT.tex
+xelatex -halt-on-error BOLT.tex
+```
+
+Bản đã kiểm tra dùng Times New Roman và Arial trên Windows. Máy thiếu hai phông này dùng TeX Gyre Termes và Heros, cần kiểm tra lại ngắt trang. Sửa `\Team`, `\Leader`, `\Members` ở đầu tệp và phần A3, A5 trên bản riêng. Đừng đưa thông tin cá nhân hay chữ ký lên Git.
+
+## Trước khi nộp
+
+- Đối chiếu [thể lệ](https://drive.google.com/file/d/1jIezSsPTNhp5ivj2uzhcDu2BRN-9w39J/view) và yêu cầu trên biểu mẫu. Đây là bản soạn theo S1. Nếu BTC yêu cầu điền đúng tệp Word, chuyển nội dung đã duyệt vào mẫu.
+- Điều 9 quy định về phần phát triển trong giờ chung kết, kho mới và điều kiện công khai trước khai mạc, khai báo mã đội viết sẵn. Repo nghiên cứu này vẫn riêng tư. Cần xác nhận với BTC phần kế thừa vòng loại trước khi tái sử dụng mã.
+- Điều 10 yêu cầu khai báo công cụ AI theo mẫu BTC. Đội cần đối chiếu lịch sử thực tế, gồm Codex (mã, kiểm thử, phân tích và soạn thảo), Gemini và Claude theo phần việc đã dùng. Kiểm tra giấy phép [thành phần bên thứ ba](../../THIRD_PARTY.md) và dữ liệu.
+- Bảng 1 lấy từ [BTC1000](../../results/i1_btc/BTC_FIX_SUMMARY.md), [M1](../reports/M1.md), [G2](../reports/G2.md). Bảng 3 tóm lược Bảng 2.1 trong EDA_TEST của Thành. Hai tập phục vụ hai câu hỏi khác nhau.
+
+Bố cục dùng một cột, chữ có chân, đầu trang và đường kẻ mảnh như báo cáo EDA. Tham khảo [booktabs](https://ctan.org/pkg/booktabs) cho bảng và [Rougier và cộng sự](https://doi.org/10.1371/journal.pcbi.1003833) cho cách trình bày hình. Họa tiết bìa và Hình 2 là minh họa. Hình 1 dùng chiều dài đo trong [dữ liệu ghép cặp](../../results/g2/cg3_pairs.csv).

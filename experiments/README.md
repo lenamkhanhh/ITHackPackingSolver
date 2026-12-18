@@ -1,5 +1,8 @@
 # Code nghiên cứu tham khảo
 
+- [G2](g2/README.md) là bản nghiên cứu BOLT đã đóng gói. [Các hướng từng thử](../docs/EXPERIMENTS.md).
+- [M1](../docs/reports/M1.md) là bước nén tinh đa khởi tạo, dùng lại trong G2.
+
 Bản mặc định chỉ ở [../solver/solve.py](../solver/solve.py).
 
 - [sblocks](e2e_engine/lib/m_arch/sblocks.py): kiến trúc khối/control90.
