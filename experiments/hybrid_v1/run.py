@@ -35,10 +35,14 @@ def main():
     p.add_argument("--output", type=Path)
     p.add_argument("--verify-only", action="store_true")
     p.add_argument("--prepare-runtime", action="store_true")
+    p.add_argument("--variant", choices=["v1", "time-guard"], default="v1")
     args = p.parse_args()
     hashes = verify()
     if args.verify_only:
-        print(f"Verified {len(hashes)} frozen HYBRID V1 files and Python syntax")
+        if args.variant == "time-guard":
+            from time_guard import patch
+            patch((FROZEN / "compare.py").read_text(encoding="utf-8-sig"))
+        print(f"Verified {len(hashes)} frozen HYBRID V1 files and Python syntax; variant={args.variant}")
         return
     if sys.platform != "linux" or platform.machine() != "x86_64" or sys.version_info[:2] != (3, 12):
         p.error("Use Linux x86-64-v3, Python 3.12, and three available CPUs")
@@ -79,8 +83,17 @@ def main():
         for name in ("PYTHONPATH", "SPARROW_I1_EXE", "SPARROW_PARITY_EXE", "SPARROW_BLOCK_EXE",
                      "SPARROW_GROW_EXE", "PS_NATIVE_EXE", "SBLOCK_SHRINK", "GEO53_METHOD"):
             env.pop(name, None)
-        subprocess.run([sys.executable, "-B", "compare.py", "job"], cwd=work, env=env, check=True)
+        driver = "compare.py"
+        if args.variant == "time-guard":
+            from time_guard import patch
+            driver = "compare.time_guard.py"
+            text = patch((work / "compare.py").read_text(encoding="utf-8-sig"))
+            (work / driver).write_text(text, encoding="utf8")
+            # The original driver is verified first. Record the actual patched driver separately.
+        subprocess.run([sys.executable, "-B", driver, "job"], cwd=work, env=env, check=True)
         row = json.loads((work / "out/rows.jsonl").read_bytes())
+        row["replay_variant"] = args.variant
+        row["driver_sha256"] = hashlib.sha256((work / driver).read_bytes()).hexdigest()
         metrics.write_text(json.dumps(row, indent=2), encoding="utf8")
         if not row["valid"]:
             raise RuntimeError(f"Replay rejected: {row.get('status')}. See {metrics}")
