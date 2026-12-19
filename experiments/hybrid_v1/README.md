@@ -15,7 +15,7 @@ Linux x86-64-v3 có AVX2, Python 3.12, glibc ≥ 2.34 và ít nhất ba lõi tro
 
 Wrapper sao chép gói vào thư mục tạm, tạo một job cho input được chỉ định rồi gọi đúng `compare.py` đóng băng. Các sửa đổi runtime chỉ xảy ra trong bản sao. Seed nhánh khối là 42, nhánh ô giữ lịch seed nội bộ của bản đã đo. Wrapper xuất sơ đồ và `new_output.metrics.json`, từ chối ghi đè tệp có sẵn. Nếu runner loại kết quả, metrics vẫn được giữ và wrapper báo lỗi.
 
-Đồng hồ của benchmark bắt đầu lúc khởi động nhánh đầu và gồm chọn, kiểm ứng viên. Thời gian chuẩn bị của wrapper nằm ngoài đồng hồ đó. Wrapper là công cụ replay, chưa được xác nhận là điểm vào nộp bài 120 giây tính từ lúc mở tiến trình. Đợt xuất bản chỉ kiểm hash, cú pháp, tổng hợp rows và tải native library, không chạy lại benchmark chất lượng.
+Đồng hồ của benchmark bắt đầu lúc khởi động nhánh đầu và gồm chọn, kiểm ứng viên. Thời gian chuẩn bị của wrapper nằm ngoài đồng hồ đó. Wrapper là công cụ replay, chưa được xác nhận là điểm vào nộp bài 120 giây tính từ lúc mở tiến trình. Đợt xuất bản đã kiểm hash, cú pháp và tính lại số liệu từ rows. Workflow kiểm tải thư viện native trên Linux bị GitHub chặn trước khi cấp runner vì thanh toán/hạn mức tài khoản. Chưa chạy lại solver hoặc benchmark chất lượng.
 
 ## Đọc mã theo thứ tự
 
@@ -46,3 +46,4 @@ Nhánh ô dùng wheel spyrrow đã vá, được giữ trong frozen. [Script bui
 Với V2 và V2 guard, `manifest.json` ánh xạ mọi tệp cần thiết về frozen hoặc delta của bản tương ứng, kèm SHA-256. Lắp lại bằng cách chép từng `source` về tên khóa trong một thư mục mới rồi dùng `hashes.json` của variant. Không dùng hash V1 để kiểm variant. Rust R1 và adaptive giữ runner, policy, selector và patch nghiên cứu, chưa có điểm vào độc lập được kiểm E2E trong lần xuất bản.
 
 [Kết quả](../../results/hybrid/README.md) · [Lịch sử và giới hạn](../../docs/DEVELOPMENT.md) · [Giấy phép](../../THIRD_PARTY.md)
+
