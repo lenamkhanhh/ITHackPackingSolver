@@ -8,11 +8,11 @@ Xếp nhiều **bộ rập hoàn chỉnh** nhất trên một tấm vải trong 
 
 ## Bản nên đọc trước
 
-**HYBRID V1** là bản BOLT dùng cho báo cáo hiện tại, đã đo đủ **5.010 ca**. Bản này chạy đồng thời nhánh ghép khối ULTIMATE Final và nhánh lặp ô của Vinh trong cùng 120 giây, rồi chọn sơ đồ hợp lệ nhiều bộ hơn.
+**HYBRID V1 với `--variant time-guard`** là bản mới nhất để tích hợp web. Đã chạy lại đủ **1.000 BTC**, đạt **1.000/1.000 hợp lệ, 19.236 bộ, phủ 83,02%**. Bản này chạy đồng thời nhánh ghép khối ULTIMATE Final và nhánh lặp ô của Vinh trong cùng 120 giây, rồi chọn sơ đồ hợp lệ nhiều bộ hơn. [Hướng dẫn nối web](docs/WEB_INTEGRATION.md) · [Thông số JSON cho web](results/hybrid/guard1000/summary.json).
 
 [Mã và cách chạy](experiments/hybrid_v1/README.md) · [Kết quả và rows](results/hybrid/README.md) · [Tổng kết khi dừng nghiên cứu](results/hybrid/stability/STOP_REPORT.md)
 
-Các bản sau V1 có ca cải thiện nhưng chưa đủ ổn định để thay thế. Điểm vào lịch sử `solver/solve.py` vẫn giữ `parity_i1` để tái hiện kết quả cũ. Muốn chạy V1, dùng lệnh bên dưới.
+Các hướng V2, Rust R1 và bộ chọn thích ứng có ca cải thiện nhưng chưa đủ ổn định để thay thế. Điểm vào lịch sử `solver/solve.py` vẫn giữ `parity_i1` để tái hiện kết quả cũ. Muốn chạy bản đã xác nhận BTC mới, dùng lệnh `time-guard` bên dưới.
 
 ## Kết quả hiện tại
 
@@ -20,18 +20,18 @@ Một lượt mỗi ca, seed kế hoạch 42, 3 CPU, giới hạn 120 giây, che
 
 | Tập | Ca | Hợp lệ đúng hạn | Tổng bộ | Độ phủ TB |
 |---|---:|---:|---:|---:|
-| BTC | 1.000 | 999 | 19.217 | 82,963% |
+| BTC | 1.000 | 1.000 | 19.236 | 83,018% |
 | BoundStress | 910 | 910 | 34.744 | 77,934% |
 | Syn-Morph | 1.000 | 1.000 | 17.683 | 76,686% |
 | Syn-Adv | 2.000 | 2.000 | 34.920 | 62,140% |
 | Syn-Disk | 100 | 100 | 1.969 | 81,283% |
-| **Toàn bộ** | **5.010** | **5.009** | **108.533** | **72,450%** |
+| **Toàn bộ** | **5.010** | **5.010** | **108.552** | **72,461%** |
 
 Độ phủ một ca bằng số bộ × diện tích một bộ ÷ diện tích tấm. Trung bình cho mỗi ca trọng số bằng nhau. Trên riêng 4.010 ca bổ sung, V1 đạt **69,829%**, tăng **4.030 bộ và 3,586 điểm phần trăm** so với G2 lịch sử. Hai đợt chạy khác thời điểm, nên đây là đối chiếu mô tả.
 
-Ca BTC `set_000125` có 23 bộ đạt hình học nhưng mất 120,8574 giây, được tính 0 bộ. Giữ nguyên ca này trong kết quả. 42 ca mất artifact do shard hết thời gian đã được chạy bù đúng phần thiếu. [Báo cáo full](results/hybrid/full5010/REPORT.md).
+BTC dùng đủ 1.000 kết quả mới của `time-guard`, bốn tập bổ sung giữ số liệu V1 đã đo. BTC có thời gian trung bình **107,91 s**, tối đa **112,23 s**. `set_000125` đạt **24 bộ, 87,52%, 103,84 s**. So lượt BTC cũ, 25 ca tăng, 946 giữ nguyên, 29 giảm, tổng **+19 bộ**. [Rows và báo cáo mới](results/hybrid/guard1000/README.md) · [Kết quả full gốc](results/hybrid/full5010/REPORT.md).
 
-5.100 tệp dùng cho EDA gồm 1.000 BTC và 4.100 bổ sung. Khi chạy solver, để riêng 90 ca bổ sung trùng tên hoặc nội dung với danh sách kiểm thử dành riêng, còn 5.010 ca. Lượt full đã được cho phép mở 210 BTC khóa một lần. Việc xuất bản repo dùng lại rows cũ.
+5.100 tệp dùng cho EDA gồm 1.000 BTC và 4.100 bổ sung. Khi chạy solver, để riêng 90 ca bổ sung trùng tên hoặc nội dung với danh sách kiểm thử dành riêng, còn 5.010 ca. Lượt xác nhận BTC mới chạy đủ 1.000 ca theo yêu cầu, seed 42, 3 CPU, checker và margin giữ nguyên.
 
 ## Thuật toán hoạt động thế nào?
 
@@ -43,7 +43,7 @@ Một **khối** là cách xếp sẵn một hoặc vài bộ. Một **ô** là 
 4. **Nhánh lặp ô.** Dùng cách tìm ô của VinhTg, chọn ô chính theo mật độ và đo bước lặp thực tế. Dựng ô phụ để tận dụng cuối tấm. Nhánh này có thể thử nén khi dư tối đa 2% và còn ít nhất 20 giây.
 5. **Chia tài nguyên và chọn kết quả.** Hai nhánh chia ba lõi, cùng một đồng hồ. Ưu tiên hai lõi cho ghép khối khi bộ có ≤ 8 mảnh hoặc tổng đỉnh có tính số lượng > 1.800. Các trường hợp còn lại ưu tiên lặp ô. Chỉ chọn sơ đồ qua checker và margin, hòa chọn ghép khối.
 
-Nhánh ô dừng tìm ở khoảng giây 113, nhánh khối có thể tới khoảng 116, chờ nhánh ô tới 116,5. Khoảng còn lại để kiểm tra và ghi kết quả. Việc chia CPU có thể khiến V1 thua bản đơn trên từng ca. V1 được chọn vì kết quả tổng thể, chưa bảo đảm tốt nhất ở mọi hình dạng.
+Với `time-guard`, nhánh ô dừng tìm ở giây 108, nhánh khối ở 110, chờ nhánh ô tới 110,5. Dùng lại kết quả kiểm tra khi checkpoint trùng từng byte với bản đã kiểm. Khoảng còn lại dành cho chọn và ghi kết quả. Bản `v1` đóng băng giữ mốc 113/116/116,5 để tái hiện số liệu lịch sử.
 
 ## Từ bản đầu đến bản hiện tại
 
@@ -56,6 +56,7 @@ Nhánh ô dừng tìm ở khoảng giây 113, nhánh khối có thể tới kho�
 | G2 → ULTIMATE Final | Sửa hướng xoay, lịch dừng và engine Rust, thử nén đến độ dư 4%, xử lý phần cuối dải | Từng thay đổi đo trên mẫu nhỏ. Không gán toàn bộ mức tăng cho riêng Rust |
 | Final → HYBRID V1 | Ghép khối và lặp ô tìm độc lập, chia chung ba CPU | So cặp mini310, 7.553 → 7.637 bộ, +0,742 điểm, thắng/hòa/thua 61/231/18 |
 | Sau V1 | Chia sẻ khối, đổi CPU, raster, khởi tạo tiếp xúc, Rust mới và bộ chọn theo hình dạng | Có ca tăng nhưng mất bộ ở tập bảo vệ. Giữ V1 cho báo cáo |
+| V1 time-guard | Dừng tìm kiếm sớm hơn, dùng lại kiểm tra checkpoint trùng byte | BTC1000 đạt 1.000/1.000 hợp lệ, 19.236 bộ, phủ 83,02%, thời gian tối đa 112,23 s |
 
 Mỗi dòng là một phép đo riêng. Không cộng các mức tăng giữa những tập khác nhau. [Diễn giải các quyết định và mã còn giá trị](docs/DEVELOPMENT.md) · [Thử nghiệm trước G2](docs/EXPERIMENTS.md).
 
@@ -65,9 +66,9 @@ Linux x86-64-v3, Python 3.12, ba CPU. Wheel của nhánh ô cần glibc ≥ 2.34
 
 ```bash
 python -m pip install -r requirements.lock.txt threadpoolctl==3.6.0
-python experiments/hybrid_v1/run.py --verify-only
+python experiments/hybrid_v1/run.py --verify-only --variant time-guard
 python experiments/hybrid_v1/run.py --prepare-runtime
-python experiments/hybrid_v1/run.py --input bench/data/btc/set_000000.json --output out.json
+python experiments/hybrid_v1/run.py --input bench/data/btc/set_000000.json --output out.json --variant time-guard
 python checker/checker.py --input bench/data/btc/set_000000.json --output out.json
 ```
 
@@ -77,6 +78,7 @@ Kiểm kết quả đã lưu mà không chạy solver.
 
 ```bash
 python results/hybrid/verify.py
+python results/hybrid/guard1000/verify.py
 ```
 
 ## Đã thử và chưa giữ

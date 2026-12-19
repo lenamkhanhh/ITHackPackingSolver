@@ -1,5 +1,7 @@
 # Kết quả BOLT sau G2
 
+**Mới nhất:** [time-guard trên đủ 1.000 BTC](guard1000/README.md) đạt 1.000/1.000 hợp lệ, 19.236 bộ, phủ 83,02%. [Rows](guard1000/rows.jsonl) · [JSON cho web](guard1000/summary.json). Tổng hợp với 4.010 ca bổ sung là 108.552 bộ, phủ 72,46%. Mục full5010 bên dưới giữ số liệu của cấu hình gốc.
+
 Tất cả là dữ liệu đã lưu từ các lượt Actions. Lần xuất bản này không chạy lại solver. Mỗi mẫu có mục đích và số lần chạy riêng, không cộng tổng giữa các đợt có ID trùng nhau.
 
 | Thư mục | Nội dung | Rows |

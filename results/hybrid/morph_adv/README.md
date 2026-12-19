@@ -19,6 +19,8 @@ Phủ thấp có cả nguyên nhân cấu trúc hình học và bố cục chưa
 
 ## Ca BTC set_000125
 
+Cập nhật sau chẩn đoán: time-guard đã qua smoke và xác nhận đủ 1.000 BTC. Xem [kết quả mới](../guard1000/README.md). Các đoạn UNVALIDATED bên dưới ghi trạng thái tại thời điểm chẩn đoán ban đầu.
+
 23 bộ qua checker và margin, khe cận dưới 1,02159 mm. Nhánh khối bị hạn giờ nội bộ. Nhánh ô có 23 bộ, exit 0. Runner V1 chờ nhánh chính tối đa 116 giây, có thời gian dọn tiến trình và chấm lại ứng viên, cuối cùng ghi wall 120,8574 giây. Điểm chính thức của lượt cũ vẫn là 0.
 
 Rows và log xác nhận vượt tổng thời gian. Chưa có phân rã thời gian từng lần chấm, nên chưa quy toàn bộ 0,8574 giây vượt cho riêng checker hoặc dọn tiến trình.

@@ -1,4 +1,6 @@
-# HYBRID V1 · bản đóng băng đã đo 5.010 ca
+# HYBRID V1 · mã đóng băng và bản time-guard đã xác nhận BTC1000
+
+**Tích hợp web dùng `--variant time-guard`.** Bản này đạt 1.000/1.000 BTC, 19.236 bộ, phủ 83,02%, tối đa 112,23 giây. [Rows và số liệu](../../results/hybrid/guard1000/README.md) · [Hướng dẫn nối web](../../docs/WEB_INTEGRATION.md). Bản `v1` gốc vẫn là mặc định của wrapper để tái hiện kết quả cũ.
 
 Bản dùng cho báo cáo BOLT. Mã tại [frozen](frozen/) khớp **81/81 SHA-256** của lượt full5010. Giữ nguyên checker `532d81a2…70f2b`, seed kế hoạch 42, ba CPU, 120 giây.
 
@@ -48,6 +50,6 @@ Với V2 và V2 guard, `manifest.json` ánh xạ mọi tệp cần thiết về 
 [Kết quả](../../results/hybrid/README.md) · [Lịch sử và giới hạn](../../docs/DEVELOPMENT.md) · [Giấy phép](../../THIRD_PARTY.md)
 
 
-## Bản thử giảm nguy cơ quá giờ
+## Điều chỉnh thời gian đã xác nhận
 
-Thêm `--variant time-guard` để cắt tìm kiếm sớm hơn và dùng lại kiểm tra của checkpoint trùng byte. Bản gốc vẫn là mặc định của wrapper. Bản vá chỉ kiểm tĩnh, chưa chạy smoke Linux và chưa thay kết quả full5010. [Chẩn đoán, thay đổi và giới hạn](../../results/hybrid/morph_adv/README.md).
+Thêm `--variant time-guard` để cắt tìm kiếm sớm hơn và dùng lại kiểm tra của checkpoint trùng byte. Đã qua smoke set_000125 và lượt xác nhận đủ 1.000 BTC trên sáu repo geo-sweeps. Giữ 81 tệp frozen và checker nguyên byte. Hash driver sau vá và lịch 108/110/110,5 giây nằm trong [summary.json](../../results/hybrid/guard1000/summary.json). Các đoạn nói chưa chạy Linux phía trên mô tả lần xuất bản V1 gốc, trước lượt xác nhận này.
