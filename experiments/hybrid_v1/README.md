@@ -46,4 +46,3 @@ Nhánh ô dùng wheel spyrrow đã vá, được giữ trong frozen. [Script bui
 Với V2 và V2 guard, `manifest.json` ánh xạ mọi tệp cần thiết về frozen hoặc delta của bản tương ứng, kèm SHA-256. Lắp lại bằng cách chép từng `source` về tên khóa trong một thư mục mới rồi dùng `hashes.json` của variant. Không dùng hash V1 để kiểm variant. Rust R1 và adaptive giữ runner, policy, selector và patch nghiên cứu, chưa có điểm vào độc lập được kiểm E2E trong lần xuất bản.
 
 [Kết quả](../../results/hybrid/README.md) · [Lịch sử và giới hạn](../../docs/DEVELOPMENT.md) · [Giấy phép](../../THIRD_PARTY.md)
-
