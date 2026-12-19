@@ -1,6 +1,6 @@
 # Kết quả BOLT sau G2
 
-**Mới nhất:** [time-guard trên đủ 1.000 BTC](guard1000/README.md) đạt 1.000/1.000 hợp lệ, 19.236 bộ, phủ 83,02%. [Rows](guard1000/rows.jsonl) · [JSON cho web](guard1000/summary.json). Tổng hợp với 4.010 ca bổ sung là 108.552 bộ, phủ 72,46%. Mục full5010 bên dưới giữ số liệu của cấu hình gốc.
+**Mới nhất:** [đủ 5.100 ca](full5100/README.md), 5.100/5.100 hợp lệ, 111.786 bộ và phủ 72,568%. [JSON cho web](full5100/web_summary.json). Các mục full5010 và guard1000 giữ nguyên số liệu nguồn lịch sử.
 
 Tất cả là dữ liệu đã lưu từ các lượt Actions. Lần xuất bản này không chạy lại solver. Mỗi mẫu có mục đích và số lần chạy riêng, không cộng tổng giữa các đợt có ID trùng nhau.
 
@@ -29,7 +29,7 @@ V2 tăng 10 bộ trên mini310, CI 95% cho chênh độ phủ [−0,002; +0,409]
 
 Rust R1 tăng 112 bộ trên tập 260 ca thua nhưng giảm 27 bộ trên 64 ca bảo vệ, tính qua ba seed. Bộ chọn thích ứng dừng khi mới đủ 249/480 cặp, chênh −3 bộ, không chạy bù. Dữ liệu thiếu được giữ trong missing.csv và không tính là 0.
 
-Báo cáo nguồn giữ nguyên nội dung lịch sử, kể cả câu “chưa chạy full” tại thời điểm mini. Kết quả cuối xem full5010 và STOP_REPORT. Những đường dẫn tới gói tar và trang EDA riêng trong báo cáo cũ thuộc bản lưu nghiên cứu trên máy. Mã đóng băng đã được tổ chức lại tại [experiments/hybrid_v1](../../experiments/hybrid_v1/README.md).
+Báo cáo nguồn giữ nguyên nội dung lịch sử, kể cả câu “chưa chạy full” tại thời điểm mini. Kết quả tổng hợp mới nhất xem full5100; full5010 và STOP_REPORT là mốc lịch sử. Những đường dẫn tới gói tar và trang EDA riêng trong báo cáo cũ thuộc bản lưu nghiên cứu trên máy. Mã đóng băng đã được tổ chức lại tại [experiments/hybrid_v1](../../experiments/hybrid_v1/README.md).
 
 ## Tính lại số liệu
 

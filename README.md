@@ -4,11 +4,11 @@
 
 Xếp nhiều **bộ rập hoàn chỉnh** nhất trên một tấm vải trong 120 giây. Mảnh được xoay, cấm lật gương và co giãn, nằm trọn trong tấm và cách mảnh khác ít nhất 1 mm. Bộ thiếu một mảnh không được tính.
 
-[Đề thi và tài liệu BTC](https://drive.google.com/drive/folders/1qbiFZDVQR2JTLp1Ldg--HhynToMFABuj) · [B5.2 mới nhất, có sơ đồ và ví dụ](docs/proposal/B5_2.pdf) · [Docs chính](https://docs.google.com/document/d/1SlCEXWrLN_4wvJboAZExR6BKYkx-PgC5nmmBeCqXxaQ/edit) · [Lịch sử phát triển](docs/DEVELOPMENT.md) · [Nguồn và giấy phép](THIRD_PARTY.md)
+[Đề thi và tài liệu BTC](https://drive.google.com/drive/folders/1qbiFZDVQR2JTLp1Ldg--HhynToMFABuj) · [Proposal mới nhất, đủ 5.100 ca](docs/proposal/ITHackathon_5100.pdf) · [Docs chính](https://docs.google.com/document/d/1SlCEXWrLN_4wvJboAZExR6BKYkx-PgC5nmmBeCqXxaQ/edit) · [Lịch sử phát triển](docs/DEVELOPMENT.md) · [Nguồn và giấy phép](THIRD_PARTY.md)
 
 ## Bản nên đọc trước
 
-**HYBRID V1 với `--variant time-guard`** là bản mới nhất để tích hợp web. Đã chạy lại đủ **1.000 BTC**, đạt **1.000/1.000 hợp lệ, 19.236 bộ, phủ 83,02%**. Bản này chạy đồng thời nhánh ghép khối ULTIMATE Final và nhánh lặp ô của Vinh trong cùng 120 giây, rồi chọn sơ đồ hợp lệ nhiều bộ hơn. [Hướng dẫn nối web](docs/WEB_INTEGRATION.md) · [Thông số JSON cho web](results/hybrid/guard1000/summary.json).
+**HYBRID V1 với `--variant time-guard`** là bản mới nhất để tích hợp web. Đã chạy lại đủ **1.000 BTC**, đạt **1.000/1.000 hợp lệ, 19.236 bộ, phủ 83,02%**. Bản này chạy đồng thời nhánh ghép khối ULTIMATE Final và nhánh lặp ô của Vinh trong cùng 120 giây, rồi chọn sơ đồ hợp lệ nhiều bộ hơn. [Hướng dẫn nối web](docs/WEB_INTEGRATION.md) · [Thông số JSON cho web](results/hybrid/full5100/web_summary.json).
 
 [Mã và cách chạy](experiments/hybrid_v1/README.md) · [Kết quả và rows](results/hybrid/README.md) · [Tổng kết khi dừng nghiên cứu](results/hybrid/stability/STOP_REPORT.md)
 
@@ -21,17 +21,17 @@ Một lượt mỗi ca, seed kế hoạch 42, 3 CPU, giới hạn 120 giây, che
 | Tập | Ca | Hợp lệ đúng hạn | Tổng bộ | Độ phủ TB |
 |---|---:|---:|---:|---:|
 | BTC | 1.000 | 1.000 | 19.236 | 83,018% |
-| BoundStress | 910 | 910 | 34.744 | 77,934% |
+| BoundStress | 1.000 | 1.000 | 37.978 | 77,984% |
 | Syn-Morph | 1.000 | 1.000 | 17.683 | 76,686% |
 | Syn-Adv | 2.000 | 2.000 | 34.920 | 62,140% |
 | Syn-Disk | 100 | 100 | 1.969 | 81,283% |
-| **Toàn bộ** | **5.010** | **5.010** | **108.552** | **72,461%** |
+| **Toàn bộ** | **5.100** | **5.100** | **111.786** | **72,568%** |
 
-Độ phủ một ca bằng số bộ × diện tích một bộ ÷ diện tích tấm. Trung bình cho mỗi ca trọng số bằng nhau. Trên riêng 4.010 ca bổ sung, V1 đạt **69,829%**, tăng **4.030 bộ và 3,586 điểm phần trăm** so với G2 lịch sử. Hai đợt chạy khác thời điểm, nên đây là đối chiếu mô tả.
+Độ phủ một ca bằng số bộ × diện tích một bộ ÷ diện tích tấm. Trung bình cho mỗi ca trọng số bằng nhau. Trên riêng 4.100 ca bổ sung, BOLT đạt **70,019%**, tăng **4.286 bộ và 3,740 điểm phần trăm** so với G2 lịch sử. Hai đợt chạy khác thời điểm, nên đây là đối chiếu mô tả.
 
-BTC dùng đủ 1.000 kết quả mới của `time-guard`, bốn tập bổ sung giữ số liệu V1 đã đo. BTC có thời gian trung bình **107,91 s**, tối đa **112,23 s**. `set_000125` đạt **24 bộ, 87,52%, 103,84 s**. So lượt BTC cũ, 25 ca tăng, 946 giữ nguyên, 29 giảm, tổng **+19 bộ**. [Rows và báo cáo mới](results/hybrid/guard1000/README.md) · [Kết quả full gốc](results/hybrid/full5010/REPORT.md).
+BTC và 90 ca BoundStress mới dùng `time-guard`; 4.010 ca bổ sung còn lại giữ số liệu V1 đã đo. BTC có thời gian trung bình **107,91 s**, tối đa **112,23 s**. `set_000125` đạt **24 bộ, 87,52%, 103,84 s**. So lượt BTC cũ, 25 ca tăng, 946 giữ nguyên, 29 giảm, tổng **+19 bộ**. [Rows và báo cáo mới](results/hybrid/guard1000/README.md) · [Kết quả full gốc](results/hybrid/full5010/REPORT.md).
 
-5.100 tệp dùng cho EDA gồm 1.000 BTC và 4.100 bổ sung. Khi chạy solver, để riêng 90 ca bổ sung trùng tên hoặc nội dung với danh sách kiểm thử dành riêng, còn 5.010 ca. Lượt xác nhận BTC mới chạy đủ 1.000 ca theo yêu cầu, seed 42, 3 CPU, checker và margin giữ nguyên.
+Đã đánh giá đủ 5.100 ca, gồm 1.000 BTC và 4.100 bổ sung. 90 ca BoundStress giữ riêng trước đây đã được đo so cặp G2–BOLT, cùng runner, seed 42, 3 CPU và checker gốc. [Rows, biểu đồ và kiểm tra tổng](results/hybrid/full5100/README.md).
 
 ## Thuật toán hoạt động thế nào?
 
@@ -97,7 +97,8 @@ python results/hybrid/guard1000/verify.py
 |---|---|
 | Bản đang dùng cho báo cáo | [experiments/hybrid_v1](experiments/hybrid_v1/) |
 | Hình minh họa và thuyết minh B5.2 hiện tại | [docs/proposal/B5_2.pdf](docs/proposal/B5_2.pdf) |
-| Full 5.010 ca và so G2 | [results/hybrid/full5010](results/hybrid/full5010/) |
+| Full 5.100 mới nhất | [results/hybrid/full5100](results/hybrid/full5100/) |
+| Full 5.010 lịch sử và so G2 | [results/hybrid/full5010](results/hybrid/full5010/) |
 | Mini, V2, Rust và đợt đã dừng | [results/hybrid](results/hybrid/) |
 | G2, M1 và thí nghiệm cũ | [experiments](experiments/), [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) |
 | Bộ giải mặc định lịch sử | [solver](solver/) |

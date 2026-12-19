@@ -1,3 +1,5 @@
+**Bản cập nhật 5.100 ca:** [PDF Docs chính](ITHackathon_5100.pdf), 111.786 bộ, phủ 72,57%. Các bản trích trước đó bên dưới được giữ để truy vết.
+
 # BOLT · Thuyết minh vòng loại
 
 [Đọc bản dàn trang](BOLT.pdf) · [Nguồn XeLaTeX](BOLT.tex) · [Nội dung Word cho mẫu S1](BOLT.docx) · [Mẫu gốc](https://docs.google.com/document/d/1MsSBKgikpohKFWonOSFVT1WQr196bjm5/edit)

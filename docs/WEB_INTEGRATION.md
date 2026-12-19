@@ -18,7 +18,7 @@ Mỗi lượt tạo một đường dẫn đầu ra mới. Wrapper từ chối g
 
 ## Số liệu trang giới thiệu
 
-Nguồn duy nhất để lấy số tổng là [summary.json](../results/hybrid/guard1000/summary.json), được tính từ đủ 1.000 rows mới. Không cộng ca chạy bù vào tổng đó lần nữa.
+Nguồn duy nhất để lấy số tổng là [summary.json](../results/hybrid/full5100/web_summary.json), gồm BTC 1.000 ca và tổng hợp đủ 5.100 ca. Không cộng ca chạy bù vào tổng đó lần nữa.
 
 | Chỉ số | Giá trị hiển thị |
 |---|---:|
@@ -28,9 +28,9 @@ Nguồn duy nhất để lấy số tổng là [summary.json](../results/hybrid/
 | Thời gian trung bình | 107,91 s |
 | Thời gian tối đa | 112,23 s |
 | set_000125 | 24 bộ, 87,52%, 103,84 s |
-| Tổng hợp 5.010 ca | 108.552 bộ, phủ 72,46% |
+| Tổng hợp 5.100 ca | 111.786 bộ, phủ 72,57% |
 
-Tổng hợp 5.010 lấy BTC mới và kết quả 4.010 ca bổ sung của V1 gốc. Hai nguồn được ghi trong JSON. Những cảnh diễn lại một lượt chạy cụ thể vẫn dùng số bộ và thời điểm thực tế của lượt đó.
+Tổng hợp 5.100 gồm BTC mới, 4.010 ca bổ sung V1 gốc và 90 ca BoundStress đo bổ sung; nguồn được ghi trong JSON. Những cảnh diễn lại một lượt chạy cụ thể vẫn dùng số bộ và thời điểm thực tế của lượt đó.
 
 ## Phiên bản và thời gian
 
