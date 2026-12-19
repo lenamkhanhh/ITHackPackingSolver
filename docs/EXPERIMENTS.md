@@ -1,5 +1,7 @@
 # Những hướng đã thử
 
+Các hướng sau G2, HYBRID V1 và phần đã dừng xem [lịch sử cập nhật](DEVELOPMENT.md) và [kết quả](../results/hybrid/README.md). Phần dưới giữ mốc thử nghiệm trước G2.
+
 Bắt đầu từ [G2](reports/G2.md) khi nghiên cứu tiếp. Muốn tái hiện bản thi cũ, dùng [solver/solve.py](../solver/solve.py). Tên rút gọn có thể trùng giữa các vòng nên hãy ghi kèm tên lượt đo.
 
 | Hướng | Quan sát | Quyết định |

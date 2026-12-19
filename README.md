@@ -1,57 +1,105 @@
-# BOLT
+# BOLT · Xếp bộ rập lên vải
 
 **B**lock **O**ptimization and **L**ayout **T**ightening for Complete-Set Garment Nesting
 
-Tối ưu khối và nén sơ đồ cắt vải để xếp tối đa số bộ rập hoàn chỉnh trong 120 giây. Mỗi mảnh được xoay tự do, không lật gương, nằm trong tấm và cách các mảnh khác ít nhất 1 mm. Khi so nhiều ca, ưu tiên tổng diện tích vải thừa thấp hơn, hòa thì xét thời gian.
+Xếp nhiều **bộ rập hoàn chỉnh** nhất trên một tấm vải trong 120 giây. Mảnh được xoay, cấm lật gương và co giãn, nằm trọn trong tấm và cách mảnh khác ít nhất 1 mm. Bộ thiếu một mảnh không được tính.
 
-[Đề thi và mẫu S1](https://drive.google.com/drive/folders/1qbiFZDVQR2JTLp1Ldg--HhynToMFABuj) · [Proposal PDF](docs/proposal/BOLT.pdf) · [LaTeX và bản Word S1](docs/proposal/README.md) · [Lịch sử thử nghiệm](docs/EXPERIMENTS.md)
+[Đề thi và tài liệu BTC](https://drive.google.com/drive/folders/1qbiFZDVQR2JTLp1Ldg--HhynToMFABuj) · [B5.2 mới nhất, có sơ đồ và ví dụ](docs/proposal/B5_2.pdf) · [Docs chính](https://docs.google.com/document/d/1SlCEXWrLN_4wvJboAZExR6BKYkx-PgC5nmmBeCqXxaQ/edit) · [Lịch sử phát triển](docs/DEVELOPMENT.md) · [Nguồn và giấy phép](THIRD_PARTY.md)
 
-**Đọc nhanh [thuyết minh 19 trang kể cả bìa](docs/proposal/BOLT.pdf)** · tr. 4 kết quả · tr. 6–9 thuật toán · tr. 10–13 EDA của Thành · tr. 14 đối chứng theo nhóm · tr. 15–18 NestBench và giới hạn.
+## Bản nên đọc trước
 
-## Cách BOLT tìm thêm một bộ
+**HYBRID V1** là bản BOLT dùng cho báo cáo hiện tại, đã đo đủ **5.010 ca**. Bản này chạy đồng thời nhánh ghép khối ULTIMATE Final và nhánh lặp ô của Vinh trong cùng 120 giây, rồi chọn sơ đồ hợp lệ nhiều bộ hơn.
 
-**G2** là mốc nghiên cứu. Chương trình lưu trước một sơ đồ hợp lệ gồm n bộ rồi tìm cách đặt đủ bộ thứ n + 1. Mọi bước dùng chung 120 giây.
+[Mã và cách chạy](experiments/hybrid_v1/README.md) · [Kết quả và rows](results/hybrid/README.md) · [Tổng kết khi dừng nghiên cứu](results/hybrid/stability/STOP_REPORT.md)
 
-| Bước | Cách làm | Đầu ra |
+Các bản sau V1 có ca cải thiện nhưng chưa đủ ổn định để thay thế. Điểm vào lịch sử `solver/solve.py` vẫn giữ `parity_i1` để tái hiện kết quả cũ. Muốn chạy V1, dùng lệnh bên dưới.
+
+## Kết quả hiện tại
+
+Một lượt mỗi ca, seed kế hoạch 42, 3 CPU, giới hạn 120 giây, checker gốc và khe kiểm tra nội bộ ≥ 1,0001 mm.
+
+| Tập | Ca | Hợp lệ đúng hạn | Tổng bộ | Độ phủ TB |
+|---|---:|---:|---:|---:|
+| BTC | 1.000 | 999 | 19.217 | 82,963% |
+| BoundStress | 910 | 910 | 34.744 | 77,934% |
+| Syn-Morph | 1.000 | 1.000 | 17.683 | 76,686% |
+| Syn-Adv | 2.000 | 2.000 | 34.920 | 62,140% |
+| Syn-Disk | 100 | 100 | 1.969 | 81,283% |
+| **Toàn bộ** | **5.010** | **5.009** | **108.533** | **72,450%** |
+
+Độ phủ một ca bằng số bộ × diện tích một bộ ÷ diện tích tấm. Trung bình cho mỗi ca trọng số bằng nhau. Trên riêng 4.010 ca bổ sung, V1 đạt **69,829%**, tăng **4.030 bộ và 3,586 điểm phần trăm** so với G2 lịch sử. Hai đợt chạy khác thời điểm, nên đây là đối chiếu mô tả.
+
+Ca BTC `set_000125` có 23 bộ đạt hình học nhưng mất 120,8574 giây, được tính 0 bộ. Giữ nguyên ca này trong kết quả. 42 ca mất artifact do shard hết thời gian đã được chạy bù đúng phần thiếu. [Báo cáo full](results/hybrid/full5010/REPORT.md).
+
+5.100 tệp dùng cho EDA gồm 1.000 BTC và 4.100 bổ sung. Khi chạy solver, để riêng 90 ca bổ sung trùng tên hoặc nội dung với danh sách kiểm thử dành riêng, còn 5.010 ca. Lượt full đã được cho phép mở 210 BTC khóa một lần. Việc xuất bản repo dùng lại rows cũ.
+
+## Thuật toán hoạt động thế nào?
+
+Một **khối** là cách xếp sẵn một hoặc vài bộ. Một **ô** là mẫu chính được chọn để lặp dọc tấm. Cả hai đều chứa cụm mảnh, nhưng cách chọn và sử dụng khác nhau.
+
+1. **Đọc rập và kiểm tra hướng đặt.** Tính giới hạn số bộ theo diện tích. Xét góc xoay phù hợp trước khi kết luận mảnh quá khổ.
+2. **Nhánh ghép khối.** Sparrow dựng khối, dùng lại khối nhỏ để khởi tạo khối lớn. Chọn tổ hợp khối theo số bộ và chiều dài, thử xoay 180° để phần lồi lọt vào chỗ lõm. Giữ sơ đồ n bộ hợp lệ, đồng thời thử dải n + 1 bộ.
+3. **Rút ngắn dải.** Cho từng mảnh đi qua đường ghép để tận dụng hốc bên cạnh. Khi độ dư sau bước này không quá 4%, thử nén tinh bằng gradient giải tích từ nhiều cách xếp ban đầu. Dừng lần thử ít tiến triển và giữ nghiệm hợp lệ đã có.
+4. **Nhánh lặp ô.** Dùng cách tìm ô của VinhTg, chọn ô chính theo mật độ và đo bước lặp thực tế. Dựng ô phụ để tận dụng cuối tấm. Nhánh này có thể thử nén khi dư tối đa 2% và còn ít nhất 20 giây.
+5. **Chia tài nguyên và chọn kết quả.** Hai nhánh chia ba lõi, cùng một đồng hồ. Ưu tiên hai lõi cho ghép khối khi bộ có ≤ 8 mảnh hoặc tổng đỉnh có tính số lượng > 1.800. Các trường hợp còn lại ưu tiên lặp ô. Chỉ chọn sơ đồ qua checker và margin, hòa chọn ghép khối.
+
+Nhánh ô dừng tìm ở khoảng giây 113, nhánh khối có thể tới khoảng 116, chờ nhánh ô tới 116,5. Khoảng còn lại để kiểm tra và ghi kết quả. Việc chia CPU có thể khiến V1 thua bản đơn trên từng ca. V1 được chọn vì kết quả tổng thể, chưa bảo đảm tốt nhất ở mọi hình dạng.
+
+## Từ bản đầu đến bản hiện tại
+
+| Giai đoạn | Điều thay đổi | Bằng chứng và quyết định |
 |---|---|---|
-| C1 · Dựng khối | Dùng Sparrow xếp một hoặc nhiều bộ cùng lúc. Tận dụng khối nhỏ để khởi tạo khối lớn. | Thư viện khối đủ định mức |
-| C2 · Ghép biên | Ghép phần lồi vào hốc của khối kế bên. | Sơ đồ vừa tấm và dải thử n + 1 |
-| C3 · Nén | Dư trên 1% đến 6% thì cho mảnh đi qua đường ghép, tối đa 22 giây. Dư tối đa 1% thì thử ba điểm khởi tạo với gradient giải tích. | Chỉ nhận thêm bộ sau kiểm tra hình học |
+| PackingSolver → khối Sparrow | Dùng lại cách xếp của một cụm thay vì xếp lại cả tấm | DEV40 đạt 782 → 788 bộ, 80,57% → 81,19% |
+| `parity_i1` | Ghép biên, khởi tạo nén từ dải đã ghép, ghi nghiệm sớm | BTC1000 tăng 197 bộ so bản cũ, 1.000/1.000 hợp lệ |
+| W → M1 | Nén tinh bằng gradient giải tích và nhiều điểm khởi tạo, ngưỡng 1% | BTC790 × 3 seed tăng 222 bộ, 44.488 → 44.710 |
+| M1 → G2 | Mở đường ghép trước nén tinh, chọn cách đặt theo dạng rập | MULTI17 DEV880 × 3 tăng 72 bộ so F4, tăng 0,127 điểm độ phủ |
+| G2 → ULTIMATE Final | Sửa hướng xoay, lịch dừng và engine Rust, thử nén đến độ dư 4%, xử lý phần cuối dải | Từng thay đổi đo trên mẫu nhỏ. Không gán toàn bộ mức tăng cho riêng Rust |
+| Final → HYBRID V1 | Ghép khối và lặp ô tìm độc lập, chia chung ba CPU | So cặp mini310, 7.553 → 7.637 bộ, +0,742 điểm, thắng/hòa/thua 61/231/18 |
+| Sau V1 | Chia sẻ khối, đổi CPU, raster, khởi tạo tiếp xúc, Rust mới và bộ chọn theo hình dạng | Có ca tăng nhưng mất bộ ở tập bảo vệ. Giữ V1 cho báo cáo |
 
-Ví dụ trên rập `fg_0388`, seed 44, dải 14 bộ ngắn từ 6.096,2 xuống 5.983,1 mm, vừa tấm 6 m. Hai seed còn lại hòa đối chứng. [Xem phân tích G2](docs/reports/G2.md).
+Mỗi dòng là một phép đo riêng. Không cộng các mức tăng giữa những tập khác nhau. [Diễn giải các quyết định và mã còn giá trị](docs/DEVELOPMENT.md) · [Thử nghiệm trước G2](docs/EXPERIMENTS.md).
 
-## Chạy thử G2
+## Chạy lại
 
-Chạy từ gốc repo trên Linux x86-64, Python 3.12, ba CPU. Ca mẫu thuộc tập phát triển.
+Linux x86-64-v3, Python 3.12, ba CPU. Wheel của nhánh ô cần glibc ≥ 2.34. Chuẩn bị môi trường một lần.
 
 ```bash
 python -m pip install -r requirements.lock.txt threadpoolctl==3.6.0
-python experiments/g2/run.py --verify-only
-python experiments/g2/run.py --input bench/data/btc/set_000000.json --output out.json
+python experiments/hybrid_v1/run.py --verify-only
+python experiments/hybrid_v1/run.py --prepare-runtime
+python experiments/hybrid_v1/run.py --input bench/data/btc/set_000000.json --output out.json
 python checker/checker.py --input bench/data/btc/set_000000.json --output out.json
 ```
 
-[Lệnh G2](experiments/g2/README.md) chạy trong thư mục tạm. `out.json` lưu vị trí và góc xoay, `out.metrics.json` lưu nguồn nghiệm và thời gian. [Điểm vào mặc định](solver/solve.py) vẫn là `parity_i1`. [Mã và giấy phép bên thứ ba](THIRD_PARTY.md).
+Đây là wrapper chạy lại gói benchmark đóng băng. Chuẩn bị thư mục và kiểm hash diễn ra ngoài đồng hồ nội bộ của runner. Khi tích hợp để nộp bài, cần kiểm thời gian toàn tiến trình. Kết quả mới có thể dao động theo máy. [Chi tiết môi trường và mã đóng băng](experiments/hybrid_v1/README.md).
 
-## Kết quả đã đo
+Kiểm kết quả đã lưu mà không chạy solver.
 
-| Phép so cùng máy | Bộ hoàn chỉnh | Độ phủ trung bình | Kết luận |
-|---|---:|---:|---|
-| [BTC 1.000 ca, seed 42](results/i1_btc/BTC_FIX_SUMMARY.md) | 18.615 → 18.812 | 80,36% → 81,17% | Bản lịch sử parity_i1 tăng 197 bộ so với bản cũ |
-| [BTC 790 ca × 3 seed](docs/reports/M1.md) | 44.488 → 44.710 | 81,37% → 81,80% | W → M1, nhanh hơn 5,16 giây/lượt |
-| [MULTI17 DEV 880 ca × 3 seed](docs/reports/G2.md) | 199.704 → 199.776 | 79,43% → 79,55% | F4 → G2, tăng 72 bộ, cả 5.280 lượt hợp lệ |
+```bash
+python results/hybrid/verify.py
+```
 
-Mỗi dòng là một thí nghiệm riêng. Không cộng các mức tăng. Số liệu BTC 1.000 ca thuộc phiên bản lịch sử. Đội chưa đo G2 trên toàn bộ BTC hoặc trên tập thi ẩn.
+## Đã thử và chưa giữ
 
-**Vì sao dừng ở G2?** Trong lượt abc2, C tăng thêm 29 bộ so với G2 chạy lại, nhưng khoảng tin cậy 95% chứa 0 và tốn thêm 7,90 giây/lượt. [Bảng theo nhóm và dữ liệu ghép cặp](results/g2/README.md) · [Các hướng đã thử và mã lưu trữ](docs/EXPERIMENTS.md) · [Ghi chú kỹ thuật cho proposal](docs/PROPOSAL_DRAFT.md).
+- **Khối lớn nén lâu.** +45 bộ trên VAL49, nhưng −73 trên BTC790 do mất thời gian cho các phương án khác.
+- **Chèn cả bộ vào lỗ, giữ cố định mảnh cũ.** Không thêm được bộ trong 38 ca.
+- **HYBRID V2.** Mini310 thêm 10 bộ, CI độ phủ chứa 0. Mẫu 72 ca khó mất 57 bộ, gồm một ca quá giờ. Chưa thay V1.
+- **Rust R1.** Trên 260 ca từng thua × 3 seed tăng 112 bộ, nhưng 64 ca bảo vệ × 3 mất 27 bộ. Khung U cải thiện rõ, một số ca đĩa tròn giảm.
+- **Bộ chọn theo hình dạng.** Đã dừng theo yêu cầu. Chỉ 83/160 ca có đủ ba lượt, 249 cặp hoàn tất giảm 3 bộ. Không chạy bù và chưa kết luận cho toàn mẫu.
 
+[Rows, nguồn đối chiếu và giới hạn từng phép đo](results/hybrid/README.md). Kết quả Minh và Vinh chỉ được so ở các mẫu có dữ liệu tương ứng, chưa có phép so cùng máy đủ 5.010 ca với cả hai.
 
-## G2 trên dữ liệu EDA của Thành và Vinh
+## Đọc repo
 
-[4.010 ca, 31 nhóm, seed 42](results/g2/nest4100/README.md) · **85.286 bộ, phủ 66,24%**, 4.010 đầu ra hợp lệ, trung bình 66,77 giây. Loại 90 ca trùng tập khóa trước khi chạy. Có 46 ca xoay chéo trả 0 bộ do bộ lọc chỉ thử góc nguyên. Các ca đó vẫn nằm trong mẫu. Đây là phép đo G2 riêng, chưa có đối chứng trên cùng tập.
+| Muốn xem | Nơi lưu |
+|---|---|
+| Bản đang dùng cho báo cáo | [experiments/hybrid_v1](experiments/hybrid_v1/) |
+| Hình minh họa và thuyết minh B5.2 hiện tại | [docs/proposal/B5_2.pdf](docs/proposal/B5_2.pdf) |
+| Full 5.010 ca và so G2 | [results/hybrid/full5010](results/hybrid/full5010/) |
+| Mini, V2, Rust và đợt đã dừng | [results/hybrid](results/hybrid/) |
+| G2, M1 và thí nghiệm cũ | [experiments](experiments/), [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) |
+| Bộ giải mặc định lịch sử | [solver](solver/) |
+| Checker, dữ liệu và quy trình đo | [checker](checker/), [bench](bench/) |
+| Nguồn các thư viện và giấy phép | [THIRD_PARTY.md](THIRD_PARTY.md) |
 
-## Dữ liệu và kiểm chứng
-
-- **EDA** mô tả 1.000 ca BTC và 4.100 ca bổ sung của NestBench. Sáu [cụm biểu đồ](docs/proposal/eda/) cho thấy các dạng hình và giới hạn kích thước cần thử. Đây là khảo sát đầu vào.
-- **MULTI17 DEV** dùng riêng 480 ca rập may, 240 ca thử thách, 80 ca biên và 80 ca chuyển từ ESICUP. Chênh lệch G2 so với F4 lần lượt là +32, +25, +17 và −2 bộ qua ba seed. Độ phủ tăng 0,127 điểm phần trăm, thời gian tăng 5,92 giây/lượt.
-- **Kiểm tra lại** bằng `python -B results/g2/verify.py`. Lệnh đối chiếu mã và tính lại tổng từ kết quả đã lưu. Khi chạy mới, dùng cùng máy, seed 42/43/44, ba CPU và [checker gốc](checker/checker.py) kèm ngưỡng khe nội bộ 1,0001 mm.
+Repo private của team. BOLT dùng tối ưu hình học và tìm kiếm heuristic. Hiện chưa dùng ML, DL hay RL.

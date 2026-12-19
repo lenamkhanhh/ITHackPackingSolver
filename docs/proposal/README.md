@@ -2,7 +2,9 @@
 
 [Đọc bản dàn trang](BOLT.pdf) · [Nguồn XeLaTeX](BOLT.tex) · [Nội dung Word cho mẫu S1](BOLT.docx) · [Mẫu gốc](https://docs.google.com/document/d/1MsSBKgikpohKFWonOSFVT1WQr196bjm5/edit)
 
-Bản PDF là bản biên tập mới nhất, gồm 19 trang kể cả bìa. Xem kết quả ở trang 4, quy trình ở trang 6–9, khảo sát dữ liệu ở trang 10–13, đối chứng MULTI17 ở trang 14 và [kết quả NestBench](../../results/g2/nest4100/README.md) ở trang 15–18. Bản Word chỉ có nội dung A2 và phần B để chuyển vào mẫu BTC, có phần diễn giải dài hơn và không đồng bộ tự động với LaTeX. Mục A3 chuyển thẳng sang A5 theo mẫu gốc. Tên nhóm, danh sách thành viên, ngày và chữ ký còn trống.
+B5.2 hiện tại xem [bản trích từ Docs chính](B5_2.pdf), gồm pipeline và kết quả HYBRID V1 trên 5.010 ca. Đây là 25 trang trích từ trang 6–30, giữ phần đầu trang B5 theo bản gốc. [Docs chính](https://docs.google.com/document/d/1SlCEXWrLN_4wvJboAZExR6BKYkx-PgC5nmmBeCqXxaQ/edit) là nguồn cộng tác hiện hành.
+
+BOLT.pdf là bản S1 lịch sử ở mốc G2, gồm 19 trang kể cả bìa. Xem kết quả ở trang 4, quy trình ở trang 6–9, khảo sát dữ liệu ở trang 10–13, đối chứng MULTI17 ở trang 14 và [kết quả NestBench](../../results/g2/nest4100/README.md) ở trang 15–18. Bản Word chỉ có nội dung A2 và phần B để chuyển vào mẫu BTC, có phần diễn giải dài hơn và không đồng bộ tự động với LaTeX. Mục A3 chuyển thẳng sang A5 theo mẫu gốc. Tên nhóm, danh sách thành viên, ngày và chữ ký còn trống.
 
 ## Sửa bản LaTeX
 

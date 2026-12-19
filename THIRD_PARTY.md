@@ -24,3 +24,11 @@ Research PS_NEXT lưu docs/requirements/LICENSE của
 `fe29036dfbb6b0d693fa4fb97358baad25e48a8a`; license MIT gốc được giữ trong
 docs/research/licenses/rl_nester_LICENSE. Đây là tài liệu đánh giá khả năng tích hợp, không
 phải một backend đã chạy của project; weights/CGAL wheel chưa xác minh.
+
+## HYBRID V1 dùng trong báo cáo BOLT
+
+- Gói [experiments/hybrid_v1/frozen](experiments/hybrid_v1/frozen/) giữ nguyên byte của lượt full5010. Hash trong gói có quyền ưu tiên khi tái hiện lượt này. Binary và wheel này khác bản mặc định lịch sử ở solver/.
+- Nhánh ô lấy từ [VinhTg/xep-rap-song-song](https://github.com/VinhTg/xep-rap-song-song/tree/0f81bc0096111d0531f29837fe08d41b0bab1d4f), commit 0f81bc0096111d0531f29837fe08d41b0bab1d4f, thành viên team. Giữ mã và chú thích trong frozen/vinh. Nguồn không kèm LICENSE riêng trong bản đã thu thập. Repo này tiếp tục private, chưa gán lại giấy phép cho mã của Vinh.
+- Binary Rust nhánh chính dùng Sparrow pinned 6186a79ecc33ba74a4b559b74eb68910c830e073 và các patch cũ, thêm [U.diff](experiments/hybrid_v1/build/rust/U.diff). MIT và MPL-2.0 của upstream giữ trong frozen/solver/parity_i1/bin. Các patch S/H/T là tài liệu nghiên cứu trước khi chọn U.
+- Wheel spyrrow của nhánh ô giữ nguyên bản đã đo. [Script build và patch](experiments/hybrid_v1/build/scripts/) xác định upstream và thay đổi. Giấy phép của extension và dependency được giữ trong wheel và các nguồn upstream, không áp giấy phép MIT của PackingSolver cho toàn gói.
+- Không đưa code, binary hoặc patch của minhkoytech hay dpvinh vào phần bổ sung này. Chỉ có số liệu đối chiếu trong báo cáo riêng tư.

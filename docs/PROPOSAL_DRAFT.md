@@ -4,6 +4,8 @@
 
 Mốc nghiên cứu [G2](reports/G2.md) cho phép dịch mảnh qua đường ghép khi dải dư trên 1% đến 6%. Trên MULTI17 DEV, G2 tăng 72 bộ so với F4 qua ba seed, độ phủ tăng từ 79,43% lên 79,55%, tốn thêm 5,92 giây/lượt. Đây là phép đo trên dữ liệu phát triển. Các mục dưới ghi lại quá trình hình thành phương pháp, gồm cả cấu hình cũ.
 
+Bản này giữ lập luận và số liệu lịch sử đến G2. Nội dung B5.2 mới nhất xem [PDF từ Docs chính](proposal/B5_2.pdf), số liệu HYBRID V1 xem [results/hybrid](../results/hybrid/README.md).
+
 ## Kết quả chính
 
 Trên 1.000 ca của ban tổ chức, phiên bản xếp theo khối đã đặt được **18.812 bộ hoàn chỉnh**, tăng 197 bộ so với bộ giải cũ khi cùng chạy trên một máy cho từng ca. Độ phủ trung bình tăng từ 80,36% lên 81,17%. Cả 1.000 phương án đều hợp lệ. Thời gian lớn nhất là 103,87 giây.
