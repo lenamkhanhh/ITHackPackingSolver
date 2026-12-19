@@ -14,6 +14,13 @@ Xếp nhiều **bộ rập hoàn chỉnh** nhất trên một tấm vải trong 
 
 Các bản sau V1 có ca cải thiện nhưng chưa đủ ổn định để thay thế. Điểm vào lịch sử `solver/solve.py` vẫn giữ `parity_i1` để tái hiện kết quả cũ. Muốn chạy V1, dùng lệnh bên dưới.
 
+**Nhánh nghiên cứu V3, chưa thay V1.** V3 giữ nguyên mã tìm kiếm của V1 và sửa phần điều phối.
+- **Đồng hồ:** tính từ lúc mở tiến trình. V3 bỏ các lượt chấm lại cuối lượt. Chính các lượt này làm ca sơ đồ lớn vượt 120 s: trên máy thử, 3 ca `lt_bien_nhieu_dinh` bị 0 bộ, trong khi trên Actions các ca đó vừa kịp ở 117–119,5 s.
+- **Chia CPU:** luật chia CPU được tách ra để đo từng cách chia.
+- **Nhánh NFP-BLF:** thêm nhánh tự viết cho rập dạng khung. Ca `chenh_kich_thuoc_053` tăng từ 28 lên 33 bộ.
+
+Lý do chọn từng thay đổi, phản biện cấu trúc V1 và các phép đo đang chạy ở [experiments/hybrid_v3](experiments/hybrid_v3/README.md). Bảng đối chiếu 5.010 ca với mọi đội ở [results/landscape](results/landscape/report.html).
+
 ## Kết quả hiện tại
 
 Một lượt mỗi ca, seed kế hoạch 42, 3 CPU, giới hạn 120 giây, checker gốc và khe kiểm tra nội bộ ≥ 1,0001 mm.
