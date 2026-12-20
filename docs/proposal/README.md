@@ -2,6 +2,8 @@
 
 # BOLT · Thuyết minh vòng loại
 
+Bản PDF hiện hành đã nhận lượt rà câu chữ cuối: phân biệt PS tích hợp với engine upstream và mốc ghép khối 18.812 bộ với G2 18.952 bộ; sửa ngắt trang phần kết quả và tăng cỡ nhãn phụ ở sáu hình. PDF 48 trang được tải trực tiếp từ Docs, giữ nguyên EDA và toàn bộ số liệu. [Chi tiết kiểm tra](../reports/FINAL_WORDING_PDF_SYNC.md).
+
 [Đọc bản dàn trang](BOLT.pdf) · [Nguồn XeLaTeX](BOLT.tex) · [Nội dung Word cho mẫu S1](BOLT.docx) · [Mẫu gốc](https://docs.google.com/document/d/1MsSBKgikpohKFWonOSFVT1WQr196bjm5/edit)
 
 [Bản trích B5.2 lịch sử](B5_2.pdf) giữ pipeline và kết quả HYBRID V1 ở mốc 5.010 ca; bản hiện hành là PDF 5.100 ca ở đầu trang. Đây là 25 trang trích từ trang 6–30, giữ phần đầu trang B5 theo bản gốc. [Docs chính](https://docs.google.com/document/d/1SlCEXWrLN_4wvJboAZExR6BKYkx-PgC5nmmBeCqXxaQ/edit) là nguồn cộng tác hiện hành.
