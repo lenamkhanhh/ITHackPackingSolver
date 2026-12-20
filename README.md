@@ -33,13 +33,22 @@ BTC và 90 ca BoundStress mới dùng `time-guard`; 4.010 ca bổ sung còn lạ
 
 Đã đánh giá đủ 5.100 ca, gồm 1.000 BTC và 4.100 bổ sung. 90 ca BoundStress giữ riêng trước đây đã được đo so cặp G2–BOLT, cùng runner, seed 42, 3 CPU và checker gốc. [Rows, biểu đồ và kiểm tra tổng](results/hybrid/full5100/README.md).
 
+Đã bổ sung phép đo so cặp **PackingSolver gốc kèm lớp thử số bộ** và **G2 đóng băng** trên đủ 1.000 BTC, cùng runner, seed 42, ba CPU và hạn 120 giây mỗi bản.
+
+| Mốc BTC1000 | Hợp lệ đúng hạn | Tổng bộ | Phủ TB |
+|---|---:|---:|---:|
+| PackingSolver gốc + lớp thử số bộ | 1.000/1.000 | 17.842 | 77,17% |
+| G2 đóng băng | 1.000/1.000 | 18.952 | 81,79% |
+
+Engine PackingSolver giữ nguyên upstream; lớp ngoài chỉ thử tính khả thi của số bộ hoàn chỉnh, không dùng ghép khối, warm-start hoặc tinh chỉnh của BOLT. PackingSolver là mốc giai đoạn đầu, trước khi NestBench hoàn thiện; lượt bổ sung này chưa đo engine gốc trên 4.100 ca NestBench. Chỉ hai hàng PS–G2 là so cặp cùng máy; BOLT ở bảng chính giữ lượt đã công bố. [Phương pháp, rows và cấu hình máy](results/ps_g2_btc1000/README.md).
+
 ## Thuật toán hoạt động thế nào?
 
 Một **khối** là cách xếp sẵn một hoặc vài bộ. Một **ô** là mẫu chính được chọn để lặp dọc tấm. Cả hai đều chứa cụm mảnh, nhưng cách chọn và sử dụng khác nhau.
 
 1. **Đọc rập và kiểm tra hướng đặt.** Tính giới hạn số bộ theo diện tích. Xét góc xoay phù hợp trước khi kết luận mảnh quá khổ.
 2. **Nhánh ghép khối.** Sparrow dựng khối, dùng lại khối nhỏ để khởi tạo khối lớn. Chọn tổ hợp khối theo số bộ và chiều dài, thử xoay 180° để phần lồi lọt vào chỗ lõm. Giữ sơ đồ n bộ hợp lệ, đồng thời thử dải n + 1 bộ.
-3. **Rút ngắn dải.** Cho từng mảnh đi qua đường ghép để tận dụng hốc bên cạnh. Khi độ dư sau bước này không quá 4%, thử nén tinh bằng gradient giải tích từ nhiều cách xếp ban đầu. Dừng lần thử ít tiến triển và giữ nghiệm hợp lệ đã có.
+3. **Rút ngắn dải.** Cho từng mảnh đi qua đường ghép để tận dụng hốc bên cạnh. Khi độ dư sau bước này không quá 4%, thử tinh chỉnh bố trí bằng gradient giải tích từ nhiều cách xếp ban đầu. Dừng lần thử ít tiến triển và giữ nghiệm hợp lệ đã có.
 4. **Nhánh lặp ô.** Dùng cách tìm ô của VinhTg, chọn ô chính theo mật độ và đo bước lặp thực tế. Dựng ô phụ để tận dụng cuối tấm. Nhánh này có thể thử nén khi dư tối đa 2% và còn ít nhất 20 giây.
 5. **Chia tài nguyên và chọn kết quả.** Hai nhánh chia ba lõi, cùng một đồng hồ. Ưu tiên hai lõi cho ghép khối khi bộ có ≤ 8 mảnh hoặc tổng đỉnh có tính số lượng > 1.800. Các trường hợp còn lại ưu tiên lặp ô. Chỉ chọn sơ đồ qua checker và margin, hòa chọn ghép khối.
 
@@ -51,8 +60,8 @@ Với `time-guard`, nhánh ô dừng tìm ở giây 108, nhánh khối ở 110, 
 |---|---|---|
 | PackingSolver → khối Sparrow | Dùng lại cách xếp của một cụm thay vì xếp lại cả tấm | DEV40 đạt 782 → 788 bộ, 80,57% → 81,19% |
 | `parity_i1` | Ghép biên, khởi tạo nén từ dải đã ghép, ghi nghiệm sớm | BTC1000 tăng 197 bộ so bản cũ, 1.000/1.000 hợp lệ |
-| W → M1 | Nén tinh bằng gradient giải tích và nhiều điểm khởi tạo, ngưỡng 1% | BTC790 × 3 seed tăng 222 bộ, 44.488 → 44.710 |
-| M1 → G2 | Mở đường ghép trước nén tinh, chọn cách đặt theo dạng rập | MULTI17 DEV880 × 3 tăng 72 bộ so F4, tăng 0,127 điểm độ phủ |
+| W → M1 | Tinh chỉnh bố trí bằng gradient giải tích và nhiều điểm khởi tạo, ngưỡng 1% | BTC790 × 3 seed tăng 222 bộ, 44.488 → 44.710 |
+| M1 → G2 | Mở biên trước tinh chỉnh bố trí, chọn cách đặt theo dạng rập | MULTI17 DEV880 × 3 tăng 72 bộ so F4, tăng 0,127 điểm độ phủ |
 | G2 → ULTIMATE Final | Sửa hướng xoay, lịch dừng và engine Rust, thử nén đến độ dư 4%, xử lý phần cuối dải | Từng thay đổi đo trên mẫu nhỏ. Không gán toàn bộ mức tăng cho riêng Rust |
 | Final → HYBRID V1 | Ghép khối và lặp ô tìm độc lập, chia chung ba CPU | So cặp mini310, 7.553 → 7.637 bộ, +0,742 điểm, thắng/hòa/thua 61/231/18 |
 | Sau V1 | Chia sẻ khối, đổi CPU, raster, khởi tạo tiếp xúc, Rust mới và bộ chọn theo hình dạng | Có ca tăng nhưng mất bộ ở tập bảo vệ. Giữ V1 cho báo cáo |

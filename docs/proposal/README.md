@@ -1,4 +1,4 @@
-**Bản cập nhật 5.100 ca:** [PDF Docs chính](ITHackathon_5100.pdf), 111.786 bộ, phủ 72,57%. Đã rà lại lời văn, kiến trúc, caption và ngắt trang; phần mở đầu B1 dẫn tài liệu [11] qua [DOI](https://doi.org/10.1016/j.jclepro.2019.119221). Các bản trích trước đó bên dưới được giữ để truy vết.
+**Bản cập nhật 5.100 ca:** [PDF Docs chính](ITHackathon_5100.pdf), 111.786 bộ, phủ 72,57%. B3 đã bổ sung BTC1000: PackingSolver gốc + lớp thử số bộ đạt 17.842 bộ/77,17%; G2 đạt 18.952 bộ/81,79%, cả hai hợp lệ đúng hạn 1.000/1.000. Các số BOLT/EDA giữ nguyên. Đã đồng bộ hình, caption, câu dẫn và rà PDF 48 trang. [Rows và cách đo](../../results/ps_g2_btc1000/README.md) · [Hình vector hiện tại](figures/README.md). Các bản trích trước đó bên dưới được giữ để truy vết.
 
 # BOLT · Thuyết minh vòng loại
 

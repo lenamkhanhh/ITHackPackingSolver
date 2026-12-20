@@ -8,6 +8,8 @@ Nhóm bắt đầu bằng cách thử xếp đủ N bộ trong tấm cố địn
 
 Giới hạn xuất hiện khi phải tìm lại vị trí của hàng trăm mảnh giống nhau. Lấy mảnh gần hốc ra rồi đặt lại chưa thêm được bộ trên tám ca đầu. Trên DEV40, PackingSolver đạt 782 bộ, độ phủ 80,57%. [Báo cáo các vòng đầu](reports/CODEX_E2E_REPORT.md) · [bản cũ](../solver/solve_legacy.py).
 
+Ở DEV40, đây là bản tích hợp dựa trên PackingSolver của nhóm, không phải lượt engine upstream mới. Để tách hai mốc, nhóm bổ sung phép đo engine gốc kèm lớp thử số bộ và G2 đóng băng trên cùng 1.000 BTC, cùng runner, seed 42, ba CPU và 120 giây mỗi bản. PackingSolver đạt 17.842 bộ, phủ 77,17%; G2 đạt 18.952 bộ, phủ 81,79%; cả hai 1.000/1.000 hợp lệ, đúng hạn. Engine giữ nguyên nguồn upstream; lớp ngoài chỉ chọn mục tiêu số bộ rồi gọi feasibility. Giai đoạn PackingSolver ban đầu có trước NestBench; lượt bổ sung này chưa đo engine gốc trên 4.100 ca mở rộng. [Rows, cấu hình và phạm vi đối chứng](../results/ps_g2_btc1000/README.md).
+
 ## 2. Dựng và dùng lại khối
 
 Một khối chứa đủ một hoặc vài bộ. Nhóm dùng Sparrow để thu ngắn khối, sau đó ghép các khối trên tấm. DEV40 đạt 788 bộ, phủ 81,19%. Tuy vậy, 27/40 ca hết thời gian trước lần thử thêm bộ. Bài toán điều khiển thời gian quan trọng ngang chất lượng khối.
