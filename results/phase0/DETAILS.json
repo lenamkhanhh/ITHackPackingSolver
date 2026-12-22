@@ -1,0 +1,44 @@
+{
+  "hybrid": {
+    "incumbents": {},
+    "guest_blocks": 0
+  },
+  "continuous_tile": {
+    "incumbents": {
+      "shelf": 172,
+      "tile": 37
+    },
+    "guest_blocks": 0
+  },
+  "coarse_to_fine": {
+    "incumbents": {
+      "shelf": 172,
+      "coarse": 263
+    },
+    "guest_blocks": 99
+  },
+  "columns": {
+    "incumbents": {
+      "shelf": 172,
+      "columns": 215
+    },
+    "guest_blocks": 0,
+    "milp_calls": 3688,
+    "milp_status": {
+      "2": 267,
+      "0": 3421
+    },
+    "milp_mean_s": 0.0024984205813468057
+  },
+  "periodic": {
+    "incumbents": {
+      "shelf": 172,
+      "periodic_seed": 309
+    },
+    "guest_blocks": 0,
+    "periodic_calls": 1011,
+    "finite_length": 194,
+    "native_errors": 0,
+    "evaluations": 4210860
+  }
+}

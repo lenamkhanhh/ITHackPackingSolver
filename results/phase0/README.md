@@ -1,13 +1,18 @@
-# Phase 0
+# Phase 0 — đủ 125 lượt
 
-Smoke 90 giây hoàn tất, đủ năm phương án hợp lệ. Đây là kiểm chức năng trên
-một ca, không suy ra xếp hạng chất lượng.
+**125/125 hợp lệ và đúng hạn, đủ 25 ca BTC × 5 phương án.**
 
-Lượt khảo sát đầy đủ gồm 25 ca BTC phân tầng × 5 phương án, seed 42,
-3 CPU và 1.800 giây mỗi lượt. Giới hạn 20 job đồng thời mỗi tài khoản.
-Mã, cấu hình và các giới hạn phương pháp xem tại
-[experiments/phase0](../../experiments/phase0/README.md).
+[Báo cáo cuối và quyết định hướng sửa](REPORT.md) · [Năm nhóm số bộ và độ lõm](GROUPS.csv) ·
+[Từng ca giảm](LOSSES.csv) · [Mọi cặp với V1](PAIRS.csv) · [Log đếm lại](DETAILS.json) ·
+[Kiểm tra dữ liệu](VERIFICATION.json) · [Rows](rows.jsonl).
 
-Trạng thái khởi chạy được lưu trong DISPATCH.json. Khi đủ kết quả, bộ theo dõi
-sẽ ghi REPORT.md, summary.json và rows.jsonl tại đây. Không đưa số smoke vào
-tổng kết chính.
+V1 đạt 514 bộ, phủ trung bình 83,6092% trên mẫu này. Ô liên tục 510, tách lớn–nhỏ 435,
+dải theo loại 387 và tuần hoàn 481. Không phương án mới nào thắng V1 ở một ca.
+Các con số chỉ thuộc 25 ID của Phase 0, không thay kết quả BTC1000.
+
+Giữ V1. Hướng gần nhất để sửa về chất lượng là dựng ô rời rạc rồi mở xoay liên tục
+từ cùng ô. Lịch tăng từng bộ của tách lớn–nhỏ cần sửa trước khi đánh giá tiếp ý tưởng.
+Chưa chạy thêm và không đổi mặc định.
+
+[Thiết lập và phạm vi từng phương án](../../experiments/phase0/README.md).
+Báo cáo PARTIAL24_REPORT.md giữ nguyên mốc 120 lượt trước khi ca cuối hoàn tất.

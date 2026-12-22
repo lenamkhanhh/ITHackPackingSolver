@@ -5,9 +5,11 @@
     "kits": 514,
     "coverage_pct": 83.6092416800311,
     "weighted_coverage_pct": 83.5520254077416,
+    "delta_kits": 0,
     "wins": 0,
     "ties": 25,
     "losses": 0,
+    "wall_mean": 1691.62699590992,
     "wall_max": 1693.305844621
   },
   "continuous_tile": {
@@ -16,9 +18,11 @@
     "kits": 510,
     "coverage_pct": 82.82442188439776,
     "weighted_coverage_pct": 82.75430815847447,
+    "delta_kits": -4,
     "wins": 0,
     "ties": 21,
     "losses": 4,
+    "wall_mean": 1781.45372953052,
     "wall_max": 1783.462657562
   },
   "coarse_to_fine": {
@@ -27,9 +31,11 @@
     "kits": 435,
     "coverage_pct": 73.70557452242645,
     "weighted_coverage_pct": 74.88388441780558,
+    "delta_kits": -79,
     "wins": 0,
     "ties": 4,
     "losses": 21,
+    "wall_mean": 1784.94670790744,
     "wall_max": 1786.853873381
   },
   "columns": {
@@ -38,9 +44,11 @@
     "kits": 387,
     "coverage_pct": 65.28135837095422,
     "weighted_coverage_pct": 65.40930709078322,
+    "delta_kits": -127,
     "wins": 0,
     "ties": 0,
     "losses": 25,
+    "wall_mean": 1782.55363911884,
     "wall_max": 1784.702339473
   },
   "periodic": {
@@ -49,9 +57,11 @@
     "kits": 481,
     "coverage_pct": 78.87828393343399,
     "weighted_coverage_pct": 78.84024061967662,
+    "delta_kits": -33,
     "wins": 0,
     "ties": 7,
     "losses": 18,
+    "wall_mean": 1782.9257643344001,
     "wall_max": 1783.397432959
   }
 }
