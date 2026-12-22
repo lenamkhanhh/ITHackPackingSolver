@@ -1,68 +1,64 @@
-# Phase 0 — kế hoạch khảo sát 25 ca BTC
+# Phase 0 — khảo sát 25 ca BTC trên năm phương án
 
-## Trạng thái thực tế
+## Thiết lập
 
-Đã viết phần chọn mẫu, chạy một phương án, ghi log và tổng hợp đủ 125 kết quả.
-Chưa gửi job lên Actions. Chưa có kết quả solver của Phase 0.
-Bốn phương án mới chưa có entrypoint đã kiểm chứng. Nhánh hybrid-v3 vẫn dùng
-cách tìm ô của V1, vì thế không được tính như một phương án mới.
+Mỗi phương án nhận 1.800 giây tính từ khởi động và ba lõi CPU, seed 42.
+Giữ checker SHA-256 532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b
+và phép kiểm margin gốc, ngưỡng 1,0001 mm. Không thay solver mặc định.
+Tất cả solver chạy trên Actions. Máy cá nhân đóng gói, thu và phân tích.
 
-Đây là phần hạ tầng đang làm, chưa phải gói benchmark chạy trọn quy trình.
-Runner hiện yêu cầu Linux. Các kiểm tra trên Windows chỉ kiểm logic Python.
+25 ca được lấy cố định trong năm nhóm số bộ và năm phân vị độ lõm mỗi nhóm.
+Mỗi ô lấy một ca với seed lấy mẫu 20261222. Trọng số mỗi ca bằng tỷ lệ
+quần thể thuộc ô đó. Đây là dữ liệu phát triển đã xem, chưa phải kiểm thử mù.
+125 lượt chia 21/21/21/21/21/20 vào sáu geo-sweeps, max-parallel 20 mỗi tài khoản.
+Các phương án cùng ca chạy trên runner riêng. So sánh số bộ theo ID. Tốc độ
+khác máy chỉ dùng mô tả. Không gọi đây là so cặp cùng runner.
 
-## Kế hoạch đã khóa
+## Những phương án thực sự triển khai
 
-plan.json chứa 25 ca lấy theo năm nhóm số bộ và năm mức độ lõm trong từng nhóm.
-Mỗi nhóm nhỏ lấy ngẫu nhiên một ca, seed lấy mẫu 20261222. Kết quả cũ chỉ dùng
-để phân tầng, không chọn ca vì phương án mới thắng. BTC đã được phân tích trước.
-Trọng số trong bảng là tỷ lệ ca toàn bộ BTC thuộc nhóm nhỏ tương ứng.
-
-Mỗi ca có năm phương án, seed 42, ba CPU và hạn 1.800 giây tính từ lúc khởi động.
-125 lượt tương đương tối đa 62,5 giờ chạy nối tiếp hoặc 187,5 giờ CPU.
-owner_slot chia 21/21/21/21/21/20 lượt vào sáu tài khoản. Khi gửi phải giữ
-max-parallel 20 mỗi tài khoản, phần dư nằm trong hàng đợi.
-
-| Phương án | Mã cần có trước khi gửi |
+| Mã | Cách chạy |
 |---|---|
-| hybrid | V1 với các mốc thời gian chuyển đồng bộ sang 1.800 giây |
-| continuous_tile | Ô có pha xoay liên tục, ghi cả lịch seed và kho ô |
-| coarse_to_fine | Xếp mảnh lớn, chèn lại đủ mảnh nhỏ, xử lý nhóm tràn |
-| columns | Sinh dải theo loại, chọn số lượng bằng tối ưu nguyên, ghép đủ bộ |
-| periodic | Tối ưu ảnh lặp rồi trải thành bố cục hữu hạn và kiểm đủ mảnh |
+| hybrid | V1 gốc với C1/C3/hạn hai nhánh nhân từ 300 lên 1.800 giây. Giữ các ngân sách nhỏ cố định. |
+| continuous_tile | Nhánh tìm ô V1 trên ba CPU. Mọi lần dựng ô cho xoay liên tục. Kho ô và cách ghép của V1 giữ nguyên để đo riêng thay đổi hướng đặt và lịch dùng ba CPU. |
+| coarse_to_fine | Rút mảnh nhỏ dưới 2,5% diện tích bộ, cạnh bao dài dưới 35% khổ. Dựng toàn bộ mảnh lớn của n+1 bằng Sparrow, rồi đặt mảnh nhỏ theo tiếp xúc/lưới và tám góc. Chưa có hấp thụ tràn và nén lại toàn tấm. |
+| columns | Sinh dải đơn loại bằng Sparrow với một tới bốn lần số lượng của loại đó trong bộ. MILP chọn số lần mỗi dải để đúng lượng mảnh của n+1. Ghép nối tiếp và kiểm hình thật. Đây là kho cột tăng dần, chưa có pricing theo biến đối ngẫu hoặc dải ghép hai loại. |
+| periodic | Dùng lại gf_free có ảnh lặp thật và gradient XY/góc từ kernel Rust. Dựng dải khởi đầu, tối ưu một hoặc hai bộ trong chu kỳ, trải đủ số mảnh và kiểm lại trên tấm hữu hạn. Chưa có đối xứng p2. |
 
-## Chạy và kiểm tra
+Bốn phương án mới cùng có xếp hàng đầy đủ làm nghiệm ban đầu, độc lập với
+output BTC cũ. Chỉ kết quả qua checker và margin mới ghi đè. Không dùng
+nghiệm 300 giây đã lưu làm điểm khởi đầu. Vì thế có thể thấp hơn V1 nếu
+hướng mới không tìm được nghiệm tốt. Giữ cả các kết quả đó trong phân tích.
 
-Từ thư mục repo, chạy kiểm tra logic bằng lệnh sau.
+## Mã và log
+
+- plan.py cùng plan.json ghi rõ 25 ID, nhóm, trọng số và thứ tự phân bổ.
+- methods.py triển khai bốn hướng, events.py ghi thời gian, số bộ, seed,
+  số mảnh, độ dài dải, trạng thái MILP và diễn biến tối ưu chu kỳ.
+- worker.py dùng Linux affinity ba CPU, diệt cả nhóm tiến trình ở hạn cứng,
+  lưu CPU user/system, RAM đỉnh, stdout, grade và rows.
+- launch_local.py dùng hạ tầng vận chuyển mã hóa đã có. Thêm log ô và chuỗi
+  vào source đóng băng chỉ trong payload. Hash mọi tệp và input trước khi chạy.
+- monitor.py thu artifact, đòi đủ năm phương án hợp lệ và nhánh đặc thù thực sự
+  được gọi ở smoke rồi mới ghi cổng qua. Lượt đầy đủ kiểm hash methods khớp smoke.
+- analyze.py chỉ xếp hạng khi đủ 125 job duy nhất. watch_local.py thu kết quả,
+  tạo báo cáo, giữ log và push nhánh codex/phase0. Không merge hoặc push main.
+
+Mỗi phương án dừng tìm trước hạn để ghi/kiểm tra kết quả. Chấm độc lập sau
+đồng hồ solver, không tính thời gian cài thư viện hoặc tải payload vào 1.800 giây.
+Một seed trên mẫu này chỉ đánh giá hướng đáng đầu tư, không chứng minh trần tối ưu.
+
+## Lệnh vận hành
+
+Từ thư mục repo, không chạy solver trên laptop.
 
 ```sh
 python -m unittest discover -s experiments/phase0 -p test_phase0.py -v
+python experiments/phase0/launch_local.py smoke
+python experiments/phase0/monitor.py phase0-smoke-v3
+python experiments/phase0/launch_local.py full
+python experiments/phase0/monitor.py phase0-full-v1
 ```
 
-plan.py tạo kế hoạch, từ chối ghi đè kế hoạch đã khóa.
-runner.py kiểm hash trước khi chạy, ghim ba CPU, giới hạn tiến trình con,
-giữ stdout và kết quả chấm. File cấu hình phải cung cấp grade_command gọi
-checker gốc cùng phép kiểm khe 1,0001 mm, không dùng mã chấm thay thế.
-Phần chấm độc lập diễn ra sau khi kết thúc đồng hồ solver.
-
-events.py dùng một file riêng cho mỗi tiến trình. Mỗi event có thời gian,
-PID, thứ tự, pha và nội dung. Các entrypoint cần phát thêm số bộ hiện có,
-extent, pitch, số mảnh, góc, loss, lý do dừng và thời gian còn lại. Việc có
-trình ghi log không có nghĩa mã solver đã được gắn đủ điểm ghi log.
-
-analyze.py chỉ cho xuất tổng kết cuối khi có đủ 125 job duy nhất, tính cả
-trung bình 25 ca và trung bình có trọng số theo BTC. Một seed trên 25 ca
-chỉ là khảo sát, không đo trần tối ưu hay thay thế kết quả BTC1000.
-
-## Phần triển khai còn thiếu
-
-1. Hoàn thiện bốn phương án mới, adapter V1 1.800 giây và gắn log.
-2. Tạo config ghim hash mã, input, binary, checker và phép kiểm margin.
-3. Smoke trên Actions, đo chi phí ghi log so với không ghi log.
-4. Ghép đủ năm phương án của cùng ca trên cùng runner nếu cần kết luận
-   tốc độ trực tiếp. Khi đó tăng timeout job quá 150 phút và vẫn giữ từng
-   phương án ở 1.800 giây. Kế hoạch 125 lượt cũng hỗ trợ chạy độc lập để
-   khảo sát nhanh, nhưng không gọi đó là so cùng runner.
-5. Tích hợp sender mã hóa, thu artifact và theo dõi từ hạ tầng hiện có.
-
-Không gửi gói thiếu phương án rồi xem kết quả dự phòng là kết quả của
-phương án đó. Không gộp bố cục tốt nhất giữa các lượt thành một điểm chạy.
+Artifacts đầy đủ và manifest nằm trong thư mục local PHASE0_25. Bộ theo dõi
+cần máy cá nhân còn hoạt động. Actions tiếp tục khi máy sleep, nhưng việc
+thu, phân tích và push tự động phải chờ máy hoạt động trở lại.
