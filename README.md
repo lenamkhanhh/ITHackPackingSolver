@@ -6,6 +6,12 @@ Xếp nhiều **bộ rập hoàn chỉnh** nhất trên một tấm vải trong 
 
 [Đề thi và tài liệu BTC](https://drive.google.com/drive/folders/1qbiFZDVQR2JTLp1Ldg--HhynToMFABuj) · [Proposal mới nhất, đủ 5.100 ca](docs/proposal/ITHackathon_5100.pdf) · [Docs chính](https://docs.google.com/document/d/1SlCEXWrLN_4wvJboAZExR6BKYkx-PgC5nmmBeCqXxaQ/edit) · [Lịch sử phát triển](docs/DEVELOPMENT.md) · [Nguồn và giấy phép](THIRD_PARTY.md)
 
+## Nghiên cứu cho vòng chung kết
+
+[**BOLT trong 300 giây — tổng hợp kết quả và hướng cải tiến**](docs/research/bolt300/BOLT_300S_TONG_HOP.md) · [Nhật ký thử nghiệm](docs/research/bolt300/BOLT_300S_TONG_HOP.md#history) · [Biểu đồ](docs/research/bolt300/BTC_FRONTIER.png)
+
+Trên 1.000 ca BTC, HYBRID V1 chạy 300 giây đạt **19.379 bộ, phủ 83,61%**, cả 1.000 ca đều hợp lệ và đúng hạn. So với V1 gốc ở 120 giây, 140 ca tăng bộ, 858 ca giữ nguyên và 2 ca giảm. Phần dưới giữ mốc 120 giây của vòng loại.
+
 ## Bản nên đọc trước
 
 **HYBRID V1 với `--variant time-guard`** là bản mới nhất để tích hợp web. Đã chạy lại đủ **1.000 BTC**, đạt **1.000/1.000 hợp lệ, 19.236 bộ, phủ 83,02%**. Bản này chạy đồng thời nhánh ghép khối ULTIMATE Final và nhánh lặp ô của Vinh trong cùng 120 giây, rồi chọn sơ đồ hợp lệ nhiều bộ hơn. [Hướng dẫn nối web](docs/WEB_INTEGRATION.md) · [Thông số JSON cho web](results/hybrid/full5100/web_summary.json).
