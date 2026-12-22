@@ -1,0 +1,1808 @@
+{
+  "run_tag": "oracle88-full-v1",
+  "branch_prefix": "codex/",
+  "state_dir": "../../bench/work/oracle88_state",
+  "artifact_prefix": "multi-",
+  "artifact_retention_days": 7,
+  "command": "python -u oracle_worker.py ${{ matrix.batch }}",
+  "compute": {
+    "cpus": 4,
+    "solver_budget_s": 600,
+    "runs_per_job": 1,
+    "overhead_minutes": 10,
+    "workflow_timeout_minutes": 25,
+    "runs_on": "ubuntu-24.04",
+    "python_version": "3.12",
+    "pip_packages": [
+      "numpy==2.3.5",
+      "shapely==2.1.2"
+    ]
+  },
+  "encryption": {
+    "secret_name": "MVP_ARTIFACT_KEY",
+    "key_env": "MVP_ARTIFACT_KEY",
+    "key_file_env": "MVP_ARTIFACT_KEY_FILE",
+    "auto_discover_git_key": true,
+    "cipher": "aes-256-cbc",
+    "pbkdf2_iter": 200000
+  },
+  "repos": [
+    {
+      "owner": "lenamkhanhh",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "KenGieth",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "lenamkhanh070820072-cloud",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "thegayaic-cpu",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "user07080403-lab",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "wibulord2k7",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    }
+  ],
+  "input_dir": "../../bench/data/btc",
+  "input_target_prefix": "in",
+  "payload_files": [
+    {
+      "source": "oracle_worker.py",
+      "target": "oracle_worker.py"
+    },
+    {
+      "source": "../../experiments/hybrid_v1/frozen/checker/checker.py",
+      "target": "checker/checker.py"
+    },
+    {
+      "source": "../../experiments/hybrid_v1/frozen/solver/safety.py",
+      "target": "solver/safety.py"
+    },
+    {
+      "source": "../../experiments/hybrid_v1/frozen/solver/parity_i1/bin/sparrow_i1",
+      "target": "bin/sparrow_i1",
+      "executable": true
+    }
+  ],
+  "jobs": [
+    {
+      "batch_id": "c00_set_000406_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000406.json"
+      ],
+      "params": {
+        "case_id": "set_000406",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 101
+      }
+    },
+    {
+      "batch_id": "c00_set_000406_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000406.json"
+      ],
+      "params": {
+        "case_id": "set_000406",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 202
+      }
+    },
+    {
+      "batch_id": "c00_set_000406_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000406.json"
+      ],
+      "params": {
+        "case_id": "set_000406",
+        "arm": "coarse_absorb",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 303
+      }
+    },
+    {
+      "batch_id": "c00_set_000406_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000406.json"
+      ],
+      "params": {
+        "case_id": "set_000406",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 404
+      }
+    },
+    {
+      "batch_id": "c01_set_000476_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000476.json"
+      ],
+      "params": {
+        "case_id": "set_000476",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 102
+      }
+    },
+    {
+      "batch_id": "c01_set_000476_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000476.json"
+      ],
+      "params": {
+        "case_id": "set_000476",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 203
+      }
+    },
+    {
+      "batch_id": "c01_set_000476_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000476.json"
+      ],
+      "params": {
+        "case_id": "set_000476",
+        "arm": "coarse_absorb",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 304
+      }
+    },
+    {
+      "batch_id": "c01_set_000476_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000476.json"
+      ],
+      "params": {
+        "case_id": "set_000476",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 405
+      }
+    },
+    {
+      "batch_id": "c02_set_000987_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000987.json"
+      ],
+      "params": {
+        "case_id": "set_000987",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 103
+      }
+    },
+    {
+      "batch_id": "c02_set_000987_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000987.json"
+      ],
+      "params": {
+        "case_id": "set_000987",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 204
+      }
+    },
+    {
+      "batch_id": "c02_set_000987_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000987.json"
+      ],
+      "params": {
+        "case_id": "set_000987",
+        "arm": "coarse_absorb",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 305
+      }
+    },
+    {
+      "batch_id": "c02_set_000987_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000987.json"
+      ],
+      "params": {
+        "case_id": "set_000987",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 406
+      }
+    },
+    {
+      "batch_id": "c03_set_000550_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000550.json"
+      ],
+      "params": {
+        "case_id": "set_000550",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 104
+      }
+    },
+    {
+      "batch_id": "c03_set_000550_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000550.json"
+      ],
+      "params": {
+        "case_id": "set_000550",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 205
+      }
+    },
+    {
+      "batch_id": "c03_set_000550_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000550.json"
+      ],
+      "params": {
+        "case_id": "set_000550",
+        "arm": "coarse_absorb",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 306
+      }
+    },
+    {
+      "batch_id": "c03_set_000550_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000550.json"
+      ],
+      "params": {
+        "case_id": "set_000550",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 10,
+        "v1_1800_n": 10,
+        "target_n": 11,
+        "seed": 407
+      }
+    },
+    {
+      "batch_id": "c04_set_000751_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000751.json"
+      ],
+      "params": {
+        "case_id": "set_000751",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 9,
+        "v1_1800_n": 9,
+        "target_n": 10,
+        "seed": 105
+      }
+    },
+    {
+      "batch_id": "c04_set_000751_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000751.json"
+      ],
+      "params": {
+        "case_id": "set_000751",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 9,
+        "v1_1800_n": 9,
+        "target_n": 10,
+        "seed": 206
+      }
+    },
+    {
+      "batch_id": "c04_set_000751_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000751.json"
+      ],
+      "params": {
+        "case_id": "set_000751",
+        "arm": "coarse_absorb",
+        "v1_300_n": 9,
+        "v1_1800_n": 9,
+        "target_n": 10,
+        "seed": 307
+      }
+    },
+    {
+      "batch_id": "c04_set_000751_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000751.json"
+      ],
+      "params": {
+        "case_id": "set_000751",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 9,
+        "v1_1800_n": 9,
+        "target_n": 10,
+        "seed": 408
+      }
+    },
+    {
+      "batch_id": "c05_set_000741_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000741.json"
+      ],
+      "params": {
+        "case_id": "set_000741",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 13,
+        "v1_1800_n": 13,
+        "target_n": 14,
+        "seed": 106
+      }
+    },
+    {
+      "batch_id": "c05_set_000741_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000741.json"
+      ],
+      "params": {
+        "case_id": "set_000741",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 13,
+        "v1_1800_n": 13,
+        "target_n": 14,
+        "seed": 207
+      }
+    },
+    {
+      "batch_id": "c05_set_000741_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000741.json"
+      ],
+      "params": {
+        "case_id": "set_000741",
+        "arm": "coarse_absorb",
+        "v1_300_n": 13,
+        "v1_1800_n": 13,
+        "target_n": 14,
+        "seed": 308
+      }
+    },
+    {
+      "batch_id": "c05_set_000741_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000741.json"
+      ],
+      "params": {
+        "case_id": "set_000741",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 13,
+        "v1_1800_n": 13,
+        "target_n": 14,
+        "seed": 409
+      }
+    },
+    {
+      "batch_id": "c06_set_000883_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000883.json"
+      ],
+      "params": {
+        "case_id": "set_000883",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 12,
+        "v1_1800_n": 12,
+        "target_n": 13,
+        "seed": 107
+      }
+    },
+    {
+      "batch_id": "c06_set_000883_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000883.json"
+      ],
+      "params": {
+        "case_id": "set_000883",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 12,
+        "v1_1800_n": 12,
+        "target_n": 13,
+        "seed": 208
+      }
+    },
+    {
+      "batch_id": "c06_set_000883_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000883.json"
+      ],
+      "params": {
+        "case_id": "set_000883",
+        "arm": "coarse_absorb",
+        "v1_300_n": 12,
+        "v1_1800_n": 12,
+        "target_n": 13,
+        "seed": 309
+      }
+    },
+    {
+      "batch_id": "c06_set_000883_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000883.json"
+      ],
+      "params": {
+        "case_id": "set_000883",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 12,
+        "v1_1800_n": 12,
+        "target_n": 13,
+        "seed": 410
+      }
+    },
+    {
+      "batch_id": "c07_set_000139_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000139.json"
+      ],
+      "params": {
+        "case_id": "set_000139",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 14,
+        "v1_1800_n": 14,
+        "target_n": 15,
+        "seed": 108
+      }
+    },
+    {
+      "batch_id": "c07_set_000139_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000139.json"
+      ],
+      "params": {
+        "case_id": "set_000139",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 14,
+        "v1_1800_n": 14,
+        "target_n": 15,
+        "seed": 209
+      }
+    },
+    {
+      "batch_id": "c07_set_000139_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000139.json"
+      ],
+      "params": {
+        "case_id": "set_000139",
+        "arm": "coarse_absorb",
+        "v1_300_n": 14,
+        "v1_1800_n": 14,
+        "target_n": 15,
+        "seed": 310
+      }
+    },
+    {
+      "batch_id": "c07_set_000139_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000139.json"
+      ],
+      "params": {
+        "case_id": "set_000139",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 14,
+        "v1_1800_n": 14,
+        "target_n": 15,
+        "seed": 411
+      }
+    },
+    {
+      "batch_id": "c08_set_000938_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000938.json"
+      ],
+      "params": {
+        "case_id": "set_000938",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 12,
+        "v1_1800_n": 12,
+        "target_n": 13,
+        "seed": 109
+      }
+    },
+    {
+      "batch_id": "c08_set_000938_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000938.json"
+      ],
+      "params": {
+        "case_id": "set_000938",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 12,
+        "v1_1800_n": 12,
+        "target_n": 13,
+        "seed": 210
+      }
+    },
+    {
+      "batch_id": "c08_set_000938_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000938.json"
+      ],
+      "params": {
+        "case_id": "set_000938",
+        "arm": "coarse_absorb",
+        "v1_300_n": 12,
+        "v1_1800_n": 12,
+        "target_n": 13,
+        "seed": 311
+      }
+    },
+    {
+      "batch_id": "c08_set_000938_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000938.json"
+      ],
+      "params": {
+        "case_id": "set_000938",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 12,
+        "v1_1800_n": 12,
+        "target_n": 13,
+        "seed": 412
+      }
+    },
+    {
+      "batch_id": "c09_set_000534_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000534.json"
+      ],
+      "params": {
+        "case_id": "set_000534",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 13,
+        "v1_1800_n": 13,
+        "target_n": 14,
+        "seed": 110
+      }
+    },
+    {
+      "batch_id": "c09_set_000534_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000534.json"
+      ],
+      "params": {
+        "case_id": "set_000534",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 13,
+        "v1_1800_n": 13,
+        "target_n": 14,
+        "seed": 211
+      }
+    },
+    {
+      "batch_id": "c09_set_000534_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000534.json"
+      ],
+      "params": {
+        "case_id": "set_000534",
+        "arm": "coarse_absorb",
+        "v1_300_n": 13,
+        "v1_1800_n": 13,
+        "target_n": 14,
+        "seed": 312
+      }
+    },
+    {
+      "batch_id": "c09_set_000534_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000534.json"
+      ],
+      "params": {
+        "case_id": "set_000534",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 13,
+        "v1_1800_n": 13,
+        "target_n": 14,
+        "seed": 413
+      }
+    },
+    {
+      "batch_id": "c10_set_000451_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000451.json"
+      ],
+      "params": {
+        "case_id": "set_000451",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 19,
+        "v1_1800_n": 19,
+        "target_n": 20,
+        "seed": 111
+      }
+    },
+    {
+      "batch_id": "c10_set_000451_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000451.json"
+      ],
+      "params": {
+        "case_id": "set_000451",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 19,
+        "v1_1800_n": 19,
+        "target_n": 20,
+        "seed": 212
+      }
+    },
+    {
+      "batch_id": "c10_set_000451_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000451.json"
+      ],
+      "params": {
+        "case_id": "set_000451",
+        "arm": "coarse_absorb",
+        "v1_300_n": 19,
+        "v1_1800_n": 19,
+        "target_n": 20,
+        "seed": 313
+      }
+    },
+    {
+      "batch_id": "c10_set_000451_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000451.json"
+      ],
+      "params": {
+        "case_id": "set_000451",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 19,
+        "v1_1800_n": 19,
+        "target_n": 20,
+        "seed": 414
+      }
+    },
+    {
+      "batch_id": "c11_set_000237_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000237.json"
+      ],
+      "params": {
+        "case_id": "set_000237",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 20,
+        "v1_1800_n": 20,
+        "target_n": 21,
+        "seed": 112
+      }
+    },
+    {
+      "batch_id": "c11_set_000237_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000237.json"
+      ],
+      "params": {
+        "case_id": "set_000237",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 20,
+        "v1_1800_n": 20,
+        "target_n": 21,
+        "seed": 213
+      }
+    },
+    {
+      "batch_id": "c11_set_000237_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000237.json"
+      ],
+      "params": {
+        "case_id": "set_000237",
+        "arm": "coarse_absorb",
+        "v1_300_n": 20,
+        "v1_1800_n": 20,
+        "target_n": 21,
+        "seed": 314
+      }
+    },
+    {
+      "batch_id": "c11_set_000237_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000237.json"
+      ],
+      "params": {
+        "case_id": "set_000237",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 20,
+        "v1_1800_n": 20,
+        "target_n": 21,
+        "seed": 415
+      }
+    },
+    {
+      "batch_id": "c12_set_000276_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000276.json"
+      ],
+      "params": {
+        "case_id": "set_000276",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 19,
+        "v1_1800_n": 19,
+        "target_n": 20,
+        "seed": 113
+      }
+    },
+    {
+      "batch_id": "c12_set_000276_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000276.json"
+      ],
+      "params": {
+        "case_id": "set_000276",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 19,
+        "v1_1800_n": 19,
+        "target_n": 20,
+        "seed": 214
+      }
+    },
+    {
+      "batch_id": "c12_set_000276_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000276.json"
+      ],
+      "params": {
+        "case_id": "set_000276",
+        "arm": "coarse_absorb",
+        "v1_300_n": 19,
+        "v1_1800_n": 19,
+        "target_n": 20,
+        "seed": 315
+      }
+    },
+    {
+      "batch_id": "c12_set_000276_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000276.json"
+      ],
+      "params": {
+        "case_id": "set_000276",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 19,
+        "v1_1800_n": 19,
+        "target_n": 20,
+        "seed": 416
+      }
+    },
+    {
+      "batch_id": "c13_set_000006_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000006.json"
+      ],
+      "params": {
+        "case_id": "set_000006",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 16,
+        "v1_1800_n": 16,
+        "target_n": 17,
+        "seed": 114
+      }
+    },
+    {
+      "batch_id": "c13_set_000006_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000006.json"
+      ],
+      "params": {
+        "case_id": "set_000006",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 16,
+        "v1_1800_n": 16,
+        "target_n": 17,
+        "seed": 215
+      }
+    },
+    {
+      "batch_id": "c13_set_000006_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000006.json"
+      ],
+      "params": {
+        "case_id": "set_000006",
+        "arm": "coarse_absorb",
+        "v1_300_n": 16,
+        "v1_1800_n": 16,
+        "target_n": 17,
+        "seed": 316
+      }
+    },
+    {
+      "batch_id": "c13_set_000006_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000006.json"
+      ],
+      "params": {
+        "case_id": "set_000006",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 16,
+        "v1_1800_n": 16,
+        "target_n": 17,
+        "seed": 417
+      }
+    },
+    {
+      "batch_id": "c14_set_000702_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000702.json"
+      ],
+      "params": {
+        "case_id": "set_000702",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 18,
+        "v1_1800_n": 19,
+        "target_n": 20,
+        "seed": 115
+      }
+    },
+    {
+      "batch_id": "c14_set_000702_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000702.json"
+      ],
+      "params": {
+        "case_id": "set_000702",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 18,
+        "v1_1800_n": 19,
+        "target_n": 20,
+        "seed": 216
+      }
+    },
+    {
+      "batch_id": "c14_set_000702_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000702.json"
+      ],
+      "params": {
+        "case_id": "set_000702",
+        "arm": "coarse_absorb",
+        "v1_300_n": 18,
+        "v1_1800_n": 19,
+        "target_n": 20,
+        "seed": 317
+      }
+    },
+    {
+      "batch_id": "c14_set_000702_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000702.json"
+      ],
+      "params": {
+        "case_id": "set_000702",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 18,
+        "v1_1800_n": 19,
+        "target_n": 20,
+        "seed": 418
+      }
+    },
+    {
+      "batch_id": "c15_set_000013_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000013.json"
+      ],
+      "params": {
+        "case_id": "set_000013",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 29,
+        "v1_1800_n": 29,
+        "target_n": 30,
+        "seed": 116
+      }
+    },
+    {
+      "batch_id": "c15_set_000013_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000013.json"
+      ],
+      "params": {
+        "case_id": "set_000013",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 29,
+        "v1_1800_n": 29,
+        "target_n": 30,
+        "seed": 217
+      }
+    },
+    {
+      "batch_id": "c15_set_000013_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000013.json"
+      ],
+      "params": {
+        "case_id": "set_000013",
+        "arm": "coarse_absorb",
+        "v1_300_n": 29,
+        "v1_1800_n": 29,
+        "target_n": 30,
+        "seed": 318
+      }
+    },
+    {
+      "batch_id": "c15_set_000013_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000013.json"
+      ],
+      "params": {
+        "case_id": "set_000013",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 29,
+        "v1_1800_n": 29,
+        "target_n": 30,
+        "seed": 419
+      }
+    },
+    {
+      "batch_id": "c16_set_000705_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000705.json"
+      ],
+      "params": {
+        "case_id": "set_000705",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 21,
+        "v1_1800_n": 22,
+        "target_n": 23,
+        "seed": 117
+      }
+    },
+    {
+      "batch_id": "c16_set_000705_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000705.json"
+      ],
+      "params": {
+        "case_id": "set_000705",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 21,
+        "v1_1800_n": 22,
+        "target_n": 23,
+        "seed": 218
+      }
+    },
+    {
+      "batch_id": "c16_set_000705_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000705.json"
+      ],
+      "params": {
+        "case_id": "set_000705",
+        "arm": "coarse_absorb",
+        "v1_300_n": 21,
+        "v1_1800_n": 22,
+        "target_n": 23,
+        "seed": 319
+      }
+    },
+    {
+      "batch_id": "c16_set_000705_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000705.json"
+      ],
+      "params": {
+        "case_id": "set_000705",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 21,
+        "v1_1800_n": 22,
+        "target_n": 23,
+        "seed": 420
+      }
+    },
+    {
+      "batch_id": "c17_set_000277_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000277.json"
+      ],
+      "params": {
+        "case_id": "set_000277",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 22,
+        "v1_1800_n": 23,
+        "target_n": 24,
+        "seed": 118
+      }
+    },
+    {
+      "batch_id": "c17_set_000277_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000277.json"
+      ],
+      "params": {
+        "case_id": "set_000277",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 22,
+        "v1_1800_n": 23,
+        "target_n": 24,
+        "seed": 219
+      }
+    },
+    {
+      "batch_id": "c17_set_000277_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000277.json"
+      ],
+      "params": {
+        "case_id": "set_000277",
+        "arm": "coarse_absorb",
+        "v1_300_n": 22,
+        "v1_1800_n": 23,
+        "target_n": 24,
+        "seed": 320
+      }
+    },
+    {
+      "batch_id": "c17_set_000277_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000277.json"
+      ],
+      "params": {
+        "case_id": "set_000277",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 22,
+        "v1_1800_n": 23,
+        "target_n": 24,
+        "seed": 421
+      }
+    },
+    {
+      "batch_id": "c18_set_000087_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000087.json"
+      ],
+      "params": {
+        "case_id": "set_000087",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 22,
+        "v1_1800_n": 22,
+        "target_n": 23,
+        "seed": 119
+      }
+    },
+    {
+      "batch_id": "c18_set_000087_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000087.json"
+      ],
+      "params": {
+        "case_id": "set_000087",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 22,
+        "v1_1800_n": 22,
+        "target_n": 23,
+        "seed": 220
+      }
+    },
+    {
+      "batch_id": "c18_set_000087_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000087.json"
+      ],
+      "params": {
+        "case_id": "set_000087",
+        "arm": "coarse_absorb",
+        "v1_300_n": 22,
+        "v1_1800_n": 22,
+        "target_n": 23,
+        "seed": 321
+      }
+    },
+    {
+      "batch_id": "c18_set_000087_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000087.json"
+      ],
+      "params": {
+        "case_id": "set_000087",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 22,
+        "v1_1800_n": 22,
+        "target_n": 23,
+        "seed": 422
+      }
+    },
+    {
+      "batch_id": "c19_set_000134_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000134.json"
+      ],
+      "params": {
+        "case_id": "set_000134",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 27,
+        "v1_1800_n": 28,
+        "target_n": 29,
+        "seed": 120
+      }
+    },
+    {
+      "batch_id": "c19_set_000134_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000134.json"
+      ],
+      "params": {
+        "case_id": "set_000134",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 27,
+        "v1_1800_n": 28,
+        "target_n": 29,
+        "seed": 221
+      }
+    },
+    {
+      "batch_id": "c19_set_000134_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000134.json"
+      ],
+      "params": {
+        "case_id": "set_000134",
+        "arm": "coarse_absorb",
+        "v1_300_n": 27,
+        "v1_1800_n": 28,
+        "target_n": 29,
+        "seed": 322
+      }
+    },
+    {
+      "batch_id": "c19_set_000134_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000134.json"
+      ],
+      "params": {
+        "case_id": "set_000134",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 27,
+        "v1_1800_n": 28,
+        "target_n": 29,
+        "seed": 423
+      }
+    },
+    {
+      "batch_id": "c20_set_000240_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000240.json"
+      ],
+      "params": {
+        "case_id": "set_000240",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 37,
+        "v1_1800_n": 37,
+        "target_n": 38,
+        "seed": 121
+      }
+    },
+    {
+      "batch_id": "c20_set_000240_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000240.json"
+      ],
+      "params": {
+        "case_id": "set_000240",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 37,
+        "v1_1800_n": 37,
+        "target_n": 38,
+        "seed": 222
+      }
+    },
+    {
+      "batch_id": "c20_set_000240_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000240.json"
+      ],
+      "params": {
+        "case_id": "set_000240",
+        "arm": "coarse_absorb",
+        "v1_300_n": 37,
+        "v1_1800_n": 37,
+        "target_n": 38,
+        "seed": 323
+      }
+    },
+    {
+      "batch_id": "c20_set_000240_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000240.json"
+      ],
+      "params": {
+        "case_id": "set_000240",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 37,
+        "v1_1800_n": 37,
+        "target_n": 38,
+        "seed": 424
+      }
+    },
+    {
+      "batch_id": "c21_set_000352_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000352.json"
+      ],
+      "params": {
+        "case_id": "set_000352",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 38,
+        "v1_1800_n": 38,
+        "target_n": 39,
+        "seed": 122
+      }
+    },
+    {
+      "batch_id": "c21_set_000352_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000352.json"
+      ],
+      "params": {
+        "case_id": "set_000352",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 38,
+        "v1_1800_n": 38,
+        "target_n": 39,
+        "seed": 223
+      }
+    },
+    {
+      "batch_id": "c21_set_000352_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000352.json"
+      ],
+      "params": {
+        "case_id": "set_000352",
+        "arm": "coarse_absorb",
+        "v1_300_n": 38,
+        "v1_1800_n": 38,
+        "target_n": 39,
+        "seed": 324
+      }
+    },
+    {
+      "batch_id": "c21_set_000352_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000352.json"
+      ],
+      "params": {
+        "case_id": "set_000352",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 38,
+        "v1_1800_n": 38,
+        "target_n": 39,
+        "seed": 425
+      }
+    },
+    {
+      "batch_id": "c22_set_000632_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000632.json"
+      ],
+      "params": {
+        "case_id": "set_000632",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 37,
+        "v1_1800_n": 37,
+        "target_n": 38,
+        "seed": 123
+      }
+    },
+    {
+      "batch_id": "c22_set_000632_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000632.json"
+      ],
+      "params": {
+        "case_id": "set_000632",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 37,
+        "v1_1800_n": 37,
+        "target_n": 38,
+        "seed": 224
+      }
+    },
+    {
+      "batch_id": "c22_set_000632_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000632.json"
+      ],
+      "params": {
+        "case_id": "set_000632",
+        "arm": "coarse_absorb",
+        "v1_300_n": 37,
+        "v1_1800_n": 37,
+        "target_n": 38,
+        "seed": 325
+      }
+    },
+    {
+      "batch_id": "c22_set_000632_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000632.json"
+      ],
+      "params": {
+        "case_id": "set_000632",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 37,
+        "v1_1800_n": 37,
+        "target_n": 38,
+        "seed": 426
+      }
+    },
+    {
+      "batch_id": "c23_set_000382_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000382.json"
+      ],
+      "params": {
+        "case_id": "set_000382",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 37,
+        "v1_1800_n": 38,
+        "target_n": 39,
+        "seed": 124
+      }
+    },
+    {
+      "batch_id": "c23_set_000382_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000382.json"
+      ],
+      "params": {
+        "case_id": "set_000382",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 37,
+        "v1_1800_n": 38,
+        "target_n": 39,
+        "seed": 225
+      }
+    },
+    {
+      "batch_id": "c23_set_000382_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000382.json"
+      ],
+      "params": {
+        "case_id": "set_000382",
+        "arm": "coarse_absorb",
+        "v1_300_n": 37,
+        "v1_1800_n": 38,
+        "target_n": 39,
+        "seed": 326
+      }
+    },
+    {
+      "batch_id": "c23_set_000382_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000382.json"
+      ],
+      "params": {
+        "case_id": "set_000382",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 37,
+        "v1_1800_n": 38,
+        "target_n": 39,
+        "seed": 427
+      }
+    },
+    {
+      "batch_id": "c24_set_000510_direct_aligned_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000510.json"
+      ],
+      "params": {
+        "case_id": "set_000510",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 34,
+        "v1_1800_n": 34,
+        "target_n": 35,
+        "seed": 125
+      }
+    },
+    {
+      "batch_id": "c24_set_000510_direct_prog_cont",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000510.json"
+      ],
+      "params": {
+        "case_id": "set_000510",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 34,
+        "v1_1800_n": 34,
+        "target_n": 35,
+        "seed": 226
+      }
+    },
+    {
+      "batch_id": "c24_set_000510_coarse_absorb",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000510.json"
+      ],
+      "params": {
+        "case_id": "set_000510",
+        "arm": "coarse_absorb",
+        "v1_300_n": 34,
+        "v1_1800_n": 34,
+        "target_n": 35,
+        "seed": 327
+      }
+    },
+    {
+      "batch_id": "c24_set_000510_comp_block_squeeze",
+      "estimated_s": 600,
+      "runs_per_job": 1,
+      "solver_budget_s": 600,
+      "inputs": [
+        "set_000510.json"
+      ],
+      "params": {
+        "case_id": "set_000510",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 34,
+        "v1_1800_n": 34,
+        "target_n": 35,
+        "seed": 428
+      }
+    }
+  ]
+}

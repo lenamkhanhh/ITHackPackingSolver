@@ -1,0 +1,131 @@
+{
+  "run_tag": "oracle88-smoke-v2",
+  "branch_prefix": "codex/",
+  "state_dir": "../../bench/work/oracle88_state",
+  "artifact_prefix": "multi-",
+  "artifact_retention_days": 7,
+  "command": "python -u oracle_worker.py ${{ matrix.batch }}",
+  "compute": {
+    "cpus": 4,
+    "solver_budget_s": 90,
+    "runs_per_job": 1,
+    "overhead_minutes": 10,
+    "workflow_timeout_minutes": 15,
+    "runs_on": "ubuntu-24.04",
+    "python_version": "3.12",
+    "pip_packages": [
+      "numpy==2.3.5",
+      "shapely==2.1.2"
+    ]
+  },
+  "encryption": {
+    "secret_name": "MVP_ARTIFACT_KEY",
+    "key_env": "MVP_ARTIFACT_KEY",
+    "key_file_env": "MVP_ARTIFACT_KEY_FILE",
+    "auto_discover_git_key": true,
+    "cipher": "aes-256-cbc",
+    "pbkdf2_iter": 200000
+  },
+  "repos": [
+    {
+      "owner": "lenamkhanhh",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    }
+  ],
+  "input_dir": "../../bench/data/btc",
+  "input_target_prefix": "in",
+  "payload_files": [
+    {
+      "source": "oracle_worker.py",
+      "target": "oracle_worker.py"
+    },
+    {
+      "source": "../../experiments/hybrid_v1/frozen/checker/checker.py",
+      "target": "checker/checker.py"
+    },
+    {
+      "source": "../../experiments/hybrid_v1/frozen/solver/safety.py",
+      "target": "solver/safety.py"
+    },
+    {
+      "source": "../../experiments/hybrid_v1/frozen/solver/parity_i1/bin/sparrow_i1",
+      "target": "bin/sparrow_i1",
+      "executable": true
+    }
+  ],
+  "jobs": [
+    {
+      "batch_id": "c08_set_000938_direct_aligned_cont",
+      "estimated_s": 90,
+      "runs_per_job": 1,
+      "solver_budget_s": 90,
+      "inputs": [
+        "set_000938.json"
+      ],
+      "params": {
+        "case_id": "set_000938",
+        "arm": "direct_aligned_cont",
+        "v1_300_n": 12,
+        "v1_1800_n": 12,
+        "target_n": 13,
+        "seed": 109
+      }
+    },
+    {
+      "batch_id": "c08_set_000938_direct_prog_cont",
+      "estimated_s": 90,
+      "runs_per_job": 1,
+      "solver_budget_s": 90,
+      "inputs": [
+        "set_000938.json"
+      ],
+      "params": {
+        "case_id": "set_000938",
+        "arm": "direct_prog_cont",
+        "v1_300_n": 12,
+        "v1_1800_n": 12,
+        "target_n": 13,
+        "seed": 210
+      }
+    },
+    {
+      "batch_id": "c08_set_000938_coarse_absorb",
+      "estimated_s": 90,
+      "runs_per_job": 1,
+      "solver_budget_s": 90,
+      "inputs": [
+        "set_000938.json"
+      ],
+      "params": {
+        "case_id": "set_000938",
+        "arm": "coarse_absorb",
+        "v1_300_n": 12,
+        "v1_1800_n": 12,
+        "target_n": 13,
+        "seed": 311
+      }
+    },
+    {
+      "batch_id": "c08_set_000938_comp_block_squeeze",
+      "estimated_s": 90,
+      "runs_per_job": 1,
+      "solver_budget_s": 90,
+      "inputs": [
+        "set_000938.json"
+      ],
+      "params": {
+        "case_id": "set_000938",
+        "arm": "comp_block_squeeze",
+        "v1_300_n": 12,
+        "v1_1800_n": 12,
+        "target_n": 13,
+        "seed": 412
+      }
+    }
+  ]
+}
