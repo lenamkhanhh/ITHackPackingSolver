@@ -35,6 +35,7 @@ WARM_SEAM_MAX_EXCESS = 0.08
 LBFGS_MAX_EXCESS = 0.035
 LNS_MAX_EXCESS = 0.045
 GAP_ANNEAL_SCHEDULE = (1.012, 1.006, 1.002)
+GAP_ANNEAL_SCHEDULE_BS = (1.012, 1.006, 1.004)
 BASIN_MAX_HOPS = 6
 
 
@@ -515,7 +516,8 @@ def run_phase2(
 
         # --- Stage 2.1 (Mũi 2): Whole-Sheet Warm Seam-Release + 3-step Gap Annealing ---
         if plan["run_warm_seam_release"] and warm_items is not None:
-            for pass_idx, sep in enumerate(GAP_ANNEAL_SCHEDULE):
+            anneal_sched = GAP_ANNEAL_SCHEDULE if mode == "Z" else GAP_ANNEAL_SCHEDULE_BS
+            for pass_idx, sep in enumerate(anneal_sched):
                 rem_now = deadline - time.perf_counter()
                 if rem_now < 12.0:
                     break

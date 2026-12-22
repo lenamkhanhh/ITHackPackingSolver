@@ -731,3 +731,31 @@ def test_sliding_window_lns_partition_and_window_doc():
     assert angles == [0.0, 180.0]
     assert set(local_to_phys.values()) == {1}
 
+
+def test_audit_fixes_time_guard_adaptive_phase1_and_v1_300s_baseline():
+    # Fix 1 & 4: Strict 12s time-guard reserve on 300s + adaptive Phase 1 (95s small vs 185s large)
+    use_p2_s, p1_s, res_s = run_bsz.choose_phase1_budget(300.0, est_pieces_n1=350, profile="300s", arm="H")
+    assert use_p2_s is True and p1_s == 95.0 and res_s == 12.0
+
+    use_p2_l, p1_l, res_l = run_bsz.choose_phase1_budget(300.0, est_pieces_n1=650, profile="300s", arm="H")
+    assert use_p2_l is True and p1_l == 185.0 and res_l == 12.0
+
+    use_p2_120, p1_120, res_120 = run_bsz.choose_phase1_budget(120.0, est_pieces_n1=350, profile="120s", arm="H")
+    assert use_p2_120 is False and p1_120 == 110.0 and res_120 == 10.0
+
+    # Fix 3: True V1 300s baseline (19,379 kits, 83.6138%) is loaded by default for 300s eval
+    idx300 = eval_btc.load_guard1000_index(baseline_ref="v1_300s")
+    assert sum(m["base_n"] for m in idx300.values()) == 19379
+    assert abs(float(np.mean([m["base_util"] for m in idx300.values()])) - 83.6138) < 0.005
+
+    idx120 = eval_btc.load_guard1000_index(baseline_ref="guard1000")
+    assert sum(m["base_n"] for m in idx120.values()) == 19236
+    assert abs(float(np.mean([m["base_util"] for m in idx120.values()])) - 83.0177) < 0.005
+
+    # Fix 2: Rotational micro_jitter guard present in assembled parity_i1.py
+    with tempfile.TemporaryDirectory(prefix="bsz_jit_") as tmpdir:
+        assembled = bsz_assemble.assemble(Path(tmpdir) / "tree", verify_frozen=False)
+        pi1_txt = (assembled / "solver" / "parity_i1" / "parity_i1.py").read_text(encoding="utf-8")
+        assert '_bsz_parse_spec(data).mode == "Z"' in pi1_txt
+        assert '_bsz_spec.mode == "Z" and src not in' in pi1_txt
+

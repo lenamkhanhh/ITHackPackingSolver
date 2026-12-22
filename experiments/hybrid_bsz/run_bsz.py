@@ -1,33 +1,34 @@
 """Hybrid-BSZ CLI runner: BOLT Hybrid (2A + 2B + 300s Phase 2) with B / S / Z modes.
 
-Usage examples:
-  # Verify frozen hybrid_v1 integrity (81/81 SHA-256) + BSZ/300s assembly & syntax checks
-  python experiments/hybrid_bsz/run_bsz.py --verify-only
-
-  # Prepare patched spyrrow wheel runtime once on Linux (x86-64-v3, Python 3.12)
-  python experiments/hybrid_bsz/run_bsz.py --prepare-runtime
-
-  # Solve an instance in 300s high-density two-phase mode (mode Z, B, or S)
-  python experiments/hybrid_bsz/run_bsz.py --input in.json --output out.json --mode Z --budget 300 --profile 300s
-
-  # Validate an existing output JSON under mode B / S / Z
-  python experiments/hybrid_bsz/run_bsz.py --check-only --input in.json --output out.json --mode S
+Strict BTC time-guard design:
+  - Process clock starts at module import (`_PROCESS_START_MONO`).
+  - Stops all search processes >= 12s before budget on 300s (>= 10s on 120s) so final
+    BSZ checking, margin audit, atomic output write, and temp cleanup NEVER timeout.
+  - Adaptive Phase 1 split: 95s for small-piece high-leverage cases (est_pieces_n1 <= 520)
+    vs 185s for large-kit cases (protecting Branch 2B's late tile improvements!).
+  - Deduplicates Phase 2 grading by SHA-256 when Phase 2 did not modify incumbent bytes.
 """
 from __future__ import annotations
 
-import argparse
-import hashlib
-import json
-import os
-from pathlib import Path
-import py_compile
-import shutil
-import signal
-import subprocess
-import sys
-import tempfile
 import time
-from typing import Any
+
+_PROCESS_START_MONO = time.monotonic()
+
+import argparse  # noqa: E402
+import hashlib  # noqa: E402
+import json  # noqa: E402
+import math  # noqa: E402
+import os  # noqa: E402
+from pathlib import Path  # noqa: E402
+import py_compile  # noqa: E402
+import shutil  # noqa: E402
+import signal  # noqa: E402
+import subprocess  # noqa: E402
+import sys  # noqa: E402
+import tempfile  # noqa: E402
+from typing import Any  # noqa: E402
+
+from shapely.geometry import Polygon  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 SRC_DIR = HERE / "src"
@@ -41,6 +42,8 @@ from assemble import FROZEN_DIR, assemble, verify_frozen_integrity  # noqa: E402
 from bsz_checker import check_bsz_with_margin  # noqa: E402
 from orientation import resolve_cli_and_json_mode  # noqa: E402
 
+ADAPTIVE_SMALL_PIECES_THRESHOLD = 520
+
 
 def resolve_profile(profile: str | None, budget: float) -> str:
     p = (profile or "auto").strip().lower()
@@ -51,6 +54,47 @@ def resolve_profile(profile: str | None, budget: float) -> str:
     if p in ("120s", "120", "v1"):
         return "120s"
     raise ValueError(f"Unsupported profile {profile!r}; expected 'auto', '120s', or '300s'")
+
+
+def estimate_target_pieces(data: dict[str, Any]) -> tuple[int, int]:
+    """Estimate `(est_n, est_pieces_n1)` from input geometry without running a solver."""
+    L, W = float(data["L"]), float(data["W"])
+    npk = sum(int(p["quantity"]) for p in data["pieces"])
+    ka = sum(
+        int(p["quantity"]) * (math.pi * float(p["radius"]) ** 2 if "radius" in p else Polygon(p["vertices"]).area)
+        for p in data["pieces"]
+    )
+    if ka <= 0.0:
+        return 0, npk
+    est_n = max(1, math.floor(0.84 * L * W / ka))
+    return est_n, (est_n + 1) * npk
+
+
+def choose_phase1_budget(
+    budget: float,
+    est_pieces_n1: int,
+    profile: str,
+    arm: str = "H",
+) -> tuple[bool, float, float]:
+    """Return `(use_two_phase, phase1_budget_s, final_reserve_s)`.
+
+    Honors BTC strict wall-clock safety (12s reserve on 300s, 10s on 120s) and
+    protects Branch 2B's late tile gains on large-kit cases (`est_pieces_n1 > 520`).
+    """
+    b = float(budget)
+    reserve_s = 12.0 if b >= 180.0 else min(10.0, max(4.0, b * 0.085))
+    usable = max(8.0, b - reserve_s)
+    use_two_phase = bool(profile == "300s" and arm == "H" and b >= 180.0)
+    if not use_two_phase:
+        return False, usable, reserve_s
+
+    if int(est_pieces_n1) <= ADAPTIVE_SMALL_PIECES_THRESHOLD:
+        # High-leverage n <= 15 group: 95s Phase 1, ~193s Phase 2 (Whole-Sheet + Basin Hopping + LNS + Multi-Scale)
+        p1 = min(95.0, usable * 0.34)
+    else:
+        # Large-kit n > 15 group: keep 185s in Phase 1 so Branch 2B never loses its late +199 kits!
+        p1 = min(185.0, usable * 0.65)
+    return True, round(p1, 2), reserve_s
 
 
 def prepare_runtime() -> Path:
@@ -124,6 +168,12 @@ def _join_proc(proc: subprocess.Popen, deadline_mono: float) -> int | str:
                 pass
 
 
+def _file_sha256(path: Path) -> str | None:
+    if not path.is_file():
+        return None
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def _grade_file(data: dict[str, Any], path: Path, mode: str) -> tuple[bool, dict[str, Any], dict[str, Any]]:
     if not path.is_file():
         return False, {"valid": False, "n": 0, "errors": [{"code": "MISSING", "message": "No output file"}]}, {}
@@ -177,8 +227,11 @@ def solve_bsz(
     seed: int = 42,
     cpus: int = 3,
     arm: str = "H",
+    start_mono: float | None = None,
+    verify_frozen: bool = False,
 ) -> dict[str, Any]:
-    """Run Hybrid-BSZ (Phase 1: 2A + 2B; Phase 2 on 300s: 3-CPU Whole-Sheet + Basin Hopping)."""
+    """Run Hybrid-BSZ with strict BTC time-guard and adaptive 300s two-phase schedule."""
+    t0 = time.monotonic() if start_mono is None else float(start_mono)
     data = json.loads(input_path.read_text(encoding="utf-8-sig"))
     mode = resolve_cli_and_json_mode(data, cli_mode)
     prof = resolve_profile(profile, budget)
@@ -186,16 +239,14 @@ def solve_bsz(
     has_disk = any("radius" in p for p in data["pieces"])
     heavy = sum(len(p.get("vertices", [])) * int(p["quantity"]) for p in data["pieces"]) > 1800
     small_kit = sum(int(p["quantity"]) for p in data["pieces"]) <= 8
+    est_n, est_pieces_n1 = estimate_target_pieces(data)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    t0 = time.monotonic()
-    hard_end = t0 + float(budget)
-    use_two_phase = bool(prof == "300s" and arm == "H" and float(budget) >= 180.0)
-    # README Mũi 1 schedule: Phase 1 = 0..90s (30% of 300s), Phase 2 = 90..295s (all 3 CPUs)
-    phase1_budget = min(95.0, float(budget) * 0.30) if use_two_phase else float(budget)
+    use_two_phase, phase1_budget, reserve_s = choose_phase1_budget(budget, est_pieces_n1, prof, arm=arm)
+    search_hard_end = t0 + max(5.0, float(budget) - reserve_s)
 
     with tempfile.TemporaryDirectory(prefix="hybrid_bsz_run_") as tmp:
-        root = assemble(Path(tmp) / "tree", verify_frozen=True)
+        root = assemble(Path(tmp) / "tree", verify_frozen=verify_frozen)
         entry = root / "solver" / "parity_i1" / "parity_i1.py"
         entry_txt = entry.read_text(encoding="utf-8")
         c3_ex = "0.06" if prof == "300s" else "0.04"
@@ -212,7 +263,7 @@ def solve_bsz(
             entry.write_bytes(inject.patch(entry.read_bytes()))
 
         inp_copy = root / "in_case.json"
-        inp_copy.write_text(json.dumps(data), encoding="utf-8")
+        inp_copy.write_text(json.dumps(data, allow_nan=False), encoding="utf-8")
 
         base_env = dict(os.environ)
         for stale in (
@@ -251,9 +302,10 @@ def solve_bsz(
             cores_2b = cores
 
         # ---------------- Phase 1: Parallel 2A + 2B ----------------
+        phase1_end = min(search_hard_end, t0 + phase1_budget)
         tile_proc = None
         if arm in ("H", "V"):
-            tile_limit = t0 + max(5.0, phase1_budget - (3.0 if use_two_phase else 7.0))
+            tile_limit = phase1_end - 2.0
             tile_proc = _launch_proc(
                 [sys.executable, "-B", "hv_tile.py", str(inp_copy), str(out_2b), str(tile_limit), mode, prof],
                 cwd=root,
@@ -264,7 +316,7 @@ def solve_bsz(
 
         rc_2a: int | str | None = None
         if arm in ("H", "U"):
-            solve_budget = max(5.0, phase1_budget - (2.0 if use_two_phase else (4.0 if arm == "H" else 1.0)))
+            solve_budget = max(5.0, (phase1_end - time.monotonic()) - 1.5)
             proc_2a = _launch_proc(
                 [
                     sys.executable, "-B", str(root / "solver" / "solve.py"),
@@ -280,11 +332,11 @@ def solve_bsz(
                 log_path=log_dir / "branch_2a.log",
                 cores=cores_2a,
             )
-            rc_2a = _join_proc(proc_2a, t0 + phase1_budget - (1.5 if use_two_phase else 3.5))
+            rc_2a = _join_proc(proc_2a, phase1_end - 0.5)
 
         rc_2b: int | str | None = None
         if tile_proc is not None:
-            rc_2b = _join_proc(tile_proc, t0 + phase1_budget - (1.0 if use_two_phase else 3.0))
+            rc_2b = _join_proc(tile_proc, phase1_end)
 
         ok_2a, v_2a, aud_2a = _grade_file(data, out_2a, mode) if arm in ("H", "U") else (False, {"n": 0}, {})
         ok_2b, v_2b, aud_2b = _grade_file(data, out_2b, mode) if arm in ("H", "V") else (False, {"n": 0}, {})
@@ -300,20 +352,25 @@ def solve_bsz(
             winner, chosen_path, chosen_v, chosen_aud = "2A_blocks", out_2a, v_2a, aud_2a
 
         phase1_n = int(chosen_v.get("n", 0))
+        p1_hash = _file_sha256(chosen_path) if chosen_path is not None else None
         phase2_info: dict[str, Any] = {"ran": False}
 
         # ---------------- Phase 2 (300s): 3-CPU Consolidation ----------------
-        rem_for_p2 = hard_end - time.monotonic() - 4.0
+        rem_for_p2 = search_hard_end - time.monotonic() - 2.0
         if use_two_phase and rem_for_p2 >= 18.0:
             p2_inc = root / "phase2_incumbent.json"
             if chosen_path is not None and chosen_path.is_file():
                 shutil.copyfile(chosen_path, p2_inc)
             else:
-                p2_inc.write_text(json.dumps({"placements": []}), encoding="utf-8")
+                p2_inc.write_text(json.dumps({"placements": []}, allow_nan=False), encoding="utf-8")
 
             p2_report = root / "phase2_report.json"
-            p2_deadline = hard_end - 4.5
-            cand_args = [str(p) for p in (out_2b.with_suffix(".n1_cand.json"), out_2a.with_suffix(".n1_cand.json")) if p.is_file()]
+            p2_deadline = search_hard_end - 2.5
+            cand_args = [
+                str(p)
+                for p in (out_2b.with_suffix(".n1_cand.json"), out_2a.with_suffix(".n1_cand.json"))
+                if p.is_file()
+            ]
             p2_cmd = [
                 sys.executable, "-B", "phase2_search.py",
                 "--root", str(root),
@@ -330,7 +387,7 @@ def solve_bsz(
                 p2_cmd.extend(["--candidates", *cand_args])
 
             p2_proc = _launch_proc(p2_cmd, cwd=root, env=vinh_env, log_path=log_dir / "phase2.log", cores=cores)
-            p2_rc = _join_proc(p2_proc, hard_end - 2.0)
+            p2_rc = _join_proc(p2_proc, search_hard_end)
             if p2_report.is_file():
                 try:
                     phase2_info = json.loads(p2_report.read_text(encoding="utf-8-sig"))
@@ -338,17 +395,24 @@ def solve_bsz(
                     phase2_info = {"ran": True, "rc": p2_rc}
             phase2_info["rc"] = p2_rc
 
-            ok_p2, v_p2, aud_p2 = _grade_file(data, p2_inc, mode)
-            if ok_p2 and (not chosen_v.get("valid") or int(v_p2.get("n", 0)) > int(chosen_v.get("n", 0))):
-                chosen_path = p2_inc
-                chosen_v = v_p2
-                chosen_aud = aud_p2
-                winner = str(phase2_info.get("winner_stage") or "phase2")
+            # Skip redundant checker call when Phase 2 did not modify incumbent bytes (time-guard!)
+            p2_hash = _file_sha256(p2_inc)
+            if p2_hash is not None and p2_hash != p1_hash:
+                ok_p2, v_p2, aud_p2 = _grade_file(data, p2_inc, mode)
+                if ok_p2 and (not chosen_v.get("valid") or int(v_p2.get("n", 0)) > int(chosen_v.get("n", 0))):
+                    chosen_path = p2_inc
+                    chosen_v = v_p2
+                    chosen_aud = aud_p2
+                    winner = str(phase2_info.get("winner_stage") or "phase2")
+            else:
+                phase2_info["reused_p1_verified"] = True
 
         if chosen_path is not None and chosen_path.is_file():
-            shutil.copyfile(chosen_path, output_path)
+            tmp_out = output_path.with_name(f".{output_path.name}.{os.getpid()}.tmp")
+            shutil.copyfile(chosen_path, tmp_out)
+            os.replace(tmp_out, output_path)
         else:
-            output_path.write_text(json.dumps({"placements": []}), encoding="utf-8")
+            output_path.write_text(json.dumps({"placements": []}, allow_nan=False), encoding="utf-8")
             _, chosen_v, chosen_aud = check_bsz_with_margin(data, {"placements": []}, mode=mode)
 
     elapsed = round(time.monotonic() - t0, 4)
@@ -357,7 +421,11 @@ def solve_bsz(
         "profile": prof,
         "arm": arm,
         "budget_s": budget,
+        "phase1_budget_s": phase1_budget,
+        "reserve_s": reserve_s,
+        "est_pieces_n1": est_pieces_n1,
         "elapsed_s": elapsed,
+        "timeout": elapsed > float(budget),
         "winner": winner,
         "valid": bool(chosen_v.get("valid", False)),
         "n": int(chosen_v.get("n", 0)),
@@ -372,7 +440,7 @@ def solve_bsz(
         "min_gap_lb_mm": chosen_aud.get("minimum_gap_lower_bound_mm"),
     }
     output_path.with_suffix(".bsz_metrics.json").write_text(
-        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+        json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8"
     )
     return summary
 
@@ -391,6 +459,7 @@ def main() -> int:
     parser.add_argument("--prepare-runtime", action="store_true", help="Install frozen patched spyrrow wheel to .runtime")
     parser.add_argument("--verify-only", action="store_true", help="Verify frozen integrity + BSZ/300s assembly/compile")
     parser.add_argument("--check-only", action="store_true", help="Run independent BSZ checker on --input & --output")
+    parser.add_argument("--verify-frozen", action="store_true", help="Re-hash all 81 frozen files before solving")
     args = parser.parse_args()
 
     if args.prepare_runtime:
@@ -431,9 +500,11 @@ def main() -> int:
         seed=args.seed,
         cpus=args.cpus,
         arm=args.arm,
+        start_mono=_PROCESS_START_MONO,
+        verify_frozen=args.verify_frozen,
     )
     print(json.dumps(summary, indent=2, ensure_ascii=False))
-    return 0 if summary["valid"] else 1
+    return 0 if (summary["valid"] and not summary["timeout"]) else 1
 
 
 if __name__ == "__main__":

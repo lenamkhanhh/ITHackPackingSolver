@@ -29,14 +29,14 @@ mode = resolve_cli_and_json_mode(data, cli_mode)
 def keep(pair):
     doc, v = pair
     tmp = dst.with_suffix(".new")
-    tmp.write_text(json.dumps(doc), encoding="utf-8")
+    tmp.write_text(json.dumps(doc, allow_nan=False), encoding="utf-8")
     tmp.replace(dst)
     print(time.monotonic(), v["n"], mode, profile, flush=True)
 
 
 def emit_n1(cand):
     tmp = cand_dst.with_suffix(".tmp")
-    tmp.write_text(json.dumps(cand, default=float), encoding="utf-8")
+    tmp.write_text(json.dumps(cand, default=float, allow_nan=False), encoding="utf-8")
     tmp.replace(cand_dst)
 
 

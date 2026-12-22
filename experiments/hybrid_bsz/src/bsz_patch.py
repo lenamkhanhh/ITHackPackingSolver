@@ -446,10 +446,19 @@ def all_pieces_fit_sheet(data: dict[str, Any]) -> tuple[bool, list[str]]:
     rep_w2 = '                        _w2_cap = 72.0 if os.environ.get("BOLT_PROFILE", "").lower() in ("300s", "300", "finals") else 23.0\n                        world2_end = min(time.perf_counter() + _w2_cap, work_deadline - 24.0)'
     src = _replace_once(src, anchor_w2, rep_w2, "parity_i1:world2_cap")
 
-    # 8. Tighten I1D_SEP under 300s profile + export best (n+1) warm strip for Phase 2 handoff
+    # 8. Tighten I1D_SEP under 300s profile (Z only; keep >= 1.005 under B/S where rotational jitter is disabled)
     anchor_sep = "I1D_SEP = 1.005\n"
-    rep_sep = 'I1D_SEP = 1.003 if os.environ.get("BOLT_PROFILE", "").lower() in ("300s", "300", "finals") else 1.005\n'
+    rep_sep = 'I1D_SEP = 1.003 if (os.environ.get("BOLT_PROFILE", "").lower() in ("300s", "300", "finals") and os.environ.get("BOLT_MODE", "Z").upper() == "Z") else 1.005\n'
     src = _replace_once(src, anchor_sep, rep_sep, "parity_i1:i1d_sep")
+
+    # 8b. Disable rotational safety.micro_jitter under strict orientation modes B and S
+    anchor_jit1 = "    # If checker valid (gap >= 1.0000) but margin < 1.0001, call safety.micro_jitter\n    if v0.get(\"valid\") and int(v0.get(\"n\", 0)) >= target_n:"
+    rep_jit1 = '    # If checker valid (gap >= 1.0000) but margin < 1.0001, call safety.micro_jitter (Z mode only)\n    if v0.get("valid") and int(v0.get("n", 0)) >= target_n and _bsz_parse_spec(data).mode == "Z":'
+    src = _replace_once(src, anchor_jit1, rep_jit1, "parity_i1:jitter_cand_guard")
+
+    anchor_jit2 = '    if src not in ("baseline", "legacy_fallback", "sparrow_check_fallback", "timed_original_default") and best.get("placements") and time.perf_counter() < hard_deadline - 1.5:'
+    rep_jit2 = '    if _bsz_spec.mode == "Z" and src not in ("baseline", "legacy_fallback", "sparrow_check_fallback", "timed_original_default") and best.get("placements") and time.perf_counter() < hard_deadline - 1.5:'
+    src = _replace_once(src, anchor_jit2, rep_jit2, "parity_i1:jitter_final_guard")
 
     anchor_ret = "    return best, meta\n\n\ndef solve("
     rep_ret = """    if out_p is not None and locals().get("n_n1") == best_n + 1 and locals().get("p_n1"):

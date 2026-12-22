@@ -35,6 +35,7 @@ BTC_DIR = REPO_ROOT / "bench" / "data" / "btc"
 DEV_DIR = REPO_ROOT / "bench" / "data" / "dev"
 VAL_DIR = REPO_ROOT / "bench" / "data" / "val"
 GUARD1000_ROWS = REPO_ROOT / "results" / "hybrid" / "guard1000" / "rows.jsonl"
+V1_300S_ROWS = REPO_ROOT / "docs" / "research" / "bolt300" / "data" / "rows.jsonl"
 FULL5100_ROWS = REPO_ROOT / "results" / "hybrid" / "full5100" / "rows.jsonl"
 
 if str(HERE) not in sys.path:
@@ -62,29 +63,50 @@ def _kit_stats(path: Path) -> tuple[float, float, int, float, int]:
     return L, W, npk, ka, ub
 
 
-def load_guard1000_index() -> dict[str, dict[str, Any]]:
-    """Load baseline BTC-1000 metadata (n, util, pieces_n1, ub, dk, path) from guard1000."""
-    rows = [
-        json.loads(line)
-        for line in GUARD1000_ROWS.read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    ]
+def load_guard1000_index(baseline_ref: str = "v1_300s") -> dict[str, dict[str, Any]]:
+    """Load BTC-1000 metadata anchored to true `v1_300s` (83.6138%) or `guard1000` (83.0177%)."""
+    rows_120 = {
+        str(r["case_id"]): r
+        for r in (
+            json.loads(line)
+            for line in GUARD1000_ROWS.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        )
+    }
+    rows_300 = {}
+    if V1_300S_ROWS.is_file():
+        rows_300 = {
+            str(r["case_id"]): r
+            for r in (
+                json.loads(line)
+                for line in V1_300S_ROWS.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            )
+        }
+    use_300 = (baseline_ref == "v1_300s") and (len(rows_300) == len(rows_120))
+    primary_rows = rows_300 if use_300 else rows_120
+
     index: dict[str, dict[str, Any]] = {}
-    for r in rows:
-        cid = str(r["case_id"])
+    for cid, r in primary_rows.items():
         p = BTC_DIR / f"{cid}.json"
         L, W, npk, ka, ub = _kit_stats(p)
         n = int(r["n"])
         util = 100.0 * n * ka / (L * W)
         dk = 100.0 * ka / (L * W)
+        r120 = rows_120[cid]
+        n120 = int(r120["n"])
+        util120 = 100.0 * n120 * ka / (L * W)
         index[cid] = {
             "case_id": cid,
             "path": p,
             "domain": "BTC",
             "group": "BTC_n<=15" if n <= 15 else "BTC_n>15",
             "family": "BTC",
+            "baseline_ref": "v1_300s" if use_300 else "guard1000",
             "base_n": n,
             "base_util": util,
+            "base120_n": n120,
+            "base120_util": util120,
             "dk": dk,
             "ub": ub,
             "npk": npk,
@@ -141,8 +163,8 @@ def load_nestbench_control_index() -> dict[str, dict[str, Any]]:
     return index
 
 
-def load_full_index() -> dict[str, dict[str, Any]]:
-    idx = load_guard1000_index()
+def load_full_index(baseline_ref: str = "v1_300s") -> dict[str, dict[str, Any]]:
+    idx = load_guard1000_index(baseline_ref=baseline_ref)
     idx.update(load_nestbench_control_index())
     return idx
 
@@ -471,8 +493,8 @@ def generate_report(
 
 
 def cmd_splits(args: argparse.Namespace) -> int:
-    index = load_full_index()
-    out = {}
+    index = load_full_index(baseline_ref=args.baseline_ref)
+    out: dict[str, Any] = {"baseline_ref": args.baseline_ref}
     splits_map: dict[str, list[str]] = {}
     for suite in ("dev130", "holdout100", "dev50", "dev100", "btc1000"):
         cids = build_stratified_split(index, suite)
@@ -497,7 +519,8 @@ def cmd_splits(args: argparse.Namespace) -> int:
 def cmd_run(args: argparse.Namespace) -> int:
     import run_bsz  # noqa: E402
 
-    index = load_full_index()
+    ref = ("v1_300s" if args.budget >= 180.0 else "guard1000") if args.baseline_ref == "auto" else args.baseline_ref
+    index = load_full_index(baseline_ref=ref)
     cids = slice_shard(build_stratified_split(index, args.suite), args.shard)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     rows_path = args.out_dir / "rows.jsonl"
@@ -590,8 +613,10 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 
 def cmd_report(args: argparse.Namespace) -> int:
-    index = load_full_index()
+    ref = ("v1_300s" if args.budget >= 180.0 else "guard1000") if args.baseline_ref == "auto" else args.baseline_ref
+    index = load_full_index(baseline_ref=ref)
     summary, md = generate_report(args.rows, index, compare_files=args.compare_to, budget_s=args.budget)
+    summary["baseline_ref"] = ref
     if args.out_md is not None:
         args.out_md.parent.mkdir(parents=True, exist_ok=True)
         args.out_md.write_text(md, encoding="utf-8")
@@ -608,6 +633,7 @@ def main() -> int:
 
     p_sp = sub.add_parser("splits", help="Show/export stratified suites (dev130, holdout100, dev50, dev100, btc1000)")
     p_sp.add_argument("--export-dir", type=Path, default=None)
+    p_sp.add_argument("--baseline-ref", choices=["v1_300s", "guard1000"], default="v1_300s")
 
     p_run = sub.add_parser("run", help="Run Hybrid-BSZ benchmark shard")
     p_run.add_argument("--suite", choices=["dev130", "holdout100", "dev50", "dev100", "btc1000"], default="dev130")
@@ -615,6 +641,7 @@ def main() -> int:
     p_run.add_argument("--mode", choices=["B", "S", "Z"], default="Z")
     p_run.add_argument("--budget", type=float, default=300.0)
     p_run.add_argument("--profile", choices=["auto", "120s", "300s"], default="300s")
+    p_run.add_argument("--baseline-ref", choices=["auto", "v1_300s", "guard1000"], default="auto")
     p_run.add_argument("--seed", type=int, default=42)
     p_run.add_argument("--cpus", type=int, default=3)
     p_run.add_argument("--arm", choices=["H", "U", "V"], default="H")
@@ -626,6 +653,7 @@ def main() -> int:
     p_rep.add_argument("rows", type=Path, nargs="+")
     p_rep.add_argument("--compare-to", type=Path, nargs="*", default=None)
     p_rep.add_argument("--budget", type=float, default=300.0)
+    p_rep.add_argument("--baseline-ref", choices=["auto", "v1_300s", "guard1000"], default="auto")
     p_rep.add_argument("--out-md", type=Path, default=None)
     p_rep.add_argument("--out-json", type=Path, default=None)
     p_rep.add_argument("--enforce-gate", action="store_true", help="Exit non-zero if Section 6 Acceptance Gate fails")
