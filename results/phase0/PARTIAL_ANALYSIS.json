@@ -1,0 +1,89 @@
+{
+  "collected": 120,
+  "complete_cases": 24,
+  "population_weight": 0.976,
+  "stats": {
+    "hybrid": {
+      "cases": 24,
+      "kits": 480,
+      "coverage": 83.5411288371199,
+      "weighted_matched": 83.51042070686884,
+      "delta": 0,
+      "wins": 0,
+      "ties": 24,
+      "losses": 0
+    },
+    "continuous_tile": {
+      "cases": 24,
+      "kits": 476,
+      "coverage": 82.72360821666851,
+      "weighted_matched": 82.69308745966893,
+      "delta": -4,
+      "wins": 0,
+      "ties": 20,
+      "losses": 4
+    },
+    "coarse_to_fine": {
+      "cases": 24,
+      "kits": 411,
+      "coverage": 74.26946513017755,
+      "weighted_matched": 75.24564715095488,
+      "delta": -69,
+      "wins": 0,
+      "ties": 4,
+      "losses": 20
+    },
+    "columns": {
+      "cases": 24,
+      "kits": 361,
+      "coverage": 65.28530872261481,
+      "weighted_matched": 65.41478472585739,
+      "delta": -119,
+      "wins": 0,
+      "ties": 0,
+      "losses": 24
+    },
+    "periodic": {
+      "cases": 24,
+      "kits": 450,
+      "coverage": 78.92644472575,
+      "weighted_matched": 78.86772789103303,
+      "delta": -30,
+      "wins": 0,
+      "ties": 7,
+      "losses": 17
+    }
+  },
+  "details": {
+    "continuous_tile": {
+      "incumbents": {
+        "shelf": 165,
+        "tile": 36
+      },
+      "blocked": 0
+    },
+    "coarse_to_fine": {
+      "incumbents": {
+        "shelf": 165,
+        "coarse": 246
+      },
+      "blocked": 99
+    },
+    "columns": {
+      "incumbents": {
+        "shelf": 165,
+        "columns": 196
+      },
+      "blocked": 0
+    },
+    "periodic": {
+      "incumbents": {
+        "shelf": 165,
+        "periodic_seed": 285
+      },
+      "blocked": 0
+    }
+  },
+  "maxwall": 1786.853873381,
+  "min_gap": 1.0135642917683607
+}
