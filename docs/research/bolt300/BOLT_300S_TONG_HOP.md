@@ -335,9 +335,7 @@ Giữ 2–3 dải có cách xếp khác nhau. Khi tốc độ rút ngắn giảm
 
 Để hình dung cả quá trình, giả sử đã xếp được 20 bộ. Bộ thứ 21 vừa đủ diện tích nhưng khi ghép vào lại thò ra ngoài 120 mm trên tấm dài 6.000 mm. Nhóm đã lần lượt thử bốn cách. Ban đầu, nhóm cho máy xếp lại toàn bộ 21 bộ. Sau đó, nhóm giữ những cụm mảnh đã xếp tốt để khỏi làm lại từ đầu. Khi đường nối giữa các cụm trở thành vật cản, nhóm cho phép mảnh đi qua đường nối. Cuối cùng, nhóm tìm thêm một mẫu có thể lặp sát nhau ngay từ đầu. Con số 20 và 21 ở đây chỉ để minh họa. Các bảng bên dưới dùng kết quả thực.
 
-#<a id="history"></a>
-
-## 13.1. Vì sao cần checker độc lập và nhiều bộ dữ liệu?
+### 13.1. Vì sao cần checker độc lập và nhiều bộ dữ liệu?
 
 Một tệp có thể đọc được nhưng thiếu mảnh, một bố cục có thể đúng hình mà quá giờ, hoặc một chương trình có thể thoát bình thường dù chỉ chạy được cách xếp đơn giản nhất. Vì thế cần lưu riêng trạng thái tiến trình, số bộ trước chấm, số bộ được tính và lý do loại.
 
@@ -346,9 +344,7 @@ Một tệp có thể đọc được nhưng thiếu mảnh, một bố cục c�
 - **Chất lượng và độ bền.** BTC dùng để theo dõi mục tiêu chính. MULTI17 có thêm 400 ca FittedGenes, 200 ca chuyển từ GarmentCodeData và 100 ca ESICUP cùng các nguồn khác. Tập 880 ca phát triển chỉ là một phần kho. Phải giữ các biến thể cùng họ trong cùng nhóm khi chia dữ liệu và tính độ bất định. [Nguồn, phép chuyển đổi và cách kiểm](evidence/multi17/PROVENANCE.md).
 - **Mẫu khó.** LOSS260 lấy từ những ca từng thua, nên dễ thấy cải thiện khi đo lại. Trong đó 219 ca đối chiếu được hash, 41 ca chỉ đối chiếu được mã và diện tích. GUARD64 kiểm xem cách sửa có gây hại ở nơi khác. [Danh sách và cách chọn](evidence/nest4100/stability/REPORT.md).
 
-#<a id="history"></a>
-
-## 13.2. Từ xếp từng mảnh đến xếp theo khối
+### 13.2. Từ xếp từng mảnh đến xếp theo khối
 
 #### Những lần thử đầu tiên, trước khi dọn repo
 
@@ -375,9 +371,7 @@ Trên mẫu DEV40 ban đầu, xếp từng mảnh đạt 782 bộ, phủ 80,57%.
 
 **Ví dụ về việc chọn sai số bộ cần thử.** Ở ca `serialization_precision`, bản cũ xếp 71 × 33 = 2.343 bộ theo hàng. Máy thử thẳng 3.371 bộ rồi hạ từng bộ. Sau 120 giây mới thử tới 3.368, không tìm được bố cục thay thế. Khoảng 2.344–3.367 chưa được tìm tới. Khi mục tiêu cách xa nghiệm đã có, nên thu hẹp khoảng tìm kiếm trước khi lần lượt thử từng số. [Chẩn đoán](../../../docs/reports/MANY_KITS_DIAG.md) · [11 ca biên ở 20 và 120 giây](../../../docs/reports/EDGE_VS_MINH.md).
 
-#<a id="history"></a>
-
-## 13.3. Năm vòng kiểm tra toàn quy trình
+### 13.3. Năm vòng kiểm tra toàn quy trình
 
 Các vòng dưới đây chủ yếu dùng seed 42, 3 CPU và hạn 120 giây. Mốc 110 giây là điều kiện nội bộ ở những vòng có ghi rõ. “Thua nhiều nhất” đo mức giảm trên một ca, không phải tổng các ca giảm.
 
@@ -393,9 +387,7 @@ Các vòng dưới đây chủ yếu dùng seed 42, 3 CPU và hạn 120 giây. M
 
 Khi gọi đúng control90, một ca 2.952 mảnh cần 108,86 giây nhưng tiến trình bao ngoài cắt ở giây 107. Chưa kịp ghi bố cục 82 bộ, máy trả về một bộ. Sau khi chuyển thời điểm ghi lên sớm, ca kiểm tra lấy lại đủ 82. Trên VAL49, 49/49 tệp đối chứng nội bộ đều được bảo toàn, nhưng 5C thêm **0** bộ so với chính các tệp ấy. So với đối chứng chạy độc lập, tổng giảm 6. Sửa lỗi lưu kết quả là cần thiết, còn lợi ích của 5C chưa được chứng minh.
 
-#<a id="history"></a>
-
-## 13.4. Kiểm tra bản chạy trên máy chấm và so với Minh
+### 13.4. Kiểm tra bản chạy trên máy chấm và so với Minh
 
 - [parity_i1](../../../results/i1_btc/BTC_FIX_SUMMARY.md) chốt hạn nén ở giây 103 và hoàn tất ở giây 107. Trên 790 ca đầu tăng 157 bộ, 210 ca còn lại tăng 40. Tổng cùng lượt 18.615 → 18.812, đủ 1.000 ca hợp lệ.
 - [Minh v16 và bản fd8f502](evidence/REF/SUMMARY.md) chạy 33 ca × 3 lần, 120 giây, 3 CPU. Đội đạt 688/690/693, Minh đạt 699/698/699. Trong 72 cặp hòa số bộ, đội nhanh hơn 21, Minh nhanh hơn 51. Mỗi bên đều hợp lệ 99/99. Đây là đối chứng trước HYBRID. Không dùng để xếp hạng V1 300 giây.
@@ -403,9 +395,7 @@ Khi gọi đúng control90, một ca 2.952 mảnh cần 108,86 giây nhưng ti�
 - [Tương thích Linux](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/7020863dad4151a575fef3ae229bd77bc3ffdb5b/results/portable_bin/SUMMARY.md) cho thấy trên Ubuntu 20.04, bản cũ trả mã thành công nhưng chỉ chạy xếp hàng trong 0,33–0,38 giây. Bộ thực thi tương thích khôi phục C2, thêm 6 và 3 bộ ở hai ca kiểm tra. Khi thử máy mới, cần kiểm cả nhánh nào đã chạy.
 - [Bốn bản biên dịch Sparrow](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/fd5f1e3ccbeb54722f1991c472a76b3edb390dd3/results/sparrow_build_ab/SUMMARY.md) chỉ thay binary trên 200 BTC, seed 42. G dùng glibc cũ, M dùng musl, P nhắm glibc 2.17, MM dùng musl và mimalloc. Số bộ lần lượt 3.642 / 3.641 / 3.642 / 3.643. M chậm hơn G khoảng 4,8% theo trung vị tỷ số tốc độ, nhưng chênh lệch số bộ chưa rõ. [Thanh100 chạy hai lần](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/8c7ce0cd9d7f39a0b90ada63ceeb9e742605020a/results/sparrow_p/SUMMARY.md) có trung bình G 1.670,5, M 1.666,5 và P 1.669,5 bộ. Không quy mọi dao động điểm cho thư viện hệ thống.
 
-#<a id="history"></a>
-
-## 13.5. Từ C đến W rồi M1 — khi nào nên giữ nguyên đầu vào để so?
+### 13.5. Từ C đến W rồi M1 — khi nào nên giữ nguyên đầu vào để so?
 
 Nếu hai bộ nén nhận hai bố cục khác nhau, rất khó biết bản thắng nhờ nén tốt hay được giao dải dễ hơn. Nhóm vì thế dùng hai phép đo. Đầu tiên, ghi lại trạng thái sau C2 và cho mọi bộ nén cùng một dải, seed và thời gian còn lại. Sau đó, chạy riêng toàn bộ chương trình từ đầu để tính cả chi phí tạo dải. Khi sửa chính C1, phải dùng phép đo thứ hai.
 
@@ -422,9 +412,7 @@ Nếu hai bộ nén nhận hai bố cục khác nhau, rất khó biết bản th
 | [Nén với nhiều điểm xuất phát](evidence/bfast/SUMMARY.md), 156 × 3 | Tính trực tiếp hướng dịch và xoay để giảm phần chồng lấn, tăng 57 bộ từ cùng C2. Thử nhiều điểm bắt đầu tăng thêm 6, tổng +63 với khoảng 95% từ +47 đến +81. | Đủ lý do để chạy từ đầu trên mẫu lớn hơn. |
 | [W, M1, M2](evidence/m790/SUMMARY.md), 790 × 3 | W lần này đạt 44.488, M1 đạt 44.710, M2 đạt 44.727. Mở từ 1% lên 2% tốn thêm 6,16 giây mỗi lượt, chỉ tăng 17 bộ với khoảng từ −7 đến +41. | Giữ mốc 1%. [Sửa C1 và C2 trên M1](evidence/m12/SUMMARY.md) tăng 22 bộ, khoảng từ −3 đến +48. |
 
-#<a id="history"></a>
-
-## 13.6. Khi thay thẳng mã Rust mà điểm vẫn đứng yên
+### 13.6. Khi thay thẳng mã Rust mà điểm vẫn đứng yên
 
 Các đợt sau dùng lại 160 ca × 3 seed 42/43/44, 3 CPU, hạn 120 giây. Mỗi dòng có một lượt M1 riêng. Mức tăng tính trên 480 cặp trong dòng đó.
 
@@ -438,9 +426,7 @@ Các đợt sau dùng lại 160 ca × 3 seed 42/43/44, 3 CPU, hạn 120 giây. M
 
 Vấn đề quan trọng nằm ở chỗ phương án mới có thay đổi được thứ tự các mảnh hay không. Khi hai mảnh đang chắn nhau, dịch vài phần milimét có thể giảm va chạm mà vẫn giữ nguyên cách xếp. Đây là một giả thuyết để kiểm tra bằng log tiếp xúc. Các kết quả trên chỉ cho thấy lợi ích cuối còn nhỏ. Chẳng hạn lượt T không ghi số lần thực sự chuyển sớm, nên chưa thể kết luận điều kiện chuyển pha đã được dùng đủ thường xuyên.
 
-#<a id="history"></a>
-
-## 13.7. Đổi tập thử đã làm thay đổi hướng nghiên cứu thế nào?
+### 13.7. Đổi tập thử đã làm thay đổi hướng nghiên cứu thế nào?
 
 Trên BTC, nhóm tập trung vào trường hợp sắp thêm được một bộ. Khi thử thêm hình tròn, mảnh lõm và những ca có rất nhiều bản sao, cùng một cách xếp tốt hơn có thể thêm nhiều bộ một lúc. Vì thế nhóm bắt đầu đo riêng theo họ hình.
 
@@ -454,9 +440,7 @@ Trên BTC, nhóm tập trung vào trường hợp sắp thêm được một b�
 8. **Từ ULTIMATE sang hai nhánh.** [Mini310](evidence/nest4100/ULTIMATE_PILOT.md) cho 7.243 ở G2 lịch sử và 7.540 ở ULTIMATE. [Lần sửa cuối](evidence/nest4100/LAST_U.md) tăng 613 → 617 trên MIN31 và 658 → 673 trên 17 ca từng thua G2. Nhưng ở 12 ca BTC chọn vì VinhTg từng vượt cả ba seed, Final chỉ đạt 304 so với 317 của VinhTg. Đây là lý do thử kết hợp. Mẫu chọn theo thất bại không thể dùng xếp hạng tổng thể.
 9. **Kiểm tra V1.** [72 ca khó](../../../results/hybrid/hard72/REPORT.md) có 72/72 kết quả Final và V1 đạt ngưỡng khe nội bộ, còn bộ giải độc lập VinhTg đạt 66/72. Phải phân biệt bảng trước và sau kiểm khe. Trên 310 ca, Final đạt 7.553 và HYBRID đạt 7.637. 36 ca trùng mẫu khó. Bỏ 36 ca ấy còn +54 bộ trên 274 ca. Các thử nghiệm V2, Contact36, R1 và bộ chọn sau đó được đối chiếu ở mục 7.
 
-#<a id="history"></a>
-
-## 13.8. Trước khi giao người khác thử tiếp
+### 13.8. Trước khi giao người khác thử tiếp
 
 | Ý định | Điều đã biết | Bằng chứng mới cần có |
 |---|---|---|
