@@ -1,0 +1,84 @@
+{
+  "run_tag": "infra-smoke-v1",
+  "branch_prefix": "codex/",
+  "state_dir": "../../../bench/work/gha_orchestrator",
+  "artifact_prefix": "multi-",
+  "artifact_retention_days": 7,
+  "command": "python -u smoke_worker.py ${{ matrix.batch }}",
+  "compute": {
+    "cpus": 2,
+    "solver_budget_s": 0,
+    "runs_per_job": 1,
+    "overhead_minutes": 10,
+    "workflow_timeout_minutes": 10,
+    "runs_on": "ubuntu-24.04",
+    "python_version": "3.12",
+    "pip_packages": []
+  },
+  "encryption": {
+    "secret_name": "MVP_ARTIFACT_KEY",
+    "key_env": "MVP_ARTIFACT_KEY",
+    "key_file_env": "MVP_ARTIFACT_KEY_FILE",
+    "auto_discover_git_key": true,
+    "cipher": "aes-256-cbc",
+    "pbkdf2_iter": 200000
+  },
+  "repos": [
+    {
+      "owner": "lenamkhanhh",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": { "mode": "gh_default" }
+    },
+    {
+      "owner": "KenGieth",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": { "mode": "gh_default" }
+    },
+    {
+      "owner": "lenamkhanh070820072-cloud",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": { "mode": "gh_default" }
+    },
+    {
+      "owner": "thegayaic-cpu",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": { "mode": "gh_default" }
+    },
+    {
+      "owner": "user07080403-lab",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": { "mode": "gh_default" }
+    },
+    {
+      "owner": "wibulord2k7",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": { "mode": "gh_default" }
+    }
+  ],
+  "payload_files": [
+    {
+      "source": "../smoke_worker.py",
+      "target": "smoke_worker.py"
+    }
+  ],
+  "jobs": [
+    { "batch_id": "smoke_00", "estimated_s": 15, "params": { "slot": 0 } },
+    { "batch_id": "smoke_01", "estimated_s": 15, "params": { "slot": 1 } },
+    { "batch_id": "smoke_02", "estimated_s": 15, "params": { "slot": 2 } },
+    { "batch_id": "smoke_03", "estimated_s": 15, "params": { "slot": 3 } },
+    { "batch_id": "smoke_04", "estimated_s": 15, "params": { "slot": 4 } },
+    { "batch_id": "smoke_05", "estimated_s": 15, "params": { "slot": 5 } }
+  ]
+}

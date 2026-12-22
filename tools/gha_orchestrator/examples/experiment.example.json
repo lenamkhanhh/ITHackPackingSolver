@@ -1,0 +1,91 @@
+{
+  "run_tag": "example-experiment-v1",
+  "branch_prefix": "codex/",
+  "state_dir": "../../../bench/work/gha_orchestrator",
+  "artifact_prefix": "multi-",
+  "artifact_retention_days": 7,
+  "command": "python -u worker.py ${{ matrix.batch }}",
+  "compute": {
+    "cpus": 3,
+    "solver_budget_s": 300,
+    "runs_per_job": 3,
+    "overhead_minutes": 15,
+    "workflow_timeout_minutes": 35,
+    "runs_on": "ubuntu-24.04",
+    "python_version": "3.12",
+    "pip_packages": [
+      "numpy==2.3.5",
+      "shapely==2.1.2",
+      "psutil==7.2.2",
+      "scipy==1.16.3",
+      "threadpoolctl==3.6.0"
+    ]
+  },
+  "encryption": {
+    "secret_name": "MVP_ARTIFACT_KEY",
+    "key_env": "MVP_ARTIFACT_KEY",
+    "key_file_env": "MVP_ARTIFACT_KEY_FILE",
+    "auto_discover_git_key": true,
+    "cipher": "aes-256-cbc",
+    "pbkdf2_iter": 200000
+  },
+  "repos": [
+    {
+      "owner": "lenamkhanhh",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": { "mode": "gh_default" }
+    },
+    {
+      "owner": "KenGieth",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": { "mode": "gh_default" }
+    },
+    {
+      "owner": "lenamkhanh070820072-cloud",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": { "mode": "gh_default" }
+    },
+    {
+      "owner": "thegayaic-cpu",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": { "mode": "gh_default" }
+    },
+    {
+      "owner": "user07080403-lab",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": { "mode": "gh_default" }
+    },
+    {
+      "owner": "wibulord2k7",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": { "mode": "gh_default" }
+    }
+  ],
+  "input_dir": "../../../bench/data/btc",
+  "input_target_prefix": "in",
+  "payload_files": [
+    { "source": "../../../checker", "target": "checker" }
+  ],
+  "jobs": [
+    {
+      "batch_id": "b000",
+      "estimated_s": 900,
+      "runs_per_job": 3,
+      "solver_budget_s": 300,
+      "inputs": ["example_case_a.json", "example_case_b.json", "example_case_c.json"],
+      "params": { "seed": 42, "methods": ["m1", "m2", "m3"] }
+    }
+  ]
+}

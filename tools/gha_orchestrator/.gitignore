@@ -1,0 +1,7 @@
+*.local.json
+*.key
+.state/
+_transport.git/
+__pycache__/
+*.pyc
+*.log
