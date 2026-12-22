@@ -1,0 +1,59 @@
+{"stage": "run", "event": "start", "elapsed_s": 0.0029229990000203543, "pid": 2363, "sequence": 0, "seed": 42, "budget": 1800.0, "cpus": [0, 1, 2]}
+{"stage": "shelf", "event": "incumbent", "elapsed_s": 0.02220331000000897, "pid": 2363, "sequence": 1, "n": 1, "utilization": 0.08287109268733332, "audit": {"checker_valid": true, "margin_ok": true, "minimum_gap_lower_bound_mm": 1.0219999999994798, "nearby_minimum_observed_mm": 1.0219999999994798, "nearby_pairs": 38, "search_radius_mm": 1.05, "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"}}
+{"stage": "shelf", "event": "incumbent", "elapsed_s": 0.059874540999999226, "pid": 2363, "sequence": 2, "n": 2, "utilization": 0.16574218537466665, "audit": {"checker_valid": true, "margin_ok": true, "minimum_gap_lower_bound_mm": 1.021999999999025, "nearby_minimum_observed_mm": 1.021999999999025, "nearby_pairs": 77, "search_radius_mm": 1.05, "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"}}
+{"stage": "shelf", "event": "incumbent", "elapsed_s": 0.11270359600001711, "pid": 2363, "sequence": 3, "n": 3, "utilization": 0.24861327806199998, "audit": {"checker_valid": true, "margin_ok": true, "minimum_gap_lower_bound_mm": 1.021999999999025, "nearby_minimum_observed_mm": 1.021999999999025, "nearby_pairs": 116, "search_radius_mm": 1.05, "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"}}
+{"stage": "split", "event": "inventory", "elapsed_s": 0.12043357900000728, "pid": 2363, "sequence": 4, "large": ["piece9", "piece13", "piece14"], "small": ["piece0", "piece1", "piece2", "piece3", "piece4", "piece5", "piece6", "piece7", "piece8", "piece10", "piece11", "piece12", "piece15"]}
+{"stage": "skeleton", "event": "start", "elapsed_s": 0.12054106900001216, "pid": 2363, "sequence": 5, "pieces": 44, "seed": 43, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 91.55688181299999, "pid": 2363, "sequence": 6, "extent": 1850.838718389, "items": 44}
+{"stage": "coarse", "event": "incumbent", "elapsed_s": 92.76860030999998, "pid": 2363, "sequence": 7, "n": 4, "utilization": 0.3314843707493333, "audit": {"checker_valid": true, "margin_ok": true, "minimum_gap_lower_bound_mm": 1.0219999999999347, "nearby_minimum_observed_mm": 1.0219999999999347, "nearby_pairs": 253, "search_radius_mm": 1.05, "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"}}
+{"stage": "skeleton", "event": "start", "elapsed_s": 92.76872202500002, "pid": 2363, "sequence": 8, "pieces": 55, "seed": 44, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 183.63825059, "pid": 2363, "sequence": 9, "extent": 2339.771082773, "items": 55}
+{"stage": "coarse", "event": "incumbent", "elapsed_s": 185.54754071200003, "pid": 2363, "sequence": 10, "n": 5, "utilization": 0.4143554634366666, "audit": {"checker_valid": true, "margin_ok": true, "minimum_gap_lower_bound_mm": 1.0219999999994798, "nearby_minimum_observed_mm": 1.0219999999994798, "nearby_pairs": 336, "search_radius_mm": 1.05, "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"}}
+{"stage": "skeleton", "event": "start", "elapsed_s": 185.547686584, "pid": 2363, "sequence": 11, "pieces": 66, "seed": 45, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 277.17342834299996, "pid": 2363, "sequence": 12, "extent": 2806.842050786, "items": 66}
+{"stage": "coarse", "event": "incumbent", "elapsed_s": 279.78652080100005, "pid": 2363, "sequence": 13, "n": 6, "utilization": 0.49722655612399996, "audit": {"checker_valid": true, "margin_ok": true, "minimum_gap_lower_bound_mm": 1.0219999999994798, "nearby_minimum_observed_mm": 1.0219999999994798, "nearby_pairs": 397, "search_radius_mm": 1.05, "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"}}
+{"stage": "skeleton", "event": "start", "elapsed_s": 279.786632749, "pid": 2363, "sequence": 14, "pieces": 77, "seed": 46, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 370.262557905, "pid": 2363, "sequence": 15, "extent": 3294.056312798, "items": 77}
+{"stage": "coarse", "event": "incumbent", "elapsed_s": 373.78095661200007, "pid": 2363, "sequence": 16, "n": 7, "utilization": 0.5800976488113333, "audit": {"checker_valid": true, "margin_ok": true, "minimum_gap_lower_bound_mm": 1.0219999999981155, "nearby_minimum_observed_mm": 1.0219999999981155, "nearby_pairs": 452, "search_radius_mm": 1.05, "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"}}
+{"stage": "skeleton", "event": "start", "elapsed_s": 373.78111688700005, "pid": 2363, "sequence": 17, "pieces": 88, "seed": 47, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 466.4724525920001, "pid": 2363, "sequence": 18, "extent": 3767.703541102, "items": 88}
+{"stage": "coarse", "event": "incumbent", "elapsed_s": 471.00859934900006, "pid": 2363, "sequence": 19, "n": 8, "utilization": 0.6629687414986666, "audit": {"checker_valid": true, "margin_ok": true, "minimum_gap_lower_bound_mm": 1.0219999999981155, "nearby_minimum_observed_mm": 1.0219999999981155, "nearby_pairs": 557, "search_radius_mm": 1.05, "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"}}
+{"stage": "skeleton", "event": "start", "elapsed_s": 471.00874896900007, "pid": 2363, "sequence": 20, "pieces": 99, "seed": 48, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 562.368878084, "pid": 2363, "sequence": 21, "extent": 4258.883568375, "items": 99}
+{"stage": "coarse", "event": "incumbent", "elapsed_s": 576.803840117, "pid": 2363, "sequence": 22, "n": 9, "utilization": 0.745839834186, "audit": {"checker_valid": true, "margin_ok": true, "minimum_gap_lower_bound_mm": 1.0219999999981155, "nearby_minimum_observed_mm": 1.0219999999981155, "nearby_pairs": 629, "search_radius_mm": 1.05, "scope": "Certified lower bound; pairs outside expanded bounding boxes are farther than search radius"}}
+{"stage": "skeleton", "event": "start", "elapsed_s": 576.803950731, "pid": 2363, "sequence": 23, "pieces": 110, "seed": 49, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 668.0770306430001, "pid": 2363, "sequence": 24, "extent": 4723.482483584, "items": 110}
+{"stage": "guests", "event": "blocked", "elapsed_s": 677.7057551060001, "pid": 2363, "sequence": 25, "piece_id": "piece2", "target": 10, "placed": 189}
+{"stage": "skeleton", "event": "start", "elapsed_s": 677.709133824, "pid": 2363, "sequence": 26, "pieces": 110, "seed": 50, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 768.559981913, "pid": 2363, "sequence": 27, "extent": 4710.044980943, "items": 110}
+{"stage": "guests", "event": "blocked", "elapsed_s": 788.812949781, "pid": 2363, "sequence": 28, "piece_id": "piece3", "target": 10, "placed": 206}
+{"stage": "skeleton", "event": "start", "elapsed_s": 788.814759822, "pid": 2363, "sequence": 29, "pieces": 110, "seed": 51, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 880.0927155659999, "pid": 2363, "sequence": 30, "extent": 4689.476840158, "items": 110}
+{"stage": "guests", "event": "blocked", "elapsed_s": 897.977384516, "pid": 2363, "sequence": 31, "piece_id": "piece3", "target": 10, "placed": 210}
+{"stage": "skeleton", "event": "start", "elapsed_s": 897.979198127, "pid": 2363, "sequence": 32, "pieces": 110, "seed": 52, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 989.180012522, "pid": 2363, "sequence": 33, "extent": 4693.984845556, "items": 110}
+{"stage": "guests", "event": "blocked", "elapsed_s": 1005.267532719, "pid": 2363, "sequence": 34, "piece_id": "piece3", "target": 10, "placed": 202}
+{"stage": "skeleton", "event": "start", "elapsed_s": 1005.2694112650001, "pid": 2363, "sequence": 35, "pieces": 110, "seed": 53, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 1095.954726298, "pid": 2363, "sequence": 36, "extent": 4685.179595694, "items": 110}
+{"stage": "guests", "event": "blocked", "elapsed_s": 1114.9758339080001, "pid": 2363, "sequence": 37, "piece_id": "piece3", "target": 10, "placed": 209}
+{"stage": "skeleton", "event": "start", "elapsed_s": 1114.977674001, "pid": 2363, "sequence": 38, "pieces": 110, "seed": 54, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 1206.086283161, "pid": 2363, "sequence": 39, "extent": 4661.522878014, "items": 110}
+{"stage": "guests", "event": "blocked", "elapsed_s": 1223.858941839, "pid": 2363, "sequence": 40, "piece_id": "piece3", "target": 10, "placed": 210}
+{"stage": "skeleton", "event": "start", "elapsed_s": 1223.8608350900001, "pid": 2363, "sequence": 41, "pieces": 110, "seed": 55, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 1315.6276769820001, "pid": 2363, "sequence": 42, "extent": 4755.952322437, "items": 110}
+{"stage": "guests", "event": "blocked", "elapsed_s": 1328.906433895, "pid": 2363, "sequence": 43, "piece_id": "piece2", "target": 10, "placed": 189}
+{"stage": "skeleton", "event": "start", "elapsed_s": 1328.90829899, "pid": 2363, "sequence": 44, "pieces": 110, "seed": 56, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 1420.877517979, "pid": 2363, "sequence": 45, "extent": 4695.253426963, "items": 110}
+{"stage": "guests", "event": "blocked", "elapsed_s": 1441.855225083, "pid": 2363, "sequence": 46, "piece_id": "piece3", "target": 10, "placed": 211}
+{"stage": "skeleton", "event": "start", "elapsed_s": 1441.857204607, "pid": 2363, "sequence": 47, "pieces": 110, "seed": 57, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 1532.810686223, "pid": 2363, "sequence": 48, "extent": 4768.591656188, "items": 110}
+{"stage": "guests", "event": "blocked", "elapsed_s": 1543.565083826, "pid": 2363, "sequence": 49, "piece_id": "piece3", "target": 10, "placed": 193}
+{"stage": "skeleton", "event": "start", "elapsed_s": 1543.566953348, "pid": 2363, "sequence": 50, "pieces": 110, "seed": 58, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 1633.861939566, "pid": 2363, "sequence": 51, "extent": 4704.839183715, "items": 110}
+{"stage": "guests", "event": "blocked", "elapsed_s": 1650.630010528, "pid": 2363, "sequence": 52, "piece_id": "piece3", "target": 10, "placed": 206}
+{"stage": "skeleton", "event": "start", "elapsed_s": 1650.632374723, "pid": 2363, "sequence": 53, "pieces": 110, "seed": 59, "seconds": 90, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 1741.852337517, "pid": 2363, "sequence": 54, "extent": 4678.070182583, "items": 110}
+{"stage": "guests", "event": "blocked", "elapsed_s": 1755.802373099, "pid": 2363, "sequence": 55, "piece_id": "piece2", "target": 10, "placed": 186}
+{"stage": "skeleton", "event": "start", "elapsed_s": 1755.804237894, "pid": 2363, "sequence": 56, "pieces": 110, "seed": 60, "seconds": 28.195924332000004, "rotations": "continuous"}
+{"stage": "skeleton", "event": "finish", "elapsed_s": 1785.741989199, "pid": 2363, "sequence": 57, "extent": 4753.152643512, "items": 110}
+{"stage": "run", "event": "finish", "elapsed_s": 1785.773919797, "pid": 2363, "sequence": 58, "n": 9}

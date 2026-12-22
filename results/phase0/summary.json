@@ -1,0 +1,57 @@
+{
+  "hybrid": {
+    "cases": 25,
+    "valid": 25,
+    "kits": 514,
+    "coverage_pct": 83.6092416800311,
+    "weighted_coverage_pct": 83.5520254077416,
+    "wins": 0,
+    "ties": 25,
+    "losses": 0,
+    "wall_max": 1693.305844621
+  },
+  "continuous_tile": {
+    "cases": 25,
+    "valid": 25,
+    "kits": 510,
+    "coverage_pct": 82.82442188439776,
+    "weighted_coverage_pct": 82.75430815847447,
+    "wins": 0,
+    "ties": 21,
+    "losses": 4,
+    "wall_max": 1783.462657562
+  },
+  "coarse_to_fine": {
+    "cases": 25,
+    "valid": 25,
+    "kits": 435,
+    "coverage_pct": 73.70557452242645,
+    "weighted_coverage_pct": 74.88388441780558,
+    "wins": 0,
+    "ties": 4,
+    "losses": 21,
+    "wall_max": 1786.853873381
+  },
+  "columns": {
+    "cases": 25,
+    "valid": 25,
+    "kits": 387,
+    "coverage_pct": 65.28135837095422,
+    "weighted_coverage_pct": 65.40930709078322,
+    "wins": 0,
+    "ties": 0,
+    "losses": 25,
+    "wall_max": 1784.702339473
+  },
+  "periodic": {
+    "cases": 25,
+    "valid": 25,
+    "kits": 481,
+    "coverage_pct": 78.87828393343399,
+    "weighted_coverage_pct": 78.84024061967662,
+    "wins": 0,
+    "ties": 7,
+    "losses": 18,
+    "wall_max": 1783.397432959
+  }
+}
