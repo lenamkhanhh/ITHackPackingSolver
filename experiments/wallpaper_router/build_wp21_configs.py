@@ -33,6 +33,34 @@ WP21_VARIANTS = [
     "wp21_ms_dual",
 ]
 CONFIRM5_SEEDS = [42, 271828, 314159, 161803, 141421]
+# Grain tolerance (deg) of the wp22 grain-tilt variants; must match VARIANT_PROFILES[...]["tilt_deg"]
+# in trial_wallpaper.py (unit-tested). The pair runner grades both sides with this tolerance.
+WP22_TILT_DEG = {"wp22_flat_tilt1": 1.0, "wp22_flat_tilt2": 2.0}
+
+
+def build_mini_garment_cases(repo_root: Path) -> list[dict]:
+    """Cases of the Mini Real-Garment Suite (`bench/splits/mini_garment_manifest.jsonl`), SHA-checked.
+
+    Kept apart from BTC60: own manifest, own input dir (`bench/data/mini_garment`), own scoreboard.
+    """
+    manifest_path = repo_root / "bench" / "splits" / "mini_garment_manifest.jsonl"
+    cases = []
+    for line in manifest_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        cid = str(r["id"])
+        if not re.fullmatch(r"mg_[ABC]\d{2}_[A-Za-z0-9_]+", cid):
+            raise ValueError(f"Unexpected mini_garment id: {cid}")
+        inp_file = repo_root / "bench" / "data" / "mini_garment" / f"{cid}.json"
+        if r.get("file") and Path(str(r["file"])).name != inp_file.name:
+            raise ValueError(f"Manifest file/id mismatch for {cid}: {r['file']}")
+        sha = bc.sha256_file(inp_file)
+        if sha != r["sha256"]:
+            raise RuntimeError(f"Input SHA-256 drift for {cid}")
+        cases.append({"case": cid, "group": str(r["group"]), "family": cid, "sha256": sha, "features": r.get("features", {})})
+    cases.sort(key=lambda c: c["case"])
+    return cases
 
 
 def build_dev100_cases(repo_root: Path) -> list[dict]:
@@ -140,13 +168,20 @@ def _common_payload_files(plan_name: str, runner_file: str) -> list[dict[str, st
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite", required=True, choices=["wp21_ablation", "confirm5", "dev100", "dev_extra", "mode_bs"])
+    ap.add_argument(
+        "--suite", required=True, choices=["wp21_ablation", "confirm5", "dev100", "dev_extra", "mode_bs", "mini_garment"]
+    )
     ap.add_argument("--run-tag", required=True)
     ap.add_argument("--variant", default="wp21_cleanfix")
+    ap.add_argument("--base-variant", default="wp21_flat_only", help="mode_bs / mini_garment baseline variant")
+    ap.add_argument("--modes", nargs="+", default=None, help="mode_bs: B S (default); mini_garment: Z B S (default)")
     ap.add_argument("--budget", type=int, default=300)
     ap.add_argument("--seeds", type=int, nargs="+", default=None)
     ap.add_argument("--unseen-seed2", type=int, default=None)
     args = ap.parse_args()
+    for m in args.modes or []:
+        if m not in ("Z", "B", "S"):
+            raise SystemExit(f"Unknown mode {m!r}")
 
     repo_root = EXP_DIR.parent.parent
     repos = build_weighted_repos()
@@ -157,6 +192,7 @@ def main() -> int:
     variants_list: list[str] = []
     runner_file = "sweep_pair_runner.py"
     env_mode = "Z"
+    input_dir = "../../bench/data/dev"
 
     if args.suite == "wp21_ablation":
         seeds = args.seeds or [42]
@@ -244,22 +280,37 @@ def main() -> int:
                 "inputs": [f"{c['case']}.json"],
                 "params": {"variant": args.variant, "subset": sub, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
             })
-    elif args.suite == "mode_bs":
-        seeds = args.seeds or [42, 271828]
+    elif args.suite in ("mode_bs", "mini_garment"):
         runner_file = "bs_pair_runner.py"
-        base_plan = bc.build_dev_plan(repo_root, seeds=seeds, budget=args.budget, smoke=False)
-        variants_list = [f"modeB_{args.variant}", f"modeS_{args.variant}"]
-        for m_idx, mode in enumerate(("B", "S")):
+        if args.suite == "mode_bs":
+            seeds = args.seeds or [42, 271828]
+            modes = tuple(args.modes or ("B", "S"))
+            base_jobs = bc.build_dev_plan(repo_root, seeds=seeds, budget=args.budget, smoke=False)["jobs"]
+        else:
+            seeds = args.seeds or [42, 271828, 314159]
+            modes = tuple(args.modes or ("Z", "B", "S"))
+            input_dir = "../../bench/data/mini_garment"
+            base_jobs = [
+                {"job": f"{c['case']}_{seed}", "case": c["case"], "group": c["group"], "family": c["family"],
+                 "sha256": c["sha256"], "seed": int(seed)}
+                for seed in seeds
+                for c in build_mini_garment_cases(repo_root)
+            ]
+        variants_list = [f"mode{mode}_{args.variant}" for mode in modes]
+        for m_idx, mode in enumerate(modes):
             v_label = f"mode{mode}_{args.variant}"
-            for j_idx, base_j in enumerate(base_plan["jobs"]):
+            # Same grain tolerance for both sides of a pair; 0 under Mode Z or for exact-lock variants.
+            tilt = 0.0 if mode == "Z" else max(WP22_TILT_DEG.get(args.variant, 0.0), WP22_TILT_DEG.get(args.base_variant, 0.0))
+            for j_idx, base_j in enumerate(base_jobs):
                 job_id = f"{v_label}__{base_j['job']}"
                 order = ["v1", "trial"][:: (-1 if (j_idx + m_idx) % 2 else 1)]
                 all_jobs.append({
                     **base_j,
                     "mode": mode,
-                    "base_variant": "wp21_flat_only",
+                    "base_variant": args.base_variant,
                     "variant": args.variant,
                     "variant_label": v_label,
+                    "tilt_deg": tilt,
                     "job": job_id,
                     "order": order,
                     "slot": len(all_jobs) % n_accts,
@@ -321,7 +372,7 @@ def main() -> int:
         },
         "repos": repos,
         "payload_files": _common_payload_files(plan_name, runner_file),
-        "input_dir": "../../bench/data/dev",
+        "input_dir": input_dir,
         "input_target_prefix": "in",
         "jobs": orch_jobs,
     }

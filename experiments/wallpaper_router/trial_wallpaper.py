@@ -187,7 +187,48 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "p2_dual_margin_pp": 0.0,
         "use_wallpaper": False,
     },
+    # --- wp22 (research/wp22-grain-tilt): wp21_flat_only + grain-tolerance tilt band for Mode B / S ---
+    # Every piece may deviate from its grain base angle ({0} in S, {0, 180} in B) by at most `tilt_deg`
+    # (discrete grid -t, -t/2, 0, +t/2, +t from OrientationPolicy). Mode Z ignores `tilt_deg`.
+    # Only valid if the contest rules allow a grain tolerance; with tilt_deg = 0 it equals wp21_flat_only.
+    "wp22_flat_tilt1": {
+        "gate_pp": 9.9,
+        "flat_guard_mm": 9999.0,
+        "core_margin_mm": 9999.0,
+        "use_optcut": False,
+        "expl_pin": False,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "use_wallpaper": False,
+        "tilt_deg": 1.0,
+    },
+    "wp22_flat_tilt2": {
+        "gate_pp": 9.9,
+        "flat_guard_mm": 9999.0,
+        "core_margin_mm": 9999.0,
+        "use_optcut": False,
+        "expl_pin": False,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "use_wallpaper": False,
+        "tilt_deg": 2.0,
+    },
 }
+
+
+def variant_tilt_deg(variant: str, mode: str) -> float:
+    """Grain tolerance (degrees) a variant uses under `mode`; always 0 for Mode Z and for wp21_* variants."""
+    if mode not in ("B", "S"):
+        return 0.0
+    prof = VARIANT_PROFILES.get(variant, {})
+    tilt = float(prof.get("tilt_deg", 0.0))
+    if not math.isfinite(tilt) or tilt < 0.0 or tilt > 5.0:
+        raise ValueError(f"Invalid tilt_deg {tilt!r} for variant {variant!r}")
+    return tilt
 
 
 def atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -377,7 +418,8 @@ def solve_wallpaper_router(
     squeeze_deadline = work_deadline - slp_reserve
     mono_to_perf = time.perf_counter() - time.monotonic()
 
-    policy = OrientationPolicy(mode=mode)
+    tilt_deg = variant_tilt_deg(variant, mode)
+    policy = OrientationPolicy(mode=mode, tilt_deg=tilt_deg)
     rotated = float(orig_data["W"]) > float(orig_data["L"])
     data = rotate_instance_w_gt_l(orig_data) if rotated else orig_data
     length, width, pieces = read_problem(data)
@@ -419,6 +461,7 @@ def solve_wallpaper_router(
         use_optcut=use_optcut,
         expl_pin=expl_pin,
         use_direct_smalln=use_direct_smalln,
+        tilt_deg=tilt_deg,
     )
 
     inc = IncumbentManager(
