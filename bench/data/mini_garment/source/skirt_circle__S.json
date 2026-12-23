@@ -1,0 +1,192 @@
+{
+ "body_file": "mean_female.yaml",
+ "body_params": {
+  "arm_length": 50.594,
+  "arm_pose_angle": 45.487,
+  "armscye_depth": 12.2489,
+  "back_width": 45.1652,
+  "bum_points": 17.3707,
+  "bust": 93.4076,
+  "bust_line": 25.0656,
+  "bust_points": 15.912,
+  "crotch_hip_diff": 7.8731,
+  "head_l": 25.5328,
+  "height": 163.194,
+  "hip_back_width": 54.6788,
+  "hip_inclination": 12.6783,
+  "hips": 100.091,
+  "hips_line": 22.3309,
+  "leg_circ": 58.6592,
+  "neck_w": 17.272,
+  "shoulder_incl": 20.905,
+  "shoulder_w": 33.7129,
+  "underbust": 77.7483,
+  "vert_bust_line": 20.3686,
+  "waist": 76.3442,
+  "waist_back_width": 36.7747,
+  "waist_line": 34.9549,
+  "waist_over_bust_line": 39.3902,
+  "wrist": 15.3636
+ },
+ "design_overrides": {
+  "flare-skirt.length": 0.105,
+  "flare-skirt.suns": 0.52
+ },
+ "garment": "skirt_circle",
+ "garmentcode_commit": "3b3c23c",
+ "meta": {
+  "bottom": "SkirtCircle",
+  "upper": null,
+  "wb": null
+ },
+ "panels": {
+  "skirt_back": {
+   "edges": [
+    {
+     "curvature": {
+      "params": [
+       23.366455396915907,
+       0,
+       1
+      ],
+      "type": "circle"
+     },
+     "endpoints": [
+      0,
+      1
+     ],
+     "label": "lower_interface"
+    },
+    {
+     "endpoints": [
+      1,
+      2
+     ]
+    },
+    {
+     "curvature": {
+      "params": [
+       54.136772396915916,
+       0,
+       0
+      ],
+      "type": "circle"
+     },
+     "endpoints": [
+      2,
+      3
+     ]
+    },
+    {
+     "endpoints": [
+      3,
+      0
+     ]
+    }
+   ],
+   "rotation": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "translation": [
+    -17.033412918393427,
+    102.70629999999997,
+    -15.0
+   ],
+   "vertices": [
+    [
+     -0.033412918393427304,
+     0.0
+    ],
+    [
+     34.033412918393424,
+     0.0
+    ],
+    [
+     56.46400866720516,
+     -21.063731450858327
+    ],
+    [
+     -22.464008667205157,
+     -21.063731450858327
+    ]
+   ]
+  },
+  "skirt_front": {
+   "edges": [
+    {
+     "endpoints": [
+      0,
+      1
+     ]
+    },
+    {
+     "curvature": {
+      "params": [
+       54.136772396915916,
+       0,
+       1
+      ],
+      "type": "circle"
+     },
+     "endpoints": [
+      1,
+      2
+     ]
+    },
+    {
+     "endpoints": [
+      2,
+      3
+     ]
+    },
+    {
+     "curvature": {
+      "params": [
+       23.366455396915907,
+       0,
+       0
+      ],
+      "type": "circle"
+     },
+     "endpoints": [
+      3,
+      0
+     ],
+     "label": "lower_interface"
+    }
+   ],
+   "rotation": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "translation": [
+    -17.033412918393427,
+    102.70629999999997,
+    15.0
+   ],
+   "vertices": [
+    [
+     -0.033412918393427304,
+     0.0
+    ],
+    [
+     -22.464008667205157,
+     -21.063731450858327
+    ],
+    [
+     56.46400866720516,
+     -21.063731450858327
+    ],
+    [
+     34.033412918393424,
+     0.0
+    ]
+   ]
+  }
+ },
+ "size": "S",
+ "units_in_meter": 100
+}

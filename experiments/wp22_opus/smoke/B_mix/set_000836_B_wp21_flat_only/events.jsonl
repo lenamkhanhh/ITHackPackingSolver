@@ -1,0 +1,11 @@
+{"t": 0.625, "event": "start", "version": "bolt_z_wallpaper_wp21_flat_only", "variant": "wp21_flat_only", "mode": "B", "budget_s": 60.0, "seed": 42, "workers": 3, "L": 6000, "W": 1500, "rotated": false, "types": 6, "per_set": 15, "ub": 37, "guess": 4, "k_p1": null, "k_p2": null, "use_optcut": false, "expl_pin": false, "use_direct_smalln": false, "tilt_deg": 0.0}
+{"t": 0.625, "event": "incumbent", "n": 0, "u": 0.0, "source": "empty_fallback", "gap_lb": null, "jittered": false}
+{"t": 1.031, "event": "incumbent", "n": 19, "u": 0.504178, "source": "dp_quick1", "gap_lb": 1.010031, "jittered": false}
+{"t": 1.031, "event": "dp_eval", "stage": "quick1", "best_n": 19, "p1_rho": null, "p2_rho": null, "flat_rho": 0.83794, "next_n": 20, "next_len": 6118.65, "next_src": "all_quick1"}
+{"t": 16.797, "event": "phase1a_done", "sec": 15, "built_flat": 3, "p1_rho": null, "p2_rho": null, "flat_rho": 0.83794}
+{"t": 18.078, "event": "incumbent", "n": 30, "u": 0.796071, "source": "dp_p1a", "gap_lb": 1.010043, "jittered": false}
+{"t": 18.078, "event": "dp_eval", "stage": "p1a", "best_n": 30, "p1_rho": null, "p2_rho": null, "flat_rho": 0.83794, "next_n": 31, "next_len": 6007.03, "next_src": "all_p1a"}
+{"t": 27.844, "event": "phase3_track_b", "iter": 1, "target_n": 31, "src": "all_p1a", "init_tiles": 7, "before": 6007.03, "after": 5971.32, "stages": [{"mode": "tb_grp3", "n_tiles": 3, "before": 6007.03, "after": 5971.32, "gain_mm": 35.71, "sec": 9}]}
+{"t": 28.266, "event": "incumbent", "n": 31, "u": 0.822607, "source": "p3_track_b_1", "gap_lb": 1.008792, "jittered": false}
+{"t": 39.922, "event": "phase3_track_b", "iter": 2, "target_n": 32, "src": "all_p1a", "init_tiles": 7, "before": 6205.18, "after": 6141.48, "stages": [{"mode": "tb_whole_fwd", "n_tiles": 1, "before": 6205.18, "after": 6141.48, "gain_mm": 63.7, "sec": 11}]}
+{"t": 39.922, "event": "done", "reason": "budget_complete", "best_n": 31, "best_source": "p3_track_b_1", "best_gap_lb": 1.008792, "best_next_len": 6141.48, "p1_best_rho": null, "p2_best_rho": null, "wall_s": 39.922}

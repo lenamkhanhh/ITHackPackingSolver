@@ -62,10 +62,19 @@ def check_orientation_compliance(
     solution: dict[str, Any],
     mode: str,
     tol_deg: float = 0.05,
+    tilt_deg: float = 0.0,
 ) -> dict[str, Any]:
-    """Independently verify EVERY placed polygon matches the exact allowed rotation set for Mode B/S."""
+    """Independently verify EVERY placed polygon matches the exact allowed rotation set for Mode B/S.
+
+    `tilt_deg` is the grain tolerance of the run (0 = exact lock, the wp21 default): a placement passes
+    when its rotation is within `tilt_deg + tol_deg` of an allowed base angle.
+    """
     if mode == "Z":
         return {"ok": True, "mode": mode, "checked": 0, "violations": []}
+    tilt = float(tilt_deg)
+    if not math.isfinite(tilt) or tilt < 0.0:
+        raise ValueError(f"Invalid tilt_deg {tilt_deg!r}")
+    tol_deg = float(tol_deg) + tilt
     allowed = (0.0, 180.0) if mode == "B" else (0.0,)
     pieces_by_id = {str(p["id"]): p for p in problem.get("pieces", [])}
     violations: list[dict[str, Any]] = []
@@ -106,6 +115,7 @@ def check_orientation_compliance(
     return {
         "ok": len(violations) == 0,
         "mode": mode,
+        "tilt_deg": tilt,
         "checked": checked,
         "violations": violations,
     }
@@ -142,6 +152,7 @@ def run_one_variant(
     seed: int,
     variant: str,
     mode: str,
+    tilt_deg: float = 0.0,
 ) -> dict[str, Any]:
     work_dir.mkdir(parents=True, exist_ok=True)
     sol_path = work_dir / "solution.json"
@@ -209,7 +220,7 @@ def run_one_variant(
             raise RuntimeError(f"Grader error for {variant}: rc={grade.returncode}")
         verdict = json.loads(grade.stdout.decode("utf-8"))
         sol_data = json.loads(sol_path.read_text(encoding="utf-8-sig"))
-        ori_check = check_orientation_compliance(inp_data, sol_data, mode)
+        ori_check = check_orientation_compliance(inp_data, sol_data, mode, tilt_deg=tilt_deg)
 
     ok = bool(
         verdict.get("valid")
@@ -219,7 +230,18 @@ def run_one_variant(
         and proc.returncode == 0
         and wall <= float(budget_s)
     )
+    # Secondary, continuous metric for quantization-locked cases (big real-garment kits): the strip
+    # length the solver reached for best_n + 1 kits (`done.best_next_len`, None when best_n hit the bound).
+    best_next_len = None
+    if events_path.is_file():
+        for line in events_path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if '"event": "done"' in line:
+                try:
+                    best_next_len = json.loads(line).get("best_next_len")
+                except json.JSONDecodeError:
+                    pass
     return {
+        "best_next_len": best_next_len,
         "wall": round(float(wall), 4),
         "timeout": bool(timeout),
         "rc": int(proc.returncode),
@@ -292,10 +314,13 @@ def main() -> int:
     base_variant = str(spec.get("base_variant", "wp21_flat_only"))
     trial_variant = str(spec["variant"])
     variant_map = {"v1": base_variant, "trial": trial_variant}
+    # Grain tolerance of this pair (0 = exact lock). Both sides are graded with the same tolerance.
+    tilt_deg = float(spec.get("tilt_deg", 0.0))
 
     row = {
         "job": job_id,
         "mode": mode,
+        "tilt_deg": tilt_deg,
         "base_variant": base_variant,
         "variant": trial_variant,
         "spec": spec,
@@ -332,6 +357,7 @@ def main() -> int:
             seed=int(spec["seed"]),
             variant=variant_map[method],
             mode=mode,
+            tilt_deg=tilt_deg,
         )
         row[method] = res
         print(
@@ -348,6 +374,8 @@ def main() -> int:
 
     base_res, tr_res = row["v1"], row["trial"]
     row["dn"] = int(tr_res["n"] - base_res["n"])
+    if row["dn"] == 0 and base_res.get("best_next_len") is not None and tr_res.get("best_next_len") is not None:
+        row["d_next_len_mm"] = round(float(tr_res["best_next_len"]) - float(base_res["best_next_len"]), 3)
     row["dp"] = round(100.0 * (tr_res["u"] - base_res["u"]), 6)
     row["saved_mm2"] = round(9000000.0 * (tr_res["u"] - base_res["u"]), 3)
 
