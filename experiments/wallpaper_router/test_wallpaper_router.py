@@ -67,17 +67,17 @@ class TestWallpaperRouter(unittest.TestCase):
             self.assertTrue(audit["margin_ok"], f"Margin failed for q={q}: {audit}")
             self.assertGreater(info["slice_period"], 0.0)
 
-    def test_10_account_weighted_schedule_fits_one_wave(self):
+    def test_11_account_weighted_schedule_fits_one_wave(self):
         import build_wallpaper_config as bwc
         repos = bwc.build_weighted_repos()
-        self.assertEqual(len(repos), 10)
-        self.assertEqual(len({r["owner"] for r in repos}), 10)
+        self.assertEqual(len(repos), 11)
+        self.assertEqual(len({r["owner"] for r in repos}), 11)
         fast = [r for r in repos if r["max_parallel"] == 20]
-        new_r = [r for r in repos if r["max_parallel"] == 6]
-        self.assertEqual(len(fast), 6)
-        self.assertEqual(len(new_r), 4)
-        # Total 1-wave capacity = 6*20 + 4*6 = 144 >= 120 jobs!
-        self.assertGreaterEqual(sum(r["max_parallel"] for r in repos), 120)
+        ramp = [r for r in repos if r["max_parallel"] < 20]
+        self.assertEqual(len(fast), 8)
+        self.assertEqual(len(ramp), 3)
+        # Total 1-wave capacity = 8*20 + 11 + 11 + 10 = 192 jobs!
+        self.assertEqual(sum(r["max_parallel"] for r in repos), 192)
 
 
 if __name__ == "__main__":

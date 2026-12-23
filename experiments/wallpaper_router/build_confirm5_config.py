@@ -18,31 +18,9 @@ sys.path.insert(0, str(BOLT_DIR))
 sys.path.insert(0, str(BJ_DIR))
 
 import build_configs as bc  # noqa: E402
-from repos_9acc import load_owners_from_pre  # noqa: E402
+from repos_9acc import build_weighted_repos  # noqa: E402
 
 SEEDS = [42, 271828, 314159, 161803, 141421]
-EXTRA_OWNERS = ["KhangCloudOps"]
-NEW_ACCOUNTS = {"khanhdz36667", "Nhan-cpp", "huypham1042007-alt", "KhangCloudOps"}
-
-
-def build_confirm_10_repos() -> list[dict]:
-    owners = load_owners_from_pre(expect_count=9)
-    for extra in EXTRA_OWNERS:
-        if extra not in owners:
-            owners.append(extra)
-    repos = []
-    for owner in owners:
-        is_new = owner in NEW_ACCOUNTS
-        repos.append(
-            {
-                "owner": owner,
-                "repo": "geo-sweeps",
-                "max_parallel": 8 if is_new else 20,
-                "weight": 0.38 if is_new else 1.0,
-                "auth": {"mode": "gh_default"},
-            }
-        )
-    return repos
 
 
 def main() -> int:
@@ -54,7 +32,7 @@ def main() -> int:
     args = ap.parse_args()
 
     repo_root = EXP_DIR.parent.parent
-    repos = build_confirm_10_repos()
+    repos = build_weighted_repos()
     n_accts = len(repos)
     base_plan = bc.build_dev_plan(repo_root, seeds=SEEDS, budget=args.budget, smoke=False)
 
