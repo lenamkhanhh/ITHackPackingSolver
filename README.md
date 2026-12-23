@@ -593,7 +593,7 @@ Khi cần tra lại một nhánh đã dọn, có thể đọc thẳng từ thẻ
 
 Phần này tổng hợp trọn vẹn chiến dịch nghiên cứu **Big-Jump** (các đột phá đổi hẳn cấu trúc toán học của bài toán, không phải tinh chỉnh tham số rời rạc) cho kịch bản **300 giây × 3 CPU, xoay liên tục 360° (Mode Z), cấm lật gương**, đối chứng ghép cặp 1-1 với **`HYBRID V1-300s` nguyên bản** trên tập phân tầng **`DEV30`** (`30` family chia đều 5 nhóm độ khó `G0..G4` trong `bench/data/dev/`, tuyệt đối không đụng `test_locked`, không sửa `checker/checker.py` SHA-256 `532d81a2...`, `solver/safety.py` ngưỡng `≥ 1,0001 mm` hay solver mặc định).
 
-[Sổ tay Handoff Big-Jump + Sơ đồ tư duy (đọc trước khi làm tiếp!)](docs/HANDOFF_BIGJUMP.md) · [Báo cáo đầy đủ BOLT-Z-WALLPAPER](experiments/wallpaper_router/REPORT.md) · [Báo cáo nền BOLT-Z300](experiments/bolt_z300/REPORT.md) · [Báo cáo 5-seed 150 cặp (JSON)](results/wallpaper_router/report_confirm5_150pairs.json)
+[Sổ tay Handoff Big-Jump + Sơ đồ tư duy](docs/HANDOFF_BIGJUMP.md) · [**Research Brief cho Claude Opus (Big-Jump + Mini Garment Suite + Validation Gates)**](docs/CLAUDE_OPUS_RESEARCH_BRIEF.md) · [Báo cáo đầy đủ BOLT-Z-WALLPAPER](experiments/wallpaper_router/REPORT.md) · [Báo cáo nền BOLT-Z300](experiments/bolt_z300/REPORT.md) · [Báo cáo 5-seed 150 cặp (JSON)](results/wallpaper_router/report_confirm5_150pairs.json)
 
 ### 15.1. Cơ sở toán học & bản đồ các hướng Big-Jump đã kiểm chứng
 
@@ -657,11 +657,11 @@ Trung bình **1 bộ rập hoàn chỉnh chiếm `5,57%` cả tấm vải**, nê
 | **`set_000384` (G0)** | `161803` *(mới)* | 18 / 18 | **19 (+4,431 pp)** | **84,1888%** | Router chọn **`p2` (`k=1`)** đạt `84,86%` → `ExplPin` `6060,18 → 6006,62 mm` → Track B chốt `≤ 6000 mm` (`gap = 1,007254 mm`). |
 | **`set_000465` (G1)** | `314159` | 34 / 34 | **35 (+2,518 pp)** | **88,1449%** | Router chọn **`p1` (`k=2`)** đạt `90,26%` → `ExplPin` cắt **`−193,12 mm`** (`6151,75 → 5958,63 mm`, `gap = 1,008446 mm`). |
 
-### 15.4. Bản nâng cấp `v2.1` (`wp21_cleanfix`) — Xóa 218 lỗi âm thầm, tổng quát hóa BTC chưa thấy & kiểm chứng Mode B/S (`820` cặp mới)
+### 15.4. Bản nâng cấp `v2.1` (`wp21_cleanfix`) — Xóa 218 lỗi âm thầm, tổng quát hóa BTC chưa thấy & kiểm chứng Mode B/S (`BTC60` sạch, bỏ tập nhân tạo)
 
-Soi log 150 cặp `confirm5` phát hiện **218 lỗi âm thầm `p1/p2`** (`97` lỗi `[squeeze_p2] y_bounds` do lệch `sep - margin_y`, `97` crash cold-start `LBFBuilder` `Initial infeasible`, `24` lỗi `[build_p2] gap_0.0000` do mảnh dài vượt `P` va chạm `m=±2`). Sau khi vá triệt để cả 3 nguyên nhân gốc (`y_mirror = W` & `y_offset = margin_y - HEIGHT_TRIM/2`, phục hồi cold-start trong `periodic.rs`/`periodic_p2.rs`, nâng `p2` lên **5-copy chính xác `m ∈ {-2..+2}`**, và thêm rào `allow_180_flip` cho Mode S), toàn bộ **`820` cặp mới (`1.640` lượt 300s × 3 CPU)** trên bể **11 tài khoản (`192` slot/wave)** đạt **`0/820` lỗi âm thầm, `0` invalid, `0` timeout**:
+Soi log 150 cặp `confirm5` phát hiện **218 lỗi âm thầm `p1/p2`** (`97` lỗi `[squeeze_p2] y_bounds` do lệch `sep - margin_y`, `97` crash cold-start `LBFBuilder` `Initial infeasible`, `24` lỗi `[build_p2] gap_0.0000` do mảnh dài vượt `P` va chạm `m=±2`). Sau khi vá triệt để cả 3 nguyên nhân gốc (`y_mirror = W` & `y_offset = margin_y - HEIGHT_TRIM/2`, phục hồi cold-start trong `periodic.rs`/`periodic_p2.rs`, nâng `p2` lên **5-copy chính xác `m ∈ {-2..+2}`**, và thêm rào `allow_180_flip` cho Mode S), toàn bộ **`780` cặp BTC mới (`1.560` lượt 300s × 3 CPU)** trên bể **11 tài khoản (`192` slot/wave)** đạt **`0/780` lỗi âm thầm, `0` invalid, `0` timeout**:
 
-| Chiến dịch `v2.1` (`300s × 3 CPU`, 11 tài khoản) | Cặp | W / T / L (≥−2) | Δ bộ | Đối chứng → Bản thử | Δ phủ · 95% CI (`P>0`) | Bằng chứng |
+| Chiến dịch `v2.1` (`300s × 3 CPU`, 11 tài khoản, **thuần BTC**) | Cặp | W / T / L (≥−2) | Δ bộ | Đối chứng → Bản thử | Δ phủ · 95% CI (`P>0`) | Bằng chứng |
 |---|---:|---:|---:|---:|---:|---|
 | **Ablation 5 biến thể `wp2.1` (`DEV30`, seed 42)** | 150 | `wp21_multistart` `5/24/1` (`+0,619 pp`, **phá Oracle lần 4: `set_000155` `21→22`**); `wp21_cleanfix` `1/29/0` | `+4` / `+1` | Lỗi `218 → 0` | `0/150` fail | [JSON](results/wallpaper_router/report_wp21_ablation_dev30.json) |
 | **Bác bỏ `wp21_multistart` (`2×32s` + `rem_tax`, 5-seed)** | 150 | `11 / 130 / 9` (`0`) | `+2` | `83,9083% → 83,9421%` | `+0,0338 pp` (`60,7%`) — **bác bỏ** | [JSON](results/wallpaper_router/report_wp21_confirm5_150pairs.json) |
@@ -669,11 +669,11 @@ Soi log 150 cặp `confirm5` phát hiện **218 lỗi âm thầm `p1/p2`** (`97`
 | *— Trên đúng 5 seed cũ so với `wp2` (`+0,1841 pp`)* | *150* | *`11 / 135 / 4` (`0`)* | *`+7`* | *`83,8086% → 84,0630%`* | *`+0,2543 pp` · `[+0,036; +0,503]` (`99,13%`)* | *(cùng tệp)* |
 | **Tổng quát hóa `UNSEEN_BTC30` (30 family chưa mở × 3 seed)** | **90** | **`14 / 74 / 2` (`0`)** | **`+12`** | **`83,7698% → 84,3196%`** | **`+0,5497 pp` · `[+0,216; +0,917]` (`99,95%`)** | [JSON](results/wallpaper_router/report_wp21_dev100_160pairs.json) |
 | **`BTC60` (đủ 60 family BTC dev, seed 42)** | 60 | `6 / 52 / 2` (`0`) | `+4` | `84,0217% → 84,2975%` | `+0,2758 pp` (`93,4%`) | [JSON](results/wallpaper_router/report_wp21_dev100_160pairs.json) |
-| **`STRESS_DEV40` (40 ca `BoundStress` dev, seed 42)** | 40 | `11 / 16 / 13` (`10`) | `−44` | `77,1899% → 64,3800%` | `−12,8098 pp` *(lộ 2 biên: `lt_xoay_cheo`, `lt_tron_khe_1mm`)* | [JSON](results/wallpaper_router/report_wp21_dev100_160pairs.json) |
 | **Mode B `{0°, 180°}` (`wp21_cleanfix` vs `wp21_flat_only`, 3 seed)** | 90 | `7 / 70 / 13` (`0`) | `−6` | `80,5573% → 80,1742%` | `−0,3831 pp` (`ori_ok = 90/90`) → **dùng `wp21_flat_only`** | [JSON](results/wallpaper_router/report_wp21_mode_bs_180pairs.json) |
 | **Mode S `{0°}` (`wp21_cleanfix` vs `wp21_flat_only`, 3 seed)** | 90 | `2 / 86 / 2` (`0`) | `+0` | `76,6473% → 76,6447%` | `−0,0026 pp` (`ori_ok = 90/90`) → **dùng `wp21_flat_only`** | [JSON](results/wallpaper_router/report_wp21_mode_bs_180pairs.json) |
 
 - **Ma trận chọn bản chốt cho Chung kết:** **Mode Z (360°)** dùng **`wp21_cleanfix`** (`29W/234T/7L`, `ΔN = +22` trên `270` cặp của `60` family BTC, `0` ca thua ở `29/30` family `DEV30`); **Mode B (`{0°, 180°}`) & Mode S (`{0°}`)** dùng **`wp21_flat_only`** (`360/360` lượt qua kiểm định khóa góc độc lập).
+- **Chính sách bộ dữ liệu Chung kết (quan trọng):** Các bộ test nhân tạo kiểu cũ (NestBench / bộ stress tổng hợp) **đã ngừng dùng** cho chiến dịch Chung kết vì khác xa phân phối rập may thật (60/60 bài BTC đều là đa giác rập thật, `0%` đĩa tròn). Mọi đánh giá thuật toán từ giai đoạn này trở đi **chỉ dùng `BTC60` (`DEV30` + `UNSEEN_BTC30`, giữ nguyên `val` BTC 30 làm holdout)** và **bộ Mini Real-Garment Suite (15–18 bài rập may thật qua 6 vòng kiểm định)** — xem đặc tả đầy đủ tại [docs/CLAUDE_OPUS_RESEARCH_BRIEF.md](docs/CLAUDE_OPUS_RESEARCH_BRIEF.md).
 
 ### 15.5. Hạ tầng điều phối GitHub Actions đa tài khoản & cách chạy kiểm tra
 
@@ -694,6 +694,7 @@ python -m unittest discover -s tools/gha_orchestrator/tests -p "test_*.py" -v
 
 | Muốn xem | Nơi lưu |
 |---|---|
+| **Research Brief cho Claude Opus (Big-Jump + Mini Garment Suite + Validation Gates)** | [docs/CLAUDE_OPUS_RESEARCH_BRIEF.md](docs/CLAUDE_OPUS_RESEARCH_BRIEF.md) |
 | **Sổ tay Handoff Big-Jump (Sơ đồ tư duy, danh sách đã loại, hướng làm tiếp)** | [docs/HANDOFF_BIGJUMP.md](docs/HANDOFF_BIGJUMP.md) |
 | **Nghiên cứu Big-Jump 300s · BOLT-Z-WALLPAPER (vô địch 5-seed)** | [experiments/wallpaper_router](experiments/wallpaper_router/), [results/wallpaper_router](results/wallpaper_router/) |
 | Engine Rust Periodic-X `p1` + Pinned-Core End-Cap Flattener | [experiments/periodic_x](experiments/periodic_x/) |

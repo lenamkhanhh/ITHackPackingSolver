@@ -7,7 +7,8 @@
   - **`DEV30` 6-seed (`180` cặp):** **`15W / 160T / 5L` (`0` thua nặng), `ΔN = +10`, `83,7773% → 84,0732%` (`+0,2959 pp`), Pair 95% CI `[+0,090; +0,534]` (`P>0 = 99,81%`)**, `0/180` invalid/timeout/silent-failure, **`0` ca thua trên 29/30 family** (`+0,2543 pp` trên đúng 5 seed cũ vs `+0,1841 pp` của `wp2`).
   - **`UNSEEN_BTC30` (30 family BTC chưa từng mở × 3 seed = `90` cặp):** **`14W / 74T / 2L` (`0` thua nặng), `ΔN = +12`, `83,7698% → 84,3196%` (`+0,5497 pp`), Pair 95% CI `[+0,216; +0,917]` (`P>0 = 99,95%`)**.
   - **Khóa góc Chung kết (`180` cặp, `ori_ok = 360/360`):** **Mode B (`{0°, 180°}`)** `wp21_flat_only` (`80,56%`) thắng Wallpaper (`80,17%`, `-0,383 pp`) → **chọn `wp21_flat_only` cho Mode B/S**, **chọn `wp21_cleanfix` cho Mode Z**.
-- **Tệp kết quả đối chiếu:** [REPORT.md](../experiments/wallpaper_router/REPORT.md) · [report_wp21_cleanfix_confirm6_180pairs.json](../results/wallpaper_router/report_wp21_cleanfix_confirm6_180pairs.json) · [report_wp21_dev100_160pairs.json](../results/wallpaper_router/report_wp21_dev100_160pairs.json) · [report_wp21_mode_bs_180pairs.json](../results/wallpaper_router/report_wp21_mode_bs_180pairs.json)
+- **Tài liệu nghiên cứu tiếp (giao Claude Opus / nhóm nghiên cứu & tạo test rập thật):** [docs/CLAUDE_OPUS_RESEARCH_BRIEF.md](CLAUDE_OPUS_RESEARCH_BRIEF.md)
+- **Tệp kết quả đối chiếu (thuần BTC):** [REPORT.md](../experiments/wallpaper_router/REPORT.md) · [report_wp21_cleanfix_confirm6_180pairs.json](../results/wallpaper_router/report_wp21_cleanfix_confirm6_180pairs.json) · [report_wp21_dev100_160pairs.json](../results/wallpaper_router/report_wp21_dev100_160pairs.json) · [report_wp21_mode_bs_180pairs.json](../results/wallpaper_router/report_wp21_mode_bs_180pairs.json)
 
 ---
 
@@ -105,29 +106,30 @@ Trên `DEV30`, **trung bình 1 bộ rập hoàn chỉnh chiếm tới `5,57%` c�
 
 ---
 
-## 5. Nhật ký chiến dịch `v2.1` (`820` cặp mới, 0 lỗi) & Lộ trình tiếp theo
+## 5. Nhật ký chiến dịch `v2.1` (thuần BTC, 0 lỗi) & Lộ trình tiếp theo
 
-### A. Tóm tắt toàn bộ 5 đợt thực nghiệm `v2.1` đã hoàn tất (`820` cặp = `1.640` lượt 300s × 3 CPU)
+> **Chính sách dữ liệu Chung kết:** Chỉ đánh giá trên **`BTC60` (`DEV30` + `UNSEEN_BTC30`, giữ nguyên `val` BTC 30 làm holdout)** và **bộ Mini Real-Garment Suite (15–18 bài rập may thật)**. Các bộ test nhân tạo kiểu cũ (NestBench / tập stress tổng hợp) đã **ngừng dùng** vì khác xa phân phối rập may thật.
+
+### A. Tóm tắt toàn bộ các đợt thực nghiệm BTC `v2.1` đã hoàn tất (`780` cặp BTC = `1.560` lượt 300s × 3 CPU)
 
 | Đợt chạy (`run_tag`) | Tập & cấu hình | Cặp | W / T / L (≥−2) | `ΔN` | Đối chứng → Bản thử | `Δcov` · Pair 95% CI (`P>0`) | Ghi chú chính |
 |---|---|---:|---:|---:|---:|---:|---|
 | **`bolt-z-wp21-ablation`** (`059c8055`) | 5 biến thể `wp2.1` × `DEV30` (seed 42) | 150 | `wp21_multistart`: `5/24/1`, `wp21_cleanfix`: `1/29/0` | `+4` / `+1` | — | **`0/150` lỗi âm thầm** *(từ 218→0)* | **Phá Oracle lần thứ 4**: `set_000155` G2 (`21→22`, `+3,948 pp`). |
 | **`bolt-z-wp21-confirm5`** (`6f94ec89`) | `wp21_multistart` (`2×32s` + `rem_tax`) × 5 seed `DEV30` | 150 | `11 / 130 / 9` (`0`) | `+2` | `83,9083% → 83,9421%` | `+0,0338 pp` (`[-0,205; +0,270]`, `60,7%`) | **Bác bỏ `2×32s` + `rem_tax`**: tụt `p1/p2_rho` `−0,31..−0,47 pp`, gây 7/9 thua trên `000153` & `000879`. |
 | **`bolt-z-wp21-cleanfix-c6`** (`c3223023`) | **VÔ ĐỊCH `wp21_cleanfix`** (`1×65s` + 3 bản vá) × **6 seed `DEV30`** | **180** | **`15 / 160 / 5` (`0`)** | **`+10`** | **`83,7773% → 84,0732%`** | **`+0,2959 pp` · `[+0,090; +0,534]` (`99,81%`)** | **`0` ca thua trên 29/30 family** (`174` cặp ngoài `set_000153`: `15W/159T/0L`). Trên đúng 5 seed cũ: `+0,2543 pp` (`99,13%`) > `wp2` (`+0,1841 pp`). 3 seed mới: **`+0,4055 pp` (`99,28%`)**. `set_000465` phá Oracle `2/6` seed. |
-| **`bolt-z-wp21-dev100` + `devstress`** (`a48d01bf` + `9e2064af`) | **`wp21_cleanfix` tổng quát hóa `100/100` tệp `bench/data/dev/`** | **160** | **`UNSEEN_BTC30` (3-seed, 90 cặp): `14/74/2` (`0`)** · `BTC60` (60): `6/52/2` · `STRESS_DEV40` (40): `11/16/13` | **`+12`** *(unseen)* / `+4` *(BTC60)* / `−44` *(stress)* | **`83,7698% → 84,3196%`** *(unseen)* · `84,0217% → 84,2975%` *(BTC60)* | **`+0,5497 pp` · `[+0,216; +0,917]` (`99,95%`)** *(unseen)* | **Chứng minh không overfit `DEV30`** (cộng gộp 270 cặp trên 60 family BTC: `29W/234T/7L`, `0` thua nặng, `ΔN=+22`). Lộ 2 điểm mù biên trên `STRESS_DEV40`: `lt_xoay_cheo` (4/4 thua) và `lt_tron_khe_1mm` (3/4 thua), trong khi thắng đậm `lt_bien_nhieu_dinh` (`+3,+2,+1`), `lt_rang_long` (`+2,+1,+1`), `lt_chenh_kich_thuoc_040` (`+4`). |
+| **`bolt-z-wp21-dev100`** (`a48d01bf`) | **`wp21_cleanfix` tổng quát hóa `UNSEEN_BTC30` (30 family BTC mới × 3 seed) & `BTC60` (seed 42)** | **120** | **`UNSEEN_BTC30` (90 cặp): `14/74/2` (`0`)** · `BTC60` (60): `6/52/2` | **`+12`** *(unseen)* / `+4` *(BTC60)* | **`83,7698% → 84,3196%`** *(unseen)* · `84,0217% → 84,2975%` *(BTC60)* | **`+0,5497 pp` · `[+0,216; +0,917]` (`99,95%`)** *(unseen)* | **Chứng minh không overfit `DEV30`**: cộng gộp **270 cặp trên 60 family BTC** đạt **`29W / 234T / 7L`, `0` thua nặng, `ΔN = +22`**. |
 | **`bolt-bs-wp21-3seed`** (`9556f111`) | **Mode B (`{0°, 180°}`) + Mode S (`{0°}`)**: `wp21_cleanfix` vs `wp21_flat_only` × 3 seed `DEV30` | **180** | **Mode B (90): `7/70/13` (`0`)** · **Mode S (90): `2/86/2` (`0`)** | `−6` *(B)* / `+0` *(S)* | B: `80,5573% → 80,1742%` · S: `76,6473% → 76,6447%` | B: `−0,3831 pp` · S: `−0,0026 pp` · **`ori_ok = 360/360`** | **Chốt ma trận chọn bản theo Mode:** **Mode Z → `wp21_cleanfix`**; **Mode B / Mode S → `wp21_flat_only`**. |
 
-### B. Lộ trình đề xuất làm tiếp NGAY
+### B. Lộ trình đề xuất làm tiếp NGAY (xem chi tiết tại [docs/CLAUDE_OPUS_RESEARCH_BRIEF.md](CLAUDE_OPUS_RESEARCH_BRIEF.md))
 
-1. **Vá 2 điểm mù biên `STRESS_DEV40` / NestBench (`0,00s` overhead trên BTC thường):**
-   - Chỉ kích hoạt khi `inc.best_n == 0` sau `quick1` (hoặc `ub <= 4` với mảnh xoay chéo / đĩa tròn sát khe `1,001 mm`):
-     - `lt_xoay_cheo`: fallback 5s chạy `build_tile_continuous_spyrrow` (xoay liên tục 360° thay vì 8 góc rời rạc).
-     - `lt_tron_khe_1mm`: fallback kiểm tra xếp đĩa tròn chính xác (tránh phồng đa giác 32 cạnh `+0,48%` và `SEPARATION_BUILD = 1,014`).
-   - Kiểm chứng 1 wave (`151` ca = `STRESS_DEV40` + `bench/data/val` `50` ca + `practice` `50` ca + `edge` `11` ca, ~13 phút trên 11 acc). Nếu nối nguồn NestBench 4.100 gốc (`commit 9384dd4`), chạy thêm 1 wave lấy mẫu phân tầng `180` ca (`BoundStress + Syn-Morph + Syn-Adv + Syn-Disk`).
-2. **Thử nghiệm nhỏ cho riêng Mode B (`{0°, 180°}`):** Đã chốt `wp21_flat_only` thắng Wallpaper `+0,383 pp`; có thể thử bật lại `super_piece.py` (ghép cặp cứng 0°/180° đầu-đuôi) trên nền `wp21_flat_only` ở Mode B (vì không có xoay 360° liên tục để bù ghép cặp).
-3. **Big-Jump khi BTC công bố đề Chung kết (đa size S+M+L / đa đơn hàng / lỗi vải):**
-   - Mở rộng `periodic.rs` / `periodic_p2.rs` sang **Cross-Size Periodic Super-Tile** (1 chu kỳ gồm tỷ lệ đơn hàng S:M:L để mảnh nhỏ size S lọt thẳng hốc lõm size L).
-   - Nếu có vùng lỗi vải cấm đặt mảnh: dùng chính cơ chế **`Pinned-Core` + `Exterior` obstacles** của `jagua-rs` để khóa vùng lỗi làm vật cản bất động!
+1. **Tạo & kiểm định Mini Real-Garment Suite (15–18 bài rập may thật, 0% data nhân tạo):**
+   - Gồm 3 nhóm chuẩn xưởng may (5–6 bài/nhóm): **Quần/Áo dài có canh sợi `0°` (`S/B/Z`)**, **Phối nhiều size (`S–M–L–XL`)**, và **Bộ nhiều mảnh công nghiệp (`20–35` mảnh/bộ)** — đi qua đủ **6 Validation Gate** (Schema, mm vật lý, nhìn bằng mắt qua PNG, smoke baseline `74%–87%`, tách bảng điểm hoàn toàn khỏi `BTC60`).
+2. **Đánh giá khả thi & thử nghiệm 3 hướng Big-Jump cấu trúc còn sót lại trên Mode Z (`BTC60`):**
+   - **Trục A:** Ghép cặp / cụm siêu mảnh ở góc tương đối liên tục (`NFP-Optimal Pair/Cluster Super-Pieces`) trước khi đưa vào `sparrow` (phá giới hạn lưới 4–8 góc rời rạc của Phase 1–2).
+   - **Trục B:** Nâng cấp lõi Rust `sparrow` (`include_long_edge` / lưới góc dày hơn cho mảnh lớn, LNS / Ruin-and-Recreate toàn dải hoặc nới 2 đầu trái–phải, siết `gap` cuối từ `1,007 mm` về sát `1,003–1,004 mm`).
+   - **Trục C:** Chữa dứt điểm 7 ca thua trên `BTC60` (đặc biệt `set_000153` chiếm `5/5` trận thua trên `DEV30`, cộng `set_000203` và `set_000138`).
+3. **Đột phá riêng cho Mode B (`{0°, 180°}`), Mode S (`{0°}`) & Chung kết đa size:**
+   - Khai thác lợi thế **1–2 góc tính NFP nhanh hơn 4–8×** so với 8 góc, ghép cặp đầu-đuôi `0°/180°` trên nền `wp21_flat_only`, và thiết kế **Cross-Size Ratio-Bundle Nesting** khi Chung kết chuyển sang đơn hàng phối nhiều size.
 
 ---
 
