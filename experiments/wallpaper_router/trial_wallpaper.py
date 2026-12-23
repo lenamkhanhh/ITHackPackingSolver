@@ -203,6 +203,23 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "use_wallpaper": True,
         "rem_rebuild_quick": True,
     },
+    # --- wp22 Round 2: wp21_cleanfix (+ its ExplPin End-Cap) + Cavity Ruin-and-Recreate between Phase 3 and SLP ---
+    # Opt-in only. Phase 3 ends wp22_cavity_s + 1 s earlier; result kept only if checker-valid and shorter.
+    "wp22_cavity": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 15.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "use_wallpaper": True,
+        "wp22_cavity": True,
+        "wp22_cavity_s": 20,
+        "wp22_cavity_order": "area_desc",
+    },
     # --- wp22 Round 2: wp21_flat_only + Two-Stage Big-First + Small-Pocket-Filler on Phase-1A CPU 2 ---
     # Opt-in only (Mini Garment v2 Group C); replaces Flat(k_lo) when the kit's area spread >= big_first_min_ratio.
     "wp22_bigfirst": {
@@ -263,6 +280,18 @@ def need_rem_tile(rem_per: int, best_rem_tile: Any, rebuild_quick: bool) -> bool
     if best_rem_tile is None:
         return True
     return bool(rebuild_quick) and str(getattr(best_rem_tile, "tag", "")).startswith("quick")
+
+
+def cavity_reserve_s(prof: dict[str, Any]) -> float:
+    """Seconds taken off the Phase-3 squeeze deadline so the wp22_cavity pass (+1 s slack) fits before SLP. 0 when off."""
+    if not prof.get("wp22_cavity", False):
+        return 0.0
+    return float(prof.get("wp22_cavity_s", 20)) + 1.0
+
+
+def cavity_can_run(rem_to_work_deadline: float, cavity_s: float, slp_keep_s: float) -> bool:
+    """Run the cavity pass only if it fits and still leaves the SLP reserve before work_deadline."""
+    return float(rem_to_work_deadline) >= float(cavity_s) + float(slp_keep_s)
 
 
 def variant_tilt_deg(variant: str, mode: str) -> float:
@@ -459,11 +488,18 @@ def solve_wallpaper_router(
     rem_rebuild_quick = bool(prof.get("rem_rebuild_quick", False))
     big_first = bool(prof.get("big_first", False))
     big_first_min_ratio = float(prof.get("big_first_min_ratio", 10.0))
+    cavity_on = bool(prof.get("wp22_cavity", False))
+    cavity_s = float(prof.get("wp22_cavity_s", 20))
+    cavity_order = str(prof.get("wp22_cavity_order", "area_desc"))
+    if cavity_on:
+        _cav_dir = SCRIPT_DIR.parent / "wp22_opus_r2" / "cavity"  # repo layout; on GHA cavity_lns.py sits next to trial.py
+        if _cav_dir.is_dir() and str(_cav_dir) not in sys.path:
+            sys.path.append(str(_cav_dir))
 
     hard_deadline = T0 + float(budget_s) - 3.5
     work_deadline = T0 + float(budget_s) - 5.5
     slp_reserve = 5.0
-    squeeze_deadline = work_deadline - slp_reserve
+    squeeze_deadline = work_deadline - slp_reserve - cavity_reserve_s(prof)
     mono_to_perf = time.perf_counter() - time.monotonic()
 
     tilt_deg = variant_tilt_deg(variant, mode)
@@ -1769,6 +1805,46 @@ def solve_wallpaper_router(
                 add_wall(res[0], res[1])
                 add_wall(res[0], res[2])
         evaluate_dp(f"p3w{p3_iter}")
+
+    # ------------------------------------------------------------------
+    # Phase 3.5 (wp22_cavity only): Cavity Ruin-and-Recreate on the best N+1 strip, before SLP
+    # ------------------------------------------------------------------
+    if cavity_on and inc.best_n < ub:
+        cav_t = inc.best_n + 1
+        cav_e = best_overall_entry(cav_t)
+        rem_cav = rem_s(work_deadline)
+        if cav_e is None or not (length < cav_e[0] <= length * SQUEEZE_REACH_ALL):
+            logger.log("wp22_cavity_skip", reason="no_strip_in_reach", target_n=cav_t, strip_len=round(cav_e[0], 2) if cav_e else None)
+        elif not cavity_can_run(rem_cav, cavity_s, slp_reserve):
+            logger.log("wp22_cavity_skip", reason="no_time", target_n=cav_t, rem_s=round(rem_cav, 2), need_s=cavity_s + slp_reserve)
+        else:
+            import cavity_lns as cav_mod  # opt-in only; shipped in the GHA payload as cavity_lns.py
+
+            c_len, c_t, c_o, c_v, c_src = cav_e
+            c_tuples, _ = tv2.chain_to_placed_tuples(c_t, c_o, c_v, pieces, add_circle_slack=False)
+            _, c_norm, _, _ = tv2._layout_from_placed_tuples(c_tuples, pieces)
+            c_cfg = cav_mod.CavityConfig(seconds=int(cavity_s), seed=next(seeds), workers=workers, order=cavity_order)
+            c_new, c_info = cav_mod.cavity_ruin_recreate(
+                spyrrow_mod, data, pieces, c_norm, cfg=c_cfg, policy=policy, validate_fn=validate_layout,
+                start_relief=min(max(t.relief for t in c_t), tv2.SQUEEZE_RELIEF_MAX),
+            )
+            for ev in c_cfg.events:
+                logger.log("wp22_" + str(ev.get("event")), **{k: v for k, v in ev.items() if k != "event"})
+            adopted_c = False
+            if c_new is not None:
+                c_layout, c_norm2, c_ext, _ = tv2._layout_from_placed_tuples(c_new, pieces)
+                if c_ext < c_len - 0.02:
+                    c_tile = tv2.Tile(
+                        sets=cav_t, extent=c_ext, layout=c_layout, pieces=pieces, width=width, placed_tuples=c_norm2,
+                        allow_180_flip=policy.allow_180_flip, tag="p3_cavity", relief=min(max(t.relief for t in c_t), tv2.SQUEEZE_RELIEF_MAX),
+                    )
+                    best_strip_all[cav_t] = (c_ext, [c_tile], [0.0], [0], "p3_cavity")
+                    if c_ext <= length - tv2.EPSILON:
+                        adopted_c = inc.try_adopt(tv2.combine_chain_to_contest([c_tile], [0.0], [0], pieces), "p3_cavity")
+            logger.log(
+                "wp22_cavity_done", target_n=cav_t, src=c_src, before=round(c_len, 2), ok=bool(c_info.get("ok")),
+                reason=c_info.get("reason"), after=c_info.get("extent_out"), gain_mm=c_info.get("gain_mm"), adopted=adopted_c,
+            )
 
     # ------------------------------------------------------------------
     # Phase 4 (~290-294.5s, <= 4.2s): Coupled Rigid-Body HiGHS SLP Finisher

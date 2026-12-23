@@ -40,8 +40,24 @@ class TestModeBExtract(unittest.TestCase):
                  {"event": "done", "best_n": 10, "best_source": "p3_track_p1_1"}],
             )
             _write(root / "c", {"job": "modeS_x", "mode": "S", "dn": 0, "spec": {}}, [], [])
-            rows = mx.extract(root, "B")
-            self.assertEqual([r["case"] for r in rows], ["mg_C01", "mg_C02"])
+            # no `done` on the trial side and no `dn`: must be an error, not a tie
+            _write(
+                root / "d",
+                {"job": "modeB_wp21_cleanfix__mg_C03_42", "mode": "B", "spec": {"case": "mg_C03", "seed": 42}},
+                [{"event": "done", "best_n": 10, "best_source": "dp_p1a"}],
+                [{"event": "phase2_done", "mode": "flat_champion"}],
+            )
+            _write(root / "e", {"job": "weird", "mode": 2, "dn": 0, "spec": {}}, [], [])
+            unknown: list = []
+            rows = mx.extract(root, "B", unknown)
+            self.assertEqual(len(unknown), 1)
+            self.assertIn("mode=2", unknown[0])
+            self.assertEqual([r["case"] for r in rows], ["mg_C01", "mg_C02", "mg_C03"])
+            self.assertIsNone(rows[2]["trial"]["best_n"])
+            s_err = mx.summarize(rows)
+            self.assertEqual(s_err["by_result"], {"loss": 1, "tie": 1, "error": 1})
+            self.assertEqual(s_err["errors"], ["modeB_wp21_cleanfix__mg_C03_42"])
+            rows = rows[:2]
             r0 = rows[0]
             self.assertEqual(r0["base"]["best_source"], "p3_track_b_1")
             self.assertEqual(r0["base"]["adopt_sources"], ["dp_p1a"])

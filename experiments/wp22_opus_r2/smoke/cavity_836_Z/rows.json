@@ -1,0 +1,36 @@
+[
+ {
+  "case": "set_000836",
+  "mode": "Z",
+  "variant": "wp22_cavity",
+  "budget": 60,
+  "seed": 8675309,
+  "rc": 0,
+  "wall_s": 20.69,
+  "timeout": false,
+  "best_n_logged": 30,
+  "best_source": "p3_track_b_2",
+  "best_next_len": null,
+  "markers": [
+   "wp22_cavity_skip"
+  ],
+  "wp22_events": [
+   {
+    "t": 20.547,
+    "event": "wp22_cavity_skip",
+    "reason": "no_strip_in_reach",
+    "target_n": 31,
+    "strip_len": null
+   }
+  ],
+  "tilt_deg": 0.0,
+  "exact_lock_ok": true,
+  "valid": true,
+  "n": 30,
+  "cov": 79.6071,
+  "margin_ok": true,
+  "gap_lb": 1.0083640879554707,
+  "ori_ok": true,
+  "ok": true
+ }
+]

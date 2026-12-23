@@ -1,0 +1,108 @@
+[
+ {
+  "case": "set_000650",
+  "mode": "Z",
+  "variant": "wp22_cavity",
+  "budget": 60,
+  "seed": 8675309,
+  "rc": 0,
+  "wall_s": 42.16,
+  "timeout": false,
+  "best_n_logged": 15,
+  "best_source": "dp_quick1",
+  "best_next_len": 6122.06,
+  "markers": [
+   "wp22_cavity_done",
+   "wp22_cavity_found"
+  ],
+  "wp22_events": [
+   {
+    "t": 42.016,
+    "event": "wp22_cavity_found",
+    "xa": 2024.03,
+    "xb": 2523.79,
+    "free_area": 145736.939,
+    "free_frac": 0.194,
+    "center_frac": 0.371,
+    "extent": 6122.065,
+    "x0": 0.0,
+    "n_ruined": 58,
+    "n_right": 321
+   },
+   {
+    "t": 42.016,
+    "event": "wp22_cavity_done",
+    "target_n": 16,
+    "src": "p3_tb_1",
+    "before": 6122.06,
+    "ok": false,
+    "reason": "no_gain",
+    "after": 6274.577,
+    "gain_mm": -152.512,
+    "adopted": false
+   }
+  ],
+  "tilt_deg": 0.0,
+  "exact_lock_ok": true,
+  "valid": true,
+  "n": 15,
+  "cov": 79.4929,
+  "margin_ok": true,
+  "gap_lb": 1.0100171650001357,
+  "ori_ok": true,
+  "ok": true
+ },
+ {
+  "case": "set_000384",
+  "mode": "Z",
+  "variant": "wp22_cavity",
+  "budget": 60,
+  "seed": 8675309,
+  "rc": 0,
+  "wall_s": 45.42,
+  "timeout": false,
+  "best_n_logged": 17,
+  "best_source": "dp_quick1",
+  "best_next_len": 6008.57,
+  "markers": [
+   "wp22_cavity_done",
+   "wp22_cavity_found"
+  ],
+  "wp22_events": [
+   {
+    "t": 42.687,
+    "event": "wp22_cavity_found",
+    "xa": 2767.433,
+    "xb": 3166.342,
+    "free_area": 144379.936,
+    "free_frac": 0.241,
+    "center_frac": 0.494,
+    "extent": 6008.571,
+    "x0": 0.0,
+    "n_ruined": 23,
+    "n_right": 119
+   },
+   {
+    "t": 42.687,
+    "event": "wp22_cavity_done",
+    "target_n": 18,
+    "src": "p3_tb_1",
+    "before": 6008.57,
+    "ok": false,
+    "reason": "no_gain",
+    "after": 6099.705,
+    "gain_mm": -91.134,
+    "adopted": false
+   }
+  ],
+  "tilt_deg": 0.0,
+  "exact_lock_ok": true,
+  "valid": true,
+  "n": 17,
+  "cov": 75.3268,
+  "margin_ok": true,
+  "gap_lb": 1.010044358330571,
+  "ori_ok": true,
+  "ok": true
+ }
+]
