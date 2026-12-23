@@ -232,6 +232,39 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "use_wallpaper": False,
         "tilt_deg": 2.0,
     },
+    # --- wp22_champ_z: tight_y p2 rescue + clean flat_guard + safe_deadline ---
+    "wp22_champ_z": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 45.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "tight_y_rescue": True,
+        "clean_flat_guard": True,
+        "wall_override_pp": 0.020,
+        "safe_deadline": True,
+    },
+    # --- wp22_final_z: Unified Mode Z Champion (wp22_champ_z + Opus rem_rebuild_quick for rem=1 families) ---
+    "wp22_final_z": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 45.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "tight_y_rescue": True,
+        "clean_flat_guard": True,
+        "wall_override_pp": 0.020,
+        "safe_deadline": True,
+        "rem_rebuild_quick": True,
+    },
 }
 
 
@@ -440,14 +473,20 @@ def solve_wallpaper_router(
     p2_dual_margin_pp = float(prof.get("p2_dual_margin_pp", 0.0))
     use_wallpaper = bool(prof.get("use_wallpaper", True))
     rem_rebuild_quick = bool(prof.get("rem_rebuild_quick", False))
+    tight_y_rescue = bool(prof.get("tight_y_rescue", False))
+    clean_flat_guard = bool(prof.get("clean_flat_guard", False))
+    wall_override_pp = float(prof.get("wall_override_pp", 9.9))
+    safe_deadline = bool(prof.get("safe_deadline", False))
 
-    hard_deadline = T0 + float(budget_s) - 3.5
-    work_deadline = T0 + float(budget_s) - 5.5
+    tilt_deg = variant_tilt_deg(variant, mode)
+    # Extra 5.0s reserve prevents late 500-piece / 10-orientation Phase 3 sparrow calls from overshooting 300.0s.
+    extra_dl = 5.0 if (safe_deadline or (mode == "B" and tilt_deg > 0.0)) else 0.0
+    hard_deadline = T0 + float(budget_s) - (3.5 + extra_dl)
+    work_deadline = T0 + float(budget_s) - (5.5 + extra_dl)
     slp_reserve = 5.0
     squeeze_deadline = work_deadline - slp_reserve
     mono_to_perf = time.perf_counter() - time.monotonic()
 
-    tilt_deg = variant_tilt_deg(variant, mode)
     policy = OrientationPolicy(mode=mode, tilt_deg=tilt_deg)
     rotated = float(orig_data["W"]) > float(orig_data["L"])
     data = rotate_instance_w_gt_l(orig_data) if rotated else orig_data
@@ -974,8 +1013,16 @@ def solve_wallpaper_router(
     top_a = lib_all.top_tiles(3, distinct_sets_first=True)
     target_n_p2 = inc.best_n + 1
     win_sym, win_pt = best_wallpaper(target_n_p2)
-    flat_next_entry = best_strip_all.get(target_n_p2)
-    flat_next_len = flat_next_entry[0] if flat_next_entry is not None else math.inf
+    if clean_flat_guard:
+        flat_only_cands = [
+            x[0]
+            for x in (best_strip_all.get(target_n_p2), best_strip_disc.get(target_n_p2))
+            if x is not None and not str(x[4]).startswith(("p1_", "p2_"))
+        ]
+        flat_next_len = min(flat_only_cands) if flat_only_cands else math.inf
+    else:
+        flat_next_entry = best_strip_all.get(target_n_p2)
+        flat_next_len = flat_next_entry[0] if flat_next_entry is not None else math.inf
 
     smalln_eligible = (
         use_direct_smalln
@@ -990,7 +1037,10 @@ def solve_wallpaper_router(
         and win_sym is not None
         and win_pt is not None
         and win_eff_rho >= best_flat_rho() + gate_pp
-        and flat_next_len > length + flat_guard_mm
+        and (
+            flat_next_len > length + flat_guard_mm
+            or win_eff_rho >= best_flat_rho() + wall_override_pp
+        )
     )
 
     if top_a and rem_s(squeeze_deadline) >= p2_sec + 36.0:
@@ -1523,7 +1573,12 @@ def solve_wallpaper_router(
             cur_len, cur_t, cur_o, cur_v, src_tag = e_all
             tried_all[target_n] = cur_len
             tb_dl_perf = min(squeeze_deadline, time.monotonic() + 38.0) + mono_to_perf
-            new_len, new_t, new_o, new_v, tr = tv2.track_b_seam_squeeze(
+            tb_fn = (
+                wl.track_b_single_tile_tight_y
+                if (tight_y_rescue and len(cur_t) == 1)
+                else tv2.track_b_seam_squeeze
+            )
+            new_len, new_t, new_o, new_v, tr = tb_fn(
                 spyrrow_mod,
                 data,
                 pieces,
@@ -1625,19 +1680,22 @@ def solve_wallpaper_router(
         # Step 3.3: Razor-Fine / Deep Exploration 180-deg Rescue on Close Strips (<= +45 mm)!
         best_e = best_overall_entry(target_n)
         rc = rescue_cnt.get(target_n, 0)
+        min_res_rem = 15.0 if (safe_deadline or (mode == "B" and tilt_deg > 0.0)) else 11.0
         if (
             can_squeeze
             and best_e is not None
             and length < best_e[0] <= length + 45.0
             and rc < 3
-            and rem_b >= 11.0
+            and rem_b >= min_res_rem
         ):
             rescue_cnt[target_n] = rc + 1
             cur_len, cur_t, cur_o, cur_v, src_tag = best_e
-            r_sec = int(min(18, max(8, rem_b - 1.5)))
+            r_pad = 4.5 if (safe_deadline or (mode == "B" and tilt_deg > 0.0)) else 1.5
+            r_sec = int(min(18, max(8, rem_b - r_pad)))
             rev_flag = bool(policy.allow_180_flip and (rc % 2 == 0))
             ov_res = SQUEEZE_OVERRIDES_RAZOR if (cur_len <= length + 18.0) else tv2.SQUEEZE_OVERRIDES_EXPLORE
-            sq_res, out_res = tv2.whole_strip_spyrrow_squeeze(
+            ws_fn = wl.whole_strip_spyrrow_squeeze_tight_y if tight_y_rescue else tv2.whole_strip_spyrrow_squeeze
+            sq_res, out_res = ws_fn(
                 spyrrow_mod,
                 data,
                 pieces,

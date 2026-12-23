@@ -536,3 +536,279 @@ def direct_full_n_solve(
         "final_len": round(best_t.extent, 2),
         "wall_s": round(time.monotonic() - t0, 2),
     }
+
+
+def squeeze_placed_spyrrow_tight_y(
+    spyrrow_mod: Any,
+    problem: dict[str, Any],
+    pieces: dict[str, Any],
+    placed_tuples: list[tuple[str, float, float, float]],
+    extent: float,
+    counts: dict[str, int],
+    *,
+    sets: int,
+    seconds: int,
+    seed: int,
+    workers: int,
+    policy: OrientationPolicy,
+    validate_fn: Any,
+    start_relief: float = 0.0,
+    exploration_s: int = 2,
+    fine_overrides: bool = False,
+    custom_overrides: dict[str, Any] | None = None,
+    tag: str = "squeeze_ty",
+) -> tv2.Tile | None:
+    """Continuous-360 micro-squeeze supporting tight-Y `p2` (`y_mirror = W`) strips up to `W`.
+
+    Fixes the `30/30` silent failure of `tv2.squeeze_placed_spyrrow` on `p3_tw_p2_*` strips where
+    `span_y` reaches `1499.996 mm > W - HEIGHT_TRIM (1499.980 mm)`.
+    """
+    if seconds < 2 or not placed_tuples:
+        return None
+    width = float(problem["W"])
+    bbs = [up._piece_geom(pid, ang, x, y, pieces)[2] for pid, ang, x, y in placed_tuples]
+    in_min_y = min(b[1] for b in bbs)
+    in_max_y = max(b[3] for b in bbs)
+    span_y = in_max_y - in_min_y
+    if span_y <= width - tv2.HEIGHT_TRIM - 1e-4:
+        return tv2.squeeze_placed_spyrrow(
+            spyrrow_mod,
+            problem,
+            pieces,
+            placed_tuples,
+            extent,
+            counts,
+            sets=sets,
+            seconds=seconds,
+            seed=seed,
+            workers=workers,
+            policy=policy,
+            validate_fn=validate_fn,
+            start_relief=start_relief,
+            exploration_s=exploration_s,
+            fine_overrides=fine_overrides,
+            custom_overrides=custom_overrides,
+            tag=tag,
+        )
+
+    options = {k: v for k, v in tv2.SPARROW_OPTIONS.items() if k != "narrow_concavity_cutoff"}
+    orientations = policy.spyrrow_squeeze_orientations(pieces)
+    expl = max(1, min(int(exploration_s), int(seconds) - 1))
+    cmpr = max(1, int(seconds) - expl)
+    relief = float(start_relief)
+    ov = custom_overrides if custom_overrides is not None else (
+        tv2.SQUEEZE_OVERRIDES_FINE if fine_overrides else tv2.SQUEEZE_OVERRIDES
+    )
+
+    pad_y = 0.0003
+    eff_h = max(width - tv2.HEIGHT_TRIM, span_y + 2.0 * pad_y)
+    if span_y <= width - 2.0 * pad_y:
+        eff_h = min(width, eff_h)
+
+    result = None
+    while relief <= tv2.SQUEEZE_RELIEF_MAX + 1e-9:
+        sep = tv2.SQUEEZE_SEPARATION - relief
+        x_margin = sep + tv2.SQUEEZE_RELIEF + relief
+        y_shift = sep + pad_y - in_min_y
+        strip_height = eff_h + 2.0 * sep
+        state = spyrrow_mod.StripPackingSolution(
+            extent + 2.0 * x_margin + 0.02,
+            [
+                spyrrow_mod.PlacedItem(pid, (x + x_margin, y + y_shift), angle)
+                for pid, angle, x, y in placed_tuples
+            ],
+        )
+        instance = tv2._strip_instance_counts(
+            spyrrow_mod,
+            pieces,
+            counts,
+            strip_height,
+            orientations,
+        )
+        config = spyrrow_mod.StripPackingConfig(
+            total_computation_time=None,
+            exploration_time=expl,
+            compression_time=cmpr,
+            min_items_separation=sep,
+            num_workers=max(1, int(workers)),
+            seed=int(seed),
+            early_termination=False,
+            poly_simpl_tolerance=None,
+            **options,
+        )
+        try:
+            result = instance.solve(config, initial_solution=state, overrides=ov)
+            break
+        except (ValueError, RuntimeError):
+            relief += tv2.SQUEEZE_RELIEF
+
+    if result is None:
+        return None
+    layout = tv2.export_sparrow_custom(result.placed_items, pieces)
+    if layout is None:
+        return None
+    new_ext = max(tv2.right_edge(pl, pieces) for pl in layout["placements"])
+    if sets > 0:
+        if not validate_fn({**problem, "L": math.ceil(new_ext) + 2}, layout)["valid"]:
+            return None
+    else:
+        tops = [y for pl in layout["placements"] for y in tv2._ys(pl, pieces)]
+        if min(tops) < -tv2.EPSILON or max(tops) > width + tv2.EPSILON:
+            return None
+    new_placed = tv2._placed_in_layout(result.placed_items, layout, pieces)
+    return tv2.Tile(
+        sets=sets,
+        extent=new_ext,
+        layout=layout,
+        pieces=pieces,
+        width=width,
+        placed_tuples=new_placed,
+        allow_180_flip=policy.allow_180_flip,
+        counts=counts,
+        tag=tag,
+        relief=min(tv2.SQUEEZE_RELIEF_MAX, relief),
+    )
+
+
+def whole_strip_spyrrow_squeeze_tight_y(
+    spyrrow_mod: Any,
+    problem: dict[str, Any],
+    pieces: dict[str, Any],
+    tiles: list[tv2.Tile],
+    offsets: list[float],
+    variants: list[int],
+    *,
+    target_n: int,
+    workers: int,
+    seconds: int,
+    seed: int,
+    policy: OrientationPolicy,
+    validate_fn: Any,
+    exploration_s: int = 2,
+    fine_overrides: bool = False,
+    custom_overrides: dict[str, Any] | None = None,
+    reverse_strip: bool = False,
+) -> tuple[tv2.Tile | None, float]:
+    """Tight-Y-safe replacement for `tv2.whole_strip_spyrrow_squeeze`."""
+    if seconds < 5 or not tiles:
+        return None, math.inf
+    if reverse_strip and policy.allow_180_flip:
+        tiles, offsets, variants = tv2.reverse_chain_180(tiles, offsets, variants)
+    flat, ext = tv2.chain_to_placed_tuples(tiles, offsets, variants, pieces, add_circle_slack=True)
+    counts: Counter[str] = Counter()
+    for t in tiles:
+        counts.update(t.counts)
+    init_relief = min(max(t.relief for t in tiles), tv2.SQUEEZE_RELIEF_MAX)
+    sq = squeeze_placed_spyrrow_tight_y(
+        spyrrow_mod,
+        problem,
+        pieces,
+        flat,
+        ext,
+        dict(counts),
+        sets=target_n,
+        seconds=seconds,
+        seed=seed,
+        workers=workers,
+        policy=policy,
+        validate_fn=validate_fn,
+        start_relief=init_relief,
+        exploration_s=exploration_s,
+        fine_overrides=fine_overrides,
+        custom_overrides=custom_overrides,
+        tag=f"whole_ty_{'rev' if reverse_strip else 'fwd'}_n{target_n}",
+    )
+    if sq is None:
+        return None, math.inf
+    return sq, sq.extent
+
+
+def track_b_single_tile_tight_y(
+    spyrrow_mod: Any,
+    problem: dict[str, Any],
+    pieces: dict[str, Any],
+    tiles: list[tv2.Tile],
+    offsets: list[float],
+    variants: list[int],
+    *,
+    target_n: int,
+    workers: int,
+    deadline: float,
+    policy: OrientationPolicy,
+    validate_fn: Any,
+    seed_iter: Any,
+) -> tuple[float, list[tv2.Tile], list[float], list[int], list[dict[str, Any]]]:
+    """Tight-Y-safe Track B (`whole_fwd` + `180-deg whole_rev`) for single-tile Track-W strips."""
+    L = float(problem["L"])
+    cur_tiles, cur_offs, cur_vars = list(tiles), list(offsets), list(variants)
+    cur_len = cur_offs[-1] + cur_tiles[-1].extent
+    trace: list[dict[str, Any]] = []
+
+    rem = deadline - time.perf_counter()
+    if cur_len > L - tv2.EPSILON and rem >= 10.0:
+        sec2 = int(min(20, max(8, rem * 0.56)))
+        use_fine = cur_len <= L + 18.0
+        sq_w, out_w = whole_strip_spyrrow_squeeze_tight_y(
+            spyrrow_mod,
+            problem,
+            pieces,
+            cur_tiles,
+            cur_offs,
+            cur_vars,
+            target_n=target_n,
+            workers=workers,
+            seconds=sec2,
+            seed=next(seed_iter),
+            policy=policy,
+            validate_fn=validate_fn,
+            exploration_s=1 if use_fine else 2,
+            fine_overrides=use_fine,
+        )
+        trace.append(
+            {
+                "mode": f"tb_ty_whole_fwd{'_fine' if use_fine else ''}",
+                "n_tiles": 1,
+                "before": round(cur_len, 2),
+                "after": round(out_w, 2) if math.isfinite(out_w) else None,
+                "gain_mm": round(cur_len - out_w, 2) if math.isfinite(out_w) else None,
+                "sec": sec2,
+            }
+        )
+        if sq_w is not None and out_w < cur_len - 0.02:
+            cur_tiles, cur_offs, cur_vars, cur_len = [sq_w], [0.0], [0], out_w
+
+    rem = deadline - time.perf_counter()
+    if policy.allow_180_flip and cur_len > L - tv2.EPSILON and cur_len <= L + 45.0 and rem >= 9.0:
+        sec3 = int(min(16, max(7, rem - 1.5)))
+        use_fine_r = cur_len <= L + 16.0
+        sq_r, out_r = whole_strip_spyrrow_squeeze_tight_y(
+            spyrrow_mod,
+            problem,
+            pieces,
+            cur_tiles,
+            cur_offs,
+            cur_vars,
+            target_n=target_n,
+            workers=workers,
+            seconds=sec3,
+            seed=next(seed_iter),
+            policy=policy,
+            validate_fn=validate_fn,
+            exploration_s=2 if not use_fine_r else 1,
+            fine_overrides=use_fine_r,
+            reverse_strip=True,
+        )
+        trace.append(
+            {
+                "mode": f"tb_ty_whole_rev180{'_fine' if use_fine_r else ''}",
+                "n_tiles": 1,
+                "before": round(cur_len, 2),
+                "after": round(out_r, 2) if math.isfinite(out_r) else None,
+                "gain_mm": round(cur_len - out_r, 2) if math.isfinite(out_r) else None,
+                "sec": sec3,
+            }
+        )
+        if sq_r is not None and out_r < cur_len - 0.02:
+            cur_tiles, cur_offs, cur_vars, cur_len = [sq_r], [0.0], [0], out_r
+
+    return cur_len, cur_tiles, cur_offs, cur_vars, trace
