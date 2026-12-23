@@ -1,4 +1,4 @@
-# WP22 Vòng 2 · Commit 2–4 — Phản biện log GHA thật, Go/No-Go Big-Jump, variant `wp22_remfix` + `wp22_bigfirst` (Claude Opus, máy cá nhân)
+# WP22 Vòng 2 · Commit 2–5 — Phản biện log GHA thật, Go/No-Go Big-Jump, variant `wp22_remfix` + `wp22_bigfirst` + `wp22_cavity` (Claude Opus, máy cá nhân)
 
 Nhánh: `research/wp22-opus-r2-bigjump`, nối sau Commit 1 `e0cd4b89` (Mini Garment v2). Đề: [docs/CLAUDE_OPUS_ROUND2_BRIEF.md](../../docs/CLAUDE_OPUS_ROUND2_BRIEF.md). Phạm vi đã đổi giữa chừng theo chủ dự án: không chạy 9 ca sát mép tuần tự; mỗi hướng chỉ 2–3 ca × 20–30 s để chứng minh cơ chế; không làm lại `tight_y` cho p2, SLP Phase 4 dài hơn, Universal End-Cap ExplPin (đội GHA đã có).
 
@@ -9,13 +9,17 @@ Nhánh: `research/wp22-opus-r2-bigjump`, nối sau Commit 1 `e0cd4b89` (Mini Gar
 | (a) `set_000153` thua 5/6 | Log GHA: không phải cổng định tuyến (Flat hòa 1/3, Wall hòa 1/4). Chỗ sửa đúng: cổng phần dư Wall Phase 2 (`trial_wallpaper.py:1046`) đóng vì `best_for(1)` luôn là `quick1` | **GO opt-in `wp22_remfix`** cho GHA đo; lợi chỉ là giả thuyết |
 | (a′) `after: null` sau Track W | P1 local: 3/12 → 0/12 (xác nhận cơ chế) | Trùng `tight_y` của đội GHA; không làm |
 | (a″) `flat_guard` bị nhiễm bởi chính Wall | Log `set_000650` s271828 | Ghi nhận; không làm |
-| (b) Cavity / Window LNS | P2 local n = 5 trên dải chưa siết: không so được với dải GHA | **Chưa kết luận, GHA đo.** `win` dùng chính primitive End-Cap, trùng wave Universal End-Cap ExplPin. Cavity Ruin-and-Recreate do một chat khác làm riêng |
+| (b) Cavity / Window LNS | P2 local n = 5 trên dải chưa siết: không so được với dải GHA. `win` trùng End-Cap ExplPin. Cavity Ruin-and-Recreate: ca synthetic đóng được khoảng rỗng giữa dải, smoke 60 s 3/3 hợp lệ | **GO opt-in `wp22_cavity`** (Commit 5, mục 4.1) cho GHA đo, 24 cặp; DEFER nếu `cavity_repaired` ≈ 0 |
 | (c-3a) Two-Stage Big-First | P3: cơ chế chạy, hợp lệ 4/4 trên Group C v2; mini-smoke 60 s 2/2 hợp lệ, cả 2 giai đoạn chạy | **GO opt-in `wp22_bigfirst`** (Commit 4) cho GHA đo, 36 cặp |
 | (c-3b) Mode B khóa 0° | P4 + log GHA | **DEFER** cho wave `mg18-v2`; công cụ trích `analysis/modeb_extract.py` (Commit 4) |
 
 Chưa phân tích: `set_000138` s42 và `set_000203` s42 (2/7 ca thua). Chủ thu hẹp phạm vi lúc 01:30 nên để ngoài. Số sẵn có: `138` p2 `k = 1`, dư 11,10 mm (sau SLP 6009,48); `203` p1 `k = 2`, dư 7,77 mm (sau SLP 6005,84). Cả hai có Track W chạy, nên không cùng lỗi phần dư với `153`.
 
-Code: Commit 2 không đổi hành vi solver. Commit 3 thêm `wp22_remfix` (opt-in, chỉ thêm 1 cờ profile) và `--cases` / `--variants` cho `build_wp21_configs.py --suite confirm5`. Commit 4 thêm `wp22_bigfirst` (opt-in, Phase 1A CPU 2, mục 5 · 3a), `wallpaper_lib.big_first_split` / `big_first_eligible` / `two_stage_big_first` (hàm mới), `--cases` cho `--suite mini_garment`, và `analysis/modeb_extract.py`. Mặc định của `wp21_cleanfix`, `wp21_flat_only` và mọi variant cũ giữ nguyên (mục 2.2, mục 5, mục 7). Ngoài ra còn `zl_fixes.py` + `test_zl_fixes.py` (bản sao squeeze chỉ dùng cho P1, không vào solver) và `mini_smoke_r2.py`.
+Code: Commit 2 không đổi hành vi solver. Commit 3 thêm `wp22_remfix` (opt-in, chỉ thêm 1 cờ profile) và `--cases` / `--variants` cho `build_wp21_configs.py --suite confirm5`. Commit 4 thêm `wp22_bigfirst` (opt-in, Phase 1A CPU 2, mục 5 · 3a), `wallpaper_lib.big_first_split` / `big_first_eligible` / `two_stage_big_first` (hàm mới), `--cases` cho `--suite mini_garment`, và `analysis/modeb_extract.py`. Commit 5 thêm `wp22_cavity` (opt-in, giữa Phase 3 và SLP, mục 4.1), cherry-pick module `experiments/wp22_opus_r2/cavity/` (commit gốc `e7290dae` → `36e7e8b0` trên nhánh này), và sửa `build_wp21_configs.py`: mọi lần chạy có `--cases` **hoặc** `--variants` đều ghi `plan_/config_<run-tag>.json`. Mặc định của `wp21_cleanfix`, `wp21_flat_only` và mọi variant cũ giữ nguyên (mục 2.2, mục 4.1, mục 5, mục 7).
+
+**Số dòng:** mọi `trial_wallpaper.py:NNN` trong mục 1–3 là số dòng ở `3b52f209` (Commit 2). Ở Commit 5: cổng Phase 1A `:781`, móc Big-First `:875`, guard Phase 2 `:1075`, cổng Phase 2 (`p2_sec + 36.0`) `:1078`, cổng phần dư `:1157`, `rk` `:1198`, nhánh Flat `rem_missing` `:1274`, `squeeze_deadline` `:502`, Phase 3.5 Cavity `:1810`, bản trải Wall vào `best_strip_all` `:697`.
+
+**Seed đã chạy ở local:** 577215 và 662607 đã chạy local (P6 của Commit 3, mini-smoke của Commit 4) để kiểm cơ chế. Không có tham số nào chỉnh theo chúng. Hai wave đã commit (`wp22r2-remfix-153`, `wp22r2-bigfirst-mgC`) giữ nguyên vì đội GHA có thể đang chạy. Seed local khác: 42, 7, 11, 141421, 161803, 271828, 8675309 (smoke Cavity). Ngoài ra còn `zl_fixes.py` + `test_zl_fixes.py` (bản sao squeeze chỉ dùng cho P1, không vào solver) và `mini_smoke_r2.py`.
 
 ---
 
@@ -114,7 +118,8 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
 | 577215 | `quick1` (224,01) | đóng | **mở** | 1 | 221,43 | hợp lệ, n = 1 | ✓ (1,050) | `p2f_d_k1` |
 | 662607 | `quick1` (223,53) | đóng | **mở** | 1 | 223,67 | hợp lệ, n = 1 | ✓ (1,025) | `p2f_d_k1` |
 
-  - Số mm ở bảng không phải bằng chứng lợi (n = 2, tile chưa squeeze; trial còn squeeze `s_f` giây). Cổng mở thật trong Phase 2 **chỉ thấy được trên GHA 300 s**.
+  - P6 **chỉ gọi tay** `need_rem_tile` và `tv2.build_tile_spyrrow` (với `k_win = 2`, `best_n = 28` gõ cứng). Nó không chạy đường solver thật, tức `need_per_rem` → closure `_p2_1cpu_flat_sup` → `add_discrete`. Tile mới chỉ ngắn hơn `quick1` ở **1/2 seed** (577215: −2,58 mm; 662607: +0,14 mm). Số mm không phải bằng chứng lợi (n = 2, tile chưa squeeze). Cổng mở thật trong Phase 2 **chỉ thấy được trên GHA 300 s**.
+  - **Đánh đổi:** dưới `wp22_remfix`, CPU Flat dựng tile `rem_per` (1 bộ) thay vì `k1` (4 bộ), nên bỏ một lượt build + squeeze `k1` (`p2f_d_k4` / `p2f_sq_k4`) mà `wp21_cleanfix` có.
 - **Đội GHA cần xem trong `events.jsonl` của `wp22_remfix`:** `phase2_done` có `mode = wallpaper_champion_*` và 3 trường mới (chỉ có ở `wp22_remfix`): `rem_per`, `need_per_rem` (phải `true` khi `rem_best` chỉ có `quick1`), `rem_best` (tag các tile phần dư lúc kết thúc Phase 2; có `p2f_d_k1` / `p2f_sq_k1` nghĩa là tile mới đã dựng xong). Sau đó là `phase3_track_wall` (`unroll_len`, `pincap_len`) và `done.best_n` / `best_next_len`. Lượt rơi vào `flat_champion` không đi qua cổng này, nên cơ chế không áp dụng.
 
 ## 3. Phát hiện C — Mode B (13 thua, 7 thắng)
@@ -147,6 +152,68 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
 - Không có phần "Cavity" thật: probe không tìm vùng rỗng/cụm đè giữa dải. Một cửa sổ giữa dải chỉ làm ngắn dải nếu phần bên phải được bỏ ghim và trượt sang trái.
 - **Quyết định:** chưa kết luận, GHA đo. `win` không làm variant riêng vì trùng End-Cap ExplPin. **Cavity Ruin-and-Recreate** do một chat khác làm riêng (`experiments/wp22_opus_r2/cavity/`, nhánh khác); commit này không đụng thư mục đó. Không viết Rust.
 
+### 4.1 `wp22_cavity` — Cavity Ruin-and-Recreate (Commit 5, opt-in, GHA đo)
+
+Module: `experiments/wp22_opus_r2/cavity/cavity_lns.py`, cherry-pick từ chat Cavity (`e7290dae`). Hand-over: `bench/work/conductor_r2/handover-cavity.md` (ngoài repo).
+
+**Cơ chế.** Độ dài dải là x lớn nhất. Khoảng rỗng giữa dải chỉ làm dải ngắn đi nếu các mảnh bên phải nó trượt được sang trái. Module làm ba bước:
+1. `find_cavity`: chia dải thành slab 25 mm, chọn cửa sổ (~1 đường kính mảnh lớn nhất) có diện tích trống lớn nhất. Tâm cửa sổ phải nằm trong [10 %, 85 %] độ dài (đầu phải là việc của End-Cap).
+2. `split_ruin`: PINNED = mảnh nằm hẳn bên trái cửa sổ (ghim). RUINED = mảnh trong cửa sổ. RIGHT = mọi mảnh bên phải (không ghim).
+3. Ruin: xếp RUINED thành cột ở phải dải (`area_desc`). Recreate: `optimize_pinned_cap` explore-enabled kéo cả RUINED lẫn RIGHT sang trái. Chỉ nhận khi `validate_layout` hợp lệ **và** dải ngắn hơn ≥ 0,05 mm.
+
+| Mục | End-Cap (`pinned_core_endcap_flatten_v2`) | `wp22_cavity` (`cavity_ruin_recreate`) |
+|---|---|---|
+| Đầu vào | tile tuần hoàn p1/p2 (`copies`, `slice_period`) | mọi dải hợp lệ (Flat, Wall, Track B, Rescue) |
+| Vùng mở | ≤ 4 bản sao ở **hai đầu** | cửa sổ trống nhất **giữa dải** + mọi mảnh bên phải |
+| Phần ghim | cả lõi giữa (0 mm) | chỉ phần bên trái cửa sổ |
+| Ruin | không | có (xếp lại thành cột, đổi thứ tự) |
+| Primitive Rust | `_run_one_pinned_cap_v2` × 2 | `_run_one_pinned_cap_v2` × 1 (cùng primitive) |
+
+Khác biệt thật nằm ở cách chọn vùng ghim / vùng mở và ở bước Ruin. Nếu layout không có khoảng rỗng giữa dải, `wp22_cavity` không hơn End-Cap.
+
+**Ca synthetic (hand-over §5, 1 seed, demo cơ chế).** Giải N bộ 14 s, rồi đẩy mọi mảnh có tâm > `gap_at` × độ dài sang phải G mm (vẫn hợp lệ):
+
+| Ca | gốc | có khoảng rỗng | `endcap_like` | `cavity` |
+|---|---:|---:|---:|---:|
+| `mg_A02` s42, G 600 @ 35 % | 11502 | 12102 | 11571 (chưa đóng) | **11406** |
+| `mg_A01` s7, G 500 @ 40 % | 10958 | 11458 | 11336 | **10982** |
+
+**Điểm móc (Phase 3.5, `trial_wallpaper.py:1810`).** Sau vòng Phase 3 (squeeze, Track W/ExplPin, Track B, Rescue), trước SLP Phase 4.
+- `squeeze_deadline` sớm hơn `wp22_cavity_s + 1` = 21 s (`cavity_reserve_s`, `:502`) để có 20 s mà vẫn giữ nguyên `slp_reserve` 5 s và `work_deadline`.
+- Cổng thuần `cavity_can_run(rem, cavity_s, slp_reserve)`: còn < 25 s thì bỏ, ghi event `wp22_cavity_skip` (`reason = no_time`).
+- Không có dải N+1 trong (L, L·1,045] thì cũng bỏ (`reason = no_strip_in_reach`).
+- Kết quả tốt hơn vào `best_strip_all[N+1]` với nguồn `p3_cavity`, nên SLP Phase 4 có thể siết tiếp. Nếu ≤ L thì `try_adopt`.
+- Cờ profile: `wp22_cavity` (mặc định tắt), `wp22_cavity_s` = 20, `wp22_cavity_order` = `area_desc`.
+- **Base:** `wp21_cleanfix`. Bảng variant không có variant "Universal End-Cap ExplPin" riêng; `wp21_cleanfix` đã chạy ExplPin (`expl_pin: True`).
+- Payload GHA: `cavity_lns.py` chỉ được thêm vào config khi wave có `wp22_cavity` (`needs_cavity_module`). Config cũ sinh lại vẫn y hệt (đã kiểm `plan/config_confirm5.json`: `git diff` rỗng).
+
+**Unit test.** `experiments/wallpaper_router/test_wp22_cavity.py` (4 test): profile = `wp21_cleanfix` + 3 khóa, mọi variant khác có `cavity_reserve_s = 0` (deadline không đổi); cổng thời gian; luật tệp riêng cho `--cases`/`--variants` ở cả `confirm5` lẫn `mini_garment`; payload chỉ có `cavity_lns.py` ở wave Cavity. Cộng 7 test của module (`pytest experiments/wp22_opus_r2/cavity/test_cavity_lns.py`).
+
+**Smoke** (`mini_smoke_r2.py`, Mode Z, 60 s, seed 8675309, 1 tiến trình, spyrrow có `pin_first_n` = `bench/work/spy_bj`). Ở 60 s Phase 1A bị bỏ (vì dự trữ 21 s), nhưng Phase 3 vẫn chạy trên chuỗi `quick1`, nên Phase 3.5 tới được:
+
+| Ca (DEV30) | checker + margin | Event | Cavity | Kết quả |
+|---|:---:|---|---|---|
+| `set_000836` | ✓ (gap 1,0084) | `wp22_cavity_skip` (`no_strip_in_reach`) | — | Track B đã adopt n = 30, chưa có dải 31 |
+| `set_000650` | ✓ (gap 1,0100) | `wp22_cavity_found` → `wp22_cavity_done` | cửa sổ 2024–2524 mm (tâm 37 %), ruin 58, phải 321 | `no_gain` (6122 → 6275), bị từ chối |
+| `set_000384` | ✓ (gap 1,0100) | `wp22_cavity_found` → `wp22_cavity_done` | cửa sổ 2767–3166 mm (tâm 49 %), ruin 23, phải 119 | `no_gain` (6009 → 6100), bị từ chối |
+
+Smoke chứng minh: không crash, checker hợp lệ, cổng bỏ qua có event, Rust Recreate chạy hết 20 s, và lời giải dài hơn bị từ chối. Smoke **không** chứng minh lợi: chưa lượt nào `wp22_cavity_repaired`. Layout 60 s còn lỏng; dải GHA sau Razor + SLP mới là đầu vào thật.
+
+**Wave GHA `wp22_cavity_vs_endcap`.** DEV30 (không UNSEEN): `set_000650`, `000836`, `000384`, `000850` (4 ca sát mép 1,5–5,5 mm ở log GHA). Seed chưa chạy local: 235711, 693147, 101325. `wp21_cleanfix` và `wp22_cavity`, mỗi bên vs V1, cùng ca và cùng seed. Tổng **24 cặp**. Sinh thử: `Wrote plan_wp22r2-cavity-vs-endcap.json (24 pairs)`.
+
+```bash
+python experiments/wallpaper_router/build_wp21_configs.py --suite confirm5 \
+    --cases set_000650 set_000836 set_000384 set_000850 --variants wp21_cleanfix wp22_cavity \
+    --seeds 235711 693147 101325 --run-tag wp22r2-cavity-vs-endcap
+python -m tools.gha_orchestrator prepare  --config experiments/wallpaper_router/config_wp22r2-cavity-vs-endcap.json
+python -m tools.gha_orchestrator dispatch --config experiments/wallpaper_router/config_wp22r2-cavity-vs-endcap.json
+python -m tools.gha_orchestrator watch    --config experiments/wallpaper_router/config_wp22r2-cavity-vs-endcap.json --interval 45
+```
+
+**Đọc kết quả.** Đếm `wp22_cavity_found`, `wp22_cavity_repaired`, `wp22_cavity_skip` (theo `reason`); xem `wp22_cavity_done.gain_mm`, `best_next_len`, `n`, invalid. Giá là Phase 3 ngắn đi 21 s, nên đọc cả cặp mà `wp22_cavity` thua `wp21_cleanfix`.
+- **Luật DEFER:** nếu `wp22_cavity_repaired` ≈ 0 trên layout thật (≤ 1/12 lượt), thì không có khoảng rỗng giữa dải để đóng. DEFER hướng (b).
+- **Luật GO tiếp:** có `repaired` và không mất cặp nào so với `wp21_cleanfix`. Khi đó mở DEV30 đầy đủ.
+
 ## 5. Hướng (c) — chỉ trên Mini Garment v2
 
 ### 3a · Two-Stage Big-First + Small-Pocket-Filler: GO opt-in `wp22_bigfirst` (Commit 4), GHA đo
@@ -160,7 +227,7 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
 | `mg_C06_panel_dress_v2` (N = 12) | 14,6× | S | 13714,0 | **13371,3** | −342,7 |
 | `mg_C06_panel_dress_v2` | 14,6× | B | 12508,3 | **12307,6** | −200,7 |
 
-- Cơ chế chạy được end-to-end và hợp lệ 4/4. Đó là mức luật chủ cho phép đo ở local. Chênh lệch độ dài (n = 4, 30 s, `one` có thể chưa hội tụ) không đủ để kết luận; GHA đo.
+- Cơ chế chạy được end-to-end và hợp lệ 4/4. Đó là mức luật chủ cho phép đo ở local. Chênh lệch độ dài (n = 4, 30 s, `one` có thể chưa hội tụ) không đủ để kết luận; GHA đo. P3 chạy **cấu hình khác solver**: 3 worker so với 1, `exploration_s` 3 so với 2, seed 42. Vì vậy nó không phải bằng chứng trực tiếp cho đường 1 worker ở Phase 1A.
 
 **Variant opt-in `wp22_bigfirst` (Commit 4).** `wp22_bigfirst` = `wp21_flat_only` + `big_first: True` + `big_first_min_ratio: 10.0`. Mọi variant khác không có khóa này.
 - **Điểm móc: Phase 1A, CPU 2**, chỗ mà `wp21_flat_only` dựng `Flat(k_lo)` (`trial_wallpaper.py`, nhánh `k_p2 is None`). Không nằm sau cổng Phase 2 (`:967`). Phase 1A chạy khi còn ≥ `p1a_sec + 30` giây, nên lượt 60 s thấy được cả hai giai đoạn. Lượt 20–30 s thì không, vì Phase 1A bị bỏ qua.
@@ -169,9 +236,9 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
   - Stage 1 (60 % giây): build + squeeze chỉ các loại mảnh lớn, tức tới ≥ 80 % diện tích bộ (`big_first_split`).
   - Stage 2: ghim mảnh lớn, xếp mảnh nhỏ thành 1 hàng bên phải, rồi cho `optimize_pinned_cap` explore-enabled kéo chúng vào hốc.
   - Lời giải qua `validate_layout`. Nếu dài ≤ L thì `try_adopt` (nguồn `p1a_bigfirst`). Nó cũng vào `best_strip_all[best_n + 1]`, nên Phase 3 (Track B / Rescue) có thể siết tiếp.
-- **Giá:** mất `Flat(k_lo)` ở Phase 1A trên bài đủ điều kiện. Vì vậy so với `wp21_flat_only`.
+- **Giá (đánh đổi):** trên bài đủ điều kiện, tile `Flat(k_lo)` bị **thay**, không phải bổ sung. Nó không vào `lib_all`, nên Phase 2 `top_a` và DP chuỗi Flat mất một tile. Vì vậy so với `wp21_flat_only`. Khi đọc wave, xem cả cặp thua có `wp22_bigfirst_done.adopted = false`.
 - **Unit test** `experiments/wallpaper_router/test_wp22_bigfirst.py` (4 test): profile = `wp21_flat_only` + 2 khóa, tilt 0; `big_first_split`; `big_first_eligible` (ngưỡng tỉ lệ, trần mảnh, `target_n = 0`); lọc `--cases` Group C cho `mini_garment`.
-- **Mini-smoke** (`experiments/wp22_opus_r2/mini_smoke_r2.py`, 60 s, 1 tiến trình, seed mới; SHA checker trước = sau). Mỗi lượt có cả `wp22_bigfirst_start` và `wp22_bigfirst_done` với thời gian từng giai đoạn:
+- **Mini-smoke** (`experiments/wp22_opus_r2/mini_smoke_r2.py`, 1 tiến trình; SHA checker trước = sau). Mỗi ca chạy **60 s, cố ý vượt mức 20–30 s của chủ**, vì dưới 60 s Phase 1A bị bỏ qua (cổng `:781` cần ≥ `p1a_sec + 30`). Smoke **chưa chạm đường adopt** (`adopted = false` cả hai ca) và chưa chạy với budget 300 (`p1a_sec = 65`). Mỗi lượt có cả `wp22_bigfirst_start` và `wp22_bigfirst_done` với thời gian từng giai đoạn:
 
 | Bài, mode, seed | checker + margin + khóa góc | `target_n` | Stage 1: mảnh lớn (mm, s) | Stage 2 (s) | Dải 2 giai đoạn (mm) | adopt |
 |---|:---:|---:|---|---:|---:|:---:|
@@ -206,7 +273,7 @@ Phần tóm tắt in ra trả lời câu hỏi "vì sao Mode B giữ 0° mà v�
 - `trial_phase2_mode_by_result`: thua ở nhánh Flat (giả thuyết thuế CPU) hay ở nhánh Wall.
 - `losses_wall_without_track_w`: các cặp thua mà `wp21_cleanfix` đi Wall nhưng Track W không chạy (kiểu `347`).
 
-Unit test `experiments/wp22_opus_r2/test_modeb_extract.py` chạy trên fixture nhỏ (2 cặp B + 1 cặp S, có 1 dòng JSON hỏng). Script chưa chạy trên số thật vì wave `mg18-v2` chưa có kết quả trong repo.
+Unit test `experiments/wp22_opus_r2/test_modeb_extract.py` chạy trên fixture nhỏ: 3 cặp B, 1 cặp S, 1 cặp `mode` lạ, 1 dòng JSON hỏng. Từ Commit 5: cặp thiếu `dn` hoặc thiếu event `done` ở một bên được tính là `error`, không phải hòa (liệt kê trong `errors`). Cặp có `mode` ngoài Z/B/S được báo trong `unknown_mode_pairs` và stderr, không bỏ lặng lẽ. Script chưa chạy trên số thật vì wave `mg18-v2` chưa có kết quả trong repo.
 
 ## 6. Nhãn split và ca UNSEEN đã dùng
 
@@ -229,7 +296,7 @@ python -m tools.gha_orchestrator watch    --config experiments/wallpaper_router/
 ```
 
 - `state_dir` vẫn là `bench/work/wallpaper_router` chung; trạng thái tách theo `run_tag`.
-- **Đọc kết quả:** so `n` của `wp22_remfix` với `wp21_cleanfix` trên 4 seed mới (cặp nào cũng vs V1). Kiểm event ở mục 2.2 (`need_per_rem = true` ở lượt Wall). 4 seed × 1 ca là cỡ mẫu nhỏ: wave này chỉ trả lời "cơ chế có kích hoạt và có kéo `153` về 29 không". Nếu có tín hiệu, wave sau là DEV30 đầy đủ để kiểm không mất ca thắng.
+- **Đọc kết quả:** so `n` của `wp22_remfix` với `wp21_cleanfix` trên 4 seed mới (cặp nào cũng vs V1). Đọc cả **cặp thua**: xem `phase2_done.rem_best` để biết tile `k1` bị bỏ có phải nguyên nhân không. Kiểm event ở mục 2.2 (`need_per_rem = true` ở lượt Wall). 4 seed × 1 ca là cỡ mẫu nhỏ: wave này chỉ trả lời "cơ chế có kích hoạt và có kéo `153` về 29 không". Nếu có tín hiệu, wave sau là DEV30 đầy đủ để kiểm không mất ca thắng.
 - W2 của Commit 2 (Mini Garment Mode B) đã bỏ vì trùng `mg18-v2-calib-3seed`.
 
 **Wave `wp22_bigfirst` (Commit 4):** 6 bài Group C v2 × Mode B, S × 3 seed mới (577215, 662607, 160217; không đếm lại 42, 271828, 314159 của `mg18-v2`) = **36 cặp** `wp22_bigfirst` vs `wp21_flat_only`. Sinh thử, không dispatch: `Wrote plan_wp22r2-bigfirst-mgC.json (36 pairs)`; 6 cặp mỗi (mode, seed). `--cases` giờ dùng được cho cả `mini_garment`, và ghi ra `plan_/config_<run-tag>.json` riêng. Mode Z bỏ, vì rập thật quyết định ở B/S (Vòng 1 §4).
@@ -248,7 +315,9 @@ python -m tools.gha_orchestrator watch    --config experiments/wallpaper_router/
 
 **Tiêu chí merge `wp22_remfix`:** trên DEV30 đầy đủ, 0 cặp thua mới so với `wp21_cleanfix`, 0 invalid, 0 timeout; `set_000153` hòa V1 nhiều seed hơn `wp21_cleanfix`. Variant chỉ opt-in; không đổi mặc định.
 
-**Unit test (Commit 4):** `wp22_opus_r2` 3/3 (2 helper P1 + 1 `test_modeb_extract.py`), `wallpaper_router` 17/17 (9 cũ + 4 `test_wp22_remfix.py` + 4 `test_wp22_bigfirst.py`), `periodic_x` 5/5, `bigjump_v3` 4/4, `scripts` 18/18.
+**Lệnh GHA Cavity:** xem mục 4.1 (`wp22r2-cavity-vs-endcap`, 24 cặp).
+
+**Unit test (Commit 5):** `wp22_opus_r2` 3/3 (2 helper P1 + 1 `test_modeb_extract.py`), `wallpaper_router` 21/21 (9 cũ + 4 `test_wp22_remfix.py` + 4 `test_wp22_bigfirst.py` + 4 `test_wp22_cavity.py`), `periodic_x` 5/5, `bigjump_v3` 4/4, `scripts` 18/18, `cavity` 7/7 (pytest).
 
 ## 8. Tái lập
 

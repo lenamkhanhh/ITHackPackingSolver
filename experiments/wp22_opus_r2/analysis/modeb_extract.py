@@ -53,11 +53,19 @@ def side_summary(events: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def extract(root: Path, mode: str = "B") -> list[dict[str, Any]]:
+KNOWN_MODES = ("Z", "B", "S")
+
+
+def extract(root: Path, mode: str = "B", unknown: list[str] | None = None) -> list[dict[str, Any]]:
+    """Rows for pairs of `mode`. Pairs whose `mode` is not Z/B/S are appended to `unknown` (never dropped silently)."""
     rows = []
     for pj in sorted(root.rglob("pair.json")):
         pair = json.loads(pj.read_text(encoding="utf-8"))
-        if str(pair.get("mode")) != mode:
+        if pair.get("mode") not in KNOWN_MODES:
+            if unknown is not None:
+                unknown.append(f"{pj}: mode={pair.get('mode')!r}")
+            continue
+        if pair.get("mode") != mode:
             continue
         spec = pair.get("spec", {})
         rows.append({
@@ -73,14 +81,19 @@ def extract(root: Path, mode: str = "B") -> list[dict[str, Any]]:
 
 def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     def cls(r):
-        return "loss" if (r["dn"] or 0) < 0 else ("win" if (r["dn"] or 0) > 0 else "tie")
+        # A pair without `dn` (or without a `done` event on either side) is an error, never a tie.
+        if not isinstance(r["dn"], int) or r["base"]["best_n"] is None or r["trial"]["best_n"] is None:
+            return "error"
+        return "loss" if r["dn"] < 0 else ("win" if r["dn"] > 0 else "tie")
 
+    keys = ("loss", "tie", "win", "error")
     return {
         "pairs": len(rows),
         "by_result": dict(Counter(cls(r) for r in rows)),
-        "trial_phase2_mode_by_result": {k: dict(Counter(r["trial"]["phase2_mode"] for r in rows if cls(r) == k)) for k in ("loss", "tie", "win")},
-        "trial_best_source_by_result": {k: dict(Counter(r["trial"]["best_source"] for r in rows if cls(r) == k)) for k in ("loss", "tie", "win")},
-        "base_best_source_by_result": {k: dict(Counter(r["base"]["best_source"] for r in rows if cls(r) == k)) for k in ("loss", "tie", "win")},
+        "errors": sorted(str(r["job"]) for r in rows if cls(r) == "error"),
+        "trial_phase2_mode_by_result": {k: dict(Counter(r["trial"]["phase2_mode"] for r in rows if cls(r) == k)) for k in keys},
+        "trial_best_source_by_result": {k: dict(Counter(r["trial"]["best_source"] for r in rows if cls(r) == k)) for k in keys},
+        "base_best_source_by_result": {k: dict(Counter(r["base"]["best_source"] for r in rows if cls(r) == k)) for k in keys},
         "losses_wall_without_track_w": sorted(
             r["job"] for r in rows
             if cls(r) == "loss" and str(r["trial"]["phase2_mode"] or "").startswith("wallpaper") and r["trial"]["n_track_wall"] == 0
@@ -94,8 +107,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--mode", default="B")
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
-    rows = extract(Path(a.results_dir), a.mode)
-    doc = {"summary": summarize(rows), "rows": rows}
+    unknown: list[str] = []
+    rows = extract(Path(a.results_dir), a.mode, unknown)
+    doc = {"summary": {**summarize(rows), "unknown_mode_pairs": unknown}, "rows": rows}
+    for u in unknown:
+        print(f"[modeb_extract] WARNING unknown mode: {u}", file=sys.stderr)
     text = json.dumps(doc, indent=1)
     if a.out:
         Path(a.out).write_text(text + "\n", encoding="utf-8")

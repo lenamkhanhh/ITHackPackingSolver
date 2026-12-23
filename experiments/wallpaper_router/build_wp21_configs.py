@@ -51,6 +51,11 @@ def filter_cases(jobs: list[dict], cases: list[str] | None) -> list[dict]:
     return [j for j in jobs if j["case"] in keep]
 
 
+def wants_own_files(cases: list[str] | None, variants: list[str] | None) -> bool:
+    """Any `--cases` or `--variants` run writes plan_/config_<run-tag>.json, never the committed suite files."""
+    return bool(cases) or bool(variants)
+
+
 def output_names(suite: str, run_tag: str, *, filtered: bool) -> tuple[str, str]:
     """Plan/config file names; a case-filtered wave gets its own files so the committed suite files stay intact."""
     if not filtered:
@@ -159,7 +164,12 @@ def build_dev_extra_cases(repo_root: Path) -> tuple[list[dict], list[dict]]:
     return unseen_btc, stress
 
 
-def _common_payload_files(plan_name: str, runner_file: str) -> list[dict[str, str]]:
+def needs_cavity_module(variants: list[str]) -> bool:
+    """wp22_cavity imports cavity_lns at run time, so its waves must ship the module; other waves stay byte-identical."""
+    return any(str(v).startswith("wp22_cavity") for v in variants if v)
+
+
+def _common_payload_files(plan_name: str, runner_file: str, *, with_cavity: bool = False) -> list[dict[str, str]]:
     files = [
         {"source": "../hybrid_v1/frozen", "target": "frozen"},
         {"source": "../hybrid_v1/build/scripts/patch_spyrrow.py", "target": "patch_spyrrow.py"},
@@ -180,6 +190,8 @@ def _common_payload_files(plan_name: str, runner_file: str) -> list[dict[str, st
         {"source": "trial_wallpaper.py", "target": "trial.py"},
         {"source": plan_name, "target": "plan.json"},
     ]
+    if with_cavity:
+        files.append({"source": "../wp22_opus_r2/cavity/cavity_lns.py", "target": "cavity_lns.py"})
     if runner_file == "bs_pair_runner.py":
         files.append({"source": "bs_pair_runner.py", "target": "bs_pair_runner.py"})
     else:
@@ -355,7 +367,7 @@ def main() -> int:
                     "params": {"mode": mode, "variant": args.variant, "case": base_j["case"], "group": base_j["group"], "seed": base_j["seed"], "order": order},
                 })
 
-    plan_name, cfg_name = output_names(args.suite, args.run_tag, filtered=bool(args.cases))
+    plan_name, cfg_name = output_names(args.suite, args.run_tag, filtered=wants_own_files(args.cases, args.variants))
     plan_doc = {
         "stage": args.suite,
         "budget": int(args.budget),
@@ -401,7 +413,9 @@ def main() -> int:
             "pbkdf2_iter": 200000,
         },
         "repos": repos,
-        "payload_files": _common_payload_files(plan_name, runner_file),
+        "payload_files": _common_payload_files(
+            plan_name, runner_file, with_cavity=needs_cavity_module([args.variant, args.base_variant, *(args.variants or [])])
+        ),
         "input_dir": input_dir,
         "input_target_prefix": "in",
         "jobs": orch_jobs,
