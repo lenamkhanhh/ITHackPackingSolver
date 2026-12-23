@@ -3,6 +3,7 @@
   - `--suite confirm5`:      1 champion x DEV30 x 5 seeds = 150 pairs (1 single wave!) vs V1-300s
   - `--suite dev100`:        1 champion x ALL 100 dev cases (manifest split=='dev') vs V1-300s
   - `--suite mode_bs`:       Mode B ({0,180}) + Mode S ({0}) paired Wallpaper vs Flat-Only on DEV30
+  - `confirm5 --cases ... --variants ...`: case-filtered wave, written to plan_/config_<run-tag>.json
 
 Strictly reads ONLY `bench/splits/manifest.jsonl` dev entries (`data/dev/set_XXXXXX.json`).
 NEVER touches `bench/data/locked/` or `test_locked`.
@@ -36,6 +37,26 @@ CONFIRM5_SEEDS = [42, 271828, 314159, 161803, 141421]
 # Grain tolerance (deg) of the wp22 grain-tilt variants; must match VARIANT_PROFILES[...]["tilt_deg"]
 # in trial_wallpaper.py (unit-tested). The pair runner grades both sides with this tolerance.
 WP22_TILT_DEG = {"wp22_flat_tilt1": 1.0, "wp22_flat_tilt2": 2.0}
+
+
+def filter_cases(jobs: list[dict], cases: list[str] | None) -> list[dict]:
+    """Keep jobs whose `case` is in `cases` (None = all). Unknown case ids are an error, not a silent empty wave."""
+    if not cases:
+        return list(jobs)
+    known = {j["case"] for j in jobs}
+    missing = [c for c in cases if c not in known]
+    if missing:
+        raise SystemExit(f"--cases not in this suite: {missing}")
+    keep = set(cases)
+    return [j for j in jobs if j["case"] in keep]
+
+
+def output_names(suite: str, run_tag: str, *, filtered: bool) -> tuple[str, str]:
+    """Plan/config file names; a case-filtered wave gets its own files so the committed suite files stay intact."""
+    if not filtered:
+        return f"plan_{suite}.json", f"config_{suite}.json"
+    tag = re.sub(r"[^A-Za-z0-9_.-]+", "_", run_tag)
+    return f"plan_{tag}.json", f"config_{tag}.json"
 
 
 def build_mini_garment_cases(repo_root: Path) -> list[dict]:
@@ -178,7 +199,12 @@ def main() -> int:
     ap.add_argument("--budget", type=int, default=300)
     ap.add_argument("--seeds", type=int, nargs="+", default=None)
     ap.add_argument("--unseen-seed2", type=int, default=None)
+    ap.add_argument("--cases", nargs="+", default=None,
+                    help="confirm5 only: keep just these DEV30 cases; plan/config then go to plan_/config_<run-tag>.json")
+    ap.add_argument("--variants", nargs="+", default=None, help="confirm5 only: several variants (each paired vs V1)")
     args = ap.parse_args()
+    if (args.cases or args.variants) and args.suite != "confirm5":
+        raise SystemExit("--cases / --variants are only supported with --suite confirm5")
     for m in args.modes or []:
         if m not in ("Z", "B", "S"):
             raise SystemExit(f"Unknown mode {m!r}")
@@ -214,19 +240,21 @@ def main() -> int:
     elif args.suite == "confirm5":
         seeds = args.seeds or CONFIRM5_SEEDS
         base_plan = bc.build_dev_plan(repo_root, seeds=seeds, budget=args.budget, smoke=False)
-        variants_list = [args.variant]
-        for j_idx, base_j in enumerate(base_plan["jobs"]):
-            job_id = f"{args.variant}__{base_j['job']}"
-            order = ["v1", "trial"][:: (-1 if j_idx % 2 else 1)]
-            all_jobs.append({**base_j, "variant": args.variant, "job": job_id, "order": order, "slot": j_idx % n_accts})
-            orch_jobs.append({
-                "batch_id": job_id,
-                "estimated_s": args.budget * 2 + 60,
-                "runs_per_job": 2,
-                "solver_budget_s": args.budget,
-                "inputs": [f"{base_j['case']}.json"],
-                "params": {"variant": args.variant, "case": base_j["case"], "group": base_j["group"], "seed": base_j["seed"], "order": order},
-            })
+        base_jobs = filter_cases(base_plan["jobs"], args.cases)
+        variants_list = list(args.variants or [args.variant])
+        for v_idx, variant in enumerate(variants_list):
+            for j_idx, base_j in enumerate(base_jobs):
+                job_id = f"{variant}__{base_j['job']}"
+                order = ["v1", "trial"][:: (-1 if (j_idx + v_idx) % 2 else 1)]
+                all_jobs.append({**base_j, "variant": variant, "job": job_id, "order": order, "slot": len(all_jobs) % n_accts})
+                orch_jobs.append({
+                    "batch_id": job_id,
+                    "estimated_s": args.budget * 2 + 60,
+                    "runs_per_job": 2,
+                    "solver_budget_s": args.budget,
+                    "inputs": [f"{base_j['case']}.json"],
+                    "params": {"variant": variant, "case": base_j["case"], "group": base_j["group"], "seed": base_j["seed"], "order": order},
+                })
     elif args.suite == "dev100":
         seeds = args.seeds or [42]
         cases = build_dev100_cases(repo_root)
@@ -324,8 +352,7 @@ def main() -> int:
                     "params": {"mode": mode, "variant": args.variant, "case": base_j["case"], "group": base_j["group"], "seed": base_j["seed"], "order": order},
                 })
 
-    plan_name = f"plan_{args.suite}.json"
-    cfg_name = f"config_{args.suite}.json"
+    plan_name, cfg_name = output_names(args.suite, args.run_tag, filtered=bool(args.cases))
     plan_doc = {
         "stage": args.suite,
         "budget": int(args.budget),

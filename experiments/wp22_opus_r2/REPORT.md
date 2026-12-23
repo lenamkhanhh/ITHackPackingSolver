@@ -1,27 +1,30 @@
-# WP22 Vòng 2 · Commit 2 — Phản biện log GHA thật + chấm Go/No-Go Big-Jump (Claude Opus, máy cá nhân)
+# WP22 Vòng 2 · Commit 2 + 3 — Phản biện log GHA thật, Go/No-Go Big-Jump, variant `wp22_remfix` (Claude Opus, máy cá nhân)
 
 Nhánh: `research/wp22-opus-r2-bigjump`, nối sau Commit 1 `e0cd4b89` (Mini Garment v2). Đề: [docs/CLAUDE_OPUS_ROUND2_BRIEF.md](../../docs/CLAUDE_OPUS_ROUND2_BRIEF.md). Phạm vi đã đổi giữa chừng theo chủ dự án: không chạy 9 ca sát mép tuần tự; mỗi hướng chỉ 2–3 ca × 20–30 s để chứng minh cơ chế; không làm lại `tight_y` cho p2, SLP Phase 4 dài hơn, Universal End-Cap ExplPin (đội GHA đã có).
 
-**Kết luận ngắn**
+**Kết luận ngắn** (Commit 3 chấm lại theo luật chủ lúc 01:30: local chỉ xác nhận không crash, checker hợp lệ, cơ chế chạy; số độ dài local cỡ mẫu nhỏ không còn là căn cứ NO-GO; GHA đo số thật)
 
-| Hướng | Bằng chứng (local, cỡ mẫu) | Quyết định |
+| Hướng | Bằng chứng | Quyết định |
 |---|---|:---:|
-| (a) Zero-Loss Router cho `set_000153` | Nguyên nhân không phải cổng định tuyến: cả nhánh Flat (thua 2/3 lượt) lẫn nhánh Wall (thua 3/4 lượt) đều thua. Cùng seed 42 có lượt 28 và lượt 29 trên 2 wave GHA. Kho Flat 1 cỡ `k` làm chuỗi N = 29 dài hơn 61–119 mm so với 3 cỡ `k` (P5, n = 2 seed) | **NO-GO** (router); ghi đề xuất "đa cỡ k cho phần dư" để đội GHA quyết |
-| (a′) Lỗi `after: null` sau Track W | P1: 3/12 lượt squeeze cả dải trả null ở mọi mức relief khi đỉnh p2 vượt `W − 0,02`; bản hộp cao theo đỉnh thật: 0/12 null | **Trùng** `tight_y` của đội GHA; không làm variant |
-| (a″) Cổng `flat_guard` bị nhiễm bởi chính Wall | `set_000650` s271828: `flat_next_len` = bản trải p2 `6019,29 ≤ 6020` nên đóng cổng Wall; 1/20 lượt có log | Ghi nhận; không làm (không phải nguyên nhân `153`) |
-| (b) Cavity / Window LNS | P2: Razor đạt mốc nhân tạo 5/5; Window 3/5; Ruin-Recreate 2/5; Razor ngắn hơn ở 5/5 | **REJECT** |
-| (c-3a) Two-Stage Big-First + Small-Filler | P3 trên Group C v2 (2 bài × 2 mode, 30 s): thua 2/2 ở bài ratio 18,5× (+88, +169 mm), thắng 2/2 ở bài ratio 14,6× (−201, −343 mm) | **NO-GO** (tín hiệu trái chiều, ngược điều kiện > 15×) |
-| (c-3b) Mode B khóa 0° | P4 trên Mini Garment v2 (3 bài, 25 s): p2 hơn Flat +0,61..+2,52 pp, nhưng ước số bộ chỉ hơn 1/3 bài | **NO-GO** (để wave `mg18-v2` đo `wp21_cleanfix` vs `wp21_flat_only`) |
+| (a) `set_000153` thua 5/6 | Log GHA: không phải cổng định tuyến (Flat hòa 1/3, Wall hòa 1/4). Chỗ sửa đúng: cổng phần dư Wall Phase 2 (`trial_wallpaper.py:1046`) đóng vì `best_for(1)` luôn là `quick1` | **GO opt-in `wp22_remfix`** cho GHA đo; lợi chỉ là giả thuyết |
+| (a′) `after: null` sau Track W | P1 local: 3/12 → 0/12 (xác nhận cơ chế) | Trùng `tight_y` của đội GHA; không làm |
+| (a″) `flat_guard` bị nhiễm bởi chính Wall | Log `set_000650` s271828 | Ghi nhận; không làm |
+| (b) Cavity / Window LNS | P2 local n = 5 trên dải chưa siết: không so được với dải GHA | **Chưa kết luận, GHA đo.** `win` dùng chính primitive End-Cap, trùng wave Universal End-Cap ExplPin. Cavity Ruin-and-Recreate do một chat khác làm riêng |
+| (c-3a) Two-Stage Big-First | P3: cơ chế chạy, hợp lệ 4/4 trên Group C v2 | **GHA đo**; variant `wp22_bigfirst` ở item sau |
+| (c-3b) Mode B khóa 0° | P4 + log GHA | **DEFER** cho wave `mg18-v2` |
 
-Không hướng nào đạt GO, nên commit này **không thêm variant**. `wp21_cleanfix` và `wp21_flat_only` không đổi (không sửa file nào trong `experiments/wallpaper_router/`). Commit chỉ có báo cáo, probe, số đo.
+Chưa phân tích: `set_000138` s42 và `set_000203` s42 (2/7 ca thua). Chủ thu hẹp phạm vi lúc 01:30 nên để ngoài. Số sẵn có: `138` p2 `k = 1`, dư 11,10 mm (sau SLP 6009,48); `203` p1 `k = 2`, dư 7,77 mm (sau SLP 6005,84). Cả hai có Track W chạy, nên không cùng lỗi phần dư với `153`.
+
+Code: Commit 2 không đổi hành vi solver. Commit 3 thêm `wp22_remfix` (opt-in, chỉ thêm 1 cờ profile) và `--cases` / `--variants` cho `build_wp21_configs.py --suite confirm5`. Mặc định của `wp21_cleanfix`, `wp21_flat_only` và mọi variant cũ giữ nguyên (mục 2.2, mục 7). Ngoài ra còn `zl_fixes.py` + `test_zl_fixes.py` (bản sao squeeze chỉ dùng cho P1, không vào solver) và `mini_smoke_r2.py`.
 
 ---
 
 ## 0. Tuân thủ 5 Luật Đỏ và cách đo
 
-- Không sửa `checker/checker.py`, `solver/safety.py`, `jagua-rs`, `solver/solve.py`, `experiments/hybrid_v1/`, `bench/splits/manifest.jsonl`. SHA-256 `checker/checker.py` = `532d81a2…0f2b` trước và sau mọi lượt chạy (mini-smoke tự kiểm; ghi lại lúc chốt).
+- Không sửa `checker/checker.py`, `solver/safety.py`, `jagua-rs`, `solver/solve.py`, `experiments/hybrid_v1/`, `bench/splits/manifest.jsonl`. SHA-256 `checker/checker.py` = `532d81a2…0f2b`. Kiểm tay trước và sau, và trong P6 (`checker_sha_equal: true`). Mini-smoke 60 s lúc đầu không ghi `checker_sha.json` vào commit.
 - Chỉ đọc `bench/data/dev/set_*.json` và `bench/data/mini_garment/*_v2.json`. Không mở `val`/`locked`/`test_locked`, không `lt_*`/Vinh/NestBench. Không chạy 300 s.
-- spyrrow vá: build lại từ `experiments/bigjump_v3/patch_spyrrow_bigjump.py` trong `bench/work/bj_build/` của worktree này (37 s, `--release --features simd`). Bản chung trong `D:\.Code\ITHackPackingSolver\bench\work\build\` là bản vá HYBRID V1, thiếu `periodic` override, nên không dùng được cho p2.
+- spyrrow vá: build lại từ `experiments/bigjump_v3/patch_spyrrow_bigjump.py` trong `bench/work/bj_build/` của worktree này (37 s, `--release --features simd`). Bản chung (`D:\.Code\ITHackPackingSolver\bench\work\build\`, `bench\work\runtime\patched`) là bản vá HYBRID V1. Nó từ chối `periodic` (`ValueError: Unknown override 'periodic'`), nên với bản chung máy này **không chạy được đường Wall** (p1/p2). Probe P1–P5 chạy được Wall chỉ nhờ bản tự build (gitignored); máy khác phải tự build như mục 8.
+- **Smoke ≤ 60 s không vào được Phase 2:** cần còn ≥ `p2_sec + 36` = 60 s (`trial_wallpaper.py:967`) sau Phase 1A/1B, tức budget ≳ 95 s. Mọi cơ chế ở Phase 2 chỉ thấy được trên GHA 300 s.
 - Probe P1 và P2 được chạy trước khi phạm vi đổi; P1 giữ lại làm bằng chứng. P2 dừng sau 5 lượt; không chạy thêm trên 9 ca.
 
 ## 1. Phát hiện A — 9 ca sát mép và 16 ca dư ≤ 20 mm
@@ -43,17 +46,17 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
 
 | Ca (suite) | Sau Track W | Track B + 3 Rescue | Thời gian chết | SLP: trước → sau (giây) |
 |---|---|---|---|---|
-| `765` s271828 (UNSEEN) | 6001,47 | **null cả 4** (2 s) | 235,6 → 288,6 s: reroll | 6001,47 → **6000,22** (4,05, chạm trần 4 s) |
+| `765` s271828 (UNSEEN) | 6001,47 | Track B không đổi, **3 Rescue null** (2 s) | 235,6 → 288,6 s: reroll | 6001,47 → **6000,22** (4,05, chạm trần 4 s) |
 | `836` s271828 (DEV30) | — | 6043 → 6001,51 | 0 | 6001,51 → **6000,34** (4,0) |
 | `650` s271828 (DEV30) | 6004,47 | 6001,96 | 0 | 6001,96 → 6001,73 (4,1) |
 | `384` s271828 (DEV30) | 6013,49 | 6001,97 | 0 | 6001,97 → **6000,40** (2,3, tự dừng) |
 | `662` s42 (UNSEEN) | 6008,0 | 6002,43 | 0 | 6002,43 → **6000,59** (4,0) |
 | `405` s271828 (UNSEEN) | 6009,66 | 6003,43 | 0 | 6003,43 → 6001,33 (4,0) |
-| `384` s314159 (DEV30) | 6003,88 | **null cả 4** | 227,4 → 287,5 s | 6003,88 → 6003,11 (2,3) |
-| `836` s141421 (DEV30) | 6005,08 | **null cả 4** | 227,5 → 287,3 s | 6005,08 → 6004,58 (4,0) |
-| `850` s141421 (DEV30) | 6005,50 | **null cả 4** | 229,7 → 287,8 s | 6005,50 → 6005,04 (3,7) |
+| `384` s314159 (DEV30) | 6003,88 | Track B không đổi, **3 Rescue null** | 227,4 → 287,5 s | 6003,88 → 6003,11 (2,3) |
+| `836` s141421 (DEV30) | 6005,08 | Track B không đổi, **3 Rescue null** | 227,5 → 287,3 s | 6005,08 → 6004,58 (4,0) |
+| `850` s141421 (DEV30) | 6005,50 | Track B không đổi, **3 Rescue null** | 229,7 → 287,8 s | 6005,50 → 6005,04 (3,7) |
 
-- **4/9 ca** có Track B, Deep-Rescue × 3 đều `after: null` ngay sau Track W p2, mất ~2 s. Sau đó ~60 s rơi vào Step 3.4 reroll (`trial_wallpaper.py:1645`) mà không cải thiện dải N+1.
+- **4/9 ca:** ngay sau Track W p2, Track B trả `after = before` (không đổi) và 3 Deep-Rescue trả `after: null`, mất ~2 s. ~60 s sau đó không có event nào. Suy từ code (không có event): chúng rơi vào Step 3.4 reroll (`trial_wallpaper.py:1645`).
 - P1 tìm ra nguyên nhân: hộp squeeze cả dải cao `W − HEIGHT_TRIM` = 1499,98 mm (`tile_v2.py:875`), nhưng dải p2/ExplPin chạm tới y = 1499,99 (`wallpaper_lib.py:248, :327` dùng hộp `max(W − HEIGHT_TRIM, top_y)`). sparrow đòi khe ≥ sep tới biên hộp, nên khi đỉnh vượt quá `SQUEEZE_RELIEF + relief` thì mọi mức relief đều bị từ chối. Đây đúng là lỗi đội GHA đã vá bằng `tight_y` (30 → 0 lỗi `deep_rescue`). Số P1 chỉ là xác nhận độc lập:
 
 | P1 (`probes/p1_null_squeeze.py`, 6 family × 2 seed = 12 tile p2+ExplPin, mỗi squeeze 10 s) | Hộp cũ `W − 0,02` | Hộp theo đỉnh thật |
@@ -63,7 +66,7 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
 | Độ dài khi cả hai chạy được (9/12) | — | hộp mới dài hơn −0,3..+10,0 mm (không tốt hơn; chỉ khác ở chỗ chạy được) |
 
 - **SLP Phase 4 không phải chỗ hỏng.** Sau SLP, 4 ca chỉ còn dư +0,22 / +0,34 / +0,40 / +0,59 mm (`best_next_len` trong `done` ghi số *trước* SLP). SLP đã dừng ở sàn khe `target_gap = 1,0006` / `min_accept_gap = 1,0003`. Cho thêm thời gian không giúp, khớp với kết quả 0/180 của đội GHA khi kéo SLP lên 10 s.
-- **Thời gian trống:** `done` ở 283,5–294,3 s; trước `work_deadline` = 294,5 s còn 0,2–11,0 s (sát mép: 1,8–8,9 s). Khoảng này nhỏ hơn một lượt Rescue (≥ 8 s, `trial_wallpaper.py:1598-1601`) và SLP đã tự dừng, nên không dùng được. Chỗ phí thật là 60 s reroll ở 4 ca null, đã được `tight_y` lấy lại.
+- **Thời gian trống:** `done` ở 283,5–294,3 s; trước `work_deadline` = 294,5 s còn 0,2–11,0 s (sát mép: 1,8–8,9 s). Rescue chỉ chạy khi còn `rem_b >= 11.0` (`trial_wallpaper.py:1599`; `r_sec` tối thiểu 8 s ở `:1603`). Khoảng này nhỏ hơn mức đó và SLP đã tự dừng, nên không dùng được. Chỗ phí thật là 60 s reroll ở 4 ca null, đã được `tight_y` lấy lại.
 - **90 lượt 6000–6100 mm** (270 cặp BTC60): 55 `wallpaper_champion_p2`, 18 `…_p1`, 17 `flat_champion`. Có 16 lượt ≤ 20 mm, gồm 10 lượt p2, 4 Flat, 2 p1, thuộc 13 family. Chỉ 3/16 lượt là thua V1 (`203`, `138`, `153`); 13 lượt còn lại hòa `n`.
 
 ## 2. Phát hiện B — `set_000153` thua 5/6 seed (DEV30)
@@ -95,19 +98,36 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
 - **Phản biện giả thuyết "1 vs 3 CPU":** đúng về hướng, nhưng thứ thiếu là **cỡ `k`**, không chỉ số CPU. N = 29 lẻ, 29 = 7 × 4 + 1. Với chỉ `k = 4`, phần dư phải dùng tile 1 bộ quick1 (ρ ≈ 0,79). Nhánh Wall còn tệ hơn: Flat chỉ có 172 CPU·s và Phase 2 dựng lại `k = 4` thay vì phần dư. p1 `k = 3` cho 29 = 9 × 3 + 2; p2 `k = 2` cho 29 = 14 × 2 + 1. Cả hai đều cần phần dư Flat. Lợi thế Wall +0,9..+1,5 pp (~55–90 mm) bị phần dư và nắp ăn hết: trải ra 6078–6266, ExplPin 6028–6084.
 - Ngay cả thuần Flat cũng chỉ hòa V1 2/3 seed (G4 Vòng 1), nên đa cỡ `k` không chắc đủ.
 
-**(a) Go/No-Go:** Zero-Loss Router **NO-GO**, vì nguyên nhân `153` không nằm ở cổng định tuyến. Hướng sửa đúng nguyên nhân là **đa cỡ `k` cho phần dư Flat**: ở nhánh Wall Phase 2, CPU Flat dựng `rem_missing[0]` của `pick_rem_candidates(t1)` (như nhánh Flat đã làm ở `:1158`) thay vì dựng lại `k1`. Hướng này chưa có bằng chứng E2E. Mini-smoke ≤ 60 s không tới được Phase 2 (Phase 2 cần ≥ 60 s còn lại, `:967`), nên không chứng minh được ở local. Vì vậy chưa code. Nếu đội GHA muốn, đây là 1 variant ~10 dòng để bắn DEV30.
+**(a) Go/No-Go (chấm lại ở Commit 3):** Zero-Loss Router NO-GO, vì nguyên nhân `153` không nằm ở cổng định tuyến. Đề xuất "đa cỡ `k` cho phần dư Flat… như `:1158`" của Commit 2 **chỉ sai chỗ** (review-c2 N1). `pick_rem_candidates(t1)` tính theo `k` của tile Flat tốt nhất (4) nên cho cỡ 5. Nó phục vụ chuỗi Flat, không phục vụ phần dư 1 bộ mà `unroll_wall(..., rem_t)` dùng. P5 chỉ đo chuỗi Flat, nên không chứng minh gì cho nhánh Wall.
+
+### 2.2 Chỗ sửa đúng: `wp22_remfix` (opt-in, GO cho GHA đo)
+
+- **Cơ chế (log GHA):** 3 lượt Wall thua có `k_win = 2`, `best_n = 28`, nên `rem_per = 29 % 2 = 1` (`trial_wallpaper.py:1045`). `lib_all` luôn có tile `quick1` (1 bộ, 3 s, ρ ≈ 0,79, dài ~221–224 mm). Vì vậy `need_per_rem = rem_per > 0 and best_for(rem_per) is None` (`:1046`) luôn sai. CPU Flat của Phase 2 dựng lại `k1 = 4` (`:1087`), còn phần dư của Wall mãi là `quick1`.
+- **Sửa:** điều kiện tách thành hàm thuần `need_rem_tile(rem_per, best_rem_tile, rebuild_quick)` trong `trial_wallpaper.py`. Khi cờ profile `rem_rebuild_quick` tắt (mọi variant cũ), nó y hệt điều kiện cũ. Khi bật (`wp22_remfix`), cổng mở thêm khi tile tốt nhất cho `rem_per` có `tag` bắt đầu bằng `quick`. `rk = rem_per if need_per_rem else k1` ở `:1087` giữ nguyên. Không đổi `p2_sec`, guard `:964`, nhánh Flat `:1157-1160`, hằng 36.0 ở `:967`.
+- **Lợi:** chỉ là giả thuyết. Một tile 1 bộ build 16 s có thể ngắn hơn `quick1` cỡ ~0–15 mm, cùng cỡ độ hụt 16–100 mm của `153`. GHA đo.
+- **Kiểm cơ chế ở local:**
+  - Unit test `experiments/wallpaper_router/test_wp22_remfix.py`, 4 test: profile `wp22_remfix` = `wp21_cleanfix` + 1 cờ, không variant nào khác có cờ. Cổng cũ giữ nguyên trên lưới `rem_per ∈ {0, 1, 3}` × tile `{None, quick1, tile thường}`. Với `remfix`: chỉ `quick1` → mở; tile thường → đóng; `rem_per = 0` → đóng. Có test cả `--cases` và tên tệp.
+  - Smoke gọi thẳng `probes/p6_remfix_smoke.py` (`set_000153`, 1 tiến trình, quick1 3 s + tile 16 s = `b_f` của `_p2_1cpu_flat_sup` khi `p2_sec = 24`). Làm như trial: `quick1` → `TileLibrary` → `best_for(1)`, rồi `need_rem_tile`, rồi `tv2.build_tile_spyrrow(rk)`, rồi `checker/checker.py` + `margin_audit(1.0001)`. Không gọi `_p2_1cpu_flat_sup` vì nó là closure trong `solve_wallpaper_router`. Gọi thẳng 2 hàm nó dùng là cách duy nhất không đổi code solver.
+
+| P6 seed | `best_for(1)` | Cổng `wp21_cleanfix` | Cổng `wp22_remfix` | `rk` | Tile 1 bộ (mm) | checker | `margin_ok` (gap) | `best_for(1)` sau |
+|---|---|:---:|:---:|---:|---:|:---:|:---:|---|
+| 577215 | `quick1` (224,01) | đóng | **mở** | 1 | 221,43 | hợp lệ, n = 1 | ✓ (1,050) | `p2f_d_k1` |
+| 662607 | `quick1` (223,53) | đóng | **mở** | 1 | 223,67 | hợp lệ, n = 1 | ✓ (1,025) | `p2f_d_k1` |
+
+  - Số mm ở bảng không phải bằng chứng lợi (n = 2, tile chưa squeeze; trial còn squeeze `s_f` giây). Cổng mở thật trong Phase 2 **chỉ thấy được trên GHA 300 s**.
+- **Đội GHA cần xem trong `events.jsonl` của `wp22_remfix`:** `phase2_done` có `mode = wallpaper_champion_*` và 3 trường mới (chỉ có ở `wp22_remfix`): `rem_per`, `need_per_rem` (phải `true` khi `rem_best` chỉ có `quick1`), `rem_best` (tag các tile phần dư lúc kết thúc Phase 2; có `p2f_d_k1` / `p2f_sq_k1` nghĩa là tile mới đã dựng xong). Sau đó là `phase3_track_wall` (`unroll_len`, `pincap_len`) và `done.best_n` / `best_next_len`. Lượt rơi vào `flat_champion` không đi qua cổng này, nên cơ chế không áp dụng.
 
 ## 3. Phát hiện C — Mode B (13 thua, 7 thắng)
 
 - Theo `phase2_mode`: thua 6 `flat_champion` + 6 `wallpaper_champion_p2` + 1 `p1`; thắng 1 + 5 + 1.
 - **Không so được `best_source` cuối như đề yêu cầu:** `modeB_diagnostics.json` không có `best_source`, cũng không có event của `wp21_flat_only`. Chỉ có `phase2_mode`, ρ, `best_next_len`, `track_w_events`. Cần đội GHA trích thêm 2 trường này.
-- **6 thua ở `flat_champion`** (`836` × 3, `633`, `650`, `772`): Wall không được chọn, nên đây là thuế CPU Flat như mục 2 (172–332 so với 516 CPU·s). Cần chú ý `633` (Flat hơn Wall 9,35 pp) cũng thua.
+- **6 thua ở `flat_champion`** (`836` × 3, `633`, `650`, `772`): Wall không được chọn. Giả thuyết là thuế CPU Flat như mục 2 (332 so với 516 CPU·s, suy từ cấu trúc job, không có trong log). Không có event của `flat_only` nên chưa kiểm được; `633` (Flat hơn Wall 9,35 pp) cũng thua, có thể chỉ là phương sai.
 - **Nghịch lý `set_000347`** (`analysis/modeb_347.py`): p2 `k = 2`, P = 319,3 mm (ρ 0,877); N = 37 = 18 × 2 + 1. Lõi 18 bản sao dài 5747 mm, còn 253 mm cho 1 bộ dư cần ρ ≥ 0,553; Flat 1 bộ ở ρ 0,676 chỉ tốn ~207 mm. Về số học thì 37 bộ vừa. Log ghi `track_w_events = []` ở **cả 2 lượt thua** (s314159, s42), còn mọi lượt thắng Mode B đều có Track W. ExplPin ở các lượt thắng cắt 59–320 mm (vd `465` s42: 6304 → 5984). Vậy `347` thua vì **Track W không chạy**. Không phải vì "ExplPin thiếu xoay 360°": ExplPin đã chạy ở cả 7/7 lượt thắng Mode B. Lý do Track W không chạy không đọc được từ file (thiếu event Phase 3). Ứng viên trong code là điều kiện `raw_est < cur_flat_len − core_margin_mm` (`trial_wallpaper.py:1374`) hoặc `tried_wall` (`:1361`).
 - ρ của tile chỉ là chỉ báo: `465` s271828 có ρ_p2 − ρ_flat = +13,3 pp vẫn thua; `745` s271828 chỉ +2,3 pp lại thắng.
 
-## 4. Hướng (b) — Cavity Ruin-and-Recreate / Pinned-Window: REJECT
+## 4. Hướng (b) — Cavity Ruin-and-Recreate / Pinned-Window: chưa kết luận, GHA đo
 
-**Khác End-Cap ở đâu.** End-Cap / ExplPin (`wallpaper_lib.pinned_core_endcap_flatten_v2`) chỉ chạy trên tile tuần hoàn p1/p2. Nó ghim lõi gồm các bản sao giống hệt nhau (`pin_copies`), chỉ mở 1–4 **bản sao** ở hai đầu, và dựng rào `free_x_min` ở mép lõi. Probe P2 chạy trên **dải bất kỳ** (kể cả chuỗi Flat hay dải giải thẳng N bộ). Nó mở một **cửa sổ theo số mảnh** (20% mảnh có tâm x lớn nhất), không có rào lõi:
+**Khác End-Cap ở đâu.** Cả `win` lẫn `lns` gọi **chính primitive của End-Cap**, `wallpaper_lib._run_one_pinned_cap_v2` (`wallpaper_lib.py:142`). Đây cũng là hàm mà `pinned_core_endcap_flatten_v2` gọi ở `:389`, `:408` (Rust `optimize_pinned_cap`, explore-enabled). Vì vậy `win` **trùng** wave Universal End-Cap ExplPin mà đội GHA đang bắn trên BTC60. Khác biệt thật chỉ là cách chọn vùng mở và bước Ruin của `lns`. End-Cap / ExplPin (`wallpaper_lib.pinned_core_endcap_flatten_v2`) chỉ chạy trên tile tuần hoàn p1/p2. Nó ghim lõi gồm các bản sao giống hệt nhau (`pin_copies`), chỉ mở 1–4 **bản sao** ở hai đầu, và dựng rào `free_x_min` ở mép lõi. Probe P2 chạy trên **dải bất kỳ** (kể cả chuỗi Flat hay dải giải thẳng N bộ). Nó mở một **cửa sổ theo số mảnh** (20% mảnh có tâm x lớn nhất), không có rào lõi:
 - `win`: giữ nguyên vị trí mảnh trong cửa sổ, `optimize_pinned_cap` explore-enabled.
 - `lns`: **ruin** trước. Rút các mảnh trong cửa sổ, xáo thứ tự theo seed, xếp thành 1 hàng hợp lệ bên phải dải, rồi **recreate** bằng `optimize_pinned_cap` explore-enabled.
 - Cửa sổ ở giữa dải không làm ngắn được dải nếu phần bên phải vẫn bị ghim (dải chỉ co từ phải). Vì vậy mọi cửa sổ có ích phải kéo dài tới đuôi.
@@ -123,13 +143,13 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
 | `765` s271828 (UNSEEN) | 783 | 6010,41 → 6007,41 | **5936,10** ✓ | 5947,49 ✓ | 5962,21 ✓ |
 | **Đạt L′** | | | **5/5** | 3/5 | 2/5 |
 
-- Razor ngắn hơn Window 3,5–28,7 mm và ngắn hơn Ruin-Recreate 6,4–102,1 mm ở 5/5 lượt. Mọi kết quả qua `validate_layout`.
-- Vì sao thua: whole-strip squeeze (Razor) cho cả ~450–780 mảnh cùng dịch. Cửa sổ 20% phải chen vào khe của 80% mảnh bị ghim. Ruin còn phá lời giải tốt rồi phải dựng lại trong 20 s.
-- Theo luật "probe Python GO mới làm Rust": không viết Rust.
+- Probe này **không so được** với dải GHA: dải tự dựng 40 s chưa siết, nên Razor hạ 40–100 mm là hiển nhiên. Dải GHA đã Razor + SLP và chỉ dư 1,5–5 mm. n = 5, đo hiệu năng local, trái luật chủ. Số trên chỉ chứng minh cơ chế: cả ba nhánh chạy, hợp lệ 15/15.
+- Không có phần "Cavity" thật: probe không tìm vùng rỗng/cụm đè giữa dải. Một cửa sổ giữa dải chỉ làm ngắn dải nếu phần bên phải được bỏ ghim và trượt sang trái.
+- **Quyết định:** chưa kết luận, GHA đo. `win` không làm variant riêng vì trùng End-Cap ExplPin. **Cavity Ruin-and-Recreate** do một chat khác làm riêng (`experiments/wp22_opus_r2/cavity/`, nhánh khác); commit này không đụng thư mục đó. Không viết Rust.
 
 ## 5. Hướng (c) — chỉ trên Mini Garment v2
 
-### 3a · Two-Stage Big-First + Small-Pocket-Filler: NO-GO
+### 3a · Two-Stage Big-First + Small-Pocket-Filler: GHA đo (variant ở item sau)
 
 `probes/p3_bigfirst.py`: cùng N = ub − 1, cùng 30 s tổng, 3 worker. `one` = giải thẳng tất cả mảnh. `big1st` = 18 s chỉ các loại mảnh lớn (≥ 80% diện tích bộ), rồi ghim chúng và nhét mảnh nhỏ vào hốc bằng `optimize_pinned_cap` 12 s.
 
@@ -140,9 +160,9 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
 | `mg_C06_panel_dress_v2` (N = 12) | 14,6× | S | 13714,0 | **13371,3** | −342,7 |
 | `mg_C06_panel_dress_v2` | 14,6× | B | 12508,3 | **12307,6** | −200,7 |
 
-- Bài thỏa điều kiện của đề (> 15×) thua 2/2. Bài thắng 2/2 lại dưới ngưỡng. Ở 30 s với 240–310 mảnh, `one` có thể chưa hội tụ, nên lợi thế của `big1st` ở C06 có thể chỉ là lợi thế ngân sách ngắn. Mọi lượt hợp lệ. Tín hiệu trái chiều trên 2 bài thì chưa đủ cho variant E2E.
+- Cơ chế chạy được end-to-end và hợp lệ 4/4. Đó là mức luật chủ cho phép đo ở local. Chênh lệch độ dài (n = 4, 30 s, `one` có thể chưa hội tụ) không đủ để kết luận. Variant opt-in `wp22_bigfirst` cho Group C v2 (so với `wp21_flat_only`) sẽ làm ở item sau; GHA đo.
 
-### 3b · Mode B {0°, 180°} khóa cứng 0°: NO-GO
+### 3b · Mode B {0°, 180°} khóa cứng 0°: DEFER cho wave `mg18-v2`
 
 `probes/p4_modeb.py`: cùng `k` của `choose_p2_k`, 25 s, 1 worker mỗi nhánh, chạy song song như Phase 1A. Khóa góc Flat kiểm độc lập bằng `check_orientation_compliance`: 3/3 hợp lệ.
 
@@ -154,7 +174,7 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
 
 - p2 dày hơn Flat ở cả 3 bài, nhưng trên BTC60 Mode B, gap +1,6..+20 pp vẫn ra 6 thắng / 7 thua ở nhánh Wall (mục 3). Gap ρ không dự báo được thắng thua, nên không có ngưỡng "vượt mạnh" nào để dựa vào.
 - "Nắp cuối rời rạc sâu hơn (2 bộ đuôi)": `cap_bump = 1` (pincap2) đã có và chạy ở 8/9 ca sát mép, nhưng thua pincap ở 8/8 (vd `765`: 6017,62 so với 6001,47). Nắp sâu hơn không giúp.
-- Vì nguyên nhân thua Mode B là thuế CPU Flat (6/13) và Track W không chạy (`347`), nên một luật "chỉ bật p2 khi vượt mạnh" vẫn trả thuế Phase 1A. Đề nghị: Mode B/S tiếp tục dùng `wp21_flat_only`. Wave `mg18-v2` của đội GHA (`wp21_cleanfix` vs `wp21_flat_only`, Mode B) sẽ cho số thật.
+- Nếu giả thuyết thuế CPU Flat (6/13) và "Track W không chạy" (`347`) đúng, một luật "chỉ bật p2 khi vượt mạnh" vẫn trả thuế Phase 1A. DEFER: wave `mg18-v2-calib-3seed` (`bench/data/mini_garment/VALIDATION.md:129`, `wp21_cleanfix` vs `wp21_flat_only`, Z/B/S, 3 seed) đã có Mode B, nên không lập wave riêng. Tới khi có số, Mode B/S vẫn dùng `wp21_flat_only`. Khi trích log wave đó, nên lấy thêm `done.best_source` và event Phase 3 của cả hai variant. Mục đích: hiểu vì sao Mode B khóa 0° thua (vd vì sao Track W không chạy ở `347`).
 
 ## 6. Nhãn split và ca UNSEEN đã dùng
 
@@ -163,29 +183,26 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
 - **UNSEEN đã chạy local:** `set_000765` (P1 × 2, P2 × 2, mini-smoke 60 s × 1), `set_000662` (P1 × 2). Không chỉnh tham số nào theo các ca này. Không có variant nào được tạo.
 - **Bộ đo sạch đề xuất cho GHA:** chỉnh trên DEV30 + Mini Garment v2. Xác nhận một lần trên UNSEEN_BTC30 với seed chưa dùng (vd 577215, 662607). `val` giữ làm holdout cuối.
 
-## 7. Lệnh cho đội GHA (11 acc, tùy chọn, ~14 phút/wave)
+## 7. Lệnh cho đội GHA (11 acc, 1 wave ~14 phút)
 
-Không có variant mới. Hai wave dưới đây chỉ là chẩn đoán để quyết định bước sau. Chạy tuần tự từng `run_tag`.
+Một wave duy nhất: `set_000153` (DEV30), `wp21_cleanfix` và `wp22_remfix`, mỗi bên ghép cặp với V1-300s như `confirm5`. Seed mới 577215, 662607, 160217, 299792 được đếm. Seed 42 và 314159 là **đối chứng, không đếm** (42 đã lẫn DEV30/UNSEEN, 314159 là seed `153` từng hòa). Tổng **12 cặp** (2 variant × 6 seed). Sinh thử không dispatch: `Wrote plan_wp22r2-remfix-153.json (12 pairs)`. Hai tệp được commit kèm. `--cases` ghi ra `plan_/config_<run-tag>.json`, không ghi đè `plan_confirm5.json` / `config_confirm5.json`. Chạy không `--cases` thì ra tệp y hệt bản đã commit (đã kiểm: `git diff` rỗng sau khi sinh lại `bolt-z-wp21-cleanfix-c6`).
 
 ```bash
-# W1 — set_000153 có thật sự là ca mép? DEV30 x 5 seed wp21_cleanfix (+ tight_y của đội GHA nếu đã vào payload), giữ events.jsonl
-python experiments/wallpaper_router/build_wp21_configs.py --suite confirm5 --variant wp21_cleanfix \
-    --seeds 42 141421 161803 173205 271828 --run-tag wp22r2-diag-153-noise
-python -m tools.gha_orchestrator prepare  --config experiments/wallpaper_router/config_confirm5.json
-python -m tools.gha_orchestrator dispatch --config experiments/wallpaper_router/config_confirm5.json
-python -m tools.gha_orchestrator watch    --config experiments/wallpaper_router/config_confirm5.json --interval 45
-
-# W2 — 3b trên Mini Garment v2, chỉ Mode B (18 x 3 seed = 54 cặp); bỏ qua nếu mg18-v2 đã có Mode B
-python experiments/wallpaper_router/build_wp21_configs.py --suite mini_garment --variant wp21_cleanfix \
-    --base-variant wp21_flat_only --modes B --seeds 42 271828 314159 --run-tag wp22r2-mg2-modeB
-python -m tools.gha_orchestrator prepare  --config experiments/wallpaper_router/config_mini_garment.json
-python -m tools.gha_orchestrator dispatch --config experiments/wallpaper_router/config_mini_garment.json
-python -m tools.gha_orchestrator watch    --config experiments/wallpaper_router/config_mini_garment.json --interval 45
+python experiments/wallpaper_router/build_wp21_configs.py --suite confirm5 --cases set_000153 \
+    --variants wp21_cleanfix wp22_remfix --seeds 577215 662607 160217 299792 42 314159 \
+    --run-tag wp22r2-remfix-153
+python -m tools.gha_orchestrator prepare  --config experiments/wallpaper_router/config_wp22r2-remfix-153.json
+python -m tools.gha_orchestrator dispatch --config experiments/wallpaper_router/config_wp22r2-remfix-153.json
+python -m tools.gha_orchestrator watch    --config experiments/wallpaper_router/config_wp22r2-remfix-153.json --interval 45
 ```
 
-Trường cần trích thêm cho lần phản biện sau: `done.best_source` và toàn bộ event Phase 3 của cả `wp21_cleanfix` lẫn `wp21_flat_only` ở Mode B (để giải vì sao Track W không chạy ở `347`).
+- `state_dir` vẫn là `bench/work/wallpaper_router` chung; trạng thái tách theo `run_tag`.
+- **Đọc kết quả:** so `n` của `wp22_remfix` với `wp21_cleanfix` trên 4 seed mới (cặp nào cũng vs V1). Kiểm event ở mục 2.2 (`need_per_rem = true` ở lượt Wall). 4 seed × 1 ca là cỡ mẫu nhỏ: wave này chỉ trả lời "cơ chế có kích hoạt và có kéo `153` về 29 không". Nếu có tín hiệu, wave sau là DEV30 đầy đủ để kiểm không mất ca thắng.
+- W2 của Commit 2 (Mini Garment Mode B) đã bỏ vì trùng `mg18-v2-calib-3seed`.
 
-**Tiêu chí merge commit này:** chỉ thêm `experiments/wp22_opus_r2/**` (báo cáo, probe, số đo). Không đổi hành vi solver. Unit test cũ xanh: `wallpaper_router` 9/9, `periodic_x` 5/5, `bigjump_v3` 4/4, `scripts` 18/18, mới `wp22_opus_r2` 2/2.
+**Tiêu chí merge `wp22_remfix`:** trên DEV30 đầy đủ, 0 cặp thua mới so với `wp21_cleanfix`, 0 invalid, 0 timeout; `set_000153` hòa V1 nhiều seed hơn `wp21_cleanfix`. Variant chỉ opt-in; không đổi mặc định.
+
+**Unit test (Commit 3):** `wp22_opus_r2` 2/2 (chỉ helper P1, không phải test cho hướng nào), `wallpaper_router` 13/13 (9 cũ + 4 mới `test_wp22_remfix.py`), `periodic_x` 5/5, `bigjump_v3` 4/4, `scripts` 18/18.
 
 ## 8. Tái lập
 
@@ -200,12 +217,16 @@ python experiments/wp22_opus_r2/probes/p2_cavity_lns.py   bench/data/dev/set_000
 python experiments/wp22_opus_r2/probes/p3_bigfirst.py     bench/data/mini_garment/mg_C01_jumpsuit_v2.json 42 S 0 30 0.80
 python experiments/wp22_opus_r2/probes/p4_modeb.py        bench/data/mini_garment/mg_A01_trousers_f_v2.json 42 25
 python experiments/wp22_opus_r2/probes/p5_flat_k.py       bench/data/dev/set_000153.json 141421 25 29
+python experiments/wp22_opus_r2/probes/p6_remfix_smoke.py bench/data/dev/set_000153.json 577215 16
 python -m unittest discover -s experiments/wp22_opus_r2 -p "test_*.py"
+python -m unittest discover -s experiments/wallpaper_router -p "test_*.py"
 ```
 
 ## 9. Chưa kiểm / rủi ro
 
 - Mọi số local là Windows, 20–40 s, n = 2–12. Đây là tín hiệu cơ chế, không phải thống kê.
-- P2 dùng layout tự tạo; Razor ở P2 có lợi vì dải gốc chưa siết. Trên dải đã siết sát mép như GHA, khoảng cách có thể nhỏ hơn, nhưng thứ tự 5/5 khó đảo.
+- P2 dùng layout tự tạo; Razor ở P2 có lợi vì dải gốc chưa siết. Trên dải đã siết sát mép như GHA, khoảng cách có thể nhỏ hơn. Vì vậy (b) là "chưa kết luận".
 - Lý do Track W không chạy ở `347` Mode B chưa xác định (thiếu log Phase 3).
-- Không chạy mini-smoke cho variant vì không có variant. Mini-smoke 60 s duy nhất (`smoke/base_s271828`, `wp21_cleanfix`, 3 ca, trước khi đổi phạm vi): 3/3 hợp lệ, `gap_lb` ≥ 1,0100 mm.
+- `wp22_remfix`: không có mini-smoke 60 s qua `trial_wallpaper.py`, vì lượt ≤ 60 s không vào Phase 2 (mục 0). Thay vào đó là unit test cổng + smoke gọi thẳng P6.
+- `analysis/log_audit.py` cứng `WORK_DEADLINE = 294.5` (budget 300 s); cột thời gian trống chỉ đúng với 300 s.
+- Mini-smoke 60 s duy nhất (`smoke/base_s271828`, `wp21_cleanfix`, 3 ca, trước khi đổi phạm vi): 3/3 hợp lệ, `gap_lb` ≥ 1,0100 mm.

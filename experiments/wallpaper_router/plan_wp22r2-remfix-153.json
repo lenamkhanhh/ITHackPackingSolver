@@ -1,0 +1,288 @@
+{
+  "stage": "confirm5",
+  "budget": 300,
+  "cpus": 3,
+  "checker": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "variants": [
+    "wp21_cleanfix",
+    "wp22_remfix"
+  ],
+  "jobs": [
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 577215,
+      "job": "wp21_cleanfix__set_000153_577215",
+      "slot": 0,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp21_cleanfix"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "job": "wp21_cleanfix__set_000153_662607",
+      "slot": 1,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp21_cleanfix"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 160217,
+      "job": "wp21_cleanfix__set_000153_160217",
+      "slot": 2,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp21_cleanfix"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 299792,
+      "job": "wp21_cleanfix__set_000153_299792",
+      "slot": 3,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp21_cleanfix"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "job": "wp21_cleanfix__set_000153_42",
+      "slot": 4,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp21_cleanfix"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 314159,
+      "job": "wp21_cleanfix__set_000153_314159",
+      "slot": 5,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp21_cleanfix"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 577215,
+      "job": "wp22_remfix__set_000153_577215",
+      "slot": 6,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp22_remfix"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "job": "wp22_remfix__set_000153_662607",
+      "slot": 7,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp22_remfix"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 160217,
+      "job": "wp22_remfix__set_000153_160217",
+      "slot": 8,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp22_remfix"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 299792,
+      "job": "wp22_remfix__set_000153_299792",
+      "slot": 9,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp22_remfix"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "job": "wp22_remfix__set_000153_42",
+      "slot": 10,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp22_remfix"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 314159,
+      "job": "wp22_remfix__set_000153_314159",
+      "slot": 0,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp22_remfix"
+    }
+  ]
+}

@@ -187,6 +187,21 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "p2_dual_margin_pp": 0.0,
         "use_wallpaper": False,
     },
+    # --- wp22 Round 2 (research/wp22-opus-r2-bigjump): wp21_cleanfix + Wall Phase-2 remainder rebuild ---
+    # Opt-in only: the Flat support CPU builds a `rem_per` tile when the best one is a `quick*` tile (see need_rem_tile).
+    "wp22_remfix": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 15.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "use_wallpaper": True,
+        "rem_rebuild_quick": True,
+    },
     # --- wp22 (research/wp22-grain-tilt): wp21_flat_only + grain-tolerance tilt band for Mode B / S ---
     # Every piece may deviate from its grain base angle ({0} in S, {0, 180} in B) by at most `tilt_deg`
     # (discrete grid -t, -t/2, 0, +t/2, +t from OrientationPolicy). Mode Z ignores `tilt_deg`.
@@ -218,6 +233,19 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "tilt_deg": 2.0,
     },
 }
+
+
+def need_rem_tile(rem_per: int, best_rem_tile: Any, rebuild_quick: bool) -> bool:
+    """Wall Phase 2: should the 1-CPU Flat support build a `rem_per`-kit remainder tile instead of `k1`?
+
+    Default (all wp21_* variants): only when no `rem_per` tile exists. `wp22_remfix` (`rebuild_quick`) also
+    rebuilds when the best one is just the 3-s `quick*` safety tile (e.g. set_000153: 29 % k_win 2 = 1 -> quick1).
+    """
+    if rem_per <= 0:
+        return False
+    if best_rem_tile is None:
+        return True
+    return bool(rebuild_quick) and str(getattr(best_rem_tile, "tag", "")).startswith("quick")
 
 
 def variant_tilt_deg(variant: str, mode: str) -> float:
@@ -411,6 +439,7 @@ def solve_wallpaper_router(
     p1a_multistart = max(1, int(prof.get("p1a_multistart", 1)))
     p2_dual_margin_pp = float(prof.get("p2_dual_margin_pp", 0.0))
     use_wallpaper = bool(prof.get("use_wallpaper", True))
+    rem_rebuild_quick = bool(prof.get("rem_rebuild_quick", False))
 
     hard_deadline = T0 + float(budget_s) - 3.5
     work_deadline = T0 + float(budget_s) - 5.5
@@ -1043,7 +1072,7 @@ def solve_wallpaper_router(
             )
 
             rem_per = (inc.best_n + 1) % k_win
-            need_per_rem = rem_per > 0 and (lib_all.best_for(rem_per) is None)
+            need_per_rem = need_rem_tile(rem_per, lib_all.best_for(rem_per) if rem_per > 0 else None, rem_rebuild_quick)
 
             def _p2_1cpu_wall_sym(sym_arg: str, k_sz: int, tag_suffix: str) -> tuple[str, list[up.PeriodicTile]]:
                 out_p: list[up.PeriodicTile] = []
@@ -1151,6 +1180,11 @@ def solve_wallpaper_router(
                 p1_rho=round(wall_rho(best_p1()), 5) if best_p1() else None,
                 p2_rho=round(wall_rho(best_p2()), 5) if best_p2() else None,
                 flat_rho=round(best_flat_rho(), 5),
+                **(
+                    {"rem_per": rem_per, "need_per_rem": need_per_rem, "rem_best": [t.tag for t in lib_all.by_sets.get(rem_per, [])][:3]}
+                    if rem_rebuild_quick
+                    else {}
+                ),
             )
         else:
             # Exact BOLT-Z Final Flat-Wall Phase 2!
