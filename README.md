@@ -675,16 +675,41 @@ Soi log 150 cặp `confirm5` phát hiện **218 lỗi âm thầm `p1/p2`** (`97`
 - **Ma trận chọn bản chốt cho Chung kết:** **Mode Z (360°)** dùng **`wp21_cleanfix`** (`29W/234T/7L`, `ΔN = +22` trên `270` cặp của `60` family BTC, `0` ca thua ở `29/30` family `DEV30`); **Mode B (`{0°, 180°}`) & Mode S (`{0°}`)** dùng **`wp21_flat_only`** (`360/360` lượt qua kiểm định khóa góc độc lập).
 - **Chính sách bộ dữ liệu Chung kết (quan trọng):** Các bộ test nhân tạo kiểu cũ (NestBench / bộ stress tổng hợp) **đã ngừng dùng** cho chiến dịch Chung kết vì khác xa phân phối rập may thật (60/60 bài BTC đều là đa giác rập thật, `0%` đĩa tròn). Mọi đánh giá thuật toán từ giai đoạn này trở đi **chỉ dùng `BTC60` (`DEV30` + `UNSEEN_BTC30`, giữ nguyên `val` BTC 30 làm holdout)** và **bộ Mini Real-Garment Suite (15–18 bài rập may thật qua 6 vòng kiểm định)** — xem đặc tả đầy đủ tại [docs/CLAUDE_OPUS_RESEARCH_BRIEF.md](docs/CLAUDE_OPUS_RESEARCH_BRIEF.md).
 
-### 15.5. Hạ tầng điều phối GitHub Actions đa tài khoản & cách chạy kiểm tra
+### 15.5. Chiến dịch `v2.2` (`wp22_final_z`), Bộ rập may thật `Mini Garment Suite v2` & Grainline Tilt `±2°`
+
+Kết hợp audit log GHA thật + cộng tác nghiên cứu Vòng 2 cùng Claude Opus trên **2 tập chuẩn sạch (`BTC60` = `DEV30 + UNSEEN_BTC30` và `Mini Real-Garment Suite v2` = 18 bài rập may thật sinh từ GarmentCode qua 8/8 cổng kiểm định tại [bench/data/mini_garment/](bench/data/mini_garment/))**, chiến dịch đã bổ sung 4 cải tiến phẫu thuật tạo thành bản vô địch mới **`wp22_final_z`** (`tight_y_rescue` sửa lỗi tràn trần `p2` ở Phase 3 từ `30/30 → 0`, `clean_flat_guard` + `wall_override_pp = 2,0 pp`, `rem_rebuild_quick` của Opus chữa dứt điểm tile dư `quick1` trên `set_000153`, và `safe_deadline` triệt tiêu hoàn toàn quá giờ `300,01s` ở Step 3.3):
+
+| Chiến dịch `v2.2` (`300s × 3 CPU`, cụm 11 tài khoản, **`BTC60` + `Mini Garment v2`**) | Cặp | W / T / L (≥−2) | Δ bộ | Đối chứng → Bản thử | Δ phủ · 95% CI (`P>0`) · An toàn | Bằng chứng |
+|---|---:|---:|---:|---:|---|---|
+| **VÔ ĐỊCH MỚI `wp22_final_z` — Đủ `BTC60` × 6 seed** *(3 gốc + 3 mới)* | **359** | **`44 / 305 / 10` (`0`)** | **`+34`** | **`83,7885% → 84,2079%`** | **`+0,4194 pp` · `[+0,242; +0,604]` (`100,00%`) · `fP>0=99,96%`** · `0` inv · `0` TO · **dương 6/6 seed** | [JSON](results/wallpaper_router/report_wp22_final_z_btc60_6seed.json) |
+| *— Riêng 3 seed hoàn toàn mới (`577215, 662607, 173205`)* | *180* | *`23 / 152 / 5` (`0`)* | *`+18`* | *`83,7915% → 84,1927%`* | *`+0,4012 pp` · `[+0,180; +0,638]` (`100,00%`) · `fP>0=99,84%`* | *(cùng tệp)* |
+| *— Riêng `UNSEEN_BTC30` (30 family chưa mở × 6 seed)* | *180* | *`23 / 153 / 4` (`0`)* | *`+19`* | *`83,8334% → 84,2595%`* | *`+0,4261 pp` · `[+0,208; +0,661]` (`100,00%`) · `fP>0=99,89%`* | *(cùng tệp)* |
+| **Rập may thật `Mini Garment v2` · Mode Z (`wp22_final_z` vs `wp21_flat_only`)** | **54** | **`3 / 51 / 0` (`0`)** | **`+3`** | **`83,1777% → 83,5558%`** | **`+0,3780 pp` (`95,48%`)** · `0` thua · `54/54 ori_ok` · tied `−61,9 mm` | [JSON](results/wallpaper_router/report_mg18_v2_suite.json) |
+| **Rập may thật `Mini Garment v2` · Mode B khóa 0° (`wp22_final_z` vs `wp21_flat_only`)** | **54** | **`7 / 46 / 1` (`0`)** | **`+6`** | **`80,9092% → 81,7166%`** | **`+0,8075 pp` · `[+0,119; +1,574]` (`98,88%`)** · Group C **`6W/0L (+2,29 pp)`** | [JSON](results/wallpaper_router/report_mg18_v2_suite.json) |
+| **Grainline Tilt `±2°` (`wp22_flat_tilt2`, có `safe_deadline`) · `DEV30` Mode S** | **90** | **`27 / 63 / 0` (`0`)** | **`+27`** | **`76,5240% → 78,0261%`** | **`+1,5021 pp` · `[+0,977; +2,098]` (`100,00%`)** · `0` TO · `90/90 ori_ok` | [JSON](results/wallpaper_router/report_wp22_tilt_bs_dev30.json) |
+| **Grainline Tilt `±2°` (`wp22_flat_tilt2`, có `safe_deadline`) · `DEV30` Mode B** | **90** | **`17 / 71 / 2` (`0`)** | **`+15`** | **`80,3864% → 81,0680%`** | **`+0,6815 pp` · `[+0,311; +1,082]` (`99,98%`)** · `0` TO · `90/90 ori_ok` | [JSON](results/wallpaper_router/report_wp22_tilt_bs_dev30.json) |
+| **Grainline Tilt `±2°` · `Mini Garment v2` Mode B** | 54 | `6 / 45 / 3` (`0`) | `+3` | `80,9778% → 81,5855%` | `+0,6077 pp` (`89,58%`) · `0` TO · `54/54 ori_ok` | [JSON](results/wallpaper_router/report_mg18_v2_suite.json) |
+| **Bác bỏ `wp22_bigfirst` (Two-Stage Big-First, Group C `Mini Garment v2`, 3 seed mới)** | 36 | `1 / 33 / 2` (`0`) | `−1` | `79,8771% → 79,7110%` | `−0,1662 pp` · tied `+32,9 mm` dài hơn — **NO-GO** | [JSON](results/wallpaper_router/report_wp22_opus_r2_and_ablations.json) |
+| **Bác bỏ `wp22_cavity` (Cavity Ruin-and-Recreate vs `wp21_cleanfix`, 3 seed mới)** | 24 | H2H: `0 / 12 / 0` | `+0` | `83,8634% = 83,8634%` | `0/11` lần sửa thành công (`−111` đến `−574 mm` dài hơn) — **NO-GO** | [JSON](results/wallpaper_router/report_wp22_opus_r2_and_ablations.json) |
+
+- **Ma trận chọn bản chốt cho Chung kết (cập nhật `v2.2`):**
+  - **Mode Z (`360°`):** **`wp22_final_z`** (thắng áp đảo trên cả `BTC60` 6-seed `+0,4194 pp`, `P>0 = 100,00%`, `0` thua trên `55/60` family, lẫn rập may thật `Mini Garment v2` `+0,3780 pp`, `0` thua).
+  - **Mode B (`{0°, 180°}`):** Nếu BTC cho nghiêng canh sợi `±2°`, dùng **`wp22_flat_tilt2`** (`+0,68 pp` trên `DEV30`, `+0,61 pp` trên rập thật, `0` timeout). Nếu khóa cứng `0,00°`, **`wp22_final_z`** vượt trội rõ trên rập may thật (`+0,8075 pp`, `7W/1L`, `P>0 = 98,88%`, Group C `6W/0L`), còn trên `BTC` giữ `wp21_flat_only`.
+  - **Mode S (`{0°}`):** Nếu BTC cho nghiêng canh sợi `±1°`–`±2°`, dùng **`wp22_flat_tilt1` / `wp22_flat_tilt2`** (`+0,72 pp` / `+1,50 pp`, `27W/0L`, `P>0 = 100,00%` trên `DEV30`); nếu khóa cứng `0,00°`, dùng **`wp21_flat_only`**.
+
+### 15.6. Hạ tầng điều phối GitHub Actions đa tài khoản & cách chạy kiểm tra
 
 - **Bộ điều phối độc lập:** [tools/gha_orchestrator/](tools/gha_orchestrator/) hỗ trợ `doctor`, `prepare`, `dispatch`, `status`, `collect`, `watch`, `cancel`; đóng gói manifest SHA-256, mã hóa AES-256-CBC với secret `MVP_ARTIFACT_KEY` (không lưu/in khóa), chạy watcher nền trên Windows không nhấp nháy cửa sổ.
-- **Bể 11 tài khoản có trọng số (`192` slot/wave):** 8 tài khoản full-20 (`max_parallel=20, weight=1.0`) + 3 tài khoản ramp (`khanhdz36667=11`, `Nhan-cpp=11`, `huypham1042007-alt=10`) giúp chạy **`150–180` cặp trong đúng 1 wave 12–16 phút** với `0` lỗi hạ tầng.
-- **Chạy toàn bộ 23 unit test local (nhanh < 15 giây, không chạy benchmark solver trên laptop):**
+- **Bể 11 tài khoản có trọng số (`192` slot/wave):** 8 tài khoản full-20 (`max_parallel=20, weight=1.0`) + 3 tài khoản ramp (`khanhdz36667=11`, `Nhan-cpp=11`, `huypham1042007-alt=10`) giúp chạy **`150–180` cặp trong đúng 1 wave 11–14 phút** với `0` lỗi hạ tầng.
+- **Chạy toàn bộ unit test local (nhanh < 15 giây, không chạy benchmark solver trên laptop):**
 
 ```bash
 python -m unittest discover -s experiments/periodic_x -p "test_*.py" -v
 python -m unittest discover -s experiments/bigjump_v3 -p "test_*.py" -v
 python -m unittest discover -s experiments/wallpaper_router -p "test_*.py" -v
+python -m unittest discover -s scripts -p "test_*.py" -v
+python -m unittest discover -s experiments/wp22_opus_r2 -p "test_*.py" -v
+python -m pytest -q experiments/wp22_opus_r2/cavity/test_cavity_lns.py
 python -m unittest discover -s tools/gha_orchestrator/tests -p "test_*.py" -v
 ```
 

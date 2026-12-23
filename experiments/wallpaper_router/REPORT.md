@@ -110,4 +110,32 @@ Log telemetry from the 150-pair `confirm5` run uncovered **218 silent periodic f
    - Groups: `G0` (`4/27/5`, `-0.1156 pp` — all 5 losses on `set_000153`), `G1` (`6/30/0`, `+0.5604 pp`), `G2` (`1/35/0`, `+0.0856 pp`), `G3` (`4/32/0`, `+0.9490 pp`), `G4` (`0/36/0`, `+0.0000 pp`).
 4. **Falsified Directions Added to Red List:** (a) Splitting Phase 1A `p1/p2` to `2 × 32s` multi-start degrades periodic density by `-0.31` to `-0.47 pp`; (b) penalizing `rem_tax` inside the Phase 2 gate misroutes `rem=1` families (`set_000153`) to Flat; (c) enabling periodic `p1/p2` under locked **Mode B `{0°, 180°}`** loses `-0.3831 pp` to 3-size `wp21_flat_only` (`7W/70T/13L`, `80.5573% → 80.1742%`) because `ExplPin` lacks continuous 360° rotation to flatten periodic overhangs.
 5. **Active Evaluation Policy (BTC-Only + Mini Real-Garment Suite):** Legacy synthetic stress sets (NestBench / artificial polygon/disk generators) are retired as out-of-meta (`60/60` canonical BTC dev sets contain `0%` circles and real sewing-pattern polygons). Going forward, all solver benchmarking uses strictly **`BTC60` (`DEV30` + `UNSEEN_BTC30`, holding `val` BTC 30 untouched)** and the upcoming **Mini Real-Garment Suite** (`15–18` validated industrial garment cases) — see [`docs/CLAUDE_OPUS_RESEARCH_BRIEF.md`](../../docs/CLAUDE_OPUS_RESEARCH_BRIEF.md).
-6. **Verified Production Mode Selection Matrix:** **Mode Z → `wp21_cleanfix`**; **Mode B / Mode S → `wp21_flat_only`** (independently verified `360/360` orientation-lock compliant via `bs_pair_runner.py`).
+6. **Verified Production Mode Selection Matrix (superseded by Section 5 `v2.2` below):** Mode Z → `wp22_final_z`; Mode B/S exact-lock → `wp22_final_z` on real garments (Mode B) / `wp21_flat_only` on BTC & Mode S; Mode B/S with `±2°` grain tilt → `wp22_flat_tilt2`.
+
+---
+
+## 5. `BOLT-Z-WALLPAPER v2.2` (`wp22_final_z`) — 6-Seed `BTC60` Proof, Real GarmentCode Suite v2 & Round-2 Prototype Verdicts (`1,600+` Additional Paired Runs)
+
+Integrating GHA log forensics with Claude Opus Round-2 research produced **`wp22_final_z`**, combining 4 surgical, non-invasive fixes inside `experiments/wallpaper_router/`:
+1. **`tight_y_rescue`** (`wallpaper_lib.py`): Fixes the `tile_v2.py` `width - HEIGHT_TRIM` ceiling mismatch for `p2` strips, reducing silent `phase3_deep_rescue` failures from **`30/30 → 0/359`** and unlocking `Track B` on `p2`.
+2. **`clean_flat_guard` + `wall_override_pp = 0.020`**: Prevents `p1_unr`/`p2_unr` from contaminating `flat_next_len` and accidentally shutting its own Phase 2 Wallpaper gate.
+3. **`rem_rebuild_quick`** (Opus `need_rem_tile`): Rebuilds the remainder tile in Wall Phase 2 when the best existing tile is only the 2-second `quick1` tile — cutting `set_000153` losses in half (`3T/3L` across 6 seeds, `0` losses on `42/271828/314159`).
+4. **`safe_deadline`** (`extra_dl = 5.0s`, `min_res_rem = 15.0s`, `r_pad = 4.5s`): Completely eliminates late `300.01s–300.08s` Step 3.3 timeouts across both 500-piece Mode Z strips and 10-angle Mode B tilt (`0/665` timeouts after fix!).
+
+| Campaign (`300s × 3 CPU`, 11-Account Fleet, **`BTC60` + `Mini Garment v2` Only**) | Pairs | W / T / L (Heavy `≤-2`) | `ΔN` | Base → Trial | `Δcov` (Pair 95% CI, `P>0`, `fP>0`) | Evidence JSON |
+| :--- | :---: | :---: | :---: | :---: | :--- | :--- |
+| **NEW ALL-TIME CHAMPION: `wp22_final_z` — Full `BTC60` × 6 seeds** *(3 orig + 3 fresh)* | **359** | **`44 / 305 / 10` (`0`)** | **`+34`** | **`83.7885% → 84.2079%`** | **`+0.4194 pp`** (`[+0.242, +0.604]`, **`P>0=100.00%`**, **`fP>0=99.96%`**) · `0` inv · `0` TO · **positive 6/6 seeds** | `report_wp22_final_z_btc60_6seed.json` |
+| *— Fresh 3 unseen seeds (`577215, 662607, 173205`), all 60 BTC60* | *180* | *`23 / 152 / 5` (`0`)* | *`+18`* | *`83.7915% → 84.1927%`* | *`+0.4012 pp` (`[+0.180, +0.638]`, `P>0=100.00%`, `fP>0=99.84%`)* | *(same file)* |
+| *— `DEV30` (6 seeds) / `UNSEEN_BTC30` (6 seeds)* | *179 / 180* | *`21/152/6` / `23/153/4`* | *`+15` / `+19`* | *`84.1560%` / `84.2595%`* | *`+0.4126 pp` (`99.97%`) / **`+0.4261 pp` (`100.00%`, `fP>0=99.89%`)*** | *(same file)* |
+| **Real Garments `Mini Garment v2` · Mode Z (`wp22_final_z` vs `wp21_flat_only`)** | **54** | **`3 / 51 / 0` (`0`)** | **`+3`** | **`83.1777% → 83.5558%`** | **`+0.3780 pp`** (`P>0=95.48%`) · `0` losses · `0` TO · `54/54 ori_ok` · tied `-61.85 mm` | `report_mg18_v2_suite.json` |
+| **Real Garments `Mini Garment v2` · Mode B exact `0°` (`wp22_final_z` vs `wp21_flat_only`)** | **54** | **`7 / 46 / 1` (`0`)** | **`+6`** | **`80.9092% → 81.7166%`** | **`+0.8075 pp`** (`[+0.119, +1.574]`, **`P>0=98.88%`**) · Group C **`6W/12T/0L (+2.2935 pp)`** | `report_mg18_v2_suite.json` |
+| **Grainline Tilt `±2°` (`wp22_flat_tilt2`, `safe_deadline`) · `DEV30` Mode S** | **90** | **`27 / 63 / 0` (`0`)** | **`+27`** | **`76.5240% → 78.0261%`** | **`+1.5021 pp`** (`[+0.977, +2.098]`, **`P>0=100.00%`**, `fP>0=100.00%`) · `0` TO · `90/90 ori_ok` | `report_wp22_tilt_bs_dev30.json` |
+| **Grainline Tilt `±2°` (`wp22_flat_tilt2`, `safe_deadline`) · `DEV30` Mode B** | **90** | **`17 / 71 / 2` (`0`)** | **`+15`** | **`80.3864% → 81.0680%`** | **`+0.6815 pp`** (`[+0.311, +1.082]`, **`P>0=99.98%`**, `fP>0=99.97%`) · `0` TO · `90/90 ori_ok` | `report_wp22_tilt_bs_dev30.json` |
+| **Grainline Tilt `±2°` (`safe_deadline`) · `Mini Garment v2` Mode B** | 54 | `6 / 45 / 3` (`0`) | `+3` | `80.9778% → 81.5855%` | `+0.6077 pp` (`P>0=89.58%`) · `0` TO · `54/54 ori_ok` | `report_mg18_v2_suite.json` |
+| **Falsified: Opus `wp22_bigfirst` (Group C `Mini Garment v2`, 3 fresh seeds)** | 36 | `1 / 33 / 2` (`0`) | `-1` | `79.8771% → 79.7110%` | `-0.1662 pp` (`P>0=34.72%`), tied `+32.86 mm` worse → **NO-GO** | `report_wp22_opus_r2_and_ablations.json` |
+| **Falsified: Opus `wp22_cavity` vs `wp21_cleanfix` (4 DEV30 × 3 fresh seeds)** | 24 | H2H: `0 / 12 / 0` | `+0` | `83.8634% = 83.8634%` | `0/11` cavity repairs (`-110.8` to `-574.4 mm` longer) → **NO-GO** | `report_wp22_opus_r2_and_ablations.json` |
+
+**Final Round-2 Conclusions:**
+- **`wp22_final_z` dominates both `BTC60` (`+0.4194 pp`, `P>0=100.00%`, `fP>0=99.96%`, `0` losses on `55/60` families) and `Mini Real-Garment Suite v2` (`+0.3780 pp` `0L` in Mode Z; `+0.8075 pp` `7W/1L` in exact-lock Mode B — beating even `±2°` tilt on real garments!).**
+- **Both `wp22_bigfirst` (two-stage big-first) and `wp22_cavity` (interior cavity ruin-and-recreate) are decisively falsified on GHA (`NO-GO`)**, kept strictly opt-in for reproducibility only.
+- **If the finals permits `±1°`–`±2°` grainline tolerance under Mode B/S, `wp22_flat_tilt2` (with `safe_deadline`) unlocks `+0.68 pp` to `+1.50 pp` with `0` timeouts and `100%` orientation compliance.**

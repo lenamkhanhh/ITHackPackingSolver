@@ -120,16 +120,31 @@ Trên `DEV30`, **trung bình 1 bộ rập hoàn chỉnh chiếm tới `5,57%` c�
 | **`bolt-z-wp21-dev100`** (`a48d01bf`) | **`wp21_cleanfix` tổng quát hóa `UNSEEN_BTC30` (30 family BTC mới × 3 seed) & `BTC60` (seed 42)** | **120** | **`UNSEEN_BTC30` (90 cặp): `14/74/2` (`0`)** · `BTC60` (60): `6/52/2` | **`+12`** *(unseen)* / `+4` *(BTC60)* | **`83,7698% → 84,3196%`** *(unseen)* · `84,0217% → 84,2975%` *(BTC60)* | **`+0,5497 pp` · `[+0,216; +0,917]` (`99,95%`)** *(unseen)* | **Chứng minh không overfit `DEV30`**: cộng gộp **270 cặp trên 60 family BTC** đạt **`29W / 234T / 7L`, `0` thua nặng, `ΔN = +22`**. |
 | **`bolt-bs-wp21-3seed`** (`9556f111`) | **Mode B (`{0°, 180°}`) + Mode S (`{0°}`)**: `wp21_cleanfix` vs `wp21_flat_only` × 3 seed `DEV30` | **180** | **Mode B (90): `7/70/13` (`0`)** · **Mode S (90): `2/86/2` (`0`)** | `−6` *(B)* / `+0` *(S)* | B: `80,5573% → 80,1742%` · S: `76,6473% → 76,6447%` | B: `−0,3831 pp` · S: `−0,0026 pp` · **`ori_ok = 360/360`** | **Chốt ma trận chọn bản theo Mode:** **Mode Z → `wp21_cleanfix`**; **Mode B / Mode S → `wp21_flat_only`**. |
 
-### B. Lộ trình đề xuất làm tiếp NGAY (xem chi tiết tại [docs/CLAUDE_OPUS_RESEARCH_BRIEF.md](CLAUDE_OPUS_RESEARCH_BRIEF.md))
+### B. Tổng kết Chiến dịch `v2.2` (`wp22_final_z` + `Mini Real-Garment Suite v2` + Grainline Tilt `±2°`, hơn `1.600` cặp GHA mới)
 
-1. **Tạo & kiểm định Mini Real-Garment Suite (15–18 bài rập may thật, 0% data nhân tạo):**
-   - Gồm 3 nhóm chuẩn xưởng may (5–6 bài/nhóm): **Quần/Áo dài có canh sợi `0°` (`S/B/Z`)**, **Phối nhiều size (`S–M–L–XL`)**, và **Bộ nhiều mảnh công nghiệp (`20–35` mảnh/bộ)** — đi qua đủ **6 Validation Gate** (Schema, mm vật lý, nhìn bằng mắt qua PNG, smoke baseline `74%–87%`, tách bảng điểm hoàn toàn khỏi `BTC60`).
-2. **Đánh giá khả thi & thử nghiệm 3 hướng Big-Jump cấu trúc còn sót lại trên Mode Z (`BTC60`):**
-   - **Trục A:** Ghép cặp / cụm siêu mảnh ở góc tương đối liên tục (`NFP-Optimal Pair/Cluster Super-Pieces`) trước khi đưa vào `sparrow` (phá giới hạn lưới 4–8 góc rời rạc của Phase 1–2).
-   - **Trục B:** Nâng cấp lõi Rust `sparrow` (`include_long_edge` / lưới góc dày hơn cho mảnh lớn, LNS / Ruin-and-Recreate toàn dải hoặc nới 2 đầu trái–phải, siết `gap` cuối từ `1,007 mm` về sát `1,003–1,004 mm`).
-   - **Trục C:** Chữa dứt điểm 7 ca thua trên `BTC60` (đặc biệt `set_000153` chiếm `5/5` trận thua trên `DEV30`, cộng `set_000203` và `set_000138`).
-3. **Đột phá riêng cho Mode B (`{0°, 180°}`), Mode S (`{0°}`) & Chung kết đa size:**
-   - Khai thác lợi thế **1–2 góc tính NFP nhanh hơn 4–8×** so với 8 góc, ghép cặp đầu-đuôi `0°/180°` trên nền `wp21_flat_only`, và thiết kế **Cross-Size Ratio-Bundle Nesting** khi Chung kết chuyển sang đơn hàng phối nhiều size.
+Toàn bộ các giả thuyết Vòng 2 (bao gồm 4 cải tiến phẫu thuật `wp22_final_z`, bộ rập may thật **Mini Real-Garment Suite v2** 18 bài qua 8/8 cổng kiểm định tại [bench/data/mini_garment/](../bench/data/mini_garment/), grainline tilt `±1°`/`±2°`, và các prototype của Opus `wp22_remfix`, `wp22_bigfirst`, `wp22_cavity`) đã được kiểm chứng đầy đủ trên cụm 11 tài khoản GHA (`300s × 3 CPU`, `checker.py` bất biến `532d81a2...`):
+
+| Đợt chạy (`run_tag`) | Nội dung & đối chứng | Cặp | W / T / L (≥−2) | `ΔN` | Phủ Base → Trial | `Δcov` · Pair 95% CI (`P>0`) | Quyết định |
+|---|---|---:|---:|---:|---:|---:|---|
+| **`wp22-final-z-btc60` + `-fresh`** | **VÔ ĐỊCH MỚI `wp22_final_z`** vs V1 trên **đủ `BTC60` × 6 seed** *(3 gốc + 3 mới)* | **359** | **`44 / 305 / 10` (`0`)** | **`+34`** | **`83,7885% → 84,2079%`** | **`+0,4194 pp` · `[+0,242; +0,604]` (`100,00%`) · `fP>0=99,96%`** | **CHỐT MODE Z** (`0` TO, `0` inv, dương `6/6` seed, `UNSEEN_BTC30` `+0,4261 pp`, `P>0=100,00%`) |
+| **`mg18-v2-final-z-3seed`** | **`wp22_final_z`** vs `wp21_flat_only` trên **`Mini Garment v2`** (Mode Z + Mode B khóa 0°) | **108** | Z: **`3/51/0`** · B: **`7/46/1`** | Z: `+3` · B: **`+6`** | Z: `83,18% → 83,56%` · B: **`80,91% → 81,72%`** | Z: `+0,3780 pp` (`95,5%`) · B: **`+0,8075 pp` (`98,88%`)** | **CHỐT RẬP THẬT Z & B** (Group C Mode B: **`6W/12T/0L`, `+2,2935 pp`**!) |
+| **`wp22-tilt2-bs-dev30` + `safe-modeB`** | **Grainline Tilt `±2°`** (`wp22_flat_tilt2`, có `safe_deadline`) trên `DEV30` | **180** | S: **`27/63/0`** · B: **`17/71/2`** | S: `+27` · B: `+15` | S: `76,52% → 78,03%` · B: `80,39% → 81,07%` | S: **`+1,5021 pp` (`100,00%`)** · B: **`+0,6815 pp` (`99,98%`)** | **CHỐT KHI BTC CHO TILT `±2°`** (`0/180` timeout, `180/180 ori_ok`) |
+| **`mg18-v2-tilt2-bs-3seed`** | **Grainline Tilt `±2°`** (`safe_deadline`) trên `Mini Garment v2` Mode B & S | 108 | B: `6/45/3` · S: `1/52/1` | B: `+3` · S: `+0` | B: `80,98% → 81,59%` · S: `77,63% → 77,54%` | B: `+0,6077 pp` (`89,6%`) · S: `−0,09 pp` (`0` TO) | **GO có điều kiện Mode B** (rập thật đã căn thẳng 0° nên Mode S hòa) |
+| **`wp22r2-bigfirst-mgC`** | Opus **`wp22_bigfirst`** (Two-Stage Big-First) trên Group C `Mini Garment v2` (3 seed mới) | 36 | `1 / 33 / 2` (`0`) | `−1` | `79,88% → 79,71%` | `−0,1662 pp` (`34,7%`), tied `+32,86 mm` dài hơn | **NO-GO (BÁC BỎ)** — thua xa joint `p2` (`wp22_final_z` `+2,29 pp`) |
+| **`wp22r2-cavity-vs-endcap`** | Opus **`wp22_cavity`** (Cavity Ruin-and-Recreate) vs `wp21_cleanfix` (4 DEV30 × 3 seed mới) | 24 | H2H: `0 / 12 / 0` | `+0` | `83,86% = 83,86%` | `0/11` lần sửa đạt gain (`−110,8` đến `−574,4 mm` dài hơn) | **NO-GO (BÁC BỎ)** — không kịp nén lại dải đã ép sát `6030 mm` trong `20s` |
+
+#### Bổ sung vào Danh sách đỏ (ĐÃ BÁC BỎ ở Vòng 2 — KHÔNG LẶP LẠI)
+- **Kéo dài Phase 4 SLP `4s → 10s`:** `0/180` chuyển đổi trực tiếp trên `wp21-p2rescue-slp-c6`.
+- **`univ_pincap` (`rc == 1` End-Cap trên dải nghẽn):** Chỉ kích hoạt `2/180` lần (`0` bộ thêm) sau khi `tight_y_rescue` mở khóa `rc=0` / `Track B`.
+- **`flat_multi_k` trong `flat_champion`:** Không chữa được `set_000153` (trong khi `rem_rebuild_quick` của Opus cắt số lần thua `set_000153` từ `5/6` xuống `3/6`, thắng tuyệt đối `3/3` seed gốc `42/271828/314159`).
+- **Two-Stage Big-First (`wp22_bigfirst`):** Phá hiệp lực xếp đồng thời mảnh to–nhỏ của `sparrow` (`−0,17 pp`, dải hòa dài hơn `+32,9 mm`).
+- **Interior Cavity Ruin-and-Recreate (`wp22_cavity`):** Tháo lõi giữa + thả nửa phải làm dải `6030 mm` bung ra `6300–6650 mm`, `20s` không nén lại được (`0/11` thành công).
+- **Các probe local Vòng 1–2 của Opus đã bác bỏ:** Pair Super-Piece (`G1`), `include_long_edge` (`G2`/`E3-Z`), `gap 1,003` (`2c`), Scout-and-Yield (`E4`), B/S multi-start (`E1`), B/S direct strip (`E2`).
+
+#### Ma trận chọn bản sản xuất cho Chung kết (`v2.2`)
+1. **Mode Z (`360°`):** **`wp22_final_z`** (tốt nhất trên cả `BTC60` lẫn `Mini Real-Garment Suite v2`).
+2. **Mode B (`{0°, 180°}`):** Dùng **`wp22_final_z`** cho rập may thật khóa cứng `0°/180°` (`+0,81 pp`, `7W/1L`, Group C `6W/0L`), hoặc **`wp22_flat_tilt2`** nếu đề cho nghiêng canh sợi `±2°`; trên `BTC` khóa cứng dùng `wp21_flat_only`.
+3. **Mode S (`{0°}`):** Dùng **`wp22_flat_tilt2` / `wp22_flat_tilt1`** nếu đề cho nghiêng `±2°`/`±1°` (`+1,50 pp` / `+0,72 pp`, `0` thua); nếu khóa cứng `0,00°` dùng **`wp21_flat_only`**.
 
 ---
 

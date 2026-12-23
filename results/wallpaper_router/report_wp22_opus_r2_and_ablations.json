@@ -1,0 +1,358 @@
+{
+  "description": "Opus Round 2 prototypes (wp22_bigfirst, wp22_cavity) and overnight wp22 Mode Z component ablations",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "wp22_bigfirst_mgC_fresh": {
+    "run_tag": "wp22r2-bigfirst-mgC",
+    "verdict": "NO-GO",
+    "all_BS": {
+      "n": 36,
+      "wins": 1,
+      "ties": 33,
+      "losses": 2,
+      "heavy_losses": 0,
+      "dn": -1,
+      "base_cov": 79.8771,
+      "trial_cov": 79.711,
+      "delta_pp": -0.1662,
+      "pair_ci95": [
+        -0.8666,
+        0.4037
+      ],
+      "pair_p_pos": 0.3472,
+      "fam_ci95": [
+        -1.0684,
+        0.5699
+      ],
+      "fam_p_pos": 0.3558,
+      "inv_base": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "max_wall_s": 290.81,
+      "gap_min_mm": 1.007499,
+      "ori_ok": "36/36",
+      "tied_d_next_len_mm": 32.86
+    },
+    "mode_B": {
+      "n": 18,
+      "wins": 1,
+      "ties": 15,
+      "losses": 2,
+      "heavy_losses": 0,
+      "dn": -1,
+      "base_cov": 81.1195,
+      "trial_cov": 80.7871,
+      "delta_pp": -0.3324,
+      "pair_ci95": [
+        -1.4246,
+        0.7836
+      ],
+      "pair_p_pos": 0.354,
+      "fam_ci95": [
+        -2.1369,
+        1.1397
+      ],
+      "fam_p_pos": 0.3526,
+      "inv_base": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "max_wall_s": 290.81,
+      "gap_min_mm": 1.007499,
+      "ori_ok": "18/18",
+      "tied_d_next_len_mm": 41.2
+    },
+    "mode_S": {
+      "n": 18,
+      "wins": 0,
+      "ties": 18,
+      "losses": 0,
+      "heavy_losses": 0,
+      "dn": 0,
+      "base_cov": 78.6348,
+      "trial_cov": 78.6348,
+      "delta_pp": 0.0,
+      "pair_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_p_pos": 0.0,
+      "fam_ci95": [
+        0.0,
+        0.0
+      ],
+      "fam_p_pos": 0.0,
+      "inv_base": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "max_wall_s": 289.53,
+      "gap_min_mm": 1.008711,
+      "ori_ok": "18/18",
+      "tied_d_next_len_mm": 25.91
+    }
+  },
+  "wp22_cavity_vs_endcap_fresh": {
+    "run_tag": "wp22r2-cavity-vs-endcap",
+    "verdict": "NO-GO (0W/12T/0L H2H, 0/11 cavity repairs, -110.8 to -574.4 mm worse)",
+    "wp21_cleanfix_vs_v1": {
+      "n": 12,
+      "wins": 3,
+      "ties": 9,
+      "losses": 0,
+      "heavy_losses": 0,
+      "dn": 3,
+      "base_cov": 83.2,
+      "trial_cov": 83.8634,
+      "delta_pp": 0.6634,
+      "pair_ci95": [
+        0.0,
+        1.3268
+      ],
+      "pair_p_pos": 0.9706,
+      "fam_ci95": [
+        0.0,
+        1.9902
+      ],
+      "fam_p_pos": 0.687,
+      "inv_base": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "max_wall_s": 288.43,
+      "gap_min_mm": 1.007398
+    },
+    "wp22_cavity_vs_v1": {
+      "n": 12,
+      "wins": 3,
+      "ties": 9,
+      "losses": 0,
+      "heavy_losses": 0,
+      "dn": 3,
+      "base_cov": 83.2,
+      "trial_cov": 83.8634,
+      "delta_pp": 0.6634,
+      "pair_ci95": [
+        0.0,
+        1.3268
+      ],
+      "pair_p_pos": 0.9706,
+      "fam_ci95": [
+        0.0,
+        1.9902
+      ],
+      "fam_p_pos": 0.687,
+      "inv_base": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "max_wall_s": 289.77,
+      "gap_min_mm": 1.007816
+    }
+  },
+  "ablations_mode_Z": {
+    "wp21_p2rescue_slp_dev30_6seed": {
+      "n": 180,
+      "wins": 18,
+      "ties": 155,
+      "losses": 7,
+      "heavy_losses": 0,
+      "dn": 11,
+      "base_cov": 83.8218,
+      "trial_cov": 84.0906,
+      "delta_pp": 0.2688,
+      "pair_ci95": [
+        0.0319,
+        0.5187
+      ],
+      "pair_p_pos": 0.988,
+      "fam_ci95": [
+        -0.1211,
+        0.7196
+      ],
+      "fam_p_pos": 0.8952,
+      "inv_base": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "max_wall_s": 294.48,
+      "gap_min_mm": 1.007087
+    },
+    "wp21_univ_pincap_btc60_3seed": {
+      "n": 180,
+      "wins": 25,
+      "ties": 148,
+      "losses": 7,
+      "heavy_losses": 0,
+      "dn": 18,
+      "base_cov": 83.7522,
+      "trial_cov": 84.2005,
+      "delta_pp": 0.4483,
+      "pair_ci95": [
+        0.1793,
+        0.7254
+      ],
+      "pair_p_pos": 0.9994,
+      "fam_ci95": [
+        0.1061,
+        0.8122
+      ],
+      "fam_p_pos": 0.996,
+      "inv_base": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "max_wall_s": 297.47,
+      "gap_min_mm": 1.006401
+    },
+    "wp21_univ_pincap_dev30": {
+      "n": 90,
+      "wins": 8,
+      "ties": 79,
+      "losses": 3,
+      "heavy_losses": 0,
+      "dn": 5,
+      "base_cov": 83.9025,
+      "trial_cov": 84.1869,
+      "delta_pp": 0.2843,
+      "pair_ci95": [
+        -0.0152,
+        0.6403
+      ],
+      "pair_p_pos": 0.9678,
+      "fam_ci95": [
+        -0.1314,
+        0.8036
+      ],
+      "fam_p_pos": 0.8934,
+      "inv_base": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "max_wall_s": 297.45,
+      "gap_min_mm": 1.007248
+    },
+    "wp21_univ_pincap_unseen30": {
+      "n": 90,
+      "wins": 17,
+      "ties": 69,
+      "losses": 4,
+      "heavy_losses": 0,
+      "dn": 13,
+      "base_cov": 83.6019,
+      "trial_cov": 84.2142,
+      "delta_pp": 0.6123,
+      "pair_ci95": [
+        0.1837,
+        1.055
+      ],
+      "pair_p_pos": 0.9966,
+      "fam_ci95": [
+        0.1082,
+        1.1801
+      ],
+      "fam_p_pos": 0.9936,
+      "inv_base": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "max_wall_s": 297.47,
+      "gap_min_mm": 1.006401
+    },
+    "wp22_champ_z_btc60_3seed_pre_safe_dl": {
+      "n": 180,
+      "wins": 24,
+      "ties": 147,
+      "losses": 9,
+      "heavy_losses": 3,
+      "dn": -55,
+      "base_cov": 83.738,
+      "trial_cov": 82.7797,
+      "delta_pp": -0.9584,
+      "pair_ci95": [
+        -2.7831,
+        0.4424
+      ],
+      "pair_p_pos": 0.1098,
+      "fam_ci95": [
+        -2.6967,
+        0.4079
+      ],
+      "fam_p_pos": 0.1074,
+      "inv_base": 0,
+      "inv_tr": 3,
+      "to_tr": 3,
+      "max_wall_s": 300.02,
+      "gap_min_mm": 1.002359
+    },
+    "wp22_champ_z_btc60_fresh_3seed": {
+      "n": 180,
+      "wins": 24,
+      "ties": 153,
+      "losses": 3,
+      "heavy_losses": 0,
+      "dn": 21,
+      "base_cov": 83.8952,
+      "trial_cov": 84.3348,
+      "delta_pp": 0.4396,
+      "pair_ci95": [
+        0.2399,
+        0.6547
+      ],
+      "pair_p_pos": 1.0,
+      "fam_ci95": [
+        0.1695,
+        0.72
+      ],
+      "fam_p_pos": 0.9996,
+      "inv_base": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "max_wall_s": 288.31,
+      "gap_min_mm": 1.006076
+    },
+    "wp22_champ_z_fresh_dev30": {
+      "n": 90,
+      "wins": 7,
+      "ties": 80,
+      "losses": 3,
+      "heavy_losses": 0,
+      "dn": 4,
+      "base_cov": 83.9265,
+      "trial_cov": 84.1243,
+      "delta_pp": 0.1978,
+      "pair_ci95": [
+        -0.0462,
+        0.4883
+      ],
+      "pair_p_pos": 0.9396,
+      "fam_ci95": [
+        -0.1681,
+        0.5638
+      ],
+      "fam_p_pos": 0.8552,
+      "inv_base": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "max_wall_s": 288.25,
+      "gap_min_mm": 1.006076
+    },
+    "wp22_champ_z_fresh_unseen30": {
+      "n": 90,
+      "wins": 17,
+      "ties": 73,
+      "losses": 0,
+      "heavy_losses": 0,
+      "dn": 17,
+      "base_cov": 83.8639,
+      "trial_cov": 84.5452,
+      "delta_pp": 0.6813,
+      "pair_ci95": [
+        0.3946,
+        1.0064
+      ],
+      "pair_p_pos": 1.0,
+      "fam_ci95": [
+        0.3161,
+        1.0938
+      ],
+      "fam_p_pos": 1.0,
+      "inv_base": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "max_wall_s": 288.31,
+      "gap_min_mm": 1.006944
+    }
+  }
+}
