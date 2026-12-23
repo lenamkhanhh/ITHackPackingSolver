@@ -1,0 +1,686 @@
+{
+ "mg_A01_trousers_f": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 84.113,
+   "margin_ok": true,
+   "gap_lb": 1.0100204099994698,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 17.0
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 84.113,
+   "margin_ok": true,
+   "gap_lb": 1.0095801760005543,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 12.1
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 84.113,
+   "margin_ok": true,
+   "gap_lb": 1.0164144530008343,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 47.2
+  }
+ },
+ "mg_A02_jeans_slim": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 79.404,
+   "margin_ok": true,
+   "gap_lb": 1.0119628909997116,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 12.0
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 79.404,
+   "margin_ok": true,
+   "gap_lb": 1.009314166440431,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 12.0
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 79.404,
+   "margin_ok": true,
+   "gap_lb": 1.0101068109995595,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 47.8
+  }
+ },
+ "mg_A03_shirt_ls_f": {
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 86.154,
+   "margin_ok": true,
+   "gap_lb": 1.0100305177825248,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 4.1
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 71.795,
+   "margin_ok": true,
+   "gap_lb": 1.012084961000028,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 12.1
+  },
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 86.154,
+   "margin_ok": true,
+   "gap_lb": 1.0005999995602484,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 17.4
+  }
+ },
+ "mg_A04_dress_fitted": {
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 86.626,
+   "margin_ok": true,
+   "gap_lb": 1.0100610349985233,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 4.1
+  },
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 86.626,
+   "margin_ok": true,
+   "gap_lb": 1.0091765620018123,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 12.0
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 72.188,
+   "margin_ok": true,
+   "gap_lb": 1.0104997070001218,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 12.1
+  }
+ },
+ "mg_A05_pants_bootcut": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 86.885,
+   "margin_ok": true,
+   "gap_lb": 1.010009081999442,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 1.0
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 86.885,
+   "margin_ok": true,
+   "gap_lb": 1.0094121090014596,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 12.1
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 86.885,
+   "margin_ok": true,
+   "gap_lb": 1.0146306150002145,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 19.1
+  }
+ },
+ "mg_A06_shirt_ls_m": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 81.227,
+   "margin_ok": true,
+   "gap_lb": 1.0100000000002183,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 17.1
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 81.227,
+   "margin_ok": true,
+   "gap_lb": 1.0100536144030987,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 12.1
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 81.227,
+   "margin_ok": true,
+   "gap_lb": 1.0100034179995419,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 48.5
+  }
+ },
+ "mg_B01_tee_SMMLx": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 76.899,
+   "margin_ok": true,
+   "gap_lb": 1.010031638998953,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 18.1
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 76.899,
+   "margin_ok": true,
+   "gap_lb": 1.0100286500000948,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 47.5
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 4,
+   "coverage": 61.519,
+   "margin_ok": true,
+   "gap_lb": 1.0099999999997635,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 17.6
+  }
+ },
+ "mg_B02_tank_SMMLx": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 76.322,
+   "margin_ok": true,
+   "gap_lb": 1.0101020859558703,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 18.1
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 4,
+   "coverage": 61.057,
+   "margin_ok": true,
+   "gap_lb": 1.0100000000002183,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 18.1
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 76.322,
+   "margin_ok": true,
+   "gap_lb": 1.0100000000002183,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 48.4
+  }
+ },
+ "mg_B03_circskirt_SMLx": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 75.11,
+   "margin_ok": true,
+   "gap_lb": 1.0092800044085084,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 12.0
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 4,
+   "coverage": 60.088,
+   "margin_ok": true,
+   "gap_lb": 1.0100727002199223,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 12.0
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 75.11,
+   "margin_ok": true,
+   "gap_lb": 1.009764796661389,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 36.4
+  }
+ },
+ "mg_B04_shorts_SMLx": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 4,
+   "coverage": 75.991,
+   "margin_ok": true,
+   "gap_lb": 1.0099999999997635,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 17.1
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 4,
+   "coverage": 75.991,
+   "margin_ok": true,
+   "gap_lb": 1.0099999999974898,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 17.0
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 4,
+   "coverage": 75.991,
+   "margin_ok": true,
+   "gap_lb": 1.0100305169999046,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 48.5
+  }
+ },
+ "mg_B05_croptee_SMMLx": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 68.622,
+   "margin_ok": true,
+   "gap_lb": 1.0100070309999865,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 18.1
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 82.346,
+   "margin_ok": true,
+   "gap_lb": 1.0100610349997998,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 48.5
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 68.622,
+   "margin_ok": true,
+   "gap_lb": 1.0101062499995805,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 17.5
+  }
+ },
+ "mg_B06_strapless_SMMLx": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 7,
+   "coverage": 69.697,
+   "margin_ok": true,
+   "gap_lb": 1.0099999999993088,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 18.1
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 7,
+   "coverage": 69.697,
+   "margin_ok": true,
+   "gap_lb": 1.0089246090002815,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 18.1
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 8,
+   "coverage": 79.653,
+   "margin_ok": true,
+   "gap_lb": 1.010099180999532,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 49.3
+  }
+ },
+ "mg_C01_lapel_levels": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 65.212,
+   "margin_ok": true,
+   "gap_lb": 1.010066600999835,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 18.1
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 65.212,
+   "margin_ok": true,
+   "gap_lb": 1.010083922999911,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 12.1
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 78.255,
+   "margin_ok": true,
+   "gap_lb": 1.0099999999997635,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 49.8
+  }
+ },
+ "mg_C02_fitted_levels": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 77.641,
+   "margin_ok": true,
+   "gap_lb": 1.0100411867492767,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 19.2
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 77.641,
+   "margin_ok": true,
+   "gap_lb": 1.0085858963139631,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 12.1
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 77.641,
+   "margin_ok": true,
+   "gap_lb": 1.010019918809576,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 50.0
+  }
+ },
+ "mg_C03_hood_levels": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 68.385,
+   "margin_ok": true,
+   "gap_lb": 1.010061033999591,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 19.1
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 68.385,
+   "margin_ok": true,
+   "gap_lb": 1.0100836909978168,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 18.1
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 82.062,
+   "margin_ok": true,
+   "gap_lb": 1.008124512336703,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 41.4
+  }
+ },
+ "mg_C04_fitted_asym": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 64.106,
+   "margin_ok": true,
+   "gap_lb": 1.0090581586422318,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 12.1
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 64.106,
+   "margin_ok": true,
+   "gap_lb": 1.0101017570000295,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 19.1
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 76.927,
+   "margin_ok": true,
+   "gap_lb": 1.0100659179992872,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 50.6
+  }
+ },
+ "mg_C05_turtle_levels": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 74.617,
+   "margin_ok": true,
+   "gap_lb": 1.0099999999993088,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 19.2
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 62.181,
+   "margin_ok": true,
+   "gap_lb": 1.0099999994999962,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 13.1
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 74.617,
+   "margin_ok": true,
+   "gap_lb": 1.0101147459995445,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 49.0
+  }
+ },
+ "mg_C06_cuffskirt_levels": {
+  "B": {
+   "mode": "B",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 66.274,
+   "margin_ok": true,
+   "gap_lb": 1.0100000000002183,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 19.1
+  },
+  "S": {
+   "mode": "S",
+   "rc": 0,
+   "valid": true,
+   "n": 5,
+   "coverage": 66.274,
+   "margin_ok": true,
+   "gap_lb": 1.010064525999951,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 18.1
+  },
+  "Z": {
+   "mode": "Z",
+   "rc": 0,
+   "valid": true,
+   "n": 6,
+   "coverage": 79.529,
+   "margin_ok": true,
+   "gap_lb": 1.0100507320000816,
+   "orientation_ok": true,
+   "ok": true,
+   "wall_s": 48.9
+  }
+ }
+}

@@ -1,0 +1,20 @@
+| id | g0 | g1 | g2 | g3 | g4 | g5 |
+|---|---|---|---|---|---|---|
+| mg_A01_trousers_f | pass | pass | pass | pass | - | pass |
+| mg_A02_jeans_slim | pass | pass | pass | pass | - | pass |
+| mg_A03_shirt_ls_f | pass | pass | pass | pass | - | pass |
+| mg_A04_dress_fitted | pass | pass | pass | pass | - | pass |
+| mg_A05_pants_bootcut | pass | pass | pass | pass | - | pass |
+| mg_A06_shirt_ls_m | pass | pass | pass | pass | - | pass |
+| mg_B01_tee_SMMLx | pass | pass | pass | pass | - | pass |
+| mg_B02_tank_SMMLx | pass | pass | pass | pass | - | pass |
+| mg_B03_circskirt_SMLx | pass | pass | pass | pass | - | pass |
+| mg_B04_shorts_SMLx | pass | pass | pass | pass | - | pass |
+| mg_B05_croptee_SMMLx | pass | pass | pass | pass | - | pass |
+| mg_B06_strapless_SMMLx | pass | pass | pass | pass | - | pass |
+| mg_C01_lapel_levels | pass | pass | pass | pass | - | pass |
+| mg_C02_fitted_levels | pass | pass | pass | pass | - | pass |
+| mg_C03_hood_levels | pass | pass | pass | pass | - | pass |
+| mg_C04_fitted_asym | pass | pass | pass | pass | - | pass |
+| mg_C05_turtle_levels | pass | pass | pass | pass | - | pass |
+| mg_C06_cuffskirt_levels | pass | pass | pass | pass | - | pass |
