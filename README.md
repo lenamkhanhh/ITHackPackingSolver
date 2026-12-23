@@ -593,7 +593,7 @@ Khi cần tra lại một nhánh đã dọn, có thể đọc thẳng từ thẻ
 
 Phần này tổng hợp trọn vẹn chiến dịch nghiên cứu **Big-Jump** (các đột phá đổi hẳn cấu trúc toán học của bài toán, không phải tinh chỉnh tham số rời rạc) cho kịch bản **300 giây × 3 CPU, xoay liên tục 360° (Mode Z), cấm lật gương**, đối chứng ghép cặp 1-1 với **`HYBRID V1-300s` nguyên bản** trên tập phân tầng **`DEV30`** (`30` family chia đều 5 nhóm độ khó `G0..G4` trong `bench/data/dev/`, tuyệt đối không đụng `test_locked`, không sửa `checker/checker.py` SHA-256 `532d81a2...`, `solver/safety.py` ngưỡng `≥ 1,0001 mm` hay solver mặc định).
 
-[Báo cáo đầy đủ BOLT-Z-WALLPAPER](experiments/wallpaper_router/REPORT.md) · [Báo cáo nền BOLT-Z300](experiments/bolt_z300/REPORT.md) · [Báo cáo 5-seed 150 cặp (JSON)](results/wallpaper_router/report_confirm5_150pairs.json)
+[Sổ tay Handoff Big-Jump + Sơ đồ tư duy (đọc trước khi làm tiếp!)](docs/HANDOFF_BIGJUMP.md) · [Báo cáo đầy đủ BOLT-Z-WALLPAPER](experiments/wallpaper_router/REPORT.md) · [Báo cáo nền BOLT-Z300](experiments/bolt_z300/REPORT.md) · [Báo cáo 5-seed 150 cặp (JSON)](results/wallpaper_router/report_confirm5_150pairs.json)
 
 ### 15.1. Cơ sở toán học & bản đồ các hướng Big-Jump đã kiểm chứng
 
@@ -645,6 +645,10 @@ Toàn bộ engine Rust được vá sạch lên `spyrrow v0.10.0 + sparrow b8ef0
 - **Ổn định theo nhóm độ khó:** Dương trên **4/5 nhóm** (`G0: +0,393 pp`, `G1: +0,210 pp`, `G3: +0,285 pp`, `G4: +0,177 pp`; chỉ `G2: −0,144 pp`). Trên `set_000836`, thắng tuyệt đối **`5 / 5` seed** (`33 vs 32` mọi lần nhờ `p2` đạt `89,43%`).
 - **So trực tiếp `BOLT-Z Final` trên cùng 90 cặp:** Vượt **`+0,3109 pp`** độ phủ tuyệt đối (`84,1868%` vs `83,8759%`), tăng số bộ `+0 → +5`, giảm ca thua `5 → 2`.
 
+#### Trần vật lý & thuế làm tròn bộ nguyên (Quantization Tax) trên `DEV30`
+
+Trung bình **1 bộ rập hoàn chỉnh chiếm `5,57%` cả tấm vải**, nên việc lấy phần nguyên số bộ làm mất tự nhiên `~2,78%` bất kể mật độ lõi. Ngay cả khi **30/30 ca** đạt mật độ hình học ảo `90%`, trung bình bộ nguyên cũng chỉ đạt **`87,05%`** (`89% → 86,48%`; `88% → 85,24%`). Bản `BOLT-Z-WALLPAPER` (`84,16%` TB 5 seed, seed cao nhất `84,40%`) đã chạm sát trần Oracle 660 lượt cũ (`84,22%`) và đẩy Oracle mới lên **`84,63%`** (lõi `p1/p2` thực tế đạt `88%–90,55%`). Xem phân tích chi tiết, **sơ đồ tư duy Mermaid, danh sách đỏ các hướng đã bác bỏ & bẫy kỹ thuật cần tránh** tại [docs/HANDOFF_BIGJUMP.md](docs/HANDOFF_BIGJUMP.md).
+
 #### Ba family phá trần Oracle 660-run lịch sử (xác thực `checker.py` + `margin_audit ≥ 1,0001 mm`)
 
 | Family (Nhóm) | Seed | V1 / Oracle 660-run | BOLT-Z-WALLPAPER | Độ phủ thực | Cơ chế thắng |
@@ -672,6 +676,7 @@ python -m unittest discover -s tools/gha_orchestrator/tests -p "test_*.py" -v
 
 | Muốn xem | Nơi lưu |
 |---|---|
+| **Sổ tay Handoff Big-Jump (Sơ đồ tư duy, danh sách đã loại, hướng làm tiếp)** | [docs/HANDOFF_BIGJUMP.md](docs/HANDOFF_BIGJUMP.md) |
 | **Nghiên cứu Big-Jump 300s · BOLT-Z-WALLPAPER (vô địch 5-seed)** | [experiments/wallpaper_router](experiments/wallpaper_router/), [results/wallpaper_router](results/wallpaper_router/) |
 | Engine Rust Periodic-X `p1` + Pinned-Core End-Cap Flattener | [experiments/periodic_x](experiments/periodic_x/) |
 | Engine Rust Periodic-X `p2` (180°-Alternating) + Fixed-Box (đã bác bỏ) | [experiments/bigjump_v3](experiments/bigjump_v3/) |
