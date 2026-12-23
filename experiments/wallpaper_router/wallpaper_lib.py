@@ -1,0 +1,538 @@
+"""Wallpaper Symmetry Router helpers:
+  1. `unroll_p2_optimal_cut`: Exact O(N log N) minimax-overhang optimal cut `phi* in [0, 2P)` for `p2`!
+  2. `pinned_core_endcap_flatten_v2`: Explore-Enabled Pinned-Core End-Cap Flattener (0.000 mm core drift).
+  3. `direct_full_n_solve`: Direct Full-n From-Scratch Discrete + Continuous-360 solver (breaks whole-kit tiling).
+
+Zero modifications to `checker/checker.py`, `solver/safety.py`, or any tracked file.
+"""
+from __future__ import annotations
+
+from collections import Counter
+import math
+from pathlib import Path
+import sys
+import time
+from typing import Any
+
+from shapely.geometry import Polygon
+
+_THIS_DIR = Path(__file__).resolve().parent
+_BOLT_DIR = _THIS_DIR.parent / "bolt_z300"
+_PER_DIR = _THIS_DIR.parent / "periodic_x"
+_BJ_DIR = _THIS_DIR.parent / "bigjump_v3"
+for _d in (_BOLT_DIR, _PER_DIR, _BJ_DIR):
+    if _d.is_dir() and str(_d) not in sys.path:
+        sys.path.insert(0, str(_d))
+
+import bigjump_lib as bj  # noqa: E402
+from orientation import OrientationPolicy  # noqa: E402
+import tile_v2 as tv2  # noqa: E402
+import unroll_periodic as up  # noqa: E402
+
+
+def unroll_p2_optimal_cut(
+    tile: up.PeriodicTile,
+    q: int,
+    pieces: dict[str, Any],
+) -> tuple[list[list[tuple[str, float, float, float]]], float, float]:
+    """Unroll `q` half-period copies of a `p2` tile using the shortest of:
+      (a) Standard parity unroll (`start_m = 0` or `1`, per-copy slice width `P`)
+      (b) Exact `O(N log N)` minimax-overhang cut `phi* in [0, 2P)` on the `2P`-periodic super-cell!
+
+    Returns `(copies_shifted_to_x0, total_extent_mm, slice_period_mm)`.
+    """
+    std_copies, std_ext = bj.unroll_p2_copies(tile, q, pieces)
+    best_copies = std_copies
+    best_ext = std_ext
+    best_slice_period = float(tile.period)
+
+    # Exact 2P super-cell minimax-overhang optimal cut for even q >= 2!
+    if q >= 2 and q % 2 == 0:
+        y_mirror = float(getattr(tile, "y_mirror", tile.width))
+        period = float(tile.period)
+        period_2p = 2.0 * period
+        super_cell: list[tuple[str, float, float, float]] = []
+        for pid, ang, tx, ty in tile.placed_tuples:
+            super_cell.append(bj._p2_transform_tuple(pid, ang, tx, ty, 0, period, y_mirror))
+            super_cell.append(bj._p2_transform_tuple(pid, ang, tx, ty, 1, period, y_mirror))
+        q_pairs = q // 2
+        _, info = up.optimal_cut_unroll(super_cell, period_2p, pieces, tile.width, q_pairs)
+        opt_ext = float(info["unrolled_len_mm"])
+        opt_copies = info["copies"]
+        if opt_ext < best_ext - 1e-3:
+            best_copies = opt_copies
+            best_ext = opt_ext
+            best_slice_period = period_2p
+
+    return best_copies, float(best_ext), float(best_slice_period)
+
+
+def unroll_p2_optcut_to_target_tile(
+    per_tile: up.PeriodicTile,
+    pieces: dict[str, Any],
+    *,
+    target_n: int,
+    policy: OrientationPolicy,
+    rem_tile: tv2.Tile | None = None,
+    use_optcut: bool = True,
+) -> tuple[tv2.Tile, dict[str, Any]]:
+    """Unroll `p2` tile (+ optional `rem_tile`) using optimal `2P` minimax cut when enabled."""
+    q = target_n // per_tile.sets
+    rem = target_n % per_tile.sets
+    width = per_tile.width
+    if use_optcut:
+        copies, _, slice_period = unroll_p2_optimal_cut(per_tile, q, pieces)
+    else:
+        copies, _ = bj.unroll_p2_copies(per_tile, q, pieces)
+        slice_period = float(per_tile.period)
+
+    all_t = [t for c in copies for t in c]
+    base_layout, base_norm, actual_ext, _ = tv2._layout_from_placed_tuples(all_t, pieces)
+    base_tile = tv2.Tile(
+        sets=q * per_tile.sets,
+        extent=actual_ext,
+        layout=base_layout,
+        pieces=pieces,
+        width=width,
+        placed_tuples=base_norm,
+        allow_180_flip=policy.allow_180_flip,
+        tag=f"p2opt_q{q}",
+        relief=per_tile.relief,
+    )
+    if rem == 0 or rem_tile is None:
+        return base_tile, {
+            "q": q,
+            "rem": 0,
+            "copies": copies,
+            "slice_period": slice_period,
+            "extent": actual_ext,
+        }
+
+    best_r = None
+    for vr in range(len(rem_tile.variants)):
+        sh = tv2.advance_pair(base_tile, 0, rem_tile, vr, seam=tv2.SEAM)
+        if best_r is None or sh < best_r[0]:
+            best_r = (sh, vr)
+    assert best_r is not None
+    sh_rem, vr_rem = best_r
+    merged = list(base_norm)
+    for pid, ang, rx, ry in rem_tile.placed[vr_rem]:
+        merged.append((pid, ang, rx + sh_rem, ry))
+    m_layout, m_norm, m_ext, _ = tv2._layout_from_placed_tuples(merged, pieces)
+    m_tile = tv2.Tile(
+        sets=target_n,
+        extent=m_ext,
+        layout=m_layout,
+        pieces=pieces,
+        width=width,
+        placed_tuples=m_norm,
+        allow_180_flip=policy.allow_180_flip,
+        tag=f"p2opt_q{q}_r{rem}",
+        relief=max(per_tile.relief, rem_tile.relief),
+    )
+    return m_tile, {
+        "q": q,
+        "rem": rem,
+        "copies": copies,
+        "slice_period": slice_period,
+        "extent": m_ext,
+    }
+
+
+def _run_one_pinned_cap_v2(
+    spyrrow_mod: Any,
+    problem: dict[str, Any],
+    pieces: dict[str, Any],
+    pinned_tuples: list[tuple[str, float, float, float]],
+    free_tuples: list[tuple[str, float, float, float]],
+    *,
+    seconds: int,
+    seed: int,
+    workers: int,
+    policy: OrientationPolicy,
+    start_relief: float,
+    flip_180: bool,
+    top_y: float | None,
+    core_barrier_x: float | None,
+    expl_pin: bool,
+    tag: str,
+) -> tuple[list[tuple[str, float, float, float]] | None, dict[str, Any]]:
+    """Run Rust `optimize_pinned_cap` with optional Explore-Enabled bold end-cap rearrangement."""
+    if seconds < 3 or not pinned_tuples or not free_tuples:
+        return None, {"ok": False, "reason": "bad_args"}
+    width = float(problem["W"])
+    all_in = pinned_tuples + free_tuples
+    bbs = [up._piece_geom(pid, ang, tx, ty, pieces)[2] for pid, ang, tx, ty in all_in]
+    x0_sub = min(b[0] for b in bbs)
+    x1_sub = max(b[2] for b in bbs)
+    y1_sub = max(b[3] for b in bbs)
+    ref_top = float(top_y) if top_y is not None else max(y1_sub, width - tv2.HEIGHT_TRIM)
+
+    def _to_sub(tups: list[tuple[str, float, float, float]], margin: float) -> list[tuple[str, float, float, float]]:
+        out = []
+        for pid, ang, tx, ty in tups:
+            if flip_180:
+                nx = (x1_sub - tx) + margin
+                ny = (ref_top - ty) + margin
+                na = ang if pieces[pid].radius else (ang + 180.0) % 360.0
+            else:
+                nx = (tx - x0_sub) + margin
+                ny = ty + margin
+                na = ang
+            out.append((pid, na, nx, ny))
+        return out
+
+    def _from_sub(tups: list[tuple[str, float, float, float]], margin: float) -> list[tuple[str, float, float, float]]:
+        out = []
+        for pid, ang, tx, ty in tups:
+            if flip_180:
+                nx = x1_sub - (tx - margin)
+                ny = ref_top - (ty - margin)
+                na = ang if pieces[pid].radius else (ang + 180.0) % 360.0
+            else:
+                nx = (tx - margin) + x0_sub
+                ny = ty - margin
+                na = ang
+            out.append((pid, na, nx, ny))
+        return out
+
+    counts: Counter[str] = Counter(pid for pid, _, _, _ in all_in)
+    options = {k: v for k, v in tv2.SPARROW_OPTIONS.items() if k != "narrow_concavity_cutoff"}
+    orientations = policy.spyrrow_squeeze_orientations(pieces)
+
+    ov = dict(tv2.SQUEEZE_OVERRIDES)
+    if expl_pin:
+        expl = max(4, min(9, int(round(seconds * 0.30))))
+        cmpr = max(2, seconds - expl)
+        ov["expl_step"] = 0.010
+        ov["cmpr_step0"] = 0.008
+        ov["cmpr_strikes"] = 3
+        ov["cmpr_iters"] = 18
+    else:
+        expl = max(1, min(3, seconds // 5))
+        cmpr = max(1, seconds - expl)
+        ov["cmpr_step0"] = 0.004
+        ov["cmpr_strikes"] = 2
+        ov["cmpr_iters"] = 14
+    ov["pin_first_n"] = float(len(pinned_tuples))
+
+    old_span = x1_sub - x0_sub
+    relief = float(start_relief)
+    result = None
+    used_margin = 0.0
+    used_pinned_in: list[tuple[str, float, float, float]] = []
+    last_err = ""
+
+    while relief <= tv2.SQUEEZE_RELIEF_MAX + 1e-9:
+        sep = tv2.SQUEEZE_SEPARATION - relief
+        margin = sep + tv2.SQUEEZE_RELIEF + relief
+        p_in = _to_sub(pinned_tuples, margin)
+        f_in = _to_sub(free_tuples, margin)
+        init_w = old_span + 2.0 * margin + 0.02
+        ov_run = dict(ov)
+        if core_barrier_x is not None:
+            if flip_180:
+                barrier_sub = (x1_sub - core_barrier_x) + margin + sep
+            else:
+                barrier_sub = (core_barrier_x - x0_sub) + margin + sep
+            if barrier_sub > 0.0:
+                ov_run["free_x_min"] = float(barrier_sub)
+        state = spyrrow_mod.StripPackingSolution(
+            init_w,
+            [spyrrow_mod.PlacedItem(pid, (tx, ty), ang) for pid, ang, tx, ty in (p_in + f_in)],
+        )
+        instance = tv2._strip_instance_counts(
+            spyrrow_mod,
+            pieces,
+            dict(counts),
+            max(width - tv2.HEIGHT_TRIM, ref_top) + 2.0 * margin,
+            orientations,
+        )
+        config = spyrrow_mod.StripPackingConfig(
+            total_computation_time=None,
+            exploration_time=expl,
+            compression_time=cmpr,
+            min_items_separation=sep,
+            num_workers=max(1, int(workers)),
+            seed=int(seed),
+            early_termination=False,
+            poly_simpl_tolerance=None,
+            **options,
+        )
+        try:
+            result = instance.solve(config, initial_solution=state, overrides=ov_run)
+            used_margin = margin
+            used_pinned_in = p_in
+            break
+        except (ValueError, RuntimeError) as exc:
+            last_err = str(exc)
+            relief += tv2.SQUEEZE_RELIEF
+
+    if result is None:
+        return None, {"ok": False, "tag": tag, "reason": last_err}
+
+    free_sub = up._strip_pinned_from_result(result.placed_items, used_pinned_in)
+    if free_sub is None or len(free_sub) != len(free_tuples):
+        return None, {"ok": False, "tag": tag, "reason": "pinned_core_verification_failed"}
+
+    free_global = _from_sub(free_sub, used_margin)
+    new_all = pinned_tuples + free_global
+    new_bbs = [up._piece_geom(pid, ang, tx, ty, pieces)[2] for pid, ang, tx, ty in new_all]
+    new_span = max(b[2] for b in new_bbs) - min(b[0] for b in new_bbs)
+    return free_global, {
+        "ok": True,
+        "tag": tag,
+        "old_span_mm": round(old_span, 2),
+        "new_span_mm": round(new_span, 2),
+        "gain_mm": round(old_span - new_span, 2),
+        "relief": round(relief, 5),
+        "expl_pin": expl_pin,
+    }
+
+
+def pinned_core_endcap_flatten_v2(
+    spyrrow_mod: Any,
+    problem: dict[str, Any],
+    pieces: dict[str, Any],
+    per_tile: up.PeriodicTile,
+    copies: list[list[tuple[str, float, float, float]]],
+    *,
+    slice_period: float,
+    target_n: int,
+    seconds: int,
+    workers: int,
+    seed: int,
+    policy: OrientationPolicy,
+    validate_fn: Any,
+    rem_tile: tv2.Tile | None = None,
+    cap_bump: int = 0,
+    expl_pin: bool = False,
+) -> tuple[tv2.Tile | None, dict[str, Any]]:
+    """Parallel Left+Right Pinned-Core End-Cap Flattener supporting arbitrary slice period (`P` or `2P`) and `expl_pin`."""
+    q = len(copies)
+    width = float(problem["W"])
+    max_diam = max(
+        (2.0 * p.radius if p.radius else Polygon(p.vertices).minimum_rotated_rectangle.length * 0.5)
+        for p in pieces.values()
+    )
+    pin_copies = max(1, min(2, math.ceil((max_diam + 20.0) / max(1.0, slice_period))))
+    pcs_per_copy = len(copies[0])
+    desired_cap = max(1, min(4, round(75.0 / max(1, pcs_per_copy)) + int(cap_bump)))
+    cap_L = min(desired_cap, max(1, (q - pin_copies) // 2))
+    cap_R = min(desired_cap, max(1, q - cap_L - pin_copies))
+    if q < cap_L + cap_R + pin_copies:
+        return None, {"ok": False, "reason": f"q={q} too small for cap_L={cap_L}, cap_R={cap_R}, pin={pin_copies}"}
+
+    all_base = [t for c in copies for t in c]
+    top_y = max(
+        max(up._piece_geom(pid, ang, tx, ty, pieces)[2][3] for pid, ang, tx, ty in all_base),
+        width - tv2.HEIGHT_TRIM,
+    )
+
+    left_free = [t for c in copies[:cap_L] for t in c]
+    left_pinned = [t for c in copies[cap_L : cap_L + pin_copies] for t in c]
+    core_untouched = [t for c in copies[cap_L : q - cap_R] for t in c]
+
+    right_pinned = [t for c in copies[q - cap_R - pin_copies : q - cap_R] for t in c]
+    right_free = [t for c in copies[q - cap_R :] for t in c]
+
+    left_core_beyond = [t for c in copies[cap_L + pin_copies :] for t in c]
+    right_core_beyond = [t for c in copies[: q - cap_R - pin_copies] for t in c]
+    left_barrier_x = (
+        min(up._piece_geom(pid, ang, tx, ty, pieces)[2][0] for pid, ang, tx, ty in left_core_beyond)
+        if left_core_beyond
+        else None
+    )
+    right_barrier_x = (
+        max(up._piece_geom(pid, ang, tx, ty, pieces)[2][2] for pid, ang, tx, ty in right_core_beyond)
+        if right_core_beyond
+        else None
+    )
+    if left_barrier_x is not None:
+        max_lf = max(up._piece_geom(pid, ang, tx, ty, pieces)[2][2] for pid, ang, tx, ty in left_free)
+        if left_barrier_x <= max_lf + 2.0:
+            left_barrier_x = max_lf + 2.0
+    if right_barrier_x is not None:
+        min_rf = min(up._piece_geom(pid, ang, tx, ty, pieces)[2][0] for pid, ang, tx, ty in right_free)
+        if right_barrier_x >= min_rf - 2.0:
+            right_barrier_x = min_rf - 2.0
+
+    if rem_tile is not None and rem_tile.sets > 0:
+        base_layout, base_norm, base_ext, _ = tv2._layout_from_placed_tuples(all_base, pieces)
+        base_tile = tv2.Tile(
+            sets=target_n - rem_tile.sets,
+            extent=base_ext,
+            layout=base_layout,
+            pieces=pieces,
+            width=width,
+            placed_tuples=base_norm,
+            allow_180_flip=False,
+            tag="base_for_rem",
+            relief=per_tile.relief,
+        )
+        best_r = None
+        for vr in range(len(rem_tile.variants)):
+            sh = tv2.advance_pair(base_tile, 0, rem_tile, vr, seam=tv2.SEAM)
+            if best_r is None or sh < best_r[0]:
+                best_r = (sh, vr)
+        assert best_r is not None
+        sh_rem, vr_rem = best_r
+        for pid, ang, rx, ry in rem_tile.placed[vr_rem]:
+            right_free.append((pid, ang, rx + sh_rem, ry))
+
+    w_left = 1
+    w_right = max(1, workers - w_left)
+
+    def _job_left():
+        if not policy.allow_180_flip:
+            return None, {"ok": False, "reason": "no_180_flip"}
+        return _run_one_pinned_cap_v2(
+            spyrrow_mod,
+            problem,
+            pieces,
+            left_pinned,
+            left_free,
+            seconds=seconds,
+            seed=seed + 501,
+            workers=w_left,
+            policy=policy,
+            start_relief=per_tile.relief,
+            flip_180=True,
+            top_y=top_y,
+            core_barrier_x=left_barrier_x,
+            expl_pin=expl_pin,
+            tag=f"pin2_L_c{cap_L}_p{pin_copies}",
+        )
+
+    def _job_right():
+        return _run_one_pinned_cap_v2(
+            spyrrow_mod,
+            problem,
+            pieces,
+            right_pinned,
+            right_free,
+            seconds=seconds,
+            seed=seed + 601,
+            workers=w_right,
+            policy=policy,
+            start_relief=per_tile.relief,
+            flip_180=False,
+            top_y=top_y,
+            core_barrier_x=right_barrier_x,
+            expl_pin=expl_pin,
+            tag=f"pin2_R_c{cap_R}_p{pin_copies}",
+        )
+
+    res_list = tv2.run_parallel_jobs([_job_left, _job_right])
+    l_free_new, l_info = res_list[0] if (res_list and res_list[0] is not None) else (None, {"ok": False})
+    r_free_new, r_info = res_list[1] if (res_list and len(res_list) > 1 and res_list[1] is not None) else (None, {"ok": False})
+
+    use_left = l_free_new if (l_free_new is not None and l_info.get("gain_mm", 0.0) > 0.05) else left_free
+    use_right = r_free_new if (r_free_new is not None and r_info.get("gain_mm", 0.0) > 0.05) else right_free
+
+    assembled = use_left + core_untouched + use_right
+    layout, norm_tuples, new_ext, max_y = tv2._layout_from_placed_tuples(assembled, pieces)
+    val_res = validate_fn({**problem, "L": int(math.ceil(new_ext) + 2)}, layout)
+    valid = (max_y <= width + tv2.EPSILON) and bool(val_res["valid"])
+    info = {
+        "ok": valid,
+        "val_errors": [str(e) for e in val_res.get("errors", [])[:3]] if not valid else [],
+        "cap_L": cap_L,
+        "cap_R": cap_R,
+        "pin_copies": pin_copies,
+        "left": l_info,
+        "right": r_info,
+        "assembled_len_mm": round(new_ext, 3),
+        "expl_pin": expl_pin,
+    }
+    if not valid:
+        return None, info
+
+    max_relief = max(
+        per_tile.relief,
+        float(l_info.get("relief", 0.0)) if use_left is l_free_new else 0.0,
+        float(r_info.get("relief", 0.0)) if use_right is r_free_new else 0.0,
+    )
+    out_tile = tv2.Tile(
+        sets=target_n,
+        extent=new_ext,
+        layout=layout,
+        pieces=pieces,
+        width=width,
+        placed_tuples=norm_tuples,
+        allow_180_flip=policy.allow_180_flip,
+        tag="wp_pinned_caps",
+        relief=min(tv2.SQUEEZE_RELIEF_MAX, max_relief),
+    )
+    return out_tile, info
+
+
+def direct_full_n_solve(
+    spyrrow_mod: Any,
+    problem: dict[str, Any],
+    pieces: dict[str, Any],
+    *,
+    target_n: int,
+    seconds: int,
+    seed: int,
+    workers: int,
+    policy: OrientationPolicy,
+    validate_fn: Any,
+    tag: str = "direct_full_n",
+) -> tuple[tv2.Tile | None, dict[str, Any]]:
+    """Direct Full-n From-Scratch Discrete + Continuous-360 solver (ZERO whole-kit tiling!).
+
+    Designed for small-n, large-piece instances (`target_n <= 12`, total pieces <= 250) where
+    every whole-kit tile suffers heavy seam tax or insufficient repetition `q`.
+    """
+    t0 = time.monotonic()
+    if seconds < 12:
+        return None, {"ok": False, "reason": "budget_too_small"}
+    counts = {pid: int(p.quantity) * int(target_n) for pid, p in pieces.items()}
+    disc_s = int(round(seconds * 0.62))
+    sq_s = max(4, int(seconds) - disc_s - 1)
+
+    td = tv2.build_tile_spyrrow(
+        spyrrow_mod,
+        problem,
+        pieces,
+        counts,
+        sets=target_n,
+        seconds=disc_s,
+        seed=seed,
+        workers=workers,
+        policy=policy,
+        validate_fn=validate_fn,
+        separation=tv2.SEPARATION_BUILD,
+        tag=f"{tag}_d_n{target_n}",
+    )
+    if td is None:
+        return None, {"ok": False, "reason": "disc_failed", "wall_s": round(time.monotonic() - t0, 2)}
+
+    best_t = td
+    tsq = tv2.squeeze_placed_spyrrow(
+        spyrrow_mod,
+        problem,
+        pieces,
+        td.placed[0],
+        td.extent,
+        td.counts,
+        sets=target_n,
+        seconds=sq_s,
+        seed=seed + 101,
+        workers=workers,
+        policy=policy,
+        validate_fn=validate_fn,
+        start_relief=td.relief,
+        exploration_s=3,
+        tag=f"{tag}_sq_n{target_n}",
+    )
+    if tsq is not None and tsq.extent < best_t.extent - 0.02:
+        best_t = tsq
+
+    return best_t, {
+        "ok": True,
+        "disc_len": round(td.extent, 2),
+        "final_len": round(best_t.extent, 2),
+        "wall_s": round(time.monotonic() - t0, 2),
+    }

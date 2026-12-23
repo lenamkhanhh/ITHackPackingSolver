@@ -21,6 +21,7 @@ Hai bản cùng dùng ba lõi CPU. Bản 300 giây là thử nghiệm riêng tr�
 - [Kết quả BTC](#btc) · [5.100 ca vòng loại](#results) · [Đối chứng ngoài BTC](#nest) · [Hai nhánh trong 300 giây](#branches)
 - [Phân tích hình học](#geometry) · [Khả năng đạt 85–89%](#target) · [Các thử nghiệm đã dừng](#lessons)
 - [Hướng phát triển](#plan) · [Cách đo đối chứng](#test) · [Tài liệu tham khảo](#refs)
+- [Nghiên cứu Big-Jump 300s · BOLT-Z-WALLPAPER](#bigjump)
 - [Lệnh chạy bản 120 giây](#run) · [Kiểm tra số liệu](#verify) · [Tra cứu mã cũ](#archive) · [Cấu trúc repo](#files)
 
 [Bản báo cáo riêng](docs/research/bolt300/BOLT_300S_TONG_HOP.md) · [Biểu đồ PDF](docs/research/bolt300/BTC_FRONTIER.pdf) · [Kết quả từng ca](docs/research/bolt300/data/PAIRED_COVERAGE.csv)
@@ -586,13 +587,97 @@ Khi cần tra lại một nhánh đã dọn, có thể đọc thẳng từ thẻ
 
 **Phạm vi lưu trữ.** Kho này giữ bảng điểm, hình và báo cáo. Log chi tiết và tọa độ của 1.000 bố cục vẫn nằm trên máy nhóm. Xem [dữ liệu đi kèm](docs/research/bolt300/TIMING.md) trước khi tính lại.
 
+<a name="bigjump"></a>
+
+## 15. Nghiên cứu Big-Jump 300 giây — BOLT-Z-WALLPAPER (Frieze `p1 + p2` + Pinned-Cap)
+
+Phần này tổng hợp trọn vẹn chiến dịch nghiên cứu **Big-Jump** (các đột phá đổi hẳn cấu trúc toán học của bài toán, không phải tinh chỉnh tham số rời rạc) cho kịch bản **300 giây × 3 CPU, xoay liên tục 360° (Mode Z), cấm lật gương**, đối chứng ghép cặp 1-1 với **`HYBRID V1-300s` nguyên bản** trên tập phân tầng **`DEV30`** (`30` family chia đều 5 nhóm độ khó `G0..G4` trong `bench/data/dev/`, tuyệt đối không đụng `test_locked`, không sửa `checker/checker.py` SHA-256 `532d81a2...`, `solver/safety.py` ngưỡng `≥ 1,0001 mm` hay solver mặc định).
+
+[Báo cáo đầy đủ BOLT-Z-WALLPAPER](experiments/wallpaper_router/REPORT.md) · [Báo cáo nền BOLT-Z300](experiments/bolt_z300/REPORT.md) · [Báo cáo 5-seed 150 cặp (JSON)](results/wallpaper_router/report_confirm5_150pairs.json)
+
+### 15.1. Cơ sở toán học & bản đồ các hướng Big-Jump đã kiểm chứng
+
+Trên dải vải `[0, L] × [0, W]` (`6.000 × 1.500 mm`) khi **cấm lật gương (`det = +1`)**, hình học Euclid 2D có định lý chặt: **chỉ tồn tại đúng 2 nhóm đối xứng Frieze 1D dọc trục X** là **`p1` (tịnh tiến thuần túy)** và **`p2` (quay 180° xen kẽ quanh trục `y = W/2`)** — 5 nhóm Frieze còn lại đều bắt buộc lật gương nên phạm luật. Chiến dịch đã triển khai và kiểm chứng E2E độc lập toàn bộ các hướng Big-Jump khả thi:
+
+| Hướng Big-Jump | Cài đặt (Rust + Python) | Kết quả thực nghiệm E2E (`DEV30`, `300s × 3 CPU`) | Quyết định |
+|---|---|---|---|
+| **Nền Flat-Wall 360° (`BOLT-Z Final`)** | [experiments/bolt_z300/](experiments/bolt_z300/) | 90 cặp (3 seed): `5W/80T/5L`, `ΔN = +0`, `83,8759%` (`−0,0736 pp` vs V1). 10 phiên bản ablation (`v1..Final`). | **Giữ làm nhánh Flat fallback** |
+| **Big-Jump #1 · Exact 3-Copy Periodic-X (`p1`)** | [periodic.rs](experiments/periodic_x/periodic.rs) + [unroll_periodic.py](experiments/periodic_x/unroll_periodic.py) | Quét 120 cặp (`4 biến thể × DEV30`, [JSON](results/wallpaper_router/report_p1_sweep4_dev30.json)): `v2b/v2d` đạt **`3W/26T/1L`, `ΔN = +2`, `84,1198%` (`+0,3963 pp`)**, 4/4 biến thể phá trần Oracle 660-run trên `set_000465` (`90,35% → n=35`, `+2,518 pp`). | **ĐƯA VÀO BẢN CUỐI** |
+| **Big-Jump #2 · Pinned-Core End-Cap Flattener + `ExplPin`** | `optimize_pinned_cap` trong [periodic.rs](experiments/periodic_x/periodic.rs) + [wallpaper_lib.py](experiments/wallpaper_router/wallpaper_lib.py) | Khóa lõi tuần hoàn bất động bit-for-bit (`0,000000 mm` drift) kèm rào cứng `free_x_min`, làm phẳng song song 2 nắp trái/phải có Exploration cục bộ (`expl = 6s`). Tỷ lệ hợp lệ `100%`, cắt **`−60` tới `−193,1 mm`** (`set_000465`: `6151,75 → 5958,63 mm`). | **ĐƯA VÀO BẢN CUỐI** |
+| **Big-Jump #3 · Direct Fixed-Box `6000 mm` (`fixed_box.rs`)** | [fixed_box.rs](experiments/bigjump_v3/fixed_box.rs) + [bigjump_lib.py](experiments/bigjump_v3/bigjump_lib.py) | Khóa cứng khung `[0, 5999,95] × [0, 1500]`, co mượt affine toàn dải + giải đè GLS thuần. Kết quả 150 cặp ([JSON](results/wallpaper_router/report_bigjump34_dev30.json)): **`0 / 33` ca hội tụ** (co đều tạo ~300 điểm đè nhỏ đồng thời khó tách hơn nén cục bộ). | **BÁC BỎ & LOẠI SẠCH** |
+| **Big-Jump #4 · 180°-Alternating Periodic-X (`p2`) + `OptCut φ*`** | [periodic_p2.rs](experiments/bigjump_v3/periodic_p2.rs) + [wallpaper_lib.py](experiments/wallpaper_router/wallpaper_lib.py) | Mã hóa copy `m ± 1` xoay 180° `(x, y, θ) → (x ± P, H − y, θ + π)` trực tiếp vào 3-copy evaluator + vết cắt minimax `φ* ∈ [0, 2P)`. **Vượt mật độ `p1` trên `16/29` family `DEV30`** (bù trừ hoàn hảo với `p1` thắng `13/29` family); `OptCut` cắt tới `−104,3 mm` trước khi ép nắp (`set_000850`). | **ĐƯA VÀO BẢN CUỐI** |
+| **Big-Jump #5 · Direct Full-`n` (phá ràng buộc tile)** | `direct_full_n_solve` trong [wallpaper_lib.py](experiments/wallpaper_router/wallpaper_lib.py) | Quét 120 cặp ([JSON](results/wallpaper_router/report_wallpaper_v1_dev30.json)): trên nhóm `n ≤ 12` của `DEV30`, tổng số mảnh `target_n × per_set` nằm trong `252–420` mảnh (vượt ngưỡng `250` mảnh), không tạo lợi ròng vượt Router `wp2`. | **KHÔNG KÍCH HOẠT MẶC ĐỊNH** |
+| **Tổng hợp · Tri-Symmetry Wallpaper Router (`wp2_router_optcut_explpin`)** | [trial_wallpaper.py](experiments/wallpaper_router/trial_wallpaper.py) | Xác nhận độc lập **5 seed × DEV30 = 150 cặp** (`450 CPU-giờ`): **`10W/137T/3L` (`0` thua nặng), `ΔN = +7`, `+0,1841 pp`, Pair 95% CI `[+0,007, +0,385]` (`P>0 = 98,0%`), 3 family phá trần Oracle 660-run!** | **BẢN VÔ ĐỊCH HIỆN TẠI** |
+
+### 15.2. Kiến trúc chi tiết của `BOLT-Z-WALLPAPER` (`wp2_router_optcut_explpin`)
+
+Toàn bộ engine Rust được vá sạch lên `spyrrow v0.10.0 + sparrow b8ef0331` (`--release --features simd`, **không sửa `jagua-rs`**) qua [patch_spyrrow_bigjump.py](experiments/bigjump_v3/patch_spyrrow_bigjump.py) và biên dịch chỉ trong ~25 giây trên Ubuntu 24.04:
+
+1. **Quick Baseline (`0–3s`):** Dựng nhanh 1 bộ bảo đảm luôn có nghiệm hợp lệ an toàn trên đĩa.
+2. **Phase 1A · Tri-Symmetry Scout (`3–68s`, `65s × 3 CPU`):** Chạy song song đồng thời cả 3 hình học độc lập:
+   - `CPU 0`: Flat-Wall (`guess` bộ).
+   - `CPU 1`: **`p1` Translational Periodic-X** (`k_p1` bộ, 3 bản sao khóa nhau `[-P, 0, +P]` không chạm tường trái/phải, nén một vết cắt không biến dạng).
+   - `CPU 2`: **`p2` 180°-Alternating Periodic-X** (`k_p2` bộ, copy `m ± 1` xoay 180° quanh `x_base` và `x_base + P`, kiểm tự va chạm trên cả 2 đường seam trái/phải).
+3. **Phase 1B · Tri-Symmetry Continuous-360° Screening (`68–96s`, `28s × 3 CPU`):** Nén xoay liên tục 360° song song cho cả 3 nhánh `[Flat, p1, p2]`, đo mật độ thực `flat_rho`, `p1_rho`, `p2_rho` và thử unroll trực tiếp.
+4. **Phase 2 · Winner-Take-All Symmetry Routing (`96–176s`, `80s × 3 CPU`):**
+   - Chọn đối xứng tuần hoàn mạnh hơn `sym* = argmax(p1_rho, p2_rho)`.
+   - Nếu `wall_rho(sym*) ≥ flat_rho + 0,65 pp` **và** dải Flat kế tiếp chưa ở sát đích (`> 6.020 mm`): dồn `2 × 1-CPU` đào sâu `sym*` (đa seed / đa cỡ tile) + `1-CPU` dựng mảnh dư/dự phòng Flat.
+   - Ngược lại: chạy trọn vẹn `BOLT-Z Final` Flat-Wall (`2-CPU` deep `k1` + `1-CPU` Fused `2k` & Tail) để triệt tiêu hồi quy.
+5. **Phase 3 · Quad-Track Completion (`176–290s`, `114s × 3 CPU`):**
+   - **Track W:** Trải tile tuần hoàn thắng (`p1` dùng `O(N log N)` minimax-cut `φ* ∈ [0, P)`; `p2` dùng `O(N log N)` minimax-cut `φ* ∈ [0, 2P)` trên super-cell `2P`), sau đó chạy **Parallel Explore-Enabled Pinned-Core End-Cap Flattener** (`expl = 6s`, `expl_step = 0,010`, khóa lõi `0,000 mm` drift, thêm pass mở rộng nắp `cap_bump = 1` khi còn dư `≤ 22 mm`).
+   - **Track B:** Seam-Melt + `whole_fwd` + `180° whole_rev` trên ứng viên ngắn nhất giữa Track W và Flat DP.
+   - **Track A:** Nén nhóm tích lũy trên kho rời rạc thuần `lib_disc` (tự bỏ qua nếu Track B/W đã sát đích `≤ 6.015 mm` trong khi `disc > 6.080 mm`).
+   - **Razor Deep Rescue:** Nén bước mịn (`expl_step = 0,0018`) khi còn dư `≤ 18 mm`.
+6. **Phase 4 · HiGHS Coupled Rigid-Body SLP (`290–294,5s`):** Tinh chỉnh vi mô `(dx, dy, dθ)` đồng thời mọi mảnh qua HiGHS LP khi còn dư `≤ 18 mm`.
+
+### 15.3. Bằng chứng xác nhận độc lập 5-seed (`150` cặp = 3 seed chung + 2 seed mới)
+
+Đợt `bolt-z-wallpaper-confirm5` (`manifest_sha256: 0d8cc9a6...`) chạy **150 cặp** (`seed ∈ {42, 271828, 314159, 161803, 141421} × DEV30`) hoàn tất `150/150` trong `22m48s` trên 10 tài khoản (`0` lỗi, `0` quá giờ):
+
+| Tập đánh giá | Cặp | W / T / L (Thua ≥2) | Δ bộ | Phủ V1 | Phủ Trial | Δ phủ | Pair 95% CI (`P>0`) | Family 95% CI (`fP>0`) | Khe nhỏ nhất |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Toàn bộ 5 seed** | **150** | **10 / 137 / 3 (0)** | **+7** | 83,9765% | **84,1606%** | **+0,1841 pp** | **[+0,007; +0,385] (98,0%)** | [−0,039; +0,446] (94,1%) | 1,004636 mm |
+| **3 seed chung vs `BOLT-Z Final`** | 90 | 7 / 81 / 2 (0) | +5 | 83,9554% | 84,1868% | +0,2315 pp | [−0,026; +0,535] (95,8%) | [−0,056; +0,559] (94,0%) | 1,004636 mm |
+| *`BOLT-Z Final` (cùng 90 cặp)* | *90* | *5 / 80 / 5 (0)* | *+0* | *83,9494%* | *83,8759%* | *−0,0736 pp* | — | — | *1,006547 mm* |
+| **2 seed mới hoàn toàn** *(161803, 141421)* | 60 | 3 / 56 / 1 (0) | +2 | 84,0082% | 84,1213% | +0,1130 pp | [−0,074; +0,340] (83,1%) | [−0,099; +0,378] (79,1%) | 1,006587 mm |
+
+- **Ổn định theo seed:** Dương trên **4/5 seed** (`seed 42: +0,215 pp 0L`; `271828: +0,550 pp 0L`; `161803: +0,138 pp 1L`; `141421: +0,089 pp 0L`; duy nhất `314159: −0,070 pp`). Có tới **3/5 seed đạt 0 ca thua**.
+- **Ổn định theo nhóm độ khó:** Dương trên **4/5 nhóm** (`G0: +0,393 pp`, `G1: +0,210 pp`, `G3: +0,285 pp`, `G4: +0,177 pp`; chỉ `G2: −0,144 pp`). Trên `set_000836`, thắng tuyệt đối **`5 / 5` seed** (`33 vs 32` mọi lần nhờ `p2` đạt `89,43%`).
+- **So trực tiếp `BOLT-Z Final` trên cùng 90 cặp:** Vượt **`+0,3109 pp`** độ phủ tuyệt đối (`84,1868%` vs `83,8759%`), tăng số bộ `+0 → +5`, giảm ca thua `5 → 2`.
+
+#### Ba family phá trần Oracle 660-run lịch sử (xác thực `checker.py` + `margin_audit ≥ 1,0001 mm`)
+
+| Family (Nhóm) | Seed | V1 / Oracle 660-run | BOLT-Z-WALLPAPER | Độ phủ thực | Cơ chế thắng |
+|---|---|---:|---:|---:|---|
+| **`set_000650` (G4)** | `271828` | 16 / 16 | **17 (+5,300 pp)** | **90,0919%** *(vượt 90%!)* | Router chọn **`p2` (`k=1`)** đạt `90,55%` → `OptCut` `6025,68 mm` → `ExplPin` **`5990,66 mm`** (`gap = 1,007898 mm`). |
+| **`set_000384` (G0)** | `161803` *(mới)* | 18 / 18 | **19 (+4,431 pp)** | **84,1888%** | Router chọn **`p2` (`k=1`)** đạt `84,86%` → `ExplPin` `6060,18 → 6006,62 mm` → Track B chốt `≤ 6000 mm` (`gap = 1,007254 mm`). |
+| **`set_000465` (G1)** | `314159` | 34 / 34 | **35 (+2,518 pp)** | **88,1449%** | Router chọn **`p1` (`k=2`)** đạt `90,26%` → `ExplPin` cắt **`−193,12 mm`** (`6151,75 → 5958,63 mm`, `gap = 1,008446 mm`). |
+
+### 15.4. Hạ tầng điều phối GitHub Actions đa tài khoản & cách chạy kiểm tra
+
+- **Bộ điều phối độc lập:** [tools/gha_orchestrator/](tools/gha_orchestrator/) hỗ trợ `doctor`, `prepare`, `dispatch`, `status`, `collect`, `watch`, `cancel`; đóng gói manifest SHA-256, mã hóa AES-256-CBC với secret `MVP_ARTIFACT_KEY` (không lưu/in khóa), chạy watcher nền trên Windows không nhấp nháy cửa sổ.
+- **Mở rộng 10 tài khoản có trọng số thông minh:** 6 tài khoản cũ (`max_parallel=20, weight=1.0`) + 4 tài khoản mới (`max_parallel=6..8, weight=0.30..0.38` tránh nghẽn progressive concurrency ramp 5→7 runner của GitHub Free ở lượt đầu) giúp chạy **120 cặp trong 13m44s** và **150 cặp 5-seed trong 22m48s** với `0` lỗi hạ tầng.
+- **Chạy toàn bộ unit test local (nhanh < 1 giây, không chạy benchmark solver trên laptop):**
+
+```bash
+python -m unittest discover -s experiments/periodic_x -p "test_*.py" -v
+python -m unittest discover -s experiments/bigjump_v3 -p "test_*.py" -v
+python -m unittest discover -s experiments/wallpaper_router -p "test_*.py" -v
+python -m unittest discover -s tools/gha_orchestrator/tests -p "test_*.py" -v
+```
+
 <a name="files"></a>
 
 ## Đọc repo
 
 | Muốn xem | Nơi lưu |
 |---|---|
-| Bản đang dùng cho báo cáo | [experiments/hybrid_v1](experiments/hybrid_v1/) |
+| **Nghiên cứu Big-Jump 300s · BOLT-Z-WALLPAPER (vô địch 5-seed)** | [experiments/wallpaper_router](experiments/wallpaper_router/), [results/wallpaper_router](results/wallpaper_router/) |
+| Engine Rust Periodic-X `p1` + Pinned-Core End-Cap Flattener | [experiments/periodic_x](experiments/periodic_x/) |
+| Engine Rust Periodic-X `p2` (180°-Alternating) + Fixed-Box (đã bác bỏ) | [experiments/bigjump_v3](experiments/bigjump_v3/) |
+| Nền BOLT-Z300 (10 phiên bản ablation & báo cáo 3-seed) | [experiments/bolt_z300](experiments/bolt_z300/) |
+| Bộ điều phối GitHub Actions đa tài khoản (mã hóa AES-256-CBC) | [tools/gha_orchestrator](tools/gha_orchestrator/) |
+| Bản đang dùng cho báo cáo 120s (web / vòng loại) | [experiments/hybrid_v1](experiments/hybrid_v1/) |
 | Hình minh họa và thuyết minh B5.2 hiện tại | [docs/proposal/B5_2.pdf](docs/proposal/B5_2.pdf) |
 | Full 5.100 mới nhất | [results/hybrid/full5100](results/hybrid/full5100/) |
 | Full 5.010 lịch sử và so G2 | [results/hybrid/full5010](results/hybrid/full5010/) |

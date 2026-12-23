@@ -1,0 +1,98 @@
+{
+  "missing": [],
+  "variants": {
+    "wp1_router_base": {
+      "pairs": 30,
+      "wins": 2,
+      "ties": 26,
+      "losses": 2,
+      "heavy_losses": 0,
+      "delta_kits": 0,
+      "v1_cov_pct": 83.8497,
+      "trial_cov_pct": 83.9804,
+      "delta_cov_pp": 0.1307,
+      "ci95_pp": [
+        -0.4849,
+        0.877
+      ],
+      "p_positive": 0.5977,
+      "invalid": {
+        "v1": 0,
+        "trial": 0
+      },
+      "timeouts": 0,
+      "gap_min_mm": 1.007825,
+      "oracle_breaches": []
+    },
+    "wp2_router_optcut_explpin": {
+      "pairs": 30,
+      "wins": 4,
+      "ties": 25,
+      "losses": 1,
+      "heavy_losses": 0,
+      "delta_kits": 3,
+      "v1_cov_pct": 83.5796,
+      "trial_cov_pct": 84.1243,
+      "delta_cov_pp": 0.5447,
+      "ci95_pp": [
+        -0.0709,
+        1.321
+      ],
+      "p_positive": 0.9521,
+      "invalid": {
+        "v1": 0,
+        "trial": 0
+      },
+      "timeouts": 0,
+      "gap_min_mm": 1.007997,
+      "oracle_breaches": []
+    },
+    "wp3_router_direct_smalln": {
+      "pairs": 30,
+      "wins": 3,
+      "ties": 26,
+      "losses": 1,
+      "heavy_losses": 0,
+      "delta_kits": 2,
+      "v1_cov_pct": 83.747,
+      "trial_cov_pct": 84.1243,
+      "delta_cov_pp": 0.3774,
+      "ci95_pp": [
+        -0.1186,
+        1.0637
+      ],
+      "p_positive": 0.8779,
+      "invalid": {
+        "v1": 0,
+        "trial": 0
+      },
+      "timeouts": 0,
+      "gap_min_mm": 1.007666,
+      "oracle_breaches": []
+    },
+    "wp4_router_cons_optcut": {
+      "pairs": 30,
+      "wins": 1,
+      "ties": 28,
+      "losses": 1,
+      "heavy_losses": 0,
+      "delta_kits": 0,
+      "v1_cov_pct": 84.1344,
+      "trial_cov_pct": 84.1243,
+      "delta_cov_pp": -0.0101,
+      "ci95_pp": [
+        -0.2955,
+        0.2654
+      ],
+      "p_positive": 0.3393,
+      "invalid": {
+        "v1": 0,
+        "trial": 0
+      },
+      "timeouts": 0,
+      "gap_min_mm": 1.007792,
+      "oracle_breaches": []
+    }
+  },
+  "unique_oracle_breaches": []
+}

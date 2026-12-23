@@ -1,0 +1,362 @@
+{
+  "summary": {
+    "all_5seed": {
+      "n": 150,
+      "wins": 10,
+      "ties": 137,
+      "losses": 3,
+      "heavy_losses": 0,
+      "dn": 7,
+      "v1_cov": 83.9765,
+      "trial_cov": 84.1606,
+      "delta_pp": 0.1841,
+      "pair_ci95": [
+        0.0074,
+        0.3848
+      ],
+      "pair_p_pos": 0.98,
+      "fam_ci95": [
+        -0.0386,
+        0.4458
+      ],
+      "fam_p_pos": 0.9407,
+      "inv_v1": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "gap_min_mm": 1.004636
+    },
+    "shared_3seed": {
+      "n": 90,
+      "wins": 7,
+      "ties": 81,
+      "losses": 2,
+      "heavy_losses": 0,
+      "dn": 5,
+      "v1_cov": 83.9554,
+      "trial_cov": 84.1868,
+      "delta_pp": 0.2315,
+      "pair_ci95": [
+        -0.026,
+        0.5348
+      ],
+      "pair_p_pos": 0.9583,
+      "fam_ci95": [
+        -0.0565,
+        0.5592
+      ],
+      "fam_p_pos": 0.9398,
+      "inv_v1": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "gap_min_mm": 1.004636
+    },
+    "unseen_2seed": {
+      "n": 60,
+      "wins": 3,
+      "ties": 56,
+      "losses": 1,
+      "heavy_losses": 0,
+      "dn": 2,
+      "v1_cov": 84.0082,
+      "trial_cov": 84.1213,
+      "delta_pp": 0.113,
+      "pair_ci95": [
+        -0.0739,
+        0.3396
+      ],
+      "pair_p_pos": 0.831,
+      "fam_ci95": [
+        -0.0985,
+        0.3784
+      ],
+      "fam_p_pos": 0.7909,
+      "inv_v1": 0,
+      "inv_tr": 0,
+      "to_tr": 0,
+      "gap_min_mm": 1.006587
+    },
+    "by_seed": {
+      "42": {
+        "n": 30,
+        "wins": 2,
+        "ties": 28,
+        "losses": 0,
+        "heavy_losses": 0,
+        "dn": 2,
+        "v1_cov": 84.0082,
+        "trial_cov": 84.2228,
+        "delta_pp": 0.2146,
+        "pair_ci95": [
+          0.0,
+          0.5553
+        ],
+        "pair_p_pos": 0.8784,
+        "fam_ci95": [
+          0.0,
+          0.5553
+        ],
+        "fam_p_pos": 0.8766,
+        "inv_v1": 0,
+        "inv_tr": 0,
+        "to_tr": 0,
+        "gap_min_mm": 1.007907
+      },
+      "271828": {
+        "n": 30,
+        "wins": 3,
+        "ties": 27,
+        "losses": 0,
+        "heavy_losses": 0,
+        "dn": 3,
+        "v1_cov": 83.8497,
+        "trial_cov": 84.3995,
+        "delta_pp": 0.5498,
+        "pair_ci95": [
+          0.0,
+          1.2958
+        ],
+        "pair_p_pos": 0.9574,
+        "fam_ci95": [
+          0.0,
+          1.2958
+        ],
+        "fam_p_pos": 0.9558,
+        "inv_v1": 0,
+        "inv_tr": 0,
+        "to_tr": 0,
+        "gap_min_mm": 1.004636
+      },
+      "314159": {
+        "n": 30,
+        "wins": 2,
+        "ties": 26,
+        "losses": 2,
+        "heavy_losses": 0,
+        "dn": 0,
+        "v1_cov": 84.0082,
+        "trial_cov": 83.9382,
+        "delta_pp": -0.07,
+        "pair_ci95": [
+          -0.5303,
+          0.3358
+        ],
+        "pair_p_pos": 0.3783,
+        "fam_ci95": [
+          -0.5095,
+          0.3403
+        ],
+        "fam_p_pos": 0.3779,
+        "inv_v1": 0,
+        "inv_tr": 0,
+        "to_tr": 0,
+        "gap_min_mm": 1.007978
+      },
+      "161803": {
+        "n": 30,
+        "wins": 2,
+        "ties": 27,
+        "losses": 1,
+        "heavy_losses": 0,
+        "dn": 1,
+        "v1_cov": 84.0082,
+        "trial_cov": 84.1459,
+        "delta_pp": 0.1376,
+        "pair_ci95": [
+          -0.2071,
+          0.5507
+        ],
+        "pair_p_pos": 0.7113,
+        "fam_ci95": [
+          -0.2071,
+          0.5608
+        ],
+        "fam_p_pos": 0.7169,
+        "inv_v1": 0,
+        "inv_tr": 0,
+        "to_tr": 0,
+        "gap_min_mm": 1.007254
+      },
+      "141421": {
+        "n": 30,
+        "wins": 1,
+        "ties": 29,
+        "losses": 0,
+        "heavy_losses": 0,
+        "dn": 1,
+        "v1_cov": 84.0082,
+        "trial_cov": 84.0967,
+        "delta_pp": 0.0885,
+        "pair_ci95": [
+          0.0,
+          0.2654
+        ],
+        "pair_p_pos": 0.637,
+        "fam_ci95": [
+          0.0,
+          0.2654
+        ],
+        "fam_p_pos": 0.6427,
+        "inv_v1": 0,
+        "inv_tr": 0,
+        "to_tr": 0,
+        "gap_min_mm": 1.006587
+      }
+    },
+    "by_group": {
+      "G0": {
+        "n": 30,
+        "wins": 6,
+        "ties": 22,
+        "losses": 2,
+        "heavy_losses": 0,
+        "dn": 4,
+        "v1_cov": 83.9347,
+        "trial_cov": 84.3276,
+        "delta_pp": 0.3929,
+        "pair_ci95": [
+          -0.1287,
+          0.9537
+        ],
+        "pair_p_pos": 0.9253,
+        "fam_ci95": [
+          -0.4434,
+          1.4745
+        ],
+        "fam_p_pos": 0.766,
+        "inv_v1": 0,
+        "inv_tr": 0,
+        "to_tr": 0,
+        "gap_min_mm": 1.004636
+      },
+      "G1": {
+        "n": 30,
+        "wins": 2,
+        "ties": 28,
+        "losses": 0,
+        "heavy_losses": 0,
+        "dn": 2,
+        "v1_cov": 84.6146,
+        "trial_cov": 84.8246,
+        "delta_pp": 0.2101,
+        "pair_ci95": [
+          0.0,
+          0.5463
+        ],
+        "pair_p_pos": 0.8726,
+        "fam_ci95": [
+          0.0,
+          0.4624
+        ],
+        "fam_p_pos": 0.9161,
+        "inv_v1": 0,
+        "inv_tr": 0,
+        "to_tr": 0,
+        "gap_min_mm": 1.006542
+      },
+      "G2": {
+        "n": 30,
+        "wins": 0,
+        "ties": 29,
+        "losses": 1,
+        "heavy_losses": 0,
+        "dn": -1,
+        "v1_cov": 84.2885,
+        "trial_cov": 84.1445,
+        "delta_pp": -0.1439,
+        "pair_ci95": [
+          -0.4318,
+          0.0
+        ],
+        "pair_p_pos": 0.0,
+        "fam_ci95": [
+          -0.4318,
+          0.0
+        ],
+        "fam_p_pos": 0.0,
+        "inv_v1": 0,
+        "inv_tr": 0,
+        "to_tr": 0,
+        "gap_min_mm": 1.008451
+      },
+      "G3": {
+        "n": 30,
+        "wins": 1,
+        "ties": 29,
+        "losses": 0,
+        "heavy_losses": 0,
+        "dn": 1,
+        "v1_cov": 82.0484,
+        "trial_cov": 82.3331,
+        "delta_pp": 0.2847,
+        "pair_ci95": [
+          0.0,
+          0.8541
+        ],
+        "pair_p_pos": 0.6415,
+        "fam_ci95": [
+          0.0,
+          0.8541
+        ],
+        "fam_p_pos": 0.6692,
+        "inv_v1": 0,
+        "inv_tr": 0,
+        "to_tr": 0,
+        "gap_min_mm": 1.007698
+      },
+      "G4": {
+        "n": 30,
+        "wins": 1,
+        "ties": 29,
+        "losses": 0,
+        "heavy_losses": 0,
+        "dn": 1,
+        "v1_cov": 84.9965,
+        "trial_cov": 85.1732,
+        "delta_pp": 0.1767,
+        "pair_ci95": [
+          0.0,
+          0.53
+        ],
+        "pair_p_pos": 0.6384,
+        "fam_ci95": [
+          0.0,
+          0.53
+        ],
+        "fam_p_pos": 0.6667,
+        "inv_v1": 0,
+        "inv_tr": 0,
+        "to_tr": 0,
+        "gap_min_mm": 1.007898
+      }
+    }
+  },
+  "oracle_breaches": [
+    [
+      "set_000384",
+      161803,
+      18,
+      18,
+      19,
+      4.430987,
+      1.007254
+    ],
+    [
+      "set_000465",
+      314159,
+      34,
+      34,
+      35,
+      2.518426,
+      1.008446
+    ],
+    [
+      "set_000650",
+      271828,
+      16,
+      16,
+      17,
+      5.299524,
+      1.007898
+    ]
+  ]
+}
