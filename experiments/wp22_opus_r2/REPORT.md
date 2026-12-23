@@ -1,4 +1,4 @@
-# WP22 Vòng 2 · Commit 2 + 3 — Phản biện log GHA thật, Go/No-Go Big-Jump, variant `wp22_remfix` (Claude Opus, máy cá nhân)
+# WP22 Vòng 2 · Commit 2–4 — Phản biện log GHA thật, Go/No-Go Big-Jump, variant `wp22_remfix` + `wp22_bigfirst` (Claude Opus, máy cá nhân)
 
 Nhánh: `research/wp22-opus-r2-bigjump`, nối sau Commit 1 `e0cd4b89` (Mini Garment v2). Đề: [docs/CLAUDE_OPUS_ROUND2_BRIEF.md](../../docs/CLAUDE_OPUS_ROUND2_BRIEF.md). Phạm vi đã đổi giữa chừng theo chủ dự án: không chạy 9 ca sát mép tuần tự; mỗi hướng chỉ 2–3 ca × 20–30 s để chứng minh cơ chế; không làm lại `tight_y` cho p2, SLP Phase 4 dài hơn, Universal End-Cap ExplPin (đội GHA đã có).
 
@@ -10,12 +10,12 @@ Nhánh: `research/wp22-opus-r2-bigjump`, nối sau Commit 1 `e0cd4b89` (Mini Gar
 | (a′) `after: null` sau Track W | P1 local: 3/12 → 0/12 (xác nhận cơ chế) | Trùng `tight_y` của đội GHA; không làm |
 | (a″) `flat_guard` bị nhiễm bởi chính Wall | Log `set_000650` s271828 | Ghi nhận; không làm |
 | (b) Cavity / Window LNS | P2 local n = 5 trên dải chưa siết: không so được với dải GHA | **Chưa kết luận, GHA đo.** `win` dùng chính primitive End-Cap, trùng wave Universal End-Cap ExplPin. Cavity Ruin-and-Recreate do một chat khác làm riêng |
-| (c-3a) Two-Stage Big-First | P3: cơ chế chạy, hợp lệ 4/4 trên Group C v2 | **GHA đo**; variant `wp22_bigfirst` ở item sau |
-| (c-3b) Mode B khóa 0° | P4 + log GHA | **DEFER** cho wave `mg18-v2` |
+| (c-3a) Two-Stage Big-First | P3: cơ chế chạy, hợp lệ 4/4 trên Group C v2; mini-smoke 60 s 2/2 hợp lệ, cả 2 giai đoạn chạy | **GO opt-in `wp22_bigfirst`** (Commit 4) cho GHA đo, 36 cặp |
+| (c-3b) Mode B khóa 0° | P4 + log GHA | **DEFER** cho wave `mg18-v2`; công cụ trích `analysis/modeb_extract.py` (Commit 4) |
 
 Chưa phân tích: `set_000138` s42 và `set_000203` s42 (2/7 ca thua). Chủ thu hẹp phạm vi lúc 01:30 nên để ngoài. Số sẵn có: `138` p2 `k = 1`, dư 11,10 mm (sau SLP 6009,48); `203` p1 `k = 2`, dư 7,77 mm (sau SLP 6005,84). Cả hai có Track W chạy, nên không cùng lỗi phần dư với `153`.
 
-Code: Commit 2 không đổi hành vi solver. Commit 3 thêm `wp22_remfix` (opt-in, chỉ thêm 1 cờ profile) và `--cases` / `--variants` cho `build_wp21_configs.py --suite confirm5`. Mặc định của `wp21_cleanfix`, `wp21_flat_only` và mọi variant cũ giữ nguyên (mục 2.2, mục 7). Ngoài ra còn `zl_fixes.py` + `test_zl_fixes.py` (bản sao squeeze chỉ dùng cho P1, không vào solver) và `mini_smoke_r2.py`.
+Code: Commit 2 không đổi hành vi solver. Commit 3 thêm `wp22_remfix` (opt-in, chỉ thêm 1 cờ profile) và `--cases` / `--variants` cho `build_wp21_configs.py --suite confirm5`. Commit 4 thêm `wp22_bigfirst` (opt-in, Phase 1A CPU 2, mục 5 · 3a), `wallpaper_lib.big_first_split` / `big_first_eligible` / `two_stage_big_first` (hàm mới), `--cases` cho `--suite mini_garment`, và `analysis/modeb_extract.py`. Mặc định của `wp21_cleanfix`, `wp21_flat_only` và mọi variant cũ giữ nguyên (mục 2.2, mục 5, mục 7). Ngoài ra còn `zl_fixes.py` + `test_zl_fixes.py` (bản sao squeeze chỉ dùng cho P1, không vào solver) và `mini_smoke_r2.py`.
 
 ---
 
@@ -149,7 +149,7 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
 
 ## 5. Hướng (c) — chỉ trên Mini Garment v2
 
-### 3a · Two-Stage Big-First + Small-Pocket-Filler: GHA đo (variant ở item sau)
+### 3a · Two-Stage Big-First + Small-Pocket-Filler: GO opt-in `wp22_bigfirst` (Commit 4), GHA đo
 
 `probes/p3_bigfirst.py`: cùng N = ub − 1, cùng 30 s tổng, 3 worker. `one` = giải thẳng tất cả mảnh. `big1st` = 18 s chỉ các loại mảnh lớn (≥ 80% diện tích bộ), rồi ghim chúng và nhét mảnh nhỏ vào hốc bằng `optimize_pinned_cap` 12 s.
 
@@ -160,7 +160,26 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
 | `mg_C06_panel_dress_v2` (N = 12) | 14,6× | S | 13714,0 | **13371,3** | −342,7 |
 | `mg_C06_panel_dress_v2` | 14,6× | B | 12508,3 | **12307,6** | −200,7 |
 
-- Cơ chế chạy được end-to-end và hợp lệ 4/4. Đó là mức luật chủ cho phép đo ở local. Chênh lệch độ dài (n = 4, 30 s, `one` có thể chưa hội tụ) không đủ để kết luận. Variant opt-in `wp22_bigfirst` cho Group C v2 (so với `wp21_flat_only`) sẽ làm ở item sau; GHA đo.
+- Cơ chế chạy được end-to-end và hợp lệ 4/4. Đó là mức luật chủ cho phép đo ở local. Chênh lệch độ dài (n = 4, 30 s, `one` có thể chưa hội tụ) không đủ để kết luận; GHA đo.
+
+**Variant opt-in `wp22_bigfirst` (Commit 4).** `wp22_bigfirst` = `wp21_flat_only` + `big_first: True` + `big_first_min_ratio: 10.0`. Mọi variant khác không có khóa này.
+- **Điểm móc: Phase 1A, CPU 2**, chỗ mà `wp21_flat_only` dựng `Flat(k_lo)` (`trial_wallpaper.py`, nhánh `k_p2 is None`). Không nằm sau cổng Phase 2 (`:967`). Phase 1A chạy khi còn ≥ `p1a_sec + 30` giây, nên lượt 60 s thấy được cả hai giai đoạn. Lượt 20–30 s thì không, vì Phase 1A bị bỏ qua.
+- **Khi nào chạy:** `wl.big_first_eligible`: tỉ lệ diện tích mảnh lớn/nhỏ ≥ 10× và `target_n · per_set ≤ 400`. Ngược lại, CPU 2 dựng `Flat(k_lo)` như cũ.
+- **Làm gì:** `wl.two_stage_big_first` (mới, `wallpaper_lib.py`, đã có trong payload GHA) giải thẳng `best_n + 1` bộ.
+  - Stage 1 (60 % giây): build + squeeze chỉ các loại mảnh lớn, tức tới ≥ 80 % diện tích bộ (`big_first_split`).
+  - Stage 2: ghim mảnh lớn, xếp mảnh nhỏ thành 1 hàng bên phải, rồi cho `optimize_pinned_cap` explore-enabled kéo chúng vào hốc.
+  - Lời giải qua `validate_layout`. Nếu dài ≤ L thì `try_adopt` (nguồn `p1a_bigfirst`). Nó cũng vào `best_strip_all[best_n + 1]`, nên Phase 3 (Track B / Rescue) có thể siết tiếp.
+- **Giá:** mất `Flat(k_lo)` ở Phase 1A trên bài đủ điều kiện. Vì vậy so với `wp21_flat_only`.
+- **Unit test** `experiments/wallpaper_router/test_wp22_bigfirst.py` (4 test): profile = `wp21_flat_only` + 2 khóa, tilt 0; `big_first_split`; `big_first_eligible` (ngưỡng tỉ lệ, trần mảnh, `target_n = 0`); lọc `--cases` Group C cho `mini_garment`.
+- **Mini-smoke** (`experiments/wp22_opus_r2/mini_smoke_r2.py`, 60 s, 1 tiến trình, seed mới; SHA checker trước = sau). Mỗi lượt có cả `wp22_bigfirst_start` và `wp22_bigfirst_done` với thời gian từng giai đoạn:
+
+| Bài, mode, seed | checker + margin + khóa góc | `target_n` | Stage 1: mảnh lớn (mm, s) | Stage 2 (s) | Dải 2 giai đoạn (mm) | adopt |
+|---|:---:|---:|---|---:|---:|:---:|
+| `mg_C06_panel_dress_v2` B 577215 | ✓ (gap 1,0100) | 12 | 10869,4 / 9,4 | 6,1 | 12503,1 | không (> L) |
+| `mg_C01_jumpsuit_v2` S 662607 | ✓ (gap 1,0100) | 10 | 10180,1 / 9,9 | 6,1 | 12068,7 | không (> L) |
+
+  Ở 60 s, Stage 2 chỉ có 6 s, nên `adopted = false` là đương nhiên. Các số mm này không dùng để kết luận. Chuyện có adopt hay không, và có thêm bộ hay không, chỉ GHA 300 s trả lời (Phase 1A 65 s: ~39 s + ~26 s).
+- **Đội GHA cần xem** trong `trial/events.jsonl`: `wp22_bigfirst_start` (có nghĩa là bài đủ điều kiện), `wp22_bigfirst_done` (`ok`, `stage1_len`, `final_len`, `adopted`), `done.best_source` (`p1a_bigfirst` nghĩa là lời giải cuối đến từ hướng này, hoặc nguồn Phase 3 nếu dải này được siết tiếp).
 
 ### 3b · Mode B {0°, 180°} khóa cứng 0°: DEFER cho wave `mg18-v2`
 
@@ -175,6 +194,19 @@ Script đọc log: `analysis/log_audit.py`, `analysis/log_audit2.py` (bảng đ�
 - p2 dày hơn Flat ở cả 3 bài, nhưng trên BTC60 Mode B, gap +1,6..+20 pp vẫn ra 6 thắng / 7 thua ở nhánh Wall (mục 3). Gap ρ không dự báo được thắng thua, nên không có ngưỡng "vượt mạnh" nào để dựa vào.
 - "Nắp cuối rời rạc sâu hơn (2 bộ đuôi)": `cap_bump = 1` (pincap2) đã có và chạy ở 8/9 ca sát mép, nhưng thua pincap ở 8/8 (vd `765`: 6017,62 so với 6001,47). Nắp sâu hơn không giúp.
 - Nếu giả thuyết thuế CPU Flat (6/13) và "Track W không chạy" (`347`) đúng, một luật "chỉ bật p2 khi vượt mạnh" vẫn trả thuế Phase 1A. DEFER: wave `mg18-v2-calib-3seed` (`bench/data/mini_garment/VALIDATION.md:129`, `wp21_cleanfix` vs `wp21_flat_only`, Z/B/S, 3 seed) đã có Mode B, nên không lập wave riêng. Tới khi có số, Mode B/S vẫn dùng `wp21_flat_only`. Khi trích log wave đó, nên lấy thêm `done.best_source` và event Phase 3 của cả hai variant. Mục đích: hiểu vì sao Mode B khóa 0° thua (vd vì sao Track W không chạy ở `347`).
+
+**Công cụ trích (Commit 4):** `experiments/wp22_opus_r2/analysis/modeb_extract.py`. Nó quét đệ quy thư mục kết quả GHA đã giải nén. Mỗi cặp của `bs_pair_runner` có `pair.json` + `v1/events.jsonl` (base = `wp21_flat_only`) + `trial/events.jsonl` (variant). Với mỗi cặp Mode B, nó lấy của **cả hai bên**: `done.best_n`, `done.best_source`, `best_next_len`, `phase2_done.mode`, danh sách nguồn `incumbent`, mọi event `phase3_*` / `phase4_slp_compact`, số lần Track W.
+
+```bash
+python experiments/wp22_opus_r2/analysis/modeb_extract.py <thu_muc_ket_qua_mg18-v2> --mode B --out modeB_extract.json
+```
+
+Phần tóm tắt in ra trả lời câu hỏi "vì sao Mode B giữ 0° mà vẫn thua":
+- `trial_best_source_by_result` / `base_best_source_by_result`: lời giải thắng của `flat_only` ở các cặp thua đến từ đâu (Phase 1A, 2 hay 3).
+- `trial_phase2_mode_by_result`: thua ở nhánh Flat (giả thuyết thuế CPU) hay ở nhánh Wall.
+- `losses_wall_without_track_w`: các cặp thua mà `wp21_cleanfix` đi Wall nhưng Track W không chạy (kiểu `347`).
+
+Unit test `experiments/wp22_opus_r2/test_modeb_extract.py` chạy trên fixture nhỏ (2 cặp B + 1 cặp S, có 1 dòng JSON hỏng). Script chưa chạy trên số thật vì wave `mg18-v2` chưa có kết quả trong repo.
 
 ## 6. Nhãn split và ca UNSEEN đã dùng
 
@@ -200,9 +232,23 @@ python -m tools.gha_orchestrator watch    --config experiments/wallpaper_router/
 - **Đọc kết quả:** so `n` của `wp22_remfix` với `wp21_cleanfix` trên 4 seed mới (cặp nào cũng vs V1). Kiểm event ở mục 2.2 (`need_per_rem = true` ở lượt Wall). 4 seed × 1 ca là cỡ mẫu nhỏ: wave này chỉ trả lời "cơ chế có kích hoạt và có kéo `153` về 29 không". Nếu có tín hiệu, wave sau là DEV30 đầy đủ để kiểm không mất ca thắng.
 - W2 của Commit 2 (Mini Garment Mode B) đã bỏ vì trùng `mg18-v2-calib-3seed`.
 
+**Wave `wp22_bigfirst` (Commit 4):** 6 bài Group C v2 × Mode B, S × 3 seed mới (577215, 662607, 160217; không đếm lại 42, 271828, 314159 của `mg18-v2`) = **36 cặp** `wp22_bigfirst` vs `wp21_flat_only`. Sinh thử, không dispatch: `Wrote plan_wp22r2-bigfirst-mgC.json (36 pairs)`; 6 cặp mỗi (mode, seed). `--cases` giờ dùng được cho cả `mini_garment`, và ghi ra `plan_/config_<run-tag>.json` riêng. Mode Z bỏ, vì rập thật quyết định ở B/S (Vòng 1 §4).
+
+```bash
+python experiments/wallpaper_router/build_wp21_configs.py --suite mini_garment --variant wp22_bigfirst \
+    --base-variant wp21_flat_only --modes B S --seeds 577215 662607 160217 \
+    --cases mg_C01_jumpsuit_v2 mg_C02_coat_pants_v2 mg_C03_hood_levels_v2 mg_C04_fitted_asym_v2 mg_C05_turtle_levels_v2 mg_C06_panel_dress_v2 \
+    --run-tag wp22r2-bigfirst-mgC
+python -m tools.gha_orchestrator prepare  --config experiments/wallpaper_router/config_wp22r2-bigfirst-mgC.json
+python -m tools.gha_orchestrator dispatch --config experiments/wallpaper_router/config_wp22r2-bigfirst-mgC.json
+python -m tools.gha_orchestrator watch    --config experiments/wallpaper_router/config_wp22r2-bigfirst-mgC.json --interval 45
+```
+
+**Tiêu chí merge `wp22_bigfirst`:** 0 invalid, 0 timeout, khóa góc 36/36. Số cặp thắng `n` ≥ số cặp thua; khi hòa `n`, trung bình `d_next_len_mm < 0`. Chỉ opt-in cho rập có tỉ lệ diện tích ≥ 10×; không đổi mặc định.
+
 **Tiêu chí merge `wp22_remfix`:** trên DEV30 đầy đủ, 0 cặp thua mới so với `wp21_cleanfix`, 0 invalid, 0 timeout; `set_000153` hòa V1 nhiều seed hơn `wp21_cleanfix`. Variant chỉ opt-in; không đổi mặc định.
 
-**Unit test (Commit 3):** `wp22_opus_r2` 2/2 (chỉ helper P1, không phải test cho hướng nào), `wallpaper_router` 13/13 (9 cũ + 4 mới `test_wp22_remfix.py`), `periodic_x` 5/5, `bigjump_v3` 4/4, `scripts` 18/18.
+**Unit test (Commit 4):** `wp22_opus_r2` 3/3 (2 helper P1 + 1 `test_modeb_extract.py`), `wallpaper_router` 17/17 (9 cũ + 4 `test_wp22_remfix.py` + 4 `test_wp22_bigfirst.py`), `periodic_x` 5/5, `bigjump_v3` 4/4, `scripts` 18/18.
 
 ## 8. Tái lập
 
@@ -218,6 +264,8 @@ python experiments/wp22_opus_r2/probes/p3_bigfirst.py     bench/data/mini_garmen
 python experiments/wp22_opus_r2/probes/p4_modeb.py        bench/data/mini_garment/mg_A01_trousers_f_v2.json 42 25
 python experiments/wp22_opus_r2/probes/p5_flat_k.py       bench/data/dev/set_000153.json 141421 25 29
 python experiments/wp22_opus_r2/probes/p6_remfix_smoke.py bench/data/dev/set_000153.json 577215 16
+python experiments/wp22_opus_r2/mini_smoke_r2.py --spyrrow "$SPYRROW_PATCHED_DIR" --budget 60 --seed 577215 \
+    --case bench/data/mini_garment/mg_C06_panel_dress_v2.json --modes B --variants wp22_bigfirst --out experiments/wp22_opus_r2/smoke/bigfirst_C06_B
 python -m unittest discover -s experiments/wp22_opus_r2 -p "test_*.py"
 python -m unittest discover -s experiments/wallpaper_router -p "test_*.py"
 ```

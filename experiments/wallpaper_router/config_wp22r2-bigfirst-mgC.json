@@ -1,0 +1,939 @@
+{
+  "run_tag": "wp22r2-bigfirst-mgC",
+  "branch_prefix": "codex/",
+  "state_dir": "../../bench/work/wallpaper_router",
+  "artifact_prefix": "multi-",
+  "artifact_retention_days": 7,
+  "command": "tr -d '\\r' < build_spyrrow_bigjump.sh > _build_bj.sh && bash _build_bj.sh > out/build.log 2>&1 && ln -sfn patched_bigjump patched && PYTHONPATH=patched python -c \"import spyrrow; assert hasattr(spyrrow, 'set_tuning')\" && python -B -u bs_pair_runner.py plan.json ${{ matrix.batch }} out > out/process.log 2>&1",
+  "compute": {
+    "cpus": 3,
+    "solver_budget_s": 300,
+    "runs_per_job": 2,
+    "overhead_minutes": 18,
+    "workflow_timeout_minutes": 28,
+    "runs_on": "ubuntu-24.04",
+    "python_version": "3.12",
+    "pip_packages": [
+      "numpy==2.3.5",
+      "shapely==2.1.2",
+      "psutil==7.2.2",
+      "spyrrow==0.10.0",
+      "scipy==1.16.3",
+      "threadpoolctl==3.6.0"
+    ],
+    "env": {
+      "BOLT_ORIENTATION_MODE": "Z"
+    }
+  },
+  "encryption": {
+    "secret_name": "MVP_ARTIFACT_KEY",
+    "key_env": "MVP_ARTIFACT_KEY",
+    "key_file_env": "MVP_ARTIFACT_KEY_FILE",
+    "auto_discover_git_key": true,
+    "cipher": "aes-256-cbc",
+    "pbkdf2_iter": 200000
+  },
+  "repos": [
+    {
+      "owner": "lenamkhanhh",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "KenGieth",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "lenamkhanh070820072-cloud",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "thegayaic-cpu",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "user07080403-lab",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "wibulord2k7",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "khanhdz36667",
+      "repo": "geo-sweeps",
+      "max_parallel": 11,
+      "weight": 0.55,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "Nhan-cpp",
+      "repo": "geo-sweeps",
+      "max_parallel": 11,
+      "weight": 0.55,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "huypham1042007-alt",
+      "repo": "geo-sweeps",
+      "max_parallel": 10,
+      "weight": 0.5,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "KhangCloudOps",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "SkyHappyyy",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    }
+  ],
+  "payload_files": [
+    {
+      "source": "../hybrid_v1/frozen",
+      "target": "frozen"
+    },
+    {
+      "source": "../hybrid_v1/build/scripts/patch_spyrrow.py",
+      "target": "patch_spyrrow.py"
+    },
+    {
+      "source": "../periodic_x/periodic.rs",
+      "target": "periodic.rs"
+    },
+    {
+      "source": "../bigjump_v3/periodic_p2.rs",
+      "target": "periodic_p2.rs"
+    },
+    {
+      "source": "../bigjump_v3/fixed_box.rs",
+      "target": "fixed_box.rs"
+    },
+    {
+      "source": "../bigjump_v3/patch_spyrrow_bigjump.py",
+      "target": "patch_spyrrow_bigjump.py"
+    },
+    {
+      "source": "../bigjump_v3/build_spyrrow_bigjump.sh",
+      "target": "build_spyrrow_bigjump.sh"
+    },
+    {
+      "source": "../bolt_z300/v1_300.py",
+      "target": "v1_300.py"
+    },
+    {
+      "source": "../bolt_z300/grade.py",
+      "target": "grade.py"
+    },
+    {
+      "source": "../bolt_z300/orientation.py",
+      "target": "orientation.py"
+    },
+    {
+      "source": "../bolt_z300/super_piece.py",
+      "target": "super_piece.py"
+    },
+    {
+      "source": "../bolt_z300/slp_compact.py",
+      "target": "slp_compact.py"
+    },
+    {
+      "source": "../bolt_z300/tile_v2.py",
+      "target": "tile_v2.py"
+    },
+    {
+      "source": "../periodic_x/unroll_periodic.py",
+      "target": "unroll_periodic.py"
+    },
+    {
+      "source": "../bigjump_v3/bigjump_lib.py",
+      "target": "bigjump_lib.py"
+    },
+    {
+      "source": "wallpaper_lib.py",
+      "target": "wallpaper_lib.py"
+    },
+    {
+      "source": "trial_wallpaper.py",
+      "target": "trial.py"
+    },
+    {
+      "source": "plan_wp22r2-bigfirst-mgC.json",
+      "target": "plan.json"
+    },
+    {
+      "source": "bs_pair_runner.py",
+      "target": "bs_pair_runner.py"
+    }
+  ],
+  "input_dir": "../../bench/data/mini_garment",
+  "input_target_prefix": "in",
+  "jobs": [
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C01_jumpsuit_v2_577215",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C01_jumpsuit_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C01_jumpsuit_v2",
+        "group": "C",
+        "seed": 577215,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C02_coat_pants_v2_577215",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C02_coat_pants_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C02_coat_pants_v2",
+        "group": "C",
+        "seed": 577215,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C03_hood_levels_v2_577215",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C03_hood_levels_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C03_hood_levels_v2",
+        "group": "C",
+        "seed": 577215,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C04_fitted_asym_v2_577215",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C04_fitted_asym_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C04_fitted_asym_v2",
+        "group": "C",
+        "seed": 577215,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C05_turtle_levels_v2_577215",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C05_turtle_levels_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C05_turtle_levels_v2",
+        "group": "C",
+        "seed": 577215,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C06_panel_dress_v2_577215",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C06_panel_dress_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C06_panel_dress_v2",
+        "group": "C",
+        "seed": 577215,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C01_jumpsuit_v2_662607",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C01_jumpsuit_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C01_jumpsuit_v2",
+        "group": "C",
+        "seed": 662607,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C02_coat_pants_v2_662607",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C02_coat_pants_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C02_coat_pants_v2",
+        "group": "C",
+        "seed": 662607,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C03_hood_levels_v2_662607",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C03_hood_levels_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C03_hood_levels_v2",
+        "group": "C",
+        "seed": 662607,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C04_fitted_asym_v2_662607",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C04_fitted_asym_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C04_fitted_asym_v2",
+        "group": "C",
+        "seed": 662607,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C05_turtle_levels_v2_662607",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C05_turtle_levels_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C05_turtle_levels_v2",
+        "group": "C",
+        "seed": 662607,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C06_panel_dress_v2_662607",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C06_panel_dress_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C06_panel_dress_v2",
+        "group": "C",
+        "seed": 662607,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C01_jumpsuit_v2_160217",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C01_jumpsuit_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C01_jumpsuit_v2",
+        "group": "C",
+        "seed": 160217,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C02_coat_pants_v2_160217",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C02_coat_pants_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C02_coat_pants_v2",
+        "group": "C",
+        "seed": 160217,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C03_hood_levels_v2_160217",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C03_hood_levels_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C03_hood_levels_v2",
+        "group": "C",
+        "seed": 160217,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C04_fitted_asym_v2_160217",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C04_fitted_asym_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C04_fitted_asym_v2",
+        "group": "C",
+        "seed": 160217,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C05_turtle_levels_v2_160217",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C05_turtle_levels_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C05_turtle_levels_v2",
+        "group": "C",
+        "seed": 160217,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_bigfirst__mg_C06_panel_dress_v2_160217",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C06_panel_dress_v2.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C06_panel_dress_v2",
+        "group": "C",
+        "seed": 160217,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C01_jumpsuit_v2_577215",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C01_jumpsuit_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C01_jumpsuit_v2",
+        "group": "C",
+        "seed": 577215,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C02_coat_pants_v2_577215",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C02_coat_pants_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C02_coat_pants_v2",
+        "group": "C",
+        "seed": 577215,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C03_hood_levels_v2_577215",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C03_hood_levels_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C03_hood_levels_v2",
+        "group": "C",
+        "seed": 577215,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C04_fitted_asym_v2_577215",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C04_fitted_asym_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C04_fitted_asym_v2",
+        "group": "C",
+        "seed": 577215,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C05_turtle_levels_v2_577215",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C05_turtle_levels_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C05_turtle_levels_v2",
+        "group": "C",
+        "seed": 577215,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C06_panel_dress_v2_577215",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C06_panel_dress_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C06_panel_dress_v2",
+        "group": "C",
+        "seed": 577215,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C01_jumpsuit_v2_662607",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C01_jumpsuit_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C01_jumpsuit_v2",
+        "group": "C",
+        "seed": 662607,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C02_coat_pants_v2_662607",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C02_coat_pants_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C02_coat_pants_v2",
+        "group": "C",
+        "seed": 662607,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C03_hood_levels_v2_662607",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C03_hood_levels_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C03_hood_levels_v2",
+        "group": "C",
+        "seed": 662607,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C04_fitted_asym_v2_662607",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C04_fitted_asym_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C04_fitted_asym_v2",
+        "group": "C",
+        "seed": 662607,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C05_turtle_levels_v2_662607",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C05_turtle_levels_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C05_turtle_levels_v2",
+        "group": "C",
+        "seed": 662607,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C06_panel_dress_v2_662607",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C06_panel_dress_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C06_panel_dress_v2",
+        "group": "C",
+        "seed": 662607,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C01_jumpsuit_v2_160217",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C01_jumpsuit_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C01_jumpsuit_v2",
+        "group": "C",
+        "seed": 160217,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C02_coat_pants_v2_160217",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C02_coat_pants_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C02_coat_pants_v2",
+        "group": "C",
+        "seed": 160217,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C03_hood_levels_v2_160217",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C03_hood_levels_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C03_hood_levels_v2",
+        "group": "C",
+        "seed": 160217,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C04_fitted_asym_v2_160217",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C04_fitted_asym_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C04_fitted_asym_v2",
+        "group": "C",
+        "seed": 160217,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C05_turtle_levels_v2_160217",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C05_turtle_levels_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C05_turtle_levels_v2",
+        "group": "C",
+        "seed": 160217,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_bigfirst__mg_C06_panel_dress_v2_160217",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "mg_C06_panel_dress_v2.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_bigfirst",
+        "case": "mg_C06_panel_dress_v2",
+        "group": "C",
+        "seed": 160217,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    }
+  ]
+}
