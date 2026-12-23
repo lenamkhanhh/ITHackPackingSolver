@@ -200,11 +200,13 @@ def main() -> int:
     ap.add_argument("--seeds", type=int, nargs="+", default=None)
     ap.add_argument("--unseen-seed2", type=int, default=None)
     ap.add_argument("--cases", nargs="+", default=None,
-                    help="confirm5 only: keep just these DEV30 cases; plan/config then go to plan_/config_<run-tag>.json")
+                    help="confirm5 / mini_garment: keep just these cases; plan/config then go to plan_/config_<run-tag>.json")
     ap.add_argument("--variants", nargs="+", default=None, help="confirm5 only: several variants (each paired vs V1)")
     args = ap.parse_args()
-    if (args.cases or args.variants) and args.suite != "confirm5":
-        raise SystemExit("--cases / --variants are only supported with --suite confirm5")
+    if args.cases and args.suite not in ("confirm5", "mini_garment"):
+        raise SystemExit("--cases is only supported with --suite confirm5 or mini_garment")
+    if args.variants and args.suite != "confirm5":
+        raise SystemExit("--variants is only supported with --suite confirm5")
     for m in args.modes or []:
         if m not in ("Z", "B", "S"):
             raise SystemExit(f"Unknown mode {m!r}")
@@ -324,6 +326,7 @@ def main() -> int:
                 for seed in seeds
                 for c in build_mini_garment_cases(repo_root)
             ]
+            base_jobs = filter_cases(base_jobs, args.cases)
         variants_list = [f"mode{mode}_{args.variant}" for mode in modes]
         for m_idx, mode in enumerate(modes):
             v_label = f"mode{mode}_{args.variant}"

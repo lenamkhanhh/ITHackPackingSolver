@@ -54,6 +54,7 @@ import wallpaper_lib as wl  # noqa: E402
 SQUEEZE_REACH_ALL = 1.045
 SQUEEZE_REACH_DISC = 1.055
 PERIODIC_REACH = 1.018
+BIG_FIRST_MAX_PIECES = 400  # wp22_bigfirst: skip the two-stage solve above this many pieces (target_n * per_set)
 
 SQUEEZE_OVERRIDES_RAZOR = dict(
     expl_step=0.0018,
@@ -201,6 +202,22 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "p2_dual_margin_pp": 0.0,
         "use_wallpaper": True,
         "rem_rebuild_quick": True,
+    },
+    # --- wp22 Round 2: wp21_flat_only + Two-Stage Big-First + Small-Pocket-Filler on Phase-1A CPU 2 ---
+    # Opt-in only (Mini Garment v2 Group C); replaces Flat(k_lo) when the kit's area spread >= big_first_min_ratio.
+    "wp22_bigfirst": {
+        "gate_pp": 9.9,
+        "flat_guard_mm": 9999.0,
+        "core_margin_mm": 9999.0,
+        "use_optcut": False,
+        "expl_pin": False,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "use_wallpaper": False,
+        "big_first": True,
+        "big_first_min_ratio": 10.0,
     },
     # --- wp22 (research/wp22-grain-tilt): wp21_flat_only + grain-tolerance tilt band for Mode B / S ---
     # Every piece may deviate from its grain base angle ({0} in S, {0, 180} in B) by at most `tilt_deg`
@@ -440,6 +457,8 @@ def solve_wallpaper_router(
     p2_dual_margin_pp = float(prof.get("p2_dual_margin_pp", 0.0))
     use_wallpaper = bool(prof.get("use_wallpaper", True))
     rem_rebuild_quick = bool(prof.get("rem_rebuild_quick", False))
+    big_first = bool(prof.get("big_first", False))
+    big_first_min_ratio = float(prof.get("big_first_min_ratio", 10.0))
 
     hard_deadline = T0 + float(budget_s) - 3.5
     work_deadline = T0 + float(budget_s) - 5.5
@@ -817,6 +836,22 @@ def solve_wallpaper_router(
                             built.append(pt)
                     return ("p2_list", built)
                 jobs_p1a.append(_run_p1a_p2)
+            elif big_first and wl.big_first_eligible(
+                pieces, inc.best_n + 1, min_ratio=big_first_min_ratio, max_pieces=BIG_FIRST_MAX_PIECES
+            ):
+                # wp22_bigfirst: this CPU runs Two-Stage Big-First for best_n + 1 kits instead of Flat(k_lo).
+                s2 = next(seeds)
+                bf_n = inc.best_n + 1
+                logger.log("wp22_bigfirst_start", target_n=bf_n, sec=p1a_sec)
+                jobs_p1a.append(
+                    lambda n=bf_n, s=s2: (
+                        "bigfirst",
+                        wl.two_stage_big_first(
+                            spyrrow_mod, data, pieces, target_n=n, seconds=p1a_sec, seed=s, workers=1,
+                            policy=policy, validate_fn=validate_layout, tag="p1a_bigfirst",
+                        ),
+                    )
+                )
             else:
                 s2 = next(seeds)
                 jobs_p1a.append(
@@ -848,6 +883,17 @@ def solve_wallpaper_router(
             if kind == "flat":
                 p1a_built.append(res)
                 add_discrete(res)
+            elif kind == "bigfirst":
+                bf_tile, bf_info = res
+                adopted = False
+                if bf_tile is not None:
+                    n_bf = bf_tile.sets
+                    prev = best_strip_all.get(n_bf)
+                    if prev is None or bf_tile.extent < prev[0] - 1e-3:
+                        best_strip_all[n_bf] = (bf_tile.extent, [bf_tile], [0.0], [0], "p1a_bigfirst")
+                    if bf_tile.extent <= length - tv2.EPSILON:
+                        adopted = inc.try_adopt(tv2.combine_chain_to_contest([bf_tile], [0.0], [0], pieces), "p1a_bigfirst")
+                logger.log("wp22_bigfirst_done", adopted=adopted, **bf_info)
             elif kind == "p1_list":
                 for pt in res:
                     add_wall("p1", pt)

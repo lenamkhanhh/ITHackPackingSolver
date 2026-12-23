@@ -1,0 +1,51 @@
+[
+ {
+  "case": "mg_C06_panel_dress_v2",
+  "mode": "B",
+  "variant": "wp22_bigfirst",
+  "budget": 60,
+  "seed": 577215,
+  "rc": 0,
+  "wall_s": 39.89,
+  "timeout": false,
+  "best_n_logged": 11,
+  "best_source": "dp_quick1",
+  "best_next_len": 12250.32,
+  "markers": [
+   "phase1a_done",
+   "wp22_bigfirst_done",
+   "wp22_bigfirst_start"
+  ],
+  "wp22_events": [
+   {
+    "t": 3.109,
+    "event": "wp22_bigfirst_start",
+    "target_n": 12,
+    "sec": 15
+   },
+   {
+    "t": 18.734,
+    "event": "wp22_bigfirst_done",
+    "adopted": false,
+    "ok": true,
+    "target_n": 12,
+    "big_types": 7,
+    "small_types": 8,
+    "stage1_len": 10869.37,
+    "stage1_s": 9.44,
+    "stage2_s": 6.08,
+    "final_len": 12503.13,
+    "wall_s": 15.56
+   }
+  ],
+  "tilt_deg": 0.0,
+  "exact_lock_ok": true,
+  "valid": true,
+  "n": 11,
+  "cov": 81.3165,
+  "margin_ok": true,
+  "gap_lb": 1.0099999999993088,
+  "ori_ok": true,
+  "ok": true
+ }
+]

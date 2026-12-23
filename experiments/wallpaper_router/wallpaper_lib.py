@@ -536,3 +536,101 @@ def direct_full_n_solve(
         "final_len": round(best_t.extent, 2),
         "wall_s": round(time.monotonic() - t0, 2),
     }
+
+
+def big_first_split(pieces: dict[str, Any], big_frac: float = 0.80) -> tuple[set[str], list[str]]:
+    """Split piece types into `big` (largest areas, until >= `big_frac` of one kit's area) and `small` (the rest)."""
+    total = sum(p.area * p.quantity for p in pieces.values())
+    big: set[str] = set()
+    acc = 0.0
+    for pid, p in sorted(pieces.items(), key=lambda kv: (-kv[1].area, kv[0])):
+        if acc >= big_frac * total:
+            break
+        big.add(pid)
+        acc += p.area * p.quantity
+    return big, [pid for pid in pieces if pid not in big]
+
+
+def big_first_eligible(pieces: dict[str, Any], target_n: int, *, min_ratio: float, max_pieces: int) -> bool:
+    """Two-stage only pays off on kits with a wide area spread (many small trims) and a bounded piece count."""
+    areas = [p.area for p in pieces.values() if p.area > 0]
+    if len(areas) < 2 or target_n < 1:
+        return False
+    if max(areas) / min(areas) < float(min_ratio):
+        return False
+    return target_n * sum(p.quantity for p in pieces.values()) <= int(max_pieces)
+
+
+def two_stage_big_first(
+    spyrrow_mod: Any,
+    problem: dict[str, Any],
+    pieces: dict[str, Any],
+    *,
+    target_n: int,
+    seconds: int,
+    seed: int,
+    workers: int,
+    policy: OrientationPolicy,
+    validate_fn: Any,
+    big_frac: float = 0.80,
+    tag: str = "bigfirst",
+) -> tuple[tv2.Tile | None, dict[str, Any]]:
+    """Two-Stage Big-First + Small-Pocket-Filler for `target_n` whole kits (strip, not a tile chain).
+
+    Stage 1 (60 %): build + squeeze only the big piece types (custom inventory). Stage 2 (40 %): pin every big
+    piece, line the small pieces up right of the strip (feasible start, angle 0 = legal in Z/B/S), then let the
+    explore-enabled `optimize_pinned_cap` pull them into the pockets. Result validated as `target_n` kits.
+    """
+    t0 = time.monotonic()
+    info: dict[str, Any] = {"ok": False, "target_n": int(target_n)}
+    big, small = big_first_split(pieces, big_frac)
+    info.update(big_types=len(big), small_types=len(small))
+    if not small or seconds < 8:
+        info["reason"] = "no_small_types" if not small else "budget_too_small"
+        return None, info
+    s1 = max(4, int(round(0.6 * seconds)))
+    d_s = max(2, int(round(s1 * 0.62)))
+    cnt_big = {pid: int(pieces[pid].quantity) * int(target_n) for pid in big}
+    tb = tv2.build_tile_spyrrow(
+        spyrrow_mod, problem, pieces, cnt_big, sets=0, seconds=d_s, seed=seed, workers=workers, policy=policy,
+        validate_fn=validate_fn, separation=tv2.SEPARATION_BUILD, tag=f"{tag}_big_d",
+    )
+    if tb is None:
+        info["reason"] = "stage1_failed"
+        return None, info
+    tbs = tv2.squeeze_placed_spyrrow(
+        spyrrow_mod, problem, pieces, tb.placed[0], tb.extent, tb.counts, sets=0, seconds=max(3, s1 - d_s), seed=seed + 101,
+        workers=workers, policy=policy, validate_fn=validate_fn, start_relief=tb.relief, exploration_s=2, tag=f"{tag}_big_sq",
+    )
+    if tbs is not None and tbs.extent < tb.extent:
+        tb = tbs
+    info["stage1_len"] = round(tb.extent, 2)
+    info["stage1_s"] = round(time.monotonic() - t0, 2)
+
+    pinned = list(tb.placed[0])
+    xcur = tb.extent + 5.0
+    free: list[tuple[str, float, float, float]] = []
+    for pid in sorted(small, key=lambda q: (-pieces[q].area, q)):
+        for _ in range(int(pieces[pid].quantity) * int(target_n)):
+            bb = up._piece_geom(pid, 0.0, 0.0, 0.0, pieces)[2]
+            free.append((pid, 0.0, xcur - bb[0], 2.0 - bb[1]))
+            xcur += (bb[2] - bb[0]) + 2.5
+    s2 = max(4, int(seconds) - int(round(time.monotonic() - t0)))
+    new_free, pinfo = _run_one_pinned_cap_v2(
+        spyrrow_mod, problem, pieces, pinned, free, seconds=s2, seed=seed + 7, workers=workers, policy=policy,
+        start_relief=tb.relief, flip_180=False, top_y=None, core_barrier_x=None, expl_pin=True, tag=f"{tag}_fill",
+    )
+    info["stage2_s"] = round(time.monotonic() - t0 - info["stage1_s"], 2)
+    if new_free is None:
+        info["reason"] = f"stage2_failed: {str(pinfo.get('reason'))[:80]}"
+        return None, info
+    layout, norm, ext, max_y = tv2._layout_from_placed_tuples(pinned + new_free, pieces)
+    if max_y > float(problem["W"]) + tv2.EPSILON or not validate_fn({**problem, "L": int(math.ceil(ext) + 2)}, layout)["valid"]:
+        info["reason"] = "invalid_layout"
+        return None, info
+    out = tv2.Tile(
+        sets=int(target_n), extent=ext, layout=layout, pieces=pieces, width=float(problem["W"]), placed_tuples=norm,
+        allow_180_flip=policy.allow_180_flip, tag=f"{tag}_n{target_n}", relief=min(tv2.SQUEEZE_RELIEF_MAX, tb.relief),
+    )
+    info.update(ok=True, final_len=round(ext, 2), wall_s=round(time.monotonic() - t0, 2))
+    return out, info
