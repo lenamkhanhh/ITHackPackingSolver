@@ -45,7 +45,7 @@ PREVIEW_DIR = DATA_DIR / "previews"
 MANIFEST = ROOT / "bench" / "splits" / "mini_garment_manifest.jsonl"
 
 GC_COMMIT = "3b3c23c"
-SHEET_L, SHEET_W = 6000, 1500
+SHEET_W = 1500                # strip width (mm); the length L is per problem (v2: 12000-15000, set in PROBLEMS)
 SEAM_MM = 10.0
 CM_TO_MM = 10.0
 CURVE_TOL_MM = 0.45          # Douglas-Peucker tolerance on densely sampled curves (limit 0.5)
@@ -324,8 +324,9 @@ def _LVL(base, level, n, length=0.22):
             "levels-skirt.length": length, "levels-skirt.base_length_frac": 0.65}
 
 
+# Round 2 (v2): group B keeps real adult garment lengths (shirt.length 1.5 -> torso ~600-630 mm, no squashing).
 GARMENTS: dict = {
-    # --- group A ---
+    # --- group A (unchanged garment programs from v1; only the sheet changes) ---
     "trousers": {"body": "mean_female", "meta": (None, None, "Pants"), "overrides": {"pants.length": 0.9}},
     "jeans_slim": {"body": "f_smpl_average_A40", "meta": (None, "StraightWB", "Pants"),
                    "overrides": {"pants.length": 0.9, "pants.flare": 0.6}},
@@ -337,57 +338,64 @@ GARMENTS: dict = {
                       "overrides": {"pants.length": 0.85, "pants.flare": 1.0}},
     "shirt_male": {"body": "m_smpl_average_A40", "meta": ("Shirt", None, None),
                    "overrides": {**_LS, "shirt.length": 1.3, "sleeve.length": 0.6}},
-    # --- group B ---
-    "tee": {"body": "mean_female", "meta": ("Shirt", None, None), "overrides": {**_TEE, "shirt.length": 0.5}},
-    "tank_fitted": {"body": "mean_female", "meta": ("FittedShirt", None, None), "overrides": {}},
+    # --- group B (full adult lengths) ---
+    "tee": {"body": "mean_female", "meta": ("Shirt", None, None), "overrides": {**_TEE, "shirt.length": 1.5}},
+    "tank": {"body": "mean_female", "meta": ("Shirt", None, None),
+             "overrides": {"sleeve.sleeveless": True, "shirt.length": 1.45}},
     "skirt_circle": {"body": "mean_female", "meta": (None, None, "SkirtCircle"),
-                     "overrides": {"flare-skirt.length": 0.105, "flare-skirt.suns": 0.52}},
+                     "overrides": {"flare-skirt.length": 0.4, "flare-skirt.suns": 0.3}},
     "shorts": {"body": "mean_female", "meta": (None, None, "Pants"), "overrides": {"pants.length": 0.27}},
     "tee_crop": {"body": "mean_female", "meta": ("Shirt", None, None),
-                 "overrides": {"shirt.length": 0.5, "sleeve.sleeveless": False, "sleeve.length": 0.2, "sleeve.armhole_shape": "ArmholeSquare"}},
+                 "overrides": {"shirt.length": 1.15, "sleeve.sleeveless": False, "sleeve.length": 0.2,
+                               "sleeve.armhole_shape": "ArmholeSquare"}},
     "top_strapless": {"body": "mean_female", "meta": ("Shirt", None, None),
-                      "overrides": {"shirt.length": 0.62, "shirt.strapless": True, "sleeve.armhole_shape": "ArmholeAngle"}},
-    # --- group C (industrial kits: top + collar + cuffs + waistband + multi-level skirt) ---
-    "kit_lapel_levels": {"body": "f_smpl_average_A40", "meta": ("Shirt", "StraightWB", "SkirtLevels"),
-                         "overrides": {**_CF, "collar.component.style": "SimpleLapel", **_LVL("Skirt2", "SkirtCircle", 3)}},
-    "kit_fitted_levels": {"body": "f_smpl_average_A40", "meta": ("FittedShirt", "FittedWB", "SkirtLevels"),
-                          "overrides": {**_CF, "sleeve.length": 0.15, "sleeve.cuff.cuff_len": 0.05, "collar.component.style": "SimpleLapel",
-                                  **_LVL("PencilSkirt", "SkirtCircle", 2, 0.16), "levels-skirt.base_length_frac": 0.95}},
+                      "overrides": {"shirt.length": 1.45, "shirt.strapless": True, "sleeve.armhole_shape": "ArmholeAngle"}},
+    # --- group C: 3 deepest-concave tiered-skirt kits kept from v1 + 3 new structures without ring skirts ---
     "kit_hood_levels": {"body": "f_smpl_average_A40", "meta": ("Shirt", "StraightWB", "SkirtLevels"),
                         "overrides": {**_CF, "collar.component.style": "Hood2Panels", **_LVL("Skirt2", "AsymmSkirtCircle", 3)}},
     "kit_fitted_asym": {"body": "f_smpl_average_A40", "meta": ("FittedShirt", "FittedWB", "SkirtLevels"),
                         "overrides": {**_CF, "sleeve.length": 0.15, "collar.component.style": "SimpleLapel",
-                                 **_LVL("AsymmSkirtCircle", "AsymmSkirtCircle", 2, 0.05), "levels-skirt.base_length_frac": 0.95}},
+                                      **_LVL("AsymmSkirtCircle", "AsymmSkirtCircle", 2, 0.05), "levels-skirt.base_length_frac": 0.95}},
     "kit_turtle_levels": {"body": "f_smpl_average_A40", "meta": ("Shirt", "StraightWB", "SkirtLevels"),
                           "overrides": {**_CF, "collar.component.style": "Turtle", **_LVL("Skirt2", "AsymmSkirtCircle", 3, 0.21)}},
-    "kit_cuffskirt_levels": {"body": "mean_female", "meta": ("Shirt", "StraightWB", "SkirtLevels"),
-                             "overrides": {**_CF, "sleeve.cuff.type": "CuffBandSkirt", "sleeve.cuff.skirt_flare": 2.0,
-                                           "sleeve.cuff.cuff_len": 0.4, **_LVL("PencilSkirt", "SkirtCircle", 3)}},
+    "kit_jumpsuit": {"body": "f_smpl_average_A40", "meta": ("FittedShirt", "FittedWB", "Pants"),
+                     "overrides": {**_CF, "sleeve.length": 0.3, "collar.component.style": "SimpleLapel",
+                                   "pants.length": 0.55, "pants.flare": 0.8}},
+    "kit_coat_pants": {"body": "f_smpl_average_A40", "meta": ("Shirt", "StraightWB", "Pants"),
+                       "overrides": {**_LS, "shirt.length": 1.5, "sleeve.length": 0.4,
+                                     "collar.component.style": "SimpleLapel", "pants.length": 0.3, "pants.flare": 1.0}},
+    "kit_dress_panels": {"body": "f_smpl_average_A40", "meta": ("FittedShirt", "FittedWB", "SkirtManyPanels"),
+                         "overrides": {**_CF, "sleeve.length": 0.2, "collar.component.style": "SimpleLapel",
+                                       "flare-skirt.length": 0.2}},
 }
 
-def _p(pid, group, garment, items):
-    return {"id": pid, "group": group, "garment": garment, "items": items}
 
+def _p(pid, group, garment, items, L):
+    return {"id": pid, "group": group, "garment": garment, "items": items, "L": L}
+
+
+_BUN3 = lambda g: [(g, "S", 1), (g, "M", 1), (g, "L", 1)]
+_BUN4 = lambda g: [(g, "S", 1), (g, "M", 2), (g, "L", 1)]
 
 PROBLEMS: list = [
-    _p("mg_A01_trousers_f", "A", "trousers", [("trousers", "M", 1)]),
-    _p("mg_A02_jeans_slim", "A", "slim jeans with waistband", [("jeans_slim", "M", 1)]),
-    _p("mg_A03_shirt_ls_f", "A", "long-sleeve shirt", [("shirt_ls", "M", 1)]),
-    _p("mg_A04_dress_fitted", "A", "long fitted dress", [("dress_fitted", "M", 1)]),
-    _p("mg_A05_pants_bootcut", "A", "pants with waistband", [("pants_bootcut", "M", 1)]),
-    _p("mg_A06_shirt_ls_m", "A", "long-sleeve shirt (male body)", [("shirt_male", "M", 1)]),
-    _p("mg_B01_tee_SMMLx", "B", "t-shirt", [("tee", "S", 1), ("tee", "M", 2), ("tee", "L", 1)]),
-    _p("mg_B02_tank_SMMLx", "B", "fitted tank top", [("tank_fitted", "S", 1), ("tank_fitted", "M", 2), ("tank_fitted", "L", 1)]),
-    _p("mg_B03_circskirt_SMLx", "B", "circle skirt", [("skirt_circle", "S", 1), ("skirt_circle", "M", 1), ("skirt_circle", "L", 1)]),
-    _p("mg_B04_shorts_SMLx", "B", "shorts", [("shorts", "S", 1), ("shorts", "M", 1), ("shorts", "L", 1)]),
-    _p("mg_B05_croptee_SMMLx", "B", "cropped square-armhole tee", [("tee_crop", "S", 1), ("tee_crop", "M", 2), ("tee_crop", "L", 1)]),
-    _p("mg_B06_strapless_SMMLx", "B", "strapless top", [("top_strapless", "S", 1), ("top_strapless", "M", 2), ("top_strapless", "L", 1)]),
-    _p("mg_C01_lapel_levels", "C", "tee + lapel + cuffs + waistband + 3-level skirt", [("kit_lapel_levels", "M", 1)]),
-    _p("mg_C02_fitted_levels", "C", "fitted top + lapel + cuffs + waistband + 2-level skirt", [("kit_fitted_levels", "S", 1)]),
-    _p("mg_C03_hood_levels", "C", "hooded tee + cuffs + waistband + asym 3-level skirt", [("kit_hood_levels", "M", 1)]),
-    _p("mg_C04_fitted_asym", "C", "fitted top + lapel + cuffs + waistband + asym 2-level skirt", [("kit_fitted_asym", "S", 1)]),
-    _p("mg_C05_turtle_levels", "C", "turtle tee + cuffs + waistband + asym 3-level skirt", [("kit_turtle_levels", "M", 1)]),
-    _p("mg_C06_cuffskirt_levels", "C", "tee + flared cuffs + waistband + 3-level skirt", [("kit_cuffskirt_levels", "M", 1)]),
+    _p("mg_A01_trousers_f_v2", "A", "trousers", [("trousers", "M", 1)], 12000),
+    _p("mg_A02_jeans_slim_v2", "A", "slim jeans with waistband", [("jeans_slim", "M", 1)], 12000),
+    _p("mg_A03_shirt_ls_f_v2", "A", "long-sleeve shirt", [("shirt_ls", "M", 1)], 12000),
+    _p("mg_A04_dress_fitted_v2", "A", "long fitted dress", [("dress_fitted", "M", 1)], 12000),
+    _p("mg_A05_pants_bootcut_v2", "A", "pants with waistband", [("pants_bootcut", "M", 1)], 12000),
+    _p("mg_A06_shirt_ls_m_v2", "A", "long-sleeve shirt (male body)", [("shirt_male", "M", 1)], 12000),
+    _p("mg_B01_tee_SMLx_v2", "B", "full-length t-shirt", _BUN3("tee"), 13000),
+    _p("mg_B02_tank_SMMLx_v2", "B", "full-length tank top", _BUN4("tank"), 13000),
+    _p("mg_B03_circskirt_SMLx_v2", "B", "circle skirt", _BUN3("skirt_circle"), 14000),
+    _p("mg_B04_shorts_SMLx_v2", "B", "shorts", _BUN3("shorts"), 12000),
+    _p("mg_B05_croptee_SMLx_v2", "B", "square-armhole tee (hip length)", _BUN3("tee_crop"), 12000),
+    _p("mg_B06_strapless_SMMLx_v2", "B", "strapless top", _BUN4("top_strapless"), 13200),
+    _p("mg_C01_jumpsuit_v2", "C", "jumpsuit: fitted top + lapel + cuffs + waistband + short-leg pants", [("kit_jumpsuit", "S", 1)], 12000),
+    _p("mg_C02_coat_pants_v2", "C", "jacket with lapel + cuffs + waistband + trousers", [("kit_coat_pants", "S", 1)], 12000),
+    _p("mg_C03_hood_levels_v2", "C", "hooded tee + cuffs + waistband + asym 3-level skirt", [("kit_hood_levels", "M", 1)], 12000),
+    _p("mg_C04_fitted_asym_v2", "C", "fitted top + lapel + cuffs + waistband + asym 2-level skirt", [("kit_fitted_asym", "S", 1)], 12000),
+    _p("mg_C05_turtle_levels_v2", "C", "turtle tee + cuffs + waistband + asym 3-level skirt", [("kit_turtle_levels", "M", 1)], 12000),
+    _p("mg_C06_panel_dress_v2", "C", "multi-panel dress: fitted top + lapel + cuffs + waistband + gored skirt", [("kit_dress_panels", "S", 1)], 12000),
 ]
 
 
@@ -466,7 +474,7 @@ def assemble(prob: dict) -> tuple[dict, dict]:
                 seen[key] = rec
                 types.append(rec)
     problem = {
-        "L": SHEET_L,
+        "L": prob["L"],
         "W": SHEET_W,
         "pieces": [
             {"id": t["id"], "quantity": t["quantity"],
@@ -494,14 +502,28 @@ def features(problem: dict, types: list[dict]) -> dict:
         "types": len(areas),
         "pieces_per_kit": int(sum(q)),
         "kit_area_mm2": round(kit, 1),
-        "kit_pct": round(100.0 * kit / (SHEET_L * SHEET_W), 3),
-        "area_UB_kits": int(SHEET_L * SHEET_W // kit),
+        "L": problem["L"],
+        "W": problem["W"],
+        "kit_pct": round(100.0 * kit / (problem["L"] * problem["W"]), 3),
+        "area_UB_kits": int(problem["L"] * problem["W"] // kit),
         "convexity_min": round(min(conv), 4),
         "vertices_max": int(max(vs)),
         "max_piece_w_mm": round(max(ws), 1),
         "max_piece_h_mm": round(max(hs), 1),
         "area_ratio": round(max(areas) / min(areas), 2),
     }
+
+
+def main_body_len(types: list[dict]) -> float | None:
+    """Grain-axis (sheet X) extent in mm of the largest torso/bodice piece (panel names containing
+    'torso'); None for garments without a top (trousers, skirts). Used by validator Gate 2b."""
+    best = None
+    for t in types:
+        if any("torso" in m for m in t["merged"]):
+            x0, _, x1, _ = t["poly"].bounds
+            if best is None or t["poly"].area > best[0]:
+                best = (t["poly"].area, x1 - x0)
+    return None if best is None else round(best[1], 1)
 
 
 def sha256_file(path: Path) -> str:
@@ -558,6 +580,10 @@ def build(args) -> int:
             "id": prob["id"], "group": prob["group"], "garment": prob["garment"],
             "sizes": "+".join(f"{q}x{s}" for _, s, q in prob["items"]),
             "file": f"bench/data/mini_garment/{prob['id']}.json", "sha256": sha,
+            "L": problem["L"], "W": problem["W"], "ub": feats["area_UB_kits"],
+            "main_body_len_mm": main_body_len(meta["types"]),
+            # reason string only for a really short real-world top (croptop / tank); None = no exemption
+            "exempt_short_top": prob.get("exempt_short_top"),
             "features": feats,
             "piece_classes": {t["id"]: {"class": t["class"], "merged": t["merged"]} for t in meta["types"]},
             "metadata": provenance(prob),

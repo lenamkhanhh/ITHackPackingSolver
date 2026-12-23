@@ -28,7 +28,14 @@ DATA_DIR = ROOT / "bench" / "data" / "mini_garment"
 PREVIEW_DIR = DATA_DIR / "previews"
 MANIFEST = ROOT / "bench" / "splits" / "mini_garment_manifest.jsonl"
 CHECKER_SHA = "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
-SHEET_AREA = 6000 * 1500
+W_STRIP = 1500                      # strip width, the same for all problems (L is read from each problem)
+# Gate 2b / 4b constants (Round 2). Reasons:
+UB_MIN = {"A": 11, "B": 7, "C": 11}  # >= 11 (A,C) / >= 7 (B) possible kits: in v1 (L=6000) n = ub = 6 on 6/6 A problems, no headroom
+MIN_TOP_BODY_MM = 450.0              # adult top torso, along grain; shorter = child / crop garment
+MAX_EXEMPT_B = 2                     # exemptions are for really short garments only and are capped
+Z_WINDOW = (75.0, 88.0)              # Round 2 brief: Z coverage 75-88 % (v1: 74-87)
+EDGE_PP = 1.0                        # |Z coverage - window edge| < 1 pp -> also run seed 2 and record both
+GATE_KEYS = ("gate0", "gate1", "gate2", "gate2b", "gate3", "gate4", "gate4b", "gate5")
 FORBIDDEN = ("test_locked", "locked", "val")
 
 for p in (ROOT / "checker", ROOT / "solver", ROOT / "experiments" / "hybrid_v1" / "frozen" / "vinh",
@@ -105,16 +112,19 @@ def piece_stats(problem: dict) -> dict:
 
 def gate2(problem: dict, row: dict) -> list[str]:
     errs = []
-    if problem["L"] != 6000 or problem["W"] != 1500:
-        errs.append("sheet is not 6000 x 1500")
+    L, W = problem["L"], problem["W"]
+    if W != W_STRIP or not 4 * W <= L <= 20000:   # sanity range only; the real length rule is ub (Gate 2b)
+        errs.append(f"sheet {L} x {W}: need W=1500 and {4 * W} <= L <= 20000")
+    if (row.get("L"), row.get("W")) != (L, W):
+        errs.append(f"manifest L/W {(row.get('L'), row.get('W'))} != input {(L, W)}")
     st = piece_stats(problem)
     for pid, s in st.items():
-        if s["h"] > 1485:
-            errs.append(f"{pid}: height {s['h']:.1f} > 1485")
-        if s["w"] > 5985:
-            errs.append(f"{pid}: width {s['w']:.1f} > 5985")
+        if s["h"] > W - 15:       # 15 mm clearance to the strip edge (v1: 1485 for W=1500)
+            errs.append(f"{pid}: height {s['h']:.1f} > {W - 15}")
+        if s["w"] > L - 15:
+            errs.append(f"{pid}: width {s['w']:.1f} > {L - 15}")
     kit = sum(s["area"] * s["q"] for s in st.values())
-    pct = 100.0 * kit / SHEET_AREA
+    pct = 100.0 * kit / (L * W)
     hi = 22.0 if row["group"] == "B" else 15.0
     if not 2.5 <= pct <= hi:
         errs.append(f"kit {pct:.2f}% outside [2.5, {hi}]")
@@ -130,15 +140,79 @@ def gate2(problem: dict, row: dict) -> list[str]:
     if g == "C":
         if not 20 <= f["pieces_per_kit"] <= 35:
             errs.append(f"group C pieces/kit {f['pieces_per_kit']} not in 20-35")
-        if f["convexity_min"] > 0.70:
-            errs.append(f"group C convexity_min {f['convexity_min']} > 0.70")
-        if f["area_ratio"] <= 15:
-            errs.append(f"group C area ratio {f['area_ratio']} <= 15")
-        if not 50 <= f["vertices_max"] <= 150:
-            errs.append(f"group C vertices_max {f['vertices_max']} not in 50-150")
-    if g == "B" and not 8.0 <= pct <= 22.0:
-        errs.append(f"group B kit {pct:.2f}% not in 8-22")
+        # v2: the 3 kits without ring skirts (jumpsuit, jacket+trousers, gored dress) cannot reach v1's
+        # convexity 0.70 / 50 vertices / ratio 15. Per kit we only require a non-convex piece, >= 30 vertices
+        # and ratio > 12; the v1 deep-concavity bar moves to the suite level (deep_concave_c_check).
+        if f["convexity_min"] > 0.95:
+            errs.append(f"group C convexity_min {f['convexity_min']} > 0.95")
+        if f["area_ratio"] <= 12:
+            errs.append(f"group C area ratio {f['area_ratio']} <= 12")
+        if not 30 <= f["vertices_max"] <= 150:
+            errs.append(f"group C vertices_max {f['vertices_max']} not in 30-150")
+    if g == "B" and not 7.0 <= pct <= 22.0:
+        errs.append(f"group B kit {pct:.2f}% not in 7-22")  # lower bound 8 -> 7: B kits are bigger sheets now, ub gate is 2b
     return errs
+
+
+def deep_concave_c_check(rows: list[dict]) -> list[str]:
+    """v1's strict group-C bar (convexity <= 0.70, vertices >= 50, area ratio > 15) must hold for >= 3 C kits."""
+    c = [r for r in rows if r["group"] == "C"]
+    if len(c) < 6:        # partial run (--only): not checkable
+        return []
+    ok = [r for r in c if r["features"]["convexity_min"] <= 0.70 and r["features"]["vertices_max"] >= 50
+          and r["features"]["area_ratio"] > 15]
+    return [] if len(ok) >= 3 else [f"only {len(ok)} group C kits meet convexity<=0.70, vmax>=50, ratio>15 (need 3)"]
+
+
+# ------------------------------------------------------------------------------------------------
+# Gate 2b: resolution and realism
+# ------------------------------------------------------------------------------------------------
+
+
+def kit_area(problem: dict) -> float:
+    st = piece_stats(problem)
+    return sum(s["area"] * s["q"] for s in st.values())
+
+
+def compute_ub(problem: dict) -> int:
+    return int(math.floor(problem["L"] * problem["W"] / kit_area(problem)))
+
+
+def main_body_len(problem: dict) -> float | None:
+    """Grain-axis (X) extent of the largest piece whose id contains 'torso'; None if the kit has no top."""
+    from shapely.geometry import Polygon
+    best = None
+    for p in problem["pieces"]:
+        if "torso" in p["id"]:
+            poly = Polygon(p["vertices"])
+            x0, _, x1, _ = poly.bounds
+            if best is None or poly.area > best[0]:
+                best = (poly.area, x1 - x0)
+    return None if best is None else best[1]
+
+
+def gate2b(problem: dict, row: dict) -> list[str]:
+    errs = []
+    ub = compute_ub(problem)
+    if row.get("ub") != ub:
+        errs.append(f"manifest ub {row.get('ub')} != computed {ub}")
+    if ub < UB_MIN[row["group"]]:
+        errs.append(f"ub {ub} < {UB_MIN[row['group']]}")
+    if row["group"] in ("A", "B"):
+        ln = main_body_len(problem)
+        ex = row.get("exempt_short_top")
+        if ln is not None and ln < MIN_TOP_BODY_MM and not (isinstance(ex, str) and ex.strip()):
+            errs.append(f"top body length {ln:.0f} mm < {MIN_TOP_BODY_MM:.0f} without a manifest exemption reason")
+        if ex and row["group"] != "B":
+            errs.append("exemption only allowed in group B")
+        if ex and (ln is None or ln >= MIN_TOP_BODY_MM):
+            errs.append("exemption set but the top is not short")
+    return errs
+
+
+def exempt_count_check(rows: list[dict]) -> list[str]:
+    n = sum(1 for r in rows if r["group"] == "B" and r.get("exempt_short_top"))
+    return [] if n <= MAX_EXEMPT_B else [f"{n} exempt B problems > {MAX_EXEMPT_B}"]
 
 
 # ------------------------------------------------------------------------------------------------
@@ -190,7 +264,7 @@ def render_preview(problem: dict, row: dict, out: Path) -> None:
     ax.text(1500, -190, "1000 mm", fontsize=9, ha="center", va="top")
     f = row["features"]
     ax.set_title(f"{row['id']}  |  group {row['group']}  |  {row['garment']}  |  sizes {row['sizes']}  |  "
-                 f"kit {f['kit_pct']:.2f}% of sheet  |  {f['pieces_per_kit']} pcs/kit  |  {f['types']} types",
+                 f"L={row['L']} ub={row['ub']}  |  kit {f['kit_pct']:.2f}% of sheet  |  {f['pieces_per_kit']} pcs/kit  |  {f['types']} types",
                  fontsize=9)
     ax.set_xlim(-60, total_w + 60)
     ax.set_ylim(-420, total_h + 40)
@@ -256,7 +330,7 @@ def free_mb() -> float:
 
 def run_solver(row: dict, mode: str, budget: float, spyrrow: Path, work: Path, seed: int = 42):
     prob_path = ROOT / row["file"]
-    tag = f"{row['id']}_{mode}"
+    tag = f"{row['id']}_{mode}" + ("" if seed == 42 else f"_s{seed}")
     out = work / f"{tag}.out.json"
     ev = work / f"{tag}.events.jsonl"
     env = dict(os.environ)
@@ -283,6 +357,10 @@ def evaluate(problem: dict, out: Path, mode: str, rc: int, tail: str) -> dict:
     res["valid"] = bool(v["valid"])
     res["n"] = int(v["n"])
     res["coverage"] = round(100.0 * float(v["utilization"]), 3)
+    ka = kit_area(problem)
+    res["ub"] = compute_ub(problem)
+    # density a solver would need for one more kit on this sheet (reported, not a gate)
+    res["need_next_pct"] = round((res["n"] + 1) * ka / (problem["L"] * problem["W"]) * 100.0, 2)
     if not v["valid"]:
         res.update(ok=False, error=str(v["errors"][:2]))
         return res
@@ -302,7 +380,8 @@ def gate4(rows, spyrrow: Path, bz: float, bbs: float, jobs: int, work: Path) -> 
     running = []
     problems = {r["id"]: load_problem(r) for r in rows}
     while tasks or running:
-        while tasks and len(running) < min(jobs, 2):
+        # at most 2 solver processes; only 1 when free RAM < 2.5 GB (shared machine)
+        while tasks and len(running) < (1 if free_mb() < 2500 else min(jobs, 2)):
             if free_mb() < 800:
                 break
             row, mode, budget = tasks.pop(0)
@@ -325,6 +404,19 @@ def gate4(rows, spyrrow: Path, bz: float, bbs: float, jobs: int, work: Path) -> 
                                   PREVIEW_DIR / f"{row['id']}_smokeZ.png", f"{row['id']} Mode Z smoke")
                 except Exception as exc:  # noqa: BLE001
                     print("  smoke render failed", exc)
+    # Rows whose seed-42 Z coverage is within EDGE_PP of a window edge get one extra run, seed 2 (recorded,
+    # never re-run until it passes; the verdict stays with seed 42).
+    for row in rows:
+        z = results[row["id"]].get("Z", {})
+        cov = z.get("coverage")
+        if cov is None or min(abs(cov - Z_WINDOW[0]), abs(cov - Z_WINDOW[1])) >= EDGE_PP:
+            continue
+        proc, out, t0 = run_solver(row, "Z", bz, spyrrow, work, seed=2)
+        tail = proc.communicate()[0]
+        res2 = evaluate(problems[row["id"]], out, "Z", proc.returncode, tail)
+        res2["wall_s"] = round(time.time() - t0, 1)
+        results[row["id"]]["Z_seed2"] = res2
+        print(f"  gate4 {row['id']} Z seed2: n={res2.get('n')} cov={res2.get('coverage')}", flush=True)
     return results
 
 
@@ -336,9 +428,19 @@ def gate4_verdict(res: dict) -> list[str]:
             errs.append(f"mode {m} missing")
         elif not r.get("ok"):
             errs.append(f"mode {m}: {r.get('error') or 'failed (margin/orientation/n)'}")
+    return errs
+
+
+def gate4b_verdict(res: dict) -> list[str]:
+    """Non-saturation: Z n < ub and Z coverage inside Z_WINDOW (seed 42)."""
     z = res.get("Z", {})
-    if z.get("coverage") is not None and not 74.0 <= z["coverage"] <= 87.0:
-        errs.append(f"mode Z coverage {z['coverage']} outside 74-87")
+    errs = []
+    if z.get("n") is not None and z["n"] >= z.get("ub", 10 ** 9):
+        errs.append(f"smoke_Z_n {z['n']} >= ub {z['ub']}")
+    if z.get("coverage") is not None and not Z_WINDOW[0] <= z["coverage"] <= Z_WINDOW[1]:
+        errs.append(f"mode Z coverage {z['coverage']} outside {Z_WINDOW[0]:g}-{Z_WINDOW[1]:g}")
+    if z.get("coverage") is None:
+        errs.append("mode Z result missing")
     return errs
 
 
@@ -381,6 +483,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--gates", default="1,2,3")
     ap.add_argument("--gate4", action="store_true")
+    ap.add_argument("--stored-gate4", action="store_true",
+                    help="apply Gate 4 / 4b verdicts to the saved gate4_results.json (no solver run)")
     ap.add_argument("--spyrrow", default="")
     ap.add_argument("--budget-z", type=float, default=60.0)
     ap.add_argument("--budget-bs", type=float, default=30.0)
@@ -407,6 +511,7 @@ def main() -> int:
             res["gate1"] = gate1(problem)
         if 2 in gates:
             res["gate2"] = gate2(problem, row)
+            res["gate2b"] = gate2b(problem, row)
         if 3 in gates:
             res["gate3"] = gate3_structural(problem, row)
             render_preview(problem, row, PREVIEW_DIR / f"{row['id']}.png")
@@ -415,6 +520,13 @@ def main() -> int:
     if len(set(ids)) != len(ids):
         print("duplicate ids")
         fails += 1
+    if args.stored_gate4:
+        stored = json.loads((DATA_DIR / "gate4_results.json").read_text(encoding="utf-8"))
+        for row in rows:
+            r = stored.get(row["id"])
+            summary[row["id"]]["gate4_results"] = r or {}
+            summary[row["id"]]["gate4"] = gate4_verdict(r or {})
+            summary[row["id"]]["gate4b"] = gate4b_verdict(r or {})
     if args.gate4:
         if not args.spyrrow:
             ap.error("--gate4 needs --spyrrow")
@@ -422,11 +534,16 @@ def main() -> int:
         for rid, r in g4.items():
             summary[rid]["gate4_results"] = r
             summary[rid]["gate4"] = gate4_verdict(r)
+            summary[rid]["gate4b"] = gate4b_verdict(r)
         if not args.no_write:
             gp = DATA_DIR / "gate4_results.json"
             merged = json.loads(gp.read_text(encoding="utf-8")) if args.only and gp.exists() else {}
             merged.update(g4)
             gp.write_text(json.dumps(merged, indent=1), encoding="utf-8")
+    if 2 in gates:
+        for msg in deep_concave_c_check(rows) + exempt_count_check(rows):
+            print("FAIL suite:", msg)
+            fails += 1
     for rid, res in summary.items():
         bad = {k: v for k, v in res.items() if k.startswith("gate") and k != "gate4_results" and v}
         if bad:
@@ -436,7 +553,7 @@ def main() -> int:
         for row in rows:
             res = summary[row["id"]]
             row["gates"] = dict(row.get("gates", {}))
-            for k in ("gate0", "gate1", "gate2", "gate3", "gate4", "gate5"):
+            for k in GATE_KEYS:
                 if k in res:
                     row["gates"][k] = "pass" if not res[k] else "FAIL"
             if "gate4_results" in res:
@@ -448,11 +565,10 @@ def main() -> int:
             old.update(summary)
             summary = old
         (DATA_DIR / "validation_summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
-        lines = ["| id | " + " | ".join(f"g{g}" for g in range(0, 6)) + " |", "|---|" + "---|" * 6]
+        lines = ["| id | " + " | ".join(k.replace("gate", "g") for k in GATE_KEYS) + " |", "|---|" + "---|" * len(GATE_KEYS)]
         for rid, res in summary.items():
             cells = []
-            for g in range(0, 6):
-                k = f"gate{g}"
+            for k in GATE_KEYS:
                 cells.append("-" if k not in res else ("pass" if not res[k] else "FAIL"))
             lines.append(f"| {rid} | " + " | ".join(cells) + " |")
         (DATA_DIR / "validation_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -26,6 +26,14 @@ from typing import Any
 CHECKER_SHA256 = "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
 
 
+def saved_mm2(inp_data: dict, du: float) -> float:
+    """Sheet area saved by a utilisation gain `du` (fraction), from the input's own L x W.
+
+    Round 2: replaces a fixed official-sheet area so L = 12000 / 15000 inputs are scored right.
+    """
+    return round(float(inp_data["L"]) * float(inp_data["W"]) * du, 3)
+
+
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -377,7 +385,7 @@ def main() -> int:
     if row["dn"] == 0 and base_res.get("best_next_len") is not None and tr_res.get("best_next_len") is not None:
         row["d_next_len_mm"] = round(float(tr_res["best_next_len"]) - float(base_res["best_next_len"]), 3)
     row["dp"] = round(100.0 * (tr_res["u"] - base_res["u"]), 6)
-    row["saved_mm2"] = round(9000000.0 * (tr_res["u"] - base_res["u"]), 3)
+    row["saved_mm2"] = saved_mm2(inp_data, tr_res["u"] - base_res["u"])
 
     (out_dir / "pair.json").write_text(
         json.dumps(row, indent=2, allow_nan=False) + "\n",

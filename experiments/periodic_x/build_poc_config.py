@@ -153,7 +153,7 @@ def main() -> int:
             "pieces_per_kit": ppk,
             "pieces_in_tile": k * ppk,
             "kit_area_mm2": feats_by_case[cid]["kit_area_mm2"],
-            "req_density_pct": round(target_n * feats_by_case[cid]["kit_area_mm2"] / (6000.0 * 1500.0) * 100.0, 3),
+            "req_density_pct": round(target_n * feats_by_case[cid]["kit_area_mm2"] / (float(inp_data["L"]) * float(inp_data["W"])) * 100.0, 3),
             "seed": int(args.seed),
             "order": order,
         })

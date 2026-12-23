@@ -18,6 +18,11 @@ import time
 CHECKER_SHA256 = "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
 
 
+def saved_mm2(inp_data: dict, du: float) -> float:
+    """Sheet area saved by a utilisation gain `du`, from the input's own L x W (was 9000000.0)."""
+    return round(float(inp_data["L"]) * float(inp_data["W"]) * du, 3)
+
+
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -206,6 +211,7 @@ def main() -> int:
     inp = root / "in" / f"{spec['case']}.json"
     if sha256_file(inp) != spec["sha256"]:
         raise RuntimeError(f"Input SHA mismatch for {spec['case']}")
+    inp_data = json.loads(inp.read_text(encoding="utf-8-sig"))
 
     cores = sorted(os.sched_getaffinity(0))[: int(plan["cpus"])]
     if len(cores) != 3:
@@ -275,7 +281,7 @@ def main() -> int:
     v1_res, tr_res = row["v1"], row["trial"]
     row["dn"] = int(tr_res["n"] - v1_res["n"])
     row["dp"] = round(100.0 * (tr_res["u"] - v1_res["u"]), 6)
-    row["saved_mm2"] = round(9000000.0 * (tr_res["u"] - v1_res["u"]), 3)
+    row["saved_mm2"] = saved_mm2(inp_data, tr_res["u"] - v1_res["u"])
 
     (out_dir / "pair.json").write_text(
         json.dumps(row, indent=2, allow_nan=False) + "\n",
