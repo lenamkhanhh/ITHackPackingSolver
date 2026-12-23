@@ -372,22 +372,30 @@ def build_p2_tile_spyrrow(
     separation: float = tv2.SEPARATION_BUILD,
     tag: str = "p2_disc",
 ) -> up.PeriodicTile | None:
-    """Build a discrete-angle 180-deg alternating `p2` wallpaper tile."""
+    """Build a discrete-angle 180-deg alternating `p2` wallpaper tile.
+
+    Centers the `jagua-rs` container symmetrically around `y = W / 2` (`y_mirror = W`):
+      `strip_height = (W - HEIGHT_TRIM) + 2 * sep`, `y_offset = sep - HEIGHT_TRIM / 2`.
+    Uninflated items in `[sep, strip_height - sep]` export to `[+HEIGHT_TRIM/2, W - HEIGHT_TRIM/2]`.
+    """
     if seconds < 1:
         return None
     width = float(problem["W"])
-    y_mirror = width - tv2.HEIGHT_TRIM
+    sep = float(separation)
+    y_mirror = width
+    strip_height = (width - tv2.HEIGHT_TRIM) + 2.0 * sep
+    y_offset = sep - 0.5 * tv2.HEIGHT_TRIM
     orientations = policy.spyrrow_build_orientations(pieces, include_long_edge=False)
     instance = tv2._strip_instance_counts(
         spyrrow_mod,
         pieces,
         counts,
-        y_mirror + 2.0 * float(separation),
+        strip_height,
         orientations,
     )
     config = spyrrow_mod.StripPackingConfig(
         total_computation_time=int(seconds),
-        min_items_separation=float(separation),
+        min_items_separation=sep,
         num_workers=max(1, int(workers)),
         seed=int(seed),
         early_termination=False,
@@ -400,7 +408,7 @@ def build_p2_tile_spyrrow(
         return None
 
     period = float(res.width)
-    norm = normalize_p2_placed(res.placed_items, period, y_mirror, float(separation), pieces)
+    norm = normalize_p2_placed(res.placed_items, period, y_mirror, y_offset, pieces)
     ver = verify_p2_tile(norm, period, pieces, width, y_mirror=y_mirror, min_gap_required=1.0001)
     if not ver["valid"]:
         print(f"[build_p2] verify failed ({tag}): P={period:.3f} ver={ver}", flush=True)
@@ -432,11 +440,24 @@ def squeeze_p2_tile_spyrrow(
     exploration_s: int = 2,
     tag: str = "p2_sq",
 ) -> up.PeriodicTile | None:
-    """Continuous-360 warm-start micro-squeeze on a `p2` wallpaper tile."""
+    """Continuous-360 warm-start micro-squeeze on a `p2` wallpaper tile.
+
+    Uses exact centered offset `y_offset = margin_y - HEIGHT_TRIM / 2` around `y_mirror = W`,
+    so even at max `relief = SQUEEZE_RELIEF_MAX`, items touching `jagua-rs` floor/ceiling
+    export strictly inside `[+0.002, W - 0.002]` with zero `y_bounds` discards!
+    """
     if seconds < 2 or not tile.placed_tuples:
         return None
     width = float(problem["W"])
-    y_mirror = float(getattr(tile, "y_mirror", width - tv2.HEIGHT_TRIM))
+    prev_ym = float(getattr(tile, "y_mirror", width))
+    y_mirror = width
+    recenter_dy = 0.5 * (y_mirror - prev_ym)
+    in_tuples = (
+        [(pid, ang, tx, ty + recenter_dy) for pid, ang, tx, ty in tile.placed_tuples]
+        if abs(recenter_dy) > 1e-6
+        else tile.placed_tuples
+    )
+
     options = {k: v for k, v in tv2.SPARROW_OPTIONS.items() if k != "narrow_concavity_cutoff"}
     orientations = policy.spyrrow_squeeze_orientations(pieces)
     expl = max(1, min(int(exploration_s), int(seconds) - 1))
@@ -446,26 +467,28 @@ def squeeze_p2_tile_spyrrow(
 
     relief = float(tile.relief)
     result = None
-    used_margin_y = 0.0
+    used_y_offset = 0.0
     last_err = "unknown"
 
     while relief <= tv2.SQUEEZE_RELIEF_MAX + 1e-9:
         sep = tv2.SQUEEZE_SEPARATION - relief
         margin_y = sep + tv2.SQUEEZE_RELIEF + relief
-        used_margin_y = margin_y
+        strip_height = (width - tv2.HEIGHT_TRIM) + 2.0 * margin_y
+        y_offset = margin_y - 0.5 * tv2.HEIGHT_TRIM
+        used_y_offset = y_offset
         period_in = tile.period + (0.0 if relief == tile.relief else 2.0 * relief)
         state = spyrrow_mod.StripPackingSolution(
             period_in,
             [
-                spyrrow_mod.PlacedItem(pid, (tx, ty + margin_y), ang)
-                for pid, ang, tx, ty in tile.placed_tuples
+                spyrrow_mod.PlacedItem(pid, (tx, ty + y_offset), ang)
+                for pid, ang, tx, ty in in_tuples
             ],
         )
         instance = tv2._strip_instance_counts(
             spyrrow_mod,
             pieces,
             tile.counts,
-            y_mirror + 2.0 * margin_y,
+            strip_height,
             orientations,
         )
         config = spyrrow_mod.StripPackingConfig(
@@ -490,7 +513,7 @@ def squeeze_p2_tile_spyrrow(
         print(f"[squeeze_p2] failed ({tag}): {last_err}", flush=True)
         return None
     new_period = float(result.width)
-    norm = normalize_p2_placed(result.placed_items, new_period, y_mirror, used_margin_y, pieces)
+    norm = normalize_p2_placed(result.placed_items, new_period, y_mirror, used_y_offset, pieces)
     ver = verify_p2_tile(norm, new_period, pieces, width, y_mirror=y_mirror, min_gap_required=1.0001)
     if not ver["valid"]:
         print(f"[squeeze_p2] verify failed ({tag}): P={new_period:.3f} ver={ver}", flush=True)

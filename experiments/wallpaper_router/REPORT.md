@@ -83,3 +83,34 @@ Verified by unchanged `checker/checker.py` (`532d81a2...`) and `safety.margin_au
    - Mechanism: Router selected **`p1` (`k = 2`)** at **`90.26%`** periodic density (`+3.19 pp` over Flat `87.07%`), `ExplPin` shaved **`-193.12 mm`** (`6151.75 -> 5958.63 mm`, `p3_track_p1_1`).
 
 **Plus 5/5 unanimous sweep on `set_000836` (G0):** `V1 = [32, 32, 32, 32, 32]` vs **`WALLPAPER = [33, 33, 33, 33, 33]`** (`+2.654 pp` on every single seed, driven by `p2` reaching `89.43%` vs Flat `85.90%` and `p1` `85.45%`).
+
+---
+
+## 4. `BOLT-Z-WALLPAPER v2.1` (`wp21_cleanfix`) — Zero-Failure Upgrade, Unseen BTC Generalization & Mode B/S Validation (`820` Additional Paired Runs)
+
+Log telemetry from the 150-pair `confirm5` run uncovered **218 silent periodic failures** (`97×` `[squeeze_p2] verify failed -> y_bounds`, `97×` cold-start `Initial periodic/p2 solution is infeasible`, `24×` `[build_p2] verify failed -> gap_0.0000` from `m=±2` collisions when `max_piece_width > P`). Fixing all 3 root causes cleanly (`y_mirror = W` centered offset `y_offset = margin_y - HEIGHT_TRIM/2`, cold-start `LBFBuilder` widening + separation recovery in `periodic.rs`/`periodic_p2.rs`, and exact **5-copy `p2`** `m ∈ {-2,-1,0,+1,+2}` + `Mode S` `allow_180_flip` guard) drove silent failures from **`218 → 0` across all `820` new paired runs (`0` invalid, `0` timeout, `0` GHA job failures)**:
+
+| Campaign (11-Account Weighted Fleet, `192` slots/wave) | Pairs | W / T / L (Heavy `≤-2`) | `ΔN` | Baseline → Trial | `Δcov` (Pair 95% CI, `P>0`) | Evidence JSON |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Ablation `wp2.1` (5 variants × `DEV30`, seed 42)** | 150 | Best: `wp21_multistart` `5/24/1` (`+0.6191 pp`, `set_000155` Oracle breach `21→22`); `wp21_cleanfix` `1/29/0` | — | `0/150` silent failures | — | `report_wp21_ablation_dev30.json` |
+| **Falsification: `wp21_multistart` (`2×32s` + `rem_tax`, 5-seed `DEV30`)** | 150 | `11 / 130 / 9` (`0`) | `+2` | `83.9083% → 83.9421%` | `+0.0338 pp` (`[-0.205, +0.270]`, `60.7%`) | `report_wp21_confirm5_150pairs.json` |
+| **NEW CHAMPION: `wp21_cleanfix` (6-seed `DEV30`)** | **180** | **`15 / 160 / 5` (`0`)** | **`+10`** | **`83.7773% → 84.0732%`** | **`+0.2959 pp` (`[+0.090, +0.534]`, `99.81%`)** | `report_wp21_cleanfix_confirm6_180pairs.json` |
+| *— Exact same 5 seeds vs `wp2` (`+0.1841 pp`, `98.0%`)* | *150* | *`11 / 135 / 4` (`0`)* | *`+7`* | *`83.8086% → 84.0630%`* | *`+0.2543 pp` (`[+0.036, +0.503]`, `99.13%`)* | *(same file)* |
+| *— Unseen 3 fresh seeds (`161803, 141421, 173205`)* | *90* | *`9 / 78 / 3` (`0`)* | *`+6`* | *`83.6893% → 84.0948%`* | *`+0.4055 pp` (`[+0.063, +0.809]`, `99.28%`)* | *(same file)* |
+| **OUT-OF-SAMPLE: `UNSEEN_BTC30` (30 unseen BTC families × 3 seeds)** | **90** | **`14 / 74 / 2` (`0`)** | **`+12`** | **`83.7698% → 84.3196%`** | **`+0.5497 pp` (`[+0.216, +0.917]`, `99.95%`)** | `report_wp21_dev100_160pairs.json` |
+| **`BTC60` (all 60 canonical BTC dev families, seed 42)** | 60 | `6 / 52 / 2` (`0`) | `+4` | `84.0217% → 84.2975%` | `+0.2758 pp` (`[-0.073, +0.652]`, `93.4%`) | `report_wp21_dev100_160pairs.json` |
+| **`STRESS_DEV40` (40 synthetic stress cases, seed 42)** | 40 | `11 / 16 / 13` (`10`) | `-44` | `77.1899% → 64.3800%` | `-12.8098 pp` *(2 edge cases: `lt_xoay_cheo`, `lt_tron_khe_1mm`)* | `report_wp21_dev100_160pairs.json` |
+| **Mode B `{0°, 180°}` (3-seed `DEV30`, `wp21_cleanfix` vs `wp21_flat_only`)** | 90 | `7 / 70 / 13` (`0`) | `-6` | `80.5573% → 80.1742%` | `-0.3831 pp` (`ori_ok = 90/90`) -> **Use `wp21_flat_only` for Mode B!** | `report_wp21_mode_bs_180pairs.json` |
+| **Mode S `{0°}` (3-seed `DEV30`, `wp21_cleanfix` vs `wp21_flat_only`)** | 90 | `2 / 86 / 2` (`0`) | `+0` | `76.6473% → 76.6447%` | `-0.0026 pp` (`ori_ok = 90/90`) -> **Use `wp21_flat_only` for Mode S!** | `report_wp21_mode_bs_180pairs.json` |
+
+**Key Takeaways:**
+1. **`wp21_cleanfix` is the new Mode Z Champion:** Across **`270` paired BTC runs on `60` distinct families** (`DEV30 × 6` + `UNSEEN_BTC30 × 3`), it scores **`29W / 234T / 7L` (`0` heavy losses), `ΔN = +22`**, with **zero losses on 29/30 `DEV30` families** (`174` non-`set_000153` pairs: `15W/159T/0L`, `set_000465` broke Oracle on `2/6` seeds) and **`+0.5497 pp` (`P>0 = 99.95%`) on 30 completely unseen BTC families**.
+2. **4th Unique Oracle Breach Discovered (`set_000155`, Group G2):** `V1 = 21`, 660-run Oracle = `21` -> **`22` (`+3.948 pp`, `gap_lb = 1.007532 mm` in ablation, `1.004603 mm` in confirm5)**, unlocked by eliminating `p2` `m=±2` and `y_bounds` discards.
+3. **Per-Seed & Per-Group Detail (`wp21_cleanfix`, 6-seed `DEV30`, `manifest_sha256: c3223023...`):**
+   - Seeds: `42` (`3/26/1`, `+0.4008 pp`), `271828` (`1/28/1`, `-0.0146 pp`), `314159` (`2/28/0`, `+0.1724 pp`), `161803` (`3/26/1`, `+0.4008 pp`), `141421` (`2/27/1`, `+0.3123 pp`), `173205` (`4/25/1`, `+0.5035 pp`).
+   - Groups: `G0` (`4/27/5`, `-0.1156 pp` — all 5 losses on `set_000153`), `G1` (`6/30/0`, `+0.5604 pp`), `G2` (`1/35/0`, `+0.0856 pp`), `G3` (`4/32/0`, `+0.9490 pp`), `G4` (`0/36/0`, `+0.0000 pp`).
+4. **Falsified Directions Added to Red List:** (a) Splitting Phase 1A `p1/p2` to `2 × 32s` multi-start degrades periodic density by `-0.31` to `-0.47 pp`; (b) penalizing `rem_tax` inside the Phase 2 gate misroutes `rem=1` families (`set_000153`) to Flat; (c) enabling periodic `p1/p2` under locked **Mode B `{0°, 180°}`** loses `-0.3831 pp` to 3-size `wp21_flat_only` (`7W/70T/13L`, `80.5573% → 80.1742%`) because `ExplPin` lacks continuous 360° rotation to flatten periodic overhangs.
+5. **`STRESS_DEV40` (`BoundStress` 10 synthetic families) Breakdown:**
+   - Strong wins on concave/multi-vertex/high-aspect-ratio families: `lt_bien_nhieu_dinh` (`+3, +2, +1`), `lt_rang_long` (`+2, +1, +1`), `lt_chenh_kich_thuoc_040` (`+4`), `lt_luoi_tron_042` (`+1`), `lt_rap_trai_phai_008` (`+2`).
+   - Two isolated synthetic edge-case blind spots identified for future `0s`-overhead `best_n == 0` fallback: `lt_xoay_cheo` (diagonal-only pieces outside 8 discrete angles, `0` vs `2`) and `lt_tron_khe_1mm` (disks sized to exact `1.001 mm` gap inflated by 32-gon circumradius + `SEPARATION_BUILD=1.014`, `0` vs `2–3`).
+6. **Verified Production Mode Selection Matrix:** **Mode Z → `wp21_cleanfix`**; **Mode B / Mode S → `wp21_flat_only`** (independently verified `360/360` orientation-lock compliant via `bs_pair_runner.py`).

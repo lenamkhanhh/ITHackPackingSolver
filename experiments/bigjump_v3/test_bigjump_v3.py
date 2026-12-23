@@ -176,9 +176,10 @@ class TestBigJumpV3(unittest.TestCase):
                     if overrides and "fixed_box_target" in overrides:
                         return _Sol(float(overrides["fixed_box_target"]), initial_solution.placed_items)
                     return initial_solution
-                # Build mock p2 trapezoid placement shifted by separation
+                # Build mock p2 trapezoid placement shifted by centered y_offset
                 sep = float(config.kwargs["min_items_separation"])
-                return _Sol(48.0, [_PlacedItem("T", (2.0, 8.0 + sep), 0.0)])
+                y_offset = sep - 0.5 * tv2.HEIGHT_TRIM
+                return _Sol(48.0, [_PlacedItem("T", (2.0, 8.0 + y_offset), 0.0)])
 
         mock_mod = type(
             "MockSpyrrow",
@@ -208,12 +209,48 @@ class TestBigJumpV3(unittest.TestCase):
         )
         self.assertIsNotNone(pt)
         assert pt is not None
+        self.assertAlmostEqual(float(getattr(pt, "y_mirror", 0.0)), 120.0, places=5)
 
         # 2. Exercise squeeze_p2_tile_spyrrow
         pt_sq = bj.squeeze_p2_tile_spyrrow(
             mock_mod, problem, pieces, pt, seconds=5, seed=2, workers=1, policy=policy
         )
         self.assertIsNotNone(pt_sq)
+
+        # 2b. Boundary stress test: piece touching EXACT jagua-rs floor (y = sep) at max relief!
+        # Previously caused 97/97 `[squeeze_p2] verify failed -> y_bounds` in confirm5!
+        class _FloorTouchingInst(_Inst):
+            def solve(self, config, *, initial_solution=None, overrides=None):
+                sep = float(config.kwargs["min_items_separation"])
+                return _Sol(47.5, [_PlacedItem("T", (2.0, sep), 0.0)])
+
+        floor_mock = type(
+            "FloorMockSpyrrow",
+            (),
+            {
+                "PlacedItem": _PlacedItem,
+                "StripPackingSolution": _Sol,
+                "StripPackingConfig": _Config,
+                "StripPackingInstance": _FloorTouchingInst,
+                "Item": _Item,
+            },
+        )()
+        pt_max_rel = up.PeriodicTile(
+            sets=1,
+            period=48.0,
+            placed_tuples=[("T", 0.0, 2.0, 8.0)],
+            counts={"T": 1},
+            width=120.0,
+            tag="test_max_rel",
+            relief=tv2.SQUEEZE_RELIEF_MAX,
+        )
+        pt_max_rel.y_mirror = 120.0  # type: ignore[attr-defined]
+        pt_floor_sq = bj.squeeze_p2_tile_spyrrow(
+            floor_mock, problem, pieces, pt_max_rel, seconds=5, seed=3, workers=1, policy=policy
+        )
+        self.assertIsNotNone(pt_floor_sq, "Floor-touching squeeze_p2 at max relief MUST pass y_bounds!")
+        assert pt_floor_sq is not None
+        self.assertGreater(pt_floor_sq.placed_tuples[0][3], 0.001)
 
         # 3. Exercise unroll_p2_to_target_tile + fixed_box_solve_spyrrow
         unr_tile, _ = bj.unroll_p2_to_target_tile(pt, pieces, target_n=6, policy=policy)

@@ -46,8 +46,9 @@ BIGJUMP_LIB_HOOK = """
             let is_p2 = periodic_val >= 1.5;
             let ext_instance = self.to_ext_instance(py, config.min_items_separation)?;
             let mut ext_instance_3x = ext_instance.clone();
+            let copy_mult: u64 = if is_p2 { 5 } else { 3 };
             for item in &mut ext_instance_3x.items {
-                item.demand *= 3;
+                item.demand *= copy_mult;
             }
             let importer = Importer::new(
                 rs_config.cde_config,

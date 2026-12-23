@@ -73,6 +73,10 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "use_optcut": False,
         "expl_pin": False,
         "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "use_wallpaper": True,
     },
     "wp2_router_optcut_explpin": {
         "gate_pp": 0.0065,
@@ -81,6 +85,10 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "use_optcut": True,
         "expl_pin": True,
         "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "use_wallpaper": True,
     },
     "wp3_router_direct_smalln": {
         "gate_pp": 0.0065,
@@ -89,6 +97,10 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "use_optcut": True,
         "expl_pin": True,
         "use_direct_smalln": True,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "use_wallpaper": True,
     },
     "wp4_router_cons_optcut": {
         "gate_pp": 0.0100,
@@ -97,6 +109,83 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "use_optcut": True,
         "expl_pin": True,
         "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "use_wallpaper": True,
+    },
+    # --- wp2.1 Ablation Suite (cleanfix + rem_tax + multistart + dualwall) ---
+    "wp21_cleanfix": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 15.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "use_wallpaper": True,
+    },
+    "wp21_remtax": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 15.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": True,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0040,
+        "use_wallpaper": True,
+    },
+    "wp21_multistart": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 15.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": True,
+        "p1a_multistart": 2,
+        "p2_dual_margin_pp": 0.0040,
+        "use_wallpaper": True,
+    },
+    "wp21_dualwall_p2": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 15.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": True,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0100,
+        "use_wallpaper": True,
+    },
+    "wp21_ms_dual": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 15.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": True,
+        "p1a_multistart": 2,
+        "p2_dual_margin_pp": 0.0100,
+        "use_wallpaper": True,
+    },
+    "wp21_flat_only": {
+        "gate_pp": 9.9,
+        "flat_guard_mm": 9999.0,
+        "core_margin_mm": 9999.0,
+        "use_optcut": False,
+        "expl_pin": False,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "use_wallpaper": False,
     },
 }
 
@@ -277,6 +366,10 @@ def solve_wallpaper_router(
     use_optcut = bool(prof["use_optcut"])
     expl_pin = bool(prof["expl_pin"])
     use_direct_smalln = bool(prof["use_direct_smalln"])
+    use_rem_tax = bool(prof.get("use_rem_tax", False))
+    p1a_multistart = max(1, int(prof.get("p1a_multistart", 1)))
+    p2_dual_margin_pp = float(prof.get("p2_dual_margin_pp", 0.0))
+    use_wallpaper = bool(prof.get("use_wallpaper", True))
 
     hard_deadline = T0 + float(budget_s) - 3.5
     work_deadline = T0 + float(budget_s) - 5.5
@@ -296,8 +389,13 @@ def solve_wallpaper_router(
     workers = max(1, min(3, workers))
 
     spyrrow_mod, can_squeeze = tv2.init_spyrrow()
-    p1_pair = choose_p1_k(pieces, width, set_area, per_set, ub) if can_squeeze else None
-    p2_pair = bj.choose_p2_k(pieces, width, length, ub) if can_squeeze else None
+    p1_pair = choose_p1_k(pieces, width, set_area, per_set, ub) if (can_squeeze and use_wallpaper) else None
+    # p2 alternates 180-deg copies -> strictly forbidden when allow_180_flip is False (Mode S)!
+    p2_pair = (
+        bj.choose_p2_k(pieces, width, length, ub)
+        if (can_squeeze and use_wallpaper and policy.allow_180_flip)
+        else None
+    )
     k_p1, k_p1_alt = p1_pair if p1_pair is not None else (None, None)
     k_p2, k_p2_alt = p2_pair if p2_pair is not None else (None, None)
 
@@ -373,15 +471,43 @@ def solve_wallpaper_router(
             return 0.0
         return (pt.sets * set_area) / (max(1e-6, pt.period) * width)
 
+    def effective_wall_rho(sym: str, pt: up.PeriodicTile | None, target_n: int) -> float:
+        """Target-aware effective density accounting for remainder-tile tax & p2 even-q OptCut."""
+        if pt is None:
+            return 0.0
+        raw_r = wall_rho(pt)
+        if not use_rem_tax or target_n < pt.sets:
+            return raw_r
+        q = target_n // pt.sets
+        rem = target_n % pt.sets
+        if q < 2:
+            return raw_r * 0.90
+        if rem == 0:
+            est_len = q * pt.period
+        else:
+            rem_t = lib_all.best_for(rem)
+            if rem_t is not None:
+                rem_len = rem_t.extent + 8.0
+            else:
+                flat_ref = max(0.80, best_flat_rho() - 0.015)
+                rem_len = (rem * set_area) / (width * flat_ref) + 12.0
+            est_len = q * pt.period + rem_len
+        # Small bonus when p2 has even q (exact 2P super-cell OptCut applies!)
+        if sym == "p2" and use_optcut and q >= 2 and q % 2 == 0:
+            est_len = max(1.0, est_len - 5.0)
+        return (target_n * set_area) / (max(1e-6, est_len) * width)
+
     def best_p1() -> up.PeriodicTile | None:
         return p1_tiles[0] if p1_tiles else None
 
     def best_p2() -> up.PeriodicTile | None:
         return p2_tiles[0] if p2_tiles else None
 
-    def best_wallpaper() -> tuple[str | None, up.PeriodicTile | None]:
+    def best_wallpaper(target_n: int | None = None) -> tuple[str | None, up.PeriodicTile | None]:
         b1, b2 = best_p1(), best_p2()
-        r1, r2 = wall_rho(b1), wall_rho(b2)
+        tn = (inc.best_n + 1) if target_n is None else target_n
+        r1 = effective_wall_rho("p1", b1, tn)
+        r2 = effective_wall_rho("p2", b2, tn)
         if b1 is None and b2 is None:
             return None, None
         if r1 >= r2:
@@ -550,28 +676,32 @@ def solve_wallpaper_router(
                 ),
             )
         )
-        # CPU 1: p1(k_p1) or Flat(k_hi)
+        # CPU 1: p1(k_p1) [optional 2-start] or Flat(k_hi)
         if workers >= 2:
-            s1 = next(seeds)
             if k_p1 is not None:
-                jobs_p1a.append(
-                    lambda k=k_p1, s=s1: (
-                        "p1",
-                        up.build_periodic_tile_spyrrow(
+                s1_list = [next(seeds) for _ in range(p1a_multistart)]
+                per_s1 = max(12, p1a_sec // p1a_multistart)
+                def _run_p1a_p1(k=k_p1, sl=s1_list, ps=per_s1):
+                    built = []
+                    for idx_m, sv in enumerate(sl):
+                        pt = up.build_periodic_tile_spyrrow(
                             spyrrow_mod,
                             data,
                             pieces,
                             _whole_counts(k),
                             sets=k,
-                            seconds=p1a_sec,
-                            seed=s,
+                            seconds=ps,
+                            seed=sv,
                             workers=1,
                             policy=policy,
-                            tag=f"p1a_p1_k{k}",
-                        ),
-                    )
-                )
+                            tag=f"p1a_p1_k{k}_m{idx_m}",
+                        )
+                        if pt is not None:
+                            built.append(pt)
+                    return ("p1_list", built)
+                jobs_p1a.append(_run_p1a_p1)
             else:
+                s1 = next(seeds)
                 jobs_p1a.append(
                     lambda k=k_hi, s=s1: (
                         "flat",
@@ -591,28 +721,32 @@ def solve_wallpaper_router(
                         ),
                     )
                 )
-        # CPU 2: p2(k_p2) or Flat(k_lo)
+        # CPU 2: p2(k_p2) [optional 2-start] or Flat(k_lo)
         if workers >= 3:
-            s2 = next(seeds)
             if k_p2 is not None:
-                jobs_p1a.append(
-                    lambda k=k_p2, s=s2: (
-                        "p2",
-                        bj.build_p2_tile_spyrrow(
+                s2_list = [next(seeds) for _ in range(p1a_multistart)]
+                per_s2 = max(12, p1a_sec // p1a_multistart)
+                def _run_p1a_p2(k=k_p2, sl=s2_list, ps=per_s2):
+                    built = []
+                    for idx_m, sv in enumerate(sl):
+                        pt = bj.build_p2_tile_spyrrow(
                             spyrrow_mod,
                             data,
                             pieces,
                             _whole_counts(k),
                             sets=k,
-                            seconds=p1a_sec,
-                            seed=s,
+                            seconds=ps,
+                            seed=sv,
                             workers=1,
                             policy=policy,
-                            tag=f"p1a_p2_k{k}",
-                        ),
-                    )
-                )
+                            tag=f"p1a_p2_k{k}_m{idx_m}",
+                        )
+                        if pt is not None:
+                            built.append(pt)
+                    return ("p2_list", built)
+                jobs_p1a.append(_run_p1a_p2)
             else:
+                s2 = next(seeds)
                 jobs_p1a.append(
                     lambda k=k_lo, s=s2: (
                         "flat",
@@ -642,6 +776,12 @@ def solve_wallpaper_router(
             if kind == "flat":
                 p1a_built.append(res)
                 add_discrete(res)
+            elif kind == "p1_list":
+                for pt in res:
+                    add_wall("p1", pt)
+            elif kind == "p2_list":
+                for pt in res:
+                    add_wall("p2", pt)
             else:
                 add_wall(kind, res)
 
@@ -760,11 +900,11 @@ def solve_wallpaper_router(
     # ------------------------------------------------------------------
     p2_sec = min(80, max(24, int(budget_s * 0.267)))
     top_a = lib_all.top_tiles(3, distinct_sets_first=True)
-    win_sym, win_pt = best_wallpaper()
-    flat_next_entry = best_strip_all.get(inc.best_n + 1)
+    target_n_p2 = inc.best_n + 1
+    win_sym, win_pt = best_wallpaper(target_n_p2)
+    flat_next_entry = best_strip_all.get(target_n_p2)
     flat_next_len = flat_next_entry[0] if flat_next_entry is not None else math.inf
 
-    target_n_p2 = inc.best_n + 1
     smalln_eligible = (
         use_direct_smalln
         and can_squeeze
@@ -772,10 +912,12 @@ def solve_wallpaper_router(
         and target_n_p2 * per_set <= 250
         and flat_next_len > length + 10.0
     )
+    win_eff_rho = effective_wall_rho(win_sym, win_pt, target_n_p2) if (win_sym and win_pt) else 0.0
     wall_competitive = (
-        win_sym is not None
+        use_wallpaper
+        and win_sym is not None
         and win_pt is not None
-        and wall_rho(win_pt) >= best_flat_rho() + gate_pp
+        and win_eff_rho >= best_flat_rho() + gate_pp
         and flat_next_len > length + flat_guard_mm
     )
 
@@ -842,20 +984,31 @@ def solve_wallpaper_router(
                             return
 
         elif wall_competitive and workers >= 3:
-            # Amplify WINNING symmetry (`p1` or `p2`) with 2x1-CPU multi-seed/size + 1-CPU Flat support!
+            # Amplify WINNING symmetry (`p1` or `p2`) — or split 1-CPU `p1` + 1-CPU `p2` when runner-up is close!
             assert win_sym is not None and win_pt is not None
             k_win = win_pt.sets
             k_win_alt = (k_p1_alt if win_sym == "p1" else k_p2_alt) or k_win
+            other_sym = "p2" if win_sym == "p1" else "p1"
+            other_pt = best_p2() if other_sym == "p2" else best_p1()
+            other_k = (other_pt.sets if other_pt is not None else (k_p2 if other_sym == "p2" else k_p1))
+            other_eff_rho = effective_wall_rho(other_sym, other_pt, target_n_p2) if other_pt is not None else 0.0
+            run_dual_sym = (
+                p2_dual_margin_pp > 0.0
+                and other_k is not None
+                and other_pt is not None
+                and (win_eff_rho - other_eff_rho) <= p2_dual_margin_pp
+            )
+
             rem_per = (inc.best_n + 1) % k_win
             need_per_rem = rem_per > 0 and (lib_all.best_for(rem_per) is None)
-            bfn = up.build_periodic_tile_spyrrow if win_sym == "p1" else bj.build_p2_tile_spyrrow
-            sfn = up.squeeze_periodic_tile_spyrrow if win_sym == "p1" else bj.squeeze_p2_tile_spyrrow
 
-            def _p2_1cpu_wall(k_sz: int, tag_suffix: str) -> list[up.PeriodicTile]:
+            def _p2_1cpu_wall_sym(sym_arg: str, k_sz: int, tag_suffix: str) -> tuple[str, list[up.PeriodicTile]]:
                 out_p: list[up.PeriodicTile] = []
                 b_sec = int(p2_sec * 0.68)
                 sq_sec = max(8, p2_sec - b_sec - 1)
-                pd = bfn(
+                bfn_s = up.build_periodic_tile_spyrrow if sym_arg == "p1" else bj.build_p2_tile_spyrrow
+                sfn_s = up.squeeze_periodic_tile_spyrrow if sym_arg == "p1" else bj.squeeze_p2_tile_spyrrow
+                pd = bfn_s(
                     spyrrow_mod,
                     data,
                     pieces,
@@ -865,11 +1018,11 @@ def solve_wallpaper_router(
                     seed=next(seeds),
                     workers=1,
                     policy=policy,
-                    tag=f"p2_{win_sym}_{tag_suffix}_d_k{k_sz}",
+                    tag=f"p2_{sym_arg}_{tag_suffix}_d_k{k_sz}",
                 )
                 if pd is not None:
                     out_p.append(pd)
-                    psq = sfn(
+                    psq = sfn_s(
                         spyrrow_mod,
                         data,
                         pieces,
@@ -879,11 +1032,11 @@ def solve_wallpaper_router(
                         workers=1,
                         policy=policy,
                         exploration_s=3,
-                        tag=f"p2_{win_sym}_{tag_suffix}_sq_k{k_sz}",
+                        tag=f"p2_{sym_arg}_{tag_suffix}_sq_k{k_sz}",
                     )
                     if psq is not None:
                         out_p.append(psq)
-                return out_p
+                return sym_arg, out_p
 
             def _p2_1cpu_flat_sup() -> tuple[list[tv2.Tile], list[tv2.Tile]]:
                 d_out: list[tv2.Tile] = []
@@ -928,15 +1081,18 @@ def solve_wallpaper_router(
                         c_out.append(tsf)
                 return d_out, c_out
 
+            second_sym = other_sym if run_dual_sym else win_sym
+            second_k = int(other_k) if run_dual_sym and other_k is not None else k_win_alt
             res_b = tv2.run_parallel_jobs([
-                lambda: _p2_1cpu_wall(k_win, "s2"),
-                lambda: _p2_1cpu_wall(k_win_alt, "alt"),
+                lambda: _p2_1cpu_wall_sym(win_sym, k_win, "s2"),
+                lambda: _p2_1cpu_wall_sym(second_sym, second_k, "dual" if run_dual_sym else "alt"),
                 _p2_1cpu_flat_sup,
             ])
             for r_p in (res_b[0], res_b[1]):
                 if r_p:
-                    for pt in r_p:
-                        add_wall(win_sym, pt)
+                    rsym, plist = r_p
+                    for pt in plist:
+                        add_wall(rsym, pt)
             if res_b[2]:
                 for td in res_b[2][0]:
                     add_discrete(td)
@@ -945,9 +1101,10 @@ def solve_wallpaper_router(
 
             logger.log(
                 "phase2_done",
-                mode=f"wallpaper_champion_{win_sym}",
+                mode=f"wallpaper_dual_{win_sym}_{other_sym}" if run_dual_sym else f"wallpaper_champion_{win_sym}",
                 sec=p2_sec,
                 k_win=k_win,
+                win_eff_rho=round(win_eff_rho, 5),
                 p1_rho=round(wall_rho(best_p1()), 5) if best_p1() else None,
                 p2_rho=round(wall_rho(best_p2()), 5) if best_p2() else None,
                 flat_rho=round(best_flat_rho(), 5),
@@ -1401,7 +1558,7 @@ def solve_wallpaper_router(
             rescue_cnt[target_n] = rc + 1
             cur_len, cur_t, cur_o, cur_v, src_tag = best_e
             r_sec = int(min(18, max(8, rem_b - 1.5)))
-            rev_flag = (rc % 2 == 0)
+            rev_flag = bool(policy.allow_180_flip and (rc % 2 == 0))
             ov_res = SQUEEZE_OVERRIDES_RAZOR if (cur_len <= length + 18.0) else tv2.SQUEEZE_OVERRIDES_EXPLORE
             sq_res, out_res = tv2.whole_strip_spyrrow_squeeze(
                 spyrrow_mod,

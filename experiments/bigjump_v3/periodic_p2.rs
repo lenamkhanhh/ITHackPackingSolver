@@ -150,7 +150,7 @@ impl P2Tracker {
     fn new(
         size: usize,
         layout: &Layout,
-        slot_pks: &[[PItemKey; 3]],
+        slot_pks: &[[PItemKey; 5]],
         pk_to_slot: &SecondaryMap<PItemKey, usize>,
     ) -> Self {
         let mut t = Self {
@@ -169,7 +169,7 @@ impl P2Tracker {
         &mut self,
         slot: usize,
         layout: &Layout,
-        slot_pks: &[[PItemKey; 3]],
+        slot_pks: &[[PItemKey; 5]],
         pk_to_slot: &SecondaryMap<PItemKey, usize>,
     ) {
         for j in 0..self.size {
@@ -178,7 +178,7 @@ impl P2Tracker {
         self.self_collisions[slot].loss = 0.0;
         self.container_collisions[slot].loss = 0.0;
 
-        let pk_c = slot_pks[slot][1];
+        let pk_c = slot_pks[slot][2];
         let pi_c = &layout.placed_items()[pk_c];
         let shape_c = pi_c.shape();
 
@@ -323,7 +323,7 @@ struct P2SepEvaluator<'a> {
     y_sum: f32,
     ct: &'a P2Tracker,
     pk_to_slot: &'a SecondaryMap<PItemKey, usize>,
-    ignored_hazards: [(HazKey, BasicHazardEntity); 3],
+    ignored_hazards: [(HazKey, BasicHazardEntity); 5],
     collector: BasicHazardCollector,
     shape_buff: SPolygon,
     ghost_buff: SPolygon,
@@ -337,7 +337,7 @@ impl<'a> P2SepEvaluator<'a> {
         layout: &'a Layout,
         item: &'a Item,
         slot: usize,
-        pks: [PItemKey; 3],
+        pks: [PItemKey; 5],
         x_base: f32,
         period: f32,
         y_sum: f32,
@@ -352,7 +352,13 @@ impl<'a> P2SepEvaluator<'a> {
                 .expect("placed p2 copy should be registered in CDE");
             (hk, ent)
         };
-        let ignored_hazards = [mk_haz(pks[0]), mk_haz(pks[1]), mk_haz(pks[2])];
+        let ignored_hazards = [
+            mk_haz(pks[0]),
+            mk_haz(pks[1]),
+            mk_haz(pks[2]),
+            mk_haz(pks[3]),
+            mk_haz(pks[4]),
+        ];
         let base_shape = item.shape_cd().as_ref().clone();
         Self {
             layout,
@@ -595,7 +601,7 @@ struct P2Worker {
     pad: f32,
     y_sum: f32,
     slot_item_idx: Vec<usize>,
-    slot_pks: Vec<[PItemKey; 3]>,
+    slot_pks: Vec<[PItemKey; 5]>,
     pk_to_slot: SecondaryMap<PItemKey, usize>,
     ct: P2Tracker,
     rng: Xoshiro256PlusPlus,
@@ -612,13 +618,13 @@ impl P2Worker {
         existing_ct: Option<&P2Tracker>,
     ) -> anyhow::Result<Self> {
         let mut prob = SPProblem::new(periodic_instance)?;
-        let box_w = 3.0 * state.period + 2.0 * pad;
+        let box_w = 5.0 * state.period + 2.0 * pad;
         prob.change_strip_width(box_w)?;
         let cb = prob.layout().container().outer_cd().bbox();
         let y_sum = cb.y_min + cb.y_max;
 
         let n = state.slots.len();
-        let x_base = pad + state.period;
+        let x_base = pad + 2.0 * state.period;
         let mut slot_item_idx = Vec::with_capacity(n);
         let mut slot_pks = Vec::with_capacity(n);
         let mut pk_to_slot = SecondaryMap::new();
@@ -629,21 +635,31 @@ impl P2Worker {
             let dt_c = wrap_center_x_p2(dt_raw, item, x_base, state.period, y_sum, &mut buf);
             let pk0 = prob.place_item(SPPlacement {
                 item_idx,
-                d_transf: rot180_about_x(dt_c, x_base, y_sum),
+                d_transf: translate_x(dt_c, -2.0 * state.period),
             });
             let pk1 = prob.place_item(SPPlacement {
                 item_idx,
-                d_transf: dt_c,
+                d_transf: rot180_about_x(dt_c, x_base, y_sum),
             });
             let pk2 = prob.place_item(SPPlacement {
                 item_idx,
+                d_transf: dt_c,
+            });
+            let pk3 = prob.place_item(SPPlacement {
+                item_idx,
                 d_transf: rot180_about_x(dt_c, x_base + state.period, y_sum),
             });
+            let pk4 = prob.place_item(SPPlacement {
+                item_idx,
+                d_transf: translate_x(dt_c, 2.0 * state.period),
+            });
             slot_item_idx.push(item_idx);
-            slot_pks.push([pk0, pk1, pk2]);
+            slot_pks.push([pk0, pk1, pk2, pk3, pk4]);
             pk_to_slot.insert(pk0, s);
             pk_to_slot.insert(pk1, s);
             pk_to_slot.insert(pk2, s);
+            pk_to_slot.insert(pk3, s);
+            pk_to_slot.insert(pk4, s);
         }
 
         let ct = match existing_ct {
@@ -671,7 +687,7 @@ impl P2Worker {
             .iter()
             .enumerate()
             .map(|(s, pks)| {
-                let dt = self.prob.layout().placed_items()[pks[1]].d_transf();
+                let dt = self.prob.layout().placed_items()[pks[2]].d_transf();
                 (self.slot_item_idx[s], dt)
             })
             .collect();
@@ -683,9 +699,9 @@ impl P2Worker {
 
     fn sync_from(&mut self, state: &P2State, ct: &P2Tracker) {
         debug_assert!((self.period - state.period).abs() < 1e-4);
-        let x_base = self.pad + self.period;
+        let x_base = self.pad + 2.0 * self.period;
         for (s, &(_, target_dt)) in state.slots.iter().enumerate() {
-            let cur_dt = self.prob.layout().placed_items()[self.slot_pks[s][1]].d_transf();
+            let cur_dt = self.prob.layout().placed_items()[self.slot_pks[s][2]].d_transf();
             if cur_dt != target_dt {
                 self.place_slot_raw(s, target_dt, x_base);
             }
@@ -711,24 +727,34 @@ impl P2Worker {
         }
         let pk0 = self.prob.place_item(SPPlacement {
             item_idx,
-            d_transf: rot180_about_x(dt_c, x_base, self.y_sum),
+            d_transf: translate_x(dt_c, -2.0 * self.period),
         });
         let pk1 = self.prob.place_item(SPPlacement {
             item_idx,
-            d_transf: dt_c,
+            d_transf: rot180_about_x(dt_c, x_base, self.y_sum),
         });
         let pk2 = self.prob.place_item(SPPlacement {
             item_idx,
+            d_transf: dt_c,
+        });
+        let pk3 = self.prob.place_item(SPPlacement {
+            item_idx,
             d_transf: rot180_about_x(dt_c, x_base + self.period, self.y_sum),
         });
-        self.slot_pks[slot] = [pk0, pk1, pk2];
+        let pk4 = self.prob.place_item(SPPlacement {
+            item_idx,
+            d_transf: translate_x(dt_c, 2.0 * self.period),
+        });
+        self.slot_pks[slot] = [pk0, pk1, pk2, pk3, pk4];
         self.pk_to_slot.insert(pk0, slot);
         self.pk_to_slot.insert(pk1, slot);
         self.pk_to_slot.insert(pk2, slot);
+        self.pk_to_slot.insert(pk3, slot);
+        self.pk_to_slot.insert(pk4, slot);
     }
 
     fn move_slot(&mut self, slot: usize, dt_raw: DTransformation) {
-        let x_base = self.pad + self.period;
+        let x_base = self.pad + 2.0 * self.period;
         self.place_slot_raw(slot, dt_raw, x_base);
         self.ct
             .recompute_slot(slot, self.prob.layout(), &self.slot_pks, &self.pk_to_slot);
@@ -742,12 +768,12 @@ impl P2Worker {
 
         let mut total_moves = 0;
         let mut total_evals = 0;
-        let x_base = self.pad + self.period;
+        let x_base = self.pad + 2.0 * self.period;
 
         for slot in candidates {
             if self.ct.get_slot_loss(slot) > 0.0 {
                 let pks = self.slot_pks[slot];
-                let item = self.prob.layout().placed_items()[pks[1]].item();
+                let item = self.prob.layout().placed_items()[pks[2]].item();
                 let evaluator = P2SepEvaluator::new(
                     self.prob.layout(),
                     item,
@@ -762,7 +788,7 @@ impl P2Worker {
                 let (best_sample, n_evals) = p2_search_placement(
                     self.prob.layout(),
                     item,
-                    pks[1],
+                    pks[2],
                     x_base,
                     self.period,
                     evaluator,
@@ -849,9 +875,9 @@ impl P2Separator {
             self.rebuild_at_state(state, None).expect("p2 rollback rebuild failed");
             return;
         }
-        let x_base = self.pad + self.master.period;
+        let x_base = self.pad + 2.0 * self.master.period;
         for (s, &(_, target_dt)) in state.slots.iter().enumerate() {
-            let cur_dt = self.master.prob.layout().placed_items()[self.master.slot_pks[s][1]].d_transf();
+            let cur_dt = self.master.prob.layout().placed_items()[self.master.slot_pks[s][2]].d_transf();
             if cur_dt != target_dt {
                 self.master.place_slot_raw(s, target_dt, x_base);
             }
@@ -917,7 +943,7 @@ impl P2Separator {
     fn change_period(&mut self, new_period: f32, cut_x: Option<f32>) -> anyhow::Result<()> {
         let old_p = self.master.period;
         let delta = old_p - new_period;
-        let old_x_base = self.pad + old_p;
+        let old_x_base = self.pad + 2.0 * old_p;
         let cut = cut_x.unwrap_or_else(|| self.rng.random_range(old_x_base..(old_x_base + old_p)));
 
         let slots: Vec<(usize, DTransformation)> = self
@@ -926,11 +952,11 @@ impl P2Separator {
             .iter()
             .enumerate()
             .map(|(s, pks)| {
-                let pi = &self.master.prob.layout().placed_items()[pks[1]];
+                let pi = &self.master.prob.layout().placed_items()[pks[2]];
                 let bb = pi.shape().bbox();
                 let cx = 0.5 * (bb.x_min + bb.x_max);
                 let dt = pi.d_transf();
-                let total_dx = if cx > cut { -2.0 * delta } else { -delta };
+                let total_dx = if cx > cut { -3.0 * delta } else { -2.0 * delta };
                 (self.master.slot_item_idx[s], translate_x(dt, total_dx))
             })
             .collect();
@@ -1029,7 +1055,7 @@ fn disrupt_p2(sep: &mut P2Separator, config: &ExplorationConfig) {
     }
     let total_ch: f32 = (0..n)
         .map(|s| {
-            let pk = sep.master.slot_pks[s][1];
+            let pk = sep.master.slot_pks[s][2];
             sep.master.prob.layout().placed_items()[pk]
                 .shape()
                 .surrogate()
@@ -1039,7 +1065,7 @@ fn disrupt_p2(sep: &mut P2Separator, config: &ExplorationConfig) {
     let cutoff_area = total_ch * config.large_item_ch_area_cutoff_percentile;
     let mut areas: Vec<f32> = (0..n)
         .map(|s| {
-            let pk = sep.master.slot_pks[s][1];
+            let pk = sep.master.slot_pks[s][2];
             sep.master.prob.layout().placed_items()[pk]
                 .shape()
                 .surrogate()
@@ -1058,7 +1084,7 @@ fn disrupt_p2(sep: &mut P2Separator, config: &ExplorationConfig) {
     }
     let large: Vec<usize> = (0..n)
         .filter(|&s| {
-            let pk = sep.master.slot_pks[s][1];
+            let pk = sep.master.slot_pks[s][2];
             sep.master.prob.layout().placed_items()[pk]
                 .shape()
                 .surrogate()
@@ -1068,14 +1094,14 @@ fn disrupt_p2(sep: &mut P2Separator, config: &ExplorationConfig) {
         .collect();
 
     let s1 = *large.choose(&mut sep.rng).unwrap_or(&0);
-    let pi1_shape = sep.master.prob.layout().placed_items()[sep.master.slot_pks[s1][1]]
+    let pi1_shape = sep.master.prob.layout().placed_items()[sep.master.slot_pks[s1][2]]
         .shape()
         .clone();
     let s2 = large
         .iter()
         .copied()
         .filter(|&s| {
-            let sh = sep.master.prob.layout().placed_items()[sep.master.slot_pks[s][1]].shape();
+            let sh = sep.master.prob.layout().placed_items()[sep.master.slot_pks[s][2]].shape();
             s != s1
                 && !approx_eq!(f32, sh.area(), pi1_shape.area(), epsilon = pi1_shape.area() * 0.01)
                 && !approx_eq!(f32, sh.diameter(), pi1_shape.diameter(), epsilon = pi1_shape.diameter() * 0.01)
@@ -1084,8 +1110,8 @@ fn disrupt_p2(sep: &mut P2Separator, config: &ExplorationConfig) {
         .or_else(|| (0..n).filter(|&s| s != s1).choose(&mut sep.rng))
         .unwrap();
 
-    let pk1 = sep.master.slot_pks[s1][1];
-    let pk2 = sep.master.slot_pks[s2][1];
+    let pk1 = sep.master.slot_pks[s1][2];
+    let pk2 = sep.master.slot_pks[s2][2];
     let dt1_old = sep.master.prob.layout().placed_items()[pk1].d_transf();
     let dt2_old = sep.master.prob.layout().placed_items()[pk2].d_transf();
     let item1 = sep.master.prob.instance().item(sep.master.slot_item_idx[s1]).clone();
@@ -1149,7 +1175,7 @@ pub fn optimize_periodic_p2(
         .map(|(item, qty)| f64::from(item.shape_cd().area()) * *qty as f64)
         .sum();
 
-    // 1. Build guaranteed-feasible initial p2 state
+    // 1. Build guaranteed-feasible initial p2 state (5-copy exact: m in {-2,-1,0,+1,+2})
     let mut init_state = match init_periodic {
         None => {
             let builder = LBFBuilder::new(
@@ -1158,9 +1184,21 @@ pub fn optimize_periodic_p2(
                 crate::consts::LBF_SAMPLE_CONFIG,
             )?
             .construct()?;
-            // Margin +6.0 (+3.0 each side) keeps every item strictly inside (x_base, x_base + p0)
-            let p0 = builder.prob.strip_width() + 6.0;
-            let shift = pad + p0 + 3.0;
+            let mut min_x = f32::INFINITY;
+            let mut max_x = f32::NEG_INFINITY;
+            for pi in builder.prob.layout().placed_items().values() {
+                let bb = pi.shape().bbox();
+                min_x = min_x.min(bb.x_min);
+                max_x = max_x.max(bb.x_max);
+            }
+            let span = if min_x.is_finite() && max_x.is_finite() {
+                (max_x - min_x).max(builder.prob.strip_width())
+            } else {
+                min_x = 0.0;
+                builder.prob.strip_width()
+            };
+            let p0 = span + 12.0;
+            let shift = pad + 2.0 * p0 + 6.0 - min_x;
             let slots = builder
                 .prob
                 .layout()
@@ -1177,7 +1215,7 @@ pub fn optimize_periodic_p2(
                 .layout()
                 .placed_items()
                 .values()
-                .map(|pi| (pi.item().idx(), translate_x(pi.d_transf(), p_init)))
+                .map(|pi| (pi.item().idx(), translate_x(pi.d_transf(), 2.0 * p_init)))
                 .collect();
             P2State {
                 period: p_init,
@@ -1194,16 +1232,27 @@ pub fn optimize_periodic_p2(
         expl_config.separator_config,
     )?;
 
-    if init_periodic.is_none() {
+    // Cold-start feasibility recovery: widen period + separate instead of aborting!
+    if init_periodic.is_none() && sep.master.ct.get_total_loss() > 0.0 {
         for _ in 0..8 {
             if sep.master.ct.get_total_loss() == 0.0 {
                 break;
             }
-            let bump = 10.0;
-            init_state.period += bump;
-            for (_, dt) in &mut init_state.slots {
-                *dt = translate_x(*dt, bump + 5.0);
+            let old_p = init_state.period;
+            let new_p = (old_p * 1.15).max(old_p + 25.0);
+            let old_base = pad + 2.0 * old_p;
+            let new_base = pad + 2.0 * new_p;
+            let scale = new_p / old_p.max(1.0);
+            for (item_idx, dt) in &mut init_state.slots {
+                let item = orig_instance.item(*item_idx);
+                let mut buf = item.shape_cd().as_ref().clone();
+                let bb = buf.transform_from(item.shape_cd().as_ref(), &dt.compose()).bbox();
+                let cx = 0.5 * (bb.x_min + bb.x_max);
+                let x_rel = (cx - old_base).clamp(0.0, old_p);
+                let new_cx = new_base + x_rel * scale;
+                *dt = translate_x(*dt, new_cx - cx);
             }
+            init_state.period = new_p;
             sep = P2Separator::new(
                 periodic_instance.clone(),
                 &init_state,
@@ -1211,6 +1260,14 @@ pub fn optimize_periodic_p2(
                 next_rng(),
                 expl_config.separator_config,
             )?;
+            if sep.master.ct.get_total_loss() > 0.0 {
+                terminator.new_timeout(std::time::Duration::from_secs(2));
+                let (cand_s, cand_ct) = sep.separate(terminator);
+                init_state = cand_s;
+                if cand_ct.get_total_loss() == 0.0 {
+                    break;
+                }
+            }
         }
     }
 
@@ -1336,13 +1393,13 @@ pub fn optimize_periodic_p2(
         }
     }
 
-    // 4. Export Center copy shifted by -period so bbox_center_x lies in [pad, pad + period)
+    // 4. Export Center copy shifted by -2*period so bbox_center_x lies in [pad, pad + period)
     let mut exp_prob = SPProblem::new(orig_instance)?;
     exp_prob.change_strip_width(best_state.period + 2.0 * pad)?;
     for &(item_idx, dt_c) in &best_state.slots {
         exp_prob.place_item(SPPlacement {
             item_idx,
-            d_transf: translate_x(dt_c, -best_state.period),
+            d_transf: translate_x(dt_c, -2.0 * best_state.period),
         });
     }
     let export_sol = exp_prob.save();
@@ -1407,7 +1464,7 @@ mod tests {
 
         let importer = Importer::new(DEFAULT_SPARROW_CONFIG.cde_config, Some(0.001), None);
         let orig = jagua_rs::probs::spp::io::import_instance(&importer, &mk_inst(1, false)).unwrap();
-        let per = jagua_rs::probs::spp::io::import_instance(&importer, &mk_inst(3, false)).unwrap();
+        let per = jagua_rs::probs::spp::io::import_instance(&importer, &mk_inst(5, false)).unwrap();
 
         let mut cfg = DEFAULT_SPARROW_CONFIG;
         cfg.expl_cfg.time_limit = Duration::from_secs(1);
@@ -1437,14 +1494,14 @@ mod tests {
             res.period
         );
 
-        // Verify ZERO collision across 3 copies in P2Worker!
+        // Verify ZERO collision across all 5 copies in P2Worker!
         let mut check_prob = SPProblem::new(orig).unwrap();
         check_prob.restore(&res.export_sol);
         let slots: Vec<(usize, DTransformation)> = check_prob
             .layout()
             .placed_items()
             .values()
-            .map(|pi| (pi.item().idx(), translate_x(pi.d_transf(), res.period)))
+            .map(|pi| (pi.item().idx(), translate_x(pi.d_transf(), 2.0 * res.period)))
             .collect();
         let st = P2State {
             period: res.period,

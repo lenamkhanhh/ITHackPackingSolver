@@ -1,0 +1,334 @@
+"""Unified 11-account (192 slots/wave) config & plan builder for BOLT-Z-WALLPAPER v2.1:
+  - `--suite wp21_ablation`: 5 variants x DEV30 = 150 pairs (1 single wave!) vs V1-300s
+  - `--suite confirm5`:      1 champion x DEV30 x 5 seeds = 150 pairs (1 single wave!) vs V1-300s
+  - `--suite dev100`:        1 champion x ALL 100 dev cases (manifest split=='dev') vs V1-300s
+  - `--suite mode_bs`:       Mode B ({0,180}) + Mode S ({0}) paired Wallpaper vs Flat-Only on DEV30
+
+Strictly reads ONLY `bench/splits/manifest.jsonl` dev entries (`data/dev/set_XXXXXX.json`).
+NEVER touches `bench/data/locked/` or `test_locked`.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+EXP_DIR = Path(__file__).resolve().parent
+BOLT_DIR = EXP_DIR.parent / "bolt_z300"
+BJ_DIR = EXP_DIR.parent / "bigjump_v3"
+sys.path.insert(0, str(BOLT_DIR))
+sys.path.insert(0, str(BJ_DIR))
+
+import build_configs as bc  # noqa: E402
+from repos_9acc import build_weighted_repos  # noqa: E402
+
+WP21_VARIANTS = [
+    "wp21_cleanfix",
+    "wp21_remtax",
+    "wp21_multistart",
+    "wp21_dualwall_p2",
+    "wp21_ms_dual",
+]
+CONFIRM5_SEEDS = [42, 271828, 314159, 161803, 141421]
+
+
+def build_dev100_cases(repo_root: Path) -> list[dict]:
+    checker_path = repo_root / "experiments" / "hybrid_v1" / "frozen" / "checker" / "checker.py"
+    if bc.sha256_file(checker_path) != bc.CHECKER_SHA256:
+        raise RuntimeError("Frozen checker SHA-256 mismatch")
+
+    pool = []
+    manifest_path = repo_root / "bench" / "splits" / "manifest.jsonl"
+    for line in manifest_path.read_text(encoding="utf-8").splitlines():
+        if "data/dev/set_" not in line:
+            continue
+        r = json.loads(line)
+        cid = r["id"]
+        if r["split"] != "dev" or r["group"] != "BTC" or r["kind"] != "canonical":
+            continue
+        if not re.fullmatch(r"set_\d{6}", cid) or r["input_path"] != f"data/dev/{cid}.json":
+            raise ValueError(f"Unexpected dev entry: {cid}")
+        inp_file = repo_root / "bench" / r["input_path"]
+        if bc.sha256_file(inp_file) != r["input_sha256"]:
+            raise RuntimeError(f"Input SHA-256 drift for {cid}")
+        pool.append(r)
+
+    pool.sort(key=lambda r: (r["features"]["pieces_per_kit"], r["id"]))
+    n_pool = len(pool)
+    cases = []
+    for idx, r in enumerate(pool):
+        grp = min(4, (idx * 5) // max(1, n_pool))
+        cases.append(
+            {
+                "case": r["id"],
+                "group": grp,
+                "family": r["family"],
+                "sha256": r["input_sha256"],
+                "features": r["features"],
+            }
+        )
+    return cases
+
+
+def build_dev_extra_cases(repo_root: Path) -> tuple[list[dict], list[dict]]:
+    """Return (30 unseen canonical BTC dev families, 40 canonical stress dev cases)."""
+    checker_path = repo_root / "experiments" / "hybrid_v1" / "frozen" / "checker" / "checker.py"
+    if bc.sha256_file(checker_path) != bc.CHECKER_SHA256:
+        raise RuntimeError("Frozen checker SHA-256 mismatch")
+
+    dev30_ids = {j["case"] for j in bc.build_dev_plan(repo_root, seeds=[42], budget=300, smoke=False)["jobs"]}
+    unseen_btc = []
+    stress = []
+    manifest_path = repo_root / "bench" / "splits" / "manifest.jsonl"
+    for line in manifest_path.read_text(encoding="utf-8").splitlines():
+        if "data/dev/" not in line:
+            continue
+        r = json.loads(line)
+        if r.get("split") != "dev" or r.get("kind") != "canonical":
+            continue
+        cid = r["id"]
+        inp_file = repo_root / "bench" / r["input_path"]
+        if bc.sha256_file(inp_file) != r["input_sha256"]:
+            raise RuntimeError(f"Input SHA-256 drift for {cid}")
+        rec = {
+            "case": cid,
+            "group": r["group"],
+            "family": r["family"],
+            "sha256": r["input_sha256"],
+            "features": r["features"],
+        }
+        if r["group"] == "BTC":
+            if cid not in dev30_ids:
+                unseen_btc.append(rec)
+        else:
+            stress.append(rec)
+    unseen_btc.sort(key=lambda x: x["case"])
+    stress.sort(key=lambda x: x["case"])
+    return unseen_btc, stress
+
+
+def _common_payload_files(plan_name: str, runner_file: str) -> list[dict[str, str]]:
+    files = [
+        {"source": "../hybrid_v1/frozen", "target": "frozen"},
+        {"source": "../hybrid_v1/build/scripts/patch_spyrrow.py", "target": "patch_spyrrow.py"},
+        {"source": "../periodic_x/periodic.rs", "target": "periodic.rs"},
+        {"source": "../bigjump_v3/periodic_p2.rs", "target": "periodic_p2.rs"},
+        {"source": "../bigjump_v3/fixed_box.rs", "target": "fixed_box.rs"},
+        {"source": "../bigjump_v3/patch_spyrrow_bigjump.py", "target": "patch_spyrrow_bigjump.py"},
+        {"source": "../bigjump_v3/build_spyrrow_bigjump.sh", "target": "build_spyrrow_bigjump.sh"},
+        {"source": "../bolt_z300/v1_300.py", "target": "v1_300.py"},
+        {"source": "../bolt_z300/grade.py", "target": "grade.py"},
+        {"source": "../bolt_z300/orientation.py", "target": "orientation.py"},
+        {"source": "../bolt_z300/super_piece.py", "target": "super_piece.py"},
+        {"source": "../bolt_z300/slp_compact.py", "target": "slp_compact.py"},
+        {"source": "../bolt_z300/tile_v2.py", "target": "tile_v2.py"},
+        {"source": "../periodic_x/unroll_periodic.py", "target": "unroll_periodic.py"},
+        {"source": "../bigjump_v3/bigjump_lib.py", "target": "bigjump_lib.py"},
+        {"source": "wallpaper_lib.py", "target": "wallpaper_lib.py"},
+        {"source": "trial_wallpaper.py", "target": "trial.py"},
+        {"source": plan_name, "target": "plan.json"},
+    ]
+    if runner_file == "bs_pair_runner.py":
+        files.append({"source": "bs_pair_runner.py", "target": "bs_pair_runner.py"})
+    else:
+        files.append({"source": "../periodic_x/sweep_pair_runner.py", "target": "sweep_pair_runner.py"})
+    return files
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--suite", required=True, choices=["wp21_ablation", "confirm5", "dev100", "dev_extra", "mode_bs"])
+    ap.add_argument("--run-tag", required=True)
+    ap.add_argument("--variant", default="wp21_cleanfix")
+    ap.add_argument("--budget", type=int, default=300)
+    ap.add_argument("--seeds", type=int, nargs="+", default=None)
+    ap.add_argument("--unseen-seed2", type=int, default=None)
+    args = ap.parse_args()
+
+    repo_root = EXP_DIR.parent.parent
+    repos = build_weighted_repos()
+    n_accts = len(repos)
+
+    all_jobs: list[dict] = []
+    orch_jobs: list[dict] = []
+    variants_list: list[str] = []
+    runner_file = "sweep_pair_runner.py"
+    env_mode = "Z"
+
+    if args.suite == "wp21_ablation":
+        seeds = args.seeds or [42]
+        base_plan = bc.build_dev_plan(repo_root, seeds=seeds, budget=args.budget, smoke=False)
+        variants_list = list(WP21_VARIANTS)
+        for v_idx, variant in enumerate(variants_list):
+            for j_idx, base_j in enumerate(base_plan["jobs"]):
+                job_id = f"{variant}__{base_j['job']}"
+                order = ["v1", "trial"][:: (-1 if (j_idx + v_idx) % 2 else 1)]
+                all_jobs.append({**base_j, "variant": variant, "job": job_id, "order": order, "slot": len(all_jobs) % n_accts})
+                orch_jobs.append({
+                    "batch_id": job_id,
+                    "estimated_s": args.budget * 2 + 60,
+                    "runs_per_job": 2,
+                    "solver_budget_s": args.budget,
+                    "inputs": [f"{base_j['case']}.json"],
+                    "params": {"variant": variant, "case": base_j["case"], "group": base_j["group"], "seed": base_j["seed"], "order": order},
+                })
+    elif args.suite == "confirm5":
+        seeds = args.seeds or CONFIRM5_SEEDS
+        base_plan = bc.build_dev_plan(repo_root, seeds=seeds, budget=args.budget, smoke=False)
+        variants_list = [args.variant]
+        for j_idx, base_j in enumerate(base_plan["jobs"]):
+            job_id = f"{args.variant}__{base_j['job']}"
+            order = ["v1", "trial"][:: (-1 if j_idx % 2 else 1)]
+            all_jobs.append({**base_j, "variant": args.variant, "job": job_id, "order": order, "slot": j_idx % n_accts})
+            orch_jobs.append({
+                "batch_id": job_id,
+                "estimated_s": args.budget * 2 + 60,
+                "runs_per_job": 2,
+                "solver_budget_s": args.budget,
+                "inputs": [f"{base_j['case']}.json"],
+                "params": {"variant": args.variant, "case": base_j["case"], "group": base_j["group"], "seed": base_j["seed"], "order": order},
+            })
+    elif args.suite == "dev100":
+        seeds = args.seeds or [42]
+        cases = build_dev100_cases(repo_root)
+        dev30_ids = {j["case"] for j in bc.build_dev_plan(repo_root, seeds=[42], budget=args.budget, smoke=False)["jobs"]}
+        variants_list = [args.variant]
+        for c_idx, c in enumerate(cases):
+            c_seeds = list(seeds)
+            if args.unseen_seed2 is not None and c["case"] not in dev30_ids and args.unseen_seed2 not in c_seeds:
+                c_seeds.append(int(args.unseen_seed2))
+            for s_idx, seed in enumerate(c_seeds):
+                job_id = f"{args.variant}__{c['case']}_{seed}"
+                order = ["v1", "trial"][:: (-1 if (c_idx + s_idx) % 2 else 1)]
+                all_jobs.append({
+                    **c,
+                    "seed": int(seed),
+                    "in_dev30": c["case"] in dev30_ids,
+                    "variant": args.variant,
+                    "job": job_id,
+                    "order": order,
+                    "slot": len(all_jobs) % n_accts,
+                })
+                orch_jobs.append({
+                    "batch_id": job_id,
+                    "estimated_s": args.budget * 2 + 60,
+                    "runs_per_job": 2,
+                    "solver_budget_s": args.budget,
+                    "inputs": [f"{c['case']}.json"],
+                    "params": {"variant": args.variant, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
+                })
+    elif args.suite == "dev_extra":
+        unseen_btc, stress = build_dev_extra_cases(repo_root)
+        variants_list = [args.variant]
+        combined = [(c, 314159, "unseen_btc_s3") for c in unseen_btc] + [(c, 42, "stress_dev40") for c in stress]
+        for idx, (c, seed, sub) in enumerate(combined):
+            job_id = f"{args.variant}__{c['case']}_{seed}"
+            order = ["v1", "trial"][:: (-1 if idx % 2 else 1)]
+            all_jobs.append({
+                **c,
+                "seed": int(seed),
+                "subset": sub,
+                "variant": args.variant,
+                "job": job_id,
+                "order": order,
+                "slot": idx % n_accts,
+            })
+            orch_jobs.append({
+                "batch_id": job_id,
+                "estimated_s": args.budget * 2 + 60,
+                "runs_per_job": 2,
+                "solver_budget_s": args.budget,
+                "inputs": [f"{c['case']}.json"],
+                "params": {"variant": args.variant, "subset": sub, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
+            })
+    elif args.suite == "mode_bs":
+        seeds = args.seeds or [42, 271828]
+        runner_file = "bs_pair_runner.py"
+        base_plan = bc.build_dev_plan(repo_root, seeds=seeds, budget=args.budget, smoke=False)
+        variants_list = [f"modeB_{args.variant}", f"modeS_{args.variant}"]
+        for m_idx, mode in enumerate(("B", "S")):
+            v_label = f"mode{mode}_{args.variant}"
+            for j_idx, base_j in enumerate(base_plan["jobs"]):
+                job_id = f"{v_label}__{base_j['job']}"
+                order = ["v1", "trial"][:: (-1 if (j_idx + m_idx) % 2 else 1)]
+                all_jobs.append({
+                    **base_j,
+                    "mode": mode,
+                    "base_variant": "wp21_flat_only",
+                    "variant": args.variant,
+                    "variant_label": v_label,
+                    "job": job_id,
+                    "order": order,
+                    "slot": len(all_jobs) % n_accts,
+                })
+                orch_jobs.append({
+                    "batch_id": job_id,
+                    "estimated_s": args.budget * 2 + 60,
+                    "runs_per_job": 2,
+                    "solver_budget_s": args.budget,
+                    "inputs": [f"{base_j['case']}.json"],
+                    "params": {"mode": mode, "variant": args.variant, "case": base_j["case"], "group": base_j["group"], "seed": base_j["seed"], "order": order},
+                })
+
+    plan_name = f"plan_{args.suite}.json"
+    cfg_name = f"config_{args.suite}.json"
+    plan_doc = {
+        "stage": args.suite,
+        "budget": int(args.budget),
+        "cpus": 3,
+        "checker": bc.CHECKER_SHA256,
+        "variants": variants_list,
+        "jobs": all_jobs,
+    }
+    (EXP_DIR / plan_name).write_text(json.dumps(plan_doc, indent=2) + "\n", encoding="utf-8")
+
+    cmd = (
+        "tr -d '\\r' < build_spyrrow_bigjump.sh > _build_bj.sh && "
+        "bash _build_bj.sh > out/build.log 2>&1 && "
+        "ln -sfn patched_bigjump patched && "
+        "PYTHONPATH=patched python -c \"import spyrrow; assert hasattr(spyrrow, 'set_tuning')\" && "
+        f"python -B -u {runner_file} plan.json ${{{{ matrix.batch }}}} out > out/process.log 2>&1"
+    )
+
+    cfg = {
+        "run_tag": args.run_tag,
+        "branch_prefix": "codex/",
+        "state_dir": "../../bench/work/wallpaper_router",
+        "artifact_prefix": "multi-",
+        "artifact_retention_days": 7,
+        "command": cmd,
+        "compute": {
+            "cpus": 3,
+            "solver_budget_s": int(args.budget),
+            "runs_per_job": 2,
+            "overhead_minutes": 18,
+            "workflow_timeout_minutes": 28,
+            "runs_on": "ubuntu-24.04",
+            "python_version": "3.12",
+            "pip_packages": bc.PIP_PACKAGES,
+            "env": {"BOLT_ORIENTATION_MODE": env_mode},
+        },
+        "encryption": {
+            "secret_name": "MVP_ARTIFACT_KEY",
+            "key_env": "MVP_ARTIFACT_KEY",
+            "key_file_env": "MVP_ARTIFACT_KEY_FILE",
+            "auto_discover_git_key": True,
+            "cipher": "aes-256-cbc",
+            "pbkdf2_iter": 200000,
+        },
+        "repos": repos,
+        "payload_files": _common_payload_files(plan_name, runner_file),
+        "input_dir": "../../bench/data/dev",
+        "input_target_prefix": "in",
+        "jobs": orch_jobs,
+    }
+    (EXP_DIR / cfg_name).write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {plan_name} ({len(all_jobs)} pairs) and {cfg_name} ({n_accts} accounts, {sum(r['max_parallel'] for r in repos)} slots/wave)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

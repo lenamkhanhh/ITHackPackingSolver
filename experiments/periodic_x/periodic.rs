@@ -1163,8 +1163,21 @@ pub fn optimize_periodic(
                 crate::consts::LBF_SAMPLE_CONFIG,
             )?
             .construct()?;
-            let p0 = builder.prob.strip_width() + 5.0;
-            let shift = pad + p0;
+            let mut min_x = f32::INFINITY;
+            let mut max_x = f32::NEG_INFINITY;
+            for pi in builder.prob.layout().placed_items().values() {
+                let bb = pi.shape().bbox();
+                min_x = min_x.min(bb.x_min);
+                max_x = max_x.max(bb.x_max);
+            }
+            let span = if min_x.is_finite() && max_x.is_finite() {
+                (max_x - min_x).max(builder.prob.strip_width())
+            } else {
+                min_x = 0.0;
+                builder.prob.strip_width()
+            };
+            let p0 = span + 12.0;
+            let shift = pad + p0 + 6.0 - min_x;
             let slots = builder
                 .prob
                 .layout()
@@ -1199,17 +1212,28 @@ pub fn optimize_periodic(
         expl_config.separator_config,
     )?;
 
-    // Safety expansion if LBF wrap had borderline clearance
-    if init_periodic.is_none() {
+    // Cold-start feasibility recovery: if LBFBuilder had residual overlap or wide pieces,
+    // widen period and run brief separation instead of aborting the entire run!
+    if init_periodic.is_none() && sep.master.ct.get_total_loss() > 0.0 {
         for _ in 0..8 {
             if sep.master.ct.get_total_loss() == 0.0 {
                 break;
             }
-            let bump = 10.0;
-            init_state.period += bump;
-            for (_, dt) in &mut init_state.slots {
-                *dt = translate_x(*dt, bump);
+            let old_p = init_state.period;
+            let new_p = (old_p * 1.15).max(old_p + 25.0);
+            let old_base = pad + old_p;
+            let new_base = pad + new_p;
+            let scale = new_p / old_p.max(1.0);
+            for (item_idx, dt) in &mut init_state.slots {
+                let item = orig_instance.item(*item_idx);
+                let mut buf = item.shape_cd().as_ref().clone();
+                let bb = buf.transform_from(item.shape_cd().as_ref(), &dt.compose()).bbox();
+                let cx = 0.5 * (bb.x_min + bb.x_max);
+                let x_rel = (cx - old_base).rem_euclid(old_p);
+                let new_cx = new_base + x_rel * scale;
+                *dt = translate_x(*dt, new_cx - cx);
             }
+            init_state.period = new_p;
             sep = PeriodicSeparator::new(
                 periodic_instance.clone(),
                 &init_state,
@@ -1217,6 +1241,14 @@ pub fn optimize_periodic(
                 next_rng(),
                 expl_config.separator_config,
             )?;
+            if sep.master.ct.get_total_loss() > 0.0 {
+                terminator.new_timeout(std::time::Duration::from_secs(2));
+                let (cand_s, cand_ct) = sep.separate(terminator);
+                init_state = cand_s;
+                if cand_ct.get_total_loss() == 0.0 {
+                    break;
+                }
+            }
         }
     }
 

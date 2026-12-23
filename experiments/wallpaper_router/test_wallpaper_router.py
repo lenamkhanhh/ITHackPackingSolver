@@ -79,6 +79,30 @@ class TestWallpaperRouter(unittest.TestCase):
         # Total 1-wave capacity = 8*20 + 11 + 11 + 10 = 192 jobs!
         self.assertEqual(sum(r["max_parallel"] for r in repos), 192)
 
+    def test_wp21_variants_and_mode_s_orientation_guard(self):
+        import trial_wallpaper as tw
+        for v in ("wp21_cleanfix", "wp21_remtax", "wp21_multistart", "wp21_dualwall_p2", "wp21_ms_dual", "wp21_flat_only"):
+            self.assertIn(v, tw.VARIANT_PROFILES)
+        pol_s = OrientationPolicy(mode="S")
+        pol_b = OrientationPolicy(mode="B")
+        self.assertFalse(pol_s.allow_180_flip)
+        self.assertFalse(pol_s.continuous_allowed)
+        self.assertTrue(pol_b.allow_180_flip)
+        self.assertFalse(pol_b.continuous_allowed)
+
+    def test_orientation_lock_verifier(self):
+        import bs_pair_runner as bpr
+        trap = [[0.0, 0.0], [60.0, 0.0], [20.0, 100.0], [0.0, 100.0]]
+        prob = {"L": 500, "W": 120, "pieces": [{"id": "T", "vertices": trap, "quantity": 1}]}
+        sol_0 = {"placements": [{"piece_id": "T", "set_id": 1, "vertices": [[x + 5.0, y + 5.0] for x, y in trap]}]}
+        sol_180 = {"placements": [{"piece_id": "T", "set_id": 1, "vertices": [[100.0 - x, 110.0 - y] for x, y in trap]}]}
+        sol_90 = {"placements": [{"piece_id": "T", "set_id": 1, "vertices": [[-y + 110.0, x + 5.0] for x, y in trap]}]}
+        self.assertTrue(bpr.check_orientation_compliance(prob, sol_0, "S")["ok"])
+        self.assertFalse(bpr.check_orientation_compliance(prob, sol_180, "S")["ok"])
+        self.assertTrue(bpr.check_orientation_compliance(prob, sol_0, "B")["ok"])
+        self.assertTrue(bpr.check_orientation_compliance(prob, sol_180, "B")["ok"])
+        self.assertFalse(bpr.check_orientation_compliance(prob, sol_90, "B")["ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

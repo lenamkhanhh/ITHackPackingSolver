@@ -657,11 +657,29 @@ Trung bình **1 bộ rập hoàn chỉnh chiếm `5,57%` cả tấm vải**, nê
 | **`set_000384` (G0)** | `161803` *(mới)* | 18 / 18 | **19 (+4,431 pp)** | **84,1888%** | Router chọn **`p2` (`k=1`)** đạt `84,86%` → `ExplPin` `6060,18 → 6006,62 mm` → Track B chốt `≤ 6000 mm` (`gap = 1,007254 mm`). |
 | **`set_000465` (G1)** | `314159` | 34 / 34 | **35 (+2,518 pp)** | **88,1449%** | Router chọn **`p1` (`k=2`)** đạt `90,26%` → `ExplPin` cắt **`−193,12 mm`** (`6151,75 → 5958,63 mm`, `gap = 1,008446 mm`). |
 
-### 15.4. Hạ tầng điều phối GitHub Actions đa tài khoản & cách chạy kiểm tra
+### 15.4. Bản nâng cấp `v2.1` (`wp21_cleanfix`) — Xóa 218 lỗi âm thầm, tổng quát hóa BTC chưa thấy & kiểm chứng Mode B/S (`820` cặp mới)
+
+Soi log 150 cặp `confirm5` phát hiện **218 lỗi âm thầm `p1/p2`** (`97` lỗi `[squeeze_p2] y_bounds` do lệch `sep - margin_y`, `97` crash cold-start `LBFBuilder` `Initial infeasible`, `24` lỗi `[build_p2] gap_0.0000` do mảnh dài vượt `P` va chạm `m=±2`). Sau khi vá triệt để cả 3 nguyên nhân gốc (`y_mirror = W` & `y_offset = margin_y - HEIGHT_TRIM/2`, phục hồi cold-start trong `periodic.rs`/`periodic_p2.rs`, nâng `p2` lên **5-copy chính xác `m ∈ {-2..+2}`**, và thêm rào `allow_180_flip` cho Mode S), toàn bộ **`820` cặp mới (`1.640` lượt 300s × 3 CPU)** trên bể **11 tài khoản (`192` slot/wave)** đạt **`0/820` lỗi âm thầm, `0` invalid, `0` timeout**:
+
+| Chiến dịch `v2.1` (`300s × 3 CPU`, 11 tài khoản) | Cặp | W / T / L (≥−2) | Δ bộ | Đối chứng → Bản thử | Δ phủ · 95% CI (`P>0`) | Bằng chứng |
+|---|---:|---:|---:|---:|---:|---|
+| **Ablation 5 biến thể `wp2.1` (`DEV30`, seed 42)** | 150 | `wp21_multistart` `5/24/1` (`+0,619 pp`, **phá Oracle lần 4: `set_000155` `21→22`**); `wp21_cleanfix` `1/29/0` | `+4` / `+1` | Lỗi `218 → 0` | `0/150` fail | [JSON](results/wallpaper_router/report_wp21_ablation_dev30.json) |
+| **Bác bỏ `wp21_multistart` (`2×32s` + `rem_tax`, 5-seed)** | 150 | `11 / 130 / 9` (`0`) | `+2` | `83,9083% → 83,9421%` | `+0,0338 pp` (`60,7%`) — **bác bỏ** | [JSON](results/wallpaper_router/report_wp21_confirm5_150pairs.json) |
+| **VÔ ĐỊCH MỚI `wp21_cleanfix` (6-seed `DEV30`)** | **180** | **`15 / 160 / 5` (`0`)** | **`+10`** | **`83,7773% → 84,0732%`** | **`+0,2959 pp` · `[+0,090; +0,534]` (`99,81%`)** | [JSON](results/wallpaper_router/report_wp21_cleanfix_confirm6_180pairs.json) |
+| *— Trên đúng 5 seed cũ so với `wp2` (`+0,1841 pp`)* | *150* | *`11 / 135 / 4` (`0`)* | *`+7`* | *`83,8086% → 84,0630%`* | *`+0,2543 pp` · `[+0,036; +0,503]` (`99,13%`)* | *(cùng tệp)* |
+| **Tổng quát hóa `UNSEEN_BTC30` (30 family chưa mở × 3 seed)** | **90** | **`14 / 74 / 2` (`0`)** | **`+12`** | **`83,7698% → 84,3196%`** | **`+0,5497 pp` · `[+0,216; +0,917]` (`99,95%`)** | [JSON](results/wallpaper_router/report_wp21_dev100_160pairs.json) |
+| **`BTC60` (đủ 60 family BTC dev, seed 42)** | 60 | `6 / 52 / 2` (`0`) | `+4` | `84,0217% → 84,2975%` | `+0,2758 pp` (`93,4%`) | [JSON](results/wallpaper_router/report_wp21_dev100_160pairs.json) |
+| **`STRESS_DEV40` (40 ca `BoundStress` dev, seed 42)** | 40 | `11 / 16 / 13` (`10`) | `−44` | `77,1899% → 64,3800%` | `−12,8098 pp` *(lộ 2 biên: `lt_xoay_cheo`, `lt_tron_khe_1mm`)* | [JSON](results/wallpaper_router/report_wp21_dev100_160pairs.json) |
+| **Mode B `{0°, 180°}` (`wp21_cleanfix` vs `wp21_flat_only`, 3 seed)** | 90 | `7 / 70 / 13` (`0`) | `−6` | `80,5573% → 80,1742%` | `−0,3831 pp` (`ori_ok = 90/90`) → **dùng `wp21_flat_only`** | [JSON](results/wallpaper_router/report_wp21_mode_bs_180pairs.json) |
+| **Mode S `{0°}` (`wp21_cleanfix` vs `wp21_flat_only`, 3 seed)** | 90 | `2 / 86 / 2` (`0`) | `+0` | `76,6473% → 76,6447%` | `−0,0026 pp` (`ori_ok = 90/90`) → **dùng `wp21_flat_only`** | [JSON](results/wallpaper_router/report_wp21_mode_bs_180pairs.json) |
+
+- **Ma trận chọn bản chốt cho Chung kết:** **Mode Z (360°)** dùng **`wp21_cleanfix`** (`29W/234T/7L`, `ΔN = +22` trên `270` cặp của `60` family BTC, `0` ca thua ở `29/30` family `DEV30`); **Mode B (`{0°, 180°}`) & Mode S (`{0°}`)** dùng **`wp21_flat_only`** (`360/360` lượt qua kiểm định khóa góc độc lập).
+
+### 15.5. Hạ tầng điều phối GitHub Actions đa tài khoản & cách chạy kiểm tra
 
 - **Bộ điều phối độc lập:** [tools/gha_orchestrator/](tools/gha_orchestrator/) hỗ trợ `doctor`, `prepare`, `dispatch`, `status`, `collect`, `watch`, `cancel`; đóng gói manifest SHA-256, mã hóa AES-256-CBC với secret `MVP_ARTIFACT_KEY` (không lưu/in khóa), chạy watcher nền trên Windows không nhấp nháy cửa sổ.
-- **Mở rộng 10 tài khoản có trọng số thông minh:** 6 tài khoản cũ (`max_parallel=20, weight=1.0`) + 4 tài khoản mới (`max_parallel=6..8, weight=0.30..0.38` tránh nghẽn progressive concurrency ramp 5→7 runner của GitHub Free ở lượt đầu) giúp chạy **120 cặp trong 13m44s** và **150 cặp 5-seed trong 22m48s** với `0` lỗi hạ tầng.
-- **Chạy toàn bộ unit test local (nhanh < 1 giây, không chạy benchmark solver trên laptop):**
+- **Bể 11 tài khoản có trọng số (`192` slot/wave):** 8 tài khoản full-20 (`max_parallel=20, weight=1.0`) + 3 tài khoản ramp (`khanhdz36667=11`, `Nhan-cpp=11`, `huypham1042007-alt=10`) giúp chạy **`150–180` cặp trong đúng 1 wave 12–16 phút** với `0` lỗi hạ tầng.
+- **Chạy toàn bộ 23 unit test local (nhanh < 15 giây, không chạy benchmark solver trên laptop):**
 
 ```bash
 python -m unittest discover -s experiments/periodic_x -p "test_*.py" -v
