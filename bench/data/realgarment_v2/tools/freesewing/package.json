@@ -1,0 +1,39 @@
+{
+  "name": "realgarment-v2-freesewing-export",
+  "private": true,
+  "type": "module",
+  "description": "Drafts the FreeSewing designs used by RealGarment v2 and exports their seam outlines + cut lists",
+  "license": "MIT",
+  "scripts": {
+    "export": "node export_freesewing.mjs jobs.json ../../source/freesewing"
+  },
+  "dependencies": {
+    "@freesewing/bee": "4.10.2",
+    "@freesewing/bella": "4.10.2",
+    "@freesewing/bent": "4.10.2",
+    "@freesewing/brian": "4.10.2",
+    "@freesewing/carlton": "4.10.2",
+    "@freesewing/charlie": "4.10.2",
+    "@freesewing/config": "4.10.2",
+    "@freesewing/core": "4.10.2",
+    "@freesewing/florent": "4.10.2",
+    "@freesewing/hortensia": "4.10.2",
+    "@freesewing/hugo": "4.10.2",
+    "@freesewing/jaeger": "4.10.2",
+    "@freesewing/library": "4.10.2",
+    "@freesewing/lily": "4.10.2",
+    "@freesewing/lumina": "4.10.2",
+    "@freesewing/lumira": "4.10.2",
+    "@freesewing/models": "4.10.2",
+    "@freesewing/onyx": "4.10.2",
+    "@freesewing/plugin-bust": "4.10.2",
+    "@freesewing/plugin-transform": "4.10.2",
+    "@freesewing/sandy": "4.10.2",
+    "@freesewing/shin": "4.10.2",
+    "@freesewing/simon": "4.10.2",
+    "@freesewing/teagan": "4.10.2",
+    "@freesewing/titan": "4.10.2",
+    "@freesewing/wahid": "4.10.2",
+    "@freesewing/waralee": "4.10.2"
+  }
+}
