@@ -1,0 +1,13 @@
+{"t": 1.25, "event": "start", "version": "bolt_z_wallpaper_wp23_cc_z", "variant": "wp23_cc_z", "mode": "Z", "budget_s": 60.0, "seed": 4242, "workers": 3, "L": 6000, "W": 1500, "rotated": false, "types": 11, "per_set": 23, "ub": 42, "guess": 2, "k_p1": 2, "k_p2": 2, "use_optcut": true, "expl_pin": true, "use_direct_smalln": false, "tilt_deg": 0.0}
+{"t": 1.265, "event": "incumbent", "n": 0, "u": 0.0, "source": "empty_fallback", "gap_lb": null, "jittered": false}
+{"t": 3.468, "event": "incumbent", "n": 31, "u": 0.723177, "source": "dp_quick1", "gap_lb": 1.010015, "jittered": false}
+{"t": 3.468, "event": "dp_eval", "stage": "quick1", "best_n": 31, "p1_rho": null, "p2_rho": null, "flat_rho": 0.73142, "next_n": 32, "next_len": 6153.29, "next_src": "all_quick1"}
+{"t": 3.484, "event": "wp23_cc_ready", "ready": true, "reach_mm": 60.0, "sec": 18, "max_calls": 6}
+{"t": 15.593, "event": "phase3_track_b", "iter": 1, "target_n": 32, "src": "all_quick1", "init_tiles": 32, "before": 6153.29, "after": 5456.59, "stages": [{"mode": "tb_grp3", "n_tiles": 3, "before": 6153.29, "after": 5456.59, "gain_mm": 696.7, "sec": 11}]}
+{"t": 16.812, "event": "incumbent", "n": 32, "u": 0.746505, "source": "p3_track_b_1", "gap_lb": 1.008398, "jittered": false}
+{"t": 43.468, "event": "incumbent", "n": 34, "u": 0.793162, "source": "dp_p3w2", "gap_lb": 1.009343, "jittered": false}
+{"t": 45.359, "event": "incumbent", "n": 35, "u": 0.81649, "source": "p1_direct_p3w2", "gap_lb": 1.009343, "jittered": false}
+{"t": 46.968, "event": "incumbent", "n": 36, "u": 0.839818, "source": "p1_direct_p3w2", "gap_lb": 1.009457, "jittered": false}
+{"t": 49.781, "event": "incumbent", "n": 37, "u": 0.863147, "source": "p2_direct_p3w2", "gap_lb": 1.009301, "jittered": false}
+{"t": 50.343, "event": "dp_eval", "stage": "p3w2", "best_n": 37, "p1_rho": 0.86311, "p2_rho": 0.87747, "flat_rho": 0.80989, "next_n": 38, "next_len": 6262.83, "next_src": "p2_unr_p3w2"}
+{"t": 50.359, "event": "done", "reason": "budget_complete", "best_n": 37, "best_source": "p2_direct_p3w2", "best_gap_lb": 1.009301, "best_next_len": 6262.83, "p1_best_rho": 0.86311, "p2_best_rho": 0.87747, "wall_s": 50.359}

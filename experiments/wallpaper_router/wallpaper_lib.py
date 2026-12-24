@@ -724,6 +724,68 @@ def whole_strip_spyrrow_squeeze_tight_y(
     return sq, sq.extent
 
 
+# wp23 (Round 3, Spearhead 1): warm-start continuous-angle Rust compactor, mode 2 (cheapest cut + local
+# (dx, dy, dθ) sampler), with the razor separator limits of the Phase 3.3 rescue. Needs the wp23 spyrrow build.
+WP23_CC_OVERRIDES: dict[str, float] = dict(cmpr_strikes=2, cmpr_iters=16, cc_mode=2.0)
+
+
+def whole_strip_cc_squeeze(
+    spyrrow_mod: Any,
+    problem: dict[str, Any],
+    pieces: dict[str, Any],
+    tiles: list[tv2.Tile],
+    offsets: list[float],
+    variants: list[int],
+    *,
+    target_n: int,
+    workers: int,
+    seconds: int,
+    seed: int,
+    policy: OrientationPolicy,
+    validate_fn: Any,
+    cc_overrides: dict[str, float] | None = None,
+) -> tuple[tv2.Tile | None, float]:
+    """wp23: flatten a tile chain and run the Rust warm-start compactor on it (never longer, feasible only).
+
+    Same instance, separation/relief ladder, export and `validate_fn` check as
+    `whole_strip_spyrrow_squeeze_tight_y`; only the `overrides` (cc_mode > 0) select the compactor.
+    Returns `(None, inf)` when the build has no compactor (the solve rejects the override) or on failure.
+    """
+    if seconds < 5 or not tiles:
+        return None, math.inf
+    flat, ext = tv2.chain_to_placed_tuples(tiles, offsets, variants, pieces, add_circle_slack=True)
+    counts: Counter[str] = Counter()
+    for t in tiles:
+        counts.update(t.counts)
+    init_relief = min(max(t.relief for t in tiles), tv2.SQUEEZE_RELIEF_MAX)
+    try:
+        sq = squeeze_placed_spyrrow_tight_y(
+            spyrrow_mod,
+            problem,
+            pieces,
+            flat,
+            ext,
+            dict(counts),
+            sets=target_n,
+            seconds=seconds,
+            seed=seed,
+            workers=workers,
+            policy=policy,
+            validate_fn=validate_fn,
+            start_relief=init_relief,
+            exploration_s=1,
+            custom_overrides=dict(cc_overrides or WP23_CC_OVERRIDES),
+            tag=f"wp23_cc_n{target_n}",
+        )
+    except BaseException as exc:  # noqa: BLE001 - a compactor failure (even a Rust panic) must never break a run
+        if isinstance(exc, (KeyboardInterrupt, SystemExit)):
+            raise
+        return None, math.inf
+    if sq is None or sq.extent > ext + 1e-6:
+        return None, math.inf
+    return sq, sq.extent
+
+
 def track_b_single_tile_tight_y(
     spyrrow_mod: Any,
     problem: dict[str, Any],

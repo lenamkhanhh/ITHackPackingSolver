@@ -339,6 +339,30 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "dual_wall_track": True,
         "tight_margin_rescue": True,
     },
+    # --- wp23 Round 3 (research/wp23-opus-rust-core): wp22_final_z + Rust warm-start continuous-angle compactor ---
+    # Opt-in only. Each Phase 3 iteration first hands a close N+1 strip (L < len <= L + wp23_cc_reach_mm) to
+    # `continuous_compact.rs` (cc_mode 2: cheapest cut + local (dx, dy, dθ) sampler) for <= wp23_cc_sec s, while it
+    # keeps gaining (> 0.5 mm), at most wp23_cc_max calls per target. Needs the wp23 spyrrow build (`__wp23_cc__`).
+    "wp23_cc_z": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 45.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "tight_y_rescue": True,
+        "clean_flat_guard": True,
+        "wall_override_pp": 0.020,
+        "safe_deadline": True,
+        "rem_rebuild_quick": True,
+        "wp23_cc": True,
+        "wp23_cc_reach_mm": 60.0,
+        "wp23_cc_sec": 18,
+        "wp23_cc_max": 6,
+    },
 }
 
 
@@ -385,6 +409,28 @@ def rescue_min_relief(cur_len: float, length: float, rc: int, tight_margin_rescu
     if tight_margin_rescue and rc >= 0 and length < cur_len <= length + 16.0:
         return 0.0048
     return 0.0
+
+
+def wp23_cc_should_run(
+    strip_len: float | None,
+    length: float,
+    *,
+    reach_mm: float,
+    n_done: int,
+    n_max: int,
+    last_input_len: float,
+    rem_s: float,
+    min_rem_s: float = 12.0,
+) -> bool:
+    """wp23 Step 3.00 gate: a close N+1 strip that changed (> 0.5 mm) since the last compactor call, with time left."""
+    if strip_len is None or not math.isfinite(strip_len):
+        return False
+    return (
+        length < strip_len <= length + reach_mm
+        and n_done < n_max
+        and strip_len < last_input_len - 0.5
+        and rem_s >= min_rem_s
+    )
 
 
 def need_rem_tile(rem_per: int, best_rem_tile: Any, rebuild_quick: bool) -> bool:
@@ -574,6 +620,48 @@ class IncumbentManager:
         return False
 
 
+def dump_next_strip(
+    path: str | None,
+    entry: tuple[float, list[tv2.Tile], list[float], list[int], str] | None,
+    pieces: dict[str, Any],
+    *,
+    target_n: int,
+    length: float,
+    width: float,
+    rotated: bool,
+    logger: EventLogger,
+) -> bool:
+    """Opt-in (`WP23_DUMP_NEXT=<file>`): save the best N+1 strip (work space) as JSON for local wp23 probes.
+
+    Read-only on the solver state; a no-op when `path` is empty or there is no N+1 strip.
+    """
+    if not path or entry is None:
+        return False
+    try:
+        e_len, e_t, e_o, e_v, e_src = entry
+        tuples, _ = tv2.chain_to_placed_tuples(e_t, e_o, e_v, pieces, add_circle_slack=False)
+        relief = min(max(t.relief for t in e_t), tv2.SQUEEZE_RELIEF_MAX)
+        atomic_write_json(
+            Path(path),
+            {
+                "target_n": int(target_n),
+                "extent": float(e_len),
+                "src": str(e_src),
+                "relief": float(relief),
+                "n_tiles": len(e_t),
+                "L": float(length),
+                "W": float(width),
+                "rotated": bool(rotated),
+                "placed": [[pid, float(a), float(x), float(y)] for pid, a, x, y in tuples],
+            },
+        )
+        logger.log("wp23_dump_next", target_n=int(target_n), extent=round(float(e_len), 3), src=str(e_src), n=len(tuples))
+        return True
+    except Exception as exc:  # noqa: BLE001 - probe helper must never break a run
+        logger.log("wp23_dump_fail", err=str(exc)[:200])
+        return False
+
+
 def make_seed_iter(outer_seed: int):
     rng = random.Random(int(outer_seed) ^ 0x5A3C9E17)
     idx = 0
@@ -616,6 +704,10 @@ def solve_wallpaper_router(
     cavity_on = bool(prof.get("wp22_cavity", False))
     cavity_s = float(prof.get("wp22_cavity_s", 20))
     cavity_order = str(prof.get("wp22_cavity_order", "area_desc"))
+    wp23_cc = bool(prof.get("wp23_cc", False))
+    wp23_cc_reach = float(prof.get("wp23_cc_reach_mm", 60.0))
+    wp23_cc_sec = int(prof.get("wp23_cc_sec", 18))
+    wp23_cc_max = int(prof.get("wp23_cc_max", 6))
     if cavity_on:
         _cav_dir = SCRIPT_DIR.parent / "wp22_opus_r2" / "cavity"  # repo layout; on GHA cavity_lns.py sits next to trial.py
         if _cav_dir.is_dir() and str(_cav_dir) not in sys.path:
@@ -1600,10 +1692,45 @@ def solve_wallpaper_router(
     tried_disc: dict[int, float] = {}
     rescue_cnt: dict[int, int] = {}
     p3_iter = 0
+    cc_cnt: dict[int, int] = {}
+    cc_tried: dict[int, float] = {}
+    cc_ready = bool(wp23_cc and can_squeeze and getattr(spyrrow_mod, "__wp23_cc__", False))
+    if wp23_cc:
+        logger.log("wp23_cc_ready", ready=cc_ready, reach_mm=wp23_cc_reach, sec=wp23_cc_sec, max_calls=wp23_cc_max)
 
     while rem_s(squeeze_deadline) >= 11.0 and inc.best_n < ub:
         p3_iter += 1
         target_n = inc.best_n + 1
+
+        # Step 3.00 (wp23_cc only): Rust warm-start continuous-angle compactor on a close N+1 strip, first.
+        if cc_ready:
+            e_cc = best_overall_entry(target_n)
+            n_cc = cc_cnt.get(target_n, 0)
+            rem_cc = rem_s(squeeze_deadline)
+            if wp23_cc_should_run(
+                e_cc[0] if e_cc is not None else None, length, reach_mm=wp23_cc_reach, n_done=n_cc,
+                n_max=wp23_cc_max, last_input_len=cc_tried.get(target_n, math.inf), rem_s=rem_cc,
+            ):
+                cc_cnt[target_n] = n_cc + 1
+                cur_len, cur_t, cur_o, cur_v, src_tag = e_cc
+                cc_tried[target_n] = cur_len
+                cc_sec = int(min(wp23_cc_sec, max(8, rem_cc - 4.5)))
+                sq_cc, out_cc = wl.whole_strip_cc_squeeze(
+                    spyrrow_mod, data, pieces, cur_t, cur_o, cur_v, target_n=target_n, workers=workers,
+                    seconds=cc_sec, seed=next(seeds), policy=policy, validate_fn=validate_layout,
+                )
+                logger.log(
+                    "wp23_cc", iter=p3_iter, idx=n_cc, target_n=target_n, src=src_tag, before=round(cur_len, 2),
+                    after=round(out_cc, 2) if math.isfinite(out_cc) else None, sec=cc_sec,
+                )
+                if sq_cc is not None and out_cc < cur_len - 0.02:
+                    best_strip_all[target_n] = (out_cc, [sq_cc], [0.0], [0], f"p3_cc_{n_cc}")
+                    if out_cc <= length - tv2.EPSILON:
+                        doc = tv2.combine_chain_to_contest([sq_cc], [0.0], [0], pieces)
+                        if inc.try_adopt(doc, f"p3_cc_{n_cc}") and inc.best_n >= ub:
+                            logger.log("done", reason="reached_ub_cc", best_n=inc.best_n)
+                            return
+                    continue
 
         # Step 3.0: Track W — Pick best untried wallpaper symmetry (`p1` or `p2`) by raw_core_est!
         cur_best_flat = best_strip_all.get(target_n)
@@ -2045,6 +2172,10 @@ def solve_wallpaper_router(
                 inc.try_adopt(layout_slp, "p4_slp_highs")
 
     nxt_final = best_overall_entry(inc.best_n + 1)
+    dump_next_strip(
+        os.environ.get("WP23_DUMP_NEXT"), nxt_final, pieces,
+        target_n=inc.best_n + 1, length=length, width=width, rotated=rotated, logger=logger,
+    )
     logger.log(
         "done",
         reason="budget_complete",

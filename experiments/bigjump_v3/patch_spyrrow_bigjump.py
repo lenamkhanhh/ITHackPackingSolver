@@ -4,6 +4,8 @@
   3. `periodic = 2.0`: Exact 3-Copy 180-deg Alternating Periodic-X (`p2`)
   4. `pin_first_n > 0` (+ `free_x_min`): Exact Pinned-Core End-Cap Flattener
   5. `fixed_box_target > 0`: Direct Fixed-Box `[0, L_target] x [0, H]` Feasibility Solver
+  6. (only if `patch_spyrrow_wp23.py` + `continuous_compact.rs` are found, see `find_wp23`)
+     `cc_mode > 0`: wp23 warm-start continuous-angle compactor; without the files the build is unchanged
 
 Usage:
     python patch_spyrrow_bigjump.py <spyrrow_dir> <sparrow_dir>
@@ -397,6 +399,25 @@ def main(spyrrow_root: Path, sparrow_root: Path) -> None:
     )
     lib_rs.write_text(ltext, encoding="utf-8")
     print("[patch_spyrrow_bigjump] patched spyrrow + sparrow (p1 + p2 + pinned_cap + fixed_box) successfully")
+
+    # wp23 (Round 3): optional warm-start compactor (`cc_mode` override, inert otherwise). Added only when its
+    # two files ship next to this script (flat GHA payload of a wp23 wave) or sit in experiments/wp23_opus_rust.
+    wp23 = find_wp23()
+    if wp23 is not None:
+        wspec = importlib.util.spec_from_file_location("wp23_patch_spyrrow", wp23[0])
+        wmod = importlib.util.module_from_spec(wspec)
+        assert wspec.loader is not None
+        wspec.loader.exec_module(wmod)
+        wmod.apply_cc(spyrrow_root, sparrow_root, wp23[1])
+
+
+def find_wp23() -> tuple[Path, Path] | None:
+    """(patch_spyrrow_wp23.py, continuous_compact.rs) next to this script or in ../wp23_opus_rust, else None."""
+    for d in (THIS_DIR, THIS_DIR.parent / "wp23_opus_rust"):
+        patch, rs = d / "patch_spyrrow_wp23.py", d / "continuous_compact.rs"
+        if patch.is_file() and rs.is_file():
+            return patch, rs
+    return None
 
 
 if __name__ == "__main__":
