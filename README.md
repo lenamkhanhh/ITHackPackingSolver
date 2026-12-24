@@ -692,6 +692,7 @@ Kết hợp audit log GHA thật + cộng tác nghiên cứu Vòng 2 cùng Claud
 | **Grainline Tilt `±2°` · `Mini Garment v2` Mode B** | 54 | `6 / 45 / 3` (`0`) | `+3` | `80,9778% → 81,5855%` | `+0,6077 pp` (`89,58%`) · `0` TO · `54/54 ori_ok` | [JSON](results/wallpaper_router/report_mg18_v2_suite.json) |
 | **Bác bỏ `wp22_bigfirst` (Two-Stage Big-First, Group C `Mini Garment v2`, 3 seed mới)** | 36 | `1 / 33 / 2` (`0`) | `−1` | `79,8771% → 79,7110%` | `−0,1662 pp` · tied `+32,9 mm` dài hơn — **NO-GO** | [JSON](results/wallpaper_router/report_wp22_opus_r2_and_ablations.json) |
 | **Bác bỏ `wp22_cavity` (Cavity Ruin-and-Recreate vs `wp21_cleanfix`, 3 seed mới)** | 24 | H2H: `0 / 12 / 0` | `+0` | `83,8634% = 83,8634%` | `0/11` lần sửa thành công (`−111` đến `−574 mm` dài hơn) — **NO-GO** | [JSON](results/wallpaper_router/report_wp22_opus_r2_and_ablations.json) |
+| **Tinh chỉnh Phase 3 `wp23_p3smart` (`BTC60 × {42, 662607}`, opt-in)** | 120 | `14 / 102 / 4` (`0`) | `+10` | `83,7994% → 84,2191%` | `+0,4197 pp` (`99,82%`), H2H vs `wp22_final_z`: **`3W/114T/3L` (`+0,022 pp`)** → giữ `wp22_final_z` làm chuẩn chính | [JSON](results/wallpaper_router/report_wp23_p3smart_v2_btc60.json) |
 
 - **Ma trận chọn bản chốt cho Chung kết (cập nhật `v2.2`):**
   - **Mode Z (`360°`):** **`wp22_final_z`** (thắng áp đảo trên cả `BTC60` 6-seed `+0,4194 pp`, `P>0 = 100,00%`, `0` thua trên `55/60` family, lẫn rập may thật `Mini Garment v2` `+0,3780 pp`, `0` thua).

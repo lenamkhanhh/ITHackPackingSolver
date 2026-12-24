@@ -688,6 +688,7 @@ def whole_strip_spyrrow_squeeze_tight_y(
     fine_overrides: bool = False,
     custom_overrides: dict[str, Any] | None = None,
     reverse_strip: bool = False,
+    min_start_relief: float = 0.0,
 ) -> tuple[tv2.Tile | None, float]:
     """Tight-Y-safe replacement for `tv2.whole_strip_spyrrow_squeeze`."""
     if seconds < 5 or not tiles:
@@ -698,7 +699,7 @@ def whole_strip_spyrrow_squeeze_tight_y(
     counts: Counter[str] = Counter()
     for t in tiles:
         counts.update(t.counts)
-    init_relief = min(max(t.relief for t in tiles), tv2.SQUEEZE_RELIEF_MAX)
+    init_relief = min(max(max(t.relief for t in tiles), float(min_start_relief)), tv2.SQUEEZE_RELIEF_MAX)
     sq = squeeze_placed_spyrrow_tight_y(
         spyrrow_mod,
         problem,

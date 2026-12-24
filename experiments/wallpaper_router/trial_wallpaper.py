@@ -299,7 +299,92 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "safe_deadline": True,
         "rem_rebuild_quick": True,
     },
+    # --- wp23_p3smart: wp22_final_z + smart Track-A skip + runner-up symmetry Track-W + tight-margin rescue ---
+    "wp23_p3smart": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 45.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "tight_y_rescue": True,
+        "clean_flat_guard": True,
+        "wall_override_pp": 0.020,
+        "safe_deadline": True,
+        "rem_rebuild_quick": True,
+        "smart_track_a": True,
+        "dual_wall_track": True,
+        "tight_margin_rescue": True,
+    },
+    # --- wp23_p3smart_dual: wp23_p3smart + Phase-2 dual p1/p2 refinement when |p1 - p2| <= 0.45 pp ---
+    "wp23_p3smart_dual": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 45.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0045,
+        "tight_y_rescue": True,
+        "clean_flat_guard": True,
+        "wall_override_pp": 0.020,
+        "safe_deadline": True,
+        "rem_rebuild_quick": True,
+        "smart_track_a": True,
+        "dual_wall_track": True,
+        "tight_margin_rescue": True,
+    },
 }
+
+
+def wall_cand_passes_gate(
+    raw_est: float,
+    cur_flat_len: float,
+    length: float,
+    core_margin_mm: float,
+    periodic_reach: float,
+    cur_src: str | None,
+    dual_wall_track: bool,
+) -> bool:
+    """Gate for Step 3.0 Track W: avoid apples-to-oranges kill of runner-up symmetry after post-ExplPin squeeze."""
+    if raw_est > length * periodic_reach:
+        return False
+    if (
+        dual_wall_track
+        and cur_flat_len > length + 15.0
+        and cur_src is not None
+        and (cur_src.startswith("p3_tw_") or cur_src.startswith("p3_tb_") or cur_src.startswith("p3_res_"))
+    ):
+        return raw_est <= cur_flat_len + 45.0
+    return raw_est < cur_flat_len - core_margin_mm
+
+
+def should_skip_track_a(
+    e_all_len: float | None,
+    e_disc_len: float | None,
+    length: float,
+    smart_track_a: bool,
+) -> bool:
+    """Skip hopeless Track A discrete strips that burn 26-50s while Track W/B is already far closer."""
+    if e_all_len is None or e_disc_len is None:
+        return False
+    if e_all_len <= length + 15.0 and e_disc_len > length + 80.0:
+        return True
+    if smart_track_a and e_all_len <= length + 50.0 and e_disc_len > max(length + 115.0, e_all_len + 95.0):
+        return True
+    return False
+
+
+def rescue_min_relief(cur_len: float, length: float, rc: int, tight_margin_rescue: bool) -> float:
+    """On close-strip rescue (<= +16mm after Track W/B), allow separation ~1.0034mm (still 34x above 1.0001mm gate)."""
+    if tight_margin_rescue and rc >= 0 and length < cur_len <= length + 16.0:
+        return 0.0048
+    return 0.0
 
 
 def need_rem_tile(rem_per: int, best_rem_tile: Any, rebuild_quick: bool) -> bool:
@@ -523,6 +608,9 @@ def solve_wallpaper_router(
     clean_flat_guard = bool(prof.get("clean_flat_guard", False))
     wall_override_pp = float(prof.get("wall_override_pp", 9.9))
     safe_deadline = bool(prof.get("safe_deadline", False))
+    smart_track_a = bool(prof.get("smart_track_a", False))
+    dual_wall_track = bool(prof.get("dual_wall_track", False))
+    tight_margin_rescue = bool(prof.get("tight_margin_rescue", False))
     big_first = bool(prof.get("big_first", False))
     big_first_min_ratio = float(prof.get("big_first_min_ratio", 10.0))
     cavity_on = bool(prof.get("wp22_cavity", False))
@@ -1537,7 +1625,10 @@ def solve_wallpaper_router(
         if can_squeeze and wall_cands and rem_s(squeeze_deadline) >= 22.0:
             raw_est, sym, bp, q_p, r_p, rem_t = wall_cands[0]
             tried_wall[(sym, target_n)] = bp.period
-            if raw_est <= length * PERIODIC_REACH and raw_est < cur_flat_len - core_margin_mm:
+            cur_flat_src = cur_best_flat[4] if cur_best_flat is not None else None
+            if wall_cand_passes_gate(
+                raw_est, cur_flat_len, length, core_margin_mm, PERIODIC_REACH, cur_flat_src, dual_wall_track
+            ):
                 if r_p > 0 and rem_t is None and rem_s(squeeze_deadline) >= 34.0:
                     rt_b = tv2.build_tile_spyrrow(
                         spyrrow_mod,
@@ -1697,11 +1788,11 @@ def solve_wallpaper_router(
         # Step 3.2: Track A Pure-Discrete Unlocked Cumulative Group Squeeze!
         e_disc = best_strip_disc.get(target_n)
         e_all_check = best_strip_all.get(target_n)
-        skip_disc_for_razor = (
-            e_all_check is not None
-            and e_all_check[0] <= length + 15.0
-            and e_disc is not None
-            and e_disc[0] > length + 80.0
+        skip_disc_for_razor = should_skip_track_a(
+            e_all_check[0] if e_all_check is not None else None,
+            e_disc[0] if e_disc is not None else None,
+            length,
+            smart_track_a,
         )
         rem_b = rem_s(squeeze_deadline)
         if (
@@ -1716,7 +1807,10 @@ def solve_wallpaper_router(
             tried_disc[target_n] = cur_len
             e_all_now = best_strip_all.get(target_n)
             reserve_res = 18.0 if (e_all_now is not None and e_all_now[0] <= length + 35.0) else 0.0
-            ta_cap = max(26.0, min(52.0, rem_b - reserve_res))
+            if smart_track_a:
+                ta_cap = min(40.0, max(16.0, rem_b - reserve_res))
+            else:
+                ta_cap = max(26.0, min(52.0, rem_b - reserve_res))
             ta_dl_perf = min(squeeze_deadline, time.monotonic() + ta_cap) + mono_to_perf
             new_len, new_t, new_o, new_v, tr = tv2.tree_seam_melt_squeeze(
                 spyrrow_mod,
@@ -1776,24 +1870,44 @@ def solve_wallpaper_router(
             r_sec = int(min(18, max(8, rem_b - r_pad)))
             rev_flag = bool(policy.allow_180_flip and (rc % 2 == 0))
             ov_res = SQUEEZE_OVERRIDES_RAZOR if (cur_len <= length + 18.0) else tv2.SQUEEZE_OVERRIDES_EXPLORE
-            ws_fn = wl.whole_strip_spyrrow_squeeze_tight_y if tight_y_rescue else tv2.whole_strip_spyrrow_squeeze
-            sq_res, out_res = ws_fn(
-                spyrrow_mod,
-                data,
-                pieces,
-                cur_t,
-                cur_o,
-                cur_v,
-                target_n=target_n,
-                workers=workers,
-                seconds=r_sec,
-                seed=next(seeds),
-                policy=policy,
-                validate_fn=validate_layout,
-                exploration_s=3,
-                custom_overrides=ov_res,
-                reverse_strip=rev_flag,
-            )
+            min_rel = rescue_min_relief(cur_len, length, rc, tight_margin_rescue)
+            if tight_y_rescue:
+                sq_res, out_res = wl.whole_strip_spyrrow_squeeze_tight_y(
+                    spyrrow_mod,
+                    data,
+                    pieces,
+                    cur_t,
+                    cur_o,
+                    cur_v,
+                    target_n=target_n,
+                    workers=workers,
+                    seconds=r_sec,
+                    seed=next(seeds),
+                    policy=policy,
+                    validate_fn=validate_layout,
+                    exploration_s=3,
+                    custom_overrides=ov_res,
+                    reverse_strip=rev_flag,
+                    min_start_relief=min_rel,
+                )
+            else:
+                sq_res, out_res = tv2.whole_strip_spyrrow_squeeze(
+                    spyrrow_mod,
+                    data,
+                    pieces,
+                    cur_t,
+                    cur_o,
+                    cur_v,
+                    target_n=target_n,
+                    workers=workers,
+                    seconds=r_sec,
+                    seed=next(seeds),
+                    policy=policy,
+                    validate_fn=validate_layout,
+                    exploration_s=3,
+                    custom_overrides=ov_res,
+                    reverse_strip=rev_flag,
+                )
             logger.log(
                 "phase3_deep_rescue",
                 iter=p3_iter,
