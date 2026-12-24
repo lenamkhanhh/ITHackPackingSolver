@@ -130,3 +130,44 @@ Pick **ONLY the 1–2 highest-EV ideas** directly supported by Stage 0 + Stage 2
      - Clear Go/No-Go log of every experiment tried tonight so nothing is ever lost or repeated.
 3. **Clean Git Push:**
    - Push final verified commits to `origin/research/wp23-e2e-tonight` (and if **all gates + tests are 100% green** with zero conflicts, merge cleanly into `main` and push `origin/main` — otherwise keep on `research/wp23-e2e-tonight` with a clear PR-ready summary).
+
+---
+
+## 4. Autonomous Research → Critique → Bench Loop & Full BigJump Menu (With Counter-Arguments)
+
+After Stage 0–2, do **NOT** stop at one tweak if real headroom remains. Run the **closed scientific loop** below until either time/budget ends or two consecutive BigJumps yield `≤ +0.02 pp`:
+
+```text
+[1. Error Forensics]  Inspect worst losses & near-misses (L < strip <= L + 180 mm) in events.jsonl
+        ↓
+[2. SOTA Synthesis]   Cross-check failure mode against 2D irregular nesting SOTA (NFP, GLS,
+                      periodic tiling, local-minimum escape, multi-start diversity, seam relaxation)
+        ↓
+[3. Devil's Advocate] Write explicit counter-arguments: WHY could this fail or regress other cases?
+                      (time tax? hurts Phase 1/2? only helps 1% of cases? already falsified?)
+        ↓
+[4. Fast Local Probe] < 2 min local verification on 3–5 target cases (measure exact mm / density lift)
+                      → KILL immediately if probe fails; NEVER waste a GHA wave on unproven guesses
+        ↓
+[5. Paired GHA Wave]  Clean opt-in variant vs current champion (same seeds, 6 core accounts, 1 wave)
+        ↓
+[6. Strict Gate]      Promote ONLY if ΔN > 0, Δcov > 0, 0 invalid, 0 timeout, 0 heavy losses;
+                      log GO/NO-GO in REPORT.md → feed new error logs back to [1]
+```
+
+### Full Menu of Remaining BigJump Hypotheses (With Built-in Critique)
+
+Also incorporate & **critically test** the 5 external diagnostic hints received on our `BTC-1000` logs (treat as hypotheses, NOT truth — verify against code & `events.jsonl` first):
+
+| # | BigJump Direction | Core Mechanism / Hypothesis | Sharp Counter-Argument (Check BEFORE Coding!) | Fast Gate / How to Test |
+|---|---|---|---|---|
+| **BJ-1** | **Rust `continuous_compact.rs` Placement + Tail (`wp23_cc_p33 / p33x`)** | Unlock continuous per-piece angles & GLS translation on saturated `N+1` strips AFTER Track W/B + idle Phase 4a tail. Already proven `−11.8 mm` mean / `−57.3 mm` max on Linux. | Phase 4a `reserve=8s` might steal Phase 3 time from Track W/B; `reach > 45 mm` wastes budget on unreachable strips. | **Stage 0–1:** Read `wp23-cc-p33-v1` telemetry first; zero-tax idle tail (`reserve=0s`) if `8s` regresses. |
+| **BJ-2** | **True Multi-Start Diversity in Phase 3 Compaction** *(BTC Hint #3)* | External log audit flagged that 3 initial compaction starts differ by only `~0.6 mm` → all 3 get trapped in the **same local minimum** (`21/116` success on `6–24 cm` over-length). Replace near-duplicate starts with **genuinely diverse warm-starts**: (a) best periodic angle `θ*`, (b) `180°`-flipped / mirrored endcap, (c) 2nd-best distinct core angle `θ₂` (`|θ₂ − θ*| ≥ 15°`), or (d) perturbed-angle Rust `cc` warm-start. | Splitting Phase 3 time across a much worse 2nd start (`+80 mm` longer) could starve the best start. Must gate 2nd start to be within `≤ +35 mm` of best start! | Check `events.jsonl` first to verify whether our current Phase 3 starts really cluster within `~1 mm`; local probe on 5 `60–200 mm` near-misses. |
+| **BJ-3** | **Large-Set `N+1` Gate Audit (`> 6%` sheet area)** *(BTC Hint #4)* | ~29% of BTC files have `1 set > 6%` of sheet area; hard length/ratio caps skip trying `N+1` when the initial uncompacted `N+1` strip starts `> 6%` over `L`, even though compaction can pull big-piece strips by `80–200 mm`. | On truly impossible `N+1` cases (`ub` tight), relaxing the cap burns 30–60s in Phase 3 for `0` conversions and hurts cases that needed tighter `N` or alternative tracks. | Inspect exact skip counts in `BTC-1000` / `BTC60` logs (`set_area / sheet_area > 0.06` where `N < ub`); ONLY relax cap when `area_util(N+1) <= 0.90` (physically plausible!). |
+| **BJ-4** | **Fine Angle Refinement Around `θ*` (`±1°..4°`)** *(Mũi 2 + BTC Hint #1)* | Mode Z Phase 1/2 searches a coarse angle grid; refining `θ* ± {1°, 2°, 3°, 4°}` on the top-1/2 periodic cores (`< 6s` total) tightens periodic pitch on elongated / asymmetric pieces (especially real garment trousers/sleeves) before tiling. | Costs `5–8s` from Phase 2/3; on nearly isotropic polygon sets, `1°–4°` may change pitch by `< 2 mm` (noise). | Local 10s probe across 10 `DEV30` + 10 `RG76` Z cases: proceed to GHA ONLY if median core pitch drops `≥ 4 mm` (`≥ +0.15 pp` core density). |
+| **BJ-5** | **Seam Relaxation Across Block Boundaries** *(BTC Hint #2)* | Periodic blocks leave triangular/jagged voids at block-to-block and block-to-endcap seams; standard translation nudges added only `+72` sets across 880 files. Running Rust `continuous_compact.rs` on the **full `N+1` assembled strip** (or seam-zone unlocked pieces) lets boundary pieces rotate + interpenetrate into adjacent block cavities. | Whole-strip `cc` on large `N` (`> 200` pieces) slows down per GLS iteration; may need seam-band subset locking (fix interior cores, unlock seam ±1 block + endcap) for high-`N` cases! | Check piece-count scaling of `continuous_compact.rs` (`N*pieces > 150`) locally before GHA. |
+| **BJ-6** | **Dynamic Core Reallocation (Wallpaper vs Flat 3-Core Split)** *(BTC Hint #5)* | Running Wallpaper and Flat in parallel splits 3 CPUs (`~1–2` threads each), so both run slower than 3-core solo. If Phase 1/2 early-detects that Wallpaper core density is decisively below Flat's early lower bound (or Wallpaper already dominates by `≥ 2` sets), kill the losing branch early and give **all 3 cores** to the winning branch! | Prematurely killing Wallpaper before endcap/rescue finishes could lose rare comeback wins; conversely killing Flat early loses safety-net fallback. | Verify exact current CPU split in `trial_wallpaper.py` first; only trigger early handoff on extreme, zero-risk gap margins (e.g., after Phase 2 when `flat_N >= wall_N + 1` AND `wall_best_strip > L + 250 mm`). |
+| **BJ-7** | **Mode B / Mode S Real-Garment Optimization (`RG76` + `Mini Garment v2`)** | Apply `continuous_compact.rs` (continuous translation under strict `0°/180°` or `0°/90°/180°/270°`), plus check `wall_override` / `tight_y_rescue` / `rem_rebuild_quick` specifically for Mode B & Mode S CAD garments (`RG76`). | Must NOT regress Mode Z `BTC60` (`wp22_final_z` champion); keep mode-specific rules strictly scoped to `mode in {"B", "S"}` if they differ from Mode Z. | Directly measured by Stage 2 (`RG76` 76-case wave across Z/B/S). |
+
+> **Golden Rule:** Never stack 3 unproven BigJumps into one unreadable blob. Test **one clean, falsifiable hypothesis per GHA wave**, keep only what wins on paired metrics with zero regressions, and stop cleanly with everything verified and pushed.
+
