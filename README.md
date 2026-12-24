@@ -693,6 +693,7 @@ Kết hợp audit log GHA thật + cộng tác nghiên cứu Vòng 2 cùng Claud
 | **Bác bỏ `wp22_bigfirst` (Two-Stage Big-First, Group C `Mini Garment v2`, 3 seed mới)** | 36 | `1 / 33 / 2` (`0`) | `−1` | `79,8771% → 79,7110%` | `−0,1662 pp` · tied `+32,9 mm` dài hơn — **NO-GO** | [JSON](results/wallpaper_router/report_wp22_opus_r2_and_ablations.json) |
 | **Bác bỏ `wp22_cavity` (Cavity Ruin-and-Recreate vs `wp21_cleanfix`, 3 seed mới)** | 24 | H2H: `0 / 12 / 0` | `+0` | `83,8634% = 83,8634%` | `0/11` lần sửa thành công (`−111` đến `−574 mm` dài hơn) — **NO-GO** | [JSON](results/wallpaper_router/report_wp22_opus_r2_and_ablations.json) |
 | **Tinh chỉnh Phase 3 `wp23_p3smart` (`BTC60 × {42, 662607}`, opt-in)** | 120 | `14 / 102 / 4` (`0`) | `+10` | `83,7994% → 84,2191%` | `+0,4197 pp` (`99,82%`), H2H vs `wp22_final_z`: **`3W/114T/3L` (`+0,022 pp`)** → giữ `wp22_final_z` làm chuẩn chính | [JSON](results/wallpaper_router/report_wp23_p3smart_v2_btc60.json) |
+| **Lõi Rust `continuous_compact.rs` (`wp23_cc_z` Step 3.00, 9 DEV30 × 2 seed mới)** | 36 | H2H vs `wp22`: `0 / 16 / 2` | `−2` | `84,6143% → 83,9757%` | **Lõi Rust đạt `19/20` lần gọi giảm (TB `−11,8 mm`, max `−57,3 mm`, chốt `3` ca `<6000 mm`, `0` inv/TO)** nhưng Step 3.00 cướp 90 s của Track W/B → đã tạo **`wp23_cc_p33`** (Step 3.3, `max=2`) chờ bench | [JSON](results/wallpaper_router/report_wp23_cc_z_36pairs.json) |
 
 - **Ma trận chọn bản chốt cho Chung kết (cập nhật `v2.2`):**
   - **Mode Z (`360°`):** **`wp22_final_z`** (thắng áp đảo trên cả `BTC60` 6-seed `+0,4194 pp`, `P>0 = 100,00%`, `0` thua trên `55/60` family, lẫn rập may thật `Mini Garment v2` `+0,3780 pp`, `0` thua).
@@ -721,6 +722,7 @@ python -m unittest discover -s tools/gha_orchestrator/tests -p "test_*.py" -v
 
 | Muốn xem | Nơi lưu |
 |---|---|
+| **Handoff E2E trọn gói cho Claude Opus (tự chạy GHA 8 acc + lộ trình `wp23_cc_p33` tối nay)** | [docs/HANDOFF_OPUS_E2E_TONIGHT.md](docs/HANDOFF_OPUS_E2E_TONIGHT.md) |
 | **Research Brief Vòng 3 cho Claude Opus (Đột phá Lõi Rust trên `jagua-rs` / `sparrow`)** | [docs/CLAUDE_OPUS_ROUND3_RUST_CORE.md](docs/CLAUDE_OPUS_ROUND3_RUST_CORE.md) |
 | **Research Brief Vòng 2 cho Claude Opus (Mini Garment v2 + Log GHA thật + Big-Jump R2)** | [docs/CLAUDE_OPUS_ROUND2_BRIEF.md](docs/CLAUDE_OPUS_ROUND2_BRIEF.md), [docs/wp21_gha_diagnostics/](docs/wp21_gha_diagnostics/) |
 | **Research Brief Vòng 1 cho Claude Opus (Big-Jump + Mini Garment Suite + Validation Gates)** | [docs/CLAUDE_OPUS_RESEARCH_BRIEF.md](docs/CLAUDE_OPUS_RESEARCH_BRIEF.md) |

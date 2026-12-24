@@ -363,6 +363,30 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "wp23_cc_sec": 18,
         "wp23_cc_max": 6,
     },
+    # --- wp23_cc_p33: wp22_final_z + smart Track-A skip + Rust continuous_compact.rs in Step 3.3 (AFTER Track W/B!) ---
+    # Fixes Step 3.00 Track W/B starvation seen in wp23-cc-z while keeping the proven 4x-stronger Rust compactor.
+    "wp23_cc_p33": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 45.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "tight_y_rescue": True,
+        "clean_flat_guard": True,
+        "wall_override_pp": 0.020,
+        "safe_deadline": True,
+        "rem_rebuild_quick": True,
+        "smart_track_a": True,
+        "wp23_cc": True,
+        "wp23_cc_stage": "step33",
+        "wp23_cc_reach_mm": 50.0,
+        "wp23_cc_sec": 18,
+        "wp23_cc_max": 2,
+    },
 }
 
 
@@ -705,6 +729,7 @@ def solve_wallpaper_router(
     cavity_s = float(prof.get("wp22_cavity_s", 20))
     cavity_order = str(prof.get("wp22_cavity_order", "area_desc"))
     wp23_cc = bool(prof.get("wp23_cc", False))
+    wp23_cc_stage = str(prof.get("wp23_cc_stage", "step300"))
     wp23_cc_reach = float(prof.get("wp23_cc_reach_mm", 60.0))
     wp23_cc_sec = int(prof.get("wp23_cc_sec", 18))
     wp23_cc_max = int(prof.get("wp23_cc_max", 6))
@@ -1696,14 +1721,14 @@ def solve_wallpaper_router(
     cc_tried: dict[int, float] = {}
     cc_ready = bool(wp23_cc and can_squeeze and getattr(spyrrow_mod, "__wp23_cc__", False))
     if wp23_cc:
-        logger.log("wp23_cc_ready", ready=cc_ready, reach_mm=wp23_cc_reach, sec=wp23_cc_sec, max_calls=wp23_cc_max)
+        logger.log("wp23_cc_ready", ready=cc_ready, stage=wp23_cc_stage, reach_mm=wp23_cc_reach, sec=wp23_cc_sec, max_calls=wp23_cc_max)
 
     while rem_s(squeeze_deadline) >= 11.0 and inc.best_n < ub:
         p3_iter += 1
         target_n = inc.best_n + 1
 
-        # Step 3.00 (wp23_cc only): Rust warm-start continuous-angle compactor on a close N+1 strip, first.
-        if cc_ready:
+        # Step 3.00 (wp23_cc step300 only): Rust warm-start continuous-angle compactor on a close N+1 strip, first.
+        if cc_ready and wp23_cc_stage == "step300":
             e_cc = best_overall_entry(target_n)
             n_cc = cc_cnt.get(target_n, 0)
             rem_cc = rem_s(squeeze_deadline)
@@ -1980,24 +2005,64 @@ def solve_wallpaper_router(
         if rem_b < 11.0:
             break
 
-        # Step 3.3: Razor-Fine / Deep Exploration 180-deg Rescue on Close Strips (<= +45 mm)!
+        # Step 3.3: Razor-Fine / Deep Exploration 180-deg Rescue (or Rust continuous_compact.rs in wp23_cc_p33)!
         best_e = best_overall_entry(target_n)
         rc = rescue_cnt.get(target_n, 0)
         min_res_rem = 15.0 if (safe_deadline or (mode == "B" and tilt_deg > 0.0)) else 11.0
+        use_cc_step33 = bool(cc_ready and wp23_cc_stage == "step33" and rc < wp23_cc_max)
         if (
             can_squeeze
             and best_e is not None
-            and length < best_e[0] <= length + 45.0
+            and (
+                length < best_e[0] <= length + 45.0
+                or (use_cc_step33 and length < best_e[0] <= length + wp23_cc_reach)
+            )
             and rc < 3
             and rem_b >= min_res_rem
         ):
             rescue_cnt[target_n] = rc + 1
             cur_len, cur_t, cur_o, cur_v, src_tag = best_e
             r_pad = 4.5 if (safe_deadline or (mode == "B" and tilt_deg > 0.0)) else 1.5
-            r_sec = int(min(18, max(8, rem_b - r_pad)))
+            r_sec = int(min(wp23_cc_sec if use_cc_step33 else 18, max(8, rem_b - r_pad)))
             rev_flag = bool(policy.allow_180_flip and (rc % 2 == 0))
             ov_res = SQUEEZE_OVERRIDES_RAZOR if (cur_len <= length + 18.0) else tv2.SQUEEZE_OVERRIDES_EXPLORE
             min_rel = rescue_min_relief(cur_len, length, rc, tight_margin_rescue)
+            if use_cc_step33:
+                sq_res, out_res = wl.whole_strip_cc_squeeze(
+                    spyrrow_mod,
+                    data,
+                    pieces,
+                    cur_t,
+                    cur_o,
+                    cur_v,
+                    target_n=target_n,
+                    workers=workers,
+                    seconds=r_sec,
+                    seed=next(seeds),
+                    policy=policy,
+                    validate_fn=validate_layout,
+                )
+                logger.log(
+                    "wp23_cc",
+                    stage="step33",
+                    iter=p3_iter,
+                    idx=rc,
+                    target_n=target_n,
+                    src=src_tag,
+                    before=round(cur_len, 2),
+                    after=round(out_res, 2) if math.isfinite(out_res) else None,
+                    sec=r_sec,
+                )
+                if sq_res is not None and out_res < cur_len - 0.02:
+                    best_strip_all[target_n] = (out_res, [sq_res], [0.0], [0], f"p3_cc_{rc}")
+                    if out_res <= length - tv2.EPSILON:
+                        doc = tv2.combine_chain_to_contest([sq_res], [0.0], [0], pieces)
+                        if inc.try_adopt(doc, f"p3_cc_{rc}"):
+                            if inc.best_n >= ub:
+                                logger.log("done", reason="reached_ub_cc", best_n=inc.best_n)
+                                return
+                            continue
+                continue
             if tight_y_rescue:
                 sq_res, out_res = wl.whole_strip_spyrrow_squeeze_tight_y(
                     spyrrow_mod,

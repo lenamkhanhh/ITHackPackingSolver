@@ -49,7 +49,14 @@ class TestWp23Variant(unittest.TestCase):
         extra = {k: prof.pop(k) for k in [k for k in prof if k.startswith("wp23_")]}
         self.assertEqual(prof, WP22_FINAL_Z)
         self.assertEqual(extra, {"wp23_cc": True, "wp23_cc_reach_mm": 60.0, "wp23_cc_sec": 18, "wp23_cc_max": 6})
-        self.assertEqual([n for n in tw.VARIANT_PROFILES if n.startswith("wp23_")], ["wp23_cc_z"])
+        self.assertEqual(
+            [n for n, p in tw.VARIANT_PROFILES.items() if p.get("wp23_cc")],
+            ["wp23_cc_z", "wp23_cc_p33"],
+        )
+        p33 = dict(tw.VARIANT_PROFILES["wp23_cc_p33"])
+        self.assertEqual(p33.get("wp23_cc_stage"), "step33")
+        self.assertIs(p33.get("smart_track_a"), True)
+        self.assertEqual(p33.get("wp23_cc_max"), 2)
         self.assertEqual(tw.variant_tilt_deg("wp23_cc_z", "Z"), 0.0)
 
     def test_cc_gate(self):
