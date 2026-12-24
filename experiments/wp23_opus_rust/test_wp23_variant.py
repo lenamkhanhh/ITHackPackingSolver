@@ -124,6 +124,21 @@ class TestWp23Variant(unittest.TestCase):
             if f["source"] != "plan_x.json":
                 self.assertTrue((ROOT / "experiments" / "wallpaper_router" / f["source"]).exists(), f["source"])
 
+    def test_encryption_block(self):
+        import build_wp21_configs as bwc
+
+        # the default is the historical block, key for key and in order
+        self.assertEqual(list(bwc.encryption_block().items()), [
+            ("secret_name", "MVP_ARTIFACT_KEY"), ("key_env", "MVP_ARTIFACT_KEY"), ("key_file_env", "MVP_ARTIFACT_KEY_FILE"),
+            ("auto_discover_git_key", True), ("cipher", "aes-256-cbc"), ("pbkdf2_iter", 200000),
+        ])
+        b = bwc.encryption_block("WP23_ARTIFACT_KEY", "wp23-artifact-20261224.key")
+        self.assertEqual((b["secret_name"], b["key_env"], b["key_file_env"], b["git_key_filename"]),
+                         ("WP23_ARTIFACT_KEY", "WP23_ARTIFACT_KEY", "WP23_ARTIFACT_KEY_FILE", "wp23-artifact-20261224.key"))
+        src = (HERE / "gha" / "setup_wave_key.py").read_text(encoding="utf-8")
+        self.assertIn('refusing to overwrite the shared team secret MVP_ARTIFACT_KEY', src)
+        self.assertNotIn("print(key", src)
+
     def test_committed_wave(self):
         import json
 

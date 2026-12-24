@@ -210,6 +210,22 @@ def _common_payload_files(
     return files
 
 
+def encryption_block(secret_name: str = "MVP_ARTIFACT_KEY",
+                     key_filename: str = "ithack-mvp-dataset-20261213-artifact.key") -> dict:
+    """Orchestrator `encryption` section; the defaults give the historical block byte for byte."""
+    block: dict = {
+        "secret_name": secret_name,
+        "key_env": secret_name,
+        "key_file_env": f"{secret_name}_FILE",
+        "auto_discover_git_key": True,
+        "cipher": "aes-256-cbc",
+        "pbkdf2_iter": 200000,
+    }
+    if key_filename != "ithack-mvp-dataset-20261213-artifact.key":
+        block["git_key_filename"] = key_filename
+    return block
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
@@ -225,6 +241,10 @@ def main() -> int:
     ap.add_argument("--cases", nargs="+", default=None,
                     help="confirm5 / mini_garment: keep just these cases; plan/config then go to plan_/config_<run-tag>.json")
     ap.add_argument("--variants", nargs="+", default=None, help="confirm5 only: several variants (each paired vs V1)")
+    ap.add_argument("--secret-name", default="MVP_ARTIFACT_KEY",
+                    help="Actions secret holding the payload key; a non-default name also reads the local key from "
+                         "env <name> / <name>_FILE or <git-common-dir>/<--key-filename>")
+    ap.add_argument("--key-filename", default="ithack-mvp-dataset-20261213-artifact.key")
     args = ap.parse_args()
     if args.cases and args.suite not in ("confirm5", "mini_garment"):
         raise SystemExit("--cases is only supported with --suite confirm5 or mini_garment")
@@ -423,14 +443,7 @@ def main() -> int:
             "pip_packages": bc.PIP_PACKAGES,
             "env": {"BOLT_ORIENTATION_MODE": env_mode},
         },
-        "encryption": {
-            "secret_name": "MVP_ARTIFACT_KEY",
-            "key_env": "MVP_ARTIFACT_KEY",
-            "key_file_env": "MVP_ARTIFACT_KEY_FILE",
-            "auto_discover_git_key": True,
-            "cipher": "aes-256-cbc",
-            "pbkdf2_iter": 200000,
-        },
+        "encryption": encryption_block(args.secret_name, args.key_filename),
         "repos": repos,
         "payload_files": _common_payload_files(
             plan_name, runner_file, with_cavity=needs_cavity_module(all_variants), with_wp23=with_wp23

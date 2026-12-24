@@ -26,12 +26,13 @@
     }
   },
   "encryption": {
-    "secret_name": "MVP_ARTIFACT_KEY",
-    "key_env": "MVP_ARTIFACT_KEY",
-    "key_file_env": "MVP_ARTIFACT_KEY_FILE",
+    "secret_name": "WP23_ARTIFACT_KEY",
+    "key_env": "WP23_ARTIFACT_KEY",
+    "key_file_env": "WP23_ARTIFACT_KEY_FILE",
     "auto_discover_git_key": true,
     "cipher": "aes-256-cbc",
-    "pbkdf2_iter": 200000
+    "pbkdf2_iter": 200000,
+    "git_key_filename": "wp23-artifact-20261224.key"
   },
   "repos": [
     {

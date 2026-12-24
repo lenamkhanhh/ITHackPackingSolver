@@ -15,6 +15,12 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $env:PATH = "C:\Program Files\GitHub CLI;C:\Program Files\Git\usr\bin;" + $env:PATH
+# A sealed shard push is ~13 MB. With the gh credential helper, git's chunked POST (above the default 1 MiB
+# http.postBuffer) gets HTTP 401 and cannot be replayed; a 500 MB buffer makes it one replayable POST.
+# Passed through git's env config so neither the orchestrator nor the global git config changes.
+$env:GIT_CONFIG_COUNT = "1"
+$env:GIT_CONFIG_KEY_0 = "http.postBuffer"
+$env:GIT_CONFIG_VALUE_0 = "524288000"
 
 & gh auth status *> $null
 if ($LASTEXITCODE -ne 0) { throw "gh is not logged in: run  gh auth login  with an account that can push to the geo-sweeps repos" }

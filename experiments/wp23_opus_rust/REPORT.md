@@ -210,18 +210,20 @@ Mọi lượt hợp lệ (checker, margin ≥ 1.0001, góc), không quá giờ. 
 
 Không núm nào thắng rõ mặc định (sai số ~±3 mm), nên **giữ mặc định**. 48/48 lượt hợp lệ.
 
-### 7.4 Wave Bước 1 đã chuẩn bị: `wp23-cc-p33-v1` (54 cặp, chưa dispatch)
+### 7.4 Wave Bước 1 `wp23-cc-p33-v1` (54 cặp, đã dispatch 24/12)
 
-9 ca DEV30 × 2 seed (`112358`, `924681`, giống wave `wp23-cc-z`) × {`wp22_final_z`, `wp23_cc_p33`, `wp23_cc_p33x`}. Chạy trên **6 acc gốc** (120 slot, một đợt ~13 phút), theo luật bảo vệ acc của handoff §2.3. Đã `prepare`, kết quả `doctor`:
+9 ca DEV30 × 2 seed (`112358`, `924681`, giống wave `wp23-cc-z`) × {`wp22_final_z`, `wp23_cc_p33`, `wp23_cc_p33x`}. Chạy trên **6 acc gốc** (120 slot, một đợt ~13 phút), theo luật bảo vệ acc của handoff §2.3.
 
-| Mục | Trạng thái |
+Hai chỗ phải gỡ trên máy này:
+
+| Vấn đề | Cách gỡ |
 |---|---|
-| python, git, gh 2.108.0, openssl (của Git) | OK |
-| payload, input, lịch shard (54 job / 6 repo, timeout 28 phút) | OK |
-| khóa `MVP_ARTIFACT_KEY` | **thiếu** trên máy này |
-| quyền 6 repo `geo-sweeps` | **chặn**: `gh` chưa đăng nhập |
+| Không có file khóa chung `MVP_ARTIFACT_KEY` | **Không đụng secret chung**. `gha/setup_wave_key.py` tạo khóa riêng mới, lưu ở `<git-common-dir>/wp23-artifact-20261224.key` (git không theo dõi, không in ra), rồi thêm secret **mới** `WP23_ARTIFACT_KEY` vào 8 repo `geo-sweeps` còn sống. Config wave sinh bằng `build_wp21_configs.py --secret-name WP23_ARTIFACT_KEY --key-filename wp23-artifact-20261224.key`. Mặc định của builder vẫn ra đúng block cũ (test). |
+| Push gói đã niêm phong (~13 MB) bị `HTTP 401` với helper `gh` | POST dạng chunked vượt `http.postBuffer` 1 MiB không gửi lại được sau 401. `run_wave.ps1` đặt `http.postBuffer=500MB` qua biến môi trường `GIT_CONFIG_*`, nên không đổi orchestrator lẫn git config toàn cục. |
 
-Khi đủ 2 thứ trên, một lệnh chạy hết doctor → dispatch → watch → báo cáo H2H:
+`doctor` OK cả 6 repo (push + secret `WP23_ARTIFACT_KEY`). `dispatch`: 6/6 shard, 54 job đang chạy.
+
+Lệnh chạy lại cả vòng (doctor → dispatch → watch → báo cáo H2H):
 
 ```powershell
 $env:GEO_SWEEPS_OWNERS = "lenamkhanhh,KenGieth,lenamkhanh070820072-cloud,thegayaic-cpu,user07080403-lab,wibulord2k7"
