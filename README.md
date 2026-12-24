@@ -720,6 +720,7 @@ python -m unittest discover -s tools/gha_orchestrator/tests -p "test_*.py" -v
 
 | Muốn xem | Nơi lưu |
 |---|---|
+| **Research Brief Vòng 3 cho Claude Opus (Đột phá Lõi Rust trên `jagua-rs` / `sparrow`)** | [docs/CLAUDE_OPUS_ROUND3_RUST_CORE.md](docs/CLAUDE_OPUS_ROUND3_RUST_CORE.md) |
 | **Research Brief Vòng 2 cho Claude Opus (Mini Garment v2 + Log GHA thật + Big-Jump R2)** | [docs/CLAUDE_OPUS_ROUND2_BRIEF.md](docs/CLAUDE_OPUS_ROUND2_BRIEF.md), [docs/wp21_gha_diagnostics/](docs/wp21_gha_diagnostics/) |
 | **Research Brief Vòng 1 cho Claude Opus (Big-Jump + Mini Garment Suite + Validation Gates)** | [docs/CLAUDE_OPUS_RESEARCH_BRIEF.md](docs/CLAUDE_OPUS_RESEARCH_BRIEF.md) |
 | **Sổ tay Handoff Big-Jump (Sơ đồ tư duy, danh sách đã loại, hướng làm tiếp)** | [docs/HANDOFF_BIGJUMP.md](docs/HANDOFF_BIGJUMP.md) |
