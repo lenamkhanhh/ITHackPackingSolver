@@ -744,11 +744,14 @@ def whole_strip_cc_squeeze(
     policy: OrientationPolicy,
     validate_fn: Any,
     cc_overrides: dict[str, float] | None = None,
+    min_start_relief: float = 0.0,
 ) -> tuple[tv2.Tile | None, float]:
     """wp23: flatten a tile chain and run the Rust warm-start compactor on it (never longer, feasible only).
 
     Same instance, separation/relief ladder, export and `validate_fn` check as
     `whole_strip_spyrrow_squeeze_tight_y`; only the `overrides` (cc_mode > 0) select the compactor.
+    `min_start_relief` (wp23_cc_tight_relief) starts the relief ladder at least that high, i.e. a separation of
+    `SQUEEZE_SEPARATION - relief` (0.0048 -> ~1.0042 mm, the ladder already reaches 1.0018 mm).
     Returns `(None, inf)` when the build has no compactor (the solve rejects the override) or on failure.
     """
     if seconds < 5 or not tiles:
@@ -757,7 +760,7 @@ def whole_strip_cc_squeeze(
     counts: Counter[str] = Counter()
     for t in tiles:
         counts.update(t.counts)
-    init_relief = min(max(t.relief for t in tiles), tv2.SQUEEZE_RELIEF_MAX)
+    init_relief = min(max(max(t.relief for t in tiles), float(min_start_relief)), tv2.SQUEEZE_RELIEF_MAX)
     try:
         sq = squeeze_placed_spyrrow_tight_y(
             spyrrow_mod,

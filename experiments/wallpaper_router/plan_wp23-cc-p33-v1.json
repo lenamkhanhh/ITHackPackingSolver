@@ -1,0 +1,1255 @@
+{
+  "stage": "confirm5",
+  "budget": 300,
+  "cpus": 3,
+  "checker": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "variants": [
+    "wp22_final_z",
+    "wp23_cc_p33",
+    "wp23_cc_p33x"
+  ],
+  "jobs": [
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp22_final_z__set_000153_112358",
+      "slot": 0,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp22_final_z__set_000153_924681",
+      "slot": 1,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000384",
+      "group": 0,
+      "family": "9a6b844cdd44e81c1a1a7b30bf70bb63872867bdb63889932ef23fdf9a5a6ba8",
+      "sha256": "f688b6d9578f30dc429e517533fde7ccdab50462bcbe710c260b775b9951f7c6",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317574522868233,
+        "kit_area_mm2": 398788.81967749994,
+        "pieces_per_kit": 14,
+        "types": 7,
+        "vertices_max": 75
+      },
+      "seed": 112358,
+      "job": "wp22_final_z__set_000384_112358",
+      "slot": 2,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000384",
+      "group": 0,
+      "family": "9a6b844cdd44e81c1a1a7b30bf70bb63872867bdb63889932ef23fdf9a5a6ba8",
+      "sha256": "f688b6d9578f30dc429e517533fde7ccdab50462bcbe710c260b775b9951f7c6",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317574522868233,
+        "kit_area_mm2": 398788.81967749994,
+        "pieces_per_kit": 14,
+        "types": 7,
+        "vertices_max": 75
+      },
+      "seed": 924681,
+      "job": "wp22_final_z__set_000384_924681",
+      "slot": 3,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000836",
+      "group": 0,
+      "family": "ca0384af3856306ef7239808cbf615f56b1c8d68270a9b9284e81e7bfd7736fb",
+      "sha256": "80619e759bda6dea0833f93085ef1038a4e26ac8d90a4d10503d98c497d08483",
+      "features": {
+        "area_upper_bound": 37,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770712798489222,
+        "kit_area_mm2": 238821.39439149993,
+        "pieces_per_kit": 15,
+        "types": 6,
+        "vertices_max": 74
+      },
+      "seed": 112358,
+      "job": "wp22_final_z__set_000836_112358",
+      "slot": 4,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000836",
+      "group": 0,
+      "family": "ca0384af3856306ef7239808cbf615f56b1c8d68270a9b9284e81e7bfd7736fb",
+      "sha256": "80619e759bda6dea0833f93085ef1038a4e26ac8d90a4d10503d98c497d08483",
+      "features": {
+        "area_upper_bound": 37,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770712798489222,
+        "kit_area_mm2": 238821.39439149993,
+        "pieces_per_kit": 15,
+        "types": 6,
+        "vertices_max": 74
+      },
+      "seed": 924681,
+      "job": "wp22_final_z__set_000836_924681",
+      "slot": 5,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000347",
+      "group": 1,
+      "family": "105353e83c06791a720ee87b73ba7f9f770ad8f769ed502242b4dfb24044b257",
+      "sha256": "148ab4cb722d675bea5bec65a589644f193ed736274d6301a4d757e4027f14ec",
+      "features": {
+        "area_upper_bound": 42,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.9060907008507251,
+        "kit_area_mm2": 209954.59152,
+        "pieces_per_kit": 23,
+        "types": 11,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp22_final_z__set_000347_112358",
+      "slot": 0,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000347",
+      "group": 1,
+      "family": "105353e83c06791a720ee87b73ba7f9f770ad8f769ed502242b4dfb24044b257",
+      "sha256": "148ab4cb722d675bea5bec65a589644f193ed736274d6301a4d757e4027f14ec",
+      "features": {
+        "area_upper_bound": 42,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.9060907008507251,
+        "kit_area_mm2": 209954.59152,
+        "pieces_per_kit": 23,
+        "types": 11,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp22_final_z__set_000347_924681",
+      "slot": 1,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000879",
+      "group": 2,
+      "family": "c1ac05c97137ad616aa9d65d8f3e57221784fc2c3a77e0f43f922f8702fecc57",
+      "sha256": "3f3760fc5ec4cfd91176b848e095c9c51a0fa3f484d335ab5e2b3c939c8763f8",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41745977723460614,
+        "kit_area_mm2": 388592.1670285001,
+        "pieces_per_kit": 28,
+        "types": 12,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp22_final_z__set_000879_112358",
+      "slot": 2,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000879",
+      "group": 2,
+      "family": "c1ac05c97137ad616aa9d65d8f3e57221784fc2c3a77e0f43f922f8702fecc57",
+      "sha256": "3f3760fc5ec4cfd91176b848e095c9c51a0fa3f484d335ab5e2b3c939c8763f8",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41745977723460614,
+        "kit_area_mm2": 388592.1670285001,
+        "pieces_per_kit": 28,
+        "types": 12,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp22_final_z__set_000879_924681",
+      "slot": 3,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000264",
+      "group": 3,
+      "family": "e64eee035edebd6482e89a9c6a986fd18715bc9ce6a5bca8d04224ab702c66ae",
+      "sha256": "4e21be0da5a686727328d0e9c2e851a9d2965c491349f86fb7b43459fa90976f",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172727283140104,
+        "kit_area_mm2": 768683.1075140001,
+        "pieces_per_kit": 30,
+        "types": 16,
+        "vertices_max": 96
+      },
+      "seed": 112358,
+      "job": "wp22_final_z__set_000264_112358",
+      "slot": 4,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000264",
+      "group": 3,
+      "family": "e64eee035edebd6482e89a9c6a986fd18715bc9ce6a5bca8d04224ab702c66ae",
+      "sha256": "4e21be0da5a686727328d0e9c2e851a9d2965c491349f86fb7b43459fa90976f",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172727283140104,
+        "kit_area_mm2": 768683.1075140001,
+        "pieces_per_kit": 30,
+        "types": 16,
+        "vertices_max": 96
+      },
+      "seed": 924681,
+      "job": "wp22_final_z__set_000264_924681",
+      "slot": 5,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000850",
+      "group": 3,
+      "family": "fe97f8ec93e0248613b61c28a0ae3d2a432fdbfc37504b162065cc60864c2a4a",
+      "sha256": "b50c2d08276a965e15f67b0f50d5426fa30183cc2f4b55b4b35761354e84317e",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764908558814526,
+        "kit_area_mm2": 535728.10118,
+        "pieces_per_kit": 31,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp22_final_z__set_000850_112358",
+      "slot": 0,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000850",
+      "group": 3,
+      "family": "fe97f8ec93e0248613b61c28a0ae3d2a432fdbfc37504b162065cc60864c2a4a",
+      "sha256": "b50c2d08276a965e15f67b0f50d5426fa30183cc2f4b55b4b35761354e84317e",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764908558814526,
+        "kit_area_mm2": 535728.10118,
+        "pieces_per_kit": 31,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp22_final_z__set_000850_924681",
+      "slot": 1,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000174",
+      "group": 3,
+      "family": "848b494563016a6b329bffa695a89e7aa10a819c152306190dad6bbb4ee3d391",
+      "sha256": "19a6d8945bed533f67cc4209903e54c629d80b58d1f30b8507e267cbe4663401",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770678681518527,
+        "kit_area_mm2": 395985.2710585,
+        "pieces_per_kit": 31,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp22_final_z__set_000174_112358",
+      "slot": 2,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000174",
+      "group": 3,
+      "family": "848b494563016a6b329bffa695a89e7aa10a819c152306190dad6bbb4ee3d391",
+      "sha256": "19a6d8945bed533f67cc4209903e54c629d80b58d1f30b8507e267cbe4663401",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770678681518527,
+        "kit_area_mm2": 395985.2710585,
+        "pieces_per_kit": 31,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp22_final_z__set_000174_924681",
+      "slot": 3,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000650",
+      "group": 4,
+      "family": "ea9b8eee2595b034f50e6aba53798822033120a9036676e91d0cf7389b3659be",
+      "sha256": "30b11f8f69a535018e03a36a9df14a9e2fac4532eef509c0ea25bb39b878d970",
+      "features": {
+        "area_upper_bound": 18,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.834448054500178,
+        "kit_area_mm2": 476957.12127699994,
+        "pieces_per_kit": 35,
+        "types": 15,
+        "vertices_max": 75
+      },
+      "seed": 112358,
+      "job": "wp22_final_z__set_000650_112358",
+      "slot": 4,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000650",
+      "group": 4,
+      "family": "ea9b8eee2595b034f50e6aba53798822033120a9036676e91d0cf7389b3659be",
+      "sha256": "30b11f8f69a535018e03a36a9df14a9e2fac4532eef509c0ea25bb39b878d970",
+      "features": {
+        "area_upper_bound": 18,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.834448054500178,
+        "kit_area_mm2": 476957.12127699994,
+        "pieces_per_kit": 35,
+        "types": 15,
+        "vertices_max": 75
+      },
+      "seed": 924681,
+      "job": "wp22_final_z__set_000650_924681",
+      "slot": 5,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp22_final_z"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33__set_000153_112358",
+      "slot": 0,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33__set_000153_924681",
+      "slot": 1,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000384",
+      "group": 0,
+      "family": "9a6b844cdd44e81c1a1a7b30bf70bb63872867bdb63889932ef23fdf9a5a6ba8",
+      "sha256": "f688b6d9578f30dc429e517533fde7ccdab50462bcbe710c260b775b9951f7c6",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317574522868233,
+        "kit_area_mm2": 398788.81967749994,
+        "pieces_per_kit": 14,
+        "types": 7,
+        "vertices_max": 75
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33__set_000384_112358",
+      "slot": 2,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000384",
+      "group": 0,
+      "family": "9a6b844cdd44e81c1a1a7b30bf70bb63872867bdb63889932ef23fdf9a5a6ba8",
+      "sha256": "f688b6d9578f30dc429e517533fde7ccdab50462bcbe710c260b775b9951f7c6",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317574522868233,
+        "kit_area_mm2": 398788.81967749994,
+        "pieces_per_kit": 14,
+        "types": 7,
+        "vertices_max": 75
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33__set_000384_924681",
+      "slot": 3,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000836",
+      "group": 0,
+      "family": "ca0384af3856306ef7239808cbf615f56b1c8d68270a9b9284e81e7bfd7736fb",
+      "sha256": "80619e759bda6dea0833f93085ef1038a4e26ac8d90a4d10503d98c497d08483",
+      "features": {
+        "area_upper_bound": 37,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770712798489222,
+        "kit_area_mm2": 238821.39439149993,
+        "pieces_per_kit": 15,
+        "types": 6,
+        "vertices_max": 74
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33__set_000836_112358",
+      "slot": 4,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000836",
+      "group": 0,
+      "family": "ca0384af3856306ef7239808cbf615f56b1c8d68270a9b9284e81e7bfd7736fb",
+      "sha256": "80619e759bda6dea0833f93085ef1038a4e26ac8d90a4d10503d98c497d08483",
+      "features": {
+        "area_upper_bound": 37,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770712798489222,
+        "kit_area_mm2": 238821.39439149993,
+        "pieces_per_kit": 15,
+        "types": 6,
+        "vertices_max": 74
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33__set_000836_924681",
+      "slot": 5,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000347",
+      "group": 1,
+      "family": "105353e83c06791a720ee87b73ba7f9f770ad8f769ed502242b4dfb24044b257",
+      "sha256": "148ab4cb722d675bea5bec65a589644f193ed736274d6301a4d757e4027f14ec",
+      "features": {
+        "area_upper_bound": 42,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.9060907008507251,
+        "kit_area_mm2": 209954.59152,
+        "pieces_per_kit": 23,
+        "types": 11,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33__set_000347_112358",
+      "slot": 0,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000347",
+      "group": 1,
+      "family": "105353e83c06791a720ee87b73ba7f9f770ad8f769ed502242b4dfb24044b257",
+      "sha256": "148ab4cb722d675bea5bec65a589644f193ed736274d6301a4d757e4027f14ec",
+      "features": {
+        "area_upper_bound": 42,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.9060907008507251,
+        "kit_area_mm2": 209954.59152,
+        "pieces_per_kit": 23,
+        "types": 11,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33__set_000347_924681",
+      "slot": 1,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000879",
+      "group": 2,
+      "family": "c1ac05c97137ad616aa9d65d8f3e57221784fc2c3a77e0f43f922f8702fecc57",
+      "sha256": "3f3760fc5ec4cfd91176b848e095c9c51a0fa3f484d335ab5e2b3c939c8763f8",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41745977723460614,
+        "kit_area_mm2": 388592.1670285001,
+        "pieces_per_kit": 28,
+        "types": 12,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33__set_000879_112358",
+      "slot": 2,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000879",
+      "group": 2,
+      "family": "c1ac05c97137ad616aa9d65d8f3e57221784fc2c3a77e0f43f922f8702fecc57",
+      "sha256": "3f3760fc5ec4cfd91176b848e095c9c51a0fa3f484d335ab5e2b3c939c8763f8",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41745977723460614,
+        "kit_area_mm2": 388592.1670285001,
+        "pieces_per_kit": 28,
+        "types": 12,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33__set_000879_924681",
+      "slot": 3,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000264",
+      "group": 3,
+      "family": "e64eee035edebd6482e89a9c6a986fd18715bc9ce6a5bca8d04224ab702c66ae",
+      "sha256": "4e21be0da5a686727328d0e9c2e851a9d2965c491349f86fb7b43459fa90976f",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172727283140104,
+        "kit_area_mm2": 768683.1075140001,
+        "pieces_per_kit": 30,
+        "types": 16,
+        "vertices_max": 96
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33__set_000264_112358",
+      "slot": 4,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000264",
+      "group": 3,
+      "family": "e64eee035edebd6482e89a9c6a986fd18715bc9ce6a5bca8d04224ab702c66ae",
+      "sha256": "4e21be0da5a686727328d0e9c2e851a9d2965c491349f86fb7b43459fa90976f",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172727283140104,
+        "kit_area_mm2": 768683.1075140001,
+        "pieces_per_kit": 30,
+        "types": 16,
+        "vertices_max": 96
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33__set_000264_924681",
+      "slot": 5,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000850",
+      "group": 3,
+      "family": "fe97f8ec93e0248613b61c28a0ae3d2a432fdbfc37504b162065cc60864c2a4a",
+      "sha256": "b50c2d08276a965e15f67b0f50d5426fa30183cc2f4b55b4b35761354e84317e",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764908558814526,
+        "kit_area_mm2": 535728.10118,
+        "pieces_per_kit": 31,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33__set_000850_112358",
+      "slot": 0,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000850",
+      "group": 3,
+      "family": "fe97f8ec93e0248613b61c28a0ae3d2a432fdbfc37504b162065cc60864c2a4a",
+      "sha256": "b50c2d08276a965e15f67b0f50d5426fa30183cc2f4b55b4b35761354e84317e",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764908558814526,
+        "kit_area_mm2": 535728.10118,
+        "pieces_per_kit": 31,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33__set_000850_924681",
+      "slot": 1,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000174",
+      "group": 3,
+      "family": "848b494563016a6b329bffa695a89e7aa10a819c152306190dad6bbb4ee3d391",
+      "sha256": "19a6d8945bed533f67cc4209903e54c629d80b58d1f30b8507e267cbe4663401",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770678681518527,
+        "kit_area_mm2": 395985.2710585,
+        "pieces_per_kit": 31,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33__set_000174_112358",
+      "slot": 2,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000174",
+      "group": 3,
+      "family": "848b494563016a6b329bffa695a89e7aa10a819c152306190dad6bbb4ee3d391",
+      "sha256": "19a6d8945bed533f67cc4209903e54c629d80b58d1f30b8507e267cbe4663401",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770678681518527,
+        "kit_area_mm2": 395985.2710585,
+        "pieces_per_kit": 31,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33__set_000174_924681",
+      "slot": 3,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000650",
+      "group": 4,
+      "family": "ea9b8eee2595b034f50e6aba53798822033120a9036676e91d0cf7389b3659be",
+      "sha256": "30b11f8f69a535018e03a36a9df14a9e2fac4532eef509c0ea25bb39b878d970",
+      "features": {
+        "area_upper_bound": 18,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.834448054500178,
+        "kit_area_mm2": 476957.12127699994,
+        "pieces_per_kit": 35,
+        "types": 15,
+        "vertices_max": 75
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33__set_000650_112358",
+      "slot": 4,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000650",
+      "group": 4,
+      "family": "ea9b8eee2595b034f50e6aba53798822033120a9036676e91d0cf7389b3659be",
+      "sha256": "30b11f8f69a535018e03a36a9df14a9e2fac4532eef509c0ea25bb39b878d970",
+      "features": {
+        "area_upper_bound": 18,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.834448054500178,
+        "kit_area_mm2": 476957.12127699994,
+        "pieces_per_kit": 35,
+        "types": 15,
+        "vertices_max": 75
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33__set_000650_924681",
+      "slot": 5,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33x__set_000153_112358",
+      "slot": 0,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33x__set_000153_924681",
+      "slot": 1,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000384",
+      "group": 0,
+      "family": "9a6b844cdd44e81c1a1a7b30bf70bb63872867bdb63889932ef23fdf9a5a6ba8",
+      "sha256": "f688b6d9578f30dc429e517533fde7ccdab50462bcbe710c260b775b9951f7c6",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317574522868233,
+        "kit_area_mm2": 398788.81967749994,
+        "pieces_per_kit": 14,
+        "types": 7,
+        "vertices_max": 75
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33x__set_000384_112358",
+      "slot": 2,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000384",
+      "group": 0,
+      "family": "9a6b844cdd44e81c1a1a7b30bf70bb63872867bdb63889932ef23fdf9a5a6ba8",
+      "sha256": "f688b6d9578f30dc429e517533fde7ccdab50462bcbe710c260b775b9951f7c6",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317574522868233,
+        "kit_area_mm2": 398788.81967749994,
+        "pieces_per_kit": 14,
+        "types": 7,
+        "vertices_max": 75
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33x__set_000384_924681",
+      "slot": 3,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000836",
+      "group": 0,
+      "family": "ca0384af3856306ef7239808cbf615f56b1c8d68270a9b9284e81e7bfd7736fb",
+      "sha256": "80619e759bda6dea0833f93085ef1038a4e26ac8d90a4d10503d98c497d08483",
+      "features": {
+        "area_upper_bound": 37,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770712798489222,
+        "kit_area_mm2": 238821.39439149993,
+        "pieces_per_kit": 15,
+        "types": 6,
+        "vertices_max": 74
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33x__set_000836_112358",
+      "slot": 4,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000836",
+      "group": 0,
+      "family": "ca0384af3856306ef7239808cbf615f56b1c8d68270a9b9284e81e7bfd7736fb",
+      "sha256": "80619e759bda6dea0833f93085ef1038a4e26ac8d90a4d10503d98c497d08483",
+      "features": {
+        "area_upper_bound": 37,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770712798489222,
+        "kit_area_mm2": 238821.39439149993,
+        "pieces_per_kit": 15,
+        "types": 6,
+        "vertices_max": 74
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33x__set_000836_924681",
+      "slot": 5,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000347",
+      "group": 1,
+      "family": "105353e83c06791a720ee87b73ba7f9f770ad8f769ed502242b4dfb24044b257",
+      "sha256": "148ab4cb722d675bea5bec65a589644f193ed736274d6301a4d757e4027f14ec",
+      "features": {
+        "area_upper_bound": 42,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.9060907008507251,
+        "kit_area_mm2": 209954.59152,
+        "pieces_per_kit": 23,
+        "types": 11,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33x__set_000347_112358",
+      "slot": 0,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000347",
+      "group": 1,
+      "family": "105353e83c06791a720ee87b73ba7f9f770ad8f769ed502242b4dfb24044b257",
+      "sha256": "148ab4cb722d675bea5bec65a589644f193ed736274d6301a4d757e4027f14ec",
+      "features": {
+        "area_upper_bound": 42,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.9060907008507251,
+        "kit_area_mm2": 209954.59152,
+        "pieces_per_kit": 23,
+        "types": 11,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33x__set_000347_924681",
+      "slot": 1,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000879",
+      "group": 2,
+      "family": "c1ac05c97137ad616aa9d65d8f3e57221784fc2c3a77e0f43f922f8702fecc57",
+      "sha256": "3f3760fc5ec4cfd91176b848e095c9c51a0fa3f484d335ab5e2b3c939c8763f8",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41745977723460614,
+        "kit_area_mm2": 388592.1670285001,
+        "pieces_per_kit": 28,
+        "types": 12,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33x__set_000879_112358",
+      "slot": 2,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000879",
+      "group": 2,
+      "family": "c1ac05c97137ad616aa9d65d8f3e57221784fc2c3a77e0f43f922f8702fecc57",
+      "sha256": "3f3760fc5ec4cfd91176b848e095c9c51a0fa3f484d335ab5e2b3c939c8763f8",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41745977723460614,
+        "kit_area_mm2": 388592.1670285001,
+        "pieces_per_kit": 28,
+        "types": 12,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33x__set_000879_924681",
+      "slot": 3,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000264",
+      "group": 3,
+      "family": "e64eee035edebd6482e89a9c6a986fd18715bc9ce6a5bca8d04224ab702c66ae",
+      "sha256": "4e21be0da5a686727328d0e9c2e851a9d2965c491349f86fb7b43459fa90976f",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172727283140104,
+        "kit_area_mm2": 768683.1075140001,
+        "pieces_per_kit": 30,
+        "types": 16,
+        "vertices_max": 96
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33x__set_000264_112358",
+      "slot": 4,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000264",
+      "group": 3,
+      "family": "e64eee035edebd6482e89a9c6a986fd18715bc9ce6a5bca8d04224ab702c66ae",
+      "sha256": "4e21be0da5a686727328d0e9c2e851a9d2965c491349f86fb7b43459fa90976f",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172727283140104,
+        "kit_area_mm2": 768683.1075140001,
+        "pieces_per_kit": 30,
+        "types": 16,
+        "vertices_max": 96
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33x__set_000264_924681",
+      "slot": 5,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000850",
+      "group": 3,
+      "family": "fe97f8ec93e0248613b61c28a0ae3d2a432fdbfc37504b162065cc60864c2a4a",
+      "sha256": "b50c2d08276a965e15f67b0f50d5426fa30183cc2f4b55b4b35761354e84317e",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764908558814526,
+        "kit_area_mm2": 535728.10118,
+        "pieces_per_kit": 31,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33x__set_000850_112358",
+      "slot": 0,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000850",
+      "group": 3,
+      "family": "fe97f8ec93e0248613b61c28a0ae3d2a432fdbfc37504b162065cc60864c2a4a",
+      "sha256": "b50c2d08276a965e15f67b0f50d5426fa30183cc2f4b55b4b35761354e84317e",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764908558814526,
+        "kit_area_mm2": 535728.10118,
+        "pieces_per_kit": 31,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33x__set_000850_924681",
+      "slot": 1,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000174",
+      "group": 3,
+      "family": "848b494563016a6b329bffa695a89e7aa10a819c152306190dad6bbb4ee3d391",
+      "sha256": "19a6d8945bed533f67cc4209903e54c629d80b58d1f30b8507e267cbe4663401",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770678681518527,
+        "kit_area_mm2": 395985.2710585,
+        "pieces_per_kit": 31,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33x__set_000174_112358",
+      "slot": 2,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000174",
+      "group": 3,
+      "family": "848b494563016a6b329bffa695a89e7aa10a819c152306190dad6bbb4ee3d391",
+      "sha256": "19a6d8945bed533f67cc4209903e54c629d80b58d1f30b8507e267cbe4663401",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770678681518527,
+        "kit_area_mm2": 395985.2710585,
+        "pieces_per_kit": 31,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33x__set_000174_924681",
+      "slot": 3,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000650",
+      "group": 4,
+      "family": "ea9b8eee2595b034f50e6aba53798822033120a9036676e91d0cf7389b3659be",
+      "sha256": "30b11f8f69a535018e03a36a9df14a9e2fac4532eef509c0ea25bb39b878d970",
+      "features": {
+        "area_upper_bound": 18,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.834448054500178,
+        "kit_area_mm2": 476957.12127699994,
+        "pieces_per_kit": 35,
+        "types": 15,
+        "vertices_max": 75
+      },
+      "seed": 112358,
+      "job": "wp23_cc_p33x__set_000650_112358",
+      "slot": 4,
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "variant": "wp23_cc_p33x"
+    },
+    {
+      "case": "set_000650",
+      "group": 4,
+      "family": "ea9b8eee2595b034f50e6aba53798822033120a9036676e91d0cf7389b3659be",
+      "sha256": "30b11f8f69a535018e03a36a9df14a9e2fac4532eef509c0ea25bb39b878d970",
+      "features": {
+        "area_upper_bound": 18,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.834448054500178,
+        "kit_area_mm2": 476957.12127699994,
+        "pieces_per_kit": 35,
+        "types": 15,
+        "vertices_max": 75
+      },
+      "seed": 924681,
+      "job": "wp23_cc_p33x__set_000650_924681",
+      "slot": 5,
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "variant": "wp23_cc_p33x"
+    }
+  ]
+}

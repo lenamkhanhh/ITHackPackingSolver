@@ -387,7 +387,52 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "wp23_cc_sec": 18,
         "wp23_cc_max": 2,
     },
+    # --- wp23_cc_p33x: wp23_cc_p33 + (1) tight-margin start relief (sep ~1.004 mm) for cc calls on strips <= L+16 mm,
+    # (2) Phase 4a: the idle tail before the SLP finisher (<= wp23_cc_final_max_s) goes to one more cc call on a strip
+    # <= L + wp23_cc_final_reach_mm; Phase 3 ends wp23_cc_final_reserve_s earlier ONLY while such a strip exists.
+    # Opt-in; same Step 3.3 placement and limits as wp23_cc_p33.
+    "wp23_cc_p33x": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 45.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "tight_y_rescue": True,
+        "clean_flat_guard": True,
+        "wall_override_pp": 0.020,
+        "safe_deadline": True,
+        "rem_rebuild_quick": True,
+        "smart_track_a": True,
+        "wp23_cc": True,
+        "wp23_cc_stage": "step33",
+        "wp23_cc_reach_mm": 50.0,
+        "wp23_cc_sec": 18,
+        "wp23_cc_max": 2,
+        "wp23_cc_tight_relief": True,
+        "wp23_cc_final": True,
+        "wp23_cc_final_reach_mm": 60.0,
+        "wp23_cc_final_max_s": 12,
+        "wp23_cc_final_reserve_s": 8.0,
+    },
 }
+
+
+def wp23_cc_final_reserve_s(prof: dict[str, Any]) -> float:
+    """Seconds taken off the Phase-3 squeeze deadline so the Phase 4a compactor tail always fits. 0 when off."""
+    if not prof.get("wp23_cc_final", False):
+        return 0.0
+    return max(0.0, float(prof.get("wp23_cc_final_reserve_s", 0.0)))
+
+
+def wp23_cc_final_seconds(rem_to_work_deadline: float, max_s: float, keep_s: float = 4.5) -> int:
+    """Phase 4a budget: the idle tail minus `keep_s` (export, adoption, SLP), capped; < 5 means skip."""
+    if not math.isfinite(rem_to_work_deadline):
+        return 0
+    return int(max(0.0, min(float(max_s), float(rem_to_work_deadline) - float(keep_s))))
 
 
 def wall_cand_passes_gate(
@@ -733,6 +778,10 @@ def solve_wallpaper_router(
     wp23_cc_reach = float(prof.get("wp23_cc_reach_mm", 60.0))
     wp23_cc_sec = int(prof.get("wp23_cc_sec", 18))
     wp23_cc_max = int(prof.get("wp23_cc_max", 6))
+    wp23_cc_tight_relief = bool(prof.get("wp23_cc_tight_relief", False))
+    wp23_cc_final = bool(prof.get("wp23_cc_final", False))
+    wp23_cc_final_reach = float(prof.get("wp23_cc_final_reach_mm", 60.0))
+    wp23_cc_final_max_s = float(prof.get("wp23_cc_final_max_s", 12))
     if cavity_on:
         _cav_dir = SCRIPT_DIR.parent / "wp22_opus_r2" / "cavity"  # repo layout; on GHA cavity_lns.py sits next to trial.py
         if _cav_dir.is_dir() and str(_cav_dir) not in sys.path:
@@ -1722,10 +1771,19 @@ def solve_wallpaper_router(
     cc_ready = bool(wp23_cc and can_squeeze and getattr(spyrrow_mod, "__wp23_cc__", False))
     if wp23_cc:
         logger.log("wp23_cc_ready", ready=cc_ready, stage=wp23_cc_stage, reach_mm=wp23_cc_reach, sec=wp23_cc_sec, max_calls=wp23_cc_max)
+    # wp23_cc_final: Phase 3 ends `fin_reserve` s earlier, but only while the best N+1 strip is in the Phase 4a reach.
+    sq_dl_full = squeeze_deadline
+    fin_reserve = wp23_cc_final_reserve_s(prof) if cc_ready else 0.0
 
     while rem_s(squeeze_deadline) >= 11.0 and inc.best_n < ub:
         p3_iter += 1
         target_n = inc.best_n + 1
+        if fin_reserve > 0.0:
+            e_fr = best_overall_entry(target_n)
+            near_fr = e_fr is not None and length < e_fr[0] <= length + wp23_cc_final_reach
+            squeeze_deadline = sq_dl_full - (fin_reserve if near_fr else 0.0)
+            if rem_s(squeeze_deadline) < 11.0:
+                break
 
         # Step 3.00 (wp23_cc step300 only): Rust warm-start continuous-angle compactor on a close N+1 strip, first.
         if cc_ready and wp23_cc_stage == "step300":
@@ -2041,6 +2099,7 @@ def solve_wallpaper_router(
                     seed=next(seeds),
                     policy=policy,
                     validate_fn=validate_layout,
+                    min_start_relief=rescue_min_relief(cur_len, length, rc, wp23_cc_tight_relief),
                 )
                 logger.log(
                     "wp23_cc",
@@ -2209,6 +2268,29 @@ def solve_wallpaper_router(
                 "wp22_cavity_done", target_n=cav_t, src=c_src, before=round(c_len, 2), ok=bool(c_info.get("ok")),
                 reason=c_info.get("reason"), after=c_info.get("extent_out"), gain_mm=c_info.get("gain_mm"), adopted=adopted_c,
             )
+
+    # ------------------------------------------------------------------
+    # Phase 4a (wp23_cc_final only): the idle tail before the SLP finisher -> one more Rust compactor call
+    # ------------------------------------------------------------------
+    if cc_ready and wp23_cc_final and inc.best_n < ub:
+        t_fin = inc.best_n + 1
+        e_fin = best_overall_entry(t_fin)
+        fin_sec = wp23_cc_final_seconds(rem_s(work_deadline), wp23_cc_final_max_s)
+        if e_fin is not None and length < e_fin[0] <= length + wp23_cc_final_reach and fin_sec >= 5:
+            f_len, f_t, f_o, f_v, f_src = e_fin
+            sq_f, out_f = wl.whole_strip_cc_squeeze(
+                spyrrow_mod, data, pieces, f_t, f_o, f_v, target_n=t_fin, workers=workers, seconds=fin_sec,
+                seed=next(seeds), policy=policy, validate_fn=validate_layout,
+                min_start_relief=rescue_min_relief(f_len, length, 0, wp23_cc_tight_relief),
+            )
+            logger.log(
+                "wp23_cc", stage="final", iter=p3_iter, idx=0, target_n=t_fin, src=f_src, before=round(f_len, 2),
+                after=round(out_f, 2) if math.isfinite(out_f) else None, sec=fin_sec,
+            )
+            if sq_f is not None and out_f < f_len - 0.02:
+                best_strip_all[t_fin] = (out_f, [sq_f], [0.0], [0], "p4_cc_final")
+                if out_f <= length - tv2.EPSILON:
+                    inc.try_adopt(tv2.combine_chain_to_contest([sq_f], [0.0], [0], pieces), "p4_cc_final")
 
     # ------------------------------------------------------------------
     # Phase 4 (~290-294.5s, <= 4.2s): Coupled Rigid-Body HiGHS SLP Finisher

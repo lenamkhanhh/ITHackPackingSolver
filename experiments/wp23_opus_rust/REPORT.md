@@ -175,7 +175,66 @@ Cách đọc kết quả: so `wp23_cc_z` với `wp22_final_z` theo từng (ca, s
 - Mũi 2 (lưới góc theo hình học, tinh lưới quanh `θ*`) và Mũi 3 (góc riêng từng mảnh, Mini Garment B/C) chưa làm, vì Mũi 1 đã GO và Commit 2 là bước kế.
 - Bộ nén đã giữ luật góc từng mảnh (`AllowedOrientations`). Ở Mode B/S nó chỉ dịch mảnh. Hiệu quả ở B/S chưa đo.
 
-## 7. Tái lập
+## 7. E2E tối 24/12 (theo `docs/HANDOFF_OPUS_E2E_TONIGHT.md`)
+
+### 7.1 Kết quả wave `wp23-cc-z` (đội GHA chạy, `results/wallpaper_router/report_wp23_cc_z_36pairs.json`)
+
+Lõi Rust chạy tốt trên Linux: 19/20 lần gọi rút ngắn dải, trung bình −11.8 mm, tối đa −57.3 mm, 3 lần kéo thẳng xuống `< 6000 mm`, 0 invalid, 0 timeout. Nhưng H2H với `wp22_final_z` là `0W/16T/2L`, vì Step 3.00 lấy giờ của Track W/B (`set_000264` gọi 5 lần = 90 s). Chủ đã thêm **`wp23_cc_p33`**: bộ nén ở Step 3.3, thay deep rescue, tầm 50 mm, tối đa 2 lần.
+
+### 7.2 Biến thể mới **`wp23_cc_p33x`** = `wp23_cc_p33` + 2 núm
+
+| Núm | Làm gì | Lý do |
+|---|---|---|
+| `wp23_cc_tight_relief` | lần gọi `cc` trên dải `≤ L+16 mm` bắt đầu ở relief `0.0048` (sep ≈ 1.004 mm) | ý Bước 2.1 của handoff; thang relief cũ đã xuống tới 1.0018 mm |
+| `wp23_cc_final` (+ `reach 60 mm`, `max 12 s`, `reserve 8 s`) | **Phase 4a**: thời gian còn lại trước SLP đi cho thêm 1 lần `cc` nếu dải N+1 `≤ L+60`. Phase 3 kết thúc sớm 8 s **chỉ khi** đang có dải như vậy | đuôi chạy thường bị bỏ phí. SLP chỉ rút ~1 mm, `cc` rút 10–50 mm trong 12 s |
+
+Kiểm local (smoke 60 s, seed 4242, `smoke/cc_z_60s`, `smoke/p33_60s`, `smoke/p33x_60s`):
+
+| Ca | `wp23_cc_z` | `wp23_cc_p33` | **`wp23_cc_p33x`** |
+|---|---:|---:|---:|
+| `set_000264` | N=9 | N=9 | **N=10** (Phase 4a: `6017.2 → 5985.1`, nguồn `p4_cc_final`) |
+| `set_000347` | N=37 | — | N=37 (dải N+1 `6069.8` ngoài tầm, không gọi) |
+
+Mọi lượt hợp lệ (checker, margin ≥ 1.0001, góc), không quá giờ. Smoke 60 s chỉ chứng minh cơ chế chạy đúng, không đo được lợi ích ở 300 s.
+
+### 7.3 Dò núm `cc2` local (P3, 4 dải bão hòa × 2 seed, 18 s × 3 CPU, `probes/out/P3_screen.jsonl`)
+
+| Núm | TB rút (mm) |
+|---|---:|
+| mặc định | **26.0** |
+| `cmpr_iters=10` | 26.4 |
+| `cc_step0=3, step_max=10` | 24.8 |
+| `cc_local_n=32` | 23.8 |
+| `cc_cont_n=0` | 22.3 |
+| `cmpr_iters=24, strikes=3` | 20.0 |
+
+Không núm nào thắng rõ mặc định (sai số ~±3 mm), nên **giữ mặc định**. 48/48 lượt hợp lệ.
+
+### 7.4 Wave Bước 1 đã chuẩn bị: `wp23-cc-p33-v1` (54 cặp, chưa dispatch)
+
+9 ca DEV30 × 2 seed (`112358`, `924681`, giống wave `wp23-cc-z`) × {`wp22_final_z`, `wp23_cc_p33`, `wp23_cc_p33x`}. Chạy trên **6 acc gốc** (120 slot, một đợt ~13 phút), theo luật bảo vệ acc của handoff §2.3. Đã `prepare`, kết quả `doctor`:
+
+| Mục | Trạng thái |
+|---|---|
+| python, git, gh 2.108.0, openssl (của Git) | OK |
+| payload, input, lịch shard (54 job / 6 repo, timeout 28 phút) | OK |
+| khóa `MVP_ARTIFACT_KEY` | **thiếu** trên máy này |
+| quyền 6 repo `geo-sweeps` | **chặn**: `gh` chưa đăng nhập |
+
+Khi đủ 2 thứ trên, một lệnh chạy hết doctor → dispatch → watch → báo cáo H2H:
+
+```powershell
+$env:GEO_SWEEPS_OWNERS = "lenamkhanhh,KenGieth,lenamkhanh070820072-cloud,thegayaic-cpu,user07080403-lab,wibulord2k7"
+powershell -ExecutionPolicy Bypass -File experiments\wp23_opus_rust\gha\run_wave.ps1 `
+  -Config experiments\wallpaper_router\config_wp23-cc-p33-v1.json -Base wp22_final_z -New wp23_cc_p33x `
+  -Report results\wallpaper_router\report_wp23_cc_p33_v1.json
+python experiments\wp23_opus_rust\gha\h2h_report.py --run-dir bench\work\wallpaper_router\wp23-cc-p33-v1 `
+  --base wp22_final_z --new wp23_cc_p33 --out results\wallpaper_router\report_wp23_cc_p33_v1_p33.json
+```
+
+`gha/h2h_report.py` đọc `batches/*/out/pair.json` và `trial/events.jsonl` (có test `test_h2h_report.py`). Nó ra: từng biến thể vs V1 (W/T/L, Δcov, bootstrap theo family), H2H theo (ca, seed), và số liệu `wp23_cc` (số lần gọi theo stage, mm rút, số lần thắng trực tiếp `p3_cc_*` / `p4_cc_final`).
+
+## 8. Tái lập
 
 ```powershell
 # build (Windows; GHA dùng build_spyrrow_bigjump.sh không đổi, xem Commit 2)

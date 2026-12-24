@@ -51,13 +51,42 @@ class TestWp23Variant(unittest.TestCase):
         self.assertEqual(extra, {"wp23_cc": True, "wp23_cc_reach_mm": 60.0, "wp23_cc_sec": 18, "wp23_cc_max": 6})
         self.assertEqual(
             [n for n, p in tw.VARIANT_PROFILES.items() if p.get("wp23_cc")],
-            ["wp23_cc_z", "wp23_cc_p33"],
+            ["wp23_cc_z", "wp23_cc_p33", "wp23_cc_p33x"],
         )
         p33 = dict(tw.VARIANT_PROFILES["wp23_cc_p33"])
         self.assertEqual(p33.get("wp23_cc_stage"), "step33")
         self.assertIs(p33.get("smart_track_a"), True)
         self.assertEqual(p33.get("wp23_cc_max"), 2)
         self.assertEqual(tw.variant_tilt_deg("wp23_cc_z", "Z"), 0.0)
+
+    def test_p33x_is_p33_plus_two_knobs(self):
+        import trial_wallpaper as tw
+
+        p33 = dict(tw.VARIANT_PROFILES["wp23_cc_p33"])
+        p33x = dict(tw.VARIANT_PROFILES["wp23_cc_p33x"])
+        keys = ("wp23_cc_tight_relief", "wp23_cc_final", "wp23_cc_final_reach_mm", "wp23_cc_final_max_s", "wp23_cc_final_reserve_s")
+        extra = {k: p33x.pop(k) for k in keys}
+        self.assertEqual(p33x, p33)
+        self.assertEqual(extra, {"wp23_cc_tight_relief": True, "wp23_cc_final": True, "wp23_cc_final_reach_mm": 60.0,
+                                 "wp23_cc_final_max_s": 12, "wp23_cc_final_reserve_s": 8.0})
+        self.assertEqual(tw.wp23_cc_final_reserve_s(tw.VARIANT_PROFILES["wp23_cc_p33x"]), 8.0)
+        for name, prof in tw.VARIANT_PROFILES.items():
+            if name != "wp23_cc_p33x":
+                self.assertFalse(prof.get("wp23_cc_final", False) or prof.get("wp23_cc_tight_relief", False), name)
+                self.assertEqual(tw.wp23_cc_final_reserve_s(prof), 0.0, name)  # every other variant: same deadlines
+
+    def test_final_tail_budget(self):
+        from trial_wallpaper import rescue_min_relief, wp23_cc_final_seconds as fin
+
+        self.assertEqual(fin(16.0, 12), 11)  # tail 16 s -> 11 s of compactor, 4.5 s kept
+        self.assertEqual(fin(30.0, 12), 12)  # capped
+        self.assertLess(fin(9.0, 12), 5)  # too short -> skipped by the caller (< 5)
+        self.assertEqual(fin(-1.0, 12), 0)
+        self.assertEqual(fin(float("inf"), 12), 0)
+        # tight relief only within L + 16 mm and only when the knob is on
+        self.assertEqual(rescue_min_relief(6010.0, 6000.0, 0, True), 0.0048)
+        self.assertEqual(rescue_min_relief(6010.0, 6000.0, 0, False), 0.0)
+        self.assertEqual(rescue_min_relief(6020.0, 6000.0, 0, True), 0.0)
 
     def test_cc_gate(self):
         from trial_wallpaper import wp23_cc_should_run as gate
