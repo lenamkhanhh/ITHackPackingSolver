@@ -1,0 +1,28 @@
+{
+ "expected_checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+ "base_commit": "f9ca38acafe5d5b5f43d06457db65ef194892e47",
+ "files": {
+  "checker/checker.py": {
+   "sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+   "base_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+   "equal": true
+  },
+  "solver/safety.py": {
+   "sha256": "37a1dbc5d9b4866629c3871c098e3ae7b4014340d897bc0515db97a2527d8326",
+   "base_sha256": "37a1dbc5d9b4866629c3871c098e3ae7b4014340d897bc0515db97a2527d8326",
+   "equal": true
+  },
+  "solver/solve.py": {
+   "sha256": "d57ccac2b64c35e95f6b1a0735f81f1c78f589e595d90f5ae8017aa6bbb7906f",
+   "base_sha256": "d57ccac2b64c35e95f6b1a0735f81f1c78f589e595d90f5ae8017aa6bbb7906f",
+   "equal": true
+  },
+  "bench/splits/manifest.jsonl": {
+   "sha256": "4225f5acdb20e8f8f2a6e6c7ffbac4823d0d2ef6eb57414d91f9c8685d339664",
+   "base_sha256": "4225f5acdb20e8f8f2a6e6c7ffbac4823d0d2ef6eb57414d91f9c8685d339664",
+   "equal": true
+  }
+ },
+ "checker_equal_expected": true,
+ "note": "gen_strips.py and probe_cc.py also check checker/checker.py SHA-256 before and after every run (exit on drift)."
+}

@@ -489,6 +489,48 @@ class IncumbentManager:
         return False
 
 
+def dump_next_strip(
+    path: str | None,
+    entry: tuple[float, list[tv2.Tile], list[float], list[int], str] | None,
+    pieces: dict[str, Any],
+    *,
+    target_n: int,
+    length: float,
+    width: float,
+    rotated: bool,
+    logger: EventLogger,
+) -> bool:
+    """Opt-in (`WP23_DUMP_NEXT=<file>`): save the best N+1 strip (work space) as JSON for local wp23 probes.
+
+    Read-only on the solver state; a no-op when `path` is empty or there is no N+1 strip.
+    """
+    if not path or entry is None:
+        return False
+    try:
+        e_len, e_t, e_o, e_v, e_src = entry
+        tuples, _ = tv2.chain_to_placed_tuples(e_t, e_o, e_v, pieces, add_circle_slack=False)
+        relief = min(max(t.relief for t in e_t), tv2.SQUEEZE_RELIEF_MAX)
+        atomic_write_json(
+            Path(path),
+            {
+                "target_n": int(target_n),
+                "extent": float(e_len),
+                "src": str(e_src),
+                "relief": float(relief),
+                "n_tiles": len(e_t),
+                "L": float(length),
+                "W": float(width),
+                "rotated": bool(rotated),
+                "placed": [[pid, float(a), float(x), float(y)] for pid, a, x, y in tuples],
+            },
+        )
+        logger.log("wp23_dump_next", target_n=int(target_n), extent=round(float(e_len), 3), src=str(e_src), n=len(tuples))
+        return True
+    except Exception as exc:  # noqa: BLE001 - probe helper must never break a run
+        logger.log("wp23_dump_fail", err=str(exc)[:200])
+        return False
+
+
 def make_seed_iter(outer_seed: int):
     rng = random.Random(int(outer_seed) ^ 0x5A3C9E17)
     idx = 0
@@ -1931,6 +1973,10 @@ def solve_wallpaper_router(
                 inc.try_adopt(layout_slp, "p4_slp_highs")
 
     nxt_final = best_overall_entry(inc.best_n + 1)
+    dump_next_strip(
+        os.environ.get("WP23_DUMP_NEXT"), nxt_final, pieces,
+        target_n=inc.best_n + 1, length=length, width=width, rotated=rotated, logger=logger,
+    )
     logger.log(
         "done",
         reason="budget_complete",
