@@ -110,7 +110,72 @@ Dữ liệu thô: `probes/out/P2_ablation.jsonl`.
 - Máy cá nhân, chỉ 2 seed, thời gian thực bị nhiễu. Số liệu đủ cho cổng Go/No-Go, không phải ước lượng `Δcov`.
 - Rust test (`cargo test`) và test e2e Python chỉ chạy trên Windows. Linux: lần build GHA đầu tiên của wave wp23 là lần kiểm đầu.
 
-## 6. Tái lập
+## 6. Commit 2 — biến thể opt-in `wp23_cc_z` + wave GHA `wp23-cc-z`
+
+### 6.1 Biến thể
+
+`wp23_cc_z` = `wp22_final_z` (giữ nguyên `tight_y_rescue`, `clean_flat_guard`, `wall_override_pp=0.020`, `rem_rebuild_quick`, `safe_deadline`) cộng 4 khóa:
+
+| Khóa | Giá trị | Ý nghĩa |
+|---|---:|---|
+| `wp23_cc` | `True` | bật Step 3.00 |
+| `wp23_cc_reach_mm` | 60 | chỉ dải N+1 trong `(L, L+60]` (dải ≤ 60 mm = +0.798 pp trần BTC-1000) |
+| `wp23_cc_sec` | 18 | mỗi lần gọi, `min(18, max(8, còn lại − 4.5))` s, 3 worker |
+| `wp23_cc_max` | 6 | tối đa 6 lần gọi cho một `target_n` |
+
+**Step 3.00** chạy đầu mỗi vòng Phase 3, trước Track W/B/A. Nếu dải N+1 tốt nhất nằm trong tầm, đã đổi hơn 0.5 mm từ lần gọi trước, và còn ≥ 12 s, thì dải được làm phẳng và đưa cho `continuous_compact.rs` (`cc_mode 2`, `cmpr_strikes 2`, `cmpr_iters 16`) qua `wallpaper_lib.whole_strip_cc_squeeze`. Hàm này dùng cùng instance, thang relief, export và `validate_layout` với whole-strip squeeze cũ.
+
+- Rút được: ghi vào `best_strip_all`. Nếu `≤ L` thì `try_adopt`, tức vẫn qua `checker` + `margin_audit` + micro-jitter như mọi nguồn khác. Sau đó `continue` để vòng sau gọi tiếp khi dải còn trong tầm.
+- Không rút được: rơi xuống các bước cũ của vòng đó.
+- Build thiếu bộ nén (`spyrrow.__wp23_cc__` vắng) thì Step 3.00 tắt hẳn (`wp23_cc_ready: false` trong log).
+- Mọi biến thể khác không đổi. Chuỗi seed chỉ bị tiêu khi Step 3.00 chạy. Test khóa điều này: `test_wp22_remfix`, `test_wp23_cc::test_no_variant_changed`, `test_wp23_variant`.
+
+### 6.2 Tích hợp build (không đổi `build_spyrrow_bigjump.sh`)
+
+`patch_spyrrow_bigjump.py` gọi thêm `patch_spyrrow_wp23.apply_cc` **chỉ khi** tìm thấy `patch_spyrrow_wp23.py` và `continuous_compact.rs`, hoặc cạnh nó (payload GHA phẳng), hoặc trong `experiments/wp23_opus_rust` (`find_wp23`). Đã kiểm trên nguồn gốc (`git archive` của spyrrow `v0.10.0` và sparrow `b8ef0331`):
+
+| Bố cục | `lib.rs` / `optimizer/mod.rs` sau vá |
+|---|---|
+| payload cũ (không có 2 tệp wp23) | **giống byte** bản vá của `main` (`f9ca38a`) → wave cũ không đổi |
+| payload wave wp23 (phẳng) | giống byte bản build đã probe và test ở trên |
+
+`build_wp21_configs.py` chỉ thêm 2 tệp wp23 vào payload khi có biến thể `wp23_*`. Lệnh của wave đó kiểm thêm `getattr(spyrrow, '__wp23_cc__', False)` để hỏng ngay nếu build mất bộ nén. Wave khác giữ nguyên lệnh và payload (test).
+
+### 6.3 Kiểm tra local
+
+| Kiểm tra | Kết quả |
+|---|---|
+| `cargo test --release --lib continuous_compact` (Windows, rustc 1.100.1) | **2/2** (4 mode co dải lỏng > 10 mm, hợp lệ, giữ luật góc) |
+| Cảnh báo Rust | 0 cảnh báo mới (chỉ cảnh báo cũ ở `periodic_p2.rs:1312`) |
+| `pytest experiments/wp23_opus_rust experiments/wallpaper_router experiments/bigjump_v3/test_bigjump_v3.py experiments/wp22_opus_r2/test_*.py` có `SPYRROW_WP23_DIR` | **45/45** |
+| Smoke 60 s `wp22_final_z` vs `wp23_cc_z`, seed 4242, `347/264/174` (`smoke/cc_z_60s`) | **6/6 ok** (checker, margin, góc, không quá giờ). Step 3.00 **không** chạy ở 60 s: dải trong tầm xuất hiện khi Phase 3 chỉ còn < 12 s. |
+| Smoke cơ chế 60 s, bản sao dev với tầm 1000 mm (không commit), `264/174` (`smoke/cc_z_mech_60s`) | **2/2 ok**. Step 3.00 gọi 2 lần mỗi ca, mỗi lần 18 s: `6350.9→6138.6→6092.1`, `6230.9→6170.0→6151.5` |
+
+### 6.4 Wave GHA `wp23-cc-z` (36 cặp, chưa dispatch)
+
+9 ca DEV30 hay sát mép (`153, 174, 264, 347, 384, 650, 836, 850, 879`) × 2 seed **mới** (`112358`, `924681`, chưa có trong repo) × {`wp22_final_z`, `wp23_cc_z`}, mỗi bên ghép cặp với V1-300s như `confirm5`. Tổng `36` cặp trên 11 tài khoản (192 slot, một đợt).
+
+```bash
+python experiments/wallpaper_router/build_wp21_configs.py --suite confirm5 --run-tag wp23-cc-z \
+  --cases set_000153 set_000174 set_000264 set_000347 set_000384 set_000650 set_000836 set_000850 set_000879 \
+  --variants wp22_final_z wp23_cc_z --seeds 112358 924681      # -> plan_/config_wp23-cc-z.json (đã commit)
+python -m tools.gha_orchestrator prepare  --config experiments/wallpaper_router/config_wp23-cc-z.json
+python -m tools.gha_orchestrator dispatch --config experiments/wallpaper_router/config_wp23-cc-z.json
+python -m tools.gha_orchestrator watch    --config experiments/wallpaper_router/config_wp23-cc-z.json --interval 45
+```
+
+Cách đọc kết quả: so `wp23_cc_z` với `wp22_final_z` theo từng (ca, seed), cùng V1 làm mốc.
+
+- Cơ chế: sự kiện `wp23_cc` (`before`, `after`, `sec`) trong `events.jsonl`, nguồn `p3_cc_*` của incumbent.
+- Rủi ro chính: Step 3.00 lấy giờ Phase 3 của Track W/B/A. Nếu bộ nén không đưa được dải xuống `L`, phần giờ đó mất. Cần đếm cả ca `wp23` thua `wp22` lẫn ca thắng.
+- Đề xuất cổng: tổng `ΔN(wp23 − wp22) ≥ +2` trên 18 cặp và **0** ca thua thì mở wave BTC60. Ngược lại, xem `wp23_cc` trong log để chỉnh `reach`/`sec`.
+
+### 6.5 Chưa làm (theo thứ tự ưu tiên của brief)
+
+- Mũi 2 (lưới góc theo hình học, tinh lưới quanh `θ*`) và Mũi 3 (góc riêng từng mảnh, Mini Garment B/C) chưa làm, vì Mũi 1 đã GO và Commit 2 là bước kế.
+- Bộ nén đã giữ luật góc từng mảnh (`AllowedOrientations`). Ở Mode B/S nó chỉ dịch mảnh. Hiệu quả ở B/S chưa đo.
+
+## 7. Tái lập
 
 ```powershell
 # build (Windows; GHA dùng build_spyrrow_bigjump.sh không đổi, xem Commit 2)

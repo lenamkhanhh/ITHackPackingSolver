@@ -169,7 +169,14 @@ def needs_cavity_module(variants: list[str]) -> bool:
     return any(str(v).startswith("wp22_cavity") for v in variants if v)
 
 
-def _common_payload_files(plan_name: str, runner_file: str, *, with_cavity: bool = False) -> list[dict[str, str]]:
+def needs_wp23_module(variants: list[str]) -> bool:
+    """wp23_* variants need the compactor in the spyrrow build: ship its patch + Rust source; other waves unchanged."""
+    return any(str(v).startswith("wp23_") for v in variants if v)
+
+
+def _common_payload_files(
+    plan_name: str, runner_file: str, *, with_cavity: bool = False, with_wp23: bool = False
+) -> list[dict[str, str]]:
     files = [
         {"source": "../hybrid_v1/frozen", "target": "frozen"},
         {"source": "../hybrid_v1/build/scripts/patch_spyrrow.py", "target": "patch_spyrrow.py"},
@@ -192,6 +199,10 @@ def _common_payload_files(plan_name: str, runner_file: str, *, with_cavity: bool
     ]
     if with_cavity:
         files.append({"source": "../wp22_opus_r2/cavity/cavity_lns.py", "target": "cavity_lns.py"})
+    if with_wp23:
+        # found by patch_spyrrow_bigjump.find_wp23() next to it in the flat payload
+        files.append({"source": "../wp23_opus_rust/patch_spyrrow_wp23.py", "target": "patch_spyrrow_wp23.py"})
+        files.append({"source": "../wp23_opus_rust/continuous_compact.rs", "target": "continuous_compact.rs"})
     if runner_file == "bs_pair_runner.py":
         files.append({"source": "bs_pair_runner.py", "target": "bs_pair_runner.py"})
     else:
@@ -378,11 +389,19 @@ def main() -> int:
     }
     (EXP_DIR / plan_name).write_text(json.dumps(plan_doc, indent=2) + "\n", encoding="utf-8")
 
+    all_variants = [args.variant, args.base_variant, *(args.variants or [])]
+    with_wp23 = needs_wp23_module(all_variants)
+    # a wp23 wave must fail fast if its build lost the compactor (no silent fallback to wp22 behaviour)
+    import_check = (
+        "assert hasattr(spyrrow, 'set_tuning') and getattr(spyrrow, '__wp23_cc__', False)"
+        if with_wp23
+        else "assert hasattr(spyrrow, 'set_tuning')"
+    )
     cmd = (
         "tr -d '\\r' < build_spyrrow_bigjump.sh > _build_bj.sh && "
         "bash _build_bj.sh > out/build.log 2>&1 && "
         "ln -sfn patched_bigjump patched && "
-        "PYTHONPATH=patched python -c \"import spyrrow; assert hasattr(spyrrow, 'set_tuning')\" && "
+        f"PYTHONPATH=patched python -c \"import spyrrow; {import_check}\" && "
         f"python -B -u {runner_file} plan.json ${{{{ matrix.batch }}}} out > out/process.log 2>&1"
     )
 
@@ -414,7 +433,7 @@ def main() -> int:
         },
         "repos": repos,
         "payload_files": _common_payload_files(
-            plan_name, runner_file, with_cavity=needs_cavity_module([args.variant, args.base_variant, *(args.variants or [])])
+            plan_name, runner_file, with_cavity=needs_cavity_module(all_variants), with_wp23=with_wp23
         ),
         "input_dir": input_dir,
         "input_target_prefix": "in",
