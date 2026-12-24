@@ -234,7 +234,55 @@ python experiments\wp23_opus_rust\gha\h2h_report.py --run-dir bench\work\wallpap
   --base wp22_final_z --new wp23_cc_p33 --out results\wallpaper_router\report_wp23_cc_p33_v1_p33.json
 ```
 
-`gha/h2h_report.py` đọc `batches/*/out/pair.json` và `trial/events.jsonl` (có test `test_h2h_report.py`). Nó ra: từng biến thể vs V1 (W/T/L, Δcov, bootstrap theo family), H2H theo (ca, seed), và số liệu `wp23_cc` (số lần gọi theo stage, mm rút, số lần thắng trực tiếp `p3_cc_*` / `p4_cc_final`).
+`gha/h2h_report.py` đọc `batches/*/pair.json` (thư mục `collect` giải nén ra; vẫn nhận thêm tầng `out/`) và `trial/events.jsonl` (có test `test_h2h_report.py`, phủ cả 2 kiểu thư mục). Nó ra: từng biến thể vs V1 (W/T/L, Δcov, bootstrap theo family), H2H theo (ca, seed), và số liệu `wp23_cc` (số lần gọi theo stage, mm rút, số lần thắng trực tiếp `p3_cc_*` / `p4_cc_final`).
+
+### 7.5 Kết quả wave `wp23-cc-p33-v1` (54/54 cặp, `results/wallpaper_router/report_wp23_cc_p33_v1_54pairs.json`)
+
+Mỗi biến thể so với V1-300s chạy trong cùng job GHA, 18 cặp mỗi biến thể:
+
+| Biến thể | W/T/L vs V1 | ΔN | cov V1 → trial (%) | Δcov (pp) | CI95 theo family | P>0 | max wall | gap min |
+|---|---|---:|---|---:|---|---:|---:|---:|
+| `wp22_final_z` | 4/13/1 | +3 | 84.01 → 84.85 | +0.845 | [−0.16; +2.02] | 0.931 | 288.8 s | 1.0077 mm |
+| `wp23_cc_p33` | 4/13/1 | +3 | 84.25 → 85.02 | +0.776 | [−0.25; +2.03] | 0.915 | 284.4 s | 1.0077 mm |
+| `wp23_cc_p33x` | 4/13/1 | +3 | 83.92 → 85.07 | +1.151 | [−0.42; +3.29] | 0.889 | 287.0 s | 1.0071 mm |
+
+Cả 3 biến thể (và V1) có 0 invalid, 0 timeout.
+
+H2H theo (ca, seed), 18 cặp:
+
+| So sánh | W/T/L | ΔN | Các ca khác nhau |
+|---|---|---:|---|
+| `wp23_cc_p33` vs `wp22_final_z` | 2/15/1 | **+1** | `set_000153` s112358 28→29 (nguồn `p3_cc_0`, `cc` rút 16.8 mm), `set_000384` s112358 18→19, `set_000879` s112358 20→19 |
+| `wp23_cc_p33x` vs `wp22_final_z` | 2/15/1 | +1 | `set_000153` s112358 28→29, `set_000650` s112358 16→17, `set_000879` s112358 20→19 |
+| `wp23_cc_p33x` vs `wp23_cc_p33` | 1/16/1 | 0 | `set_000650` s112358 16→17, `set_000384` s112358 19→18 |
+
+`set_000264` hòa ở cả 2 seed (10 = 10), nên không hồi quy. Ca thua `set_000879` s112358 không đến từ `cc`. Ở `wp22_final_z` bộ thứ 20 đến từ `p3_track_p2_1`. Ở `p33` và `p33x`, Phase 1/2 cho ρ thấp hơn ngay từ đầu (P1 0.855 so với 0.863, P2 0.869 so với 0.878), nên Track P2 không ra 20 bộ. Khả năng cao đây là nhiễu runner. `cc` của `p33` được gọi muộn (t = 280 s, còn 15 s) và chỉ rút dải N+1 từ 6008.9 xuống 6003.5 mm.
+
+Số liệu `cc`:
+
+| | `wp23_cc_p33` | `wp23_cc_p33x` |
+|---|---:|---:|
+| Số lần gọi | 4 (step33) | 7 (3 step33 + 4 final) |
+| Rút > 0.5 mm | 4/4 | 6/7 |
+| TB / max rút | 9.15 / 16.78 mm | 6.51 / 16.07 mm |
+| Thắng trực tiếp (`p3_cc_*` / `p4_cc_final`) | 1 (`set_000153`) | 0 |
+
+Kết luận Bước 1: `wp23_cc_p33` qua cổng của handoff (ΔN ≥ +1, không hồi quy `set_000264`, 0 invalid, 0 timeout), nên chạy tiếp xác nhận BTC60 × 2 seed. `wp23_cc_p33x` hòa `p33` (ΔN 0), đuôi Phase 4a không thắng ca nào, nên giữ opt-in và không đưa lên BTC60.
+
+### 7.6 Xác nhận BTC60 × 2 seed (`wp23-cc-p33-btc60`, 240 cặp)
+
+Thiết kế là H2H trong cùng một wave. `build_wp21_configs.py --suite dev100` nay nhận `--variants` (test `test_dev100_jobs`). Khi chỉ có một biến thể, builder vẫn ra `plan_dev100.json` / `config_dev100.json` y hệt từng byte. Wave gồm 60 ca BTC60 × seed {42, 662607} × {`wp22_final_z`, `wp23_cc_p33`} = 240 cặp, chạy trên 8 acc (142 slot, 2 đợt). `wp22_final_z` được chạy lại trong wave vì máy này không có số per-case của wave `wp22-final-z-btc60` (`report_wp22_final_z_btc60_6seed.json` chỉ có tổng theo seed). So cùng đợt runner cũng công bằng hơn so với số cũ.
+
+```powershell
+$env:GEO_SWEEPS_OWNERS = "lenamkhanhh,KenGieth,lenamkhanh070820072-cloud,thegayaic-cpu,user07080403-lab,wibulord2k7,khanhdz36667,Nhan-cpp"
+python experiments\wallpaper_router\build_wp21_configs.py --suite dev100 --run-tag wp23-cc-p33-btc60 `
+  --variants wp22_final_z wp23_cc_p33 --seeds 42 662607 --secret-name WP23_ARTIFACT_KEY --key-filename wp23-artifact-20261224.key
+powershell -ExecutionPolicy Bypass -File experiments\wp23_opus_rust\gha\run_wave.ps1 `
+  -Config experiments\wallpaper_router\config_wp23-cc-p33-btc60.json -Base wp22_final_z -New wp23_cc_p33 `
+  -Report results\wallpaper_router\report_wp23_cc_p33_btc60.json -MaxMinutes 55
+```
+
+Trạng thái: `doctor` OK cả 8 repo, `dispatch` 8/8 shard lúc 18:16 (24/12), 240 job (142 chạy + 98 chờ). Kết quả sẽ ghi vào `results/wallpaper_router/report_wp23_cc_p33_btc60.json`.
 
 ## 8. Tái lập
 

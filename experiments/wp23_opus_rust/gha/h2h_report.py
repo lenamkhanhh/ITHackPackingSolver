@@ -1,6 +1,6 @@
 """Report one collected GHA wave: each variant vs V1-300s, head-to-head between two variants, compactor telemetry.
 
-Reads `<state_dir>/<run_tag>/batches/*/out/pair.json` (+ `out/trial/events.jsonl`) written by
+Reads `<state_dir>/<run_tag>/batches/*/pair.json` (+ `trial/events.jsonl`) written by
 `tools.gha_orchestrator collect/watch`, i.e. the sweep_pair_runner rows. Writes one JSON report.
 
     python experiments/wp23_opus_rust/gha/h2h_report.py --run-dir bench/work/wallpaper_router/wp23-cc-p33-v1 \
@@ -24,8 +24,10 @@ from report_pairs import CHECKER_SHA256, compute_metrics, family_bootstrap_ci  #
 
 
 def load_rows(run_dir: Path) -> list[dict[str, Any]]:
+    """`collect` extracts each artifact's `out/` into `batches/<batch>/`; an `out/` level is accepted too."""
     rows = []
-    for p in sorted(run_dir.glob("batches/*/out/pair.json")):
+    found = sorted(run_dir.glob("batches/*/pair.json")) + sorted(run_dir.glob("batches/*/out/pair.json"))
+    for p in found:
         r = json.loads(p.read_text(encoding="utf-8"))
         if r.get("checker") != CHECKER_SHA256:
             raise SystemExit(f"checker SHA mismatch in {p}")

@@ -139,6 +139,38 @@ class TestWp23Variant(unittest.TestCase):
         self.assertIn('refusing to overwrite the shared team secret MVP_ARTIFACT_KEY', src)
         self.assertNotIn("print(key", src)
 
+    def test_dev100_jobs(self):
+        import build_wp21_configs as bwc
+
+        cases = [{"case": f"set_{i:06d}", "group": i % 5, "family": f"f{i}", "sha256": "x", "features": {}} for i in range(4)]
+        # one variant: the historical rule (order flips with case+seed index, unseen seed only off DEV30)
+        one, one_orch = bwc.build_dev100_jobs(cases, [42], ["wp21_cleanfix"], dev30_ids={"set_000000"}, n_accts=8,
+                                              budget=300, unseen_seed2=271828)
+        self.assertEqual([(j["job"], j["order"][0], j["in_dev30"], j["slot"]) for j in one], [
+            ("wp21_cleanfix__set_000000_42", "v1", True, 0),
+            ("wp21_cleanfix__set_000001_42", "trial", False, 1),
+            ("wp21_cleanfix__set_000001_271828", "v1", False, 2),
+            ("wp21_cleanfix__set_000002_42", "v1", False, 3),
+            ("wp21_cleanfix__set_000002_271828", "trial", False, 4),
+            ("wp21_cleanfix__set_000003_42", "trial", False, 5),
+            ("wp21_cleanfix__set_000003_271828", "v1", False, 6),
+        ])
+        self.assertEqual([o["batch_id"] for o in one_orch], [j["job"] for j in one])
+        self.assertEqual(one_orch[0]["estimated_s"], 660)
+        # two variants: an in-wave H2H, every (case, seed) on both sides and in both v1/trial orders
+        two, two_orch = bwc.build_dev100_jobs(cases, [42, 662607], ["wp22_final_z", "wp23_cc_p33"], dev30_ids=set(),
+                                              n_accts=8, budget=300)
+        self.assertEqual(len(two), 16)
+        self.assertEqual(len({o["batch_id"] for o in two_orch}), 16)
+        sides: dict = {}
+        for j, o in zip(two, two_orch):
+            self.assertEqual((o["params"]["variant"], o["params"]["order"]), (j["variant"], j["order"]))
+            sides.setdefault((j["case"], j["seed"]), {})[j["variant"]] = tuple(j["order"])
+        self.assertEqual(len(sides), 8)
+        for orders in sides.values():
+            self.assertEqual(set(orders), {"wp22_final_z", "wp23_cc_p33"})
+            self.assertNotEqual(orders["wp22_final_z"], orders["wp23_cc_p33"])
+
     def test_committed_wave(self):
         import json
 

@@ -29,7 +29,8 @@ class TestH2HReport(unittest.TestCase):
                 _row("wp22_final_z", "set_b", 1, 20, 21, "fb"), _row("wp23_cc_p33", "set_b", 1, 20, 21, "fb"),
             ]
             for i, r in enumerate(rows):
-                out = run / "batches" / f"b{i}" / "out"
+                # `collect` writes batches/<b>/pair.json; an extra out/ level is accepted too
+                out = run / "batches" / f"b{i}" / ("out" if i in (0, 3) else "")
                 (out / "trial").mkdir(parents=True)
                 (out / "pair.json").write_text(json.dumps(r), encoding="utf-8")
                 if r["variant"] == "wp23_cc_p33":
