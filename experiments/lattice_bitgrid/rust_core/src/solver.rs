@@ -91,16 +91,37 @@ pub struct Strategy {
     /// Primary strategies form the portfolio: attempt k of worker tid runs primary (tid + k) mod P.
     /// Non-primary ones are fallbacks, run only while nothing has been found yet.
     pub primary: bool,
+    /// In the default portfolio (env `V3_STRATEGIES` unset). Opt-in strategies (false) run only when named
+    /// in `V3_STRATEGIES` (ablation waves), so a new strategy never changes the default before it has won.
+    pub in_default: bool,
 }
 
 /// Registry. Primaries rotate across workers and attempts (a portfolio over threads); fallbacks run
 /// only until the first success.
 pub static STRATEGIES: &[Strategy] = &[
-    Strategy { name: "lattice_rr", run: crate::strat_rr::lattice_rr, primary: true },
-    Strategy { name: "lattice_fill", run: crate::strat_lattice::lattice_fill, primary: true },
-    Strategy { name: "grid_fill", run: crate::strat_lattice::grid_fill, primary: true },
-    Strategy { name: "bl_greedy", run: bl_greedy, primary: false },
+    Strategy { name: "lattice_rr", run: crate::strat_rr::lattice_rr, primary: true, in_default: false },
+    Strategy { name: "lattice_fill", run: crate::strat_lattice::lattice_fill, primary: true, in_default: true },
+    Strategy { name: "grid_fill", run: crate::strat_lattice::grid_fill, primary: true, in_default: true },
+    Strategy { name: "bl_greedy", run: bl_greedy, primary: false, in_default: true },
 ];
+
+/// Registry entries in use: the default portfolio, or the names listed in `V3_STRATEGIES` (comma
+/// separated, unknown names ignored) plus every fallback. An empty selection falls back to the default.
+pub fn select_strategies(env: Option<&str>) -> Vec<&'static Strategy> {
+    let default: Vec<&'static Strategy> = STRATEGIES.iter().filter(|s| s.in_default).collect();
+    let Some(v) = env.map(str::trim).filter(|v| !v.is_empty()) else { return default };
+    let want: Vec<&str> = v.split(',').map(str::trim).filter(|s| !s.is_empty()).collect();
+    let mut out: Vec<&'static Strategy> = STRATEGIES.iter().filter(|s| want.contains(&s.name)).collect();
+    if !out.iter().any(|s| s.primary) {
+        return default;
+    }
+    for s in STRATEGIES.iter().filter(|s| !s.primary) {
+        if !out.iter().any(|o| o.name == s.name) {
+            out.push(s);
+        }
+    }
+    out
+}
 
 /// Small deterministic generator (splitmix64); the crate has no `rand` dependency.
 #[derive(Clone, Debug)]
@@ -565,18 +586,8 @@ pub fn solve(inst: &Instance, opts: &SolveOptions) -> SolveResult {
     });
     let nthreads = opts.threads.max(1);
     let ub = inst.ub();
-    // ablation hook: V3_STRATEGIES=name1,name2 keeps only those registry entries (unknown names ignored;
-    // an empty selection falls back to the full registry so a typo never yields an empty portfolio)
-    let mut strategies: Vec<&'static Strategy> = match std::env::var("V3_STRATEGIES") {
-        Ok(v) if !v.trim().is_empty() => {
-            let want: Vec<String> = v.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
-            STRATEGIES.iter().filter(|s| want.iter().any(|w| w == s.name)).collect()
-        }
-        _ => STRATEGIES.iter().collect(),
-    };
-    if strategies.is_empty() {
-        strategies = STRATEGIES.iter().collect();
-    }
+    // ablation hook: V3_STRATEGIES=name1,name2 (see `select_strategies`)
+    let strategies = select_strategies(std::env::var("V3_STRATEGIES").ok().as_deref());
     let sh = Shared {
         inst,
         opts,
@@ -740,6 +751,20 @@ mod tests {
         let res = solve(&inst, &opts(1.0));
         assert!(res.n_sets >= 1);
         assert!(res.layout.self_check().is_ok());
+    }
+
+    #[test]
+    fn strategy_selection_default_opt_in_and_fallbacks() {
+        let names = |v: Vec<&'static Strategy>| v.iter().map(|s| s.name).collect::<Vec<_>>();
+        let def = names(select_strategies(None));
+        assert!(def.contains(&"lattice_fill") && def.contains(&"bl_greedy"));
+        assert!(!def.contains(&"lattice_rr"), "opt-in strategies stay out of the default portfolio");
+        assert_eq!(names(select_strategies(Some("  "))), def);
+        assert_eq!(names(select_strategies(Some("typo"))), def);
+        let rr = names(select_strategies(Some("lattice_rr, lattice_fill")));
+        assert_eq!(rr, vec!["lattice_rr", "lattice_fill", "bl_greedy"], "named primaries + every fallback");
+        // only a fallback named: no primary left, so the default portfolio is used
+        assert_eq!(names(select_strategies(Some("bl_greedy"))), def);
     }
 
     #[test]
