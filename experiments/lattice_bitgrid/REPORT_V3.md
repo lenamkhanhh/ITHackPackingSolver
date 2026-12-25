@@ -9,7 +9,7 @@
 | 0 | Probe mật độ `p1/p2` + lợi ích `Y-Band DP` trên `DEV30` | **Go có điều kiện**: `P2` TB 91,6%, nhưng cắt `W` còn 86,0%; DP xếp chồng theo bộ +2,25 pp (23/30 ca, probe bị cắt) |
 | 1 | Lõi Rust `geom + lattice + bitgrid + snap` + `cargo test` + 8 ca local | **QUA cổng 1** (`cargo test` 55/55, `pytest` 55, 8/8 ca hợp lệ) |
 | 2 | MVP `Target-N-First + Elastic Release` + runner/config GHA `DEV30` | MVP xong, local 8/8 hợp lệ; **chờ GHA `dev30_v3_h2h` (seq 1)** |
-| 3 | 5 đòn + ablation + config `BTC60 × 2 seed` (120 job), `RealGarment v2` (93 job) | chưa bắt đầu |
+| 3 | 5 đòn + ablation + config `BTC60 × 2 seed` (120 job), `RealGarment v2` (93 job) | **Đang làm**: fill mới thắng (+2 bộ local); `stack_fill`, `lattice_rr` chưa thắng ở 30 s, gửi ablation 4 bản × 30 ca ở 300 s (seq 3) |
 | 4 | Portfolio `Finals v3.0 = max(n)` | chưa bắt đầu |
 
 ## Stage 0 — Probe hình học `DEV30`
@@ -109,12 +109,55 @@ Mã: [rust_core/src/strat_lattice.rs](rust_core/src/strat_lattice.rs), driver tr
 
 Cả 8/8 ca hợp lệ (`checker.py`, `margin_audit ≥ 1,0001 mm`, góc đúng 120/120 và 63/63). Cột tham chiếu `wp22_final_z` lấy từ [rows_wp22_final_z_btc1000_s42.jsonl](../../results/wallpaper_router/rows_wp22_final_z_btc1000_s42.jsonl) chạy 300 s. Bảng local chỉ để kiểm lỗi nhanh (20 s so với 300 s), không phải phép so sánh. Số thật phải đến từ wave GHA H2H. Kết quả: [results/stage2_local_30s.json](results/stage2_local_30s.json), ảnh: [results/stage2_png/](results/stage2_png/).
 
+### Kết quả GHA seq 2 (`v3lb-dev30-h2h-seq2`, 30 cặp, 300 s × 3 CPU, seed 42)
+
+| Chỉ số | `wp22_final_z` | v3 MVP |
+|---|---:|---:|
+| Hợp lệ / quá giờ / góc đúng | 30/30 / 0 / 30/30 | 30/30 / 0 / 30/30 |
+| Tổng số bộ | 571 | 530 (−41) |
+| Độ phủ TB | 84,00% | 76,75% (−7,25 pp) |
+| Thắng / hòa / thua | — | 0 / 1 / 29 |
+
+Khe nhỏ nhất 1,005998–1,006000 mm, wall 290,2–290,8 s, build Rust 7–14 s. Ca hòa: `set_000465` (34 = 34, tìm ra ở 10,1 s). Thiếu 1 bộ: `set_000347`, `set_000836`, `set_000357`. **Nghiệm tốt nhất đến trước 15 s ở 27/30 ca**: ~275 s còn lại chỉ là dựng lại từ đầu (1.000–1.400 lượt), nên thêm thời gian không giúp bản MVP. Nguồn: [sync/GHA_FEEDBACK_seq2.md](sync/GHA_FEEDBACK_seq2.md).
+
+**Thử nghiệm phụ: ép nghiệm v3 bằng sparrow (`probe/squeeze_probe.py`, warm start, local 25 s, `tile_v2`/`wallpaper_lib` frozen chỉ đọc):**
+
+| Ca | n | Dài trước | Sau 25 s | Sau 50 s | Cần | `wp22` |
+|---|---:|---:|---:|---:|---:|---:|
+| `set_000532` | 20 | 5959 | 5577 (−6,4%) | — | ≤ 6000 | 22 |
+| `set_000532` | 22 | 6586 | 6232 | 6180 | ≤ 6000 | 22 |
+| `set_000836` | 33 | 6257 | 6056 | — | ≤ 6000 | 33 |
+
+Kết luận tạm: sparrow ép nghiệm v3 được 6–7%, đưa v3 về gần mức `wp22` nhưng chưa vượt trong 50 s. Ghim khối lưới (`pin_first_n`) bị spyrrow từ chối warm start (chưa rõ lý do); chưa dùng hướng này trong solver.
+
 ### Wave GHA đề nghị (seq 1)
 
 | Config | Job | Run tag |
 |---|---:|---|
 | [gha/config_dev30_v3_h2h.json](gha/config_dev30_v3_h2h.json) | 30 cặp (v3 vs `wp22_final_z`, 300 s × 3 CPU) | `v3lb-dev30-h2h-seq1` |
 | [gha/config_dev30_v3.json](gha/config_dev30_v3.json) | 30 đơn (chỉ v3) | `v3lb-dev30-seq1` |
+
+## Stage 3 — Ablation từng đòn (local 30 s, 8 ca DEV30, chấm lại bằng `checker.py` + `margin_audit` + góc)
+
+Chẩn đoán từ PNG (`render_png.py`, tô màu theo loại mảnh) trên `set_000532`: lõi khối lưới `P2` khít (~89%), chỗ mất nằm ở dải trên, tam giác mép dưới, và mảnh vừa do phần lấp đặt thành cột rời phía phải. Bốn nhánh làm song song (mỗi nhánh 1 worktree), số dưới đây chạy nối tiếp baseline và biến thể trong cùng phiên.
+
+| Đòn | Mã | Tổng n (8 ca) | Kết luận |
+|---|---|---:|---|
+| Bản Stage 2 (`lattice_fill` + `grid_fill`) | — | 141 | mốc |
+| Mọi loại lớn thành khối nối tiếp theo X (`V3_NB=5`) | `strat_lattice.rs` | 139 | **bỏ** |
+| **Lấp mới:** khóa `x0 − 30·số tiếp xúc` + ưu tiên lỗ trong phần đã dùng cho mảnh ≤ 0,8 mảnh lớn nhất | `fill.rs` | **143** (`grid_fill` 131 → 137) | **giữ, mặc định** |
+| Xếp chồng làn theo tỉ lệ bộ (`Y-Band` LP + sinh cột) | `yband.rs`, `strat_stack.rs` | 140 một mình, 141 trong portfolio | chưa thắng; chờ GHA 300 s |
+| Ruin-and-recreate đuôi, dựng trong dải `1,12·L` | `compact.rs`, `strat_rr.rs` | 141 | chưa thắng; chờ GHA 300 s |
+| Sau khi gộp: mặc định (`lattice_fill` + `grid_fill`, fill mới) | — | **143** | bản gửi GHA seq 3 (mặc định) |
+| Sau khi gộp: cả 4 chiến lược (fill mới) | — | 142 | hợp lệ 8/8; `lattice_rr` cho nghiệm tốt nhất ở 4/8 ca |
+
+**Vì sao xếp chồng làn chưa thắng:** chiều dài kế hoạch LP ngắn hơn chiều dài thật 10–12% (ví dụ `set_000532`, n=20: kế hoạch 5359 mm, thực tế ~5950 mm). Nguyên nhân: mép trái/phải của làn `P2` mảnh lớn răng cưa 650–860 mm, lớn hơn chu kỳ lưới `dx` 360–500 mm, nên hai khối khác loại chỉ ăn khớp một phần ở chỗ nối. Muốn `set_000532` đạt 22 bộ như `wp22` thì phần hao ở đầu làn phải dưới 2%; hiện là ~11%.
+
+**Vì sao R&R chưa thắng:** với mục tiêu N+1, bản dựng trong dải dài vượt `L` trung bình 399 mm; R&R rút được trung bình 74 mm và chỉ khép được 4/154 lần (lát cắt 2 s ở ngân sách 20 s; ở 300 s lát cắt ~24 s).
+
+**Kiểm đề Chung kết (S3-D, `finals_smoke.py`, 30 s):** 27 job (THANH10, RG2 Z/B/S khổ 12–15 m, mảnh tròn, `W > L`, `tilt` 1/2) + 12 đề lạ + 30 lượt seed: **tất cả hợp lệ**, góc đúng luật, không lỗi solver. So với `wp22` 300 s trên 17 ca RG2: bằng 7, kém 1 bộ 10 (20 s so với 300 s, không cùng điều kiện).
+
+**Ablation 300 s trên GHA (seq 3):** 4 bản × 30 ca DEV30 = 120 job đơn trong 1 wave (`gha/config_dev30_v3.json`, run tag `v3lb-dev30-abl-seq3`): mặc định; `+stack_fill`; `+lattice_rr`; `+stack_fill+lattice_rr`. `stack_fill` và `lattice_rr` là chiến lược bật thêm (`in_default=false`), chỉ chạy khi có tên trong `V3_STRATEGIES`.
 
 ## Nhật ký quyết định
 

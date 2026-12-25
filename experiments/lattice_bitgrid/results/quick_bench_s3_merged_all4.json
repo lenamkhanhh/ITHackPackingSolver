@@ -1,0 +1,106 @@
+{
+ "tag": "s3_merged_all4",
+ "budget_s": 30.0,
+ "strategies": "stack_fill,lattice_rr,lattice_fill,grid_fill",
+ "total_n": 142,
+ "wp22_ref_total": 153,
+ "all_valid": true,
+ "rows": [
+  {
+   "case": "set_000598",
+   "rc": 0,
+   "wall_s": 20.3,
+   "n": 6,
+   "ub": 8,
+   "util": 0.734657,
+   "valid": true,
+   "margin_ok": true,
+   "ori_ok": true,
+   "strategy": "grid_fill"
+  },
+  {
+   "case": "set_000673",
+   "rc": 0,
+   "wall_s": 20.3,
+   "n": 8,
+   "ub": 11,
+   "util": 0.724988,
+   "valid": true,
+   "margin_ok": true,
+   "ori_ok": true,
+   "strategy": "lattice_rr"
+  },
+  {
+   "case": "set_000771",
+   "rc": 0,
+   "wall_s": 20.5,
+   "n": 16,
+   "ub": 20,
+   "util": 0.798499,
+   "valid": true,
+   "margin_ok": true,
+   "ori_ok": true,
+   "strategy": "lattice_rr"
+  },
+  {
+   "case": "set_000532",
+   "rc": 0,
+   "wall_s": 20.4,
+   "n": 20,
+   "ub": 25,
+   "util": 0.769719,
+   "valid": true,
+   "margin_ok": true,
+   "ori_ok": true,
+   "strategy": "lattice_rr"
+  },
+  {
+   "case": "set_000432",
+   "rc": 0,
+   "wall_s": 20.4,
+   "n": 28,
+   "ub": 35,
+   "util": 0.793602,
+   "valid": true,
+   "margin_ok": true,
+   "ori_ok": true,
+   "strategy": "lattice_rr"
+  },
+  {
+   "case": "set_000836",
+   "rc": 0,
+   "wall_s": 20.4,
+   "n": 32,
+   "ub": 37,
+   "util": 0.849143,
+   "valid": true,
+   "margin_ok": true,
+   "ori_ok": true,
+   "strategy": "lattice_fill"
+  },
+  {
+   "case": "set_000153",
+   "rc": 0,
+   "wall_s": 20.5,
+   "n": 26,
+   "ub": 33,
+   "util": 0.768387,
+   "valid": true,
+   "margin_ok": true,
+   "ori_ok": true,
+   "strategy": "lattice_fill"
+  },
+  {
+   "case": "set_000056",
+   "rc": 0,
+   "wall_s": 20.3,
+   "n": 6,
+   "ub": 9,
+   "util": 0.66535,
+   "valid": true,
+   "margin_ok": true,
+   "ori_ok": true,
+   "strategy": "grid_fill"
+  }
+ ]
+}

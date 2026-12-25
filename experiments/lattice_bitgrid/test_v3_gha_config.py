@@ -142,8 +142,9 @@ def test_committed_files_load_in_orchestrator_and_match_builder(name):
     cfg_path, plan_path = GHA / f"config_{name}.json", GHA / f"plan_{name}.json"
     assert cfg_path.is_file() and plan_path.is_file()
     loaded = load_config(cfg_path)  # strict schema + timeout validation, offline
-    plan, cfg = B.build_suite(name)
-    assert json.loads(plan_path.read_text("utf-8")) == plan
+    committed_plan = json.loads(plan_path.read_text("utf-8"))
+    plan, cfg = B.build_suite(name, variants=committed_plan.get("variants"))  # ablation waves record their variants
+    assert committed_plan == plan
     committed = json.loads(cfg_path.read_text("utf-8"))
     assert committed["jobs"] == cfg["jobs"] and committed["repos"] == cfg["repos"]
     assert loaded.compute.resolved_timeout_minutes(loaded.max_job_sequential_budget_s()) >= \

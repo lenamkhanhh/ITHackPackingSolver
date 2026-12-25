@@ -1,5 +1,5 @@
 {
-  "run_tag": "v3lb-dev30-seq2",
+  "run_tag": "v3lb-dev30-abl-seq3",
   "branch_prefix": "codex/",
   "state_dir": "../../../bench/work/lattice_bitgrid",
   "artifact_prefix": "multi-",
@@ -125,22 +125,6 @@
     {
       "source": "../rust_core/src",
       "target": "experiments/lattice_bitgrid/rust_core/src"
-    },
-    {
-      "source": "../quick_bench.py",
-      "target": "experiments/lattice_bitgrid/quick_bench.py"
-    },
-    {
-      "source": "../render_png.py",
-      "target": "experiments/lattice_bitgrid/render_png.py"
-    },
-    {
-      "source": "../stage1_verify.py",
-      "target": "experiments/lattice_bitgrid/stage1_verify.py"
-    },
-    {
-      "source": "../wp22_ref.py",
-      "target": "experiments/lattice_bitgrid/wp22_ref.py"
     }
   ],
   "input_dir": "../../../bench/data/dev",
@@ -797,6 +781,1986 @@
         "kind": "single",
         "mode": "Z",
         "variant": "v3_lattice_bitgrid",
+        "base_variant": null,
+        "case": "set_000907",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000153_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000153.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000153",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000384_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000384.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000384",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000357_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000357.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000357",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000432_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000432.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000432",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000836_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000836.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000836",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000532_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000532.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000532",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000649_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000649.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000649",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000270_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000270.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000270",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000164_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000164.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000164",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000633_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000633.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000633",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000465_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000465.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000465",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000347_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000347.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000347",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000879_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000879.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000879",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000745_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000745.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000745",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000673_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000673.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000673",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000155_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000155.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000155",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000669_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000669.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000669",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000772_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000772.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000772",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000264_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000264.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000264",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000056_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000056.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000056",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000771_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000771.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000771",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000588_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000588.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000588",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000850_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000850.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000850",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000174_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000174.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000174",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000151_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000151.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000151",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000974_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000974.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000974",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000650_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000650.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000650",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000598_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000598.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000598",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000248_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000248.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000248",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x1__set_000907_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000907.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000907",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000153_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000153.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000153",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000384_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000384.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000384",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000357_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000357.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000357",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000432_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000432.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000432",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000836_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000836.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000836",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000532_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000532.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000532",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000649_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000649.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000649",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000270_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000270.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000270",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000164_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000164.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000164",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000633_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000633.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000633",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000465_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000465.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000465",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000347_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000347.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000347",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000879_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000879.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000879",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000745_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000745.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000745",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000673_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000673.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000673",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000155_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000155.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000155",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000669_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000669.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000669",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000772_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000772.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000772",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000264_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000264.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000264",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000056_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000056.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000056",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000771_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000771.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000771",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000588_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000588.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000588",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000850_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000850.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000850",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000174_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000174.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000174",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000151_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000151.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000151",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000974_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000974.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000974",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000650_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000650.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000650",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000598_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000598.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000598",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000248_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000248.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000248",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x2__set_000907_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000907.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000907",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000153_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000153.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000153",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000384_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000384.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000384",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000357_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000357.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000357",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000432_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000432.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000432",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000836_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000836.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000836",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000532_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000532.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000532",
+        "group": 0,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000649_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000649.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000649",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000270_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000270.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000270",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000164_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000164.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000164",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000633_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000633.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000633",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000465_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000465.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000465",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000347_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000347.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000347",
+        "group": 1,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000879_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000879.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000879",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000745_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000745.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000745",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000673_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000673.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000673",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000155_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000155.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000155",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000669_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000669.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000669",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000772_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000772.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000772",
+        "group": 2,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000264_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000264.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000264",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000056_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000056.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000056",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000771_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000771.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000771",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000588_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000588.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000588",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000850_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000850.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000850",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000174_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000174.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000174",
+        "group": 3,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000151_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000151.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000151",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000974_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000974.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000974",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000650_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000650.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000650",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000598_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000598.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000598",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000248_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000248.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
+        "base_variant": null,
+        "case": "set_000248",
+        "group": 4,
+        "seed": 42,
+        "order": [
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "v3x3__set_000907_42",
+      "estimated_s": 390,
+      "runs_per_job": 1,
+      "solver_budget_s": 300,
+      "inputs": [
+        "set_000907.json"
+      ],
+      "params": {
+        "suite": "dev30_v3",
+        "kind": "single",
+        "mode": "Z",
+        "variant": "v3s:stack_fill+lattice_rr+lattice_fill+grid_fill",
         "base_variant": null,
         "case": "set_000907",
         "group": 4,
