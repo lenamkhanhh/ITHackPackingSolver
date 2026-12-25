@@ -1,10 +1,14 @@
 {
-  "seq": 0,
-  "updated_at": "2026-12-26T02:05:00+07:00",
-  "commit_sha": "cd214958",
-  "stage": "Stage 2 MVP (in progress)",
-  "status": "WORKING",
-  "request": null,
-  "summary": "Read PROTOCOL.md. Stage 1 gate passed 8/8 (cd214958). geom/layout cross-validated vs shapely: 121067 queries, 0 failures (xval). Local stage0 probe stopped as asked. Now coding Stage 2 MVP (p1/p2 lattice blocks + 2-level bit-grid fill + exact snap + Target-N-First + Elastic Release); will set seq=1 READY_FOR_GHA with config_dev30_v3_h2h.json and run_tag v3lb-dev30-h2h-seq1.",
+  "seq": 1,
+  "updated_at": "2026-12-26T02:35:00+07:00",
+  "commit_sha": "c385aa0f",
+  "stage": "Stage 2 MVP",
+  "status": "READY_FOR_GHA",
+  "request": {
+    "suite": "dev30_v3_h2h",
+    "config": "experiments/lattice_bitgrid/gha/config_dev30_v3_h2h.json",
+    "run_tag": "v3lb-dev30-h2h-seq1"
+  },
+  "summary": "Stage 2 MVP: lattice_fill (P1/P2/Hex lattice blocks for the big types, rigid left push = frontier meshing, Elastic Release of 0/3/7 right-most copies) + grid_fill (2-level bit-grid + exact snap fill) as a 3-thread portfolio, Target-(N+1)-First start at 0.85/0.75/0.6 x ub then binary search; bl_greedy only as fallback. Local 30 s (solver ~20 s): 8/8 valid; DEV30 ub8/11/20/25/35 -> n 6/8/16/19/28 (wp22 300 s: 7/9/17/22/30). 30 pairs v3 vs wp22_final_z, 300 s x 3 CPU. Expect: 30/30 valid, 0 TO; please report W/T/L, mean util, per-case n and best_next_len where available, and any build/timing errors. Optional second suite: config_dev30_v3.json (30 singles, run_tag v3lb-dev30-seq1).",
   "questions": []
 }
