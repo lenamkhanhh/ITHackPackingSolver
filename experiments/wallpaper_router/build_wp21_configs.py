@@ -4,6 +4,7 @@
   - `--suite dev100`:        1 champion x ALL 100 dev cases (manifest split=='dev') vs V1-300s
   - `--suite mode_bs`:       Mode B ({0,180}) + Mode S ({0}) paired Wallpaper vs Flat-Only on DEV30
   - `confirm5 --cases ... --variants ...`: case-filtered wave, written to plan_/config_<run-tag>.json
+  - `dev100 --variants A B`: in-wave H2H of several variants on BTC60, written to plan_/config_<run-tag>.json
 
 Strictly reads ONLY `bench/splits/manifest.jsonl` dev entries (`data/dev/set_XXXXXX.json`).
 NEVER touches `bench/data/locked/` or `test_locked`.
@@ -127,6 +128,51 @@ def build_dev100_cases(repo_root: Path) -> list[dict]:
     return cases
 
 
+def build_dev100_jobs(
+    cases: list[dict],
+    seeds: list[int],
+    variants: list[str],
+    *,
+    dev30_ids: set[str],
+    n_accts: int,
+    budget: int,
+    unseen_seed2: int | None = None,
+) -> tuple[list[dict], list[dict]]:
+    """(plan jobs, orchestrator jobs) for dev100: each variant on every (case, seed), each job paired vs V1.
+
+    One variant gives the historical jobs unchanged. With several variants the v1/trial order also flips per
+    variant (as in confirm5), so each (case, seed) runs once in each order across a two-variant H2H.
+    """
+    all_jobs: list[dict] = []
+    orch_jobs: list[dict] = []
+    for v_idx, variant in enumerate(variants):
+        for c_idx, c in enumerate(cases):
+            c_seeds = list(seeds)
+            if unseen_seed2 is not None and c["case"] not in dev30_ids and unseen_seed2 not in c_seeds:
+                c_seeds.append(int(unseen_seed2))
+            for s_idx, seed in enumerate(c_seeds):
+                job_id = f"{variant}__{c['case']}_{seed}"
+                order = ["v1", "trial"][:: (-1 if (c_idx + s_idx + v_idx) % 2 else 1)]
+                all_jobs.append({
+                    **c,
+                    "seed": int(seed),
+                    "in_dev30": c["case"] in dev30_ids,
+                    "variant": variant,
+                    "job": job_id,
+                    "order": order,
+                    "slot": len(all_jobs) % n_accts,
+                })
+                orch_jobs.append({
+                    "batch_id": job_id,
+                    "estimated_s": budget * 2 + 60,
+                    "runs_per_job": 2,
+                    "solver_budget_s": budget,
+                    "inputs": [f"{c['case']}.json"],
+                    "params": {"variant": variant, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
+                })
+    return all_jobs, orch_jobs
+
+
 def build_dev_extra_cases(repo_root: Path) -> tuple[list[dict], list[dict]]:
     """Return (30 unseen canonical BTC dev families, 40 canonical stress dev cases)."""
     checker_path = repo_root / "experiments" / "hybrid_v1" / "frozen" / "checker" / "checker.py"
@@ -210,6 +256,22 @@ def _common_payload_files(
     return files
 
 
+def encryption_block(secret_name: str = "MVP_ARTIFACT_KEY",
+                     key_filename: str = "ithack-mvp-dataset-20261213-artifact.key") -> dict:
+    """Orchestrator `encryption` section; the defaults give the historical block byte for byte."""
+    block: dict = {
+        "secret_name": secret_name,
+        "key_env": secret_name,
+        "key_file_env": f"{secret_name}_FILE",
+        "auto_discover_git_key": True,
+        "cipher": "aes-256-cbc",
+        "pbkdf2_iter": 200000,
+    }
+    if key_filename != "ithack-mvp-dataset-20261213-artifact.key":
+        block["git_key_filename"] = key_filename
+    return block
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
@@ -224,12 +286,17 @@ def main() -> int:
     ap.add_argument("--unseen-seed2", type=int, default=None)
     ap.add_argument("--cases", nargs="+", default=None,
                     help="confirm5 / mini_garment: keep just these cases; plan/config then go to plan_/config_<run-tag>.json")
-    ap.add_argument("--variants", nargs="+", default=None, help="confirm5 only: several variants (each paired vs V1)")
+    ap.add_argument("--variants", nargs="+", default=None,
+                    help="confirm5 / dev100: several variants (each paired vs V1); plan/config go to plan_/config_<run-tag>.json")
+    ap.add_argument("--secret-name", default="MVP_ARTIFACT_KEY",
+                    help="Actions secret holding the payload key; a non-default name also reads the local key from "
+                         "env <name> / <name>_FILE or <git-common-dir>/<--key-filename>")
+    ap.add_argument("--key-filename", default="ithack-mvp-dataset-20261213-artifact.key")
     args = ap.parse_args()
     if args.cases and args.suite not in ("confirm5", "mini_garment"):
         raise SystemExit("--cases is only supported with --suite confirm5 or mini_garment")
-    if args.variants and args.suite != "confirm5":
-        raise SystemExit("--variants is only supported with --suite confirm5")
+    if args.variants and args.suite not in ("confirm5", "dev100"):
+        raise SystemExit("--variants is only supported with --suite confirm5 or dev100")
     for m in args.modes or []:
         if m not in ("Z", "B", "S"):
             raise SystemExit(f"Unknown mode {m!r}")
@@ -284,31 +351,11 @@ def main() -> int:
         seeds = args.seeds or [42]
         cases = build_dev100_cases(repo_root)
         dev30_ids = {j["case"] for j in bc.build_dev_plan(repo_root, seeds=[42], budget=args.budget, smoke=False)["jobs"]}
-        variants_list = [args.variant]
-        for c_idx, c in enumerate(cases):
-            c_seeds = list(seeds)
-            if args.unseen_seed2 is not None and c["case"] not in dev30_ids and args.unseen_seed2 not in c_seeds:
-                c_seeds.append(int(args.unseen_seed2))
-            for s_idx, seed in enumerate(c_seeds):
-                job_id = f"{args.variant}__{c['case']}_{seed}"
-                order = ["v1", "trial"][:: (-1 if (c_idx + s_idx) % 2 else 1)]
-                all_jobs.append({
-                    **c,
-                    "seed": int(seed),
-                    "in_dev30": c["case"] in dev30_ids,
-                    "variant": args.variant,
-                    "job": job_id,
-                    "order": order,
-                    "slot": len(all_jobs) % n_accts,
-                })
-                orch_jobs.append({
-                    "batch_id": job_id,
-                    "estimated_s": args.budget * 2 + 60,
-                    "runs_per_job": 2,
-                    "solver_budget_s": args.budget,
-                    "inputs": [f"{c['case']}.json"],
-                    "params": {"variant": args.variant, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
-                })
+        variants_list = list(args.variants or [args.variant])
+        all_jobs, orch_jobs = build_dev100_jobs(
+            cases, seeds, variants_list, dev30_ids=dev30_ids, n_accts=n_accts, budget=args.budget,
+            unseen_seed2=args.unseen_seed2,
+        )
     elif args.suite == "dev_extra":
         unseen_btc, stress = build_dev_extra_cases(repo_root)
         variants_list = [args.variant]
@@ -423,14 +470,7 @@ def main() -> int:
             "pip_packages": bc.PIP_PACKAGES,
             "env": {"BOLT_ORIENTATION_MODE": env_mode},
         },
-        "encryption": {
-            "secret_name": "MVP_ARTIFACT_KEY",
-            "key_env": "MVP_ARTIFACT_KEY",
-            "key_file_env": "MVP_ARTIFACT_KEY_FILE",
-            "auto_discover_git_key": True,
-            "cipher": "aes-256-cbc",
-            "pbkdf2_iter": 200000,
-        },
+        "encryption": encryption_block(args.secret_name, args.key_filename),
         "repos": repos,
         "payload_files": _common_payload_files(
             plan_name, runner_file, with_cavity=needs_cavity_module(all_variants), with_wp23=with_wp23

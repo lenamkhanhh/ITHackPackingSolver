@@ -1,0 +1,385 @@
+{
+  "description": "Wave wp23-cc-p33-mg18: Mini Garment v2 (18 real GarmentCode garments) x seeds {42, 271828, 314159} x Mode {Z, B}, 108/108 pairs on 8 accounts. Each GHA job runs wp22_final_z (base) and wp23_cc_p33 (trial) on the same runner: a direct H2H. Mode B = exact {0, 180} lock (tilt 0); orientation checked per piece by bs_pair_runner.",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "run_tag": "wp23-cc-p33-mg18",
+  "pairs_collected": 108,
+  "verdict": "Pre-registered rule (REPORT 7.6): switch the Mode Z finals pick to wp23_cc_p33 only if Mini Garment v2 shows no regression vs wp22_final_z in Mode Z AND Mode B. Mode Z dN 0 (1W/52T/1L), Mode B dN -2 (0W/52T/2L, both mg_B04 via Phase 3 Track B, not cc) -> rule fails: KEEP wp22_final_z; wp23_cc_p33 stays opt-in.",
+  "by_mode": {
+    "Z": {
+      "n": 54,
+      "wins": 1,
+      "ties": 52,
+      "losses": 1,
+      "heavy_losses_le_-2": 0,
+      "dn": 0,
+      "base_cov": 83.4228,
+      "new_cov": 83.4332,
+      "delta_cov_pp": 0.0104,
+      "fam_ci95": [
+        -0.3676,
+        0.3989
+      ],
+      "fam_p_pos": 0.5297,
+      "sign_test_one_sided_p": 0.75,
+      "tied_mean_d_next_len_mm": -2.9,
+      "invalid": {
+        "base": 0,
+        "new": 0
+      },
+      "timeouts": {
+        "base": 0,
+        "new": 0
+      },
+      "ori_ok": {
+        "base": 54,
+        "new": 54
+      },
+      "max_wall_s": {
+        "base": 284.1794,
+        "new": 283.5087
+      },
+      "min_gap_lb_mm": {
+        "base": 1.007259,
+        "new": 1.0006
+      },
+      "cc_calls": 2,
+      "cc_improved_gt_0_5mm": 2,
+      "cc_mean_gain_mm": 5.89,
+      "cc_direct_wins": 0
+    },
+    "B": {
+      "n": 54,
+      "wins": 0,
+      "ties": 52,
+      "losses": 2,
+      "heavy_losses_le_-2": 0,
+      "dn": -2,
+      "base_cov": 81.7556,
+      "new_cov": 81.4038,
+      "delta_cov_pp": -0.3518,
+      "fam_ci95": [
+        -1.0554,
+        0.0
+      ],
+      "fam_p_pos": 0.0,
+      "sign_test_one_sided_p": 1.0,
+      "tied_mean_d_next_len_mm": -5.76,
+      "invalid": {
+        "base": 0,
+        "new": 0
+      },
+      "timeouts": {
+        "base": 0,
+        "new": 0
+      },
+      "ori_ok": {
+        "base": 54,
+        "new": 54
+      },
+      "max_wall_s": {
+        "base": 283.9363,
+        "new": 283.4468
+      },
+      "min_gap_lb_mm": {
+        "base": 1.007896,
+        "new": 1.009139
+      },
+      "cc_calls": 1,
+      "cc_improved_gt_0_5mm": 1,
+      "cc_mean_gain_mm": 1.96,
+      "cc_direct_wins": 0
+    }
+  },
+  "by_mode_group": {
+    "Z_A": {
+      "n": 18,
+      "wins": 1,
+      "ties": 16,
+      "losses": 1,
+      "heavy_losses_le_-2": 0,
+      "dn": 0,
+      "base_cov": 85.9315,
+      "new_cov": 85.9628,
+      "delta_cov_pp": 0.0313,
+      "fam_ci95": [
+        -1.1028,
+        1.1966
+      ],
+      "fam_p_pos": 0.5646,
+      "sign_test_one_sided_p": 0.75,
+      "tied_mean_d_next_len_mm": -10.41,
+      "invalid": {
+        "base": 0,
+        "new": 0
+      },
+      "timeouts": {
+        "base": 0,
+        "new": 0
+      },
+      "ori_ok": {
+        "base": 18,
+        "new": 18
+      },
+      "max_wall_s": {
+        "base": 283.1897,
+        "new": 283.3139
+      },
+      "min_gap_lb_mm": {
+        "base": 1.007259,
+        "new": 1.0006
+      },
+      "cc_calls": 2,
+      "cc_improved_gt_0_5mm": 2,
+      "cc_mean_gain_mm": 5.89,
+      "cc_direct_wins": 0
+    },
+    "Z_B": {
+      "n": 18,
+      "wins": 0,
+      "ties": 18,
+      "losses": 0,
+      "heavy_losses_le_-2": 0,
+      "dn": 0,
+      "base_cov": 81.2255,
+      "new_cov": 81.2255,
+      "delta_cov_pp": 0.0,
+      "fam_ci95": [
+        0.0,
+        0.0
+      ],
+      "fam_p_pos": 0.0,
+      "sign_test_one_sided_p": null,
+      "tied_mean_d_next_len_mm": 1.0,
+      "invalid": {
+        "base": 0,
+        "new": 0
+      },
+      "timeouts": {
+        "base": 0,
+        "new": 0
+      },
+      "ori_ok": {
+        "base": 18,
+        "new": 18
+      },
+      "max_wall_s": {
+        "base": 283.1311,
+        "new": 282.8316
+      },
+      "min_gap_lb_mm": {
+        "base": 1.01,
+        "new": 1.01
+      },
+      "cc_calls": 0,
+      "cc_improved_gt_0_5mm": 0,
+      "cc_mean_gain_mm": null,
+      "cc_direct_wins": 0
+    },
+    "Z_C": {
+      "n": 18,
+      "wins": 0,
+      "ties": 18,
+      "losses": 0,
+      "heavy_losses_le_-2": 0,
+      "dn": 0,
+      "base_cov": 83.1114,
+      "new_cov": 83.1114,
+      "delta_cov_pp": 0.0,
+      "fam_ci95": [
+        0.0,
+        0.0
+      ],
+      "fam_p_pos": 0.0,
+      "sign_test_one_sided_p": null,
+      "tied_mean_d_next_len_mm": -0.12,
+      "invalid": {
+        "base": 0,
+        "new": 0
+      },
+      "timeouts": {
+        "base": 0,
+        "new": 0
+      },
+      "ori_ok": {
+        "base": 18,
+        "new": 18
+      },
+      "max_wall_s": {
+        "base": 284.1794,
+        "new": 283.5087
+      },
+      "min_gap_lb_mm": {
+        "base": 1.008662,
+        "new": 1.008586
+      },
+      "cc_calls": 0,
+      "cc_improved_gt_0_5mm": 0,
+      "cc_mean_gain_mm": null,
+      "cc_direct_wins": 0
+    },
+    "B_A": {
+      "n": 18,
+      "wins": 0,
+      "ties": 18,
+      "losses": 0,
+      "heavy_losses_le_-2": 0,
+      "dn": 0,
+      "base_cov": 85.994,
+      "new_cov": 85.994,
+      "delta_cov_pp": 0.0,
+      "fam_ci95": [
+        0.0,
+        0.0
+      ],
+      "fam_p_pos": 0.0,
+      "sign_test_one_sided_p": null,
+      "tied_mean_d_next_len_mm": -7.13,
+      "invalid": {
+        "base": 0,
+        "new": 0
+      },
+      "timeouts": {
+        "base": 0,
+        "new": 0
+      },
+      "ori_ok": {
+        "base": 18,
+        "new": 18
+      },
+      "max_wall_s": {
+        "base": 282.4219,
+        "new": 282.1699
+      },
+      "min_gap_lb_mm": {
+        "base": 1.009255,
+        "new": 1.009877
+      },
+      "cc_calls": 0,
+      "cc_improved_gt_0_5mm": 0,
+      "cc_mean_gain_mm": null,
+      "cc_direct_wins": 0
+    },
+    "B_B": {
+      "n": 18,
+      "wins": 0,
+      "ties": 16,
+      "losses": 2,
+      "heavy_losses_le_-2": 0,
+      "dn": -2,
+      "base_cov": 76.952,
+      "new_cov": 75.8966,
+      "delta_cov_pp": -1.0554,
+      "fam_ci95": [
+        -3.1663,
+        0.0
+      ],
+      "fam_p_pos": 0.0,
+      "sign_test_one_sided_p": 1.0,
+      "tied_mean_d_next_len_mm": 10.78,
+      "invalid": {
+        "base": 0,
+        "new": 0
+      },
+      "timeouts": {
+        "base": 0,
+        "new": 0
+      },
+      "ori_ok": {
+        "base": 18,
+        "new": 18
+      },
+      "max_wall_s": {
+        "base": 283.4109,
+        "new": 282.7642
+      },
+      "min_gap_lb_mm": {
+        "base": 1.007896,
+        "new": 1.009139
+      },
+      "cc_calls": 0,
+      "cc_improved_gt_0_5mm": 0,
+      "cc_mean_gain_mm": null,
+      "cc_direct_wins": 0
+    },
+    "B_C": {
+      "n": 18,
+      "wins": 0,
+      "ties": 18,
+      "losses": 0,
+      "heavy_losses_le_-2": 0,
+      "dn": 0,
+      "base_cov": 82.3208,
+      "new_cov": 82.3208,
+      "delta_cov_pp": 0.0,
+      "fam_ci95": [
+        0.0,
+        0.0
+      ],
+      "fam_p_pos": 0.0,
+      "sign_test_one_sided_p": null,
+      "tied_mean_d_next_len_mm": -19.24,
+      "invalid": {
+        "base": 0,
+        "new": 0
+      },
+      "timeouts": {
+        "base": 0,
+        "new": 0
+      },
+      "ori_ok": {
+        "base": 18,
+        "new": 18
+      },
+      "max_wall_s": {
+        "base": 283.9363,
+        "new": 283.4468
+      },
+      "min_gap_lb_mm": {
+        "base": 1.008565,
+        "new": 1.009139
+      },
+      "cc_calls": 1,
+      "cc_improved_gt_0_5mm": 1,
+      "cc_mean_gain_mm": 1.96,
+      "cc_direct_wins": 0
+    }
+  },
+  "per_case_diff": [
+    {
+      "mode": "B",
+      "case": "mg_B04_shorts_SMLx_v2",
+      "seed": 314159,
+      "base_n": 9,
+      "new_n": 8,
+      "new_src": "dp_quick1",
+      "cc_calls": 0
+    },
+    {
+      "mode": "B",
+      "case": "mg_B04_shorts_SMLx_v2",
+      "seed": 42,
+      "base_n": 9,
+      "new_n": 8,
+      "new_src": "dp_quick1",
+      "cc_calls": 0
+    },
+    {
+      "mode": "Z",
+      "case": "mg_A02_jeans_slim_v2",
+      "seed": 42,
+      "base_n": 13,
+      "new_n": 12,
+      "new_src": "dp_quick1",
+      "cc_calls": 0
+    },
+    {
+      "mode": "Z",
+      "case": "mg_A03_shirt_ls_f_v2",
+      "seed": 314159,
+      "base_n": 12,
+      "new_n": 13,
+      "new_src": "p4_slp_highs",
+      "cc_calls": 1
+    }
+  ]
+}

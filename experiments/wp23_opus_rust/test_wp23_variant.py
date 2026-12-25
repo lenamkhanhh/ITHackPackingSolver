@@ -51,13 +51,42 @@ class TestWp23Variant(unittest.TestCase):
         self.assertEqual(extra, {"wp23_cc": True, "wp23_cc_reach_mm": 60.0, "wp23_cc_sec": 18, "wp23_cc_max": 6})
         self.assertEqual(
             [n for n, p in tw.VARIANT_PROFILES.items() if p.get("wp23_cc")],
-            ["wp23_cc_z", "wp23_cc_p33"],
+            ["wp23_cc_z", "wp23_cc_p33", "wp23_cc_p33x"],
         )
         p33 = dict(tw.VARIANT_PROFILES["wp23_cc_p33"])
         self.assertEqual(p33.get("wp23_cc_stage"), "step33")
         self.assertIs(p33.get("smart_track_a"), True)
         self.assertEqual(p33.get("wp23_cc_max"), 2)
         self.assertEqual(tw.variant_tilt_deg("wp23_cc_z", "Z"), 0.0)
+
+    def test_p33x_is_p33_plus_two_knobs(self):
+        import trial_wallpaper as tw
+
+        p33 = dict(tw.VARIANT_PROFILES["wp23_cc_p33"])
+        p33x = dict(tw.VARIANT_PROFILES["wp23_cc_p33x"])
+        keys = ("wp23_cc_tight_relief", "wp23_cc_final", "wp23_cc_final_reach_mm", "wp23_cc_final_max_s", "wp23_cc_final_reserve_s")
+        extra = {k: p33x.pop(k) for k in keys}
+        self.assertEqual(p33x, p33)
+        self.assertEqual(extra, {"wp23_cc_tight_relief": True, "wp23_cc_final": True, "wp23_cc_final_reach_mm": 60.0,
+                                 "wp23_cc_final_max_s": 12, "wp23_cc_final_reserve_s": 8.0})
+        self.assertEqual(tw.wp23_cc_final_reserve_s(tw.VARIANT_PROFILES["wp23_cc_p33x"]), 8.0)
+        for name, prof in tw.VARIANT_PROFILES.items():
+            if name != "wp23_cc_p33x":
+                self.assertFalse(prof.get("wp23_cc_final", False) or prof.get("wp23_cc_tight_relief", False), name)
+                self.assertEqual(tw.wp23_cc_final_reserve_s(prof), 0.0, name)  # every other variant: same deadlines
+
+    def test_final_tail_budget(self):
+        from trial_wallpaper import rescue_min_relief, wp23_cc_final_seconds as fin
+
+        self.assertEqual(fin(16.0, 12), 11)  # tail 16 s -> 11 s of compactor, 4.5 s kept
+        self.assertEqual(fin(30.0, 12), 12)  # capped
+        self.assertLess(fin(9.0, 12), 5)  # too short -> skipped by the caller (< 5)
+        self.assertEqual(fin(-1.0, 12), 0)
+        self.assertEqual(fin(float("inf"), 12), 0)
+        # tight relief only within L + 16 mm and only when the knob is on
+        self.assertEqual(rescue_min_relief(6010.0, 6000.0, 0, True), 0.0048)
+        self.assertEqual(rescue_min_relief(6010.0, 6000.0, 0, False), 0.0)
+        self.assertEqual(rescue_min_relief(6020.0, 6000.0, 0, True), 0.0)
 
     def test_cc_gate(self):
         from trial_wallpaper import wp23_cc_should_run as gate
@@ -94,6 +123,53 @@ class TestWp23Variant(unittest.TestCase):
         for f in new:
             if f["source"] != "plan_x.json":
                 self.assertTrue((ROOT / "experiments" / "wallpaper_router" / f["source"]).exists(), f["source"])
+
+    def test_encryption_block(self):
+        import build_wp21_configs as bwc
+
+        # the default is the historical block, key for key and in order
+        self.assertEqual(list(bwc.encryption_block().items()), [
+            ("secret_name", "MVP_ARTIFACT_KEY"), ("key_env", "MVP_ARTIFACT_KEY"), ("key_file_env", "MVP_ARTIFACT_KEY_FILE"),
+            ("auto_discover_git_key", True), ("cipher", "aes-256-cbc"), ("pbkdf2_iter", 200000),
+        ])
+        b = bwc.encryption_block("WP23_ARTIFACT_KEY", "wp23-artifact-20261224.key")
+        self.assertEqual((b["secret_name"], b["key_env"], b["key_file_env"], b["git_key_filename"]),
+                         ("WP23_ARTIFACT_KEY", "WP23_ARTIFACT_KEY", "WP23_ARTIFACT_KEY_FILE", "wp23-artifact-20261224.key"))
+        src = (HERE / "gha" / "setup_wave_key.py").read_text(encoding="utf-8")
+        self.assertIn('refusing to overwrite the shared team secret MVP_ARTIFACT_KEY', src)
+        self.assertNotIn("print(key", src)
+
+    def test_dev100_jobs(self):
+        import build_wp21_configs as bwc
+
+        cases = [{"case": f"set_{i:06d}", "group": i % 5, "family": f"f{i}", "sha256": "x", "features": {}} for i in range(4)]
+        # one variant: the historical rule (order flips with case+seed index, unseen seed only off DEV30)
+        one, one_orch = bwc.build_dev100_jobs(cases, [42], ["wp21_cleanfix"], dev30_ids={"set_000000"}, n_accts=8,
+                                              budget=300, unseen_seed2=271828)
+        self.assertEqual([(j["job"], j["order"][0], j["in_dev30"], j["slot"]) for j in one], [
+            ("wp21_cleanfix__set_000000_42", "v1", True, 0),
+            ("wp21_cleanfix__set_000001_42", "trial", False, 1),
+            ("wp21_cleanfix__set_000001_271828", "v1", False, 2),
+            ("wp21_cleanfix__set_000002_42", "v1", False, 3),
+            ("wp21_cleanfix__set_000002_271828", "trial", False, 4),
+            ("wp21_cleanfix__set_000003_42", "trial", False, 5),
+            ("wp21_cleanfix__set_000003_271828", "v1", False, 6),
+        ])
+        self.assertEqual([o["batch_id"] for o in one_orch], [j["job"] for j in one])
+        self.assertEqual(one_orch[0]["estimated_s"], 660)
+        # two variants: an in-wave H2H, every (case, seed) on both sides and in both v1/trial orders
+        two, two_orch = bwc.build_dev100_jobs(cases, [42, 662607], ["wp22_final_z", "wp23_cc_p33"], dev30_ids=set(),
+                                              n_accts=8, budget=300)
+        self.assertEqual(len(two), 16)
+        self.assertEqual(len({o["batch_id"] for o in two_orch}), 16)
+        sides: dict = {}
+        for j, o in zip(two, two_orch):
+            self.assertEqual((o["params"]["variant"], o["params"]["order"]), (j["variant"], j["order"]))
+            sides.setdefault((j["case"], j["seed"]), {})[j["variant"]] = tuple(j["order"])
+        self.assertEqual(len(sides), 8)
+        for orders in sides.values():
+            self.assertEqual(set(orders), {"wp22_final_z", "wp23_cc_p33"})
+            self.assertNotEqual(orders["wp22_final_z"], orders["wp23_cc_p33"])
 
     def test_committed_wave(self):
         import json
