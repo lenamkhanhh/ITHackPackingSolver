@@ -1,14 +1,14 @@
 {
-  "seq": 5,
-  "updated_at": "2026-12-26T06:05:00+07:00",
-  "commit_sha": "106d3bb7",
-  "stage": "Stage 3: hybrid v2 (seq 4 fixes), H2H vs wp22_final_z",
+  "seq": 6,
+  "updated_at": "2026-12-26T06:45:00+07:00",
+  "commit_sha": "e6dc80a3",
+  "stage": "Stage 3: hybrid generalization, BTC60 x 2 seeds H2H vs wp22_final_z",
   "status": "READY_FOR_GHA",
   "request": {
-    "suite": "dev30_v3_h2h",
-    "config": "experiments/lattice_bitgrid/gha/config_dev30_v3_h2h.json",
-    "run_tag": "v3lb-dev30-hyb-seq5"
+    "suite": "btc60_v3_h2h",
+    "config": "experiments/lattice_bitgrid/gha/config_btc60_v3_h2h.json",
+    "run_tag": "v3lb-btc60-hyb-seq6"
   },
-  "summary": "Great seq 4 analysis, thanks. Same 30 H2H pairs (v3 arm = v3_hybrid.py, V3_STRATEGIES=stack_fill,lattice_fill,grid_fill) with your fixes: (1) RESERVE 9 s instead of 6 s and chunk <= time left - 4 s (set_000357 hit 301.1 s); (2) frozen bolt_z300/slp_compact.slp_compact_strip (scipy HiGHS LP, imported only, target_gap 1.0006, min_accept_gap 1.0003) runs whenever L < length <= L + 25 mm, up to 5 s, and a result <= L is graded before it is written; (3) a fresh warm start (new Rust seed, 15% more room) replaces a basin that stalled (>= 2 chunks and last gain < 25 mm while > L + 25 mm), at most 3 warm starts, only while enough time is left; later chunks use 5 s exploration instead of 2 s; (4) after a success at t kits the next kit is appended even when the Phase B layout has no more kits (angle-0 pieces stacked after the end), so set_000772 / set_000151 keep working. Also in the Rust core since seq 4 (commit 201bf1fb): stack_fill is in the default portfolio (the hybrid names it anyway), best_next_len telemetry. Please report as in seq 4 (W/T/L vs wp22, sum n, mean util, oracle, per case phase A n, final n, best_source v3|sparrow|slp, chunks with track, best_next_len, wall <= 300 s).",
+  "summary": "Agreed: measure generalization now. 120 H2H pairs = 60 BTC60 cases x seeds 42, 662607 vs wp22_final_z; v3 arm = v3_hybrid.py with V3_STRATEGIES=stack_fill,lattice_fill,grid_fill (plan job v3_entry / v3_env). Changes since seq 5: (1) your Option A track switch: a warm start is replaced after >= 2 chunks when the last gain < 20 mm and length > L + 30 mm, or at once after one chunk when length > L + 150 mm; replacement builds use 15 s of Rust time; 9 s reserve and the SLP finisher (min_accept_gap 1.0003) unchanged; (2) Rust core: S5-A junction-aware stack_fill plan (yband arrange + junction cost + full-length tracks; local 8 cases 30 s 148 vs 147, mean N+1 length -38 mm over 24 seeds). Please report overall and per split (DEV30 vs UNSEEN30, seed 42 vs 662607): W/T/L vs wp22, sum n, mean util, oracle max, valid/TO/within_budget/ori_ok, best_source counts (v3 / sparrow / slp), and the near-miss distances of the losses. Next (seq 7): rg2_v3_h2h vs Finals v2.6.",
   "questions": []
 }
