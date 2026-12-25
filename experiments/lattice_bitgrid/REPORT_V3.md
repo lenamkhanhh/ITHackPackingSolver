@@ -157,7 +157,21 @@ Chẩn đoán từ PNG (`render_png.py`, tô màu theo loại mảnh) trên `set
 
 **Kiểm đề Chung kết (S3-D, `finals_smoke.py`, 30 s):** 27 job (THANH10, RG2 Z/B/S khổ 12–15 m, mảnh tròn, `W > L`, `tilt` 1/2) + 12 đề lạ + 30 lượt seed: **tất cả hợp lệ**, góc đúng luật, không lỗi solver. So với `wp22` 300 s trên 17 ca RG2: bằng 7, kém 1 bộ 10 (20 s so với 300 s, không cùng điều kiện).
 
-**Ablation 300 s trên GHA (seq 3):** 4 bản × 30 ca DEV30 = 120 job đơn trong 1 wave (`gha/config_dev30_v3.json`, run tag `v3lb-dev30-abl-seq3`): mặc định; `+stack_fill`; `+lattice_rr`; `+stack_fill+lattice_rr`. `stack_fill` và `lattice_rr` là chiến lược bật thêm (`in_default=false`), chỉ chạy khi có tên trong `V3_STRATEGIES`.
+**Ablation 300 s trên GHA (seq 3, `v3lb-dev30-abl-seq3`, 120 job đơn, 120/120 hợp lệ, 0 quá giờ, góc đúng 120/120):**
+
+| Bản (30 ca DEV30, seed 42) | Tổng n | Độ phủ TB | so với mặc định | so với `wp22` (571, 84,00%) |
+|---|---:|---:|---|---|
+| MVP seq 2 (fill cũ) | 530 | 76,75% | — | 0 / 1 / 29 |
+| Mặc định (fill mới) | 535 | 78,03% | — | 0 / 2 / 28 |
+| **`+stack_fill`** | **539** | **78,56%** | **4 thắng / 26 hòa / 0 thua** | 0 / 4 / 26 |
+| `+lattice_rr` | 533 | 77,70% | 0 / 28 / 2 | 0 / 1 / 29 → **bỏ** |
+| `+stack_fill+lattice_rr` | 536 | 78,07% | 3 / 25 / 2 | 0 / 2 / 28 |
+
+`stack_fill` hòa `wp22` ở `set_000056`, `set_000357`, `set_000650`, `set_000771`. Nguồn: [sync/GHA_FEEDBACK_seq3.md](sync/GHA_FEEDBACK_seq3.md).
+
+**Mép khối răng cưa (S4-C, đã gộp, bật mặc định):** "khóa kéo hàng" (mỗi hàng lưới được dời một bản sao về đầu/đuôi theo bước `u`, vẫn giữ khớp với hàng trên/dưới, mọi bước qua `can_place`) + quấn hàng theo `min x` thật của bản sao đầu. Local 30 s, 8 ca: `lattice_fill` 143 → 145, **`stack_fill` 140 → 147** (`wp22` 300 s: 153). Chấm điểm khối hữu hạn và cắt đầu khối: không thắng, tắt.
+
+**Bản lai `v3_hybrid.py` (seq 4):** pha A = v3 thuần (~30 s, ghi ngay nghiệm hợp lệ n0); pha B = Rust trên tấm dài `L·(n0+1,6)/n0`, hẹp `W−1` (để sparrow có khe theo `y`) → bố cục ≥ n0+1 bộ; pha C = sparrow ép (warm start, hàm `squeeze_placed_spyrrow_tight_y` của `wp22`, chỉ import) n0+1 bộ về `≤ L` theo từng đợt 60 s, chấm lại bằng `checker` + `margin_audit` + góc trước khi ghi; được thì thêm 1 bộ (xếp cột sau đuôi) và ép tiếp. Local 60 s (`set_000836`, n0=32): 33 bộ ép từ 6300 → 6086 mm (cần 6000); `set_000465` (n0=34): 35 bộ → 6186 mm. Kiểm trong payload GHA dựng lại (`gha/local_dryrun.py --entry-only`): import đúng, hợp lệ, `best_next_len` ghi vào sự kiện `done`.
 
 ## Nhật ký quyết định
 

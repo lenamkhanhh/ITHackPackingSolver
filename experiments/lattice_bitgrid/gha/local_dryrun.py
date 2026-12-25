@@ -47,9 +47,12 @@ def main() -> int:
     ap.add_argument("--job", required=True, help="batch_id from the config jobs")
     ap.add_argument("--budget", type=float, default=20.0)
     ap.add_argument("--root", type=Path, default=None, help="staging dir (default: a new temp dir)")
+    ap.add_argument("--entry-only", action="store_true",
+                    help="skip the runner (and the champion arm): run the job's v3 entry script directly in the staged "
+                         "payload with the runner's environment (pair payloads: spyrrow from $V3_SPYRROW_DIR)")
     a = ap.parse_args()
-    if a.budget > 30:
-        ap.error("local runs are capped at 30 s")
+    if a.budget > 30 and not (a.entry_only and a.budget <= 60):
+        ap.error("local runs are capped at 30 s (60 s with --entry-only)")
     config = json.loads((GHA / a.config).read_text(encoding="utf-8"))
     root = a.root or Path(tempfile.mkdtemp(prefix="v3_dryrun_"))
     root.mkdir(parents=True, exist_ok=True)
@@ -59,6 +62,29 @@ def main() -> int:
     for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         env[k] = "1"
     (root / "out").mkdir(exist_ok=True)
+    if a.entry_only:
+        plan = json.loads((root / "plan.json").read_text(encoding="utf-8"))
+        spec = next(j for j in plan["jobs"] if j["job"] == a.job)
+        entry = spec.get("v3_entry") or "v3_wrapper.py"
+        env["PYTHONPATH"] = str(root)
+        env["V3_FROZEN_DIR"] = str(root / "frozen")
+        exe = GHA.parent / "rust_core" / "target" / "release" / ("lattice_bitgrid.exe" if os.name == "nt" else "lattice_bitgrid")
+        env["V3_RUST_BIN"] = str(exe)
+        for k, v in (spec.get("v3_env") or {}).items():
+            env[k] = str(v)
+        inp = root / config["input_target_prefix"] / f"{spec['case']}.json"
+        cmd = [sys.executable, "-B", "-u", str(root / "experiments" / "lattice_bitgrid" / entry), str(inp),
+               str(root / "out" / "solution.json"), "--budget", str(a.budget), "--seed", str(spec["seed"]),
+               "--mode", "auto", "--events", str(root / "out" / "events.jsonl")]
+        p = subprocess.run(cmd, cwd=str(root / "out"), env=env, capture_output=True, text=True, timeout=a.budget + 120)
+        print(f"root: {root}")
+        print(f"entry {entry} rc={p.returncode}")
+        print((p.stderr or "")[-1500:])
+        print((p.stdout or "").strip().splitlines()[-1][:1500] if (p.stdout or "").strip() else "(no stdout)")
+        ev = root / "out" / "events.jsonl"
+        if ev.is_file():
+            print(ev.read_text(encoding="utf-8")[-1500:])
+        return p.returncode
     p = subprocess.run([sys.executable, "-B", "-u", "v3_gha_runner.py", "plan.json", a.job, "out"], cwd=str(root),
                        env=env, capture_output=True, text=True, timeout=a.budget + 600)
     print(f"root: {root}")

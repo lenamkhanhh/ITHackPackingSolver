@@ -48,6 +48,8 @@ GRACE_S = float(os.environ.get("V3_TO_GRACE_S", "2.0"))
 LOCAL = os.environ.get("V3_GHA_LOCAL") == "1"
 RUST_REL = Path("experiments") / "lattice_bitgrid" / "rust_core"
 WRAPPER_REL = Path("experiments") / "lattice_bitgrid" / "v3_wrapper.py"
+# Entry scripts a plan job may name in "v3_entry" (same CLI and summary line as v3_wrapper.py).
+V3_ENTRIES = ("v3_wrapper.py", "v3_hybrid.py")
 BIN_NAME = "lattice_bitgrid"
 V3_VARIANT = "v3_lattice_bitgrid"
 
@@ -387,7 +389,10 @@ def run_job(root: Path, plan_path: Path, job_id: str, out_dir: Path) -> dict[str
     check_mode_consistency(spec, inp_data)
 
     ensure_layout(root)
-    wrapper = root / WRAPPER_REL
+    entry = str(spec.get("v3_entry") or WRAPPER_REL.name)
+    if entry not in V3_ENTRIES:
+        raise RuntimeError(f"v3_entry {entry!r} not allowed (allowed: {V3_ENTRIES})")
+    wrapper = root / WRAPPER_REL.parent / entry
     if not wrapper.is_file():
         raise RuntimeError(f"Missing v3 wrapper: {wrapper}")
 

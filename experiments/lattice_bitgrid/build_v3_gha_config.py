@@ -67,7 +67,9 @@ THANH10_CASES: list[str] = [
 LB_PY_EXCLUDE_PREFIXES = ("test_", "build_")
 # The only Python files of experiments/lattice_bitgrid/ the runner needs (local tools such as quick_bench.py,
 # render_png.py or finals_smoke.py are not shipped, so adding a tool never changes the payload).
-LB_PAYLOAD_PY = ("v3_wrapper.py",)
+LB_PAYLOAD_PY = ("v3_wrapper.py", "v3_hybrid.py")
+# Entry scripts the v3 arm may run (plan job "v3_entry"); v3_hybrid.py needs spyrrow, so pair suites only.
+V3_ENTRIES = ("v3_wrapper.py", "v3_hybrid.py")
 
 # Named v3 solver variants for ablation waves: name -> environment of the Rust driver (keys must start with V3_).
 # A name "v3s:<a>+<b>+..." means V3_STRATEGIES=<a>,<b>,... (registry names in rust_core/src/solver.rs).
@@ -316,8 +318,22 @@ def build_config(*, suite: str, run_tag: str, plan_name: str, plan_doc: dict, in
 
 def build_suite(suite: str, *, run_tag: str | None = None, budget: int = 300, seeds: list[int] | None = None,
                 state_dir: str = "../../../bench/work/lattice_bitgrid",
-                variants: list[str] | None = None) -> tuple[dict, dict]:
+                variants: list[str] | None = None, v3_entry: str | None = None,
+                v3_env: dict[str, str] | None = None) -> tuple[dict, dict]:
     jobs, input_dir, _desc = build_suite_jobs(suite, seeds, budget, variants)
+    if v3_entry and v3_entry != "v3_wrapper.py":
+        if v3_entry not in V3_ENTRIES:
+            raise SystemExit(f"unknown --v3-entry {v3_entry!r} (known: {V3_ENTRIES})")
+        if jobs[0]["kind"] != "pair":
+            raise SystemExit(f"{v3_entry} needs spyrrow, which only the pair payload builds: use a *_h2h suite")
+        for j in jobs:
+            j["v3_entry"] = v3_entry
+    if v3_env:
+        bad = [k for k in v3_env if not k.startswith("V3_") or k in ("V3_FROZEN_DIR", "V3_RUST_BIN")]
+        if bad:
+            raise SystemExit(f"--v3-env keys must be V3_* solver knobs: {bad}")
+        for j in jobs:
+            j["v3_env"] = {**j.get("v3_env", {}), **v3_env}
     kinds = {j["kind"] for j in jobs}
     if len(kinds) != 1:
         raise RuntimeError("mixed single/pair jobs in one suite")
@@ -330,6 +346,10 @@ def build_suite(suite: str, *, run_tag: str | None = None, budget: int = 300, se
         "variants": list(variants or [V3_VARIANT]),
         "jobs": jobs,
     }
+    if v3_entry and v3_entry != "v3_wrapper.py":
+        plan_doc["v3_entry"] = v3_entry
+    if v3_env:
+        plan_doc["v3_env"] = dict(v3_env)
     cfg = build_config(suite=suite, run_tag=run_tag or f"v3lb-{suite.replace('_', '-')}", plan_name=plan_name,
                        plan_doc=plan_doc, input_dir=input_dir, state_dir=state_dir)
     return plan_doc, cfg
@@ -345,11 +365,23 @@ def main() -> int:
     ap.add_argument("--variants", nargs="+", default=None,
                     help=f"single suites only: solver variants, one job each (default {V3_VARIANT}; "
                          "'v3s:a+b' = V3_STRATEGIES=a,b)")
+    ap.add_argument("--v3-entry", default=None, choices=list(V3_ENTRIES),
+                    help="script the v3 arm runs (v3_hybrid.py = Rust core + sparrow squeeze; pair suites only)")
+    ap.add_argument("--v3-env", nargs="+", default=None, metavar="KEY=VALUE",
+                    help="V3_* environment of the v3 arm for every job, e.g. V3_STRATEGIES=stack_fill,lattice_fill")
     args = ap.parse_args()
     if args.budget != 300 and args.suite != "thanh10_v3":
         print(f"warning: budget {args.budget} != 300 (the Go/No-Go waves use 300 s)", file=sys.stderr)
+    env = None
+    if args.v3_env:
+        env = {}
+        for kv in args.v3_env:
+            if "=" not in kv:
+                ap.error(f"--v3-env needs KEY=VALUE, got {kv!r}")
+            k, v = kv.split("=", 1)
+            env[k.strip()] = v.strip()
     plan_doc, cfg = build_suite(args.suite, run_tag=args.run_tag, budget=args.budget, seeds=args.seeds,
-                                variants=args.variants)
+                                variants=args.variants, v3_entry=args.v3_entry, v3_env=env)
     out = args.out_dir
     out.mkdir(parents=True, exist_ok=True)
     (out / f"plan_{args.suite}.json").write_text(json.dumps(plan_doc, indent=2) + "\n", encoding="utf-8")

@@ -143,7 +143,9 @@ def test_committed_files_load_in_orchestrator_and_match_builder(name):
     assert cfg_path.is_file() and plan_path.is_file()
     loaded = load_config(cfg_path)  # strict schema + timeout validation, offline
     committed_plan = json.loads(plan_path.read_text("utf-8"))
-    plan, cfg = B.build_suite(name, variants=committed_plan.get("variants"))  # ablation waves record their variants
+    # ablation / hybrid waves record their build options in the plan
+    plan, cfg = B.build_suite(name, variants=committed_plan.get("variants"), v3_entry=committed_plan.get("v3_entry"),
+                              v3_env=committed_plan.get("v3_env"))
     assert committed_plan == plan
     committed = json.loads(cfg_path.read_text("utf-8"))
     assert committed["jobs"] == cfg["jobs"] and committed["repos"] == cfg["repos"]
@@ -347,11 +349,37 @@ def test_dev30_variants_multiply_jobs_and_keep_default_ids():
         B.build_suite("dev30_v3_h2h", run_tag="t", variants=[B.V3_VARIANT, "v3s:a+b"])
 
 
-def test_payload_ships_only_the_wrapper_python():
+def test_payload_ships_only_the_entry_scripts():
     plan, cfg = B.build_suite("dev30_v3", run_tag="t")
     py = sorted(f["target"] for f in cfg["payload_files"] if f["target"].startswith("experiments/lattice_bitgrid/")
                 and f["target"].endswith(".py"))
-    assert py == ["experiments/lattice_bitgrid/v3_wrapper.py"]
+    assert py == ["experiments/lattice_bitgrid/v3_hybrid.py", "experiments/lattice_bitgrid/v3_wrapper.py"]
+
+
+def test_hybrid_entry_only_for_pair_suites_and_env_keys_checked():
+    plan, cfg = B.build_suite("dev30_v3_h2h", run_tag="t", v3_entry="v3_hybrid.py",
+                              v3_env={"V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"})
+    assert all(j["v3_entry"] == "v3_hybrid.py" for j in plan["jobs"])
+    assert all(j["v3_env"] == {"V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"} for j in plan["jobs"])
+    assert plan["v3_entry"] == "v3_hybrid.py"
+    targets = {f["target"] for f in cfg["payload_files"]}
+    assert {"tile_v2.py", "wallpaper_lib.py", "experiments/lattice_bitgrid/v3_hybrid.py"} <= targets
+    with pytest.raises(SystemExit):
+        B.build_suite("dev30_v3", run_tag="t", v3_entry="v3_hybrid.py")
+    with pytest.raises(SystemExit):
+        B.build_suite("dev30_v3_h2h", run_tag="t", v3_env={"PATH": "x"})
+
+
+def test_runner_runs_the_named_entry(fake_root, tmp_path):
+    root, plan, spec = fake_root
+    hy = root / "experiments" / "lattice_bitgrid" / "v3_hybrid.py"
+    hy.write_text(FAKE_WRAPPER.replace('"mode_arg"', '"entry": "hybrid", "mode_arg"'), encoding="utf-8")
+    path = _write_plan(root, plan, spec, v3_entry="v3_hybrid.py")
+    row = R.run_job(root, path, spec["job"], tmp_path / "out")
+    assert row["trial"]["wrapper_summary"]["entry"] == "hybrid"
+    bad = _write_plan(root, plan, spec, v3_entry="../../evil.py")
+    with pytest.raises(RuntimeError):
+        R.run_job(root, bad, spec["job"], tmp_path / "out2")
 
 
 def test_runner_pair_job_row_shape_and_order(fake_root, tmp_path):

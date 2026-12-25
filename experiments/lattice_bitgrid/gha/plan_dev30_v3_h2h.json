@@ -33,7 +33,11 @@
         "v1",
         "trial"
       ],
-      "slot": 0
+      "slot": 0,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000384",
@@ -61,7 +65,11 @@
         "trial",
         "v1"
       ],
-      "slot": 1
+      "slot": 1,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000357",
@@ -89,7 +97,11 @@
         "v1",
         "trial"
       ],
-      "slot": 2
+      "slot": 2,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000432",
@@ -117,7 +129,11 @@
         "trial",
         "v1"
       ],
-      "slot": 3
+      "slot": 3,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000836",
@@ -145,7 +161,11 @@
         "v1",
         "trial"
       ],
-      "slot": 4
+      "slot": 4,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000532",
@@ -173,7 +193,11 @@
         "trial",
         "v1"
       ],
-      "slot": 5
+      "slot": 5,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000649",
@@ -201,7 +225,11 @@
         "v1",
         "trial"
       ],
-      "slot": 0
+      "slot": 0,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000270",
@@ -229,7 +257,11 @@
         "trial",
         "v1"
       ],
-      "slot": 1
+      "slot": 1,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000164",
@@ -257,7 +289,11 @@
         "v1",
         "trial"
       ],
-      "slot": 2
+      "slot": 2,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000633",
@@ -285,7 +321,11 @@
         "trial",
         "v1"
       ],
-      "slot": 3
+      "slot": 3,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000465",
@@ -313,7 +353,11 @@
         "v1",
         "trial"
       ],
-      "slot": 4
+      "slot": 4,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000347",
@@ -341,7 +385,11 @@
         "trial",
         "v1"
       ],
-      "slot": 5
+      "slot": 5,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000879",
@@ -369,7 +417,11 @@
         "v1",
         "trial"
       ],
-      "slot": 0
+      "slot": 0,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000745",
@@ -397,7 +449,11 @@
         "trial",
         "v1"
       ],
-      "slot": 1
+      "slot": 1,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000673",
@@ -425,7 +481,11 @@
         "v1",
         "trial"
       ],
-      "slot": 2
+      "slot": 2,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000155",
@@ -453,7 +513,11 @@
         "trial",
         "v1"
       ],
-      "slot": 3
+      "slot": 3,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000669",
@@ -481,7 +545,11 @@
         "v1",
         "trial"
       ],
-      "slot": 4
+      "slot": 4,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000772",
@@ -509,7 +577,11 @@
         "trial",
         "v1"
       ],
-      "slot": 5
+      "slot": 5,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000264",
@@ -537,7 +609,11 @@
         "v1",
         "trial"
       ],
-      "slot": 0
+      "slot": 0,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000056",
@@ -565,7 +641,11 @@
         "trial",
         "v1"
       ],
-      "slot": 1
+      "slot": 1,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000771",
@@ -593,7 +673,11 @@
         "v1",
         "trial"
       ],
-      "slot": 2
+      "slot": 2,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000588",
@@ -621,7 +705,11 @@
         "trial",
         "v1"
       ],
-      "slot": 3
+      "slot": 3,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000850",
@@ -649,7 +737,11 @@
         "v1",
         "trial"
       ],
-      "slot": 4
+      "slot": 4,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000174",
@@ -677,7 +769,11 @@
         "trial",
         "v1"
       ],
-      "slot": 5
+      "slot": 5,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000151",
@@ -705,7 +801,11 @@
         "v1",
         "trial"
       ],
-      "slot": 0
+      "slot": 0,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000974",
@@ -733,7 +833,11 @@
         "trial",
         "v1"
       ],
-      "slot": 1
+      "slot": 1,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000650",
@@ -761,7 +865,11 @@
         "v1",
         "trial"
       ],
-      "slot": 2
+      "slot": 2,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000598",
@@ -789,7 +897,11 @@
         "trial",
         "v1"
       ],
-      "slot": 3
+      "slot": 3,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000248",
@@ -817,7 +929,11 @@
         "v1",
         "trial"
       ],
-      "slot": 4
+      "slot": 4,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     },
     {
       "case": "set_000907",
@@ -845,7 +961,15 @@
         "trial",
         "v1"
       ],
-      "slot": 5
+      "slot": 5,
+      "v3_entry": "v3_hybrid.py",
+      "v3_env": {
+        "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+      }
     }
-  ]
+  ],
+  "v3_entry": "v3_hybrid.py",
+  "v3_env": {
+    "V3_STRATEGIES": "stack_fill,lattice_fill,grid_fill"
+  }
 }
