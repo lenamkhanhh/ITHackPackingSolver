@@ -1,0 +1,75 @@
+shard 63/76 done (431s)
+shard 64/76 done (439s)
+shard 65/76 done (443s)
+shard 66/76 done (446s)
+shard 67/76 done (451s)
+shard 68/76 done (454s)
+shard 69/76 done (458s)
+shard 70/76 done (463s)
+shard 71/76 done (466s)
+shard 72/76 done (469s)
+shard 73/76 done (473s)
+shard 74/76 done (477s)
+shard 75/76 done (480s)
+shard 76/76 done (485s)
+{
+ "first_contact": {
+  "n": 40000,
+  "skipped": 0,
+  "fail": 0,
+  "max": {
+   "gap_band_err": 4.444666856784352e-12
+  },
+  "reasons": {}
+ },
+ "self_check": {
+  "n": 4906,
+  "skipped": 0,
+  "fail": 0,
+  "max": {
+   "min_abs_err": 7.045475314271243e-13,
+   "min_rel_err": 2.27233207443343e-16,
+   "err_pair_dist_err": 4.895970295848429e-10
+  },
+  "reasons": {}
+ },
+ "push_limit": {
+  "n": 12800,
+  "skipped": 0,
+  "fail": 0,
+  "max": {
+   "border_overshoot": 9.094947017729282e-13,
+   "gap_band_err": 1.4410028725819757e-11
+  },
+  "reasons": {}
+ },
+ "can_place": {
+  "n": 8361,
+  "skipped": 0,
+  "fail": 0,
+  "max": {},
+  "reasons": {}
+ },
+ "dist": {
+  "n": 40000,
+  "skipped": 0,
+  "fail": 0,
+  "max": {
+   "abs_err": 4.519051799434237e-12,
+   "rel_err": 4.092386658855074e-16,
+   "touch_only_nonzero_value": 2.842170943040401e-14
+  },
+  "reasons": {}
+ },
+ "last_exit": {
+  "n": 15000,
+  "skipped": 0,
+  "fail": 0,
+  "max": {
+   "gap_err_hi": 4.80391282309256e-11,
+   "gap_err": 1.596889287469594e-10
+  },
+  "reasons": {}
+ }
+}
+total 121067 queries, 0 failures, wall 485s

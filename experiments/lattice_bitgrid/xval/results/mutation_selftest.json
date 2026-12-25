@@ -1,0 +1,49 @@
+{
+ "first_contact": {
+  "queries": 1600,
+  "failures": 1502,
+  "reasons": {
+   "stop_gap": 1186,
+   "tunnelling": 207,
+   "out_of_range": 109
+  }
+ },
+ "self_check": {
+  "queries": 199,
+  "failures": 199,
+  "reasons": {
+   "ok_mismatch": 199
+  }
+ },
+ "push_limit": {
+  "queries": 512,
+  "failures": 508,
+  "reasons": {
+   "stop_gap": 171,
+   "tunnelling": 157,
+   "out_of_range": 180
+  }
+ },
+ "can_place": {
+  "queries": 338,
+  "failures": 338,
+  "reasons": {
+   "can_place_mismatch": 338
+  }
+ },
+ "dist": {
+  "queries": 1600,
+  "failures": 990,
+  "reasons": {
+   "dist_mismatch": 459,
+   "not_exact_zero": 531
+  }
+ },
+ "last_exit": {
+  "queries": 600,
+  "failures": 464,
+  "reasons": {
+   "missed_exit": 464
+  }
+ }
+}

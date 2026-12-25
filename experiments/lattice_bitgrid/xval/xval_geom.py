@@ -30,6 +30,7 @@ import shapely
 from xval_lib import (GAP, GAP_BLOCK, GAP_VALID, PROBE_EXE, XVAL_DIR, Shape, axis_dirs, dist, dist_along,
                       load_pieces, min_dist_along, scan_below, unit)
 
+MUTATE = bool(os.environ.get("XVAL_MUTATE"))
 MASTER_SEED = 20261226
 WORK = XVAL_DIR / "work"
 FAILURES = XVAL_DIR / "failures"
@@ -473,10 +474,15 @@ def swallowed_with_circle(m: Shape, f: Shape, d, t: float) -> bool:
     if m.is_circle:
         c = m.c + d * t
         pt = shapely.points(c[0], c[1])
-        return bool(shapely.contains(f.g, pt)) and float(shapely.distance(shapely.boundary(f.g), pt)) - m.r >= GAP
+        disk_in_poly = bool(shapely.contains(f.g, pt)) and float(shapely.distance(shapely.boundary(f.g), pt)) - m.r >= GAP
+        poly_in_disk = float(np.hypot(*(f.xy - c).T).max()) <= m.r - GAP
+        return disk_in_poly or poly_in_disk
     if f.is_circle:
-        far = float(np.hypot(*(m.xy + d * t - f.c).T).max())
-        return far <= f.r - GAP
+        poly_in_disk = float(np.hypot(*(m.xy + d * t - f.c).T).max()) <= f.r - GAP
+        mp = shapely.polygons(m.xy + d * t)
+        pt = shapely.points(f.c[0], f.c[1])
+        disk_in_poly = bool(shapely.contains(mp, pt)) and float(shapely.distance(shapely.boundary(mp), pt)) - f.r >= GAP
+        return poly_in_disk or disk_in_poly
     return False
 
 
@@ -823,6 +829,17 @@ def run_shard(task):
     res, probe_s = run_probe([r["q"] for r in recs], op, f"{seed}_{shard}")
     t1 = time.perf_counter()
     accs: dict[str, Acc] = {}
+    if MUTATE:  # harness self-test: corrupt the answers a little; every op must then report failures
+        for rec, rs in zip(recs, res):
+            k = rec["q"]["op"]
+            if k == "dist":
+                rs["v"] += 1e-6
+            elif k in ("first_contact", "push_limit"):
+                rs["t"] = rs["t"] * 0.999 + 1e-4 if rs["t"] < 1e8 else rs["t"]
+            elif k == "last_exit" and rs["t"] is not None:
+                rs["t"] -= 0.01
+            elif k in ("can_place", "self_check"):
+                rs["ok"] = not rs["ok"]
     for rec, rs in zip(recs, res):
         kind = rec["q"]["op"]
         acc = accs.setdefault(kind, Acc(kind))
@@ -957,7 +974,8 @@ def main():
                 if saved[key] >= 5:
                     continue
                 saved[key] += 1
-                (FAILURES / f"{f['op']}_{f['reason']}_{saved[key]}.json").write_text(json.dumps(f), encoding="utf-8")
+                (FAILURES / f"{f['op']}_{f['reason']}_{saved[key]}.json").write_text(
+                    json.dumps(f, default=lambda o: o.item() if hasattr(o, "item") else str(o)), encoding="utf-8")
     print(json.dumps({k: {"n": v["queries"], "skipped": v["skipped"], "fail": v["failures"], "max": v["max"],
                           "reasons": v["reasons"]} for k, v in summary["ops"].items()}, indent=1))
     print(f"total {summary['total_queries']} queries, {summary['total_failures']} failures, wall {wall:.0f}s")
