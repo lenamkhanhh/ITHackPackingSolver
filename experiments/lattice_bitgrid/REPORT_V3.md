@@ -122,3 +122,5 @@ Cả 8/8 ca hợp lệ (`checker.py`, `margin_audit ≥ 1,0001 mm`, góc đúng 
 |---|---|---|
 | 26/12 | Crate chỉ phụ thuộc `serde_json`, luồng dùng `std::thread` | build lạnh nhanh trên runner GHA và Windows, ít RAM khi nhiều build chạy cùng lúc |
 | 26/12 | Lưới bit chỉ đề xuất vị trí; mọi quyết định hợp lệ là hình học `f64` chính xác | tránh thuế sai số lưới (đòn 1) |
+| 26/12 | GHA seq 1 hỏng 30/30 (`rc=1` sau 0,16 s): `v3_wrapper.load_graders` chỉ tìm `bs_pair_runner.py` trong `experiments/wallpaper_router/`, còn payload GHA để file này ở gốc. Sửa: tìm cả gốc payload và `frozen/` (`V3_FROZEN_DIR`), nhận `V3_RUST_BIN`; thêm test dựng payload phẳng + `gha/local_dryrun.py` (chạy thử đúng cách workflow dựng: `set_000153` hợp lệ, n=26 ở 20 s). Gửi lại seq 2 | build Rust trên Linux đã chạy tốt (TB 9,9 s); `wp22_final_z` 30/30 hợp lệ, 570 bộ, TB 83,85% |
+| 26/12 | Ablation: đặt mọi loại lớn thành khối nối tiếp theo trục X (`V3_NB=5`): tổng 139 so với 141 (8 ca, 30 s) | khối cắt theo `W` để trống dải trên và mép răng cưa giữa khối; cần xếp chồng làn theo `Y` (Stage 3) thay vì thêm khối |
