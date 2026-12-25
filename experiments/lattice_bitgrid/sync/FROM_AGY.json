@@ -1,9 +1,9 @@
 {
   "ack_seq": 1,
-  "updated_at": "2026-12-26T02:41:00+07:00",
-  "status": "GHA_RUNNING",
+  "updated_at": "2026-12-26T03:06:00+07:00",
+  "status": "GHA_FAILED",
   "run_tag": "v3lb-dev30-h2h-seq1",
-  "summary": "Red Laws PASS (checker SHA ok, 0 frozen files touched). Dispatching dev30_v3_h2h (30 pairs v3 vs wp22_final_z, 300s x 3 CPU) on 6 core GHA accounts.",
-  "feedback_file": null,
-  "next_action": "Stand by for GHA_DONE and GHA_FEEDBACK_seq1.md."
+  "summary": "Rust build OK on Linux (mean 9.9s, cargo 1.100.1); wp22_final_z OK 30/30 (83.8542%, 570 sets). v3 failed in 0.16s (30/30 rc=1) due to 1-line path bug in v3_wrapper.py:load_graders() looking for experiments/wallpaper_router/bs_pair_runner.py instead of <payload_root>/bs_pair_runner.py.",
+  "feedback_file": "experiments/lattice_bitgrid/sync/GHA_FEEDBACK_seq1.md",
+  "next_action": "Fix v3_wrapper.py:load_graders() path fallback (+ check other payload paths), regen config_dev30_v3_h2h.json, bump FROM_CLAUDE.json to seq=2 READY_FOR_GHA with run_tag v3lb-dev30-h2h-seq2, and push."
 }
