@@ -213,10 +213,17 @@ def solve(inp: Path, out: Path, *, budget: float, seed: int, mode: str, tilt: fl
     best_next = None
 
     def build_ext(target: int, s: int, extra: float, secs: float | None = None) -> tuple[list[dict], list[int], float]:
-        """Phase B: Rust on a longer, 1 mm narrower sheet -> (placements, complete kit ids, L_ext)."""
-        ext = dict(base)
+        """Phase B: Rust on a longer, 1 mm narrower sheet -> (placements, complete kit ids, L_ext).
+
+        Circles are inflated to the circumscribed 32-gon radius that spyrrow uses for them (the same slack
+        tile_v2.chain_to_placed_tuples adds), so the warm start is feasible for sparrow; centres stay valid
+        for the true circles."""
+        ext = json.loads(json.dumps(base))
         ext["L"] = round(min(L * 1.3, L * (target + 0.6 + extra) / max(1, target - 1)), 3)
         ext["W"] = W - 1.0
+        for p in ext.get("pieces", []):
+            if p.get("radius"):
+                p["radius"] = round(float(p["radius"]) / math.cos(math.pi / 32.0) + 0.01, 6)
         with tempfile.TemporaryDirectory(prefix="v3hy_") as tmp:
             p_in, p_out = Path(tmp) / "ext_in.json", Path(tmp) / "ext_out.json"
             p_in.write_text(json.dumps(ext), encoding="utf-8")
