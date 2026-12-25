@@ -1,0 +1,201 @@
+{
+ "seed": 20261226,
+ "scale": 2.5,
+ "wall_s": 88.53270800000018,
+ "ops": {
+  "first_contact": {
+   "queries": 20000,
+   "skipped": 0,
+   "failures": 0,
+   "circle_queries": 4564,
+   "categories": {
+    "rest_tilt_out": 723,
+    "rest_normal_out": 716,
+    "near": 4972,
+    "rest_normal_in": 1035,
+    "far": 8039,
+    "rest_tilt_in": 1085,
+    "rest_tangent": 2415,
+    "rest_random": 695,
+    "rest_axis": 320
+   },
+   "reasons": {},
+   "max": {
+    "gap_band_err": 4.444666856784352e-12
+   },
+   "counts": {
+    "free_to_tmax": 5842,
+    "stopped": 14158
+   },
+   "cert_mean": 0.8882896428891778,
+   "cert_min": 0.00392156862745098,
+   "rust_us_mean": 11.706800000000005,
+   "probe_s": 1.2899187999983042
+  },
+  "self_check": {
+   "queries": 2441,
+   "skipped": 0,
+   "failures": 0,
+   "circle_queries": 338,
+   "categories": {
+    "base": 800,
+    "mutated": 841,
+    "border": 800
+   },
+   "reasons": {},
+   "max": {
+    "min_abs_err": 6.046274592108603e-13,
+    "min_rel_err": 2.27233207443343e-16,
+    "err_pair_dist_err": 4.172517886757987e-10
+   },
+   "counts": {
+    "expect_ok": 1273,
+    "expect_err": 1168
+   },
+   "cert_mean": null,
+   "cert_min": null,
+   "rust_us_mean": 7.699795165915607,
+   "probe_s": 0.3339681546496741
+  },
+  "push_limit": {
+   "queries": 6400,
+   "skipped": 0,
+   "failures": 0,
+   "circle_queries": 864,
+   "categories": {
+    "layout": 6400
+   },
+   "reasons": {},
+   "max": {
+    "border_overshoot": 9.094947017729282e-13,
+    "gap_band_err": 3.15503179137977e-12
+   },
+   "counts": {
+    "free_to_bound": 3335,
+    "blocked_by_piece": 3065
+   },
+   "cert_mean": 0.9797591302827398,
+   "cert_min": 0.00392156862745098,
+   "rust_us_mean": 7.962531249999989,
+   "probe_s": 0.8745885858585893
+  },
+  "can_place": {
+   "queries": 4182,
+   "skipped": 0,
+   "failures": 48,
+   "circle_queries": 635,
+   "categories": {
+    "shift": 1600,
+    "random": 800,
+    "borderline": 982,
+    "sheet": 800
+   },
+   "reasons": {
+    "can_place_mismatch": 48
+   },
+   "max": {},
+   "counts": {
+    "expect_ok": 1393,
+    "expect_err": 2789
+   },
+   "cert_mean": null,
+   "cert_min": null,
+   "rust_us_mean": 1.1266857962697272,
+   "probe_s": 0.5715805594919424
+  },
+  "dist": {
+   "queries": 20000,
+   "skipped": 0,
+   "failures": 2,
+   "circle_queries": 4322,
+   "categories": {
+    "near": 3245,
+    "far": 1594,
+    "near0": 6671,
+    "exact": 2004,
+    "overlap": 3929,
+    "contain": 1441,
+    "touch0": 1116
+   },
+   "reasons": {
+    "not_exact_zero": 2
+   },
+   "max": {
+    "abs_err": 4.1007752749067095e-12,
+    "rel_err": 4.092386658855074e-16
+   },
+   "counts": {
+    "zero_cases": 6684,
+    "shapely_intersects_vs_distance_disagree": 3
+   },
+   "cert_mean": null,
+   "cert_min": null,
+   "rust_us_mean": 3.8190149999999914,
+   "probe_s": 0.802135499999622
+  },
+  "last_exit": {
+   "queries": 7500,
+   "skipped": 0,
+   "failures": 3,
+   "circle_queries": 1388,
+   "categories": {
+    "near": 2664,
+    "overlap": 2205,
+    "self": 2631
+   },
+   "reasons": {
+    "missed_exit": 3
+   },
+   "max": {
+    "gap_err_hi": 4.80391282309256e-11,
+    "gap_err": 1.596889287469594e-10
+   },
+   "counts": {
+    "full_window_finite": 5299,
+    "part_window_finite": 2195,
+    "limit_swallowed_in_partial_window": 110,
+    "never_within_gap": 3
+   },
+   "cert_mean": 0.9595339193171081,
+   "cert_min": 0.0,
+   "rust_us_mean": 16.660200000000007,
+   "probe_s": 0.46072359999971013
+  }
+ },
+ "gen_s": 201.28491590000021,
+ "probe_s": 4.332915199997842,
+ "verify_s": 51.12567689999878,
+ "total_queries": 60523,
+ "total_failures": 53,
+ "bench_first_contact": {
+  "n": 3000,
+  "reps": 30,
+  "mean_us": 7.903606666666667,
+  "median_us": 1.1199999999999999,
+  "p95_us": 40.77766666666662,
+  "max_us": 420.3,
+  "wall_s": 0.7948774000001322,
+  "by_vertex_product": {
+   "0-400": {
+    "n": 1673,
+    "mean_us": 1.61631998406057,
+    "median_us": 0.5933333333333334
+   },
+   "400-1000": {
+    "n": 449,
+    "mean_us": 5.784380103934669,
+    "median_us": 1.95
+   },
+   "1000-2500": {
+    "n": 562,
+    "mean_us": 13.372330960854093,
+    "median_us": 3.513333333333333
+   },
+   "2500-20000": {
+    "n": 316,
+    "mean_us": 34.47556962025316,
+    "median_us": 5.131666666666667
+   }
+  }
+ }
+}

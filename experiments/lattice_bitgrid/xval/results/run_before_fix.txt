@@ -1,0 +1,120 @@
+shard 23/76 done (29s)
+shard 24/76 done (29s)
+shard 25/76 done (33s)
+shard 26/76 done (33s)
+shard 27/76 done (33s)
+shard 28/76 done (36s)
+shard 29/76 done (37s)
+shard 30/76 done (37s)
+shard 31/76 done (40s)
+shard 32/76 done (40s)
+shard 33/76 done (41s)
+shard 34/76 done (44s)
+shard 35/76 done (45s)
+shard 36/76 done (46s)
+shard 37/76 done (49s)
+shard 38/76 done (50s)
+shard 39/76 done (50s)
+shard 40/76 done (53s)
+shard 41/76 done (54s)
+shard 42/76 done (54s)
+shard 43/76 done (57s)
+shard 44/76 done (58s)
+shard 45/76 done (58s)
+shard 46/76 done (61s)
+shard 47/76 done (62s)
+shard 48/76 done (62s)
+shard 49/76 done (64s)
+shard 50/76 done (65s)
+shard 51/76 done (65s)
+shard 52/76 done (68s)
+shard 53/76 done (68s)
+shard 54/76 done (69s)
+shard 55/76 done (71s)
+shard 56/76 done (71s)
+shard 57/76 done (73s)
+shard 58/76 done (75s)
+shard 59/76 done (76s)
+shard 60/76 done (77s)
+shard 61/76 done (79s)
+shard 62/76 done (79s)
+shard 63/76 done (81s)
+shard 64/76 done (82s)
+shard 65/76 done (83s)
+shard 66/76 done (83s)
+shard 67/76 done (84s)
+shard 68/76 done (85s)
+shard 69/76 done (85s)
+shard 70/76 done (85s)
+shard 71/76 done (87s)
+shard 72/76 done (87s)
+shard 73/76 done (87s)
+shard 74/76 done (88s)
+shard 75/76 done (88s)
+shard 76/76 done (89s)
+{
+ "first_contact": {
+  "n": 20000,
+  "skipped": 0,
+  "fail": 0,
+  "max": {
+   "gap_band_err": 4.444666856784352e-12
+  },
+  "reasons": {}
+ },
+ "self_check": {
+  "n": 2441,
+  "skipped": 0,
+  "fail": 0,
+  "max": {
+   "min_abs_err": 6.046274592108603e-13,
+   "min_rel_err": 2.27233207443343e-16,
+   "err_pair_dist_err": 4.172517886757987e-10
+  },
+  "reasons": {}
+ },
+ "push_limit": {
+  "n": 6400,
+  "skipped": 0,
+  "fail": 0,
+  "max": {
+   "border_overshoot": 9.094947017729282e-13,
+   "gap_band_err": 3.15503179137977e-12
+  },
+  "reasons": {}
+ },
+ "can_place": {
+  "n": 4182,
+  "skipped": 0,
+  "fail": 48,
+  "max": {},
+  "reasons": {
+   "can_place_mismatch": 48
+  }
+ },
+ "dist": {
+  "n": 20000,
+  "skipped": 0,
+  "fail": 2,
+  "max": {
+   "abs_err": 4.1007752749067095e-12,
+   "rel_err": 4.092386658855074e-16
+  },
+  "reasons": {
+   "not_exact_zero": 2
+  }
+ },
+ "last_exit": {
+  "n": 7500,
+  "skipped": 0,
+  "fail": 3,
+  "max": {
+   "gap_err_hi": 4.80391282309256e-11,
+   "gap_err": 1.596889287469594e-10
+  },
+  "reasons": {
+   "missed_exit": 3
+  }
+ }
+}
+total 60523 queries, 53 failures, wall 89s
