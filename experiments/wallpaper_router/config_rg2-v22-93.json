@@ -1,0 +1,2034 @@
+{
+  "run_tag": "rg2-v22-93",
+  "branch_prefix": "codex/",
+  "state_dir": "../../bench/work/wallpaper_router",
+  "artifact_prefix": "multi-",
+  "artifact_retention_days": 7,
+  "command": "tr -d '\\r' < build_spyrrow_bigjump.sh > _build_bj.sh && bash _build_bj.sh > out/build.log 2>&1 && ln -sfn patched_bigjump patched && PYTHONPATH=patched python -c \"import spyrrow; assert hasattr(spyrrow, 'set_tuning')\" && python -B -u bs_pair_runner.py plan.json ${{ matrix.batch }} out > out/process.log 2>&1",
+  "compute": {
+    "cpus": 3,
+    "solver_budget_s": 300,
+    "runs_per_job": 2,
+    "overhead_minutes": 18,
+    "workflow_timeout_minutes": 28,
+    "runs_on": "ubuntu-24.04",
+    "python_version": "3.12",
+    "pip_packages": [
+      "numpy==2.3.5",
+      "shapely==2.1.2",
+      "psutil==7.2.2",
+      "spyrrow==0.10.0",
+      "scipy==1.16.3",
+      "threadpoolctl==3.6.0"
+    ],
+    "env": {
+      "BOLT_ORIENTATION_MODE": "Z"
+    }
+  },
+  "encryption": {
+    "secret_name": "MVP_ARTIFACT_KEY",
+    "key_env": "MVP_ARTIFACT_KEY",
+    "key_file_env": "MVP_ARTIFACT_KEY_FILE",
+    "auto_discover_git_key": true,
+    "cipher": "aes-256-cbc",
+    "pbkdf2_iter": 200000
+  },
+  "repos": [
+    {
+      "owner": "lenamkhanhh",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "KenGieth",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "lenamkhanh070820072-cloud",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "thegayaic-cpu",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "user07080403-lab",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    },
+    {
+      "owner": "wibulord2k7",
+      "repo": "geo-sweeps",
+      "max_parallel": 20,
+      "weight": 1.0,
+      "auth": {
+        "mode": "gh_default"
+      }
+    }
+  ],
+  "payload_files": [
+    {
+      "source": "../hybrid_v1/frozen",
+      "target": "frozen"
+    },
+    {
+      "source": "../hybrid_v1/build/scripts/patch_spyrrow.py",
+      "target": "patch_spyrrow.py"
+    },
+    {
+      "source": "../periodic_x/periodic.rs",
+      "target": "periodic.rs"
+    },
+    {
+      "source": "../bigjump_v3/periodic_p2.rs",
+      "target": "periodic_p2.rs"
+    },
+    {
+      "source": "../bigjump_v3/fixed_box.rs",
+      "target": "fixed_box.rs"
+    },
+    {
+      "source": "../bigjump_v3/patch_spyrrow_bigjump.py",
+      "target": "patch_spyrrow_bigjump.py"
+    },
+    {
+      "source": "../bigjump_v3/build_spyrrow_bigjump.sh",
+      "target": "build_spyrrow_bigjump.sh"
+    },
+    {
+      "source": "../bolt_z300/v1_300.py",
+      "target": "v1_300.py"
+    },
+    {
+      "source": "../bolt_z300/grade.py",
+      "target": "grade.py"
+    },
+    {
+      "source": "../bolt_z300/orientation.py",
+      "target": "orientation.py"
+    },
+    {
+      "source": "../bolt_z300/super_piece.py",
+      "target": "super_piece.py"
+    },
+    {
+      "source": "../bolt_z300/slp_compact.py",
+      "target": "slp_compact.py"
+    },
+    {
+      "source": "../bolt_z300/tile_v2.py",
+      "target": "tile_v2.py"
+    },
+    {
+      "source": "../periodic_x/unroll_periodic.py",
+      "target": "unroll_periodic.py"
+    },
+    {
+      "source": "../bigjump_v3/bigjump_lib.py",
+      "target": "bigjump_lib.py"
+    },
+    {
+      "source": "wallpaper_lib.py",
+      "target": "wallpaper_lib.py"
+    },
+    {
+      "source": "trial_wallpaper.py",
+      "target": "trial.py"
+    },
+    {
+      "source": "plan_rg2-v22-93.json",
+      "target": "plan.json"
+    },
+    {
+      "source": "bs_pair_runner.py",
+      "target": "bs_pair_runner.py"
+    }
+  ],
+  "input_dir": "../../bench/data/realgarment_v2",
+  "input_target_prefix": "in",
+  "jobs": [
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_001_rg_jeans_classic_XS_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_001_rg_jeans_classic_XS_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_001_rg_jeans_classic_XS_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_002_rg_jeans_classic_S_M_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_002_rg_jeans_classic_S_M_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_002_rg_jeans_classic_S_M_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_003_rg_blazer_women_M_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_003_rg_blazer_women_M_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_003_rg_blazer_women_M_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_004_rg_blazer_women_S_M_L_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_004_rg_blazer_women_S_M_L_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_004_rg_blazer_women_S_M_L_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_005_rg_shirt_raglan_XL_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_005_rg_shirt_raglan_XL_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_005_rg_shirt_raglan_XL_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_006_rg_shirt_raglan_S_M_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_006_rg_shirt_raglan_S_M_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_006_rg_shirt_raglan_S_M_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_007_rg_tshirt_basic_XS_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_007_rg_tshirt_basic_XS_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_007_rg_tshirt_basic_XS_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_008_rg_tshirt_basic_S_M_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_008_rg_tshirt_basic_S_M_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_008_rg_tshirt_basic_S_M_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_009_rg_tshirt_basic_r1S2M1L_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_009_rg_tshirt_basic_r1S2M1L_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_009_rg_tshirt_basic_r1S2M1L_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_010_rg_tshirt_uniform_M_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_010_rg_tshirt_uniform_M_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_010_rg_tshirt_uniform_M_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_011_rg_tshirt_uniform_M_L_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_011_rg_tshirt_uniform_M_L_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_011_rg_tshirt_uniform_M_L_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_012_rg_tshirt_uniform_r1S2M2L1XL_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_012_rg_tshirt_uniform_r1S2M2L1XL_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_012_rg_tshirt_uniform_r1S2M2L1XL_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_013_rg_dress_midi_XL_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_013_rg_dress_midi_XL_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_013_rg_dress_midi_XL_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_014_rg_dress_midi_L_XL_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_014_rg_dress_midi_L_XL_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_014_rg_dress_midi_L_XL_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_015_rg_field_jacket_XL_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_015_rg_field_jacket_XL_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_015_rg_field_jacket_XL_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_016_rg_field_jacket_S_M_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_016_rg_field_jacket_S_M_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_016_rg_field_jacket_S_M_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_017_rg_shirt_short_sleeve_XS_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_017_rg_shirt_short_sleeve_XS_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_017_rg_shirt_short_sleeve_XS_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_018_rg_shirt_short_sleeve_M_L_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_018_rg_shirt_short_sleeve_M_L_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_018_rg_shirt_short_sleeve_M_L_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_019_rg_cargo_pants_M_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_019_rg_cargo_pants_M_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_019_rg_cargo_pants_M_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_020_rg_cargo_pants_L_XL_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_020_rg_cargo_pants_L_XL_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_020_rg_cargo_pants_L_XL_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_021_rg_bucket_hat_XL_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_021_rg_bucket_hat_XL_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_021_rg_bucket_hat_XL_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_022_rg_bucket_hat_S_M_L_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_022_rg_bucket_hat_S_M_L_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_022_rg_bucket_hat_S_M_L_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_023_rg_bucket_hat_r1S2M2L1XL_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_023_rg_bucket_hat_r1S2M2L1XL_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_023_rg_bucket_hat_r1S2M2L1XL_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_024_rg_trousers_dress_XS_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_024_rg_trousers_dress_XS_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_024_rg_trousers_dress_XS_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_025_rg_trousers_dress_S_M_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_025_rg_trousers_dress_S_M_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_025_rg_trousers_dress_S_M_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_026_rg_trousers_dress_r1S2M1L_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_026_rg_trousers_dress_r1S2M1L_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_026_rg_trousers_dress_r1S2M1L_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_027_rg_casual_shorts_M_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_027_rg_casual_shorts_M_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_027_rg_casual_shorts_M_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_028_rg_casual_shorts_S_M_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_028_rg_casual_shorts_S_M_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_028_rg_casual_shorts_S_M_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_029_rg_casual_shorts_r1S2M2L1XL_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_029_rg_casual_shorts_r1S2M2L1XL_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_029_rg_casual_shorts_r1S2M2L1XL_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_030_rg_jogger_pants_XL_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_030_rg_jogger_pants_XL_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_030_rg_jogger_pants_XL_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_031_rg_jogger_pants_M_L_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_031_rg_jogger_pants_M_L_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_031_rg_jogger_pants_M_L_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_032_rg_dress_shirt_ls_XS_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_032_rg_dress_shirt_ls_XS_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_032_rg_dress_shirt_ls_XS_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_033_rg_dress_shirt_ls_S_M_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_033_rg_dress_shirt_ls_S_M_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_033_rg_dress_shirt_ls_S_M_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_034_rg_jeans_women_M_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_034_rg_jeans_women_M_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_034_rg_jeans_women_M_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_035_rg_jeans_women_S_M_L_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_035_rg_jeans_women_S_M_L_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_035_rg_jeans_women_S_M_L_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_036_rg_jeans_women_r1M2L1XL_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_036_rg_jeans_women_r1M2L1XL_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_036_rg_jeans_women_r1M2L1XL_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_037_rg_vest_chaleco_XL_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_037_rg_vest_chaleco_XL_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_037_rg_vest_chaleco_XL_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_038_rg_vest_chaleco_M_L_XL_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_038_rg_vest_chaleco_M_L_XL_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_038_rg_vest_chaleco_M_L_XL_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_039_rg_vest_chaleco_r1S2M2L1XL_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_039_rg_vest_chaleco_r1S2M2L1XL_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_039_rg_vest_chaleco_r1S2M2L1XL_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_040_rg_denim_jacket_full_XS_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_040_rg_denim_jacket_full_XS_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_040_rg_denim_jacket_full_XS_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_041_rg_denim_jacket_full_S_M_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_041_rg_denim_jacket_full_S_M_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_041_rg_denim_jacket_full_S_M_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_042_rg_wide_leg_pants_M_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_042_rg_wide_leg_pants_M_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_042_rg_wide_leg_pants_M_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_043_rg_wide_leg_pants_M_L_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_043_rg_wide_leg_pants_M_L_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_043_rg_wide_leg_pants_M_L_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_044_rg_wide_leg_pants_r1M2L1XL_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_044_rg_wide_leg_pants_r1M2L1XL_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_044_rg_wide_leg_pants_r1M2L1XL_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_045_rg_shirt_long_L_XL_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_045_rg_shirt_long_L_XL_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_045_rg_shirt_long_L_XL_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_046_rg_shirt_long_L_L_XL_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_046_rg_shirt_long_L_L_XL_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_046_rg_shirt_long_L_L_XL_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_047_rg_cropped_denim_jacket_XS_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_047_rg_cropped_denim_jacket_XS_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_047_rg_cropped_denim_jacket_XS_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_048_rg_cropped_denim_jacket_S_M_L_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_048_rg_cropped_denim_jacket_S_M_L_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_048_rg_cropped_denim_jacket_S_M_L_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_049_rg_real_denim_table_M_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_049_rg_real_denim_table_M_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_049_rg_real_denim_table_M_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_050_rg_real_denim_table_M_L_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_050_rg_real_denim_table_M_L_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_050_rg_real_denim_table_M_L_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_051_rg_mens_pants_classic_XL_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_051_rg_mens_pants_classic_XL_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_051_rg_mens_pants_classic_XL_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_052_rg_mens_pants_classic_S_M_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_052_rg_mens_pants_classic_S_M_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_052_rg_mens_pants_classic_S_M_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_053_rg_mens_shirt_M_XS_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_053_rg_mens_shirt_M_XS_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_053_rg_mens_shirt_M_XS_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_054_rg_mens_shirt_M_M_L_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_054_rg_mens_shirt_M_M_L_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_054_rg_mens_shirt_M_M_L_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_055_rg_aurora_wide_jean_M_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_055_rg_aurora_wide_jean_M_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_055_rg_aurora_wide_jean_M_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_056_rg_aurora_wide_jean_L_XL_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_056_rg_aurora_wide_jean_L_XL_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_056_rg_aurora_wide_jean_L_XL_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_057_rg_aurora_wide_jean_r1S2M1L_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_057_rg_aurora_wide_jean_r1S2M1L_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_057_rg_aurora_wide_jean_r1S2M1L_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_058_rg_flare_jeans_XL_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_058_rg_flare_jeans_XL_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_058_rg_flare_jeans_XL_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_059_rg_flare_jeans_S_M_L_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_059_rg_flare_jeans_S_M_L_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_059_rg_flare_jeans_S_M_L_rotS",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_060_rg_flare_jeans_r1S2M2L1XL_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_060_rg_flare_jeans_r1S2M2L1XL_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_060_rg_flare_jeans_r1S2M2L1XL_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_061_rg_camisa_4sizes_XS_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_061_rg_camisa_4sizes_XS_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_061_rg_camisa_4sizes_XS_rotZ",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_062_rg_camisa_4sizes_M_L_XL_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_062_rg_camisa_4sizes_M_L_XL_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_062_rg_camisa_4sizes_M_L_XL_rotB",
+        "group": "rg",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_063_fs_hoodie_raglan_L_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_063_fs_hoodie_raglan_L_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_063_fs_hoodie_raglan_L_rotZ",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_064_fs_hoodie_raglan_S_M_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_064_fs_hoodie_raglan_S_M_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_064_fs_hoodie_raglan_S_M_rotB",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_065_fs_jacket_tailored_L_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_065_fs_jacket_tailored_L_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_065_fs_jacket_tailored_L_rotS",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_066_fs_jacket_tailored_M_XL_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_066_fs_jacket_tailored_M_XL_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_066_fs_jacket_tailored_M_XL_rotB",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_067_fs_coat_long_M_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_067_fs_coat_long_M_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_067_fs_coat_long_M_rotB",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_068_fs_coat_long_XL_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_068_fs_coat_long_XL_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_068_fs_coat_long_XL_rotS",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_069_fs_skirt_circle_full_S_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_069_fs_skirt_circle_full_S_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_069_fs_skirt_circle_full_S_rotS",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_070_fs_skirt_circle_half_r1S2M1L_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_070_fs_skirt_circle_half_r1S2M1L_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_070_fs_skirt_circle_half_r1S2M1L_rotB",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_071_fs_skirt_circle_4gore_M_XL_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_071_fs_skirt_circle_4gore_M_XL_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_071_fs_skirt_circle_4gore_M_XL_rotZ",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_072_fs_coverall_S_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_072_fs_coverall_S_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_072_fs_coverall_S_rotS",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_073_fs_coverall_S_M_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_073_fs_coverall_S_M_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_073_fs_coverall_S_M_rotB",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_074_fs_leggings_M_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_074_fs_leggings_M_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_074_fs_leggings_M_rotZ",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_075_fs_leggings_r1S2M1L_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_075_fs_leggings_r1S2M1L_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_075_fs_leggings_r1S2M1L_rotS",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_076_fs_leggings_paneled_M_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_076_fs_leggings_paneled_M_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_076_fs_leggings_paneled_M_rotB",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_077_fs_bikini_top_r1XS2S2M_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_077_fs_bikini_top_r1XS2S2M_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_077_fs_bikini_top_r1XS2S2M_rotZ",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_078_fs_swim_trunks_r1S2M2L1XL_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_078_fs_swim_trunks_r1S2M2L1XL_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_078_fs_swim_trunks_r1S2M2L1XL_rotB",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_079_fs_flat_cap_r1S2M2L1XL_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_079_fs_flat_cap_r1S2M2L1XL_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_079_fs_flat_cap_r1S2M2L1XL_rotB",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_080_fs_chinos_L_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_080_fs_chinos_L_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_080_fs_chinos_L_rotB",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_081_fs_chinos_M_XL_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_081_fs_chinos_M_XL_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_081_fs_chinos_M_XL_rotS",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_082_fs_shirt_dress_L_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_082_fs_shirt_dress_L_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_082_fs_shirt_dress_L_rotS",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_083_fs_shirt_dress_M_XL_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_083_fs_shirt_dress_M_XL_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_083_fs_shirt_dress_M_XL_rotZ",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_084_fs_tshirt_r1S2M2L1XL_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_084_fs_tshirt_r1S2M2L1XL_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_084_fs_tshirt_r1S2M2L1XL_rotZ",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_085_fs_waistcoat_S_M_L_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_085_fs_waistcoat_S_M_L_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_085_fs_waistcoat_S_M_L_rotB",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_086_fs_wrap_pants_M_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_086_fs_wrap_pants_M_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_086_fs_wrap_pants_M_rotS",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_087_fs_handbag_size100_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_087_fs_handbag_size100_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_087_fs_handbag_size100_rotZ",
+        "group": "fs",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_088_up_sofa_l_cushions_2_seat_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_088_up_sofa_l_cushions_2_seat_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_088_up_sofa_l_cushions_2_seat_rotB",
+        "group": "up",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_089_up_chair_pads_round_4_pads_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_089_up_chair_pads_round_4_pads_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_089_up_chair_pads_round_4_pads_rotZ",
+        "group": "up",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeS_wp22_final_z__rg2_090_up_pouf_drum_D500_rotS_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_090_up_pouf_drum_D500_rotS.json"
+      ],
+      "params": {
+        "mode": "S",
+        "variant": "wp22_final_z",
+        "case": "rg2_090_up_pouf_drum_D500_rotS",
+        "group": "up",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeB_wp22_final_z__rg2_091_up_bucket_bag_one_size_rotB_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_091_up_bucket_bag_one_size_rotB.json"
+      ],
+      "params": {
+        "mode": "B",
+        "variant": "wp22_final_z",
+        "case": "rg2_091_up_bucket_bag_one_size_rotB",
+        "group": "up",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_092_up_tote_canvas_one_size_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_092_up_tote_canvas_one_size_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_092_up_tote_canvas_one_size_rotZ",
+        "group": "up",
+        "seed": 42,
+        "order": [
+          "trial",
+          "v1"
+        ]
+      }
+    },
+    {
+      "batch_id": "modeZ_wp22_final_z__rg2_093_up_barrel_duffel_one_size_rotZ_42",
+      "estimated_s": 660,
+      "runs_per_job": 2,
+      "solver_budget_s": 300,
+      "inputs": [
+        "rg2_093_up_barrel_duffel_one_size_rotZ.json"
+      ],
+      "params": {
+        "mode": "Z",
+        "variant": "wp22_final_z",
+        "case": "rg2_093_up_barrel_duffel_one_size_rotZ",
+        "group": "up",
+        "seed": 42,
+        "order": [
+          "v1",
+          "trial"
+        ]
+      }
+    }
+  ]
+}

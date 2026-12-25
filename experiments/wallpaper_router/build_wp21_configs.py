@@ -90,6 +90,34 @@ def build_mini_garment_cases(repo_root: Path) -> list[dict]:
     return cases
 
 
+def build_realgarment_v2_cases(repo_root: Path) -> list[dict]:
+    """Cases of RealGarment v2 (`bench/data/realgarment_v2/manifest.json`), SHA-checked with per-case rotation."""
+    rg_dir = repo_root / "bench" / "data" / "realgarment_v2"
+    manifest = json.loads((rg_dir / "manifest.json").read_text(encoding="utf-8"))
+    cases = []
+    for r in manifest["rows"]:
+        cid = str(r["id"])
+        mode = str(r["rotation"])
+        if mode not in ("Z", "B", "S"):
+            raise ValueError(f"Unexpected rotation mode for {cid}: {mode!r}")
+        inp_file = rg_dir / f"{cid}.json"
+        if r.get("file") and Path(str(r["file"])).name != inp_file.name:
+            raise ValueError(f"Manifest file/id mismatch for {cid}: {r['file']}")
+        sha = bc.sha256_file(inp_file)
+        if sha != r["sha256"]:
+            raise RuntimeError(f"Input SHA-256 drift for {cid}")
+        cases.append({
+            "case": cid,
+            "group": str(r["family"]),
+            "family": str(r.get("garment", cid)),
+            "mode": mode,
+            "sha256": sha,
+            "features": r.get("features", {}),
+        })
+    cases.sort(key=lambda c: c["case"])
+    return cases
+
+
 def build_dev100_cases(repo_root: Path) -> list[dict]:
     checker_path = repo_root / "experiments" / "hybrid_v1" / "frozen" / "checker" / "checker.py"
     if bc.sha256_file(checker_path) != bc.CHECKER_SHA256:
@@ -275,7 +303,7 @@ def encryption_block(secret_name: str = "MVP_ARTIFACT_KEY",
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "--suite", required=True, choices=["wp21_ablation", "confirm5", "dev100", "dev_extra", "mode_bs", "mini_garment"]
+        "--suite", required=True, choices=["wp21_ablation", "confirm5", "dev100", "dev_extra", "mode_bs", "mini_garment", "realgarment_v2"]
     )
     ap.add_argument("--run-tag", required=True)
     ap.add_argument("--variant", default="wp21_cleanfix")
@@ -293,8 +321,8 @@ def main() -> int:
                          "env <name> / <name>_FILE or <git-common-dir>/<--key-filename>")
     ap.add_argument("--key-filename", default="ithack-mvp-dataset-20261213-artifact.key")
     args = ap.parse_args()
-    if args.cases and args.suite not in ("confirm5", "mini_garment"):
-        raise SystemExit("--cases is only supported with --suite confirm5 or mini_garment")
+    if args.cases and args.suite not in ("confirm5", "mini_garment", "realgarment_v2"):
+        raise SystemExit("--cases is only supported with --suite confirm5, mini_garment or realgarment_v2")
     if args.variants and args.suite not in ("confirm5", "dev100"):
         raise SystemExit("--variants is only supported with --suite confirm5 or dev100")
     for m in args.modes or []:
@@ -424,8 +452,44 @@ def main() -> int:
                     "inputs": [f"{base_j['case']}.json"],
                     "params": {"mode": mode, "variant": args.variant, "case": base_j["case"], "group": base_j["group"], "seed": base_j["seed"], "order": order},
                 })
+    elif args.suite == "realgarment_v2":
+        runner_file = "bs_pair_runner.py"
+        input_dir = "../../bench/data/realgarment_v2"
+        seeds = args.seeds or [42]
+        rg_cases = filter_cases(build_realgarment_v2_cases(repo_root), args.cases)
+        variants_list = sorted({f"mode{c['mode']}_{args.variant}" for c in rg_cases})
+        mode_counter: dict[str, int] = {}
+        for seed in seeds:
+            for c in rg_cases:
+                mode = c["mode"]
+                m_idx = mode_counter.get(mode, 0)
+                mode_counter[mode] = m_idx + 1
+                v_label = f"mode{mode}_{args.variant}"
+                tilt = 0.0 if mode == "Z" else max(WP22_TILT_DEG.get(args.variant, 0.0), WP22_TILT_DEG.get(args.base_variant, 0.0))
+                job_id = f"{v_label}__{c['case']}_{int(seed)}"
+                order = ["v1", "trial"][:: (-1 if m_idx % 2 else 1)]
+                all_jobs.append({
+                    **c,
+                    "seed": int(seed),
+                    "base_variant": args.base_variant,
+                    "variant": args.variant,
+                    "variant_label": v_label,
+                    "tilt_deg": tilt,
+                    "job": job_id,
+                    "order": order,
+                    "slot": len(all_jobs) % n_accts,
+                })
+                orch_jobs.append({
+                    "batch_id": job_id,
+                    "estimated_s": args.budget * 2 + 60,
+                    "runs_per_job": 2,
+                    "solver_budget_s": args.budget,
+                    "inputs": [f"{c['case']}.json"],
+                    "params": {"mode": mode, "variant": args.variant, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
+                })
 
-    plan_name, cfg_name = output_names(args.suite, args.run_tag, filtered=wants_own_files(args.cases, args.variants))
+    own_files = wants_own_files(args.cases, args.variants) or (args.suite == "realgarment_v2" and args.run_tag != "realgarment_v2")
+    plan_name, cfg_name = output_names(args.suite, args.run_tag, filtered=own_files)
     plan_doc = {
         "stage": args.suite,
         "budget": int(args.budget),
