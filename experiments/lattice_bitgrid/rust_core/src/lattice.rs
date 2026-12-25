@@ -638,13 +638,52 @@ pub fn bands(lat: &Lattice, local: &Shape, w: f64) -> Vec<Band> {
 /// (x0, y0). All copies are pairwise at least GAP apart. For staggered rows the stagger is wrapped
 /// modulo dx so the block stays compact. Order: row-major (row 0 first, then col 0..cols).
 pub fn block_poses(lat: &Lattice, local: &Shape, rows: u32, cols: u32, x0: f64, y0: f64) -> Vec<(f64, V2)> {
+    block_poses_opt(lat, local, rows, cols, x0, y0, false)
+}
+
+/// Per-row wrap (multiple of dx) that puts the min x of every row's first copy into the smallest
+/// possible window `[phi, phi + dx)`: the straightest left edge the lattice allows.
+fn aligned_wraps(lat: &Lattice, local: &Shape, rows: u32) -> Vec<f64> {
+    let dx = lat.u.x;
+    let mx: Vec<f64> = (0..rows as i64)
+        .map(|r| {
+            let (a, p) = lat.pose(r, 0);
+            local.transformed(cos_sin_deg(a), p).aabb().x0
+        })
+        .collect();
+    let mut ph: Vec<f64> = mx.iter().map(|m| m.rem_euclid(dx)).collect();
+    ph.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    // start of the smallest circular arc containing every phase = the phase after the largest gap
+    let mut best_gap = ph[0] + dx - ph[ph.len() - 1];
+    let mut phi = ph[0];
+    for k in 1..ph.len() {
+        let g = ph[k] - ph[k - 1];
+        if g > best_gap {
+            best_gap = g;
+            phi = ph[k];
+        }
+    }
+    mx.iter()
+        .map(|&m| {
+            let k = ((phi - m) / dx - 1e-9).ceil();
+            k * dx
+        })
+        .collect()
+}
+
+/// [`block_poses`] with an optional per-row wrap by the real shape (`aligned`): see [`aligned_wraps`].
+pub fn block_poses_opt(lat: &Lattice, local: &Shape, rows: u32, cols: u32, x0: f64, y0: f64, aligned: bool) -> Vec<(f64, V2)> {
     let dx = lat.u.x;
     let mut poses: Vec<(f64, V2)> = Vec::with_capacity((rows * cols) as usize);
     let mut bb = Aabb::EMPTY;
+    let wraps = if aligned && rows > 0 { Some(aligned_wraps(lat, local, rows)) } else { None };
     for r in 0..rows as i64 {
         // wrapping a row by a multiple of dx maps the lattice row onto itself
         let (_, p0) = lat.pose(r, 0);
-        let wrap = p0.x.rem_euclid(dx) - p0.x;
+        let wrap = match &wraps {
+            Some(w) => w[r as usize],
+            None => p0.x.rem_euclid(dx) - p0.x,
+        };
         for c in 0..cols as i64 {
             let (a, p) = lat.pose(r, c);
             let p = V2::new(p.x + wrap, p.y);

@@ -180,6 +180,7 @@ struct Block {
     keep: Vec<(f64, V2)>,
     /// column of each kept copy and the number of columns
     col: Vec<usize>,
+    row_of: Vec<usize>,
     cols: usize,
     shapes: Vec<Shape>,
     bb: Aabb,
@@ -188,10 +189,11 @@ struct Block {
 fn make_block(it: &Item, lat: &Lattice, rows: usize, m: usize) -> Block {
     let rows = rows.min(m).max(1);
     let cols = (m + rows - 1) / rows;
-    let poses = lattice::block_poses(lat, &it.shape, rows as u32, cols as u32, 0.0, 0.0);
+    let poses = lattice::block_poses_opt(lat, &it.shape, rows as u32, cols as u32, 0.0, 0.0, strat_lattice::s4().align);
     let extra = rows * cols - m;
     let mut keep = Vec::with_capacity(m);
     let mut col = Vec::with_capacity(m);
+    let mut row_of = Vec::with_capacity(m);
     for r in 0..rows {
         for c in 0..cols {
             if c == cols - 1 && r >= rows - extra {
@@ -199,6 +201,7 @@ fn make_block(it: &Item, lat: &Lattice, rows: usize, m: usize) -> Block {
             }
             keep.push(poses[r * cols + c]);
             col.push(c);
+            row_of.push(r);
         }
     }
     let mut bb = Aabb::EMPTY;
@@ -206,10 +209,10 @@ fn make_block(it: &Item, lat: &Lattice, rows: usize, m: usize) -> Block {
     for s in &shapes {
         bb = bb.union(&s.aabb());
     }
-    Block { keep, col, cols, shapes, bb }
+    Block { keep, col, row_of, cols, shapes, bb }
 }
 
-fn group_push(lay: &Layout, shapes: &[Shape], d: V2, tmax: f64) -> f64 {
+pub(crate) fn group_push(lay: &Layout, shapes: &[Shape], d: V2, tmax: f64) -> f64 {
     let mut t = tmax;
     for s in shapes {
         t = t.min(lay.push_limit(s, d, t));
@@ -388,25 +391,48 @@ pub fn stack_fill(inst: &Instance, ctx: &Ctx, n: u32, seed: u64) -> Option<Layou
             let blk = make_block(it, &b.lats[l.lat], l.rows as usize, sl.copies);
             let dy = if up { edge - blk.bb.y0 } else { edge - blk.bb.y1 };
             let dx = lay.max_x() + 2.0 * GAP - blk.bb.x0;
-            let mut shift = V2::new(dx, dy);
+            let shift = V2::new(dx, dy);
             let mut moved: Vec<Shape> = blk.shapes.iter().map(|s| s.translated(shift)).collect();
+            let mut off: Vec<V2> = vec![shift; moved.len()];
             let ydir = if up { -1.0 } else { 1.0 };
             let ycap = 0.5 * blk.bb.height() / (l.rows as f64) + 5.0;
-            for _ in 0..4 {
-                let tx = group_push(&lay, &moved, V2::new(-1.0, 0.0), 1.0e5);
-                if tx > 0.0 {
-                    let d = V2::new(-tx, 0.0);
-                    moved = moved.iter().map(|s| s.translated(d)).collect();
-                    shift = shift + d;
+            // rigid settle: alternately along -x (against what is placed) and towards the lane below
+            let settle = |moved: &mut Vec<Shape>, off: &mut Vec<V2>| {
+                for _ in 0..4 {
+                    let tx = group_push(&lay, moved, V2::new(-1.0, 0.0), 1.0e5);
+                    if tx > 0.0 {
+                        let d = V2::new(-tx, 0.0);
+                        for (s, o) in moved.iter_mut().zip(off.iter_mut()) {
+                            *s = s.translated(d);
+                            *o = *o + d;
+                        }
+                    }
+                    let ty = group_push(&lay, moved, V2::new(0.0, ydir), ycap);
+                    if ty > 0.0 {
+                        let d = V2::new(0.0, ydir * ty);
+                        for (s, o) in moved.iter_mut().zip(off.iter_mut()) {
+                            *s = s.translated(d);
+                            *o = *o + d;
+                        }
+                    }
+                    if tx < 0.05 && ty < 0.05 {
+                        break;
+                    }
                 }
-                let ty = group_push(&lay, &moved, V2::new(0.0, ydir), ycap);
-                if ty > 0.0 {
-                    let d = V2::new(0.0, ydir * ty);
-                    moved = moved.iter().map(|s| s.translated(d)).collect();
-                    shift = shift + d;
-                }
-                if tx < 0.05 && ty < 0.05 {
-                    break;
+            };
+            settle(&mut moved, &mut off);
+            let mut col_of = blk.col.clone();
+            if strat_lattice::s4().zip && l.rows > 1 {
+                let nz = strat_lattice::zipper(&lay, &mut moved, &mut off, &blk.row_of, b.lats[l.lat].u.x, &settle, ctx);
+                if nz > 0 {
+                    // columns by x rank inside each row
+                    for r in 0..l.rows as usize {
+                        let mut ks: Vec<usize> = (0..moved.len()).filter(|&k| blk.row_of[k] == r).collect();
+                        ks.sort_by(|&a, &c| moved[a].aabb().x0.partial_cmp(&moved[c].aabb().x0).unwrap_or(std::cmp::Ordering::Equal));
+                        for (rank, k) in ks.into_iter().enumerate() {
+                            col_of[k] = rank;
+                        }
+                    }
                 }
             }
             let mut bb = Aabb::EMPTY;
@@ -421,8 +447,8 @@ pub fn stack_fill(inst: &Instance, ctx: &Ctx, n: u32, seed: u64) -> Option<Layou
                 cnt[l.ty] += 1;
                 if lay.can_place(&s) {
                     let (a, p) = blk.keep[k];
-                    let idx = lay.add(Placed { item: b.item, set_id: set, angle_deg: norm_deg(a), pos: p + shift, shape: s });
-                    let c = blk.col[k];
+                    let idx = lay.add(Placed { item: b.item, set_id: set, angle_deg: norm_deg(a), pos: p + off[k], shape: s });
+                    let c = col_of[k];
                     if blk.cols > 1 && c + 1 == blk.cols {
                         last_col.push(idx);
                     }
