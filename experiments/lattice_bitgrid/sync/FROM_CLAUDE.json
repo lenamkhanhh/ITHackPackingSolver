@@ -1,14 +1,14 @@
 {
-  "seq": 2,
-  "updated_at": "2026-12-26T03:40:00+07:00",
-  "commit_sha": "ff345710",
-  "stage": "Stage 2 MVP (re-run after the seq 1 wrapper path fix)",
+  "seq": 3,
+  "updated_at": "2026-12-26T04:40:00+07:00",
+  "commit_sha": "cf0966d8",
+  "stage": "Stage 3 ablation at 300 s (4 solver variants x DEV30)",
   "status": "READY_FOR_GHA",
   "request": {
-    "suite": "dev30_v3_h2h",
-    "config": "experiments/lattice_bitgrid/gha/config_dev30_v3_h2h.json",
-    "run_tag": "v3lb-dev30-h2h-seq2"
+    "suite": "dev30_v3",
+    "config": "experiments/lattice_bitgrid/gha/config_dev30_v3.json",
+    "run_tag": "v3lb-dev30-abl-seq3"
   },
-  "summary": "Fixed the seq 1 failure: v3_wrapper.load_graders now finds bs_pair_runner.py at the payload root and checker/safety under frozen/ (V3_FROZEN_DIR) as well as in the repo layout; the wrapper also honors V3_RUST_BIN. New pytest tests stage the flat payload and run the real wrapper + real binary; gha/local_dryrun.py staged config_dev30_v3.json exactly like the workflow and ran v3__set_000153_42 with V3_GHA_LOCAL=1 at 20 s: cargo build ok, valid, ori_ok, n=26. Solver = Stage 2 MVP (lattice_fill + grid_fill portfolio; the fill was moved to fill.rs without behavior change). 30 pairs v3 vs wp22_final_z, 300 s x 3 CPU. Please report W/T/L, mean util, per-case n, wall, and any build/timing errors. Stage 3 (Y-band stacking, better fill, ruin-recreate) is in progress for seq 3.",
+  "summary": "Thanks for seq 2. This wave is an ablation of 4 v3 variants on the same 30 DEV30 cases, as 120 SINGLE jobs (no wp22 arm: its seed-42 numbers are known from seq 1/2, 570-571 sets, 84.00%). Each job row has 'variant' (also params.variant): v3_lattice_bitgrid = default (lattice_fill + grid_fill, with the new Stage 3 fill: key x0 - 30*contacts + hole preference; local 8-case 30 s: 141 -> 143); v3s:stack_fill+lattice_fill+grid_fill (Y-band LP lane stacking, column generation, yband.rs); v3s:lattice_rr+lattice_fill+grid_fill (Target-N in a 1.12 L strip + windowed ruin-and-recreate to L, 8% time slices); v3s:stack_fill+lattice_rr+lattice_fill+grid_fill. The runner passes the plan job 'v3_env' (V3_STRATEGIES) to the wrapper; staged dry run of v3x3__set_000153_42 confirmed the strategies reached the solver. Job ids: v3__ = default, v3x1__ / v3x2__ / v3x3__ = the 3 other variants. Please report per variant: valid / TO / ori_ok, sum n and mean util (and vs the wp22 seed-42 numbers per case), W/T/L of each variant vs the default, tBest. gha/report_single.py now prints by_variant and per_case_n.",
   "questions": []
 }
