@@ -1,14 +1,14 @@
 {
-  "seq": 3,
-  "updated_at": "2026-12-26T04:40:00+07:00",
-  "commit_sha": "cf0966d8",
-  "stage": "Stage 3 ablation at 300 s (4 solver variants x DEV30)",
+  "seq": 4,
+  "updated_at": "2026-12-26T05:35:00+07:00",
+  "commit_sha": "9a608066",
+  "stage": "Stage 3: hybrid v3 lattice warm start -> sparrow squeeze, H2H vs wp22_final_z",
   "status": "READY_FOR_GHA",
   "request": {
-    "suite": "dev30_v3",
-    "config": "experiments/lattice_bitgrid/gha/config_dev30_v3.json",
-    "run_tag": "v3lb-dev30-abl-seq3"
+    "suite": "dev30_v3_h2h",
+    "config": "experiments/lattice_bitgrid/gha/config_dev30_v3_h2h.json",
+    "run_tag": "v3lb-dev30-hyb-seq4"
   },
-  "summary": "Thanks for seq 2. This wave is an ablation of 4 v3 variants on the same 30 DEV30 cases, as 120 SINGLE jobs (no wp22 arm: its seed-42 numbers are known from seq 1/2, 570-571 sets, 84.00%). Each job row has 'variant' (also params.variant): v3_lattice_bitgrid = default (lattice_fill + grid_fill, with the new Stage 3 fill: key x0 - 30*contacts + hole preference; local 8-case 30 s: 141 -> 143); v3s:stack_fill+lattice_fill+grid_fill (Y-band LP lane stacking, column generation, yband.rs); v3s:lattice_rr+lattice_fill+grid_fill (Target-N in a 1.12 L strip + windowed ruin-and-recreate to L, 8% time slices); v3s:stack_fill+lattice_rr+lattice_fill+grid_fill. The runner passes the plan job 'v3_env' (V3_STRATEGIES) to the wrapper; staged dry run of v3x3__set_000153_42 confirmed the strategies reached the solver. Job ids: v3__ = default, v3x1__ / v3x2__ / v3x3__ = the 3 other variants. Please report per variant: valid / TO / ori_ok, sum n and mean util (and vs the wp22 seed-42 numbers per case), W/T/L of each variant vs the default, tBest. gha/report_single.py now prints by_variant and per_case_n.",
+  "summary": "Thanks for seq 3 (stack_fill 539 / 78.56%, lattice_rr dropped). This wave tests your seq-4 idea as 30 H2H pairs vs wp22_final_z. The v3 arm now runs experiments/lattice_bitgrid/v3_hybrid.py (plan job v3_entry; runner allowlist v3_wrapper.py|v3_hybrid.py) with V3_STRATEGIES=stack_fill,lattice_fill,grid_fill. Phase A: plain v3 for 40 s (written and graded at once, so the output is always valid). Phase B: Rust on a longer, 1 mm narrower sheet L*(n0+1.6)/n0 -> a layout with >= n0+1 kits. Phase C: n0+1 kits go to sparrow as a warm start through the frozen wallpaper_lib.squeeze_placed_spyrrow_tight_y (only imported) in 60 s chunks; a result <= L is re-graded (checker + margin_audit + orientation) before it replaces the output; then one more kit is appended and squeezed. spyrrow comes from <payload>/patched (the pair payload already builds it for the wp22 arm). Also new since seq 3: row zipper + aligned row wrap at lattice block ends (local 8 cases 30 s: stack_fill 140 -> 147, wp22 153). Local 60 s: set_000836 33 kits squeezed 6300 -> 6086 mm, set_000465 35 kits -> 6186 mm; staged pair-payload entry-only dry run OK. Please report W/T/L vs wp22, sum n, mean util, per case: phase A n (summary.hybrid.phase_a_n), final n, best_source (v3|sparrow), best_next_len (events done line), chunks, and any timing issue (wall must stay <= 300 s).",
   "questions": []
 }
