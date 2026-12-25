@@ -841,6 +841,27 @@ mod tests {
         }
     }
 
+    /// Regression from experiments/lattice_bitgrid/xval (failed 9596/24000 before the fix).
+    #[test]
+    fn circle_far_enough_is_never_rejected_by_rounding() {
+        let wall = rect(0.0, -50.0, 10.0, 100.0);
+        let mut bad = 0;
+        for k in 0..2000 {
+            let r = 1.0 + 0.137 * k as f64;
+            for extra in [1e-5, 1e-3, 0.5, 3.0] {
+                let o = (r + GAP + extra) / 2f64.sqrt();
+                let c = disk(10.0 + o, 50.0 + o, r);
+                for cap in [GAP_VALID, GAP, GAP_BLOCK] {
+                    let d = shape_dist(&wall, &c, cap);
+                    if d < cap || !separated(&c, &wall, cap) {
+                        bad += 1;
+                    }
+                }
+            }
+        }
+        assert_eq!(bad, 0, "separated rejected disks that are at least cap away");
+    }
+
     #[test]
     fn circle_polygon_early_exit_never_rounds_below_cap() {
         // found by the solver task: a disk exactly GAP_VALID..GAP away from a polygon whose box is closer

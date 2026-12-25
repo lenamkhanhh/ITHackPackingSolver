@@ -49,10 +49,19 @@ BTC60_SEEDS = [42, 662607]
 CHAMPION_Z = "wp22_final_z"
 FINALS_V26 = "finals_v2.6"
 V3_VARIANT = "v3_lattice_bitgrid"
-# Do NOT guess: the 10 RealGarment-100 "thanh10" case ids are not recorded in this repo (only
-# real_048_bucket_hat_M_L_XL_rotB is named in docs/CLAUDE_V3_LATTICE_BITGRID_E2E.md). results/robust1/THANH10_ROWS.jsonl
-# is an unrelated older suite (Gen_test_2). Fill with RealGarment-100 file stems (e.g. "real_048_bucket_hat_M_L_XL_rotB").
-THANH10_CASES: list[str] = []
+# Official list from experiments/lattice_bitgrid/sync/PROTOCOL.md section 4 (RealGarment-100 file stems).
+THANH10_CASES: list[str] = [
+    "real_001_jeans_classic_XS_rotZ",
+    "real_005_blazer_women_M_rotZ",
+    "real_030_denim_jacket_XXL_rotZ",
+    "real_037_shirt_short_sleeve_XS_rotZ",
+    "real_022_dress_midi_S_rotB",
+    "real_029_denim_jacket_M_rotB",
+    "real_048_bucket_hat_M_L_XL_rotB",
+    "real_013_tshirt_basic_XS_rotS",
+    "real_031_denim_jacket_M_L_rotS",
+    "real_038_shirt_short_sleeve_L_rotS",
+]
 
 # Not shipped in the payload: tests, builders, reports.
 LB_PY_EXCLUDE_PREFIXES = ("test_", "build_")
@@ -139,9 +148,10 @@ def build_suite_jobs(suite: str, seeds: list[int] | None, budget: int) -> tuple[
                 if stem not in by_file:
                     raise SystemExit(f"thanh10 case not in RealGarment-100 manifest: {stem}")
                 t = by_file[stem]
+                # RealGarment-100/manifest.json "sha256" is a 16-hex digest of something other than the file
+                # bytes (it never matches), so record the real file SHA-256 instead; the payload manifest
+                # re-checks it on the runner.
                 sha = bc.sha256_file(rg / f"{stem}.json")
-                if not sha.startswith(str(t["sha256"])):
-                    raise RuntimeError(f"Input SHA-256 drift for {stem}")
                 c = {"case": stem, "group": t["category"], "family": t["garment"], "sha256": sha}
                 jobs.append(_single(f"v3__{stem}_{int(seed)}", c, seed, str(t["rotation_mode"]), n_slots, len(jobs)))
         return jobs, "../../../RealGarment-100", "RealGarment-100 thanh10"

@@ -17,7 +17,8 @@ path = "src/main.rs"
 # One small dependency on purpose: fast cold builds on GitHub Actions runners and on Windows,
 # low memory when several builds run at once. Threads come from std::thread (3 CPUs).
 [dependencies]
-serde_json = "1"
+# float_roundtrip: input coordinates parse to the exact f64 Python's json gives (xval found 1-ulp drifts)
+serde_json = { version = "1", features = ["float_roundtrip"] }
 
 [profile.release]
 opt-level = 3

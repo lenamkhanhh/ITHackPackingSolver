@@ -165,11 +165,14 @@ def test_rg2_per_case_mode_and_finals_baseline():
     assert all(j["case"].endswith("rot" + j["mode"]) for j in plan["jobs"])
 
 
-def test_thanh10_disabled_with_clear_error():
-    assert B.THANH10_CASES == []
-    with pytest.raises(SystemExit) as e:
-        B.build_suite("thanh10_v3")
-    assert "thanh10_v3 is disabled" in str(e.value)
+def test_thanh10_uses_the_protocol_list():
+    # sync/PROTOCOL.md section 4: 10 RealGarment-100 cases, 4 Z / 3 B / 3 S
+    assert len(B.THANH10_CASES) == 10 and len(set(B.THANH10_CASES)) == 10
+    jobs, input_dir, _ = B.build_suite_jobs("thanh10_v3", None, 300)
+    assert len(jobs) == 10
+    assert input_dir.endswith("RealGarment-100")
+    modes = sorted(j["case"][-1] for j in jobs)
+    assert modes == sorted("ZZZZBBBSSS")
 
 
 # ------------------------------------------------------------------ runner (fake wrapper, no cargo)
