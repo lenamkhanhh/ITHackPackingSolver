@@ -37,7 +37,9 @@ import v3_wrapper as w  # noqa: E402
 
 REPO_ROOT = w.REPO_ROOT
 LOCAL_PATCHED = Path(r"D:\.Code\ITHackPackingSolver\bench\work\runtime\patched")
-RESERVE_S = 6.0          # kept free before the budget ends (final grading, write, exit)
+RESERVE_S = 9.0          # kept free before the budget ends (final grading, write, exit); seq 4 hit 301.1 s with 6
+SLP_REACH_MM = 25.0      # HiGHS SLP finisher when L < length <= L + this (frozen bolt_z300/slp_compact.py)
+SWITCH_GAIN_MM = 25.0    # a warm start whose last chunk gained less than this is replaced by a fresh one
 MIN_CHUNK_S = 8          # shortest sparrow call worth starting
 CHUNK_S = 60             # one sparrow call; the next one warm-starts from its result
 
@@ -199,89 +201,159 @@ def solve(inp: Path, out: Path, *, budget: float, seed: int, mode: str, tilt: fl
     qty = {k: int(p.quantity) for k, p in pieces.items()}
     policy = OrientationPolicy(mode=mode_r, tilt_deg=float(tilt))
     env_strat = os.environ.get("V3_HYBRID_STRATEGIES", "").strip()
+    env_bin = os.environ.get("V3_RUST_BIN", "").strip()
+    binary = Path(env_bin) if env_bin else w.DEFAULT_BINARY
+    try:
+        import slp_compact as slp  # noqa: E402  (needs highspy; optional finisher)
+    except Exception:  # noqa: BLE001
+        slp = None
     best_next = None
 
-    # Phase B: a layout with >= best_n + 1 kits on a longer, 1 mm narrower sheet
-    ext = dict(base)
-    ext["L"] = round(min(L * 1.25, L * (best_n + 1.6) / best_n), 3)
-    ext["W"] = W - 1.0
-    with tempfile.TemporaryDirectory(prefix="v3hy_") as tmp:
-        p_in, p_out = Path(tmp) / "ext_in.json", Path(tmp) / "ext_out.json"
-        p_in.write_text(json.dumps(ext), encoding="utf-8")
-        old = os.environ.get("V3_STRATEGIES")
-        if env_strat:
-            os.environ["V3_STRATEGIES"] = env_strat
-        bud_b = max(4.0, min(phase_b_s, deadline - time.monotonic() - MIN_CHUNK_S))
-        env_bin = os.environ.get("V3_RUST_BIN", "").strip()
-        binary = Path(env_bin) if env_bin else w.DEFAULT_BINARY
-        info = run_rust(binary, p_in, p_out, budget_s=bud_b, seed=seed + 1, mode=mode_r, tilt=float(tilt),
-                        threads=threads)
-        if env_strat:
-            if old is None:
-                os.environ.pop("V3_STRATEGIES", None)
-            else:
-                os.environ["V3_STRATEGIES"] = old
-        ext_doc = json.loads(p_out.read_text(encoding="utf-8")) if p_out.is_file() else {"placements": []}
-    ext_pl = ext_doc.get("placements", [])
-    kits = complete_kits(ext_pl, qty)
-    hy.update(ext_L=ext["L"], ext_kits=len(kits), phase_b_error=info.get("error"))
-    ev(event="phase_b", ext_L=ext["L"], ext_kits=len(kits))
-    if len(kits) <= best_n:
-        ev(event="done", n=best_n, best_next_len=None)
-        return summary
+    def build_ext(target: int, s: int, extra: float) -> tuple[list[dict], list[int], float]:
+        """Phase B: Rust on a longer, 1 mm narrower sheet -> (placements, complete kit ids, L_ext)."""
+        ext = dict(base)
+        ext["L"] = round(min(L * 1.3, L * (target + 0.6 + extra) / max(1, target - 1)), 3)
+        ext["W"] = W - 1.0
+        with tempfile.TemporaryDirectory(prefix="v3hy_") as tmp:
+            p_in, p_out = Path(tmp) / "ext_in.json", Path(tmp) / "ext_out.json"
+            p_in.write_text(json.dumps(ext), encoding="utf-8")
+            old = os.environ.get("V3_STRATEGIES")
+            if env_strat:
+                os.environ["V3_STRATEGIES"] = env_strat
+            bud_b = max(4.0, min(phase_b_s, deadline - time.monotonic() - MIN_CHUNK_S))
+            info = run_rust(binary, p_in, p_out, budget_s=bud_b, seed=s, mode=mode_r, tilt=float(tilt),
+                            threads=threads)
+            if env_strat:
+                if old is None:
+                    os.environ.pop("V3_STRATEGIES", None)
+                else:
+                    os.environ["V3_STRATEGIES"] = old
+            doc = json.loads(p_out.read_text(encoding="utf-8")) if p_out.is_file() else {"placements": []}
+        pls = doc.get("placements", [])
+        ks = complete_kits(pls, qty)
+        ev(event="phase_b", target=target, ext_L=ext["L"], ext_kits=len(ks), error=info.get("error"))
+        hy.setdefault("phase_b", []).append({"target": target, "ext_L": ext["L"], "kits": len(ks)})
+        return pls, ks, float(ext["L"])
 
-    # Phase C: squeeze t = best_n + 1 kits toward L
-    t = best_n + 1
-    use = set(kits[:t])
-    cur = [placement_tuple(pl, pieces[pl["piece_id"]]) for pl in ext_pl if int(pl["set_id"]) in use]
-    cur_len = max(right_end(pl, pieces) for pl in ext_pl if int(pl["set_id"]) in use)
-    k = 0
-    fails = 0
-    while True:
-        left = deadline - time.monotonic()
-        if left < MIN_CHUNK_S + 2:
-            break
-        sec = int(min(CHUNK_S, left - 2))
-        counts = Counter(x[0] for x in cur)
-        tile = wl.squeeze_placed_spyrrow_tight_y(spy, base, pieces, cur, cur_len, dict(counts), sets=t, seconds=sec,
-                                                 seed=seed + 101 * (k + 1), workers=threads, policy=policy,
-                                                 validate_fn=validate_layout, exploration_s=2)
-        k += 1
-        if tile is None:
-            fails += 1
-            hy["chunks"].append({"t": t, "sec": sec, "len": None})
-            ev(event="squeeze", t=t, sec=sec, len=None)
-            if fails >= 2:
-                break
-            continue
-        fails = 0
-        cur, cur_len = list(tile.placed[0]), float(tile.extent)
-        best_next = cur_len
-        hy["chunks"].append({"t": t, "sec": sec, "len": round(cur_len, 2)})
-        ev(event="squeeze", t=t, sec=sec, len=round(cur_len, 2))
-        if cur_len > L - 0.01:
-            continue
-        doc = tile.variants[0]
-        if rotated:
-            doc = w.unrotate_output_w_gt_l(doc, float(inp_data["L"]))
+    def start_from(pls: list[dict], ks: list[int], target: int) -> tuple[list, float]:
+        use = set(ks[:target])
+        tup = [placement_tuple(pl, pieces[pl["piece_id"]]) for pl in pls if int(pl["set_id"]) in use]
+        return tup, max(right_end(pl, pieces) for pl in pls if int(pl["set_id"]) in use)
+
+    def synthetic_kit() -> list[dict]:
+        """One kit, every piece at angle 0 (allowed in every mode), as placements for shelf_append."""
+        out_pl = []
+        for pid, p in pieces.items():
+            for _ in range(int(p.quantity)):
+                if p.radius:
+                    r = float(p.radius)
+                    out_pl.append({"piece_id": pid, "set_id": -1, "center": [r, r]})
+                else:
+                    out_pl.append({"piece_id": pid, "set_id": -1, "vertices": [list(v) for v in p.vertices]})
+        return out_pl
+
+    def adopt(layout: dict, length: float, src: str) -> bool:
+        """Grade a normalized layout on the real input; write it when it is valid and has more kits."""
+        nonlocal best_n
+        doc = w.unrotate_output_w_gt_l(layout, float(inp_data["L"])) if rotated else layout
         res = w.grade(g, inp_data, doc, mode_r, float(tilt))
         if res["valid"] and res["margin_ok"] and res["ori_ok"] and res["n"] > best_n:
             w.atomic_write_json(out, doc)
             best_n = int(res["n"])
             summary.update(valid=True, margin_ok=True, ori_ok=True, ori_checked=res["ori_checked"], n=res["n"],
                            utilization=res["utilization"], min_gap_lb_mm=res["min_gap_lb_mm"])
-            hy["best_source"] = "sparrow"
-            ev(event="improve", n=best_n, len=round(cur_len, 2))
-        else:
-            hy["rejected"] = {kk: res[kk] for kk in ("valid", "margin_ok", "ori_ok", "n", "errors")}
-            break
-        # one more kit: its pieces (Phase B angles) stacked in columns after the current end
-        if len(kits) <= t:
-            break
-        add, cur_len = shelf_append([pl for pl in ext_pl if int(pl["set_id"]) == kits[t]], pieces, cur_len, W - 1.0)
+            hy["best_source"] = src
+            ev(event="improve", n=best_n, len=round(length, 2), src=src)
+            return True
+        hy["rejected"] = {kk: res[kk] for kk in ("valid", "margin_ok", "ori_ok", "n", "errors")}
+        return False
+
+    ext_pl, kits, _ext_l = build_ext(best_n + 1, seed + 1, 0.0)
+    if len(kits) <= best_n:
+        ev(event="done", n=best_n, best_next_len=None)
+        return summary
+
+    # Phase C: squeeze t = best_n + 1 kits toward L; SLP finisher near L; fresh warm start when a basin stalls
+    t = best_n + 1
+    cur, cur_len = start_from(ext_pl, kits, t)
+    k = 0
+    fails = 0
+    on_track = 0          # chunks squeezed from the current warm start
+    track = 1
+    last_len = cur_len
+
+    def next_kit() -> None:
+        """After a success at t kits: append kit t + 1 (Phase B pieces if that layout has it, else angle-0 pieces)."""
+        nonlocal cur, cur_len, t, on_track, last_len, best_next
+        extra = [pl for pl in ext_pl if int(pl["set_id"]) == kits[t]] if len(kits) > t else synthetic_kit()
+        add, cur_len = shelf_append(extra, pieces, cur_len, W - 1.0)
         cur = cur + add
         t += 1
-        best_next = cur_len
+        on_track, last_len, best_next = 0, cur_len, cur_len
+
+    while True:
+        left = deadline - time.monotonic()
+        if left < MIN_CHUNK_S + 4:
+            break
+        if slp is not None and L < cur_len <= L + SLP_REACH_MM and left > 8:
+            try:
+                s_tup, s_ext, s_st = slp.slp_compact_strip(cur, pieces, width=W, target_length=L,
+                                                           allow_rotation=bool(getattr(policy, "continuous_allowed", False)),
+                                                           max_iters=14, time_budget_s=min(5.0, left - 6),
+                                                           target_gap=1.0006, min_accept_gap=1.0003)
+                ev(event="slp", t=t, before=round(cur_len, 2), after=round(float(s_ext), 2))
+                hy["chunks"].append({"t": t, "slp": round(float(s_ext), 2)})
+                if float(s_ext) < cur_len - 0.01:
+                    lay, _, s_len, _ = tv2._layout_from_placed_tuples(s_tup, pieces)
+                    if s_len <= L - 0.01 and adopt(lay, s_len, "slp"):
+                        cur, cur_len = list(s_tup), float(s_len)
+                        next_kit()
+                        continue
+            except Exception as exc:  # noqa: BLE001
+                ev(event="slp_error", error=f"{type(exc).__name__}: {str(exc)[:200]}")
+        left = deadline - time.monotonic()
+        if left < MIN_CHUNK_S + 4:
+            break
+        sec = int(min(CHUNK_S if on_track == 0 else 45, left - 4))
+        counts = Counter(x[0] for x in cur)
+        tile = wl.squeeze_placed_spyrrow_tight_y(spy, base, pieces, cur, cur_len, dict(counts), sets=t, seconds=sec,
+                                                 seed=seed + 101 * (k + 1), workers=threads, policy=policy,
+                                                 validate_fn=validate_layout, exploration_s=2 if on_track < 2 else 5)
+        k += 1
+        if tile is None:
+            fails += 1
+            hy["chunks"].append({"t": t, "sec": sec, "len": None})
+            ev(event="squeeze", t=t, sec=sec, len=None)
+            if fails < 2:
+                continue
+            fails, on_track = 0, 99  # treat as a stalled basin: try a fresh warm start below
+        else:
+            fails = 0
+            cur, cur_len = list(tile.placed[0]), float(tile.extent)
+            best_next = cur_len if best_next is None else min(best_next, cur_len)
+            hy["chunks"].append({"t": t, "sec": sec, "len": round(cur_len, 2), "track": track})
+            ev(event="squeeze", t=t, sec=sec, len=round(cur_len, 2), track=track)
+            if cur_len <= L - 0.01 and adopt(tile.variants[0], cur_len, "sparrow"):
+                next_kit()
+                continue
+            gain = last_len - cur_len
+            last_len = cur_len
+            on_track += 1
+            if not (on_track >= 2 and gain < SWITCH_GAIN_MM and cur_len > L + SLP_REACH_MM):
+                continue
+        # stalled: a fresh warm start (new Rust seed, a little more room) when enough time is left for it
+        if deadline - time.monotonic() < phase_b_s + 2 * MIN_CHUNK_S + 40 or track >= 3:
+            if on_track >= 99:
+                break
+            continue
+        p2, k2, _ = build_ext(t, seed + 17 * track + 3, 0.15 * track)
+        track += 1
+        if len(k2) >= t:
+            ext_pl, kits = p2, k2
+            cur, cur_len = start_from(ext_pl, kits, t)
+            on_track, last_len = 0, cur_len
+        elif on_track >= 99:
+            break
     hy["best_next_len"] = None if best_next is None else round(best_next, 2)
     ev(event="done", n=best_n, best_next_len=hy["best_next_len"])
     summary["elapsed_s"] = round(time.monotonic() - T0, 3)

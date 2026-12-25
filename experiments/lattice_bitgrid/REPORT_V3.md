@@ -171,6 +171,20 @@ Chẩn đoán từ PNG (`render_png.py`, tô màu theo loại mảnh) trên `set
 
 **Mép khối răng cưa (S4-C, đã gộp, bật mặc định):** "khóa kéo hàng" (mỗi hàng lưới được dời một bản sao về đầu/đuôi theo bước `u`, vẫn giữ khớp với hàng trên/dưới, mọi bước qua `can_place`) + quấn hàng theo `min x` thật của bản sao đầu. Local 30 s, 8 ca: `lattice_fill` 143 → 145, **`stack_fill` 140 → 147** (`wp22` 300 s: 153). Chấm điểm khối hữu hạn và cắt đầu khối: không thắng, tắt.
 
+**Kết quả GHA seq 4 (`v3lb-dev30-hyb-seq4`, 30 cặp bản lai vs `wp22_final_z`, 300 s × 3 CPU):**
+
+| Chỉ số | `wp22` | bản lai v3 |
+|---|---:|---:|
+| Hợp lệ / quá giờ / góc | 30 / 0 / 30 | 30 / 0 / 30 (1 ca 301,1 s > 300) |
+| Tổng số bộ | 570 | 564 |
+| Độ phủ TB | 84,00% | 82,38% (−1,48 pp; seq 3: −5,44 pp) |
+| Thắng / hòa / thua | — | **2 / 20 / 8**, không ca nào thua 2 bộ |
+| `max(wp22, v3)` | — | 572 bộ, 84,04% (+0,18 pp) |
+
+Thắng: `set_000153` 28 → 29 (sparrow ép 29 bộ còn 5973,6 mm), `set_000465` 34 → 35 (pha A v3 tự đạt 35). Nguồn nghiệm tốt nhất: v3 18 ca, sparrow 12 ca. 7/8 ca thua chỉ còn thiếu 7,6–59,4 mm (`set_000745`: 6007,6 mm). Nguồn: [sync/GHA_FEEDBACK_seq4.md](sync/GHA_FEEDBACK_seq4.md).
+
+**Sửa cho seq 5:** dừng sớm hơn 9 s (thay 6 s); khi còn thiếu ≤ 25 mm thì chạy bộ tinh chỉnh SLP (`bolt_z300/slp_compact.py`, chỉ import); khi một điểm khởi đầu hết tiến (2 đợt, đợt sau lợi < 25 mm) thì dựng điểm khởi đầu mới (seed khác, tấm dài hơn 15%); khi đã được n0+1 mà bố cục pha B hết bộ thì thêm 1 bộ các mảnh góc 0 (không dừng sớm như `set_000772` còn 122 s).
+
 **Bản lai `v3_hybrid.py` (seq 4):** pha A = v3 thuần (~30 s, ghi ngay nghiệm hợp lệ n0); pha B = Rust trên tấm dài `L·(n0+1,6)/n0`, hẹp `W−1` (để sparrow có khe theo `y`) → bố cục ≥ n0+1 bộ; pha C = sparrow ép (warm start, hàm `squeeze_placed_spyrrow_tight_y` của `wp22`, chỉ import) n0+1 bộ về `≤ L` theo từng đợt 60 s, chấm lại bằng `checker` + `margin_audit` + góc trước khi ghi; được thì thêm 1 bộ (xếp cột sau đuôi) và ép tiếp. Local 60 s (`set_000836`, n0=32): 33 bộ ép từ 6300 → 6086 mm (cần 6000); `set_000465` (n0=34): 35 bộ → 6186 mm. Kiểm trong payload GHA dựng lại (`gha/local_dryrun.py --entry-only`): import đúng, hợp lệ, `best_next_len` ghi vào sự kiện `done`.
 
 ## Nhật ký quyết định
