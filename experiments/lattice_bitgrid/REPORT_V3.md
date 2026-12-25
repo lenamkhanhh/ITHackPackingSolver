@@ -6,9 +6,9 @@
 
 | Stage | Nội dung | Trạng thái |
 |---|---|---|
-| 0 | Probe mật độ `p1/p2` + lợi ích `Y-Band DP` trên `DEV30` | đang chạy |
+| 0 | Probe mật độ `p1/p2` + lợi ích `Y-Band DP` trên `DEV30` | probe local bị cắt theo yêu cầu (quá 5 phút); số Rust `lattice_probe` ở Stage 1; tóm tắt sẽ bổ sung |
 | 1 | Lõi Rust `geom + lattice + bitgrid + snap` + `cargo test` + 8 ca local | **QUA cổng 1** (`cargo test` 55/55, `pytest` 55, 8/8 ca hợp lệ) |
-| 2 | MVP `Target-N-First + Elastic Release` + runner/config GHA `DEV30` | chưa bắt đầu |
+| 2 | MVP `Target-N-First + Elastic Release` + runner/config GHA `DEV30` | MVP xong, local 8/8 hợp lệ; **chờ GHA `dev30_v3_h2h` (seq 1)** |
 | 3 | 5 đòn + ablation + config `BTC60 × 2 seed` (120 job), `RealGarment v2` (93 job) | chưa bắt đầu |
 | 4 | Portfolio `Finals v3.0 = max(n)` | chưa bắt đầu |
 
@@ -61,6 +61,41 @@ Hợp đồng module và luật làm việc: [rust_core/CONTRACTS.md](rust_core/
 
 - [v3_wrapper.py](v3_wrapper.py): cùng giao diện với `finals_solve.py`, tự xoay `W > L`, chấm lại bằng `checker.py` + `margin_audit` + kiểm góc; nghiệm không hợp lệ bị thay bằng nghiệm rỗng (không bao giờ để lại file lỗi).
 - [v3_gha_runner.py](v3_gha_runner.py), [build_v3_gha_config.py](build_v3_gha_config.py), [gha/README.md](gha/README.md): suite `dev30_v3` (30 job), `dev30_v3_h2h` (30 cặp vs `wp22_final_z`), `btc60_v3_h2h` (120 cặp), `rg2_v3_h2h` (93 cặp). Config sẽ sinh lại khi solver Stage 2 xong. `thanh10_v3` đang tắt vì danh sách 10 ca chưa có trong repo.
+
+## Stage 2 — MVP `Lattice blocks + Bit-Grid fill + Exact Snap + Target-N-First + Elastic Release`
+
+Mã: [rust_core/src/strat_lattice.rs](rust_core/src/strat_lattice.rs), driver trong [rust_core/src/solver.rs](rust_core/src/solver.rs).
+
+1. **Chuẩn bị 1 lần mỗi đề:** tối đa 5 loại mảnh lớn (diện tích ≥ 15% mảnh lớn nhất). Mỗi loại lấy lưới tốt nhất (`P1/P2`, mảnh tròn dùng lưới lục giác), rồi chọn số hàng phủ bề rộng tấm tốt nhất: `rows·area/(dx·W)`.
+2. **`lattice_fill` cho mục tiêu `N`:**
+   - Mỗi loại lớn thành một khối `rows × cols` chứa đúng `N·qty` bản sao. Khối đặt sát đáy, hoặc xen kẽ đáy/đỉnh tùy seed.
+   - Cả khối được **đẩy trái như một vật cứng** bằng quét chính xác, nên ăn khớp với mép răng cưa của khối trước (Frontier Meshing dạng đơn giản).
+   - **Elastic Release:** bản sao ra ngoài `L`, cùng `0 / 3 / 7` bản sao phải nhất của khối cuối, được nhả vào hàng đợi lấp chỗ.
+   - Mọi mảnh còn lại lấp từ lớn đến nhỏ: lưới bit 2 tầng đề xuất 3 vị trí cho mỗi góc cho phép, `snap` chính xác `−x/−y`, chọn vị trí có `x1` nhỏ nhất.
+3. **`grid_fill`:** cùng phần lấp nhưng không có khối lưới (đối chứng ablation, cũng là một nhánh portfolio).
+4. **Driver Target-(N+1)-First:** 3 luồng mở đầu ở `0,85 / 0,75 / 0,6 × ub`, rồi tìm nhị phân trên `N`. Chiến lược chính xoay vòng theo luồng và lượt (`lattice_fill`, `grid_fill`). `bl_greedy` chỉ là dự phòng khi chưa có nghiệm nào. Nghiệm tốt nhất luôn được ghi nguyên khối.
+
+### Local nhanh (`stage1_verify.py --budget 30`, solver chạy ~20 s)
+
+| Ca | ub | Bản nền Stage 1 | **MVP Stage 2** | `wp22_final_z` 300 s (tham chiếu) |
+|---|---:|---:|---:|---:|
+| `set_000598` | 8 | 5 | **6** | 7 |
+| `set_000673` | 11 | 7 | **8** | 9 |
+| `set_000771` | 20 | 10 | **16** | 17 |
+| `set_000532` | 25 | 15 | **19** | 22 |
+| `set_000432` | 35 | 21 | **28** | 30 |
+| `real_048` (B, 3 mảnh tròn) | 13 | 8 | **10** | — |
+| `real_038` (S) | 11 | 9 | 9 | — |
+| `W > L` 1450×6000 | 15 | 12 | 12 | — |
+
+Cả 8/8 ca hợp lệ (`checker.py`, `margin_audit ≥ 1,0001 mm`, góc đúng 120/120 và 63/63). Cột tham chiếu `wp22_final_z` lấy từ [rows_wp22_final_z_btc1000_s42.jsonl](../../results/wallpaper_router/rows_wp22_final_z_btc1000_s42.jsonl) chạy 300 s. Bảng local chỉ để kiểm lỗi nhanh (20 s so với 300 s), không phải phép so sánh. Số thật phải đến từ wave GHA H2H. Kết quả: [results/stage2_local_30s.json](results/stage2_local_30s.json), ảnh: [results/stage2_png/](results/stage2_png/).
+
+### Wave GHA đề nghị (seq 1)
+
+| Config | Job | Run tag |
+|---|---:|---|
+| [gha/config_dev30_v3_h2h.json](gha/config_dev30_v3_h2h.json) | 30 cặp (v3 vs `wp22_final_z`, 300 s × 3 CPU) | `v3lb-dev30-h2h-seq1` |
+| [gha/config_dev30_v3.json](gha/config_dev30_v3.json) | 30 đơn (chỉ v3) | `v3lb-dev30-seq1` |
 
 ## Nhật ký quyết định
 

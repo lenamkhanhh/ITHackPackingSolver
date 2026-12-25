@@ -88,10 +88,18 @@ pub type StrategyFn = fn(&Instance, &Ctx, u32, u64) -> Option<Layout>;
 pub struct Strategy {
     pub name: &'static str,
     pub run: StrategyFn,
+    /// Primary strategies form the portfolio: attempt k of worker tid runs primary (tid + k) mod P.
+    /// Non-primary ones are fallbacks, run only while nothing has been found yet.
+    pub primary: bool,
 }
 
-/// Registry, tried in order for every attempt (first `Some` wins). Stage 2 adds entries before `bl_greedy`.
-pub static STRATEGIES: &[Strategy] = &[Strategy { name: "bl_greedy", run: bl_greedy }];
+/// Registry. Primaries rotate across workers and attempts (a portfolio over threads); fallbacks run
+/// only until the first success.
+pub static STRATEGIES: &[Strategy] = &[
+    Strategy { name: "lattice_fill", run: crate::strat_lattice::lattice_fill, primary: true },
+    Strategy { name: "grid_fill", run: crate::strat_lattice::grid_fill, primary: true },
+    Strategy { name: "bl_greedy", run: bl_greedy, primary: false },
+];
 
 /// Small deterministic generator (splitmix64); the crate has no `rand` dependency.
 #[derive(Clone, Debug)]
@@ -206,9 +214,9 @@ fn allowed_angles(inst: &Instance, i: usize) -> Vec<f64> {
 }
 
 /// One pre-rotated orientation of an item.
-struct Orient {
-    angle: f64,
-    shape: Shape,
+pub(crate) struct Orient {
+    pub(crate) angle: f64,
+    pub(crate) shape: Shape,
     /// Lower-left corner of the rotated shape's box and its size.
     bx0: f64,
     by0: f64,
@@ -216,7 +224,7 @@ struct Orient {
     h: f64,
 }
 
-fn orientations(inst: &Instance, i: usize) -> Vec<Orient> {
+pub(crate) fn orientations(inst: &Instance, i: usize) -> Vec<Orient> {
     let mut out = Vec::new();
     for a in allowed_angles(inst, i) {
         let s = inst.items[i].shape.rotated_deg(a);
@@ -417,7 +425,8 @@ impl Shared<'_> {
         let mut s = lock(&self.search);
         s.attempts += 1;
         if k == 0 && s.best_n == 0 && s.hi_fail == u32::MAX {
-            let fr = if self.nthreads == 1 { 0.5 } else { [0.75, 0.5, 0.3, 0.9][tid % 4] };
+            // Target-(N+1)-First: open close to the expected answer, not from below
+            let fr = if self.nthreads == 1 { 0.75 } else { [0.85, 0.75, 0.6, 0.9][tid % 4] };
             return Some(((fr * ub as f64).floor() as u32).clamp(1, ub));
         }
         let hi = s.hi_fail.min(ub + 1);
@@ -506,7 +515,16 @@ impl Shared<'_> {
                 .wrapping_add(k.wrapping_mul(0xBF58_476D_1CE4_E5B9));
             k += 1;
             let mut found: Option<(Layout, &'static str)> = None;
-            for st in STRATEGIES {
+            let primaries: Vec<&Strategy> = STRATEGIES.iter().filter(|s| s.primary).collect();
+            let nothing_yet = lock(&self.search).best_n == 0;
+            let mut tries: Vec<&Strategy> = Vec::new();
+            if !primaries.is_empty() {
+                tries.push(primaries[(tid + k as usize) % primaries.len()]);
+            }
+            if primaries.is_empty() || (nothing_yet && k >= 3) {
+                tries.extend(STRATEGIES.iter().filter(|s| !s.primary));
+            }
+            for st in tries {
                 let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| (st.run)(self.inst, &self.ctx, target, seed)));
                 if let Ok(Some(l)) = r {
                     found = Some((l, st.name));

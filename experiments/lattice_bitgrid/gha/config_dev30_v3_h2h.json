@@ -1,5 +1,5 @@
 {
-  "run_tag": "v3lb-dev30-v3-h2h",
+  "run_tag": "v3lb-dev30-h2h-seq1",
   "branch_prefix": "codex/",
   "state_dir": "../../../bench/work/lattice_bitgrid",
   "artifact_prefix": "multi-",
@@ -125,6 +125,14 @@
     {
       "source": "../rust_core/src",
       "target": "experiments/lattice_bitgrid/rust_core/src"
+    },
+    {
+      "source": "../stage1_verify.py",
+      "target": "experiments/lattice_bitgrid/stage1_verify.py"
+    },
+    {
+      "source": "../wp22_ref.py",
+      "target": "experiments/lattice_bitgrid/wp22_ref.py"
     },
     {
       "source": "../../hybrid_v1/build/scripts/patch_spyrrow.py",
