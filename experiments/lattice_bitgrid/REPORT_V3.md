@@ -6,7 +6,7 @@
 
 | Stage | Nội dung | Trạng thái |
 |---|---|---|
-| 0 | Probe mật độ `p1/p2` + lợi ích `Y-Band DP` trên `DEV30` | probe local bị cắt theo yêu cầu (quá 5 phút); số Rust `lattice_probe` ở Stage 1; tóm tắt sẽ bổ sung |
+| 0 | Probe mật độ `p1/p2` + lợi ích `Y-Band DP` trên `DEV30` | **Go có điều kiện**: `P2` TB 91,6%, nhưng cắt `W` còn 86,0%; DP xếp chồng theo bộ +2,25 pp (23/30 ca, probe bị cắt) |
 | 1 | Lõi Rust `geom + lattice + bitgrid + snap` + `cargo test` + 8 ca local | **QUA cổng 1** (`cargo test` 55/55, `pytest` 55, 8/8 ca hợp lệ) |
 | 2 | MVP `Target-N-First + Elastic Release` + runner/config GHA `DEV30` | MVP xong, local 8/8 hợp lệ; **chờ GHA `dev30_v3_h2h` (seq 1)** |
 | 3 | 5 đòn + ablation + config `BTC60 × 2 seed` (120 job), `RealGarment v2` (93 job) | chưa bắt đầu |
@@ -14,7 +14,26 @@
 
 ## Stage 0 — Probe hình học `DEV30`
 
-*(chờ kết quả probe)*
+**Phạm vi:** 23/30 ca, 73/150 loại mảnh (top-5 theo diện tích mỗi ca). Lượt chạy bị cắt theo yêu cầu (không chạy probe local quá 5 phút), số dưới đây gộp từ cache. Phương pháp: dò no-fit bằng raster, sau đó tinh chỉnh chính xác bằng shapely. **145/145 lưới báo cáo qua kiểm tra mảng bản sao chính xác** (khoảng cách nhỏ nhất `≥ 1,0001 mm`). Chi tiết: [probe/stage0_tables_vi.md](probe/stage0_tables_vi.md), mã: [probe/stage0_probe.py](probe/stage0_probe.py).
+
+| Chỉ số (Mode Z, khe 1,006 mm) | n | TB | Trung vị | Min | Max |
+|---|---:|---:|---:|---:|---:|
+| `P1` (tịnh tiến, hàng lệch) | 73 | 84,38% | 82,20% | 81,01% | 95,24% |
+| `P2` (hàng xoay `180°` xen kẽ) | 72 | **91,63%** | 91,38% | 88,08% | 95,33% |
+| Tốt nhất (`P1`, `P2`), trọng số diện tích × qty | 73 | **91,50%** | — | — | — |
+| Băng cắt đúng `W = 1500` (số hàng nguyên) | 73 | 85,96% | 86,32% | 78,63% | 95,10% |
+| `Y-Band DP` so với khối 1 loại tốt nhất | 23 ca | +1,10 pp | +0,23 pp | 0 | +3,91 pp |
+| Xếp chồng theo tỉ lệ bộ (CG) so với khối độc lập | 23 ca | **+2,25 pp** | +2,28 pp | 0 | +4,73 pp |
+
+**Cổng 0 — kết luận: ĐI TIẾP (Go), có điều kiện.**
+
+1. **Đạt ngưỡng:** mật độ lưới của mảnh lớn TB 91,6%. 91,8% số loại đạt `≥ 89,5%`. `P2` thắng `P1` ở 95,9% số loại (TB +6,0 pp), nên `P2` là lưới mặc định ở Mode Z/B.
+2. **Bị chặn:** cắt đúng bề rộng `1500 mm` làm mất ~5,7 pp (91,6% → 86,0%), vì số hàng phải nguyên và để trống dải trên. Đây là chỗ mất lớn nhất.
+3. **Bị chặn:** khoảng trống trong lưới là các túi kín nhỏ (71–84% diện tích trống). **Không loại mảnh nhỏ nào vừa túi** (cột "loại nhỏ vừa pocket" = 0 ở cả 23 ca). Mảnh nhỏ phải lấp dải trên, hai đầu và mép giữa các khối, không phải lỗ trong lưới.
+4. **Đòn đáng làm:** `Y-Band DP` / xếp chồng theo tỉ lệ bộ (+2,25 pp TB so với khối độc lập) cho Stage 3. `ILP 1 stack` thua (−9,3 pp), loại.
+5. **Trần số bộ nguyên:** mật độ cả tấm 86,5%, sau khi làm tròn xuống số bộ nguyên, cho đúng độ phủ TB 83,56% của `wp22_final_z` trên DEV30. Muốn hơn `wp22` TB +2,5 pp cần mật độ cả tấm ~89%; ở 90% thì +3,2 pp.
+
+Số Rust (`examples/lattice_probe`, quét chính xác) trên 5 ca khớp hướng này: mảnh lớn nhất `P1` 81–85%, `P2` 87–93%.
 
 ## Stage 1 — Lõi Rust
 
