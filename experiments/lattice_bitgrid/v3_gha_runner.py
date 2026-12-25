@@ -228,7 +228,7 @@ def make_arm_result(*, proc_rc: int, wall: float, timeout: bool, budget_s: int, 
 # ---------------------------------------------------------------- arms
 def run_v3_arm(*, root: Path, wrapper: Path, rust_bin: str | None, inp: Path, inp_data: dict, inp_sha: str,
                checker_path: Path, work_dir: Path, budget_s: int, seed: int, mode: str, wrapper_mode: str,
-               tilt_deg: float) -> dict[str, Any]:
+               tilt_deg: float, v3_env: dict | None = None) -> dict[str, Any]:
     work_dir.mkdir(parents=True, exist_ok=True)
     sol_path = work_dir / "solution.json"
     events_path = work_dir / "events.jsonl"
@@ -244,6 +244,10 @@ def run_v3_arm(*, root: Path, wrapper: Path, rust_bin: str | None, inp: Path, in
     env["V3_FROZEN_DIR"] = str(root / "frozen")
     if rust_bin:
         env["V3_RUST_BIN"] = rust_bin
+    # ablation variant (plan job "v3_env"): only V3_* knobs of the Rust driver, never paths set above
+    for k, v in (v3_env or {}).items():
+        if str(k).startswith("V3_") and k not in ("V3_FROZEN_DIR", "V3_RUST_BIN"):
+            env[str(k)] = str(v)
     with stdout_path.open("wb") as log_fh:
         start = time.monotonic()
         proc = subprocess.Popen(cmd, start_new_session=True, cwd=work_dir, env=env, stdout=log_fh,
@@ -443,9 +447,9 @@ def run_job(root: Path, plan_path: Path, job_id: str, out_dir: Path) -> dict[str
             res = run_v3_arm(
                 root=root, wrapper=wrapper, rust_bin=build["bin"], inp=inp, inp_data=inp_data,
                 inp_sha=spec["sha256"], checker_path=checker_path, work_dir=m_work, budget_s=budget_s,
-                seed=seed, mode=mode, wrapper_mode="auto", tilt_deg=tilt_deg,
+                seed=seed, mode=mode, wrapper_mode="auto", tilt_deg=tilt_deg, v3_env=spec.get("v3_env"),
             )
-            label = V3_VARIANT
+            label = str(spec.get("variant") or V3_VARIANT)
         elif baseline == "finals":
             res = run_champion_finals_arm(
                 root=root, inp=inp, inp_data=inp_data, inp_sha=spec["sha256"], checker_path=checker_path,

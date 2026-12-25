@@ -65,6 +65,31 @@ THANH10_CASES: list[str] = [
 
 # Not shipped in the payload: tests, builders, reports.
 LB_PY_EXCLUDE_PREFIXES = ("test_", "build_")
+# The only Python files of experiments/lattice_bitgrid/ the runner needs (local tools such as quick_bench.py,
+# render_png.py or finals_smoke.py are not shipped, so adding a tool never changes the payload).
+LB_PAYLOAD_PY = ("v3_wrapper.py",)
+
+# Named v3 solver variants for ablation waves: name -> environment of the Rust driver (keys must start with V3_).
+# A name "v3s:<a>+<b>+..." means V3_STRATEGIES=<a>,<b>,... (registry names in rust_core/src/solver.rs).
+V3_VARIANTS: dict[str, dict[str, str]] = {
+    V3_VARIANT: {},
+}
+
+
+def variant_env(name: str) -> dict[str, str]:
+    """Environment overrides of a named variant (empty for the default registry)."""
+    if name in V3_VARIANTS:
+        return dict(V3_VARIANTS[name])
+    if name.startswith("v3s:") and len(name) > 4:
+        strategies = [s for s in name[4:].split("+") if s]
+        if strategies and all(s.replace("_", "").isalnum() for s in strategies):
+            return {"V3_STRATEGIES": ",".join(strategies)}
+    raise SystemExit(f"unknown v3 variant {name!r} (known: {sorted(V3_VARIANTS)} or v3s:<a>+<b>)")
+
+
+def variant_job_prefix(name: str, index: int) -> str:
+    """Job id prefix: 'v3' for the default variant (ids unchanged), 'v3x<index>' for the others."""
+    return "v3" if name == V3_VARIANT else f"v3x{index}"
 
 
 def pick_accounts(n_jobs: int) -> list[dict]:
@@ -87,9 +112,14 @@ def _order(idx: int) -> list[str]:
     return ["v1", "trial"][:: (-1 if idx % 2 else 1)]
 
 
-def _single(job_id: str, c: dict, seed: int, mode: str, n_slots: int, idx: int, **extra) -> dict:
-    return {**c, "seed": int(seed), "kind": "single", "mode": mode, "variant": V3_VARIANT, "base_variant": None,
-            "baseline": None, "tilt_deg": 0.0, "job": job_id, "order": ["trial"], "slot": idx % n_slots, **extra}
+def _single(job_id: str, c: dict, seed: int, mode: str, n_slots: int, idx: int, variant: str = V3_VARIANT,
+            **extra) -> dict:
+    job = {**c, "seed": int(seed), "kind": "single", "mode": mode, "variant": variant, "base_variant": None,
+           "baseline": None, "tilt_deg": 0.0, "job": job_id, "order": ["trial"], "slot": idx % n_slots, **extra}
+    env = variant_env(variant)
+    if env:
+        job["v3_env"] = env
+    return job
 
 
 def _pair(job_id: str, c: dict, seed: int, mode: str, base: str, baseline: str, idx: int, order_idx: int,
@@ -99,19 +129,30 @@ def _pair(job_id: str, c: dict, seed: int, mode: str, base: str, baseline: str, 
             **extra}
 
 
-def build_suite_jobs(suite: str, seeds: list[int] | None, budget: int) -> tuple[list[dict], str, str]:
-    """(plan jobs, input_dir relative to the gha dir, human description)."""
+def build_suite_jobs(suite: str, seeds: list[int] | None, budget: int,
+                     variants: list[str] | None = None) -> tuple[list[dict], str, str]:
+    """(plan jobs, input_dir relative to the gha dir, human description). `variants` (single suites only):
+    one job per case x seed x variant."""
     jobs: list[dict] = []
     n_slots = len(CORE_ACCOUNTS)
+    vs = variants or [V3_VARIANT]
+    if len(set(vs)) != len(vs):
+        raise SystemExit(f"duplicate variants: {vs}")
+    for v in vs:
+        variant_env(v)  # validates the name
+    if vs != [V3_VARIANT] and suite not in ("dev30_v3", "thanh10_v3"):
+        raise SystemExit("--variants is only supported for the single-job suites dev30_v3 and thanh10_v3")
     if suite in ("dev30_v3", "dev30_v3_h2h"):
         s = seeds or [42]
         base = bc.build_dev_plan(REPO_ROOT, seeds=s, budget=budget, smoke=False)["jobs"]
-        for i, b in enumerate(base):
-            c = {k: b[k] for k in ("case", "group", "family", "sha256", "features")}
-            if suite == "dev30_v3":
-                jobs.append(_single(f"v3__{b['job']}", c, b["seed"], "Z", n_slots, i))
-            else:
-                jobs.append(_pair(f"h2h_v3__{b['job']}", c, b["seed"], "Z", CHAMPION_Z, "trial", i, i, n_slots))
+        for vi, v in enumerate(vs):
+            for i, b in enumerate(base):
+                c = {k: b[k] for k in ("case", "group", "family", "sha256", "features")}
+                if suite == "dev30_v3":
+                    jobs.append(_single(f"{variant_job_prefix(v, vi)}__{b['job']}", c, b["seed"], "Z", n_slots,
+                                        len(jobs), variant=v))
+                else:
+                    jobs.append(_pair(f"h2h_v3__{b['job']}", c, b["seed"], "Z", CHAMPION_Z, "trial", i, i, n_slots))
         return jobs, "../../../bench/data/dev", "DEV30"
     if suite == "btc60_v3_h2h":
         s = seeds or BTC60_SEEDS
@@ -143,17 +184,19 @@ def build_suite_jobs(suite: str, seeds: list[int] | None, budget: int) -> tuple[
         rg = REPO_ROOT / "RealGarment-100"
         by_file = {Path(t["file"]).stem: t for t in json.loads((rg / "manifest.json").read_text("utf-8"))["tests"]}
         s = seeds or [42]
-        for si, seed in enumerate(s):
-            for ci, stem in enumerate(THANH10_CASES):
-                if stem not in by_file:
-                    raise SystemExit(f"thanh10 case not in RealGarment-100 manifest: {stem}")
-                t = by_file[stem]
-                # RealGarment-100/manifest.json "sha256" is a 16-hex digest of something other than the file
-                # bytes (it never matches), so record the real file SHA-256 instead; the payload manifest
-                # re-checks it on the runner.
-                sha = bc.sha256_file(rg / f"{stem}.json")
-                c = {"case": stem, "group": t["category"], "family": t["garment"], "sha256": sha}
-                jobs.append(_single(f"v3__{stem}_{int(seed)}", c, seed, str(t["rotation_mode"]), n_slots, len(jobs)))
+        for vi, v in enumerate(vs):
+            for si, seed in enumerate(s):
+                for ci, stem in enumerate(THANH10_CASES):
+                    if stem not in by_file:
+                        raise SystemExit(f"thanh10 case not in RealGarment-100 manifest: {stem}")
+                    t = by_file[stem]
+                    # RealGarment-100/manifest.json "sha256" is a 16-hex digest of something other than the
+                    # file bytes (it never matches), so record the real file SHA-256 instead; the payload
+                    # manifest re-checks it on the runner.
+                    sha = bc.sha256_file(rg / f"{stem}.json")
+                    c = {"case": stem, "group": t["category"], "family": t["garment"], "sha256": sha}
+                    jobs.append(_single(f"{variant_job_prefix(v, vi)}__{stem}_{int(seed)}", c, seed,
+                                        str(t["rotation_mode"]), n_slots, len(jobs), variant=v))
         return jobs, "../../../RealGarment-100", "RealGarment-100 thanh10"
     raise SystemExit(f"Unknown suite {suite}")
 
@@ -164,10 +207,11 @@ def _rel(p: Path) -> str:
 
 
 def lattice_py_files() -> list[Path]:
-    """Python files next to the wrapper that the wrapper may import (not tests/builders/the runner)."""
+    """Python files next to the wrapper that the runner needs (LB_PAYLOAD_PY; no tests, builders or tools)."""
     out = []
-    for p in sorted(HERE.glob("*.py")):
-        if p.name.startswith(LB_PY_EXCLUDE_PREFIXES) or p.name == "v3_gha_runner.py":
+    for name in LB_PAYLOAD_PY:
+        p = HERE / name
+        if not p.is_file() or p.name.startswith(LB_PY_EXCLUDE_PREFIXES) or p.name == "v3_gha_runner.py":
             continue
         out.append(p)
     return out
@@ -271,8 +315,9 @@ def build_config(*, suite: str, run_tag: str, plan_name: str, plan_doc: dict, in
 
 
 def build_suite(suite: str, *, run_tag: str | None = None, budget: int = 300, seeds: list[int] | None = None,
-                state_dir: str = "../../../bench/work/lattice_bitgrid") -> tuple[dict, dict]:
-    jobs, input_dir, _desc = build_suite_jobs(suite, seeds, budget)
+                state_dir: str = "../../../bench/work/lattice_bitgrid",
+                variants: list[str] | None = None) -> tuple[dict, dict]:
+    jobs, input_dir, _desc = build_suite_jobs(suite, seeds, budget, variants)
     kinds = {j["kind"] for j in jobs}
     if len(kinds) != 1:
         raise RuntimeError("mixed single/pair jobs in one suite")
@@ -282,7 +327,7 @@ def build_suite(suite: str, *, run_tag: str | None = None, budget: int = 300, se
         "budget": int(budget),
         "cpus": 3,
         "checker": bc.CHECKER_SHA256,
-        "variants": [V3_VARIANT],
+        "variants": list(variants or [V3_VARIANT]),
         "jobs": jobs,
     }
     cfg = build_config(suite=suite, run_tag=run_tag or f"v3lb-{suite.replace('_', '-')}", plan_name=plan_name,
@@ -297,10 +342,14 @@ def main() -> int:
     ap.add_argument("--budget", type=int, default=300)
     ap.add_argument("--seeds", type=int, nargs="+", default=None)
     ap.add_argument("--out-dir", type=Path, default=GHA_DIR)
+    ap.add_argument("--variants", nargs="+", default=None,
+                    help=f"single suites only: solver variants, one job each (default {V3_VARIANT}; "
+                         "'v3s:a+b' = V3_STRATEGIES=a,b)")
     args = ap.parse_args()
     if args.budget != 300 and args.suite != "thanh10_v3":
         print(f"warning: budget {args.budget} != 300 (the Go/No-Go waves use 300 s)", file=sys.stderr)
-    plan_doc, cfg = build_suite(args.suite, run_tag=args.run_tag, budget=args.budget, seeds=args.seeds)
+    plan_doc, cfg = build_suite(args.suite, run_tag=args.run_tag, budget=args.budget, seeds=args.seeds,
+                                variants=args.variants)
     out = args.out_dir
     out.mkdir(parents=True, exist_ok=True)
     (out / f"plan_{args.suite}.json").write_text(json.dumps(plan_doc, indent=2) + "\n", encoding="utf-8")

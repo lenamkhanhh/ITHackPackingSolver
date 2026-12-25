@@ -36,6 +36,22 @@ def summarize(rows: list[dict]) -> dict:
     }
 
 
+def by_variant(rows: list[dict]) -> dict[str, dict]:
+    """summarize() per solver variant (row "variant"; ablation waves hold several variants per case)."""
+    groups: dict[str, list[dict]] = {}
+    for r in rows:
+        groups.setdefault(str(r.get("variant") or "v3_lattice_bitgrid"), []).append(r)
+    return {v: summarize(g) for v, g in sorted(groups.items())}
+
+
+def per_case_table(rows: list[dict]) -> dict[str, dict[str, int]]:
+    """case -> {variant: n}."""
+    out: dict[str, dict[str, int]] = {}
+    for r in rows:
+        out.setdefault(str(r.get("case")), {})[str(r.get("variant") or "v3_lattice_bitgrid")] = int(r["trial"]["n"])
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-dir", type=Path, required=True)
@@ -44,6 +60,10 @@ def main() -> int:
     rows = load_rows(args.run_dir)
     summary = summarize(rows)
     print(json.dumps(summary, indent=2))
+    variants = by_variant(rows)
+    if len(variants) > 1:
+        print(json.dumps({"by_variant": variants}, indent=2))
+        summary = {**summary, "by_variant": variants, "per_case_n": per_case_table(rows)}
     for r in sorted(rows, key=lambda r: r["job"]):
         t = r["trial"]
         print(f"{r['job']:<40} valid={t['valid']!s:<5} n={t['n']:>3} u={100 * t['u']:7.3f}% "

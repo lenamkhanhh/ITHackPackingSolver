@@ -250,7 +250,7 @@ def test_wrapper_end_to_end_in_flat_payload(tmp_path):
 
 # ------------------------------------------------------------------ runner (fake wrapper, no cargo)
 FAKE_WRAPPER = '''
-import json, sys, time
+import json, os, sys, time
 a = sys.argv[1:]
 inp, out = a[0], a[1]
 opt = dict(zip(a[2::2], a[3::2]))
@@ -259,7 +259,8 @@ if opt.get("--seed") == "999":
 json.dump({"placements": []}, open(out, "w"))
 print("noise")
 print(json.dumps({"valid": True, "margin_ok": True, "ori_ok": True, "n": 0, "ub": 1, "utilization": 0.0,
-                  "min_gap_lb_mm": None, "elapsed_s": 0.1, "mode_arg": opt.get("--mode")}))
+                  "min_gap_lb_mm": None, "elapsed_s": 0.1, "mode_arg": opt.get("--mode"),
+                  "v3_strategies": os.environ.get("V3_STRATEGIES"), "v3_rust_bin": os.environ.get("V3_RUST_BIN")}))
 '''
 FAKE_FINALS = FAKE_WRAPPER  # same CLI shape
 
@@ -308,6 +309,48 @@ def test_runner_single_job_row(fake_root, tmp_path):
     assert t["within_budget"] is True and row["build"]["build_s"] == 1.5
     saved = json.loads((out / "single.json").read_text("utf-8"))
     assert {"job", "mode", "tilt_deg", "spec", "budget", "checker", "trial", "build"} <= set(saved)
+
+
+def test_runner_passes_variant_env_to_wrapper(fake_root, tmp_path):
+    root, plan, spec = fake_root
+    path = _write_plan(root, plan, spec, variant="v3s:stack_fill+grid_fill",
+                       v3_env={"V3_STRATEGIES": "stack_fill,grid_fill", "V3_RUST_BIN": "evil", "PATH": "x"})
+    row = R.run_job(root, path, spec["job"], tmp_path / "out")
+    ws = row["trial"]["wrapper_summary"]
+    assert ws["v3_strategies"] == "stack_fill,grid_fill"
+    assert ws["v3_rust_bin"] == "fake-bin"  # paths set by the runner are never overridden by a variant
+    assert row["variant"] == "v3s:stack_fill+grid_fill"
+
+
+def test_variant_env_names():
+    assert B.variant_env(B.V3_VARIANT) == {}
+    assert B.variant_env("v3s:stack_fill+lattice_fill") == {"V3_STRATEGIES": "stack_fill,lattice_fill"}
+    for bad in ("nope", "v3s:", "v3s:a;b", "v3s:a b"):
+        with pytest.raises(SystemExit):
+            B.variant_env(bad)
+
+
+def test_dev30_variants_multiply_jobs_and_keep_default_ids():
+    plan, cfg = B.build_suite("dev30_v3", run_tag="t", variants=[B.V3_VARIANT, "v3s:stack_fill+grid_fill"])
+    jobs = plan["jobs"]
+    assert len(jobs) == 60 and len({j["job"] for j in jobs}) == 60
+    base = [j for j in jobs if j["variant"] == B.V3_VARIANT]
+    other = [j for j in jobs if j["variant"] != B.V3_VARIANT]
+    assert len(base) == len(other) == 30
+    assert all(j["job"].startswith("v3__") and "v3_env" not in j for j in base)
+    assert all(j["job"].startswith("v3x1__") and j["v3_env"] == {"V3_STRATEGIES": "stack_fill,grid_fill"}
+               for j in other)
+    assert plan["variants"] == [B.V3_VARIANT, "v3s:stack_fill+grid_fill"]
+    assert [j["params"]["variant"] for j in cfg["jobs"]].count("v3s:stack_fill+grid_fill") == 30
+    with pytest.raises(SystemExit):
+        B.build_suite("dev30_v3_h2h", run_tag="t", variants=[B.V3_VARIANT, "v3s:a+b"])
+
+
+def test_payload_ships_only_the_wrapper_python():
+    plan, cfg = B.build_suite("dev30_v3", run_tag="t")
+    py = sorted(f["target"] for f in cfg["payload_files"] if f["target"].startswith("experiments/lattice_bitgrid/")
+                and f["target"].endswith(".py"))
+    assert py == ["experiments/lattice_bitgrid/v3_wrapper.py"]
 
 
 def test_runner_pair_job_row_shape_and_order(fake_root, tmp_path):
