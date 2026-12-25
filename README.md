@@ -1,5 +1,10 @@
 # BOLT: Xếp bộ rập lên vải
 
+> [!IMPORTANT]
+> **Branch `research/v3-lattice-bitgrid` — Hướng Big-Jump E2E mới (vượt `Resonance / Seamphony` `85,70%` trên `BTC-1000`):**
+> Đọc đầy đủ phân tích, 5 điểm yếu của `Resonance`, 5 đòn cải tiến (`Exact-Snap Staggered Lattice + Y-Band DP + Target-(N+1)-First + Super-Dimer + 2-Level CPU Bit-Grid 4mm→1mm`), kiến trúc crate Rust, lộ trình 5 stage Go/No-Go và 5 Luật Đỏ tại **[docs/CLAUDE_V3_LATTICE_BITGRID_E2E.md](docs/CLAUDE_V3_LATTICE_BITGRID_E2E.md)**.
+> Mọi code mới đặt riêng trong `experiments/lattice_bitgrid/`; không sửa `main`, `checker/`, hay các thư mục đóng băng.
+
 BOLT (Block Optimization and Layout Tightening) xếp nhiều **bộ rập hoàn chỉnh** nhất lên một tấm vải trong thời gian cho phép. Mảnh được xoay theo luật đầu vào, cấm lật gương và co giãn, nằm trọn trong tấm và cách nhau ít nhất 1 mm. Bộ thiếu dù chỉ một mảnh không được tính.
 
 [Đề thi và tài liệu BTC](https://drive.google.com/drive/folders/1qbiFZDVQR2JTLp1Ldg--HhynToMFABuj) · [Báo cáo 5.100 ca (PDF)](docs/proposal/ITHackathon_5100.pdf) · [Docs chính](https://docs.google.com/document/d/1SlCEXWrLN_4wvJboAZExR6BKYkx-PgC5nmmBeCqXxaQ/edit) · [Sổ tay Big-Jump](docs/HANDOFF_BIGJUMP.md) · [Lịch sử phát triển](docs/DEVELOPMENT.md) · [Nguồn và giấy phép](THIRD_PARTY.md)
