@@ -33,6 +33,9 @@ const MAX_LATS: usize = 3;
 const GAP_LANE: f64 = 2.0;
 /// A plan longer than this multiple of L cannot hold the target (elastic release recovers only a bit).
 const MAX_LEN_FRAC: f64 = 1.04;
+/// Default junction-aware planning mode (V3_SS_JC overrides): 0 = plain LP, 1 = LP + lane/pattern
+/// ordering, 2 = + penalty alternatives, 3 = + 6-lane stacks, 4 = + full-length tracks.
+const JC_DEFAULT: u32 = 4;
 
 struct BigType {
     item: usize,
@@ -289,26 +292,77 @@ pub fn stack_fill(inst: &Instance, ctx: &Ctx, n: u32, seed: u64) -> Option<Layou
         .collect();
     let specs: Vec<LaneSpec> = allowed.iter().map(|&k| sp.lanes[k].spec).collect();
     let demand: Vec<f64> = sp.big.iter().map(|b| (n * inst.items[b.item].qty) as f64).collect();
-    let popts = PlanOpts { gap: GAP_LANE, max_k: 4, credit: cfg.credit };
-    let plan = yband::plan(&specs, &demand, inst.w, &popts)?;
-    if plan.length > MAX_LEN_FRAC * inst.l {
+    let popts = PlanOpts { gap: GAP_LANE, max_k: 4, credit: cfg.credit, lane_pen: 0.0, unit: 0.25 };
+    let jc_mode = env_f64("V3_SS_JC").map_or(JC_DEFAULT, |v| v as u32);
+    let mut pats: Vec<(Vec<usize>, f64)>;
+    let plan_len: f64;
+    let plan_pats: usize;
+    if jc_mode == 0 {
+        let plan = yband::plan(&specs, &demand, inst.w, &popts)?;
+        plan_len = plan.length;
+        plan_pats = plan.patterns.len();
+        // patterns as sorted lane lists (global lane index), lanes ordered by type rank
+        pats = plan
+            .patterns
+            .iter()
+            .map(|p| {
+                let mut v: Vec<usize> = p.lanes.iter().map(|&k| allowed[k]).collect();
+                v.sort_by_key(|&g| (cfg.type_rank[sp.lanes[g].ty], sp.lanes[g].lat, sp.lanes[g].rows));
+                (v, p.length)
+            })
+            .collect();
+        let ord = order_patterns(&pats.iter().map(|p| p.0.clone()).collect::<Vec<_>>(), &mut rng);
+        pats = ord.iter().map(|&k| pats[k].clone()).collect();
+    } else {
+        // junction-aware plan: a pool of near-optimal plans, each with the best pattern / lane order
+        let ec: Vec<f64> = allowed
+            .iter()
+            .map(|&k| {
+                let l = &sp.lanes[k];
+                0.5 * (l.rows as f64 / l.spec.rate) * l.spec.height / inst.w
+            })
+            .collect();
+        let jw = env_f64("V3_SS_JW").unwrap_or(1.0);
+        let merge = cfg.top_mode != 1 && std::env::var("V3_SS_MERGE").map_or(true, |v| v != "0");
+        // the plan depends on the allowed lanes, credit, n and mode only: cache it (restarts repeat them)
+        let mut key = strat_lattice::fingerprint(inst) ^ ((n as u64) << 40) ^ ((jc_mode as u64) << 52) ^ (merge as u64) << 56;
+        for (v, x) in [cfg.credit, jw].iter().enumerate() {
+            key = key.wrapping_mul(0x0100_0000_01b3) ^ x.to_bits() ^ v as u64;
+        }
+        for &k in &allowed {
+            key = key.wrapping_mul(0x0100_0000_01b3) ^ k as u64;
+        }
+        static PLANS: OnceLock<Mutex<HashMap<u64, Option<yband::Arranged>>>> = OnceLock::new();
+        let hit = PLANS.get_or_init(|| Mutex::new(HashMap::new())).lock().unwrap_or_else(|e| e.into_inner()).get(&key).cloned();
+        let a = match hit {
+            Some(a) => a?,
+            None => {
+                let t0 = std::time::Instant::now();
+                let a = yband::best_plan(&specs, &ec, &demand, inst.w, &popts, jc_mode, merge, jw, seed ^ 0x9E37_79B9);
+                if std::env::var("V3_SS_DEBUG").is_ok() {
+                    eprintln!("[stack n={n}] best_plan {:.0} ms", t0.elapsed().as_secs_f64() * 1e3);
+                }
+                let mut m = PLANS.get_or_init(|| Mutex::new(HashMap::new())).lock().unwrap_or_else(|e| e.into_inner());
+                if m.len() > 4096 {
+                    m.clear();
+                }
+                m.insert(key, a.clone());
+                a?
+            }
+        };
+        plan_len = a.length;
+        plan_pats = a.patterns.len();
         if std::env::var("V3_SS_DEBUG").is_ok() {
-            eprintln!("[stack n={n}] plan too long {:.0}", plan.length);
+            eprintln!("[stack n={n}] jc variant {} len {:.0} junction {:.0}", a.variant, a.length, a.junction);
+        }
+        pats = a.patterns.iter().map(|p| (p.lanes.iter().map(|&k| allowed[k]).collect(), p.length)).collect();
+    }
+    if plan_len > MAX_LEN_FRAC * inst.l {
+        if std::env::var("V3_SS_DEBUG").is_ok() {
+            eprintln!("[stack n={n}] plan too long {:.0}", plan_len);
         }
         return None;
     }
-    // patterns as sorted lane lists (global lane index), lanes ordered by type rank
-    let mut pats: Vec<(Vec<usize>, f64)> = plan
-        .patterns
-        .iter()
-        .map(|p| {
-            let mut v: Vec<usize> = p.lanes.iter().map(|&k| allowed[k]).collect();
-            v.sort_by_key(|&g| (cfg.type_rank[sp.lanes[g].ty], sp.lanes[g].lat, sp.lanes[g].rows));
-            (v, p.length)
-        })
-        .collect();
-    let ord = order_patterns(&pats.iter().map(|p| p.0.clone()).collect::<Vec<_>>(), &mut rng);
-    pats = ord.iter().map(|&k| pats[k].clone()).collect();
 
     // copies per lane, cumulative rounding per type
     let nt = sp.big.len();
@@ -484,8 +538,8 @@ pub fn stack_fill(inst: &Instance, ctx: &Ctx, n: u32, seed: u64) -> Option<Layou
         let big_q = queue.iter().filter(|c| is_big[c.item]).count();
         eprintln!(
             "[stack n={n}] plan len {:.0} pats {} segs {} lanes placed {} big queued {} total queued {} max_x {:.0} credit {} top {}",
-            plan.length,
-            plan.patterns.len(),
+            plan_len,
+            plan_pats,
             segs.len(),
             nlane,
             big_q,
@@ -580,16 +634,24 @@ mod tests {
         let case = std::env::var("V3_PROBE_CASE").unwrap_or("set_000532.json".into());
         let n: u32 = std::env::var("V3_PROBE_N").ok().and_then(|s| s.parse().ok()).unwrap_or(20);
         let seeds: u64 = std::env::var("V3_PROBE_SEEDS").ok().and_then(|s| s.parse().ok()).unwrap_or(10);
-        let inst = dev(&case);
+        let mut inst = dev(&case);
+        // V3_PROBE_LSCALE=1.2: longer strip so every seed succeeds and the final max_x is a continuous score
+        if let Some(sc) = env_f64("V3_PROBE_LSCALE") {
+            inst.l *= sc;
+        }
         let mut ok = 0;
+        let mut sum_x = 0.0;
         let t = Instant::now();
         for s in 0..seeds {
             let r = stack_fill(&inst, &ctx(20.0), n, s * 7919 + 1);
             let good = r.as_ref().map_or(false, |l| l.self_check().is_ok() && complete_sets(&inst, l).len() as u32 == n);
+            if good {
+                sum_x += r.as_ref().unwrap().max_x();
+            }
             eprintln!("seed {s}: {}", if good { "OK" } else { "fail" });
             ok += good as u32;
         }
-        eprintln!("PROBE {case} n={n}: {ok}/{seeds} ok, {:.1}s", t.elapsed().as_secs_f64());
+        eprintln!("PROBE {case} n={n}: {ok}/{seeds} ok, mean max_x {:.0}, {:.1}s", sum_x / ok.max(1) as f64, t.elapsed().as_secs_f64());
     }
 
     #[test]

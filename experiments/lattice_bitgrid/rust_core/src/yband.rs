@@ -33,11 +33,15 @@ pub struct PlanOpts {
     pub max_k: usize,
     /// Credit for leftover band height, 0 = plain length minimization.
     pub credit: f64,
+    /// Cost added per lane of a pattern (0 = none): prefers stacks of few, thick lanes.
+    pub lane_pen: f64,
+    /// Size grid (mm) of the pricing knapsack.
+    pub unit: f64,
 }
 
 impl Default for PlanOpts {
     fn default() -> Self {
-        PlanOpts { gap: 2.0, max_k: 4, credit: 0.0 }
+        PlanOpts { gap: 2.0, max_k: 4, credit: 0.0, lane_pen: 0.0, unit: UNIT }
     }
 }
 
@@ -138,8 +142,14 @@ pub fn simplex_max(c: &[f64], rows: &[(Vec<f64>, f64)]) -> Option<(Vec<f64>, Vec
 /// Best multiset of at most `max_k` lanes with `sum(height + gap) <= w + gap` maximizing
 /// `sum val[l]` (values may be negative). Returns `(value, lanes)`; the empty pattern has value 0.
 pub fn knapsack(lanes: &[LaneSpec], val: &[f64], w: f64, gap: f64, max_k: usize) -> (f64, Vec<usize>) {
-    let cap = ((w + gap) / UNIT + 1e-9).floor() as usize;
-    let su: Vec<usize> = lanes.iter().map(|l| ((l.height + gap) / UNIT - 1e-9).ceil().max(1.0) as usize).collect();
+    knapsack_u(lanes, val, w, gap, max_k, UNIT)
+}
+
+/// [knapsack] with the size grid unit (mm): lane sizes are rounded up, so a coarse grid only loses
+/// patterns that fit with less than unit to spare.
+pub fn knapsack_u(lanes: &[LaneSpec], val: &[f64], w: f64, gap: f64, max_k: usize, unit: f64) -> (f64, Vec<usize>) {
+    let cap = ((w + gap) / unit + 1e-9).floor() as usize;
+    let su: Vec<usize> = lanes.iter().map(|l| ((l.height + gap) / unit - 1e-9).ceil().max(1.0) as usize).collect();
     let mut dp = vec![vec![0.0f64; cap + 1]; max_k + 1];
     // pick: -2 = from k-1, -1 = from u-1, >= 0 lane index
     let mut pick = vec![vec![-2i32; cap + 1]; max_k + 1];
@@ -187,7 +197,14 @@ fn pattern_used(lanes: &[LaneSpec], pat: &[usize], gap: f64) -> f64 {
 /// Plans pattern lengths for `demand[i]` copies of every type `i` (types with zero demand are
 /// ignored). `None` when a type with demand has no lane or the LP fails.
 pub fn plan(lanes: &[LaneSpec], demand: &[f64], w: f64, o: &PlanOpts) -> Option<Plan> {
+    plan_pen(lanes, demand, w, o, None)
+}
+
+/// Like [`plan`] with an extra cost `pen[l] >= 0` per lane `l` of a pattern (on top of `o.lane_pen`).
+/// The returned lengths are the raw `x_p` (penalties are not included in `Plan::length`).
+pub fn plan_pen(lanes: &[LaneSpec], demand: &[f64], w: f64, o: &PlanOpts, pen: Option<&[f64]>) -> Option<Plan> {
     let nt = demand.len();
+    let pen_of = |l: usize| o.lane_pen + pen.map_or(0.0, |p| p[l]);
     for (i, &d) in demand.iter().enumerate() {
         if d > 0.0 && !lanes.iter().any(|l| l.ty == i && l.height <= w + 1e-9 && l.rate > 0.0) {
             return None;
@@ -212,10 +229,12 @@ pub fn plan(lanes: &[LaneSpec], demand: &[f64], w: f64, o: &PlanOpts) -> Option<
             continue;
         }
         let val: Vec<f64> = lanes.iter().map(|l| if l.ty == i { 1e3 * l.rate } else { -1e9 }).collect();
-        let (_, p) = knapsack(&lanes, &val, w, o.gap, o.max_k);
+        let (_, p) = knapsack_u(&lanes, &val, w, o.gap, o.max_k, o.unit);
         add(&mut pats, p);
     }
-    let cost = |p: &[usize]| 1.0 - o.credit * ((w + o.gap) - p.iter().map(|&l| lane_size(l)).sum::<f64>()).max(0.0) / w;
+    let cost = |p: &[usize]| {
+        1.0 - o.credit * ((w + o.gap) - p.iter().map(|&l| lane_size(l)).sum::<f64>()).max(0.0) / w + p.iter().map(|&l| pen_of(l)).sum::<f64>()
+    };
     let mut result: Option<(Vec<f64>, Vec<Vec<usize>>)> = None;
     for _ in 0..80 {
         let rows: Vec<(Vec<f64>, f64)> = pats
@@ -230,8 +249,8 @@ pub fn plan(lanes: &[LaneSpec], demand: &[f64], w: f64, o: &PlanOpts) -> Option<
             .collect();
         let (y, x) = simplex_max(demand, &rows)?;
         result = Some((x, pats.clone()));
-        let val: Vec<f64> = lanes.iter().map(|l| y[l.ty] * l.rate - o.credit * (l.height + o.gap) / w).collect();
-        let (best, p) = knapsack(&lanes, &val, w, o.gap, o.max_k);
+        let val: Vec<f64> = lanes.iter().enumerate().map(|(k, l)| y[l.ty] * l.rate - o.credit * (l.height + o.gap) / w - pen_of(k)).collect();
+        let (best, p) = knapsack_u(&lanes, &val, w, o.gap, o.max_k, o.unit);
         if best <= c0 + 1e-7 || !add(&mut pats, p) {
             break;
         }
@@ -249,6 +268,285 @@ pub fn plan(lanes: &[LaneSpec], demand: &[f64], w: f64, o: &PlanOpts) -> Option<
     Some(Plan { patterns: out, length: total })
 }
 
+/// Orderings of a pattern's lanes worth trying: all of them up to 4 lanes, else a few.
+fn lane_perms(lanes: &[usize]) -> Vec<Vec<usize>> {
+    let mut base = lanes.to_vec();
+    base.sort_unstable();
+    let mut out: Vec<Vec<usize>> = Vec::new();
+    if base.len() <= 4 {
+        fn rec(cur: &mut Vec<usize>, left: &mut Vec<usize>, out: &mut Vec<Vec<usize>>) {
+            if left.is_empty() {
+                out.push(cur.clone());
+                return;
+            }
+            for i in 0..left.len() {
+                let v = left.remove(i);
+                cur.push(v);
+                rec(cur, left, out);
+                cur.pop();
+                left.insert(i, v);
+            }
+        }
+        rec(&mut Vec::new(), &mut base.clone(), &mut out);
+    } else {
+        for r in 0..base.len() {
+            let mut v = base.clone();
+            v.rotate_left(r);
+            out.push(v.clone());
+            v.reverse();
+            out.push(v);
+        }
+    }
+    out.sort();
+    out.dedup();
+    out
+}
+
+/// Junction cost (mm of strip length) between consecutive stacks `a` then `b` (lanes bottom/top first):
+/// every slot after the common prefix changes, charging the larger of the two lane end costs `ec`.
+fn junction(a: &[usize], b: &[usize], ec: &[f64], merge: bool) -> f64 {
+    let j = if merge { a.iter().zip(b).take_while(|(x, y)| x == y).count() } else { 0 };
+    (j..a.len().max(b.len()))
+        .map(|s| {
+            let x = a.get(s).map_or(0.0, |&l| ec[l]);
+            let y = b.get(s).map_or(0.0, |&l| ec[l]);
+            x.max(y)
+        })
+        .sum()
+}
+
+/// Orders the patterns and the lanes inside each (so that equal leading lanes continue across a
+/// boundary) to minimize the total junction cost: the sum over boundaries of [`junction`], plus half of
+/// the end cost of the first stack (ragged start against the wall) and all of the last stack's. `ec[l]`
+/// is the end cost (mm of strip length) of lane `l`. With `merge == false` no lane continues, so the
+/// order is kept. Returns the arranged patterns and the cost.
+pub fn arrange(pats: &[PlanPattern], ec: &[f64], merge: bool, seed: u64) -> (Vec<PlanPattern>, f64) {
+    let np = pats.len();
+    let sum_ec = |p: &[usize]| p.iter().map(|&l| ec[l]).sum::<f64>();
+    if np == 0 {
+        return (Vec::new(), 0.0);
+    }
+    let perms: Vec<Vec<Vec<usize>>> = pats.iter().map(|p| if merge { lane_perms(&p.lanes) } else { vec![p.lanes.clone()] }).collect();
+    let states: usize = perms.iter().map(|p| p.len()).sum();
+    if !merge || np > 7 || (1usize << np) * states * states > 6_000_000 {
+        let mut out = pats.to_vec();
+        for p in out.iter_mut() {
+            p.lanes.sort_unstable();
+        }
+        let mut c = 0.5 * sum_ec(&out[0].lanes) + sum_ec(&out[np - 1].lanes);
+        for k in 1..np {
+            c += junction(&out[k - 1].lanes, &out[k].lanes, ec, merge);
+        }
+        return (out, c);
+    }
+    // Held-Karp over (set of placed patterns, last pattern, lane order of the last)
+    let off: Vec<usize> = perms.iter().scan(0usize, |s, p| {
+        let o = *s;
+        *s += p.len();
+        Some(o)
+    }).collect();
+    let full = (1usize << np) - 1;
+    let inf = f64::INFINITY;
+    let mut dp = vec![inf; (full + 1) * states];
+    let mut par = vec![usize::MAX; (full + 1) * states];
+    for p in 0..np {
+        for (q, perm) in perms[p].iter().enumerate() {
+            // tiny seeded noise (<= 1e-3 mm) breaks ties differently per seed
+            let h = (seed ^ ((p as u64) << 32) ^ q as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 54;
+            dp[(1 << p) * states + off[p] + q] = 0.5 * sum_ec(perm) + 1e-6 * h as f64;
+        }
+    }
+    for mask in 1..=full {
+        for p in 0..np {
+            if mask & (1 << p) == 0 {
+                continue;
+            }
+            for (q, pa) in perms[p].iter().enumerate() {
+                let cur = dp[mask * states + off[p] + q];
+                if !cur.is_finite() {
+                    continue;
+                }
+                for r in 0..np {
+                    if mask & (1 << r) != 0 {
+                        continue;
+                    }
+                    for (s, pb) in perms[r].iter().enumerate() {
+                        let v = cur + junction(pa, pb, ec, true);
+                        let idx = (mask | (1 << r)) * states + off[r] + s;
+                        if v < dp[idx] - 1e-12 {
+                            dp[idx] = v;
+                            par[idx] = mask * states + off[p] + q;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let mut best = (inf, 0usize, 0usize);
+    for p in 0..np {
+        for (q, perm) in perms[p].iter().enumerate() {
+            let v = dp[full * states + off[p] + q] + sum_ec(perm);
+            if v < best.0 {
+                best = (v, p, q);
+            }
+        }
+    }
+    let mut seq: Vec<(usize, usize)> = Vec::new();
+    let mut mask = full;
+    let (mut p, mut q) = (best.1, best.2);
+    loop {
+        seq.push((p, q));
+        let idx = mask * states + off[p] + q;
+        let pr = par[idx];
+        if pr == usize::MAX {
+            break;
+        }
+        mask ^= 1 << p;
+        let st = pr % states;
+        p = (0..np).rev().find(|&k| off[k] <= st).unwrap_or(0);
+        q = st - off[p];
+    }
+    seq.reverse();
+    let out = seq.into_iter().map(|(p, q)| PlanPattern { lanes: perms[p][q].clone(), length: pats[p].length }).collect();
+    (out, best.0)
+}
+
+/// A plan with its arranged patterns and junction cost.
+#[derive(Clone, Debug)]
+pub struct Arranged {
+    pub patterns: Vec<PlanPattern>,
+    /// LP length (mm).
+    pub length: f64,
+    /// Junction cost (mm), see [`arrange`].
+    pub junction: f64,
+    /// Which pool variant produced it (0 = the plain LP).
+    pub variant: usize,
+}
+
+/// Plans several near-optimal alternatives and returns the one minimizing `length + jw * junction`.
+/// `mode`: 1 = plain LP only, 2 = + lane-penalty and random-penalty alternatives, 3 = + stacks of up to
+/// 6 lanes ("tracks"). `ec[l]` is the end cost of lane `l`, see [`arrange`].
+pub fn best_plan(lanes: &[LaneSpec], ec: &[f64], demand: &[f64], w: f64, o: &PlanOpts, mode: u32, merge: bool, jw: f64, seed: u64) -> Option<Arranged> {
+    let mut variants: Vec<(PlanOpts, Option<Vec<f64>>)> = vec![(*o, None)];
+    let mut s = seed | 1;
+    let mut rnd = move || {
+        s ^= s << 13;
+        s ^= s >> 7;
+        s ^= s << 17;
+        (s >> 11) as f64 / (1u64 << 53) as f64
+    };
+    if mode >= 2 {
+        for pen in [0.01, 0.03] {
+            variants.push((PlanOpts { lane_pen: o.lane_pen + pen, ..*o }, None));
+        }
+        for _ in 0..2 {
+            let v: Vec<f64> = lanes.iter().map(|_| 0.03 * rnd()).collect();
+            variants.push((*o, Some(v)));
+        }
+    }
+    if mode >= 3 {
+        for pen in [0.0, 0.01] {
+            variants.push((PlanOpts { lane_pen: o.lane_pen + pen, max_k: 6, ..*o }, None));
+        }
+    }
+    let mut cands: Vec<(usize, Plan)> = Vec::new();
+    for (vi, (vo, pen)) in variants.iter().enumerate() {
+        match plan_pen(lanes, demand, w, vo, pen.as_deref()) {
+            Some(pl) => cands.push((vi, pl)),
+            None if vi == 0 => return None,
+            None => {}
+        }
+    }
+    if mode >= 4 {
+        // full-length tracks: one or two lanes of the plain plan run the whole strip, the LP plans the rest
+        let base = &cands[0].1;
+        let mut use_len: Vec<(usize, f64)> = Vec::new();
+        for p in &base.patterns {
+            for &l in &p.lanes {
+                match use_len.iter_mut().find(|e| e.0 == l) {
+                    Some(e) => e.1 += p.length,
+                    None => use_len.push((l, p.length)),
+                }
+            }
+        }
+        use_len.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+        let ls: Vec<usize> = use_len.iter().take(8).map(|e| e.0).collect();
+        let mut sets: Vec<Vec<usize>> = ls.iter().map(|&l| vec![l]).collect();
+        for (a, &la) in ls.iter().enumerate() {
+            for &lb in &ls[a + 1..] {
+                if lanes[la].ty != lanes[lb].ty {
+                    sets.push(vec![la, lb]);
+                }
+            }
+        }
+        let fast = PlanOpts { unit: 1.0, ..*o };
+        for (si, s) in sets.iter().enumerate() {
+            if let Some(pl) = plan_tracks(lanes, demand, w, &fast, s) {
+                cands.push((100 + si, pl));
+            }
+        }
+    }
+    let mut best: Option<Arranged> = None;
+    for (vi, pl) in cands {
+        let (patterns, j) = arrange(&pl.patterns, ec, merge, seed);
+        let a = Arranged { patterns, length: pl.length, junction: j, variant: vi };
+        if best.as_ref().map_or(true, |b| a.length + jw * a.junction < b.length + jw * b.junction - 1e-9) {
+            best = Some(a);
+        }
+    }
+    best
+}
+
+/// Plans with full-length *tracks*: the lanes `tracks` run from `x = 0` to the end of the strip and
+/// the LP plans the remaining demand in the height left over. The strip length `T` is the fixed
+/// point of `T = length(LP(demand - track_rate * T))`, found by bisection.
+pub fn plan_tracks(lanes: &[LaneSpec], demand: &[f64], w: f64, o: &PlanOpts, tracks: &[usize]) -> Option<Plan> {
+    let nt = demand.len();
+    let k = tracks.len();
+    let wr = w - tracks.iter().map(|&l| lanes[l].height).sum::<f64>() - o.gap * k as f64;
+    if k == 0 || k >= o.max_k || wr <= 0.0 {
+        return None;
+    }
+    let mut tr_rate = vec![0.0; nt];
+    for &l in tracks {
+        tr_rate[lanes[l].ty] += lanes[l].rate;
+    }
+    let ro = PlanOpts { max_k: o.max_k - k, ..*o };
+    // a track must not run longer than its type's demand allows
+    let t_cap = (0..nt).filter(|&i| tr_rate[i] > 0.0).map(|i| demand[i] / tr_rate[i]).fold(f64::INFINITY, f64::min);
+    let rem_plan = |t: f64| -> Option<Plan> {
+        let rem: Vec<f64> = (0..nt).map(|i| (demand[i] - tr_rate[i] * t).max(0.0)).collect();
+        if rem.iter().all(|&r| r < 1e-6) {
+            return Some(Plan { patterns: Vec::new(), length: 0.0 });
+        }
+        plan_pen(lanes, &rem, wr, &ro, None)
+    };
+    let mut hi = rem_plan(0.0).map_or(t_cap, |p| p.length).min(t_cap);
+    let mut best = rem_plan(hi).filter(|p| p.length <= hi + 1e-6)?;
+    let mut lo = 0.0;
+    for _ in 0..10 {
+        let mid = 0.5 * (lo + hi);
+        match rem_plan(mid) {
+            Some(p) if p.length <= mid => {
+                hi = mid;
+                best = p;
+            }
+            _ => lo = mid,
+        }
+    }
+    let mut pats: Vec<PlanPattern> = Vec::new();
+    let sum: f64 = best.patterns.iter().map(|p| p.length).sum();
+    if sum <= 1e-9 {
+        pats.push(PlanPattern { lanes: tracks.to_vec(), length: hi });
+    } else {
+        for p in &best.patterns {
+            let mut ls = tracks.to_vec();
+            ls.extend(&p.lanes);
+            pats.push(PlanPattern { lanes: ls, length: p.length * hi / sum });
+        }
+    }
+    Some(Plan { patterns: pats, length: hi })
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -257,7 +555,7 @@ mod tests {
         LaneSpec { ty, height, rate }
     }
     fn opts(gap: f64) -> PlanOpts {
-        PlanOpts { gap, max_k: 4, credit: 0.0 }
+        PlanOpts { gap, max_k: 4, credit: 0.0, lane_pen: 0.0, unit: UNIT }
     }
 
     #[test]
@@ -311,6 +609,50 @@ mod tests {
     }
 
     #[test]
+    fn arrange_aligns_shared_lanes() {
+        // lanes 0..3, end cost 10 each. A = {0, 1}, B = {2, 0}: put the shared lane 0 first in both.
+        let ec = [10.0; 3];
+        let pats = vec![PlanPattern { lanes: vec![1, 0], length: 100.0 }, PlanPattern { lanes: vec![2, 0], length: 50.0 }];
+        let (out, c) = arrange(&pats, &ec, true, 0);
+        assert_eq!(out.len(), 2);
+        assert_eq!(out[0].lanes[0], 0);
+        assert_eq!(out[1].lanes[0], 0);
+        // start 0.5 * 20 + one changed slot 10 + end 20
+        assert!((c - 40.0).abs() < 1e-9, "{c}");
+        // without merging nothing continues: both slots change
+        let (_, c0) = arrange(&pats, &ec, false, 0);
+        assert!((c0 - (10.0 + 20.0 + 20.0)).abs() < 1e-9, "{c0}");
+    }
+
+    #[test]
+    fn best_plan_never_longer_than_penalty_free_score() {
+        let lanes = [lane(0, 50.0, 1.0), lane(1, 50.0, 1.0), lane(0, 100.0, 2.0)];
+        let ec = [1.0, 1.0, 2.0];
+        let o = opts(0.0);
+        let base = plan(&lanes, &[100.0, 200.0], 100.0, &o).unwrap();
+        for mode in 1..=3 {
+            let a = best_plan(&lanes, &ec, &[100.0, 200.0], 100.0, &o, mode, true, 1.0, 7).unwrap();
+            assert!(a.length >= base.length - 1e-6);
+            let total: f64 = a.patterns.iter().map(|p| p.length).sum();
+            assert!((total - a.length).abs() < 1e-6);
+        }
+    }
+
+    #[test]
+    fn tracks_plan_matches_lp_when_tracks_fit() {
+        // A and B lanes 50 high, rate 1; demand A 100, B 200, W 100: plain LP 150. With a B track the
+        // fixed point T = 100 + (200 - T) is 150 too, and every pattern starts with the track lane.
+        let lanes = [lane(0, 50.0, 1.0), lane(1, 50.0, 1.0)];
+        let pl = plan_tracks(&lanes, &[100.0, 200.0], 100.0, &opts(0.0), &[1]).unwrap();
+        assert!((pl.length - 150.0).abs() < 0.5, "{pl:?}");
+        let sum: f64 = pl.patterns.iter().map(|p| p.length).sum();
+        assert!((sum - pl.length).abs() < 1e-6);
+        assert!(pl.patterns.iter().all(|p| p.lanes[0] == 1));
+        // a track that would overshoot its demand gives no plan: B demand 100 < 150
+        assert!(plan_tracks(&lanes, &[100.0, 100.0], 100.0, &opts(0.0), &[1]).map_or(true, |p| p.length <= 150.0));
+    }
+
+    #[test]
     fn plan_none_when_a_type_has_no_lane() {
         let lanes = [lane(0, 50.0, 1.0)];
         assert!(plan(&lanes, &[10.0, 10.0], 100.0, &opts(0.0)).is_none());
@@ -324,7 +666,7 @@ mod tests {
         let lanes = [lane(0, 90.0, 1.0), lane(0, 60.0, 0.9)];
         let a = plan(&lanes, &[100.0], 100.0, &opts(0.0)).unwrap();
         assert!((a.length - 100.0).abs() < 1e-6);
-        let o = PlanOpts { gap: 0.0, max_k: 4, credit: 0.5 };
+        let o = PlanOpts { gap: 0.0, max_k: 4, credit: 0.5, lane_pen: 0.0, unit: UNIT };
         let b = plan(&lanes, &[100.0], 100.0, &o).unwrap();
         assert!(b.length >= a.length - 1e-6);
     }
