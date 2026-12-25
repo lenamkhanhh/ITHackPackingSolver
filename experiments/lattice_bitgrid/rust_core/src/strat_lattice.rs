@@ -10,18 +10,16 @@
 //!
 //! Every placement passes `Layout::can_place`; the driver re-checks the whole layout.
 
-use crate::bitgrid::{Score, TwoLevel};
+use crate::bitgrid::TwoLevel;
+use crate::fill::{fill_queue, Copy};
 use crate::geom::*;
 use crate::instance::Instance;
 use crate::lattice::{self, Lattice, LatticeOpts};
 use crate::layout::{Layout, Placed};
-use crate::snap::{self, SnapOpts};
 use crate::solver::{orientations, Ctx, Rng};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, OnceLock};
 
-/// Bit-grid candidates tried per orientation.
-const K_CANDS: usize = 3;
 /// Only types at least this fraction of the largest piece area may become lattice blocks.
 const BIG_MIN_FRAC: f64 = 0.15;
 /// At most this many big types are prepared.
@@ -118,13 +116,6 @@ fn build_prep(inst: &Instance) -> Prep {
     Prep { orients, plans }
 }
 
-/// One copy of an item still to be placed.
-#[derive(Clone, Copy, Debug)]
-struct Copy {
-    item: usize,
-    set: u32,
-}
-
 /// Lattice blocks for the first `nblocks` big types, then the bit-grid fill.
 pub fn lattice_fill(inst: &Instance, ctx: &Ctx, target_n: u32, seed: u64) -> Option<Layout> {
     if target_n == 0 {
@@ -135,8 +126,15 @@ pub fn lattice_fill(inst: &Instance, ctx: &Ctx, target_n: u32, seed: u64) -> Opt
         return grid_fill(inst, ctx, target_n, seed);
     }
     let mut rng = Rng::new(seed ^ 0x5EED_1A77);
-    let nb = 1 + (rng.next_u64() % pr.plans.len().min(3) as u64) as usize;
-    let top_alt = rng.next_u64() % 2 == 1;
+    let mut nb = 1 + (rng.next_u64() % pr.plans.len().min(3) as u64) as usize;
+    let mut top_alt = rng.next_u64() % 2 == 1;
+    // ablation knobs (unset in production): V3_NB = number of lattice blocks, V3_TOPALT = 0|1
+    if let Some(v) = std::env::var("V3_NB").ok().and_then(|s| s.parse::<usize>().ok()) {
+        nb = v.clamp(1, pr.plans.len());
+    }
+    if let Some(v) = std::env::var("V3_TOPALT").ok().and_then(|s| s.parse::<u8>().ok()) {
+        top_alt = v == 1;
+    }
     for release in [0usize, 3, 7] {
         if ctx.expired() {
             return None;
@@ -242,41 +240,11 @@ fn build(inst: &Instance, ctx: &Ctx, n: u32, pr: &Prep, nblocks: usize, top_alt:
             queue.push(Copy { item: i, set: j / it.qty });
         }
     }
-    let eps = [0.0, 0.0, 0.1, 0.25][(rng.next_u64() % 4) as usize];
-    let mut keyed: Vec<(f64, Copy)> =
-        queue.into_iter().map(|c| (inst.items[c.item].area * (1.0 + eps * (rng.f64() - 0.5)), c)).collect();
-    keyed.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal).then(a.1.item.cmp(&b.1.item)));
     let mut tl = TwoLevel::auto(inst.l, inst.w);
     for p in &lay.placed {
         tl.mark(&p.shape);
     }
-    let sopts = SnapOpts::left_down();
-    for (_, c) in keyed {
-        if ctx.expired() {
-            return None;
-        }
-        let mut best: Option<(f64, f64, f64, V2, Shape)> = None;
-        for (a, s) in &pr.orients[c.item] {
-            for cand in tl.find(s, K_CANDS, Score::BottomLeft) {
-                let Some(t) = snap::snap(&lay, s, cand.t, &sopts) else { continue };
-                let w = s.translated(t);
-                let b = w.aabb();
-                let better = match &best {
-                    None => true,
-                    Some((x1, y0, ..)) => b.x1 < *x1 - 1e-9 || ((b.x1 - *x1).abs() <= 1e-9 && b.y0 < *y0),
-                };
-                if better {
-                    best = Some((b.x1, b.y0, *a, t, w));
-                }
-            }
-        }
-        let (_, _, a, t, w) = best?;
-        if !lay.can_place(&w) {
-            return None;
-        }
-        tl.mark(&w);
-        lay.add(Placed { item: c.item, set_id: c.set, angle_deg: a, pos: t, shape: w });
-    }
+    fill_queue(inst, ctx, &pr.orients, &mut lay, &mut tl, queue, rng)?;
     Some(lay)
 }
 
