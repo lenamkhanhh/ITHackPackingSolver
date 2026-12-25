@@ -12,7 +12,8 @@ use crate::compact::rr_compact_stats;
 use crate::instance::Instance;
 use crate::layout::Layout;
 use crate::solver::{Ctx, Rng};
-use crate::strat_lattice::{build_in, prep};
+use crate::strat_lattice::{build_in, fingerprint, prep, Prep};
+use crate::strat_next;
 use std::io::Write;
 use std::time::{Duration, Instant};
 
@@ -31,14 +32,9 @@ fn log_line(v: serde_json::Value) {
     }
 }
 
-/// See the module docs.
-pub fn lattice_rr(inst: &Instance, ctx: &Ctx, target_n: u32, seed: u64) -> Option<Layout> {
-    if target_n == 0 {
-        return Some(Layout::new(inst.l, inst.w));
-    }
-    let pr = prep(inst);
-    let ext = inst.l * EXT;
-    let mut rng = Rng::new(seed ^ 0x5252_C0DE);
+/// `target_n` kits built with the `lattice_fill` construction (random block count, top alternation and
+/// release) in the extended strip of length `L * EXT`.
+pub(crate) fn build_ext(inst: &Instance, ctx: &Ctx, target_n: u32, pr: &Prep, rng: &mut Rng) -> Option<Layout> {
     let mut nb = if pr.plans.is_empty() { 0 } else { 1 + (rng.next_u64() % pr.plans.len().min(3) as u64) as usize };
     let mut top_alt = rng.next_u64() % 2 == 1;
     let release = [0usize, 3, 7][(rng.next_u64() % 3) as usize];
@@ -49,7 +45,17 @@ pub fn lattice_rr(inst: &Instance, ctx: &Ctx, target_n: u32, seed: u64) -> Optio
     if let Some(v) = std::env::var("V3_TOPALT").ok().and_then(|s| s.parse::<u8>().ok()) {
         top_alt = v == 1;
     }
-    let mut lay = build_in(inst, ctx, target_n, &pr, nb, top_alt, release, &mut rng, ext)?;
+    build_in(inst, ctx, target_n, pr, nb, top_alt, release, rng, inst.l * EXT)
+}
+
+/// See the module docs.
+pub fn lattice_rr(inst: &Instance, ctx: &Ctx, target_n: u32, seed: u64) -> Option<Layout> {
+    if target_n == 0 {
+        return Some(Layout::new(inst.l, inst.w));
+    }
+    let pr = prep(inst);
+    let mut rng = Rng::new(seed ^ 0x5252_C0DE);
+    let mut lay = build_ext(inst, ctx, target_n, &pr, &mut rng)?;
     if ctx.expired() {
         return None;
     }
@@ -64,9 +70,16 @@ pub fn lattice_rr(inst: &Instance, ctx: &Ctx, target_n: u32, seed: u64) -> Optio
         "closed_mm": st.start_max_x - st.end_max_x, "iters": st.iters, "accepted": st.accepted,
         "ms": t0.elapsed().as_secs_f64() * 1e3,
     }));
+    strat_next::publish(fingerprint(inst), target_n, &lay);
     if !ok {
         return None;
     }
+    true_l_layout(inst, lay)
+}
+
+/// Re-adds every piece of an extended-strip layout (all with x1 <= L) to a layout of the real length,
+/// each through `Layout::can_place`.
+pub(crate) fn true_l_layout(inst: &Instance, lay: Layout) -> Option<Layout> {
     let mut out = Layout::new(inst.l, inst.w);
     for p in lay.placed {
         if !out.can_place(&p.shape) {

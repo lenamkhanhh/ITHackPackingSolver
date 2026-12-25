@@ -101,6 +101,7 @@ pub struct Strategy {
 pub static STRATEGIES: &[Strategy] = &[
     Strategy { name: "stack_fill", run: crate::strat_stack::stack_fill, primary: true, in_default: false },
     Strategy { name: "lattice_rr", run: crate::strat_rr::lattice_rr, primary: true, in_default: false },
+    Strategy { name: "rr_next", run: crate::strat_next::rr_next, primary: true, in_default: false },
     Strategy { name: "lattice_fill", run: crate::strat_lattice::lattice_fill, primary: true, in_default: true },
     Strategy { name: "grid_fill", run: crate::strat_lattice::grid_fill, primary: true, in_default: true },
     Strategy { name: "bl_greedy", run: bl_greedy, primary: false, in_default: true },
@@ -422,6 +423,8 @@ struct Shared<'a> {
     nthreads: usize,
     /// Registry entries in use (all of `STRATEGIES`, or the names listed in env `V3_STRATEGIES`).
     strategies: Vec<&'static Strategy>,
+    /// `strat_lattice::fingerprint` of the instance (key of the near-miss store in `strat_next`).
+    fp: u64,
     best: Mutex<Best>,
     search: Mutex<Search>,
     events: Mutex<Option<std::fs::File>>,
@@ -436,11 +439,32 @@ impl Shared<'_> {
         self.opts.t0.elapsed().as_secs_f64()
     }
 
-    fn event(&self, mut v: serde_json::Value) {
+    fn event(&self, v: serde_json::Value) {
+        self.event_at(self.t(), v);
+    }
+
+    fn event_at(&self, t: f64, mut v: serde_json::Value) {
         let mut g = lock(&self.events);
         if let Some(f) = g.as_mut() {
-            v["t"] = json!(self.t());
+            v["t"] = json!(t);
             let _ = writeln!(f, "{v}");
+        }
+    }
+
+    /// Length (mm) of the shortest extended-strip layout of `best_n + 1` kits any strategy produced.
+    fn best_next_len(&self) -> Option<f64> {
+        let n = lock(&self.search).best_n;
+        crate::strat_next::best_len(self.fp, n + 1)
+    }
+
+    /// Writes the queued `improve_next` events (only for targets still above `best_n`).
+    fn drain_next_events(&self) {
+        let n = lock(&self.search).best_n;
+        for (at, tn, len) in crate::strat_next::drain_events(self.fp) {
+            if tn > n {
+                let t = at.saturating_duration_since(self.opts.t0).as_secs_f64();
+                self.event_at(t, json!({"event": "improve_next", "n": n, "target": tn, "best_next_len": len}));
+            }
         }
     }
 
@@ -509,6 +533,7 @@ impl Shared<'_> {
             s.ok += 1;
             if n > s.best_n {
                 s.best_n = n;
+                crate::strat_next::note_best_n(self.fp, n);
             }
             if n >= s.hi_fail {
                 s.hi_fail = u32::MAX;
@@ -568,6 +593,7 @@ impl Shared<'_> {
                     self.record_failure(target);
                 }
             }
+            self.drain_next_events();
         }
     }
 }
@@ -589,6 +615,7 @@ pub fn solve(inst: &Instance, opts: &SolveOptions) -> SolveResult {
     let ub = inst.ub();
     // ablation hook: V3_STRATEGIES=name1,name2 (see `select_strategies`)
     let strategies = select_strategies(std::env::var("V3_STRATEGIES").ok().as_deref());
+    crate::strat_next::reset(crate::strat_lattice::fingerprint(inst));
     let sh = Shared {
         inst,
         opts,
@@ -596,6 +623,7 @@ pub fn solve(inst: &Instance, opts: &SolveOptions) -> SolveResult {
         ub,
         nthreads,
         strategies,
+        fp: crate::strat_lattice::fingerprint(inst),
         best: Mutex::new(Best { layout: Layout::new(inst.l, inst.w), n: 0, max_x: 0.0, strategy: "none", seed: 0 }),
         search: Mutex::new(Search { best_n: 0, hi_fail: u32::MAX, retry: 0, fail1: 0, attempts: 0, ok: 0, failed: 0, rejected: 0 }),
         events: Mutex::new(events),
@@ -611,6 +639,8 @@ pub fn solve(inst: &Instance, opts: &SolveOptions) -> SolveResult {
         });
     }
     sh.ctx.cancel.store(true, Ordering::Relaxed);
+    sh.drain_next_events();
+    let next_len = sh.best_next_len();
     let best = lock(&sh.best);
     let s = lock(&sh.search);
     let names: Vec<&str> = sh.strategies.iter().map(|s| s.name).collect();
@@ -618,8 +648,9 @@ pub fn solve(inst: &Instance, opts: &SolveOptions) -> SolveResult {
         "strategies": names,
         "ub": ub, "attempts": s.attempts, "successes": s.ok, "failures": s.failed, "rejected": s.rejected,
         "threads": nthreads, "deadline_s": eff, "best_strategy": best.strategy, "best_seed": best.seed, "max_x": best.max_x,
+        "best_next_len": next_len,
     });
-    sh.event(json!({"event": "done", "n": best.n, "max_x": best.max_x, "stats": stats}));
+    sh.event(json!({"event": "done", "n": best.n, "max_x": best.max_x, "best_next_len": next_len, "stats": stats}));
     SolveResult { layout: best.layout.clone(), n_sets: best.n, stats }
 }
 
