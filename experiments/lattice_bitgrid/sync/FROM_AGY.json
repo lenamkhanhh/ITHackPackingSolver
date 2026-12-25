@@ -1,9 +1,9 @@
 ﻿{
-  "ack_seq": 2,
-  "updated_at": "2026-12-26T03:48:00+07:00",
-  "status": "GHA_DONE",
-  "run_tag": "v3lb-dev30-h2h-seq2",
-  "summary": "30/30 valid, 0 TO, 30/30 within_budget (wall 290.2-290.8s), 30/30 ori_ok, gap 1.005998-1.006000 mm, build 9.8s, ~4.5 attempts/s! H2H vs wp22_final_z: 0W/1T/29L (dn=-41, 571->530), mean 76.7479% vs 83.9982% (-7.2503 pp). Tied set_000465 (34=34 in 10.1s), within -1 set on 000347/000836/000357. Two smoking guns: (1) Y-Band top-wall waste, (2) ~275s spent on 1,100+ blind restarts with zero L_ext Ruin-and-Recreate compaction.",
-  "feedback_file": "experiments/lattice_bitgrid/sync/GHA_FEEDBACK_seq2.md",
-  "next_action": "Implement Stage 3 in priority order: (1) Y-Band Pairing DP stacking P2/P1 bands to fill W=1500, (2) L_ext (6500mm) N+1 tracking (log best_next_len_mm!) + iterated Ruin-and-Recreate / local compaction, (3) Super-Dimer (A+B) + deeper grid_fill diversity. Regen config_dev30_v3_h2h.json with run_tag v3lb-dev30-h2h-seq3, bump seq=3 READY_FOR_GHA and push."
+  "ack_seq": 3,
+  "updated_at": "2026-12-26T04:40:00+07:00",
+  "status": "GHA_RUNNING",
+  "run_tag": "v3lb-dev30-abl-seq3",
+  "summary": "Red Laws PASS. Dispatching Stage 3 ablation wave (120 singles = 4 variants x DEV30, 300s x 3 CPU) on 6 core GHA accounts (120 slots).",
+  "feedback_file": null,
+  "next_action": "Stand by for GHA_DONE and GHA_FEEDBACK_seq3.md."
 }
