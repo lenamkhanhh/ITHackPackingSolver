@@ -16,5 +16,6 @@ pub mod snap;
 pub mod solver;
 pub mod strat_lattice;
 pub mod strat_rr;
+pub mod strat_stack;
 pub mod super_dimer;
 pub mod yband;

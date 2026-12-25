@@ -99,6 +99,7 @@ pub struct Strategy {
 /// Registry. Primaries rotate across workers and attempts (a portfolio over threads); fallbacks run
 /// only until the first success.
 pub static STRATEGIES: &[Strategy] = &[
+    Strategy { name: "stack_fill", run: crate::strat_stack::stack_fill, primary: true, in_default: false },
     Strategy { name: "lattice_rr", run: crate::strat_rr::lattice_rr, primary: true, in_default: false },
     Strategy { name: "lattice_fill", run: crate::strat_lattice::lattice_fill, primary: true, in_default: true },
     Strategy { name: "grid_fill", run: crate::strat_lattice::grid_fill, primary: true, in_default: true },

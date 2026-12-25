@@ -44,7 +44,7 @@ pub struct Prep {
     pub plans: Vec<TypePlan>,
 }
 
-fn fingerprint(inst: &Instance) -> u64 {
+pub(crate) fn fingerprint(inst: &Instance) -> u64 {
     let mut h: u64 = 0xcbf2_9ce4_8422_2325;
     let mut mix = |x: u64| {
         h ^= x;
