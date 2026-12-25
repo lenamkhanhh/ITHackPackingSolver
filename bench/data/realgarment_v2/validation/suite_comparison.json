@@ -1,0 +1,124 @@
+{
+ "RealGarment-100": {
+  "cases": 100,
+  "checker_pass": 99,
+  "ub_min": 1,
+  "ub_median": 6.0,
+  "ub_max": 49,
+  "ub_le_3": 23,
+  "ub_in_5_35": 62,
+  "types_max": 32,
+  "pieces_per_kit": [
+   3,
+   39
+  ],
+  "circle_cases": 4,
+  "sheets": {
+   "6000x1500": 100
+  },
+  "widths": [
+   1500
+  ],
+  "lengths": [
+   6000
+  ],
+  "rotation": {
+   "Z": 33,
+   "S": 34,
+   "B": 33
+  },
+  "vertices_max": 94
+ },
+ "Mini Garment v2": {
+  "cases": 18,
+  "checker_pass": 18,
+  "ub_min": 8,
+  "ub_median": 13.0,
+  "ub_max": 16,
+  "ub_le_3": 0,
+  "ub_in_5_35": 18,
+  "types_max": 24,
+  "pieces_per_kit": [
+   4,
+   26
+  ],
+  "circle_cases": 0,
+  "sheets": {
+   "12000x1500": 14,
+   "13000x1500": 2,
+   "13200x1500": 1,
+   "14000x1500": 1
+  },
+  "widths": [
+   1500
+  ],
+  "lengths": [
+   12000,
+   13000,
+   13200,
+   14000
+  ],
+  "rotation": null,
+  "vertices_max": 82
+ },
+ "RealGarment v2": {
+  "cases": 93,
+  "checker_pass": 93,
+  "ub_min": 5,
+  "ub_median": 10,
+  "ub_max": 30,
+  "ub_le_3": 0,
+  "ub_in_5_35": 93,
+  "types_max": 30,
+  "pieces_per_kit": [
+   3,
+   39
+  ],
+  "circle_cases": 7,
+  "sheets": {
+   "6000x1100": 3,
+   "6000x1450": 3,
+   "6000x1500": 10,
+   "6000x1600": 2,
+   "6000x1800": 2,
+   "9000x1450": 4,
+   "9000x1500": 8,
+   "9000x1800": 3,
+   "12000x1100": 1,
+   "12000x1450": 3,
+   "12000x1500": 7,
+   "12000x1600": 1,
+   "12000x1800": 1,
+   "15000x1450": 15,
+   "15000x1500": 23,
+   "15000x1600": 2,
+   "15000x1800": 5
+  },
+  "widths": [
+   1100,
+   1450,
+   1500,
+   1600,
+   1800
+  ],
+  "lengths": [
+   6000,
+   9000,
+   12000,
+   15000
+  ],
+  "rotation": {
+   "Z": 31,
+   "S": 31,
+   "B": 31
+  },
+  "vertices_max": 128
+ },
+ "RealGarment v2 families": {
+  "rg": 62,
+  "fs": 25,
+  "up": 6
+ },
+ "RealGarment v2 ratio markers": 16,
+ "RealGarment v2 area_ratio_max": 75.31
+}
