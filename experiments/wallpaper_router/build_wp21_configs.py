@@ -279,6 +279,11 @@ def _common_payload_files(
         files.append({"source": "../wp23_opus_rust/continuous_compact.rs", "target": "continuous_compact.rs"})
     if runner_file == "bs_pair_runner.py":
         files.append({"source": "bs_pair_runner.py", "target": "bs_pair_runner.py"})
+    elif runner_file == "finals_smoke_runner.py":
+        files.append({"source": "bs_pair_runner.py", "target": "bs_pair_runner.py"})
+        files.append({"source": "finals_solve.py", "target": "finals_solve.py"})
+        files.append({"source": "trial_wallpaper.py", "target": "trial_wallpaper.py"})
+        files.append({"source": "finals_smoke_runner.py", "target": "finals_smoke_runner.py"})
     else:
         files.append({"source": "../periodic_x/sweep_pair_runner.py", "target": "sweep_pair_runner.py"})
     return files
@@ -303,7 +308,7 @@ def encryption_block(secret_name: str = "MVP_ARTIFACT_KEY",
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "--suite", required=True, choices=["wp21_ablation", "confirm5", "dev100", "dev_extra", "mode_bs", "mini_garment", "realgarment_v2", "rg2_z_vs_v1", "btc60_h2h"]
+        "--suite", required=True, choices=["wp21_ablation", "confirm5", "dev100", "dev_extra", "mode_bs", "mini_garment", "realgarment_v2", "rg2_z_vs_v1", "btc60_h2h", "finals_smoke"]
     )
     ap.add_argument("--run-tag", required=True)
     ap.add_argument("--variant", default="wp21_cleanfix")
@@ -457,21 +462,25 @@ def main() -> int:
         input_dir = "../../bench/data/realgarment_v2"
         seeds = args.seeds or [42]
         rg_cases = filter_cases(build_realgarment_v2_cases(repo_root), args.cases)
+        if args.modes:
+            keep_modes = set(args.modes)
+            rg_cases = [c for c in rg_cases if c["mode"] in keep_modes]
         variants_list = sorted({f"mode{c['mode']}_{args.variant}" for c in rg_cases})
         mode_counter: dict[str, int] = {}
         for seed in seeds:
             for c in rg_cases:
                 mode = c["mode"]
+                base_v = ("wp21_flat_only" if mode == "S" else "wp22_final_z") if args.base_variant == "finals_matrix" else args.base_variant
                 m_idx = mode_counter.get(mode, 0)
                 mode_counter[mode] = m_idx + 1
                 v_label = f"mode{mode}_{args.variant}"
-                tilt = 0.0 if mode == "Z" else max(WP22_TILT_DEG.get(args.variant, 0.0), WP22_TILT_DEG.get(args.base_variant, 0.0))
+                tilt = 0.0 if mode == "Z" else max(WP22_TILT_DEG.get(args.variant, 0.0), WP22_TILT_DEG.get(base_v, 0.0))
                 job_id = f"{v_label}__{c['case']}_{int(seed)}"
                 order = ["v1", "trial"][:: (-1 if m_idx % 2 else 1)]
                 all_jobs.append({
                     **c,
                     "seed": int(seed),
-                    "base_variant": args.base_variant,
+                    "base_variant": base_v,
                     "variant": args.variant,
                     "variant_label": v_label,
                     "tilt_deg": tilt,
@@ -485,7 +494,7 @@ def main() -> int:
                     "runs_per_job": 2,
                     "solver_budget_s": args.budget,
                     "inputs": [f"{c['case']}.json"],
-                    "params": {"mode": mode, "variant": args.variant, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
+                    "params": {"mode": mode, "base_variant": base_v, "variant": args.variant, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
                 })
     elif args.suite == "rg2_z_vs_v1":
         runner_file = "sweep_pair_runner.py"
@@ -515,6 +524,42 @@ def main() -> int:
                     "inputs": [f"{c['case']}.json"],
                     "params": {"variant": args.variant, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
                 })
+    elif args.suite == "finals_smoke":
+        runner_file = "finals_smoke_runner.py"
+        input_dir = "../../bench/data/realgarment_v2"
+        env_mode = "Z"
+        rg_by_id = {c["case"]: c for c in build_realgarment_v2_cases(repo_root)}
+        smoke_specs = [
+            ("mode_z_poly", "rg2_001_rg_jeans_classic_XS_rotZ", False),
+            ("mode_b_poly", "rg2_011_rg_tshirt_uniform_M_L_rotB", False),
+            ("mode_s_poly", "rg2_005_rg_shirt_raglan_XL_rotS", False),
+            ("circle_radius", "rg2_093_up_barrel_duffel_one_size_rotZ", False),
+            ("w_gt_l_rot", "rg2_017_rg_shirt_short_sleeve_XS_rotZ", True),
+        ]
+        seed = int((args.seeds or [42])[0])
+        variants_list = ["finals_solve_auto"]
+        for idx, (label, cid, swap_lw) in enumerate(smoke_specs):
+            if cid not in rg_by_id:
+                raise SystemExit(f"Smoke case missing from RealGarment v2: {cid}")
+            c = rg_by_id[cid]
+            job_id = f"smoke_{label}__{cid}_{seed}"
+            all_jobs.append({
+                **c,
+                "label": label,
+                "swap_lw": bool(swap_lw),
+                "seed": seed,
+                "tilt_deg": 0.0,
+                "job": job_id,
+                "slot": idx % n_accts,
+            })
+            orch_jobs.append({
+                "batch_id": job_id,
+                "estimated_s": args.budget + 60,
+                "runs_per_job": 1,
+                "solver_budget_s": args.budget,
+                "inputs": [f"{cid}.json"],
+                "params": {"label": label, "mode": c["mode"], "swap_lw": bool(swap_lw), "case": cid, "seed": seed},
+            })
     elif args.suite == "btc60_h2h":
         runner_file = "bs_pair_runner.py"
         input_dir = "../../bench/data/dev"

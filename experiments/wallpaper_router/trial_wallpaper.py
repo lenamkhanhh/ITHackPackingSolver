@@ -469,6 +469,42 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "geonest_max_calls": 2,
         "geonest_sec": 18,
     },
+    # --- wp26_fine_angle: wp22_final_z + Phase-1B-guided adaptive fine discrete angles in Phase 2 (Mode Z only) ---
+    "wp26_fine_angle": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 45.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "tight_y_rescue": True,
+        "clean_flat_guard": True,
+        "wall_override_pp": 0.020,
+        "safe_deadline": True,
+        "rem_rebuild_quick": True,
+        "fine_angle_p2": True,
+    },
+    # --- wp26_bs_direct: wp22_final_z + direct full-n / macro-tile / fixed-angle slates for locked Mode B/S ---
+    "wp26_bs_direct": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 45.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "tight_y_rescue": True,
+        "clean_flat_guard": True,
+        "wall_override_pp": 0.020,
+        "safe_deadline": True,
+        "rem_rebuild_quick": True,
+        "bs_direct": True,
+    },
 }
 
 
@@ -908,7 +944,11 @@ def solve_wallpaper_router(
     geonest_reach_mm = float(prof.get("geonest_reach_mm", 85.0))
     geonest_max_calls = int(prof.get("geonest_max_calls", 2))
     geonest_sec = int(prof.get("geonest_sec", 18))
+    fine_angle_p2 = bool(prof.get("fine_angle_p2", False))
+    bs_direct = bool(prof.get("bs_direct", False))
     if mode_s_flat_only and mode == "S":
+        use_wallpaper = False
+    if bs_direct and mode == "S":
         use_wallpaper = False
     if cavity_on:
         _cav_dir = SCRIPT_DIR.parent / "wp22_opus_r2" / "cavity"  # repo layout; on GHA cavity_lns.py sits next to trial.py
@@ -994,6 +1034,12 @@ def solve_wallpaper_router(
     best_strip_disc: dict[int, tuple[float, list[tv2.Tile], list[float], list[int], str]] = {}
     p1_tiles: list[up.PeriodicTile] = []
     p2_tiles: list[up.PeriodicTile] = []
+    direct_tried_n: set[int] = set()
+    bs_slates: list[Any] = (
+        wl.discover_bs_slates(pieces, width, policy)
+        if (bs_direct and not policy.continuous_allowed)
+        else []
+    )
 
     def record_strip_all(
         tn: int,
@@ -1329,6 +1375,31 @@ def solve_wallpaper_router(
                         ),
                     )
                 )
+            elif bs_direct and not policy.continuous_allowed:
+                kind_1a, k_1a = wl.choose_bs_direct_target(inc.best_n + 1, ub, per_set, guess)
+                s2 = next(seeds)
+                jobs_p1a.append(
+                    lambda k=k_1a, kd=kind_1a, s=s2: (
+                        "bs_direct_1a",
+                        (
+                            kd,
+                            k,
+                            *wl.direct_bs_solve(
+                                spyrrow_mod,
+                                data,
+                                pieces,
+                                target_n=k,
+                                seconds=p1a_sec,
+                                seed=s,
+                                workers=1,
+                                policy=policy,
+                                validate_fn=validate_layout,
+                                bold_squeeze=True,
+                                tag=f"p1a_bs_{kd}",
+                            ),
+                        ),
+                    )
+                )
             else:
                 s2 = next(seeds)
                 jobs_p1a.append(
@@ -1360,6 +1431,21 @@ def solve_wallpaper_router(
             if kind == "flat":
                 p1a_built.append(res)
                 add_discrete(res)
+            elif kind == "bs_direct_1a":
+                kd, k_bs, bs_tile, bs_info = res
+                adopted_bs = False
+                if bs_tile is not None:
+                    if kd == "direct":
+                        direct_tried_n.add(k_bs)
+                        prev = best_strip_all.get(k_bs)
+                        if prev is None or bs_tile.extent < prev[0] - 1e-3:
+                            best_strip_all[k_bs] = (bs_tile.extent, [bs_tile], [0.0], [0], "p1a_bs_direct")
+                        if bs_tile.extent <= length - tv2.EPSILON:
+                            adopted_bs = inc.try_adopt(tv2.combine_chain_to_contest([bs_tile], [0.0], [0], pieces), "p1a_bs_direct")
+                    if k_bs <= ub:
+                        p1a_built.append(bs_tile)
+                        add_discrete(bs_tile)
+                logger.log("phase1a_bs_direct", kind=kd, target_n=k_bs, adopted=adopted_bs, **{k: v for k, v in bs_info.items() if k not in ("event", "target_n", "kind", "adopted", "branch", "iter", "sec")})
             elif kind == "bigfirst":
                 bf_tile, bf_info = res
                 adopted = False
@@ -1394,77 +1480,219 @@ def solve_wallpaper_router(
             return
 
     # ------------------------------------------------------------------
-    # Phase 1B (~68-96s, 28s x 3 CPUs): TRI-SYMMETRY CONTINUOUS-360 SCREENING!
+    # Phase 1B (~68-96s, 28s x 3 CPUs): TRI-SYMMETRY CONTINUOUS-360 SCREENING (or bs_direct + slates)!
     # ------------------------------------------------------------------
     p1b_sec = min(28, max(8, int(budget_s * 0.093)))
     if can_squeeze and (p1a_built or p1_tiles or p2_tiles) and rem_s(squeeze_deadline) >= p1b_sec + 30.0:
         b1, b2 = best_p1(), best_p2()
-        n_wall_1b = (1 if b1 is not None else 0) + (1 if b2 is not None else 0)
-        n_flat_1b = max(1, workers - n_wall_1b)
-        targets_1b = lib_disc.top_tiles(n_flat_1b, distinct_sets_first=True)
         jobs_p1b = []
-        for idx, tile in enumerate(targets_1b):
-            sv = next(seeds)
-            jobs_p1b.append(
-                lambda t=tile, s=sv, i=idx: (
-                    "flat",
-                    tv2.squeeze_placed_spyrrow(
-                        spyrrow_mod,
-                        data,
-                        pieces,
-                        t.placed[0],
-                        t.extent,
-                        t.counts,
-                        sets=t.sets,
-                        seconds=p1b_sec,
-                        seed=s,
-                        workers=1,
-                        policy=policy,
-                        validate_fn=validate_layout,
-                        start_relief=t.relief,
-                        exploration_s=2,
-                        tag=f"p1b_flat_sq_k{t.sets}_i{i}",
-                    ),
+        if bs_direct and not policy.continuous_allowed:
+            kind_1b, k_1b = wl.choose_bs_direct_target(inc.best_n + 1, ub, per_set, guess)
+            top_1b = lib_disc.top_tiles(1, distinct_sets_first=True)
+            if top_1b:
+                t0_1b = top_1b[0]
+                sv0 = next(seeds)
+                jobs_p1b.append(
+                    lambda t=t0_1b, s=sv0: (
+                        "flat",
+                        tv2.squeeze_placed_spyrrow(
+                            spyrrow_mod,
+                            data,
+                            pieces,
+                            t.placed[0],
+                            t.extent,
+                            t.counts,
+                            sets=t.sets,
+                            seconds=p1b_sec,
+                            seed=s,
+                            workers=1,
+                            policy=policy,
+                            validate_fn=validate_layout,
+                            start_relief=t.relief,
+                            exploration_s=2,
+                            tag=f"p1b_flat_sq_k{t.sets}_i0",
+                        ),
+                    )
                 )
-            )
-        if b1 is not None and len(jobs_p1b) < workers:
-            sv1 = next(seeds)
-            jobs_p1b.append(
-                lambda pt=b1, s=sv1: (
-                    "p1",
-                    up.squeeze_periodic_tile_spyrrow(
-                        spyrrow_mod,
-                        data,
-                        pieces,
-                        pt,
-                        seconds=p1b_sec,
-                        seed=s,
-                        workers=1,
-                        policy=policy,
-                        exploration_s=2,
-                        tag=f"p1b_p1_sq_k{pt.sets}",
-                    ),
+            if workers >= 2:
+                if b2 is not None:
+                    sv2 = next(seeds)
+                    jobs_p1b.append(
+                        lambda pt=b2, s=sv2: (
+                            "p2",
+                            bj.squeeze_p2_tile_spyrrow(
+                                spyrrow_mod,
+                                data,
+                                pieces,
+                                pt,
+                                seconds=p1b_sec,
+                                seed=s,
+                                workers=1,
+                                policy=policy,
+                                exploration_s=2,
+                                tag=f"p1b_p2_sq_k{pt.sets}",
+                            ),
+                        )
+                    )
+                else:
+                    sv1 = next(seeds)
+                    jobs_p1b.append(
+                        lambda k=k_1b, kd=kind_1b, s=sv1: (
+                            "bs_direct_1b",
+                            (
+                                kd,
+                                k,
+                                *wl.direct_bs_solve(
+                                    spyrrow_mod,
+                                    data,
+                                    pieces,
+                                    target_n=k,
+                                    seconds=p1b_sec,
+                                    seed=s,
+                                    workers=1,
+                                    policy=policy,
+                                    validate_fn=validate_layout,
+                                    bold_squeeze=True,
+                                    tag=f"p1b_bs_{kd}",
+                                ),
+                            ),
+                        )
+                    )
+            if workers >= 3:
+                if bs_slates:
+                    sv_sl = next(seeds)
+                    jobs_p1b.append(
+                        lambda k=k_1b, kd=kind_1b, s=sv_sl: (
+                            "bs_slate_1b",
+                            (
+                                kd,
+                                k,
+                                wl.build_bs_slate_tile(
+                                    spyrrow_mod,
+                                    data,
+                                    pieces,
+                                    _whole_counts(k),
+                                    bs_slates,
+                                    sets=k,
+                                    seconds=p1b_sec,
+                                    seed=s,
+                                    workers=1,
+                                    policy=policy,
+                                    validate_fn=validate_layout,
+                                    tag=f"p1b_slate_k{k}",
+                                ),
+                            ),
+                        )
+                    )
+                elif b1 is not None and mode == "B":
+                    sv1_b = next(seeds)
+                    jobs_p1b.append(
+                        lambda pt=b1, s=sv1_b: (
+                            "p1",
+                            up.squeeze_periodic_tile_spyrrow(
+                                spyrrow_mod,
+                                data,
+                                pieces,
+                                pt,
+                                seconds=p1b_sec,
+                                seed=s,
+                                workers=1,
+                                policy=policy,
+                                exploration_s=2,
+                                tag=f"p1b_p1_sq_k{pt.sets}",
+                            ),
+                        )
+                    )
+                else:
+                    sv_d2 = next(seeds)
+                    jobs_p1b.append(
+                        lambda k=k_1b, kd=kind_1b, s=sv_d2: (
+                            "bs_direct_1b",
+                            (
+                                kd,
+                                k,
+                                *wl.direct_bs_solve(
+                                    spyrrow_mod,
+                                    data,
+                                    pieces,
+                                    target_n=k,
+                                    seconds=p1b_sec,
+                                    seed=s,
+                                    workers=1,
+                                    policy=policy,
+                                    validate_fn=validate_layout,
+                                    bold_squeeze=False,
+                                    tag=f"p1b_bs2_{kd}",
+                                ),
+                            ),
+                        )
+                    )
+        else:
+            n_wall_1b = (1 if b1 is not None else 0) + (1 if b2 is not None else 0)
+            n_flat_1b = max(1, workers - n_wall_1b)
+            targets_1b = lib_disc.top_tiles(n_flat_1b, distinct_sets_first=True)
+            for idx, tile in enumerate(targets_1b):
+                sv = next(seeds)
+                jobs_p1b.append(
+                    lambda t=tile, s=sv, i=idx: (
+                        "flat",
+                        tv2.squeeze_placed_spyrrow(
+                            spyrrow_mod,
+                            data,
+                            pieces,
+                            t.placed[0],
+                            t.extent,
+                            t.counts,
+                            sets=t.sets,
+                            seconds=p1b_sec,
+                            seed=s,
+                            workers=1,
+                            policy=policy,
+                            validate_fn=validate_layout,
+                            start_relief=t.relief,
+                            exploration_s=2,
+                            tag=f"p1b_flat_sq_k{t.sets}_i{i}",
+                        ),
+                    )
                 )
-            )
-        if b2 is not None and len(jobs_p1b) < workers:
-            sv2 = next(seeds)
-            jobs_p1b.append(
-                lambda pt=b2, s=sv2: (
-                    "p2",
-                    bj.squeeze_p2_tile_spyrrow(
-                        spyrrow_mod,
-                        data,
-                        pieces,
-                        pt,
-                        seconds=p1b_sec,
-                        seed=s,
-                        workers=1,
-                        policy=policy,
-                        exploration_s=2,
-                        tag=f"p1b_p2_sq_k{pt.sets}",
-                    ),
+            if b1 is not None and len(jobs_p1b) < workers:
+                sv1 = next(seeds)
+                jobs_p1b.append(
+                    lambda pt=b1, s=sv1: (
+                        "p1",
+                        up.squeeze_periodic_tile_spyrrow(
+                            spyrrow_mod,
+                            data,
+                            pieces,
+                            pt,
+                            seconds=p1b_sec,
+                            seed=s,
+                            workers=1,
+                            policy=policy,
+                            exploration_s=2,
+                            tag=f"p1b_p1_sq_k{pt.sets}",
+                        ),
+                    )
                 )
-            )
+            if b2 is not None and len(jobs_p1b) < workers:
+                sv2 = next(seeds)
+                jobs_p1b.append(
+                    lambda pt=b2, s=sv2: (
+                        "p2",
+                        bj.squeeze_p2_tile_spyrrow(
+                            spyrrow_mod,
+                            data,
+                            pieces,
+                            pt,
+                            seconds=p1b_sec,
+                            seed=s,
+                            workers=1,
+                            policy=policy,
+                            exploration_s=2,
+                            tag=f"p1b_p2_sq_k{pt.sets}",
+                        ),
+                    )
+                )
         for item_r in tv2.run_parallel_jobs(jobs_p1b):
             if not item_r:
                 continue
@@ -1473,6 +1701,33 @@ def solve_wallpaper_router(
                 continue
             if kind == "flat":
                 add_continuous(res)
+            elif kind == "bs_direct_1b":
+                kd, k_bs, bs_tile, bs_info = res
+                adopted_bs = False
+                if bs_tile is not None:
+                    if kd == "direct":
+                        direct_tried_n.add(k_bs)
+                        prev = best_strip_all.get(k_bs)
+                        if prev is None or bs_tile.extent < prev[0] - 1e-3:
+                            best_strip_all[k_bs] = (bs_tile.extent, [bs_tile], [0.0], [0], "p1b_bs_direct")
+                        if bs_tile.extent <= length - tv2.EPSILON:
+                            adopted_bs = inc.try_adopt(tv2.combine_chain_to_contest([bs_tile], [0.0], [0], pieces), "p1b_bs_direct")
+                    else:
+                        add_continuous(bs_tile)
+                logger.log("phase1b_bs_direct", kind=kd, target_n=k_bs, adopted=adopted_bs, **{k: v for k, v in bs_info.items() if k not in ("event", "target_n", "kind", "adopted", "branch", "iter", "sec")})
+            elif kind == "bs_slate_1b":
+                kd, k_bs, sl_tile = res
+                adopted_sl = False
+                if sl_tile is not None:
+                    if kd == "direct":
+                        prev = best_strip_all.get(k_bs)
+                        if prev is None or sl_tile.extent < prev[0] - 1e-3:
+                            best_strip_all[k_bs] = (sl_tile.extent, [sl_tile], [0.0], [0], "p1b_bs_slate")
+                        if sl_tile.extent <= length - tv2.EPSILON:
+                            adopted_sl = inc.try_adopt(tv2.combine_chain_to_contest([sl_tile], [0.0], [0], pieces), "p1b_bs_slate")
+                    else:
+                        add_continuous(sl_tile)
+                logger.log("phase1b_bs_slate", kind=kd, target_n=k_bs, n_slates=len(bs_slates), ok=(sl_tile is not None), extent=round(sl_tile.extent, 2) if sl_tile is not None else None, adopted=adopted_sl)
             else:
                 add_wall(kind, res)
 
@@ -1608,7 +1863,7 @@ def solve_wallpaper_router(
             rem_per = (inc.best_n + 1) % k_win
             need_per_rem = need_rem_tile(rem_per, lib_all.best_for(rem_per) if rem_per > 0 else None, rem_rebuild_quick)
 
-            def _p2_1cpu_wall_sym(sym_arg: str, k_sz: int, tag_suffix: str) -> tuple[str, list[up.PeriodicTile]]:
+            def _p2_1cpu_wall_sym(sym_arg: str, k_sz: int, tag_suffix: str, build_policy: Any = policy) -> tuple[str, list[up.PeriodicTile]]:
                 out_p: list[up.PeriodicTile] = []
                 b_sec = int(p2_sec * 0.68)
                 sq_sec = max(8, p2_sec - b_sec - 1)
@@ -1623,7 +1878,7 @@ def solve_wallpaper_router(
                     seconds=b_sec,
                     seed=next(seeds),
                     workers=1,
-                    policy=policy,
+                    policy=build_policy,
                     tag=f"p2_{sym_arg}_{tag_suffix}_d_k{k_sz}",
                 )
                 if pd is not None:
@@ -1644,7 +1899,7 @@ def solve_wallpaper_router(
                         out_p.append(psq)
                 return sym_arg, out_p
 
-            def _p2_1cpu_flat_sup() -> tuple[list[tv2.Tile], list[tv2.Tile]]:
+            def _p2_1cpu_flat_sup(build_policy: Any = policy) -> tuple[list[tv2.Tile], list[tv2.Tile]]:
                 d_out: list[tv2.Tile] = []
                 c_out: list[tv2.Tile] = []
                 rk = rem_per if need_per_rem else k1
@@ -1659,7 +1914,7 @@ def solve_wallpaper_router(
                     seconds=b_f,
                     seed=next(seeds),
                     workers=1,
-                    policy=policy,
+                    policy=build_policy,
                     validate_fn=validate_layout,
                     separation=tv2.SEPARATION_BUILD,
                     tag=f"p2f_d_k{rk}",
@@ -1689,21 +1944,70 @@ def solve_wallpaper_router(
 
             second_sym = other_sym if run_dual_sym else win_sym
             second_k = int(other_k) if run_dual_sym and other_k is not None else k_win_alt
-            res_b = tv2.run_parallel_jobs([
-                lambda: _p2_1cpu_wall_sym(win_sym, k_win, "s2"),
-                lambda: _p2_1cpu_wall_sym(second_sym, second_k, "dual" if run_dual_sym else "alt"),
-                _p2_1cpu_flat_sup,
-            ])
-            for r_p in (res_b[0], res_b[1]):
-                if r_p:
-                    rsym, plist = r_p
+            use_fa = bool(fine_angle_p2 and policy.continuous_allowed)
+            wall_lp0 = wl.make_learned_policy(policy, win_pt.placed_tuples, pieces) if use_fa else policy
+            flat_lp = wl.make_learned_policy(policy, win_pt.placed_tuples if need_per_rem else t1.placed[0], pieces) if use_fa else policy
+            if bs_direct and not policy.continuous_allowed and mode == "B":
+                kind_2w, k_2w = wl.choose_bs_direct_target(target_n_p2, ub, per_set, guess)
+                res_bw = tv2.run_parallel_jobs([
+                    lambda: _p2_1cpu_wall_sym(win_sym, k_win, "s2", build_policy=wall_lp0),
+                    lambda k=k_2w, s=next(seeds): (
+                        "bs_direct_p2w",
+                        wl.direct_bs_solve(
+                            spyrrow_mod,
+                            data,
+                            pieces,
+                            target_n=k,
+                            seconds=p2_sec,
+                            seed=s,
+                            workers=1,
+                            policy=policy,
+                            validate_fn=validate_layout,
+                            bold_squeeze=True,
+                            tag=f"p2w_bs_{kind_2w}",
+                        ),
+                    ),
+                    lambda: _p2_1cpu_flat_sup(build_policy=flat_lp),
+                ])
+                if res_bw[0]:
+                    rsym, plist = res_bw[0]
                     for pt in plist:
                         add_wall(rsym, pt)
-            if res_b[2]:
-                for td in res_b[2][0]:
-                    add_discrete(td)
-                for tc in res_b[2][1]:
-                    add_continuous(tc)
+                if res_bw[1]:
+                    _, (bs_t, bs_i) = res_bw[1]
+                    adopted_bs2 = False
+                    if bs_t is not None:
+                        if kind_2w == "direct":
+                            direct_tried_n.add(k_2w)
+                            prev = best_strip_all.get(k_2w)
+                            if prev is None or bs_t.extent < prev[0] - 1e-3:
+                                best_strip_all[k_2w] = (bs_t.extent, [bs_t], [0.0], [0], "p2w_bs_direct")
+                            if bs_t.extent <= length - tv2.EPSILON:
+                                adopted_bs2 = inc.try_adopt(tv2.combine_chain_to_contest([bs_t], [0.0], [0], pieces), "p2w_bs_direct")
+                        else:
+                            add_continuous(bs_t)
+                    logger.log("phase2_bs_direct", branch="wall_B", kind=kind_2w, target_n=k_2w, adopted=adopted_bs2, **{k: v for k, v in bs_i.items() if k not in ("event", "target_n", "kind", "adopted", "branch", "iter", "sec")})
+                if res_bw[2]:
+                    for td in res_bw[2][0]:
+                        add_discrete(td)
+                    for tc in res_bw[2][1]:
+                        add_continuous(tc)
+            else:
+                res_b = tv2.run_parallel_jobs([
+                    lambda: _p2_1cpu_wall_sym(win_sym, k_win, "s2", build_policy=wall_lp0),
+                    lambda: _p2_1cpu_wall_sym(second_sym, second_k, "dual" if run_dual_sym else "alt", build_policy=policy),
+                    lambda: _p2_1cpu_flat_sup(build_policy=flat_lp),
+                ])
+                for r_p in (res_b[0], res_b[1]):
+                    if r_p:
+                        rsym, plist = r_p
+                        for pt in plist:
+                            add_wall(rsym, pt)
+                if res_b[2]:
+                    for td in res_b[2][0]:
+                        add_discrete(td)
+                    for tc in res_b[2][1]:
+                        add_continuous(tc)
 
             logger.log(
                 "phase2_done",
@@ -1714,12 +2018,168 @@ def solve_wallpaper_router(
                 p1_rho=round(wall_rho(best_p1()), 5) if best_p1() else None,
                 p2_rho=round(wall_rho(best_p2()), 5) if best_p2() else None,
                 flat_rho=round(best_flat_rho(), 5),
+                fine_angle_p2=use_fa,
                 **(
                     {"rem_per": rem_per, "need_per_rem": need_per_rem, "rem_best": [t.tag for t in lib_all.by_sets.get(rem_per, [])][:3]}
                     if rem_rebuild_quick
                     else {}
                 ),
             )
+        elif bs_direct and not policy.continuous_allowed and workers >= 3:
+            kind_2, k_2 = wl.choose_bs_direct_target(target_n_p2, ub, per_set, guess)
+            s_bs0 = next(seeds)
+            s_bs1 = next(seeds)
+
+            def _p2_bs_2cpu():
+                return (
+                    "bs_direct_2cpu",
+                    wl.direct_bs_solve(
+                        spyrrow_mod,
+                        data,
+                        pieces,
+                        target_n=k_2,
+                        seconds=p2_sec,
+                        seed=s_bs0,
+                        workers=min(2, workers),
+                        policy=policy,
+                        validate_fn=validate_layout,
+                        bold_squeeze=True,
+                        tag=f"p2_bs2cpu_{kind_2}",
+                    ),
+                )
+
+            def _p2_bs_1cpu():
+                if kind_2 == "direct":
+                    if bs_slates:
+                        st = wl.build_bs_slate_tile(
+                            spyrrow_mod,
+                            data,
+                            pieces,
+                            _whole_counts(k_2),
+                            bs_slates,
+                            sets=k_2,
+                            seconds=p2_sec,
+                            seed=s_bs1,
+                            workers=1,
+                            policy=policy,
+                            validate_fn=validate_layout,
+                            tag=f"p2_bs_slate_k{k_2}",
+                        )
+                        return ("bs_slate", st)
+                    t2_d, i2_d = wl.direct_bs_solve(
+                        spyrrow_mod,
+                        data,
+                        pieces,
+                        target_n=k_2,
+                        seconds=p2_sec,
+                        seed=s_bs1,
+                        workers=1,
+                        policy=policy,
+                        validate_fn=validate_layout,
+                        bold_squeeze=False,
+                        tag="p2_bs1cpu_direct",
+                    )
+                    return ("bs_direct_1cpu", (t2_d, i2_d))
+                rem_m = target_n_p2 % k_2
+                if rem_m > 0:
+                    b_r = int(p2_sec * 0.70)
+                    tr = tv2.build_tile_spyrrow(
+                        spyrrow_mod,
+                        data,
+                        pieces,
+                        _whole_counts(rem_m),
+                        sets=rem_m,
+                        seconds=b_r,
+                        seed=s_bs1,
+                        workers=1,
+                        policy=policy,
+                        validate_fn=validate_layout,
+                        separation=tv2.SEPARATION_BUILD,
+                        tag=f"p2_bs_rem_k{rem_m}",
+                    )
+                    if tr is not None and p2_sec - b_r - 1 >= 4:
+                        tsr = tv2.squeeze_placed_spyrrow(
+                            spyrrow_mod,
+                            data,
+                            pieces,
+                            tr.placed[0],
+                            tr.extent,
+                            tr.counts,
+                            sets=rem_m,
+                            seconds=p2_sec - b_r - 1,
+                            seed=s_bs1 + 101,
+                            workers=1,
+                            policy=policy,
+                            validate_fn=validate_layout,
+                            start_relief=tr.relief,
+                            exploration_s=2,
+                            tag=f"p2_bs_rem_sq_k{rem_m}",
+                        )
+                        return ("bs_rem", (tr, tsr))
+                    return ("bs_rem", (tr, None))
+                comp_sets = min(ub, 2 * k1)
+                comp = tv2.build_complementary_inventories(pieces, comp_sets)
+                if comp is not None:
+                    inv_a, inv_b = comp
+                    b_c = max(4, int(p2_sec * 0.34))
+                    ta = tv2.build_tile_spyrrow(
+                        spyrrow_mod, data, pieces, inv_a, sets=0, seconds=b_c, seed=s_bs1, workers=1,
+                        policy=policy, validate_fn=validate_layout, separation=tv2.SEPARATION_BUILD, tag=f"p2_comp_a_k{comp_sets}",
+                    )
+                    tb = tv2.build_tile_spyrrow(
+                        spyrrow_mod, data, pieces, inv_b, sets=0, seconds=b_c, seed=s_bs1 + 17, workers=1,
+                        policy=policy, validate_fn=validate_layout, separation=tv2.SEPARATION_BUILD, tag=f"p2_comp_b_k{comp_sets}",
+                    )
+                    if ta is not None and tb is not None:
+                        joined = tv2.join_two_tiles_best(ta, tb, pieces, width, policy, total_sets=comp_sets, tag=f"p2_comp_j_k{comp_sets}")
+                        sq_s = max(4, p2_sec - 2 * b_c - 1)
+                        jsq = tv2.squeeze_placed_spyrrow(
+                            spyrrow_mod, data, pieces, joined.placed[0], joined.extent, joined.counts,
+                            sets=comp_sets, seconds=sq_s, seed=s_bs1 + 31, workers=1, policy=policy,
+                            validate_fn=validate_layout, start_relief=joined.relief, exploration_s=2, tag=f"p2_comp_sq_k{comp_sets}",
+                        )
+                        return ("bs_comp", jsq if (jsq is not None and jsq.extent < joined.extent) else joined)
+                return ("bs_comp", None)
+
+            res_bs = tv2.run_parallel_jobs([_p2_bs_2cpu, _p2_bs_1cpu])
+            for item_bs in res_bs:
+                if not item_bs:
+                    continue
+                tag_bs, pay_bs = item_bs
+                if tag_bs in ("bs_direct_2cpu", "bs_direct_1cpu"):
+                    bt, bi = pay_bs
+                    adopted_bs = False
+                    if bt is not None:
+                        if kind_2 == "direct":
+                            direct_tried_n.add(k_2)
+                            prev = best_strip_all.get(k_2)
+                            if prev is None or bt.extent < prev[0] - 1e-3:
+                                best_strip_all[k_2] = (bt.extent, [bt], [0.0], [0], f"p2_{tag_bs}")
+                            if bt.extent <= length - tv2.EPSILON:
+                                adopted_bs = inc.try_adopt(tv2.combine_chain_to_contest([bt], [0.0], [0], pieces), f"p2_{tag_bs}")
+                        else:
+                            add_continuous(bt)
+                    logger.log("phase2_bs_direct", branch=tag_bs, kind=kind_2, target_n=k_2, adopted=adopted_bs, **{k: v for k, v in bi.items() if k not in ("event", "target_n", "kind", "adopted", "branch", "iter", "sec")})
+                elif tag_bs == "bs_slate":
+                    adopted_sl = False
+                    if pay_bs is not None:
+                        if kind_2 == "direct":
+                            prev = best_strip_all.get(k_2)
+                            if prev is None or pay_bs.extent < prev[0] - 1e-3:
+                                best_strip_all[k_2] = (pay_bs.extent, [pay_bs], [0.0], [0], "p2_bs_slate")
+                            if pay_bs.extent <= length - tv2.EPSILON:
+                                adopted_sl = inc.try_adopt(tv2.combine_chain_to_contest([pay_bs], [0.0], [0], pieces), "p2_bs_slate")
+                        else:
+                            add_continuous(pay_bs)
+                    logger.log("phase2_bs_slate", kind=kind_2, target_n=k_2, ok=(pay_bs is not None), extent=round(pay_bs.extent, 2) if pay_bs is not None else None, adopted=adopted_sl)
+                elif tag_bs == "bs_rem":
+                    tr_r, tsr_r = pay_bs
+                    add_discrete(tr_r)
+                    add_continuous(tsr_r)
+                elif tag_bs == "bs_comp" and pay_bs is not None:
+                    add_continuous(pay_bs)
+
+            logger.log("phase2_done", mode=f"bs_direct_{kind_2}", sec=p2_sec, k1=k1, k_2=k_2, n_slates=len(bs_slates), lib_all=lib_all.summary())
         else:
             # Exact BOLT-Z Final Flat-Wall Phase 2!
             rems = pick_rem_candidates(t1, exclude=set())
@@ -1732,12 +2192,14 @@ def solve_wallpaper_router(
             can_fuse_2k = can_squeeze and (k_fused <= ub and k_fused * per_set <= 185)
             k_tail = k1 + rem_k
             can_fuse_tail = can_squeeze and (k_tail <= ub and k_tail != k_fused and k_tail * per_set <= 185)
+            use_fa_flat = bool(fine_angle_p2 and policy.continuous_allowed)
 
             def _p2_2cpu_deep_k1() -> tuple[list[tv2.Tile], list[tv2.Tile]]:
                 d_out: list[tv2.Tile] = []
                 c_out: list[tv2.Tile] = []
                 b_sec = int(p2_sec * 0.74) if can_squeeze else p2_sec
                 sq_sec = max(0, p2_sec - b_sec - 1)
+                flat_lp = wl.make_learned_policy(policy, t1.placed[0], pieces) if use_fa_flat else policy
                 td = tv2.build_tile_spyrrow(
                     spyrrow_mod,
                     data,
@@ -1747,7 +2209,7 @@ def solve_wallpaper_router(
                     seconds=b_sec,
                     seed=next(seeds),
                     workers=min(2, workers),
-                    policy=policy,
+                    policy=flat_lp,
                     validate_fn=validate_layout,
                     separation=tv2.SEPARATION_BUILD,
                     tag=f"p2_2cpu_d_k{k1}",
@@ -1899,7 +2361,7 @@ def solve_wallpaper_router(
                 for tc in pair[1]:
                     add_continuous(tc)
 
-            logger.log("phase2_done", mode="flat_champion", sec=p2_sec, k1=k1, lib_all=lib_all.summary())
+            logger.log("phase2_done", mode="flat_champion", sec=p2_sec, k1=k1, fine_angle_p2=use_fa_flat, lib_all=lib_all.summary())
 
         evaluate_dp("p2")
         if inc.best_n >= ub:
@@ -2097,6 +2559,38 @@ def solve_wallpaper_router(
                         record_strip_all(target_n, cand_w, fam=sym)
                     elif prev_a is None or best_p_tile.extent < prev_a[0] - 0.02:
                         best_strip_all[target_n] = cand_w
+
+        # Step 3.0b (bs_direct only): try direct full-n build for locked Mode B/S if not yet tried at target_n
+        if bs_direct and not policy.continuous_allowed and target_n not in direct_tried_n and target_n * per_set <= 300:
+            cur_bs_e = best_strip_all.get(target_n)
+            if (cur_bs_e is None or cur_bs_e[0] > length + 20.0) and rem_s(squeeze_deadline) >= 42.0:
+                direct_tried_n.add(target_n)
+                d_sec_p3 = int(min(36, max(12, rem_s(squeeze_deadline) - 12.0)))
+                bs_t3, bs_i3 = wl.direct_bs_solve(
+                    spyrrow_mod,
+                    data,
+                    pieces,
+                    target_n=target_n,
+                    seconds=d_sec_p3,
+                    seed=next(seeds),
+                    workers=workers,
+                    policy=policy,
+                    validate_fn=validate_layout,
+                    bold_squeeze=True,
+                    tag=f"p3_bs_direct_n{target_n}",
+                )
+                logger.log("phase3_bs_direct", iter=p3_iter, target_n=target_n, sec=d_sec_p3, **{k: v for k, v in bs_i3.items() if k not in ("event", "target_n", "kind", "adopted", "branch", "iter", "sec")})
+                if bs_t3 is not None:
+                    prev_bs3 = best_strip_all.get(target_n)
+                    if prev_bs3 is None or bs_t3.extent < prev_bs3[0] - 0.02:
+                        best_strip_all[target_n] = (bs_t3.extent, [bs_t3], [0.0], [0], f"p3_bs_direct_{p3_iter}")
+                    if bs_t3.extent <= length - tv2.EPSILON:
+                        doc = tv2.combine_chain_to_contest([bs_t3], [0.0], [0], pieces)
+                        if inc.try_adopt(doc, f"p3_bs_direct_{p3_iter}"):
+                            if inc.best_n >= ub:
+                                logger.log("done", reason="reached_ub_p3bs", best_n=inc.best_n)
+                                return
+                            continue
 
         # Step 3.1: Track B+Fused Seam-Melt + whole_fwd + 180-deg rev!
         e_all = best_strip_all.get(target_n)

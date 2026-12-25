@@ -1186,3 +1186,445 @@ def geonest_blocker_unpin_squeeze(
         )
         return tile, new_ext, info
     return None, math.inf, info
+
+
+# ======================================================================
+# wp26 Direction A: Phase-1B-Guided Adaptive Fine Angles (Mode Z ONLY)
+# ======================================================================
+
+def _circ_dist_deg(a: float, b: float) -> float:
+    d = abs((float(a) - float(b)) % 360.0)
+    return min(d, 360.0 - d)
+
+
+def _circ_mean_deg(angles: list[float]) -> float:
+    sx = sum(math.cos(math.radians(a)) for a in angles)
+    sy = sum(math.sin(math.radians(a)) for a in angles)
+    if abs(sx) < 1e-12 and abs(sy) < 1e-12:
+        return float(angles[0] % 360.0)
+    return float(math.degrees(math.atan2(sy, sx)) % 360.0)
+
+
+def extract_learned_build_orientations(
+    placed_tuples: list[tuple[str, float, float, float]],
+    pieces: dict[str, Any],
+    base_policy: OrientationPolicy,
+    *,
+    fine_deltas: tuple[float, ...] = (-2.0, 2.0),
+    max_angles: int = 12,
+    cluster_deg: float = 2.5,
+    min_sep_deg: float = 1.2,
+) -> dict[str, list[float] | None]:
+    """Extract per-piece-type discrete build angles centered on Phase-1B continuous optima."""
+    if not base_policy.continuous_allowed:
+        return base_policy.spyrrow_build_orientations(pieces, include_long_edge=False)
+
+    by_pid: dict[str, list[float]] = {}
+    for pid, ang, _, _ in placed_tuples:
+        by_pid.setdefault(str(pid), []).append(float(ang) % 360.0)
+
+    out: dict[str, list[float] | None] = {}
+    for pid, piece in pieces.items():
+        if getattr(piece, "radius", 0):
+            out[pid] = [0.0]
+            continue
+        base_angles = base_policy.discrete_angles_for_polygon(piece.vertices, include_long_edge=False)
+        observed = by_pid.get(pid)
+        if not observed:
+            out[pid] = list(base_angles)
+            continue
+
+        # Greedy circular clustering within cluster_deg
+        clusters: list[list[float]] = []
+        for ang in observed:
+            placed_in = False
+            for cl in clusters:
+                if _circ_dist_deg(ang, _circ_mean_deg(cl)) <= cluster_deg:
+                    cl.append(ang)
+                    placed_in = True
+                    break
+            if not placed_in:
+                clusters.append([ang])
+        clusters.sort(key=lambda cl: (-len(cl), _circ_mean_deg(cl)))
+        means = [_circ_mean_deg(cl) for cl in clusters]
+
+        cands: list[float] = []
+        # 1. Top 2 cluster means and their 180-deg opposites
+        for m in means[:2]:
+            cands.append(m)
+            cands.append((m + 180.0) % 360.0)
+        # 2. Fine neighbors around top-1 mean and its 180-deg opposite
+        m0 = means[0]
+        for d in fine_deltas:
+            cands.append((m0 + float(d)) % 360.0)
+            cands.append((m0 + 180.0 + float(d)) % 360.0)
+        # 3. Canonical orthogonal angles
+        cands.extend([0.0, 90.0, 180.0, 270.0])
+        # 4. 3rd cluster mean (+180 deg) and base discrete angles as fill
+        if len(means) >= 3:
+            cands.append(means[2])
+            cands.append((means[2] + 180.0) % 360.0)
+        cands.extend(base_angles)
+
+        picked: list[float] = []
+        for a in cands:
+            norm_a = round(float(a) % 360.0, 4)
+            if norm_a >= 360.0:
+                norm_a = 0.0
+            if all(_circ_dist_deg(norm_a, p) >= min_sep_deg for p in picked):
+                picked.append(norm_a)
+                if len(picked) >= int(max_angles):
+                    break
+        out[pid] = sorted(picked) if picked else list(base_angles)
+    return out
+
+
+class LearnedAnglePolicy:
+    """Thin OrientationPolicy wrapper overriding only spyrrow_build_orientations (Mode Z)."""
+
+    def __init__(
+        self,
+        base_policy: OrientationPolicy,
+        learned_orientations: dict[str, list[float] | None],
+    ) -> None:
+        self.base_policy = base_policy
+        self.learned_orientations = {
+            k: (None if v is None else list(v)) for k, v in learned_orientations.items()
+        }
+
+    @property
+    def mode(self) -> str:
+        return self.base_policy.mode
+
+    @property
+    def tilt_deg(self) -> float:
+        return self.base_policy.tilt_deg
+
+    @property
+    def allow_180_flip(self) -> bool:
+        return self.base_policy.allow_180_flip
+
+    @property
+    def continuous_allowed(self) -> bool:
+        return self.base_policy.continuous_allowed
+
+    def discrete_angles_for_polygon(
+        self, vertices: list[list[float]] | list[tuple[float, float]], *, include_long_edge: bool = False
+    ) -> list[float]:
+        return self.base_policy.discrete_angles_for_polygon(vertices, include_long_edge=include_long_edge)
+
+    def spyrrow_build_orientations(
+        self, pieces: dict[str, Any], *, include_long_edge: bool = False
+    ) -> dict[str, list[float] | None]:
+        if not self.continuous_allowed:
+            return self.base_policy.spyrrow_build_orientations(pieces, include_long_edge=include_long_edge)
+        out: dict[str, list[float] | None] = {}
+        for pid, piece in pieces.items():
+            if getattr(piece, "radius", 0):
+                out[pid] = [0.0]
+            elif pid in self.learned_orientations and self.learned_orientations[pid]:
+                out[pid] = list(self.learned_orientations[pid])  # type: ignore[arg-type]
+            else:
+                out[pid] = self.base_policy.discrete_angles_for_polygon(piece.vertices, include_long_edge=include_long_edge)
+        return out
+
+    def spyrrow_squeeze_orientations(self, pieces: dict[str, Any]) -> dict[str, list[float] | None]:
+        return self.base_policy.spyrrow_squeeze_orientations(pieces)
+
+    def sparrow_i1_rotation_spec(self, piece: dict[str, Any], *, phase: str = "continuous") -> dict[str, Any]:
+        return self.base_policy.sparrow_i1_rotation_spec(piece, phase=phase)
+
+
+def make_learned_policy(
+    base_policy: OrientationPolicy,
+    source_placed_tuples: list[tuple[str, float, float, float]] | None,
+    pieces: dict[str, Any],
+    *,
+    max_angles: int = 12,
+) -> Any:
+    """Return a LearnedAnglePolicy in Mode Z when source placements exist, else base_policy."""
+    if not base_policy.continuous_allowed or not source_placed_tuples:
+        return base_policy
+    learned = extract_learned_build_orientations(
+        source_placed_tuples, pieces, base_policy, max_angles=max_angles
+    )
+    return LearnedAnglePolicy(base_policy, learned)
+
+
+# ======================================================================
+# wp26 Direction B: Mode S (0 deg) & Mode B (0/180 deg) Direct + Slates
+# ======================================================================
+
+def choose_bs_direct_target(
+    target_n: int,
+    ub: int,
+    per_set: int,
+    guess: int,
+    *,
+    max_direct_pieces: int = 320,
+    max_macro_pieces: int = 220,
+) -> tuple[str, int]:
+    """Choose either a direct full-n strip build or a larger macro-tile for locked Mode B/S."""
+    tn = max(1, min(int(ub), int(target_n)))
+    ps = max(1, int(per_set))
+    if tn * ps <= int(max_direct_pieces):
+        return ("direct", tn)
+    k_macro = max(int(guess) + 1, min(int(ub), max(1, int(max_macro_pieces) // ps)))
+    if k_macro >= tn:
+        k_macro = max(1, tn // 2)
+    return ("macro", int(k_macro))
+
+
+def discover_bs_slates(
+    pieces: dict[str, Any],
+    width: float,
+    policy: OrientationPolicy,
+    *,
+    max_slates: int = 3,
+    min_mbr_gain: float = 1.025,
+) -> list[Any]:
+    """Discover legal fixed-angle concave-interlocking pair slates for locked Mode S (0) or B (0/180)."""
+    import super_piece as sp
+    from shapely.affinity import translate as shp_translate
+    from shapely.ops import unary_union
+
+    if policy.mode not in ("B", "S") or policy.tilt_deg > 1e-9:
+        return []
+    legal_pairs = [(0.0, 0.0)] if policy.mode == "S" else [(0.0, 0.0), (0.0, 180.0)]
+
+    poly_items = sorted(
+        [(pid, p) for pid, p in pieces.items() if not getattr(p, "radius", 0)],
+        key=lambda kv: (-float(kv[1].area), kv[0]),
+    )[:6]
+    if not poly_items:
+        return []
+
+    max_y_allowed = float(width) - 2.0 * tv2.SEPARATION_BUILD - 1.0
+    fracs = (-0.45, -0.30, -0.15, 0.0, 0.15, 0.30, 0.45)
+    cands: list[Any] = []
+
+    for i in range(len(poly_items)):
+        pid_a, piece_a = poly_items[i]
+        va = list(piece_a.vertices)
+        mrr_a = float(Polygon(va).minimum_rotated_rectangle.area)
+        for j in range(i, len(poly_items)):
+            pid_b, piece_b = poly_items[j]
+            if pid_a == pid_b and int(piece_a.quantity) < 2:
+                continue
+            vb = list(piece_b.vertices)
+            mrr_b = float(Polygon(vb).minimum_rotated_rectangle.area)
+            area_sum = float(piece_a.area + piece_b.area)
+            base_fill = area_sum / max(1e-9, mrr_a + mrr_b)
+
+            best_local: tuple[float, float, float, float, float, float, float, Polygon, Polygon] | None = None
+            for rot_a, rot_b in legal_pairs:
+                pts_a = sp._rot_pts(va, rot_a)
+                ax0 = min(x for x, _ in pts_a)
+                ay0 = min(y for _, y in pts_a)
+                pa = Polygon([(x - ax0, y - ay0) for x, y in pts_a])
+                ah = pa.bounds[3] - pa.bounds[1]
+
+                pts_b = sp._rot_pts(vb, rot_b)
+                bx0 = min(x for x, _ in pts_b)
+                by0 = min(y for _, y in pts_b)
+                pb = Polygon([(x - bx0, y - by0) for x, y in pts_b])
+
+                for frac in fracs:
+                    dy = frac * ah
+                    dx = sp._slide_x_pair(pa, pb, dy, sp.PAIR_GAP)
+                    pb_pos = shp_translate(pb, xoff=dx, yoff=dy)
+                    ux0 = min(pa.bounds[0], pb_pos.bounds[0])
+                    uy0 = min(pa.bounds[1], pb_pos.bounds[1])
+                    uy1 = max(pa.bounds[3], pb_pos.bounds[3])
+                    ph = uy1 - uy0
+                    if ph > max_y_allowed:
+                        continue
+                    union_ab = unary_union([pa, pb_pos])
+                    fill = sp._mbr_fill(union_ab, area_sum)
+                    if best_local is None or fill > best_local[0]:
+                        pa_n = shp_translate(pa, xoff=-ux0, yoff=-uy0)
+                        pb_n = shp_translate(pb_pos, xoff=-ux0, yoff=-uy0)
+                        best_local = (
+                            fill,
+                            rot_a,
+                            -ax0 - ux0,
+                            -ay0 - uy0,
+                            rot_b,
+                            -bx0 + dx - ux0,
+                            -by0 + dy - uy0,
+                            pa_n,
+                            pb_n,
+                        )
+            if best_local is None:
+                continue
+            fill, rot_a, dax, day, rot_b, dbx, dby, pa_n, pb_n = best_local
+            gain_ratio = fill / max(1e-9, base_fill)
+            if gain_ratio < float(min_mbr_gain):
+                continue
+            bridged = sp._bridge_two_polygons(pa_n, pb_n)
+            if not bridged:
+                continue
+            cands.append(
+                sp.SuperPieceSpec(
+                    super_id=f"slate_{policy.mode}_{pid_a}_{pid_b}",
+                    vertices=bridged,
+                    members=(
+                        sp.SuperMember(pid_a, rot_a, dax, day),
+                        sp.SuperMember(pid_b, rot_b, dbx, dby),
+                    ),
+                    area=area_sum,
+                    mbr_fill_ratio=fill,
+                    gain_ratio=gain_ratio,
+                )
+            )
+
+    cands.sort(key=lambda s: (-s.gain_ratio, s.super_id))
+    used_ids: set[str] = set()
+    picked: list[Any] = []
+    for spec in cands:
+        m_ids = {spec.members[0].piece_id, spec.members[1].piece_id}
+        if m_ids & used_ids:
+            continue
+        picked.append(spec)
+        used_ids.update(m_ids)
+        if len(picked) >= int(max_slates):
+            break
+    return picked
+
+
+def build_bs_slate_tile(
+    spyrrow_mod: Any,
+    problem: dict[str, Any],
+    pieces: dict[str, Any],
+    counts: dict[str, int],
+    slates: list[Any],
+    *,
+    sets: int,
+    seconds: int,
+    seed: int,
+    workers: int,
+    policy: OrientationPolicy,
+    validate_fn: Any,
+    tag: str = "bs_slate",
+) -> tv2.Tile | None:
+    """Pack with locked-angle pair slates, dissolve algebraically, then squeeze real pieces."""
+    if not slates or seconds < 4:
+        return None
+    b_sec = max(2, int(round(seconds * 0.72)))
+    sq_sec = max(0, int(seconds) - b_sec - 1)
+    td = tv2.build_tile_super_piece_spyrrow(
+        spyrrow_mod,
+        problem,
+        pieces,
+        counts,
+        slates,
+        sets=sets,
+        seconds=b_sec,
+        seed=seed,
+        workers=workers,
+        policy=policy,
+        validate_fn=validate_fn,
+        separation=tv2.SEPARATION_BUILD,
+        tag=f"{tag}_d",
+    )
+    if td is None:
+        return None
+    if sq_sec < 3:
+        return td
+    tsq = tv2.squeeze_placed_spyrrow(
+        spyrrow_mod,
+        problem,
+        pieces,
+        td.placed[0],
+        td.extent,
+        td.counts,
+        sets=sets,
+        seconds=sq_sec,
+        seed=seed + 101,
+        workers=workers,
+        policy=policy,
+        validate_fn=validate_fn,
+        start_relief=td.relief,
+        exploration_s=min(2, sq_sec - 1),
+        tag=f"{tag}_sq",
+    )
+    if tsq is not None and tsq.extent < td.extent - 0.02:
+        return tsq
+    return td
+
+
+def direct_bs_solve(
+    spyrrow_mod: Any,
+    problem: dict[str, Any],
+    pieces: dict[str, Any],
+    *,
+    target_n: int,
+    seconds: int,
+    seed: int,
+    workers: int,
+    policy: OrientationPolicy,
+    validate_fn: Any,
+    bold_squeeze: bool = True,
+    tag: str = "bs_direct",
+) -> tuple[tv2.Tile | None, dict[str, Any]]:
+    """Direct full-n / macro-tile discrete build + squeeze for locked Mode B/S."""
+    t0 = time.monotonic()
+    if seconds < 6:
+        return None, {"ok": False, "reason": "budget_too_small"}
+    counts = {pid: int(p.quantity) * int(target_n) for pid, p in pieces.items()}
+    disc_s = max(3, int(round(seconds * 0.72)))
+    sq_s = max(0, int(seconds) - disc_s - 1)
+    td = tv2.build_tile_spyrrow(
+        spyrrow_mod,
+        problem,
+        pieces,
+        counts,
+        sets=target_n,
+        seconds=disc_s,
+        seed=seed,
+        workers=workers,
+        policy=policy,
+        validate_fn=validate_fn,
+        separation=tv2.SEPARATION_BUILD,
+        tag=f"{tag}_d_n{target_n}",
+    )
+    if td is None:
+        return None, {"ok": False, "reason": "disc_failed", "wall_s": round(time.monotonic() - t0, 2)}
+    best_t = td
+    if sq_s >= 4:
+        ov_bold = dict(
+            expl_step=0.012,
+            cmpr_strikes=3,
+            cmpr_iters=18,
+            cmpr_step0=0.008,
+            cmpr_step1=0.00005,
+            cmpr_decay=0.82,
+            cmpr_recover=2,
+        ) if bold_squeeze else None
+        tsq = tv2.squeeze_placed_spyrrow(
+            spyrrow_mod,
+            problem,
+            pieces,
+            td.placed[0],
+            td.extent,
+            td.counts,
+            sets=target_n,
+            seconds=sq_s,
+            seed=seed + 101,
+            workers=workers,
+            policy=policy,
+            validate_fn=validate_fn,
+            start_relief=td.relief,
+            exploration_s=min(3, sq_s - 1),
+            custom_overrides=ov_bold,
+            tag=f"{tag}_sq_n{target_n}",
+        )
+        if tsq is not None and tsq.extent < best_t.extent - 0.02:
+            best_t = tsq
+    return best_t, {
+        "ok": True,
+        "disc_len": round(td.extent, 2),
+        "final_len": round(best_t.extent, 2),
+        "bold_squeeze": bool(bold_squeeze),
+        "wall_s": round(time.monotonic() - t0, 2),
+    }

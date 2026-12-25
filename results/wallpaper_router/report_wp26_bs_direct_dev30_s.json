@@ -1,0 +1,176 @@
+{
+  "description": "DEV30 Mode S confirmation wave wp26-bs-direct-dev30-s (60 pairs, seeds 42, 271828): wp21_flat_only vs wp26_bs_direct.",
+  "run_tag": "wp26-bs-direct-dev30-s",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "pairs_collected": 60,
+  "overall": {
+    "n": 60,
+    "wins": 1,
+    "ties": 56,
+    "losses": 3,
+    "heavy_losses_le_-2": 0,
+    "dn": -2,
+    "base_cov": 76.4961,
+    "new_cov": 76.3644,
+    "delta_cov_pp": -0.1316,
+    "ci95_pp": [
+      -0.3724,
+      0.0642
+    ],
+    "p_pos": 0.0886,
+    "tied_n_with_next_len": 56,
+    "tied_mean_d_next_len_mm": -5.565,
+    "invalid": {
+      "base": 0,
+      "new": 0
+    },
+    "timeouts": {
+      "base": 0,
+      "new": 0
+    },
+    "ori_ok": {
+      "base": 60,
+      "new": 60
+    },
+    "max_wall_s": {
+      "base": 290.6413,
+      "new": 285.9126
+    },
+    "min_gap_lb_mm": {
+      "base": 1.0006,
+      "new": 1.008445
+    }
+  },
+  "by_mode": {
+    "S": {
+      "n": 60,
+      "wins": 1,
+      "ties": 56,
+      "losses": 3,
+      "heavy_losses_le_-2": 0,
+      "dn": -2,
+      "base_cov": 76.4961,
+      "new_cov": 76.3644,
+      "delta_cov_pp": -0.1316,
+      "ci95_pp": [
+        -0.3724,
+        0.0642
+      ],
+      "p_pos": 0.0886,
+      "tied_n_with_next_len": 56,
+      "tied_mean_d_next_len_mm": -5.565,
+      "invalid": {
+        "base": 0,
+        "new": 0
+      },
+      "timeouts": {
+        "base": 0,
+        "new": 0
+      },
+      "ori_ok": {
+        "base": 60,
+        "new": 60
+      },
+      "max_wall_s": {
+        "base": 290.6413,
+        "new": 285.9126
+      },
+      "min_gap_lb_mm": {
+        "base": 1.0006,
+        "new": 1.008445
+      }
+    }
+  },
+  "telemetry": {
+    "fine_angle_p2_calls": 0,
+    "phase2_rhos": {
+      "p1": {
+        "n_base": 0,
+        "base_mean": null,
+        "n_trial": 0,
+        "trial_mean": null
+      },
+      "p2": {
+        "n_base": 0,
+        "base_mean": null,
+        "n_trial": 0,
+        "trial_mean": null
+      },
+      "flat": {
+        "n_base": 0,
+        "base_mean": null,
+        "n_trial": 0,
+        "trial_mean": null
+      }
+    },
+    "bs_direct_calls": 234,
+    "bs_direct_ok": 234,
+    "bs_direct_adopted": 26,
+    "bs_slate_calls": 24,
+    "bs_slate_ok": 24,
+    "bs_slate_adopted": 0,
+    "bs_direct_p3_calls": 0,
+    "win_sources_base": {
+      "dp_p1a": 39,
+      "dp_p2": 9,
+      "dp_quick1": 5,
+      "p3_track_b_1": 5,
+      "p4_slp_highs": 1,
+      "p3_rescue_0": 1
+    },
+    "win_sources_trial": {
+      "dp_p1a": 36,
+      "p1a_bs_direct": 6,
+      "dp_quick1": 5,
+      "dp_p1b": 5,
+      "dp_p2": 5,
+      "p3_track_b_1": 3
+    }
+  },
+  "nonzero_pairs": [
+    {
+      "case": "set_000164",
+      "mode": "S",
+      "base_variant": "wp21_flat_only",
+      "seed": 42,
+      "dn": 1,
+      "dp": 2.600401,
+      "base_n": 30,
+      "new_n": 31,
+      "d_next_len_mm": null
+    },
+    {
+      "case": "set_000164",
+      "mode": "S",
+      "base_variant": "wp21_flat_only",
+      "seed": 271828,
+      "dn": -1,
+      "dp": -2.600401,
+      "base_n": 31,
+      "new_n": 30,
+      "d_next_len_mm": null
+    },
+    {
+      "case": "set_000745",
+      "mode": "S",
+      "base_variant": "wp21_flat_only",
+      "seed": 271828,
+      "dn": -1,
+      "dp": -3.948951,
+      "base_n": 21,
+      "new_n": 20,
+      "d_next_len_mm": null
+    },
+    {
+      "case": "set_000745",
+      "mode": "S",
+      "base_variant": "wp21_flat_only",
+      "seed": 42,
+      "dn": -1,
+      "dp": -3.948951,
+      "base_n": 21,
+      "new_n": 20,
+      "d_next_len_mm": null
+    }
+  ]
+}

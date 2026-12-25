@@ -1,0 +1,199 @@
+{
+  "description": "Confirmation wave wp26-bs-direct-rg2-s271828 (62 pairs, fresh seed=271828): Mode B vs wp22_final_z, Mode S vs wp21_flat_only.",
+  "run_tag": "wp26-bs-direct-rg2-s271828",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "pairs_collected": 62,
+  "overall": {
+    "n": 62,
+    "wins": 2,
+    "ties": 60,
+    "losses": 0,
+    "heavy_losses_le_-2": 0,
+    "dn": 2,
+    "base_cov": 77.1864,
+    "new_cov": 77.4605,
+    "delta_cov_pp": 0.2741,
+    "ci95_pp": [
+      0.0,
+      0.6856
+    ],
+    "p_pos": 0.87,
+    "tied_n_with_next_len": 57,
+    "tied_mean_d_next_len_mm": -35.755,
+    "invalid": {
+      "base": 0,
+      "new": 0
+    },
+    "timeouts": {
+      "base": 0,
+      "new": 0
+    },
+    "ori_ok": {
+      "base": 62,
+      "new": 62
+    },
+    "max_wall_s": {
+      "base": 289.5891,
+      "new": 283.1515
+    },
+    "min_gap_lb_mm": {
+      "base": 1.008327,
+      "new": 1.008688
+    }
+  },
+  "by_mode": {
+    "B": {
+      "n": 31,
+      "wins": 1,
+      "ties": 30,
+      "losses": 0,
+      "heavy_losses_le_-2": 0,
+      "dn": 1,
+      "base_cov": 79.7468,
+      "new_cov": 80.0212,
+      "delta_cov_pp": 0.2744,
+      "ci95_pp": [
+        0.0,
+        0.8231
+      ],
+      "p_pos": 0.6399,
+      "tied_n_with_next_len": 27,
+      "tied_mean_d_next_len_mm": -46.501,
+      "invalid": {
+        "base": 0,
+        "new": 0
+      },
+      "timeouts": {
+        "base": 0,
+        "new": 0
+      },
+      "ori_ok": {
+        "base": 31,
+        "new": 31
+      },
+      "max_wall_s": {
+        "base": 283.3752,
+        "new": 282.9825
+      },
+      "min_gap_lb_mm": {
+        "base": 1.008327,
+        "new": 1.008688
+      }
+    },
+    "S": {
+      "n": 31,
+      "wins": 1,
+      "ties": 30,
+      "losses": 0,
+      "heavy_losses_le_-2": 0,
+      "dn": 1,
+      "base_cov": 74.626,
+      "new_cov": 74.8998,
+      "delta_cov_pp": 0.2738,
+      "ci95_pp": [
+        0.0,
+        0.8213
+      ],
+      "p_pos": 0.6328,
+      "tied_n_with_next_len": 30,
+      "tied_mean_d_next_len_mm": -26.083,
+      "invalid": {
+        "base": 0,
+        "new": 0
+      },
+      "timeouts": {
+        "base": 0,
+        "new": 0
+      },
+      "ori_ok": {
+        "base": 31,
+        "new": 31
+      },
+      "max_wall_s": {
+        "base": 289.5891,
+        "new": 283.1515
+      },
+      "min_gap_lb_mm": {
+        "base": 1.009048,
+        "new": 1.0088
+      }
+    }
+  },
+  "telemetry": {
+    "fine_angle_p2_calls": 0,
+    "phase2_rhos": {
+      "p1": {
+        "n_base": 10,
+        "base_mean": 0.83346,
+        "n_trial": 11,
+        "trial_mean": 0.83748
+      },
+      "p2": {
+        "n_base": 16,
+        "base_mean": 0.84495,
+        "n_trial": 18,
+        "trial_mean": 0.84987
+      },
+      "flat": {
+        "n_base": 16,
+        "base_mean": 0.82959,
+        "n_trial": 18,
+        "trial_mean": 0.83371
+      }
+    },
+    "bs_direct_calls": 185,
+    "bs_direct_ok": 194,
+    "bs_direct_adopted": 25,
+    "bs_slate_calls": 27,
+    "bs_slate_ok": 27,
+    "bs_slate_adopted": 2,
+    "bs_direct_p3_calls": 9,
+    "win_sources_base": {
+      "dp_quick1": 26,
+      "dp_p1a": 18,
+      "dp_p2": 7,
+      "p3_track_b_1": 3,
+      "none": 3,
+      "p1_direct_p1a": 2,
+      "p3_track_b_3": 1,
+      "p2_direct_p2": 1,
+      "p3_track_a_2": 1
+    },
+    "win_sources_trial": {
+      "dp_quick1": 25,
+      "dp_p1a": 15,
+      "p2_bs_direct_2cpu": 5,
+      "p1a_bs_direct": 5,
+      "none": 3,
+      "p1_direct_p1a": 2,
+      "p3_track_b_1": 2,
+      "p2w_bs_direct": 1,
+      "p2_direct_p2": 1,
+      "p1b_bs_slate": 1
+    }
+  },
+  "nonzero_pairs": [
+    {
+      "case": "rg2_080_fs_chinos_L_rotB",
+      "mode": "B",
+      "base_variant": "wp22_final_z",
+      "seed": 271828,
+      "dn": 1,
+      "dp": 8.505694,
+      "base_n": 9,
+      "new_n": 10,
+      "d_next_len_mm": null
+    },
+    {
+      "case": "rg2_024_rg_trousers_dress_XS_rotS",
+      "mode": "S",
+      "base_variant": "wp21_flat_only",
+      "seed": 271828,
+      "dn": 1,
+      "dp": 8.486557,
+      "base_n": 8,
+      "new_n": 9,
+      "d_next_len_mm": null
+    }
+  ]
+}

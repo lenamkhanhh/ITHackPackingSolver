@@ -1,10 +1,14 @@
 """Unified Finals entrypoint for ITHackPackingSolver.
 
-Routes every contest problem to the proven champion variant for its orientation mode
-and optional grainline tilt tolerance:
+Routes every contest problem to the proven champion variant for its orientation mode,
+optional grainline tilt tolerance, and direct-piece upper bound:
   - Mode Z (`360°` free):     `wp22_final_z`
-  - Mode B (`0° / 180°`):     `wp22_final_z` (exact lock) | `wp22_flat_tilt1` / `wp22_flat_tilt2`
-  - Mode S (`0°` one-way):    `wp21_flat_only` (exact lock) | `wp22_flat_tilt1` / `wp22_flat_tilt2`
+  - Mode B (`0° / 180°`):     `wp26_bs_direct` (exact lock, `ub*per_set <= 320`) |
+                              `wp22_final_z` (exact lock, `ub*per_set > 320`) |
+                              `wp22_flat_tilt1` / `wp22_flat_tilt2` (when `--tilt 1|2`)
+  - Mode S (`0°` one-way):    `wp26_bs_direct` (exact lock, `ub*per_set <= 320`) |
+                              `wp21_flat_only` (exact lock, `ub*per_set > 320`) |
+                              `wp22_flat_tilt1` / `wp22_flat_tilt2` (when `--tilt 1|2`)
 
 Grades the produced output with the unchanged official `checker/checker.py` and
 `solver/safety.py` (`margin_audit >= 1.0001 mm`).
@@ -33,10 +37,52 @@ for _p in (SCRIPT_DIR, FROZEN_DIR / "checker", FROZEN_DIR / "solver", FROZEN_DIR
         sys.path.insert(0, str(_p))
 
 CHECKER_SHA256 = "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b"
+BS_DIRECT_MAX_PIECES_UB = 320
 
 
-def select_finals_variant(mode: str, tilt_deg: float = 0.0) -> str:
-    """Select the proven finals variant for `(mode, tilt_deg)`."""
+def compute_max_pieces_ub(inp_data: dict[str, Any]) -> int | None:
+    """Return `floor(L*W / set_area) * pieces_per_kit`, or None if dimensions/areas are invalid."""
+    try:
+        length = float(inp_data["L"])
+        width = float(inp_data["W"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if length <= 0.0 or width <= 0.0 or not math.isfinite(length) or not math.isfinite(width):
+        return None
+    set_area = 0.0
+    per_set = 0
+    for p in inp_data.get("pieces", []):
+        qty = int(p.get("quantity", 1))
+        if qty <= 0:
+            continue
+        if p.get("radius"):
+            r = float(p["radius"])
+            area = math.pi * r * r
+        else:
+            verts = p.get("vertices") or []
+            if len(verts) < 3:
+                return None
+            acc = 0.0
+            n = len(verts)
+            for i in range(n):
+                x0, y0 = float(verts[i][0]), float(verts[i][1])
+                x1, y1 = float(verts[(i + 1) % n][0]), float(verts[(i + 1) % n][1])
+                acc += x0 * y1 - x1 * y0
+            area = 0.5 * abs(acc)
+        if area <= 0.0 or not math.isfinite(area):
+            return None
+        set_area += area * qty
+        per_set += qty
+    if set_area <= 0.0 or per_set <= 0:
+        return None
+    ub = math.floor((length * width) / set_area + 1e-6)
+    return int(ub * per_set)
+
+
+def select_finals_variant(
+    mode: str, tilt_deg: float = 0.0, *, max_pieces_ub: int | None = None
+) -> str:
+    """Select the proven finals variant for `(mode, tilt_deg, max_pieces_ub)`."""
     m = str(mode).upper()
     if m not in ("Z", "B", "S"):
         raise ValueError(f"Unsupported mode {mode!r}; expected Z, B, or S")
@@ -49,6 +95,8 @@ def select_finals_variant(mode: str, tilt_deg: float = 0.0) -> str:
         return "wp22_flat_tilt2"
     if tilt >= 1.0:
         return "wp22_flat_tilt1"
+    if max_pieces_ub is not None and int(max_pieces_ub) <= BS_DIRECT_MAX_PIECES_UB:
+        return "wp26_bs_direct"
     return "wp22_final_z" if m == "B" else "wp21_flat_only"
 
 
@@ -85,7 +133,8 @@ def main() -> int:
 
     inp_data = load_json_text(args.input.resolve().read_text(encoding="utf-8-sig"))
     mode = resolve_mode(inp_data, args.mode)
-    variant = select_finals_variant(mode, args.tilt)
+    max_pieces_ub = compute_max_pieces_ub(inp_data)
+    variant = select_finals_variant(mode, args.tilt, max_pieces_ub=max_pieces_ub)
     events_path = args.events.resolve() if args.events else args.output.resolve().with_suffix(".events.jsonl")
     logger = tw.EventLogger(events_path)
 
@@ -107,6 +156,7 @@ def main() -> int:
         "output": str(args.output),
         "mode": mode,
         "tilt_deg": float(args.tilt),
+        "max_pieces_ub": max_pieces_ub,
         "variant": variant,
         "budget_s": float(args.budget),
         "seed": int(args.seed),
