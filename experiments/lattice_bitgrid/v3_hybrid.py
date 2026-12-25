@@ -39,7 +39,10 @@ REPO_ROOT = w.REPO_ROOT
 LOCAL_PATCHED = Path(r"D:\.Code\ITHackPackingSolver\bench\work\runtime\patched")
 RESERVE_S = 9.0          # kept free before the budget ends (final grading, write, exit); seq 4 hit 301.1 s with 6
 SLP_REACH_MM = 25.0      # HiGHS SLP finisher when L < length <= L + this (frozen bolt_z300/slp_compact.py)
-SWITCH_GAIN_MM = 25.0    # a warm start whose last chunk gained less than this is replaced by a fresh one
+SWITCH_GAIN_MM = 20.0    # a warm start whose last chunk gained less than this ...
+SWITCH_ABOVE_MM = 30.0   # ... while still this far above L is replaced by a fresh one (seq 5: 4/5 losses never switched)
+HOPELESS_MM = 150.0      # after one chunk, a warm start still this far above L is replaced at once
+SWITCH_BUILD_S = 15.0    # Rust time for a replacement warm start
 MIN_CHUNK_S = 8          # shortest sparrow call worth starting
 CHUNK_S = 60             # one sparrow call; the next one warm-starts from its result
 
@@ -209,7 +212,7 @@ def solve(inp: Path, out: Path, *, budget: float, seed: int, mode: str, tilt: fl
         slp = None
     best_next = None
 
-    def build_ext(target: int, s: int, extra: float) -> tuple[list[dict], list[int], float]:
+    def build_ext(target: int, s: int, extra: float, secs: float | None = None) -> tuple[list[dict], list[int], float]:
         """Phase B: Rust on a longer, 1 mm narrower sheet -> (placements, complete kit ids, L_ext)."""
         ext = dict(base)
         ext["L"] = round(min(L * 1.3, L * (target + 0.6 + extra) / max(1, target - 1)), 3)
@@ -220,7 +223,7 @@ def solve(inp: Path, out: Path, *, budget: float, seed: int, mode: str, tilt: fl
             old = os.environ.get("V3_STRATEGIES")
             if env_strat:
                 os.environ["V3_STRATEGIES"] = env_strat
-            bud_b = max(4.0, min(phase_b_s, deadline - time.monotonic() - MIN_CHUNK_S))
+            bud_b = max(4.0, min(secs if secs is not None else phase_b_s, deadline - time.monotonic() - MIN_CHUNK_S))
             info = run_rust(binary, p_in, p_out, budget_s=bud_b, seed=s, mode=mode_r, tilt=float(tilt),
                             threads=threads)
             if env_strat:
@@ -339,14 +342,16 @@ def solve(inp: Path, out: Path, *, budget: float, seed: int, mode: str, tilt: fl
             gain = last_len - cur_len
             last_len = cur_len
             on_track += 1
-            if not (on_track >= 2 and gain < SWITCH_GAIN_MM and cur_len > L + SLP_REACH_MM):
+            stalled = on_track >= 2 and gain < SWITCH_GAIN_MM and cur_len > L + SWITCH_ABOVE_MM
+            hopeless = on_track >= 1 and cur_len > L + HOPELESS_MM
+            if not (stalled or hopeless):
                 continue
         # stalled: a fresh warm start (new Rust seed, a little more room) when enough time is left for it
-        if deadline - time.monotonic() < phase_b_s + 2 * MIN_CHUNK_S + 40 or track >= 3:
+        if deadline - time.monotonic() < SWITCH_BUILD_S + CHUNK_S + 10 or track >= 3:
             if on_track >= 99:
                 break
             continue
-        p2, k2, _ = build_ext(t, seed + 17 * track + 3, 0.15 * track)
+        p2, k2, _ = build_ext(t, seed + 17 * track + 3, 0.15 * track, SWITCH_BUILD_S)
         track += 1
         if len(k2) >= t:
             ext_pl, kits = p2, k2
