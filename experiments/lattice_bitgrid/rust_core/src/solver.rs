@@ -99,7 +99,9 @@ pub struct Strategy {
 /// Registry. Primaries rotate across workers and attempts (a portfolio over threads); fallbacks run
 /// only until the first success.
 pub static STRATEGIES: &[Strategy] = &[
-    Strategy { name: "stack_fill", run: crate::strat_stack::stack_fill, primary: true, in_default: false },
+    // default since GHA seq 3 (300 s, 30 DEV30 cases: 539 vs 535 sets, 4 wins / 26 ties / 0 losses vs the
+    // old default) and the S4-C row zipper (local 8 cases 30 s: 147 vs 145)
+    Strategy { name: "stack_fill", run: crate::strat_stack::stack_fill, primary: true, in_default: true },
     Strategy { name: "lattice_rr", run: crate::strat_rr::lattice_rr, primary: true, in_default: false },
     Strategy { name: "rr_next", run: crate::strat_next::rr_next, primary: true, in_default: false },
     Strategy { name: "lattice_fill", run: crate::strat_lattice::lattice_fill, primary: true, in_default: true },
@@ -789,7 +791,7 @@ mod tests {
     fn strategy_selection_default_opt_in_and_fallbacks() {
         let names = |v: Vec<&'static Strategy>| v.iter().map(|s| s.name).collect::<Vec<_>>();
         let def = names(select_strategies(None));
-        assert!(def.contains(&"lattice_fill") && def.contains(&"bl_greedy"));
+        assert!(def.contains(&"lattice_fill") && def.contains(&"bl_greedy") && def.contains(&"stack_fill"));
         assert!(!def.contains(&"lattice_rr"), "opt-in strategies stay out of the default portfolio");
         assert_eq!(names(select_strategies(Some("  "))), def);
         assert_eq!(names(select_strategies(Some("typo"))), def);
