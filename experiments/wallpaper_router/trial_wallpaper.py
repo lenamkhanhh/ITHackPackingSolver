@@ -66,6 +66,16 @@ SQUEEZE_OVERRIDES_RAZOR = dict(
     cmpr_recover=2,
 )
 
+SQUEEZE_OVERRIDES_BOLD_ESCAPE = dict(
+    expl_step=0.012,
+    cmpr_strikes=3,
+    cmpr_iters=18,
+    cmpr_step0=0.008,
+    cmpr_step1=0.00005,
+    cmpr_decay=0.82,
+    cmpr_recover=2,
+)
+
 VARIANT_PROFILES: dict[str, dict[str, Any]] = {
     "wp1_router_base": {
         "gate_pp": 0.0065,
@@ -418,7 +428,95 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "wp23_cc_final_max_s": 12,
         "wp23_cc_final_reserve_s": 8.0,
     },
+    # --- wp24_bj_div: wp22_final_z + BJ-2 structural multi-start diversity + BJ-3 area-gated big-set reach + Mode-S flat router ---
+    "wp24_bj_div": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 45.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "tight_y_rescue": True,
+        "clean_flat_guard": True,
+        "wall_override_pp": 0.020,
+        "safe_deadline": True,
+        "rem_rebuild_quick": True,
+        "mode_s_flat_only": True,
+        "alt_strip_pool": True,
+        "adaptive_bigset_reach": True,
+    },
 }
+
+
+def strip_family_key(src: str | None) -> str:
+    """Map a strip source tag to its structural family (`p1`, `p2`, or `flat`)."""
+    s = str(src or "").lower()
+    if s == "p1" or s.startswith(("p1_unr_", "p1_direct_", "p3_tw_p1_")):
+        return "p1"
+    if s == "p2" or s.startswith(("p2_unr_", "p2_direct_p", "p3_tw_p2_")):
+        return "p2"
+    return "flat"
+
+
+def adaptive_reaches(
+    length: float,
+    width: float,
+    set_area: float,
+    target_n: int,
+    enabled: bool,
+) -> tuple[float, float, float]:
+    """Return `(periodic_reach, squeeze_reach_all, rescue_mm)`.
+
+    When `enabled`, relaxes hard length caps ONLY for physically feasible large-kit cases
+    (`set_area / (L*W) >= 0.06` and `target_n * set_area / (L*W) <= 0.90`) and scales
+    rescue reach proportionally on longer factory rolls.
+    """
+    if not enabled:
+        return PERIODIC_REACH, SQUEEZE_REACH_ALL, 45.0
+    sheet_area = max(1e-6, float(length) * float(width))
+    set_frac = float(set_area) / sheet_area
+    next_util = (float(target_n) * float(set_area)) / sheet_area
+    is_bigset_feasible = set_frac >= 0.06 and next_util <= 0.90
+    per_reach = 1.045 if is_bigset_feasible else PERIODIC_REACH
+    sq_reach = 1.080 if is_bigset_feasible else SQUEEZE_REACH_ALL
+    res_mm = max(45.0, 0.012 * float(length)) if is_bigset_feasible else max(45.0, 0.009 * float(length))
+    return per_reach, sq_reach, res_mm
+
+
+def update_diverse_strip_pool(
+    best_pool: dict[int, tuple[float, Any, Any, Any, str]],
+    alt_pool: dict[int, tuple[float, Any, Any, Any, str]],
+    best_fams: dict[int, str],
+    alt_fams: dict[int, str],
+    tn: int,
+    cand: tuple[float, Any, Any, Any, str],
+    *,
+    fam: str | None = None,
+) -> None:
+    """Keep the shortest strip in `best_pool[tn]` and the shortest structurally distinct strip in `alt_pool[tn]`."""
+    new_fam = fam if fam is not None else strip_family_key(cand[4])
+    cur = best_pool.get(tn)
+    if cur is None:
+        best_pool[tn] = cand
+        best_fams[tn] = new_fam
+        return
+    cur_fam = best_fams.get(tn, strip_family_key(cur[4]))
+    if cand[0] < cur[0] - 0.02:
+        if cur_fam != new_fam:
+            old_alt = alt_pool.get(tn)
+            if old_alt is None or cur[0] < old_alt[0] - 0.02:
+                alt_pool[tn] = cur
+                alt_fams[tn] = cur_fam
+        best_pool[tn] = cand
+        best_fams[tn] = new_fam
+    elif new_fam != cur_fam:
+        old_alt = alt_pool.get(tn)
+        if old_alt is None or cand[0] < old_alt[0] - 0.02:
+            alt_pool[tn] = cand
+            alt_fams[tn] = new_fam
 
 
 def wp23_cc_final_reserve_s(prof: dict[str, Any]) -> float:
@@ -782,6 +880,11 @@ def solve_wallpaper_router(
     wp23_cc_final = bool(prof.get("wp23_cc_final", False))
     wp23_cc_final_reach = float(prof.get("wp23_cc_final_reach_mm", 60.0))
     wp23_cc_final_max_s = float(prof.get("wp23_cc_final_max_s", 12))
+    mode_s_flat_only = bool(prof.get("mode_s_flat_only", False))
+    alt_strip_pool = bool(prof.get("alt_strip_pool", False))
+    adaptive_bigset_reach = bool(prof.get("adaptive_bigset_reach", False))
+    if mode_s_flat_only and mode == "S":
+        use_wallpaper = False
     if cavity_on:
         _cav_dir = SCRIPT_DIR.parent / "wp22_opus_r2" / "cavity"  # repo layout; on GHA cavity_lns.py sits next to trial.py
         if _cav_dir.is_dir() and str(_cav_dir) not in sys.path:
@@ -860,9 +963,23 @@ def solve_wallpaper_router(
     lib_all = tv2.TileLibrary(chain, set_area, width, max_per_sets=5)
 
     best_strip_all: dict[int, tuple[float, list[tv2.Tile], list[float], list[int], str]] = {}
+    alt_strip_all: dict[int, tuple[float, list[tv2.Tile], list[float], list[int], str]] = {}
+    best_strip_fams: dict[int, str] = {}
+    alt_strip_fams: dict[int, str] = {}
     best_strip_disc: dict[int, tuple[float, list[tv2.Tile], list[float], list[int], str]] = {}
     p1_tiles: list[up.PeriodicTile] = []
     p2_tiles: list[up.PeriodicTile] = []
+
+    def record_strip_all(
+        tn: int,
+        cand: tuple[float, list[tv2.Tile], list[float], list[int], str],
+        *,
+        fam: str | None = None,
+    ) -> None:
+        if not alt_strip_pool:
+            best_strip_all[tn] = cand
+            return
+        update_diverse_strip_pool(best_strip_all, alt_strip_all, best_strip_fams, alt_strip_fams, tn, cand, fam=fam)
 
     def _whole_counts(k: int) -> dict[str, int]:
         return {pid: int(p.quantity) * int(k) for pid, p in pieces.items()}
@@ -986,8 +1103,11 @@ def solve_wallpaper_router(
                     if inc.try_adopt(unr_tile.variants[0], f"{sym}_direct_{stage_tag}"):
                         continue
                 prev = best_strip_all.get(tn)
-                if prev is None or unr_tile.extent < prev[0] - 1e-3:
-                    best_strip_all[tn] = (unr_tile.extent, [unr_tile], [0.0], [0], f"{sym}_unr_{stage_tag}")
+                cand_u = (unr_tile.extent, [unr_tile], [0.0], [0], f"{sym}_unr_{stage_tag}")
+                if alt_strip_pool:
+                    record_strip_all(tn, cand_u, fam=sym)
+                elif prev is None or unr_tile.extent < prev[0] - 1e-3:
+                    best_strip_all[tn] = cand_u
                 break
 
     def evaluate_dp(stage_tag: str) -> None:
@@ -1013,8 +1133,11 @@ def solve_wallpaper_router(
             if m in dp_all:
                 used, seq_t, seq_o, seq_v = dp_all[m]
                 prev = best_strip_all.get(m)
-                if prev is None or used < prev[0] - 1e-3:
-                    best_strip_all[m] = (used, seq_t, seq_o, seq_v, f"all_{stage_tag}")
+                cand_a = (used, seq_t, seq_o, seq_v, f"all_{stage_tag}")
+                if alt_strip_pool:
+                    record_strip_all(m, cand_a, fam="flat")
+                elif prev is None or used < prev[0] - 1e-3:
+                    best_strip_all[m] = cand_a
             if m in dp_disc:
                 used, seq_t, seq_o, seq_v = dp_disc[m]
                 prev = best_strip_disc.get(m)
@@ -1763,8 +1886,10 @@ def solve_wallpaper_router(
     # ------------------------------------------------------------------
     tried_wall: dict[tuple[str, int], float] = {}
     tried_all: dict[int, float] = {}
+    tried_alt: dict[int, float] = {}
     tried_disc: dict[int, float] = {}
     rescue_cnt: dict[int, int] = {}
+    last_rescue_gain: dict[int, float] = {}
     p3_iter = 0
     cc_cnt: dict[int, int] = {}
     cc_tried: dict[int, float] = {}
@@ -1778,6 +1903,7 @@ def solve_wallpaper_router(
     while rem_s(squeeze_deadline) >= 11.0 and inc.best_n < ub:
         p3_iter += 1
         target_n = inc.best_n + 1
+        per_reach, sq_reach, res_mm = adaptive_reaches(length, width, set_area, target_n, adaptive_bigset_reach)
         if fin_reserve > 0.0:
             e_fr = best_overall_entry(target_n)
             near_fr = e_fr is not None and length < e_fr[0] <= length + wp23_cc_final_reach
@@ -1837,7 +1963,7 @@ def solve_wallpaper_router(
             tried_wall[(sym, target_n)] = bp.period
             cur_flat_src = cur_best_flat[4] if cur_best_flat is not None else None
             if wall_cand_passes_gate(
-                raw_est, cur_flat_len, length, core_margin_mm, PERIODIC_REACH, cur_flat_src, dual_wall_track
+                raw_est, cur_flat_len, length, core_margin_mm, per_reach, cur_flat_src, dual_wall_track
             ):
                 if r_p > 0 and rem_t is None and rem_s(squeeze_deadline) >= 34.0:
                     rt_b = tv2.build_tile_spyrrow(
@@ -1935,25 +2061,29 @@ def solve_wallpaper_router(
                                 return
                             continue
                     prev_a = best_strip_all.get(target_n)
-                    if prev_a is None or best_p_tile.extent < prev_a[0] - 0.02:
-                        best_strip_all[target_n] = (
-                            best_p_tile.extent,
-                            [best_p_tile],
-                            [0.0],
-                            [0],
-                            f"p3_tw_{sym}_{p3_iter}",
-                        )
+                    cand_w = (
+                        best_p_tile.extent,
+                        [best_p_tile],
+                        [0.0],
+                        [0],
+                        f"p3_tw_{sym}_{p3_iter}",
+                    )
+                    if alt_strip_pool:
+                        record_strip_all(target_n, cand_w, fam=sym)
+                    elif prev_a is None or best_p_tile.extent < prev_a[0] - 0.02:
+                        best_strip_all[target_n] = cand_w
 
         # Step 3.1: Track B+Fused Seam-Melt + whole_fwd + 180-deg rev!
         e_all = best_strip_all.get(target_n)
         if (
             can_squeeze
             and e_all is not None
-            and e_all[0] <= length * SQUEEZE_REACH_ALL
+            and e_all[0] <= length * sq_reach
             and e_all[0] < tried_all.get(target_n, math.inf) - 1.5
             and rem_s(squeeze_deadline) >= 14.0
         ):
             cur_len, cur_t, cur_o, cur_v, src_tag = e_all
+            cur_fam = best_strip_fams.get(target_n, strip_family_key(src_tag))
             tried_all[target_n] = cur_len
             tb_dl_perf = min(squeeze_deadline, time.monotonic() + 38.0) + mono_to_perf
             tb_fn = (
@@ -1986,7 +2116,7 @@ def solve_wallpaper_router(
                 stages=tr,
             )
             if new_len < cur_len - 0.02:
-                best_strip_all[target_n] = (new_len, new_t, new_o, new_v, f"p3_tb_{p3_iter}")
+                record_strip_all(target_n, (new_len, new_t, new_o, new_v, f"p3_tb_{p3_iter}"), fam=cur_fam)
             if new_len <= length - tv2.EPSILON:
                 doc = tv2.combine_chain_to_contest(new_t, new_o, new_v, pieces)
                 if inc.try_adopt(doc, f"p3_track_b_{p3_iter}"):
@@ -1994,6 +2124,61 @@ def solve_wallpaper_router(
                         logger.log("done", reason="reached_ub_p3b", best_n=inc.best_n)
                         return
                     continue
+
+        # Step 3.1b (alt_strip_pool only): Track B on structurally distinct runner-up family!
+        if alt_strip_pool and can_squeeze and inc.best_n < target_n:
+            e_alt = alt_strip_all.get(target_n)
+            e_best_now = best_strip_all.get(target_n)
+            if (
+                e_alt is not None
+                and e_alt[0] <= length * sq_reach
+                and (e_best_now is None or e_alt[0] <= e_best_now[0] + 45.0)
+                and e_alt[0] < tried_alt.get(target_n, math.inf) - 1.5
+                and rem_s(squeeze_deadline) >= 18.0
+            ):
+                alt_len, alt_t, alt_o, alt_v, alt_src = e_alt
+                alt_fam = alt_strip_fams.get(target_n, strip_family_key(alt_src))
+                tried_alt[target_n] = alt_len
+                tb_alt_dl = min(squeeze_deadline, time.monotonic() + 28.0) + mono_to_perf
+                tb_alt_fn = (
+                    wl.track_b_single_tile_tight_y
+                    if (tight_y_rescue and len(alt_t) == 1)
+                    else tv2.track_b_seam_squeeze
+                )
+                anew_len, anew_t, anew_o, anew_v, atr = tb_alt_fn(
+                    spyrrow_mod,
+                    data,
+                    pieces,
+                    alt_t,
+                    alt_o,
+                    alt_v,
+                    target_n=target_n,
+                    workers=workers,
+                    deadline=tb_alt_dl,
+                    policy=policy,
+                    validate_fn=validate_layout,
+                    seed_iter=seeds,
+                )
+                logger.log(
+                    "phase3_track_b_alt",
+                    iter=p3_iter,
+                    target_n=target_n,
+                    src=alt_src,
+                    fam=alt_fam,
+                    init_tiles=len(alt_t),
+                    before=round(alt_len, 2),
+                    after=round(anew_len, 2),
+                    stages=atr,
+                )
+                if anew_len < alt_len - 0.02:
+                    record_strip_all(target_n, (anew_len, anew_t, anew_o, anew_v, f"p3_tba_{p3_iter}"), fam=alt_fam)
+                if anew_len <= length - tv2.EPSILON:
+                    doc = tv2.combine_chain_to_contest(anew_t, anew_o, anew_v, pieces)
+                    if inc.try_adopt(doc, f"p3_track_b_alt_{p3_iter}"):
+                        if inc.best_n >= ub:
+                            logger.log("done", reason="reached_ub_p3ba", best_n=inc.best_n)
+                            return
+                        continue
 
         # Step 3.2: Track A Pure-Discrete Unlocked Cumulative Group Squeeze!
         e_disc = best_strip_disc.get(target_n)
@@ -2049,8 +2234,11 @@ def solve_wallpaper_router(
             if new_len < cur_len - 0.02:
                 best_strip_disc[target_n] = (new_len, new_t, new_o, new_v, f"p3_ta_{p3_iter}")
                 prev_a = best_strip_all.get(target_n)
-                if prev_a is None or new_len < prev_a[0] - 0.02:
-                    best_strip_all[target_n] = (new_len, new_t, new_o, new_v, f"p3_ta_{p3_iter}")
+                cand_ta = (new_len, new_t, new_o, new_v, f"p3_ta_{p3_iter}")
+                if alt_strip_pool:
+                    record_strip_all(target_n, cand_ta, fam="flat")
+                elif prev_a is None or new_len < prev_a[0] - 0.02:
+                    best_strip_all[target_n] = cand_ta
             if new_len <= length - tv2.EPSILON:
                 doc = tv2.combine_chain_to_contest(new_t, new_o, new_v, pieces)
                 if inc.try_adopt(doc, f"p3_track_a_{p3_iter}"):
@@ -2073,6 +2261,7 @@ def solve_wallpaper_router(
             and best_e is not None
             and (
                 length < best_e[0] <= length + 45.0
+                or (adaptive_bigset_reach and length < best_e[0] <= length + res_mm)
                 or (use_cc_step33 and length < best_e[0] <= length + wp23_cc_reach)
             )
             and rc < 3
@@ -2080,11 +2269,32 @@ def solve_wallpaper_router(
         ):
             rescue_cnt[target_n] = rc + 1
             cur_len, cur_t, cur_o, cur_v, src_tag = best_e
+            cur_fam = best_strip_fams.get(target_n, strip_family_key(src_tag))
             r_pad = 4.5 if (safe_deadline or (mode == "B" and tilt_deg > 0.0)) else 1.5
             r_sec = int(min(wp23_cc_sec if use_cc_step33 else 18, max(8, rem_b - r_pad)))
             rev_flag = bool(policy.allow_180_flip and (rc % 2 == 0))
             ov_res = SQUEEZE_OVERRIDES_RAZOR if (cur_len <= length + 18.0) else tv2.SQUEEZE_OVERRIDES_EXPLORE
+            expl_res = 3
             min_rel = rescue_min_relief(cur_len, length, rc, tight_margin_rescue)
+            res_mode = "normal"
+            if alt_strip_pool and not use_cc_step33:
+                if rc == 1 and last_rescue_gain.get(target_n, 0.0) < 2.0:
+                    alt_e = alt_strip_all.get(target_n)
+                    if alt_e is not None and alt_e[0] <= best_e[0] + 35.0:
+                        cur_len, cur_t, cur_o, cur_v, src_tag = alt_e
+                        cur_fam = alt_strip_fams.get(target_n, strip_family_key(src_tag))
+                        expl_res = 4
+                        ov_res = tv2.SQUEEZE_OVERRIDES_EXPLORE
+                        res_mode = "alt_start"
+                    else:
+                        expl_res = 6
+                        ov_res = SQUEEZE_OVERRIDES_BOLD_ESCAPE
+                        rev_flag = bool(policy.allow_180_flip)
+                        res_mode = "bold_escape"
+                elif rc == 2:
+                    ov_res = SQUEEZE_OVERRIDES_RAZOR
+                    min_rel = rescue_min_relief(cur_len, length, rc, True)
+                    res_mode = "razor_tight"
             if use_cc_step33:
                 sq_res, out_res = wl.whole_strip_cc_squeeze(
                     spyrrow_mod,
@@ -2136,7 +2346,7 @@ def solve_wallpaper_router(
                     seed=next(seeds),
                     policy=policy,
                     validate_fn=validate_layout,
-                    exploration_s=3,
+                    exploration_s=expl_res,
                     custom_overrides=ov_res,
                     reverse_strip=rev_flag,
                     min_start_relief=min_rel,
@@ -2155,7 +2365,7 @@ def solve_wallpaper_router(
                     seed=next(seeds),
                     policy=policy,
                     validate_fn=validate_layout,
-                    exploration_s=3,
+                    exploration_s=expl_res,
                     custom_overrides=ov_res,
                     reverse_strip=rev_flag,
                 )
@@ -2169,9 +2379,13 @@ def solve_wallpaper_router(
                 before=round(cur_len, 2),
                 after=round(out_res, 2) if math.isfinite(out_res) else None,
                 sec=r_sec,
+                **({"mode": res_mode, "fam": cur_fam} if alt_strip_pool else {}),
             )
+            gain_res = (cur_len - out_res) if (sq_res is not None and math.isfinite(out_res)) else 0.0
+            if alt_strip_pool:
+                last_rescue_gain[target_n] = max(0.0, gain_res)
             if sq_res is not None and out_res < cur_len - 0.02:
-                best_strip_all[target_n] = (out_res, [sq_res], [0.0], [0], f"p3_res_{rc}")
+                record_strip_all(target_n, (out_res, [sq_res], [0.0], [0], f"p3_res_{rc}"), fam=cur_fam)
                 if out_res <= length - tv2.EPSILON:
                     doc = tv2.combine_chain_to_contest([sq_res], [0.0], [0], pieces)
                     if inc.try_adopt(doc, f"p3_rescue_{rc}"):

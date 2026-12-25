@@ -41,7 +41,7 @@ class TestWp22Remfix(unittest.TestCase):
         self.assertIs(prof.pop("rem_rebuild_quick"), True)
         self.assertEqual(prof, WP21_CLEANFIX)
         for name, p in tw.VARIANT_PROFILES.items():
-            if name not in ("wp22_remfix", "wp22_final_z", "wp23_p3smart", "wp23_p3smart_dual", "wp23_cc_z", "wp23_cc_p33", "wp23_cc_p33x"):
+            if name not in ("wp22_remfix", "wp22_final_z", "wp23_p3smart", "wp23_p3smart_dual", "wp23_cc_z", "wp23_cc_p33", "wp23_cc_p33x", "wp24_bj_div"):
                 self.assertFalse(p.get("rem_rebuild_quick", False), name)
 
     def test_gate_old_rule_unchanged(self):

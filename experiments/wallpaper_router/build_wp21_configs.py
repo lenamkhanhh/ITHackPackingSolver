@@ -303,7 +303,7 @@ def encryption_block(secret_name: str = "MVP_ARTIFACT_KEY",
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "--suite", required=True, choices=["wp21_ablation", "confirm5", "dev100", "dev_extra", "mode_bs", "mini_garment", "realgarment_v2"]
+        "--suite", required=True, choices=["wp21_ablation", "confirm5", "dev100", "dev_extra", "mode_bs", "mini_garment", "realgarment_v2", "btc60_h2h"]
     )
     ap.add_argument("--run-tag", required=True)
     ap.add_argument("--variant", default="wp21_cleanfix")
@@ -487,8 +487,40 @@ def main() -> int:
                     "inputs": [f"{c['case']}.json"],
                     "params": {"mode": mode, "variant": args.variant, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
                 })
+    elif args.suite == "btc60_h2h":
+        runner_file = "bs_pair_runner.py"
+        input_dir = "../../bench/data/dev"
+        seeds = args.seeds or [42, 662607]
+        cases = build_dev100_cases(repo_root)
+        dev30_ids = {j["case"] for j in bc.build_dev_plan(repo_root, seeds=[42], budget=args.budget, smoke=False)["jobs"]}
+        variants_list = [f"modeZ_{args.base_variant}_vs_{args.variant}"]
+        for c_idx, c in enumerate(cases):
+            for s_idx, seed in enumerate(seeds):
+                job_id = f"h2h_{args.variant}__{c['case']}_{int(seed)}"
+                order = ["v1", "trial"][:: (-1 if (c_idx + s_idx) % 2 else 1)]
+                all_jobs.append({
+                    **c,
+                    "seed": int(seed),
+                    "in_dev30": c["case"] in dev30_ids,
+                    "mode": "Z",
+                    "base_variant": args.base_variant,
+                    "variant": args.variant,
+                    "variant_label": variants_list[0],
+                    "tilt_deg": 0.0,
+                    "job": job_id,
+                    "order": order,
+                    "slot": len(all_jobs) % n_accts,
+                })
+                orch_jobs.append({
+                    "batch_id": job_id,
+                    "estimated_s": args.budget * 2 + 60,
+                    "runs_per_job": 2,
+                    "solver_budget_s": args.budget,
+                    "inputs": [f"{c['case']}.json"],
+                    "params": {"mode": "Z", "base_variant": args.base_variant, "variant": args.variant, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
+                })
 
-    own_files = wants_own_files(args.cases, args.variants) or (args.suite == "realgarment_v2" and args.run_tag != "realgarment_v2")
+    own_files = wants_own_files(args.cases, args.variants) or (args.suite in ("realgarment_v2", "btc60_h2h") and args.run_tag != args.suite)
     plan_name, cfg_name = output_names(args.suite, args.run_tag, filtered=own_files)
     plan_doc = {
         "stage": args.suite,
