@@ -303,7 +303,7 @@ def encryption_block(secret_name: str = "MVP_ARTIFACT_KEY",
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "--suite", required=True, choices=["wp21_ablation", "confirm5", "dev100", "dev_extra", "mode_bs", "mini_garment", "realgarment_v2", "btc60_h2h"]
+        "--suite", required=True, choices=["wp21_ablation", "confirm5", "dev100", "dev_extra", "mode_bs", "mini_garment", "realgarment_v2", "rg2_z_vs_v1", "btc60_h2h"]
     )
     ap.add_argument("--run-tag", required=True)
     ap.add_argument("--variant", default="wp21_cleanfix")
@@ -487,6 +487,34 @@ def main() -> int:
                     "inputs": [f"{c['case']}.json"],
                     "params": {"mode": mode, "variant": args.variant, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
                 })
+    elif args.suite == "rg2_z_vs_v1":
+        runner_file = "sweep_pair_runner.py"
+        input_dir = "../../bench/data/realgarment_v2"
+        env_mode = "Z"
+        seeds = args.seeds or [42, 271828]
+        z_cases = [c for c in build_realgarment_v2_cases(repo_root) if c["mode"] == "Z"]
+        z_cases = filter_cases(z_cases, args.cases)
+        variants_list = [args.variant]
+        for c_idx, c in enumerate(z_cases):
+            for s_idx, seed in enumerate(seeds):
+                job_id = f"{args.variant}__{c['case']}_{int(seed)}"
+                order = ["v1", "trial"][:: (-1 if (c_idx + s_idx) % 2 else 1)]
+                all_jobs.append({
+                    **c,
+                    "seed": int(seed),
+                    "variant": args.variant,
+                    "job": job_id,
+                    "order": order,
+                    "slot": len(all_jobs) % n_accts,
+                })
+                orch_jobs.append({
+                    "batch_id": job_id,
+                    "estimated_s": args.budget * 2 + 60,
+                    "runs_per_job": 2,
+                    "solver_budget_s": args.budget,
+                    "inputs": [f"{c['case']}.json"],
+                    "params": {"variant": args.variant, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
+                })
     elif args.suite == "btc60_h2h":
         runner_file = "bs_pair_runner.py"
         input_dir = "../../bench/data/dev"
@@ -520,7 +548,7 @@ def main() -> int:
                     "params": {"mode": "Z", "base_variant": args.base_variant, "variant": args.variant, "case": c["case"], "group": c["group"], "seed": int(seed), "order": order},
                 })
 
-    own_files = wants_own_files(args.cases, args.variants) or (args.suite in ("realgarment_v2", "btc60_h2h") and args.run_tag != args.suite)
+    own_files = wants_own_files(args.cases, args.variants) or (args.suite in ("realgarment_v2", "rg2_z_vs_v1", "btc60_h2h") and args.run_tag != args.suite)
     plan_name, cfg_name = output_names(args.suite, args.run_tag, filtered=own_files)
     plan_doc = {
         "stage": args.suite,

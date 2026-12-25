@@ -39,6 +39,10 @@ def parse_events(path: Path) -> dict[str, Any]:
         "alt_start_calls": 0,
         "razor_tight_calls": 0,
         "direct_alt_wins": 0,
+        "geonest_calls": 0,
+        "geonest_improved": 0,
+        "geonest_gains_mm": [],
+        "direct_geonest_wins": 0,
     }
     if not path.is_file():
         return out
@@ -53,6 +57,15 @@ def parse_events(path: Path) -> dict[str, Any]:
             out["best_source"] = src
             if src and "track_b_alt" in str(src):
                 out["direct_alt_wins"] += 1
+            if src and "geonest" in str(src):
+                out["direct_geonest_wins"] += 1
+        elif et == "phase3_geonest_unpin":
+            out["geonest_calls"] += 1
+            aft = ev.get("after")
+            bef = ev.get("before")
+            if aft is not None and bef is not None and float(aft) < float(bef) - 0.5:
+                out["geonest_improved"] += 1
+                out["geonest_gains_mm"].append(round(float(bef) - float(aft), 3))
         elif et == "phase3_track_b_alt":
             out["alt_calls"] += 1
             aft = ev.get("after")
@@ -134,7 +147,11 @@ def main() -> int:
         "alt_start_calls": 0,
         "razor_tight_calls": 0,
         "direct_alt_wins": 0,
+        "geonest_calls": 0,
+        "geonest_improved": 0,
+        "direct_geonest_wins": 0,
     }
+    geonest_gains: list[float] = []
     for pf in pair_files:
         r = json.loads(pf.read_text(encoding="utf-8"))
         b_ev = parse_events(pf.parent / "v1" / "events.jsonl")
@@ -144,7 +161,10 @@ def main() -> int:
         r["_t_ev"] = t_ev
         for k in tel:
             tel[k] += int(t_ev[k])
+        geonest_gains.extend(t_ev["geonest_gains_mm"])
         rows.append(r)
+    tel["geonest_mean_gain_mm"] = round(sum(geonest_gains) / len(geonest_gains), 3) if geonest_gains else None
+    tel["geonest_max_gain_mm"] = round(max(geonest_gains), 3) if geonest_gains else None
 
     rows.sort(key=lambda x: (x["spec"]["case"], int(x["spec"]["seed"])))
     dev30 = [r for r in rows if r["spec"].get("in_dev30")]
@@ -164,6 +184,7 @@ def main() -> int:
             "alt_start_calls": r["_t_ev"]["alt_start_calls"],
             "bold_escape_calls": r["_t_ev"]["bold_escape_calls"],
             "razor_tight_calls": r["_t_ev"]["razor_tight_calls"],
+            "geonest_calls": r["_t_ev"]["geonest_calls"],
         }
         for r in rows
         if r["dn"] != 0

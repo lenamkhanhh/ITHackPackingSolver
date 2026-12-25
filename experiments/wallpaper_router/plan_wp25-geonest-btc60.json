@@ -1,0 +1,3371 @@
+{
+  "stage": "btc60_h2h",
+  "budget": 300,
+  "cpus": 3,
+  "checker": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "variants": [
+    "modeZ_wp22_final_z_vs_wp25_geonest_unpin"
+  ],
+  "jobs": [
+    {
+      "case": "set_000432",
+      "group": 0,
+      "family": "2219d16d8538fc32991c0b690eb1f1b9e782e4f2d6d2b1c40c6d4f53c8af7f41",
+      "sha256": "5dccb3da04ff11ed637eaf0d6da991f7bcd3debcfd1634931e624718675c5de8",
+      "features": {
+        "area_upper_bound": 35,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764920410400846,
+        "kit_area_mm2": 255086.40057949998,
+        "pieces_per_kit": 11,
+        "types": 6,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000432_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000432",
+      "group": 0,
+      "family": "2219d16d8538fc32991c0b690eb1f1b9e782e4f2d6d2b1c40c6d4f53c8af7f41",
+      "sha256": "5dccb3da04ff11ed637eaf0d6da991f7bcd3debcfd1634931e624718675c5de8",
+      "features": {
+        "area_upper_bound": 35,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764920410400846,
+        "kit_area_mm2": 255086.40057949998,
+        "pieces_per_kit": 11,
+        "types": 6,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000432_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000452",
+      "group": 0,
+      "family": "e4f5cb5fb9d3e289df427a403f7c68a81f4b2db4c6c91b3ddcc7f8f4ab7cde89",
+      "sha256": "a4fabaa53864ab63034df6f3b5635b406a9031b5bfc01a03d1aa694650fd0c08",
+      "features": {
+        "area_upper_bound": 25,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8344479718121426,
+        "kit_area_mm2": 348619.6898885,
+        "pieces_per_kit": 11,
+        "types": 6,
+        "vertices_max": 75
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000452_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000452",
+      "group": 0,
+      "family": "e4f5cb5fb9d3e289df427a403f7c68a81f4b2db4c6c91b3ddcc7f8f4ab7cde89",
+      "sha256": "a4fabaa53864ab63034df6f3b5635b406a9031b5bfc01a03d1aa694650fd0c08",
+      "features": {
+        "area_upper_bound": 25,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8344479718121426,
+        "kit_area_mm2": 348619.6898885,
+        "pieces_per_kit": 11,
+        "types": 6,
+        "vertices_max": 75
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000452_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000871",
+      "group": 0,
+      "family": "8b40c515fab4fe7cd211c166d95e6fdf7d4b2581e2f5f682470fd7ce39feb076",
+      "sha256": "291ea1f60a757e60777aa7a17942666b242093551b2682de6e516d531676bec6",
+      "features": {
+        "area_upper_bound": 40,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770725186268761,
+        "kit_area_mm2": 220750.7642425,
+        "pieces_per_kit": 13,
+        "types": 6,
+        "vertices_max": 74
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000871_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000871",
+      "group": 0,
+      "family": "8b40c515fab4fe7cd211c166d95e6fdf7d4b2581e2f5f682470fd7ce39feb076",
+      "sha256": "291ea1f60a757e60777aa7a17942666b242093551b2682de6e516d531676bec6",
+      "features": {
+        "area_upper_bound": 40,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770725186268761,
+        "kit_area_mm2": 220750.7642425,
+        "pieces_per_kit": 13,
+        "types": 6,
+        "vertices_max": 74
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000871_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000384",
+      "group": 0,
+      "family": "9a6b844cdd44e81c1a1a7b30bf70bb63872867bdb63889932ef23fdf9a5a6ba8",
+      "sha256": "f688b6d9578f30dc429e517533fde7ccdab50462bcbe710c260b775b9951f7c6",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317574522868233,
+        "kit_area_mm2": 398788.81967749994,
+        "pieces_per_kit": 14,
+        "types": 7,
+        "vertices_max": 75
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000384_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000384",
+      "group": 0,
+      "family": "9a6b844cdd44e81c1a1a7b30bf70bb63872867bdb63889932ef23fdf9a5a6ba8",
+      "sha256": "f688b6d9578f30dc429e517533fde7ccdab50462bcbe710c260b775b9951f7c6",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317574522868233,
+        "kit_area_mm2": 398788.81967749994,
+        "pieces_per_kit": 14,
+        "types": 7,
+        "vertices_max": 75
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000384_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000624",
+      "group": 0,
+      "family": "3a6abac42147521d12ac8570965c03e66d2f12df909a6790c670ac7782496f33",
+      "sha256": "46bdcc7faafcb4b21569aeeaa4979ddc1a3d57d36d4042e698ffbfea3f4da62b",
+      "features": {
+        "area_upper_bound": 35,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.417460169919257,
+        "kit_area_mm2": 254953.74240850005,
+        "pieces_per_kit": 15,
+        "types": 7,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000624_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000624",
+      "group": 0,
+      "family": "3a6abac42147521d12ac8570965c03e66d2f12df909a6790c670ac7782496f33",
+      "sha256": "46bdcc7faafcb4b21569aeeaa4979ddc1a3d57d36d4042e698ffbfea3f4da62b",
+      "features": {
+        "area_upper_bound": 35,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.417460169919257,
+        "kit_area_mm2": 254953.74240850005,
+        "pieces_per_kit": 15,
+        "types": 7,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000624_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000836",
+      "group": 0,
+      "family": "ca0384af3856306ef7239808cbf615f56b1c8d68270a9b9284e81e7bfd7736fb",
+      "sha256": "80619e759bda6dea0833f93085ef1038a4e26ac8d90a4d10503d98c497d08483",
+      "features": {
+        "area_upper_bound": 37,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770712798489222,
+        "kit_area_mm2": 238821.39439149993,
+        "pieces_per_kit": 15,
+        "types": 6,
+        "vertices_max": 74
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000836_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000836",
+      "group": 0,
+      "family": "ca0384af3856306ef7239808cbf615f56b1c8d68270a9b9284e81e7bfd7736fb",
+      "sha256": "80619e759bda6dea0833f93085ef1038a4e26ac8d90a4d10503d98c497d08483",
+      "features": {
+        "area_upper_bound": 37,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770712798489222,
+        "kit_area_mm2": 238821.39439149993,
+        "pieces_per_kit": 15,
+        "types": 6,
+        "vertices_max": 74
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000836_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000153_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000153",
+      "group": 0,
+      "family": "309c160beb5d090711198209c4cf3560786b26ecae96ac71a438d678c19ac110",
+      "sha256": "fb27f042e79f4a77e94eeb76494765d634d2604a12ed1f838339f5878fda0778",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174617252320166,
+        "kit_area_mm2": 265980.23330699996,
+        "pieces_per_kit": 16,
+        "types": 8,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000153_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000454",
+      "group": 0,
+      "family": "74842be0e6982e61753c94b576ded6152e2e0cab209cce5c2bbc1835ad699d39",
+      "sha256": "a5b65ab7a6f2934f273062818e653fca0b7d217ec4a001d416ff531374a27143",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284671525141009,
+        "kit_area_mm2": 380406.57491,
+        "pieces_per_kit": 16,
+        "types": 7,
+        "vertices_max": 75
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000454_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000454",
+      "group": 0,
+      "family": "74842be0e6982e61753c94b576ded6152e2e0cab209cce5c2bbc1835ad699d39",
+      "sha256": "a5b65ab7a6f2934f273062818e653fca0b7d217ec4a001d416ff531374a27143",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284671525141009,
+        "kit_area_mm2": 380406.57491,
+        "pieces_per_kit": 16,
+        "types": 7,
+        "vertices_max": 75
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000454_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000357",
+      "group": 0,
+      "family": "d74b68b44eb348dbce355ebdc0547bb0467f161dbf0e7fe647d4ef8cb1e0e39a",
+      "sha256": "28bc7bb052725f93a9d6ee96d6f3b3ba374a94001dd47440971348914dcec7ff",
+      "features": {
+        "area_upper_bound": 31,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8344489097018094,
+        "kit_area_mm2": 289153.71598000004,
+        "pieces_per_kit": 17,
+        "types": 9,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000357_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000357",
+      "group": 0,
+      "family": "d74b68b44eb348dbce355ebdc0547bb0467f161dbf0e7fe647d4ef8cb1e0e39a",
+      "sha256": "28bc7bb052725f93a9d6ee96d6f3b3ba374a94001dd47440971348914dcec7ff",
+      "features": {
+        "area_upper_bound": 31,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8344489097018094,
+        "kit_area_mm2": 289153.71598000004,
+        "pieces_per_kit": 17,
+        "types": 9,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000357_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000532",
+      "group": 0,
+      "family": "851d2793a59f76a4a8c151df95559306e00a1651e3c9a4f9585303d862cc77cc",
+      "sha256": "10daa9619e307775bbc0160c4ac4903b86a4a3fc081d35adbae37fef4090246f",
+      "features": {
+        "area_upper_bound": 25,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770750801708661,
+        "kit_area_mm2": 346373.3732775,
+        "pieces_per_kit": 17,
+        "types": 7,
+        "vertices_max": 81
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000532_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000532",
+      "group": 0,
+      "family": "851d2793a59f76a4a8c151df95559306e00a1651e3c9a4f9585303d862cc77cc",
+      "sha256": "10daa9619e307775bbc0160c4ac4903b86a4a3fc081d35adbae37fef4090246f",
+      "features": {
+        "area_upper_bound": 25,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770750801708661,
+        "kit_area_mm2": 346373.3732775,
+        "pieces_per_kit": 17,
+        "types": 7,
+        "vertices_max": 81
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000532_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000845",
+      "group": 0,
+      "family": "fefa014b0a24658bd299b2260b9e68a71913d5188b361ea6b074991ff408fd9e",
+      "sha256": "1f7f545a1ef4fa0afec2df75163125d14d2e36452ed57f4a3ded6fd81dba7657",
+      "features": {
+        "area_upper_bound": 25,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770379527258063,
+        "kit_area_mm2": 357687.2017730001,
+        "pieces_per_kit": 18,
+        "types": 6,
+        "vertices_max": 74
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000845_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000845",
+      "group": 0,
+      "family": "fefa014b0a24658bd299b2260b9e68a71913d5188b361ea6b074991ff408fd9e",
+      "sha256": "1f7f545a1ef4fa0afec2df75163125d14d2e36452ed57f4a3ded6fd81dba7657",
+      "features": {
+        "area_upper_bound": 25,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770379527258063,
+        "kit_area_mm2": 357687.2017730001,
+        "pieces_per_kit": 18,
+        "types": 6,
+        "vertices_max": 74
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000845_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000203",
+      "group": 0,
+      "family": "24fd11a0cadf6b8962994e4a00b18995510200d68ddb6806200f3296d5619733",
+      "sha256": "cc09c5ecae56aebcf3d354838331e904a5651d00a02873407851d73b7a819b00",
+      "features": {
+        "area_upper_bound": 27,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8600428741897916,
+        "kit_area_mm2": 326549.779153,
+        "pieces_per_kit": 19,
+        "types": 8,
+        "vertices_max": 73
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000203_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000203",
+      "group": 0,
+      "family": "24fd11a0cadf6b8962994e4a00b18995510200d68ddb6806200f3296d5619733",
+      "sha256": "cc09c5ecae56aebcf3d354838331e904a5651d00a02873407851d73b7a819b00",
+      "features": {
+        "area_upper_bound": 27,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8600428741897916,
+        "kit_area_mm2": 326549.779153,
+        "pieces_per_kit": 19,
+        "types": 8,
+        "vertices_max": 73
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000203_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000591",
+      "group": 1,
+      "family": "afbabba3afb3aa35cafc84c6fc73da46949107928ea8392f34d4f05a540a552b",
+      "sha256": "6744a8726a71b9b616f3b3bcb0f607df84a4bbba4a6045bd1f3356356725b95e",
+      "features": {
+        "area_upper_bound": 24,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764909340844858,
+        "kit_area_mm2": 369620.5512695,
+        "pieces_per_kit": 19,
+        "types": 11,
+        "vertices_max": 75
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000591_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000591",
+      "group": 1,
+      "family": "afbabba3afb3aa35cafc84c6fc73da46949107928ea8392f34d4f05a540a552b",
+      "sha256": "6744a8726a71b9b616f3b3bcb0f607df84a4bbba4a6045bd1f3356356725b95e",
+      "features": {
+        "area_upper_bound": 24,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764909340844858,
+        "kit_area_mm2": 369620.5512695,
+        "pieces_per_kit": 19,
+        "types": 11,
+        "vertices_max": 75
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000591_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000753",
+      "group": 1,
+      "family": "2dc4de49a14884bcd9051d0c8c0004e91ea440696e406d73f4b4748ea94e5d4b",
+      "sha256": "1f4ec8d116c17256155f28e18ba1fbb0ce529861d0b367cb19ae4f672a00e577",
+      "features": {
+        "area_upper_bound": 27,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174553036919625,
+        "kit_area_mm2": 328114.649535,
+        "pieces_per_kit": 20,
+        "types": 10,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000753_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000753",
+      "group": 1,
+      "family": "2dc4de49a14884bcd9051d0c8c0004e91ea440696e406d73f4b4748ea94e5d4b",
+      "sha256": "1f4ec8d116c17256155f28e18ba1fbb0ce529861d0b367cb19ae4f672a00e577",
+      "features": {
+        "area_upper_bound": 27,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174553036919625,
+        "kit_area_mm2": 328114.649535,
+        "pieces_per_kit": 20,
+        "types": 10,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000753_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000270",
+      "group": 1,
+      "family": "a8e3d8e329010e4baa6f3d718d8472db5de8d0e8fbaea22e26ed459e2df616e5",
+      "sha256": "35f968711f84b0c20618559932afb54e7030700116905ce83bdcb369792d6cf5",
+      "features": {
+        "area_upper_bound": 13,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284661331658886,
+        "kit_area_mm2": 661904.2080895,
+        "pieces_per_kit": 21,
+        "types": 9,
+        "vertices_max": 81
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000270_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000270",
+      "group": 1,
+      "family": "a8e3d8e329010e4baa6f3d718d8472db5de8d0e8fbaea22e26ed459e2df616e5",
+      "sha256": "35f968711f84b0c20618559932afb54e7030700116905ce83bdcb369792d6cf5",
+      "features": {
+        "area_upper_bound": 13,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284661331658886,
+        "kit_area_mm2": 661904.2080895,
+        "pieces_per_kit": 21,
+        "types": 9,
+        "vertices_max": 81
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000270_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000649",
+      "group": 1,
+      "family": "b823e2f4f69d8407e04fa0d88e50e4f73c57a9522b0e1f7fb228dc2181d995aa",
+      "sha256": "ef98dce8ec66e3c0c6dc29ac149f31dfdcd9934189b8ca817bcfd866dce887fa",
+      "features": {
+        "area_upper_bound": 26,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.417463870270743,
+        "kit_area_mm2": 340600.442112,
+        "pieces_per_kit": 21,
+        "types": 11,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000649_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000649",
+      "group": 1,
+      "family": "b823e2f4f69d8407e04fa0d88e50e4f73c57a9522b0e1f7fb228dc2181d995aa",
+      "sha256": "ef98dce8ec66e3c0c6dc29ac149f31dfdcd9934189b8ca817bcfd866dce887fa",
+      "features": {
+        "area_upper_bound": 26,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.417463870270743,
+        "kit_area_mm2": 340600.442112,
+        "pieces_per_kit": 21,
+        "types": 11,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000649_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000465",
+      "group": 1,
+      "family": "1e28126281210fbc0e8f93bc50ed7010c3398dcce2996594b3428cb234b7bc57",
+      "sha256": "e8f126e72430a1b77b499aeef1fd3900b099fdb41e7c0326d53bb2928272d4a2",
+      "features": {
+        "area_upper_bound": 39,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8765057960054488,
+        "kit_area_mm2": 226658.34491550003,
+        "pieces_per_kit": 22,
+        "types": 12,
+        "vertices_max": 74
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000465_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000465",
+      "group": 1,
+      "family": "1e28126281210fbc0e8f93bc50ed7010c3398dcce2996594b3428cb234b7bc57",
+      "sha256": "e8f126e72430a1b77b499aeef1fd3900b099fdb41e7c0326d53bb2928272d4a2",
+      "features": {
+        "area_upper_bound": 39,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8765057960054488,
+        "kit_area_mm2": 226658.34491550003,
+        "pieces_per_kit": 22,
+        "types": 12,
+        "vertices_max": 74
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000465_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000633",
+      "group": 1,
+      "family": "1edb40dddf1b4f3c16cdc25a443d343a57d186c47eb73da6ca73c93cba407618",
+      "sha256": "bdae586ed822ca8b52e5aed07f978804b96c5c9cec78e3eb63e6797008ba09fa",
+      "features": {
+        "area_upper_bound": 19,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8600431344784271,
+        "kit_area_mm2": 465108.276866,
+        "pieces_per_kit": 22,
+        "types": 10,
+        "vertices_max": 81
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000633_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000633",
+      "group": 1,
+      "family": "1edb40dddf1b4f3c16cdc25a443d343a57d186c47eb73da6ca73c93cba407618",
+      "sha256": "bdae586ed822ca8b52e5aed07f978804b96c5c9cec78e3eb63e6797008ba09fa",
+      "features": {
+        "area_upper_bound": 19,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8600431344784271,
+        "kit_area_mm2": 465108.276866,
+        "pieces_per_kit": 22,
+        "types": 10,
+        "vertices_max": 81
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000633_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000681",
+      "group": 1,
+      "family": "bf7e3bb2e4bcd8059c44dc909121c811ed2ca07de23fbc6b283126eb97519cbc",
+      "sha256": "4aaa0e96e923b916232bc96dbb087fbcf3c648a3ea324ceb2ad852036a3fc30d",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284670391888306,
+        "kit_area_mm2": 271955.2884719999,
+        "pieces_per_kit": 22,
+        "types": 11,
+        "vertices_max": 75
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000681_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000681",
+      "group": 1,
+      "family": "bf7e3bb2e4bcd8059c44dc909121c811ed2ca07de23fbc6b283126eb97519cbc",
+      "sha256": "4aaa0e96e923b916232bc96dbb087fbcf3c648a3ea324ceb2ad852036a3fc30d",
+      "features": {
+        "area_upper_bound": 33,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284670391888306,
+        "kit_area_mm2": 271955.2884719999,
+        "pieces_per_kit": 22,
+        "types": 11,
+        "vertices_max": 75
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000681_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000018",
+      "group": 1,
+      "family": "dca35ad23383321b78e961aba4b988f7db7a07ffedfc874b2e3fa2466030c463",
+      "sha256": "37d7925d6fa843926dfeb9746a31235d0d4061762e671b446670deeb3fda1fd3",
+      "features": {
+        "area_upper_bound": 19,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8408789322547376,
+        "kit_area_mm2": 466995.401389,
+        "pieces_per_kit": 23,
+        "types": 11,
+        "vertices_max": 76
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000018_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000018",
+      "group": 1,
+      "family": "dca35ad23383321b78e961aba4b988f7db7a07ffedfc874b2e3fa2466030c463",
+      "sha256": "37d7925d6fa843926dfeb9746a31235d0d4061762e671b446670deeb3fda1fd3",
+      "features": {
+        "area_upper_bound": 19,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8408789322547376,
+        "kit_area_mm2": 466995.401389,
+        "pieces_per_kit": 23,
+        "types": 11,
+        "vertices_max": 76
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000018_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000347",
+      "group": 1,
+      "family": "105353e83c06791a720ee87b73ba7f9f770ad8f769ed502242b4dfb24044b257",
+      "sha256": "148ab4cb722d675bea5bec65a589644f193ed736274d6301a4d757e4027f14ec",
+      "features": {
+        "area_upper_bound": 42,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.9060907008507251,
+        "kit_area_mm2": 209954.59152,
+        "pieces_per_kit": 23,
+        "types": 11,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000347_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000347",
+      "group": 1,
+      "family": "105353e83c06791a720ee87b73ba7f9f770ad8f769ed502242b4dfb24044b257",
+      "sha256": "148ab4cb722d675bea5bec65a589644f193ed736274d6301a4d757e4027f14ec",
+      "features": {
+        "area_upper_bound": 42,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.9060907008507251,
+        "kit_area_mm2": 209954.59152,
+        "pieces_per_kit": 23,
+        "types": 11,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000347_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000509",
+      "group": 1,
+      "family": "442db1ed6014d89d9f0d1ad928c16b7b3f9e0c95e28ae27fc01484f36b9c61ae",
+      "sha256": "db7a56fd9b03e7b7261e5c6a47642d13e29f5ab968813d483459ab31358d3483",
+      "features": {
+        "area_upper_bound": 14,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41746395822526955,
+        "kit_area_mm2": 629107.9995789999,
+        "pieces_per_kit": 23,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000509_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000509",
+      "group": 1,
+      "family": "442db1ed6014d89d9f0d1ad928c16b7b3f9e0c95e28ae27fc01484f36b9c61ae",
+      "sha256": "db7a56fd9b03e7b7261e5c6a47642d13e29f5ab968813d483459ab31358d3483",
+      "features": {
+        "area_upper_bound": 14,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41746395822526955,
+        "kit_area_mm2": 629107.9995789999,
+        "pieces_per_kit": 23,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000509_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000138",
+      "group": 1,
+      "family": "a95b3d81ead0ebef2caeef1d729a9d0226c240e94abc1e66de7bb488aa6ddf27",
+      "sha256": "d58c2fe607b6402f2cc7f488de4b11857d89c70b78e219ee6c07c143e5d5a600",
+      "features": {
+        "area_upper_bound": 27,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8765650442450557,
+        "kit_area_mm2": 332171.27644600003,
+        "pieces_per_kit": 24,
+        "types": 13,
+        "vertices_max": 81
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000138_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000138",
+      "group": 1,
+      "family": "a95b3d81ead0ebef2caeef1d729a9d0226c240e94abc1e66de7bb488aa6ddf27",
+      "sha256": "d58c2fe607b6402f2cc7f488de4b11857d89c70b78e219ee6c07c143e5d5a600",
+      "features": {
+        "area_upper_bound": 27,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8765650442450557,
+        "kit_area_mm2": 332171.27644600003,
+        "pieces_per_kit": 24,
+        "types": 13,
+        "vertices_max": 81
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000138_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000164",
+      "group": 1,
+      "family": "2afa187552b1966a536d1222b81909d3232d444158ef8641d049985c6faf6629",
+      "sha256": "ddb0d19cbd447e6d900280b959772f67399f7bc2c34ce38b42defa8abea69dd1",
+      "features": {
+        "area_upper_bound": 38,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317579592044272,
+        "kit_area_mm2": 234036.10325,
+        "pieces_per_kit": 24,
+        "types": 11,
+        "vertices_max": 75
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000164_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000164",
+      "group": 1,
+      "family": "2afa187552b1966a536d1222b81909d3232d444158ef8641d049985c6faf6629",
+      "sha256": "ddb0d19cbd447e6d900280b959772f67399f7bc2c34ce38b42defa8abea69dd1",
+      "features": {
+        "area_upper_bound": 38,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317579592044272,
+        "kit_area_mm2": 234036.10325,
+        "pieces_per_kit": 24,
+        "types": 11,
+        "vertices_max": 75
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000164_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000662",
+      "group": 2,
+      "family": "141e839ab9367ccf9c2188550ce23c3ac0abae5376985b545263dcf133c679a0",
+      "sha256": "1fe745ea12f886c4a6270293b17bce9868386c2e8025b4275cc39e412c79b101",
+      "features": {
+        "area_upper_bound": 35,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8765636239530704,
+        "kit_area_mm2": 250091.01557450005,
+        "pieces_per_kit": 24,
+        "types": 10,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000662_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000662",
+      "group": 2,
+      "family": "141e839ab9367ccf9c2188550ce23c3ac0abae5376985b545263dcf133c679a0",
+      "sha256": "1fe745ea12f886c4a6270293b17bce9868386c2e8025b4275cc39e412c79b101",
+      "features": {
+        "area_upper_bound": 35,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8765636239530704,
+        "kit_area_mm2": 250091.01557450005,
+        "pieces_per_kit": 24,
+        "types": 10,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000662_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000745",
+      "group": 2,
+      "family": "b9e9091cdf32fc65ddaef929f08561d5bb7bbca173b746945080bf136c3ebd8f",
+      "sha256": "3272cea9c02af84f2d49d007f947639275ea7b0badbe2b11a22ce1cdf8ea0e59",
+      "features": {
+        "area_upper_bound": 25,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284654920386786,
+        "kit_area_mm2": 355405.5991345,
+        "pieces_per_kit": 24,
+        "types": 11,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000745_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000745",
+      "group": 2,
+      "family": "b9e9091cdf32fc65ddaef929f08561d5bb7bbca173b746945080bf136c3ebd8f",
+      "sha256": "3272cea9c02af84f2d49d007f947639275ea7b0badbe2b11a22ce1cdf8ea0e59",
+      "features": {
+        "area_upper_bound": 25,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284654920386786,
+        "kit_area_mm2": 355405.5991345,
+        "pieces_per_kit": 24,
+        "types": 11,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000745_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000021",
+      "group": 2,
+      "family": "d0618d0d16db17ae14fd758ebc294127caf454e6715ae2c6d0202b318e242f72",
+      "sha256": "326d8da198bcdfe0dcaf97ef8013fe43ff71bcc4580527c97f0f85db6118e9ab",
+      "features": {
+        "area_upper_bound": 24,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284643820270353,
+        "kit_area_mm2": 364531.97664100013,
+        "pieces_per_kit": 25,
+        "types": 11,
+        "vertices_max": 81
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000021_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000021",
+      "group": 2,
+      "family": "d0618d0d16db17ae14fd758ebc294127caf454e6715ae2c6d0202b318e242f72",
+      "sha256": "326d8da198bcdfe0dcaf97ef8013fe43ff71bcc4580527c97f0f85db6118e9ab",
+      "features": {
+        "area_upper_bound": 24,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284643820270353,
+        "kit_area_mm2": 364531.97664100013,
+        "pieces_per_kit": 25,
+        "types": 11,
+        "vertices_max": 81
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000021_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000772",
+      "group": 2,
+      "family": "126216b09c8de1b580d970cc83d2697cc56ee201bef212c06d08e0c91fb46504",
+      "sha256": "54da85229bc99f74d0f5dc208de03dd267724c2e89e11d3468cc17bcebb06f3a",
+      "features": {
+        "area_upper_bound": 32,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770730229867639,
+        "kit_area_mm2": 277325.9654325,
+        "pieces_per_kit": 25,
+        "types": 13,
+        "vertices_max": 81
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000772_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000772",
+      "group": 2,
+      "family": "126216b09c8de1b580d970cc83d2697cc56ee201bef212c06d08e0c91fb46504",
+      "sha256": "54da85229bc99f74d0f5dc208de03dd267724c2e89e11d3468cc17bcebb06f3a",
+      "features": {
+        "area_upper_bound": 32,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770730229867639,
+        "kit_area_mm2": 277325.9654325,
+        "pieces_per_kit": 25,
+        "types": 13,
+        "vertices_max": 81
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000772_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000332",
+      "group": 2,
+      "family": "7aa405aab7dcf9bc2eea0c81bf279782d7d983ec3e27f2b327157e3205fcaab0",
+      "sha256": "1300c86dafb8582750ca4925e801a9fd16ba72e96e60f1f2e5deb1252d5d77ba",
+      "features": {
+        "area_upper_bound": 17,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172767174567746,
+        "kit_area_mm2": 504094.0417204999,
+        "pieces_per_kit": 26,
+        "types": 13,
+        "vertices_max": 96
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000332_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000332",
+      "group": 2,
+      "family": "7aa405aab7dcf9bc2eea0c81bf279782d7d983ec3e27f2b327157e3205fcaab0",
+      "sha256": "1300c86dafb8582750ca4925e801a9fd16ba72e96e60f1f2e5deb1252d5d77ba",
+      "features": {
+        "area_upper_bound": 17,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172767174567746,
+        "kit_area_mm2": 504094.0417204999,
+        "pieces_per_kit": 26,
+        "types": 13,
+        "vertices_max": 96
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000332_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000673",
+      "group": 2,
+      "family": "40f21266eda1e1ad3f362d7b24c1710204ad172f93e3cdeb397037ae980a41ad",
+      "sha256": "c6d928f26ead4c5e9e6b5af7f4d86df986e4e203f697259de9a405ef417a50f0",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284677117198012,
+        "kit_area_mm2": 815611.7159389998,
+        "pieces_per_kit": 26,
+        "types": 11,
+        "vertices_max": 81
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000673_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000673",
+      "group": 2,
+      "family": "40f21266eda1e1ad3f362d7b24c1710204ad172f93e3cdeb397037ae980a41ad",
+      "sha256": "c6d928f26ead4c5e9e6b5af7f4d86df986e4e203f697259de9a405ef417a50f0",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284677117198012,
+        "kit_area_mm2": 815611.7159389998,
+        "pieces_per_kit": 26,
+        "types": 11,
+        "vertices_max": 81
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000673_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000372",
+      "group": 2,
+      "family": "c291d1218a75f586bcc0924613f831f3eb469416a8440b3fa0bb2354c0ab8a90",
+      "sha256": "dbf861487f16a1be1e094d55e4a29b77022c267f760446838bf18329496f6e5f",
+      "features": {
+        "area_upper_bound": 21,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8498929165905355,
+        "kit_area_mm2": 416015.5650055,
+        "pieces_per_kit": 27,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000372_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000372",
+      "group": 2,
+      "family": "c291d1218a75f586bcc0924613f831f3eb469416a8440b3fa0bb2354c0ab8a90",
+      "sha256": "dbf861487f16a1be1e094d55e4a29b77022c267f760446838bf18329496f6e5f",
+      "features": {
+        "area_upper_bound": 21,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8498929165905355,
+        "kit_area_mm2": 416015.5650055,
+        "pieces_per_kit": 27,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000372_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000421",
+      "group": 2,
+      "family": "2aa6ddfe16585faeafe998860a0922b688aa9ca79235d418db4937adce904359",
+      "sha256": "39461f022421d2c0290be2d824675918dee4028037b3a2a7e7de474d443e08be",
+      "features": {
+        "area_upper_bound": 35,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284672978873051,
+        "kit_area_mm2": 256501.68435399997,
+        "pieces_per_kit": 27,
+        "types": 13,
+        "vertices_max": 75
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000421_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000421",
+      "group": 2,
+      "family": "2aa6ddfe16585faeafe998860a0922b688aa9ca79235d418db4937adce904359",
+      "sha256": "39461f022421d2c0290be2d824675918dee4028037b3a2a7e7de474d443e08be",
+      "features": {
+        "area_upper_bound": 35,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8284672978873051,
+        "kit_area_mm2": 256501.68435399997,
+        "pieces_per_kit": 27,
+        "types": 13,
+        "vertices_max": 75
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000421_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000155",
+      "group": 2,
+      "family": "d23293fc858423b3a563639779ecf23189ec7c67d1ce4c3cb87b997ba56a152e",
+      "sha256": "24783bdda1ab4c452e3855c2d3a0591b6933efa0cbb2bdc4e0cc6c6ef5957630",
+      "features": {
+        "area_upper_bound": 25,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8408789814682575,
+        "kit_area_mm2": 355290.6700975001,
+        "pieces_per_kit": 28,
+        "types": 15,
+        "vertices_max": 81
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000155_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000155",
+      "group": 2,
+      "family": "d23293fc858423b3a563639779ecf23189ec7c67d1ce4c3cb87b997ba56a152e",
+      "sha256": "24783bdda1ab4c452e3855c2d3a0591b6933efa0cbb2bdc4e0cc6c6ef5957630",
+      "features": {
+        "area_upper_bound": 25,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8408789814682575,
+        "kit_area_mm2": 355290.6700975001,
+        "pieces_per_kit": 28,
+        "types": 15,
+        "vertices_max": 81
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000155_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000669",
+      "group": 2,
+      "family": "1e1c049a2916c547acf45e09fe86ca11a8e8ab1cd92af263cd65af9da0198c44",
+      "sha256": "9ce1101bc9f67d5f5dc958c03689697df53044c682ef431e6dca00487eb9559d",
+      "features": {
+        "area_upper_bound": 9,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764919558072685,
+        "kit_area_mm2": 919782.629189,
+        "pieces_per_kit": 28,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000669_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000669",
+      "group": 2,
+      "family": "1e1c049a2916c547acf45e09fe86ca11a8e8ab1cd92af263cd65af9da0198c44",
+      "sha256": "9ce1101bc9f67d5f5dc958c03689697df53044c682ef431e6dca00487eb9559d",
+      "features": {
+        "area_upper_bound": 9,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764919558072685,
+        "kit_area_mm2": 919782.629189,
+        "pieces_per_kit": 28,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000669_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000726",
+      "group": 2,
+      "family": "56229fd8b9d5e0db0e0842c35fe41b1630c7d478547aaba834cdc9ed325cf7b9",
+      "sha256": "7483980aaef9c6b5bf7e5783de7495e8003a371abeb964cbeca8be2d9d37dc91",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317579611874212,
+        "kit_area_mm2": 391214.52263849997,
+        "pieces_per_kit": 28,
+        "types": 16,
+        "vertices_max": 81
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000726_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000726",
+      "group": 2,
+      "family": "56229fd8b9d5e0db0e0842c35fe41b1630c7d478547aaba834cdc9ed325cf7b9",
+      "sha256": "7483980aaef9c6b5bf7e5783de7495e8003a371abeb964cbeca8be2d9d37dc91",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317579611874212,
+        "kit_area_mm2": 391214.52263849997,
+        "pieces_per_kit": 28,
+        "types": 16,
+        "vertices_max": 81
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000726_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000879",
+      "group": 2,
+      "family": "c1ac05c97137ad616aa9d65d8f3e57221784fc2c3a77e0f43f922f8702fecc57",
+      "sha256": "3f3760fc5ec4cfd91176b848e095c9c51a0fa3f484d335ab5e2b3c939c8763f8",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41745977723460614,
+        "kit_area_mm2": 388592.1670285001,
+        "pieces_per_kit": 28,
+        "types": 12,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000879_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000879",
+      "group": 2,
+      "family": "c1ac05c97137ad616aa9d65d8f3e57221784fc2c3a77e0f43f922f8702fecc57",
+      "sha256": "3f3760fc5ec4cfd91176b848e095c9c51a0fa3f484d335ab5e2b3c939c8763f8",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41745977723460614,
+        "kit_area_mm2": 388592.1670285001,
+        "pieces_per_kit": 28,
+        "types": 12,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000879_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000765",
+      "group": 3,
+      "family": "a14698196eadc493396a90b74059811e5fb3f9f4cbca9986ff8c946d43b29e1c",
+      "sha256": "9bb23fd99cffbbb8d0c8bd455ef87ec664df4912352ac07b972f525987103c9b",
+      "features": {
+        "area_upper_bound": 32,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41727091429646995,
+        "kit_area_mm2": 274828.90021449997,
+        "pieces_per_kit": 29,
+        "types": 15,
+        "vertices_max": 96
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000765_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000765",
+      "group": 3,
+      "family": "a14698196eadc493396a90b74059811e5fb3f9f4cbca9986ff8c946d43b29e1c",
+      "sha256": "9bb23fd99cffbbb8d0c8bd455ef87ec664df4912352ac07b972f525987103c9b",
+      "features": {
+        "area_upper_bound": 32,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41727091429646995,
+        "kit_area_mm2": 274828.90021449997,
+        "pieces_per_kit": 29,
+        "types": 15,
+        "vertices_max": 96
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000765_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000927",
+      "group": 3,
+      "family": "0fc8dbf3f2fbc2083e66cab62b1ac9abf99aaca6b224dc6e2d23a0d20450a445",
+      "sha256": "87793374db512cdc0fceca497534a6c78c6deb1d4faf684dad4fc68708c096b7",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8563621846041741,
+        "kit_area_mm2": 543134.387774,
+        "pieces_per_kit": 29,
+        "types": 12,
+        "vertices_max": 76
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000927_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000927",
+      "group": 3,
+      "family": "0fc8dbf3f2fbc2083e66cab62b1ac9abf99aaca6b224dc6e2d23a0d20450a445",
+      "sha256": "87793374db512cdc0fceca497534a6c78c6deb1d4faf684dad4fc68708c096b7",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8563621846041741,
+        "kit_area_mm2": 543134.387774,
+        "pieces_per_kit": 29,
+        "types": 12,
+        "vertices_max": 76
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000927_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000179",
+      "group": 3,
+      "family": "6c3ab78afce6ff8a2b186f077a212ee88e9c1b82bf71f73e78ead495c78260a7",
+      "sha256": "9b6470be0cbf6c11a4558be23c7f643a3e6e251a9d7526157a919e90618b6d6a",
+      "features": {
+        "area_upper_bound": 17,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174576725340759,
+        "kit_area_mm2": 513500.74216200004,
+        "pieces_per_kit": 30,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000179_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000179",
+      "group": 3,
+      "family": "6c3ab78afce6ff8a2b186f077a212ee88e9c1b82bf71f73e78ead495c78260a7",
+      "sha256": "9b6470be0cbf6c11a4558be23c7f643a3e6e251a9d7526157a919e90618b6d6a",
+      "features": {
+        "area_upper_bound": 17,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174576725340759,
+        "kit_area_mm2": 513500.74216200004,
+        "pieces_per_kit": 30,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000179_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000264",
+      "group": 3,
+      "family": "e64eee035edebd6482e89a9c6a986fd18715bc9ce6a5bca8d04224ab702c66ae",
+      "sha256": "4e21be0da5a686727328d0e9c2e851a9d2965c491349f86fb7b43459fa90976f",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172727283140104,
+        "kit_area_mm2": 768683.1075140001,
+        "pieces_per_kit": 30,
+        "types": 16,
+        "vertices_max": 96
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000264_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000264",
+      "group": 3,
+      "family": "e64eee035edebd6482e89a9c6a986fd18715bc9ce6a5bca8d04224ab702c66ae",
+      "sha256": "4e21be0da5a686727328d0e9c2e851a9d2965c491349f86fb7b43459fa90976f",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172727283140104,
+        "kit_area_mm2": 768683.1075140001,
+        "pieces_per_kit": 30,
+        "types": 16,
+        "vertices_max": 96
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000264_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000771",
+      "group": 3,
+      "family": "fe0b4b86d156eec8fd35f94de1a5332082e5a99091b5054fe3d797f0b7a4682f",
+      "sha256": "d085e4025865697dca3ef108ea2ce83876075a859f6aae1d3ff54ff4359615c3",
+      "features": {
+        "area_upper_bound": 20,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41746075403347727,
+        "kit_area_mm2": 449155.5249125,
+        "pieces_per_kit": 30,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000771_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000771",
+      "group": 3,
+      "family": "fe0b4b86d156eec8fd35f94de1a5332082e5a99091b5054fe3d797f0b7a4682f",
+      "sha256": "d085e4025865697dca3ef108ea2ce83876075a859f6aae1d3ff54ff4359615c3",
+      "features": {
+        "area_upper_bound": 20,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41746075403347727,
+        "kit_area_mm2": 449155.5249125,
+        "pieces_per_kit": 30,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000771_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000174",
+      "group": 3,
+      "family": "848b494563016a6b329bffa695a89e7aa10a819c152306190dad6bbb4ee3d391",
+      "sha256": "19a6d8945bed533f67cc4209903e54c629d80b58d1f30b8507e267cbe4663401",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770678681518527,
+        "kit_area_mm2": 395985.2710585,
+        "pieces_per_kit": 31,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000174_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000174",
+      "group": 3,
+      "family": "848b494563016a6b329bffa695a89e7aa10a819c152306190dad6bbb4ee3d391",
+      "sha256": "19a6d8945bed533f67cc4209903e54c629d80b58d1f30b8507e267cbe4663401",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770678681518527,
+        "kit_area_mm2": 395985.2710585,
+        "pieces_per_kit": 31,
+        "types": 13,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000174_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000204",
+      "group": 3,
+      "family": "297e3b8071051713224a5301922c89e7c7b3601fc73f4851d7c50c0320819976",
+      "sha256": "9aaed7bb9d77b535f508b5a99fff5de1b50c661132030578cdc05c8720872d33",
+      "features": {
+        "area_upper_bound": 25,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174613937561757,
+        "kit_area_mm2": 349498.8894535,
+        "pieces_per_kit": 31,
+        "types": 16,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000204_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000204",
+      "group": 3,
+      "family": "297e3b8071051713224a5301922c89e7c7b3601fc73f4851d7c50c0320819976",
+      "sha256": "9aaed7bb9d77b535f508b5a99fff5de1b50c661132030578cdc05c8720872d33",
+      "features": {
+        "area_upper_bound": 25,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174613937561757,
+        "kit_area_mm2": 349498.8894535,
+        "pieces_per_kit": 31,
+        "types": 16,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000204_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000850",
+      "group": 3,
+      "family": "fe97f8ec93e0248613b61c28a0ae3d2a432fdbfc37504b162065cc60864c2a4a",
+      "sha256": "b50c2d08276a965e15f67b0f50d5426fa30183cc2f4b55b4b35761354e84317e",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764908558814526,
+        "kit_area_mm2": 535728.10118,
+        "pieces_per_kit": 31,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000850_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000850",
+      "group": 3,
+      "family": "fe97f8ec93e0248613b61c28a0ae3d2a432fdbfc37504b162065cc60864c2a4a",
+      "sha256": "b50c2d08276a965e15f67b0f50d5426fa30183cc2f4b55b4b35761354e84317e",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764908558814526,
+        "kit_area_mm2": 535728.10118,
+        "pieces_per_kit": 31,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000850_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000094",
+      "group": 3,
+      "family": "1ac3b20a28027634112cdd89d09d5c396666e797c730c2754896d5533e113a2b",
+      "sha256": "2d96b60f751f19efc2013531de3b240e3a1a75fc37facc2fbb61658fd87a399a",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174604432209183,
+        "kit_area_mm2": 407743.92213849997,
+        "pieces_per_kit": 32,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000094_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000094",
+      "group": 3,
+      "family": "1ac3b20a28027634112cdd89d09d5c396666e797c730c2754896d5533e113a2b",
+      "sha256": "2d96b60f751f19efc2013531de3b240e3a1a75fc37facc2fbb61658fd87a399a",
+      "features": {
+        "area_upper_bound": 22,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174604432209183,
+        "kit_area_mm2": 407743.92213849997,
+        "pieces_per_kit": 32,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000094_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000588",
+      "group": 3,
+      "family": "1d1bd89f7e160355c8e3446abc54c5ab54462308326e641304b63b4be76a6d6d",
+      "sha256": "0910ee1f16f0e8d2927c78b8dfe07f3a221b604fffb321832ec21c820b4c2cc2",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317584472274389,
+        "kit_area_mm2": 791921.115835,
+        "pieces_per_kit": 32,
+        "types": 13,
+        "vertices_max": 81
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000588_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000588",
+      "group": 3,
+      "family": "1d1bd89f7e160355c8e3446abc54c5ab54462308326e641304b63b4be76a6d6d",
+      "sha256": "0910ee1f16f0e8d2927c78b8dfe07f3a221b604fffb321832ec21c820b4c2cc2",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8317584472274389,
+        "kit_area_mm2": 791921.115835,
+        "pieces_per_kit": 32,
+        "types": 13,
+        "vertices_max": 81
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000588_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000893",
+      "group": 3,
+      "family": "83c01aca1e2df0a4a936b8d298cb6e616f245ca24046dc78d8034a6282f0bce6",
+      "sha256": "7c100a2a68b0c0e83523917708af7566e013b40901c8035fc67f37d5cad2bfcf",
+      "features": {
+        "area_upper_bound": 13,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8765580068386195,
+        "kit_area_mm2": 682106.5482925,
+        "pieces_per_kit": 32,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000893_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000893",
+      "group": 3,
+      "family": "83c01aca1e2df0a4a936b8d298cb6e616f245ca24046dc78d8034a6282f0bce6",
+      "sha256": "7c100a2a68b0c0e83523917708af7566e013b40901c8035fc67f37d5cad2bfcf",
+      "features": {
+        "area_upper_bound": 13,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8765580068386195,
+        "kit_area_mm2": 682106.5482925,
+        "pieces_per_kit": 32,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000893_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000056",
+      "group": 3,
+      "family": "0a261080b34be4ef9992b92adf29c0de2f54dcf6a42198b4bff973ad03136064",
+      "sha256": "70ad5a0ae0c4ccf1d931b65a262c63ee072bdeeec102aca533f252acd4fec9b9",
+      "features": {
+        "area_upper_bound": 9,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41746026101036204,
+        "kit_area_mm2": 998024.7628980001,
+        "pieces_per_kit": 33,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000056_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000056",
+      "group": 3,
+      "family": "0a261080b34be4ef9992b92adf29c0de2f54dcf6a42198b4bff973ad03136064",
+      "sha256": "70ad5a0ae0c4ccf1d931b65a262c63ee072bdeeec102aca533f252acd4fec9b9",
+      "features": {
+        "area_upper_bound": 9,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41746026101036204,
+        "kit_area_mm2": 998024.7628980001,
+        "pieces_per_kit": 33,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000056_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000046",
+      "group": 4,
+      "family": "bb3f9efd5de692e5537aeadd5932947959fe32c0228457b307c46220bc741dc0",
+      "sha256": "2aee38653e5dac1eab142b70560603412686a8b9f2ba21d2ff384031d8f77f1e",
+      "features": {
+        "area_upper_bound": 21,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172732955352009,
+        "kit_area_mm2": 420034.3978155,
+        "pieces_per_kit": 34,
+        "types": 15,
+        "vertices_max": 96
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000046_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000046",
+      "group": 4,
+      "family": "bb3f9efd5de692e5537aeadd5932947959fe32c0228457b307c46220bc741dc0",
+      "sha256": "2aee38653e5dac1eab142b70560603412686a8b9f2ba21d2ff384031d8f77f1e",
+      "features": {
+        "area_upper_bound": 21,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172732955352009,
+        "kit_area_mm2": 420034.3978155,
+        "pieces_per_kit": 34,
+        "types": 15,
+        "vertices_max": 96
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000046_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000392",
+      "group": 4,
+      "family": "f481102cb4589b74540aab490b7209f9c1add5e5994ee388aaa7ad4192daa370",
+      "sha256": "d3f34487085355054e14ed9880a8d39d7f6ec80c89e887e963eebf1a71cd2a61",
+      "features": {
+        "area_upper_bound": 14,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8563614799374967,
+        "kit_area_mm2": 624765.0546329999,
+        "pieces_per_kit": 34,
+        "types": 14,
+        "vertices_max": 74
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000392_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000392",
+      "group": 4,
+      "family": "f481102cb4589b74540aab490b7209f9c1add5e5994ee388aaa7ad4192daa370",
+      "sha256": "d3f34487085355054e14ed9880a8d39d7f6ec80c89e887e963eebf1a71cd2a61",
+      "features": {
+        "area_upper_bound": 14,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8563614799374967,
+        "kit_area_mm2": 624765.0546329999,
+        "pieces_per_kit": 34,
+        "types": 14,
+        "vertices_max": 74
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000392_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000057",
+      "group": 4,
+      "family": "210c7dc993e1f5099225052c5e4863f95bf8f459b70b8e3ee73a6b5fa85046bc",
+      "sha256": "e9f8fe9922b8e75a9f522feea69c11ed99850e0484d164c4abd6f541b3195f76",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764931792943118,
+        "kit_area_mm2": 766324.405147,
+        "pieces_per_kit": 35,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000057_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000057",
+      "group": 4,
+      "family": "210c7dc993e1f5099225052c5e4863f95bf8f459b70b8e3ee73a6b5fa85046bc",
+      "sha256": "e9f8fe9922b8e75a9f522feea69c11ed99850e0484d164c4abd6f541b3195f76",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764931792943118,
+        "kit_area_mm2": 766324.405147,
+        "pieces_per_kit": 35,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000057_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000248",
+      "group": 4,
+      "family": "e113c92b2d09146472cbd90ee64163a7042ba3c5979e078e77f42a7136fadc4f",
+      "sha256": "64d51340522412d870a770bcad358fb765e1034cecd114cb136507be47c6c888",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764903899248303,
+        "kit_area_mm2": 769069.0204814998,
+        "pieces_per_kit": 35,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000248_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000248",
+      "group": 4,
+      "family": "e113c92b2d09146472cbd90ee64163a7042ba3c5979e078e77f42a7136fadc4f",
+      "sha256": "64d51340522412d870a770bcad358fb765e1034cecd114cb136507be47c6c888",
+      "features": {
+        "area_upper_bound": 11,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8764903899248303,
+        "kit_area_mm2": 769069.0204814998,
+        "pieces_per_kit": 35,
+        "types": 14,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000248_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000557",
+      "group": 4,
+      "family": "91b9a622afdb05e1435be6092295ff10f2caf26ca161dbb5176925375ca0ced4",
+      "sha256": "2ea5eceb0efa87f5d0166406aa7e671221aeda02939a5599a727bf5bb04b024d",
+      "features": {
+        "area_upper_bound": 18,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174605613226053,
+        "kit_area_mm2": 494334.7867865,
+        "pieces_per_kit": 35,
+        "types": 16,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000557_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000557",
+      "group": 4,
+      "family": "91b9a622afdb05e1435be6092295ff10f2caf26ca161dbb5176925375ca0ced4",
+      "sha256": "2ea5eceb0efa87f5d0166406aa7e671221aeda02939a5599a727bf5bb04b024d",
+      "features": {
+        "area_upper_bound": 18,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174605613226053,
+        "kit_area_mm2": 494334.7867865,
+        "pieces_per_kit": 35,
+        "types": 16,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000557_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000650",
+      "group": 4,
+      "family": "ea9b8eee2595b034f50e6aba53798822033120a9036676e91d0cf7389b3659be",
+      "sha256": "30b11f8f69a535018e03a36a9df14a9e2fac4532eef509c0ea25bb39b878d970",
+      "features": {
+        "area_upper_bound": 18,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.834448054500178,
+        "kit_area_mm2": 476957.12127699994,
+        "pieces_per_kit": 35,
+        "types": 15,
+        "vertices_max": 75
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000650_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000650",
+      "group": 4,
+      "family": "ea9b8eee2595b034f50e6aba53798822033120a9036676e91d0cf7389b3659be",
+      "sha256": "30b11f8f69a535018e03a36a9df14a9e2fac4532eef509c0ea25bb39b878d970",
+      "features": {
+        "area_upper_bound": 18,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.834448054500178,
+        "kit_area_mm2": 476957.12127699994,
+        "pieces_per_kit": 35,
+        "types": 15,
+        "vertices_max": 75
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000650_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000907",
+      "group": 4,
+      "family": "0dfbb6b3614a64751169e0a42fa077d92a1e33ddcadda634218f8bb77b6c4471",
+      "sha256": "0b1f79df9ef32ed45e2c47664e7d207fbd560e9e445eb81f09ebf44e65b7c810",
+      "features": {
+        "area_upper_bound": 14,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770388651094378,
+        "kit_area_mm2": 624484.73932,
+        "pieces_per_kit": 35,
+        "types": 14,
+        "vertices_max": 75
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000907_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000907",
+      "group": 4,
+      "family": "0dfbb6b3614a64751169e0a42fa077d92a1e33ddcadda634218f8bb77b6c4471",
+      "sha256": "0b1f79df9ef32ed45e2c47664e7d207fbd560e9e445eb81f09ebf44e65b7c810",
+      "features": {
+        "area_upper_bound": 14,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8770388651094378,
+        "kit_area_mm2": 624484.73932,
+        "pieces_per_kit": 35,
+        "types": 14,
+        "vertices_max": 75
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000907_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000974",
+      "group": 4,
+      "family": "05136ebf05318c0be908e87478980ae685d10220903b8d0106fc41da46259d37",
+      "sha256": "e6e9a6c055f0dcda890d0c6186afc8e1722f67eda1b1268b1e468f94f3b5125a",
+      "features": {
+        "area_upper_bound": 13,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174589860326048,
+        "kit_area_mm2": 691717.2124255002,
+        "pieces_per_kit": 35,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000974_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000974",
+      "group": 4,
+      "family": "05136ebf05318c0be908e87478980ae685d10220903b8d0106fc41da46259d37",
+      "sha256": "e6e9a6c055f0dcda890d0c6186afc8e1722f67eda1b1268b1e468f94f3b5125a",
+      "features": {
+        "area_upper_bound": 13,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4174589860326048,
+        "kit_area_mm2": 691717.2124255002,
+        "pieces_per_kit": 35,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000974_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000151",
+      "group": 4,
+      "family": "0f2e4b03a0b267a71db4bf5e87b5df6665ce632076d5567d8fb344196ba5eda0",
+      "sha256": "d0c7b10a367e8ff922f7e80c99b8ffac5a23afd52f48ef2463f375046e46dab7",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172691891642569,
+        "kit_area_mm2": 387976.1437155,
+        "pieces_per_kit": 36,
+        "types": 15,
+        "vertices_max": 96
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000151_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000151",
+      "group": 4,
+      "family": "0f2e4b03a0b267a71db4bf5e87b5df6665ce632076d5567d8fb344196ba5eda0",
+      "sha256": "d0c7b10a367e8ff922f7e80c99b8ffac5a23afd52f48ef2463f375046e46dab7",
+      "features": {
+        "area_upper_bound": 23,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.4172691891642569,
+        "kit_area_mm2": 387976.1437155,
+        "pieces_per_kit": 36,
+        "types": 15,
+        "vertices_max": 96
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000151_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 5
+    },
+    {
+      "case": "set_000405",
+      "group": 4,
+      "family": "7c1a21fd76240d5a40ba1fe3e79ecf1910c96e4be525a4d07a74a16c71a60784",
+      "sha256": "50cfc8b13265b50006a9f2b65ba2fad3d3b0746f6670e9ebabbd92a9fcfc2ef8",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8600396922983099,
+        "kit_area_mm2": 558615.30666,
+        "pieces_per_kit": 37,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000405_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 0
+    },
+    {
+      "case": "set_000405",
+      "group": 4,
+      "family": "7c1a21fd76240d5a40ba1fe3e79ecf1910c96e4be525a4d07a74a16c71a60784",
+      "sha256": "50cfc8b13265b50006a9f2b65ba2fad3d3b0746f6670e9ebabbd92a9fcfc2ef8",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8600396922983099,
+        "kit_area_mm2": 558615.30666,
+        "pieces_per_kit": 37,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000405_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 1
+    },
+    {
+      "case": "set_000422",
+      "group": 4,
+      "family": "4531275f411fe5f828f2fed688a092409773177936f8c66862744585de3a2910",
+      "sha256": "582f6ee1362e3a9e4d10f1e86520a78220c16a8fb64395546eda730d03d6e869",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41726803881700114,
+        "kit_area_mm2": 562305.746672,
+        "pieces_per_kit": 37,
+        "types": 16,
+        "vertices_max": 96
+      },
+      "seed": 42,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000422_42",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 2
+    },
+    {
+      "case": "set_000422",
+      "group": 4,
+      "family": "4531275f411fe5f828f2fed688a092409773177936f8c66862744585de3a2910",
+      "sha256": "582f6ee1362e3a9e4d10f1e86520a78220c16a8fb64395546eda730d03d6e869",
+      "features": {
+        "area_upper_bound": 16,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.41726803881700114,
+        "kit_area_mm2": 562305.746672,
+        "pieces_per_kit": 37,
+        "types": 16,
+        "vertices_max": 96
+      },
+      "seed": 662607,
+      "in_dev30": false,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000422_662607",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 3
+    },
+    {
+      "case": "set_000598",
+      "group": 4,
+      "family": "fa3ba51b72669c23b83449a5119047829205b0d9910a21694ef1ee4fd376d718",
+      "sha256": "be469827efed8cf4b6bcd9e8b88415b59f8ad33fcc064a236d62dfc202d127e8",
+      "features": {
+        "area_upper_bound": 8,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8563634158489067,
+        "kit_area_mm2": 1101986.129828,
+        "pieces_per_kit": 37,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 42,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000598_42",
+      "order": [
+        "trial",
+        "v1"
+      ],
+      "slot": 4
+    },
+    {
+      "case": "set_000598",
+      "group": 4,
+      "family": "fa3ba51b72669c23b83449a5119047829205b0d9910a21694ef1ee4fd376d718",
+      "sha256": "be469827efed8cf4b6bcd9e8b88415b59f8ad33fcc064a236d62dfc202d127e8",
+      "features": {
+        "area_upper_bound": 8,
+        "circle_type_fraction": 0.0,
+        "convexity_min": 0.8563634158489067,
+        "kit_area_mm2": 1101986.129828,
+        "pieces_per_kit": 37,
+        "types": 15,
+        "vertices_max": 89
+      },
+      "seed": 662607,
+      "in_dev30": true,
+      "mode": "Z",
+      "base_variant": "wp22_final_z",
+      "variant": "wp25_geonest_unpin",
+      "variant_label": "modeZ_wp22_final_z_vs_wp25_geonest_unpin",
+      "tilt_deg": 0.0,
+      "job": "h2h_wp25_geonest_unpin__set_000598_662607",
+      "order": [
+        "v1",
+        "trial"
+      ],
+      "slot": 5
+    }
+  ]
+}

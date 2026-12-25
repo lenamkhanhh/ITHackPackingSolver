@@ -1,0 +1,210 @@
+{
+  "description": "RealGarment v2 Mode Z (31 cases x seeds {42, 271828} = 62 pairs): wp22_final_z vs frozen HYBRID V1-300s on identical 3-CPU VMs.",
+  "run_tag": "rg2-z-vs-v1",
+  "checker_sha256": "532d81a27883ace0de6dfa7bacf23809ef32b1f6211a7ba75dbbecee38270f2b",
+  "variant": "wp22_final_z",
+  "pairs_collected": 62,
+  "overall": {
+    "n": 62,
+    "wins": 3,
+    "ties": 58,
+    "losses": 1,
+    "heavy_losses_le_-2": 0,
+    "v1_sets": 528,
+    "trial_sets": 530,
+    "dn": 2,
+    "v1_cov": 82.5766,
+    "trial_cov": 82.8808,
+    "delta_cov_pp": 0.3042,
+    "fam_ci95_pp": [
+      0.0,
+      0.6586
+    ],
+    "fam_p_pos": 0.876,
+    "invalid": {
+      "v1": 0,
+      "trial": 0
+    },
+    "timeouts": {
+      "v1": 0,
+      "trial": 0
+    },
+    "max_wall_s": {
+      "v1": 279.8957,
+      "trial": 283.4625
+    },
+    "trial_min_gap_lb_mm": 1.008273
+  },
+  "by_group": {
+    "rg": {
+      "n": 42,
+      "wins": 2,
+      "ties": 40,
+      "losses": 0,
+      "heavy_losses_le_-2": 0,
+      "v1_sets": 355,
+      "trial_sets": 357,
+      "dn": 2,
+      "v1_cov": 82.1413,
+      "trial_cov": 82.5904,
+      "delta_cov_pp": 0.4491,
+      "fam_ci95_pp": [
+        0.0,
+        1.0244
+      ],
+      "fam_p_pos": 0.8803,
+      "invalid": {
+        "v1": 0,
+        "trial": 0
+      },
+      "timeouts": {
+        "v1": 0,
+        "trial": 0
+      },
+      "max_wall_s": {
+        "v1": 279.135,
+        "trial": 282.7891
+      },
+      "trial_min_gap_lb_mm": 1.008273
+    },
+    "fs": {
+      "n": 14,
+      "wins": 0,
+      "ties": 14,
+      "losses": 0,
+      "heavy_losses_le_-2": 0,
+      "v1_sets": 110,
+      "trial_sets": 110,
+      "dn": 0,
+      "v1_cov": 81.5404,
+      "trial_cov": 81.5404,
+      "delta_cov_pp": 0.0,
+      "fam_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "fam_p_pos": 0.0,
+      "invalid": {
+        "v1": 0,
+        "trial": 0
+      },
+      "timeouts": {
+        "v1": 0,
+        "trial": 0
+      },
+      "max_wall_s": {
+        "v1": 279.8957,
+        "trial": 283.4625
+      },
+      "trial_min_gap_lb_mm": 1.01
+    },
+    "up": {
+      "n": 6,
+      "wins": 1,
+      "ties": 4,
+      "losses": 1,
+      "heavy_losses_le_-2": 0,
+      "v1_sets": 63,
+      "trial_sets": 63,
+      "dn": 0,
+      "v1_cov": 88.0416,
+      "trial_cov": 88.0416,
+      "delta_cov_pp": 0.0,
+      "fam_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "fam_p_pos": 0.0,
+      "invalid": {
+        "v1": 0,
+        "trial": 0
+      },
+      "timeouts": {
+        "v1": 0,
+        "trial": 0
+      },
+      "max_wall_s": {
+        "v1": 279.0864,
+        "trial": 282.3324
+      },
+      "trial_min_gap_lb_mm": 1.008377
+    }
+  },
+  "circle_cases": {
+    "n": 4,
+    "wins": 0,
+    "ties": 4,
+    "losses": 0,
+    "heavy_losses_le_-2": 0,
+    "v1_sets": 38,
+    "trial_sets": 38,
+    "dn": 0,
+    "v1_cov": 85.4449,
+    "trial_cov": 85.4449,
+    "delta_cov_pp": 0.0,
+    "fam_ci95_pp": [
+      0.0,
+      0.0
+    ],
+    "fam_p_pos": 0.0,
+    "invalid": {
+      "v1": 0,
+      "trial": 0
+    },
+    "timeouts": {
+      "v1": 0,
+      "trial": 0
+    },
+    "max_wall_s": {
+      "v1": 279.0864,
+      "trial": 282.3324
+    },
+    "trial_min_gap_lb_mm": 1.01
+  },
+  "diffs": [
+    {
+      "case": "rg2_016_rg_field_jacket_S_M_rotZ",
+      "seed": 42,
+      "group": "rg",
+      "circles": 0,
+      "v1_n": 8,
+      "trial_n": 9,
+      "dn": 1,
+      "dp": 9.855222,
+      "trial_src": "p3_track_b_1"
+    },
+    {
+      "case": "rg2_061_rg_camisa_4sizes_XS_rotZ",
+      "seed": 42,
+      "group": "rg",
+      "circles": 0,
+      "v1_n": 9,
+      "trial_n": 10,
+      "dn": 1,
+      "dp": 9.0079,
+      "trial_src": "p3_track_b_1"
+    },
+    {
+      "case": "rg2_092_up_tote_canvas_one_size_rotZ",
+      "seed": 42,
+      "group": "up",
+      "circles": 0,
+      "v1_n": 13,
+      "trial_n": 12,
+      "dn": -1,
+      "dp": -7.458812,
+      "trial_src": "dp_p1a"
+    },
+    {
+      "case": "rg2_092_up_tote_canvas_one_size_rotZ",
+      "seed": 271828,
+      "group": "up",
+      "circles": 0,
+      "v1_n": 12,
+      "trial_n": 13,
+      "dn": 1,
+      "dp": 7.458812,
+      "trial_src": null
+    }
+  ]
+}

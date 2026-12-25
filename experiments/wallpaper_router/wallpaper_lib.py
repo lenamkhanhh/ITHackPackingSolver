@@ -976,3 +976,213 @@ def two_stage_big_first(
     )
     info.update(ok=True, final_len=round(ext, 2), wall_s=round(time.monotonic() - t0, 2))
     return out, info
+
+
+def geonest_select_blocker_window(
+    placed_tuples: list[tuple[str, float, float, float]],
+    pieces: dict[str, Any],
+    length: float,
+    width: float,
+    *,
+    max_free: int = 32,
+    min_free: int = 12,
+) -> tuple[
+    list[tuple[str, float, float, float]],
+    list[tuple[str, float, float, float]],
+    list[tuple[str, float, float, float]],
+    float | None,
+    dict[str, Any],
+]:
+    """GeoNest-style Failure-Aware Blocker-Only Local Unpin partition.
+
+    Partitions `placed_tuples` into `(core_untouched, pinned_local, free_tuples)` where:
+      - Every overflow piece (`x1 > cut_x = L - max(25, excess + 15)`) is free so pinned pieces
+        never block shrinking below `L`.
+      - Top interior blocker pieces along the corridor from the sparsest nearby pocket to `cut_x`
+        are added to `free_tuples` up to `max_free` (never exceeding `max_free` unless `overflow` alone does).
+      - `core_untouched` holds pieces strictly left of `core_barrier_x = max(0, free_min_x - 2.0)`.
+    """
+    n_total = len(placed_tuples)
+    if n_total == 0:
+        return [], [], [], None, {"ok": False, "reason": "empty"}
+    L = float(length)
+    W = float(width)
+    bbs = [up._piece_geom(pid, ang, tx, ty, pieces)[2] for pid, ang, tx, ty in placed_tuples]
+    max_x = max(b[2] for b in bbs)
+    excess = max(0.0, max_x - L)
+    cut_x = L - max(25.0, excess + 15.0)
+    overflow_idx = {i for i, b in enumerate(bbs) if b[2] > cut_x}
+    if not overflow_idx:
+        return [], [], [], None, {"ok": False, "reason": "no_overflow", "cut_x": round(cut_x, 2)}
+
+    # 24 x 10 grid occupancy scan for the sparsest interior pocket closest to cut_x
+    win_x0 = max(0.0, L - max(900.0, 0.22 * L))
+    if cut_x > win_x0 + 20.0:
+        nx, ny = 24, 10
+        cw = (cut_x - win_x0) / nx
+        ch = W / ny
+        cell_area = max(1e-6, cw * ch)
+        best_score: tuple[float, float] | None = None
+        px, py = max(0.0, cut_x - 200.0), 0.5 * W
+        for ix in range(nx):
+            cx0 = win_x0 + ix * cw
+            cx1 = cx0 + cw
+            cxm = 0.5 * (cx0 + cx1)
+            for iy in range(ny):
+                cy0 = iy * ch
+                cy1 = cy0 + ch
+                occ = 0.0
+                for bx0, by0, bx1, by1 in bbs:
+                    ox = min(cx1, bx1) - max(cx0, bx0)
+                    if ox <= 0.0:
+                        continue
+                    oy = min(cy1, by1) - max(cy0, by0)
+                    if oy <= 0.0:
+                        continue
+                    occ += (ox * oy) / cell_area
+                score = (occ, -cxm)
+                if best_score is None or score < best_score:
+                    best_score = score
+                    px, py = cxm, 0.5 * (cy0 + cy1)
+    else:
+        px, py = max(0.0, cut_x - 200.0), 0.5 * W
+
+    free_idx = set(overflow_idx)
+    target_free = min(max_free, max(min_free, len(overflow_idx) + 10))
+    if len(free_idx) < target_free:
+        min_blocker_x1 = max(0.0, px - 450.0)
+        cands = []
+        for i, (bx0, by0, bx1, by1) in enumerate(bbs):
+            if i in free_idx or bx1 < min_blocker_x1:
+                continue
+            bcx = 0.5 * (bx0 + bx1)
+            bcy = 0.5 * (by0 + by1)
+            qx = min(cut_x, max(px, bcx))
+            dist = math.hypot(bcx - qx, bcy - py)
+            cands.append((dist, -bx1, i))
+        cands.sort()
+        for _, _, idx in cands:
+            if len(free_idx) >= target_free:
+                break
+            free_idx.add(idx)
+
+    free_min_x = min(bbs[i][0] for i in free_idx)
+    core_barrier_x = max(0.0, free_min_x - 2.0) if free_min_x > 2.0 else None
+
+    core_untouched: list[tuple[str, float, float, float]] = []
+    pinned_local: list[tuple[str, float, float, float]] = []
+    free_tuples: list[tuple[str, float, float, float]] = []
+    for i, tup in enumerate(placed_tuples):
+        if i in free_idx:
+            free_tuples.append(tup)
+        elif core_barrier_x is not None and bbs[i][2] <= core_barrier_x:
+            core_untouched.append(tup)
+        else:
+            pinned_local.append(tup)
+
+    meta = {
+        "ok": bool(pinned_local and free_tuples),
+        "n_total": n_total,
+        "n_overflow": len(overflow_idx),
+        "n_free": len(free_tuples),
+        "n_pinned_local": len(pinned_local),
+        "n_core_untouched": len(core_untouched),
+        "cut_x": round(cut_x, 2),
+        "pocket": [round(px, 1), round(py, 1)],
+        "core_barrier_x": round(core_barrier_x, 2) if core_barrier_x is not None else None,
+        "pinned_max_x": round(max((bbs[i][2] for i in range(n_total) if i not in free_idx), default=0.0), 2),
+    }
+    if not pinned_local:
+        return [], [], [], None, {**meta, "ok": False, "reason": "no_pinned_local"}
+    return core_untouched, pinned_local, free_tuples, core_barrier_x, meta
+
+
+def geonest_blocker_unpin_squeeze(
+    spyrrow_mod: Any,
+    problem: dict[str, Any],
+    pieces: dict[str, Any],
+    tiles: list[tv2.Tile],
+    offsets: list[float],
+    variants: list[int],
+    *,
+    target_n: int,
+    workers: int,
+    seconds: int,
+    seed: int,
+    policy: OrientationPolicy,
+    validate_fn: Any,
+    reverse_strip: bool = False,
+    max_free: int = 32,
+) -> tuple[tv2.Tile | None, float, dict[str, Any]]:
+    """Run Rust `optimize_pinned_cap` ONLY on overflow + pocket-blocking pieces, keeping the rest pinned."""
+    if seconds < 6 or not tiles:
+        return None, math.inf, {"ok": False, "reason": "bad_args"}
+    if reverse_strip and policy.allow_180_flip:
+        tiles, offsets, variants = tv2.reverse_chain_180(tiles, offsets, variants)
+    flat, ext = tv2.chain_to_placed_tuples(tiles, offsets, variants, pieces, add_circle_slack=True)
+    if not flat:
+        return None, math.inf, {"ok": False, "reason": "empty_chain"}
+    # Normalize to x_min = 0 in work space
+    bbs_in = [up._piece_geom(pid, ang, tx, ty, pieces)[2] for pid, ang, tx, ty in flat]
+    min_x = min(b[0] for b in bbs_in)
+    if abs(min_x) > 1e-6:
+        flat = [(pid, ang, tx - min_x, ty) for pid, ang, tx, ty in flat]
+        bbs_in = [(b[0] - min_x, b[1], b[2] - min_x, b[3]) for b in bbs_in]
+    ext = max(b[2] for b in bbs_in)
+    width = float(problem["W"])
+    length = float(problem["L"])
+    top_y = max(max(b[3] for b in bbs_in), width - tv2.HEIGHT_TRIM)
+
+    core_untouched, pinned_local, free_tuples, core_barrier_x, meta = geonest_select_blocker_window(
+        flat, pieces, length, width, max_free=max_free
+    )
+    if not meta.get("ok") or not pinned_local or not free_tuples:
+        return None, math.inf, meta
+
+    start_relief = min(max(t.relief for t in tiles), tv2.SQUEEZE_RELIEF_MAX)
+    new_free, pinfo = _run_one_pinned_cap_v2(
+        spyrrow_mod,
+        problem,
+        pieces,
+        pinned_local,
+        free_tuples,
+        seconds=int(seconds),
+        seed=int(seed),
+        workers=max(1, int(workers)),
+        policy=policy,
+        start_relief=start_relief,
+        flip_180=False,
+        top_y=top_y,
+        core_barrier_x=core_barrier_x,
+        expl_pin=True,
+        tag=f"geonest_n{target_n}",
+    )
+    info = {**meta, **pinfo}
+    if new_free is None:
+        return None, math.inf, info
+
+    merged = core_untouched + pinned_local + new_free
+    layout, norm, new_ext, max_y = tv2._layout_from_placed_tuples(merged, pieces)
+    if max_y > width + tv2.EPSILON:
+        info.update(ok=False, reason="y_bounds")
+        return None, math.inf, info
+    if not validate_fn({**problem, "L": int(math.ceil(new_ext)) + 2}, layout)["valid"]:
+        info.update(ok=False, reason="invalid_layout")
+        return None, math.inf, info
+    info["extent_in"] = round(ext, 2)
+    info["extent_out"] = round(new_ext, 2)
+    info["gain_mm"] = round(ext - new_ext, 2)
+    if new_ext < ext - 0.02:
+        tile = tv2.Tile(
+            sets=int(target_n),
+            extent=new_ext,
+            layout=layout,
+            pieces=pieces,
+            width=width,
+            placed_tuples=norm,
+            allow_180_flip=policy.allow_180_flip,
+            tag=f"geonest_n{target_n}",
+            relief=min(tv2.SQUEEZE_RELIEF_MAX, float(pinfo.get("relief", start_relief))),
+        )
+        return tile, new_ext, info
+    return None, math.inf, info

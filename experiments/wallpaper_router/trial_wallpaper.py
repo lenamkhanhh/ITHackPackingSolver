@@ -448,6 +448,27 @@ VARIANT_PROFILES: dict[str, dict[str, Any]] = {
         "alt_strip_pool": True,
         "adaptive_bigset_reach": True,
     },
+    # --- wp25_geonest_unpin: wp22_final_z + GeoNest failure-aware blocker-only local unpin in Step 3.3 ---
+    "wp25_geonest_unpin": {
+        "gate_pp": 0.0065,
+        "flat_guard_mm": 20.0,
+        "core_margin_mm": 45.0,
+        "use_optcut": True,
+        "expl_pin": True,
+        "use_direct_smalln": False,
+        "use_rem_tax": False,
+        "p1a_multistart": 1,
+        "p2_dual_margin_pp": 0.0,
+        "tight_y_rescue": True,
+        "clean_flat_guard": True,
+        "wall_override_pp": 0.020,
+        "safe_deadline": True,
+        "rem_rebuild_quick": True,
+        "geonest_unpin": True,
+        "geonest_reach_mm": 85.0,
+        "geonest_max_calls": 2,
+        "geonest_sec": 18,
+    },
 }
 
 
@@ -883,6 +904,10 @@ def solve_wallpaper_router(
     mode_s_flat_only = bool(prof.get("mode_s_flat_only", False))
     alt_strip_pool = bool(prof.get("alt_strip_pool", False))
     adaptive_bigset_reach = bool(prof.get("adaptive_bigset_reach", False))
+    geonest_unpin = bool(prof.get("geonest_unpin", False))
+    geonest_reach_mm = float(prof.get("geonest_reach_mm", 85.0))
+    geonest_max_calls = int(prof.get("geonest_max_calls", 2))
+    geonest_sec = int(prof.get("geonest_sec", 18))
     if mode_s_flat_only and mode == "S":
         use_wallpaper = False
     if cavity_on:
@@ -2256,6 +2281,7 @@ def solve_wallpaper_router(
         rc = rescue_cnt.get(target_n, 0)
         min_res_rem = 15.0 if (safe_deadline or (mode == "B" and tilt_deg > 0.0)) else 11.0
         use_cc_step33 = bool(cc_ready and wp23_cc_stage == "step33" and rc < wp23_cc_max)
+        use_geonest_step33 = bool(geonest_unpin and rc < geonest_max_calls)
         if (
             can_squeeze
             and best_e is not None
@@ -2263,6 +2289,7 @@ def solve_wallpaper_router(
                 length < best_e[0] <= length + 45.0
                 or (adaptive_bigset_reach and length < best_e[0] <= length + res_mm)
                 or (use_cc_step33 and length < best_e[0] <= length + wp23_cc_reach)
+                or (use_geonest_step33 and length < best_e[0] <= length + max(geonest_reach_mm, 0.012 * length))
             )
             and rc < 3
             and rem_b >= min_res_rem
@@ -2271,7 +2298,55 @@ def solve_wallpaper_router(
             cur_len, cur_t, cur_o, cur_v, src_tag = best_e
             cur_fam = best_strip_fams.get(target_n, strip_family_key(src_tag))
             r_pad = 4.5 if (safe_deadline or (mode == "B" and tilt_deg > 0.0)) else 1.5
-            r_sec = int(min(wp23_cc_sec if use_cc_step33 else 18, max(8, rem_b - r_pad)))
+            r_sec = int(
+                min(
+                    wp23_cc_sec if use_cc_step33 else (geonest_sec if use_geonest_step33 else 18),
+                    max(8, rem_b - r_pad),
+                )
+            )
+            if use_geonest_step33 and not use_cc_step33:
+                g_rev = bool(policy.allow_180_flip and (rc % 2 == 1))
+                sq_g, out_g, g_info = wl.geonest_blocker_unpin_squeeze(
+                    spyrrow_mod,
+                    data,
+                    pieces,
+                    cur_t,
+                    cur_o,
+                    cur_v,
+                    target_n=target_n,
+                    workers=workers,
+                    seconds=r_sec,
+                    seed=next(seeds),
+                    policy=policy,
+                    validate_fn=validate_layout,
+                    reverse_strip=g_rev,
+                )
+                logger.log(
+                    "phase3_geonest_unpin",
+                    iter=p3_iter,
+                    idx=rc,
+                    target_n=target_n,
+                    src=src_tag,
+                    reverse=g_rev,
+                    before=round(cur_len, 2),
+                    after=round(out_g, 2) if math.isfinite(out_g) else None,
+                    sec=r_sec,
+                    ok=bool(g_info.get("ok")),
+                    n_free=g_info.get("n_free"),
+                    n_pinned_local=g_info.get("n_pinned_local"),
+                    n_core_untouched=g_info.get("n_core_untouched"),
+                    reason=g_info.get("reason"),
+                )
+                if sq_g is not None and out_g < cur_len - 0.02:
+                    record_strip_all(target_n, (out_g, [sq_g], [0.0], [0], f"p3_geonest_{rc}"), fam=cur_fam)
+                    if out_g <= length - tv2.EPSILON:
+                        doc = tv2.combine_chain_to_contest([sq_g], [0.0], [0], pieces)
+                        if inc.try_adopt(doc, f"p3_geonest_{rc}"):
+                            if inc.best_n >= ub:
+                                logger.log("done", reason="reached_ub_geonest", best_n=inc.best_n)
+                                return
+                            continue
+                continue
             rev_flag = bool(policy.allow_180_flip and (rc % 2 == 0))
             ov_res = SQUEEZE_OVERRIDES_RAZOR if (cur_len <= length + 18.0) else tv2.SQUEEZE_OVERRIDES_EXPLORE
             expl_res = 3
