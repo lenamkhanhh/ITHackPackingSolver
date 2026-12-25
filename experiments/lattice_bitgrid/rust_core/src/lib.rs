@@ -6,6 +6,7 @@
 //! Stage 3 modules: [`yband`], [`super_dimer`].
 
 pub mod bitgrid;
+pub mod compact;
 pub mod fill;
 pub mod geom;
 pub mod instance;
@@ -14,5 +15,6 @@ pub mod layout;
 pub mod snap;
 pub mod solver;
 pub mod strat_lattice;
+pub mod strat_rr;
 pub mod super_dimer;
 pub mod yband;

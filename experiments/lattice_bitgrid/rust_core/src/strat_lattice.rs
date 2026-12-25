@@ -159,7 +159,24 @@ pub fn grid_fill(inst: &Instance, ctx: &Ctx, target_n: u32, seed: u64) -> Option
 
 #[allow(clippy::too_many_arguments)]
 fn build(inst: &Instance, ctx: &Ctx, n: u32, pr: &Prep, nblocks: usize, top_alt: bool, release: usize, rng: &mut Rng) -> Option<Layout> {
-    let mut lay = Layout::new(inst.l, inst.w);
+    build_in(inst, ctx, n, pr, nblocks, top_alt, release, rng, inst.l)
+}
+
+/// [`build`] in a strip of length `strip_l` (>= `inst.l` for the ruin-and-recreate strategy): the layout
+/// has length `strip_l`, copies leaving that strip are released and the bit-grid covers it.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn build_in(
+    inst: &Instance,
+    ctx: &Ctx,
+    n: u32,
+    pr: &Prep,
+    nblocks: usize,
+    top_alt: bool,
+    release: usize,
+    rng: &mut Rng,
+    strip_l: f64,
+) -> Option<Layout> {
+    let mut lay = Layout::new(strip_l, inst.w);
     let mut queue: Vec<Copy> = Vec::new();
     let mut in_block = vec![false; inst.items.len()];
     for (bi, plan) in pr.plans.iter().take(nblocks).enumerate() {
@@ -218,7 +235,7 @@ fn build(inst: &Instance, ctx: &Ctx, n: u32, pr: &Prep, nblocks: usize, top_alt:
             let s = moved[k].translated(back);
             let set = (k as u32) / it.qty;
             let pos = p + shift + back;
-            let out = s.aabb().x1 > inst.l + 1e-9;
+            let out = s.aabb().x1 > strip_l + 1e-9;
             let rel = bi + 1 == nblocks && released < release;
             if out || rel || !lay.can_place(&s) {
                 queue.push(Copy { item: i, set });
@@ -240,7 +257,7 @@ fn build(inst: &Instance, ctx: &Ctx, n: u32, pr: &Prep, nblocks: usize, top_alt:
             queue.push(Copy { item: i, set: j / it.qty });
         }
     }
-    let mut tl = TwoLevel::auto(inst.l, inst.w);
+    let mut tl = TwoLevel::auto(strip_l, inst.w);
     for p in &lay.placed {
         tl.mark(&p.shape);
     }
