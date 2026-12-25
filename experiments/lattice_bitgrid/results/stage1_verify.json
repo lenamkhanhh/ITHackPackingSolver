@@ -1,0 +1,293 @@
+{
+ "gate1": "PASS",
+ "passed": 8,
+ "total": 8,
+ "budget_s": 20.0,
+ "dev30_picks": [
+  {
+   "file": "bench/data/dev/set_000598.json",
+   "case": "set_000598",
+   "ub": 8,
+   "dev30_rank": 0,
+   "dev30_pool": 26
+  },
+  {
+   "file": "bench/data/dev/set_000673.json",
+   "case": "set_000673",
+   "ub": 11,
+   "dev30_rank": 6,
+   "dev30_pool": 26
+  },
+  {
+   "file": "bench/data/dev/set_000771.json",
+   "case": "set_000771",
+   "ub": 20,
+   "dev30_rank": 13,
+   "dev30_pool": 26
+  },
+  {
+   "file": "bench/data/dev/set_000532.json",
+   "case": "set_000532",
+   "ub": 25,
+   "dev30_rank": 19,
+   "dev30_pool": 26
+  },
+  {
+   "file": "bench/data/dev/set_000432.json",
+   "case": "set_000432",
+   "ub": 35,
+   "dev30_rank": 25,
+   "dev30_pool": 26
+  }
+ ],
+ "cases": [
+  {
+   "case": "set_000598",
+   "group": "dev30",
+   "file": "bench/data/dev/set_000598.json",
+   "mode": "Z",
+   "L": 6000,
+   "W": 1500,
+   "ub": 8,
+   "n": 0,
+   "utilization": 0.0,
+   "valid": true,
+   "margin_ok": true,
+   "min_gap_lb_mm": null,
+   "ori_ok": true,
+   "ori_checked": 0,
+   "elapsed_s": 0.141,
+   "binary_sha256": "a209a41964571f097554d8512e838c86970db2efd750fed73077ed21f63e451d",
+   "rotated_w_gt_l": false,
+   "solver_stats": {
+    "stub": true,
+    "ran": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "n_sets": 0,
+    "self_check": {
+     "min_gap": null,
+     "ok": true
+    },
+    "elapsed_s": 0.0028877
+   }
+  },
+  {
+   "case": "set_000673",
+   "group": "dev30",
+   "file": "bench/data/dev/set_000673.json",
+   "mode": "Z",
+   "L": 6000,
+   "W": 1500,
+   "ub": 11,
+   "n": 0,
+   "utilization": 0.0,
+   "valid": true,
+   "margin_ok": true,
+   "min_gap_lb_mm": null,
+   "ori_ok": true,
+   "ori_checked": 0,
+   "elapsed_s": 0.141,
+   "binary_sha256": "a209a41964571f097554d8512e838c86970db2efd750fed73077ed21f63e451d",
+   "rotated_w_gt_l": false,
+   "solver_stats": {
+    "stub": true,
+    "ran": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "n_sets": 0,
+    "self_check": {
+     "min_gap": null,
+     "ok": true
+    },
+    "elapsed_s": 0.0025198
+   }
+  },
+  {
+   "case": "set_000771",
+   "group": "dev30",
+   "file": "bench/data/dev/set_000771.json",
+   "mode": "Z",
+   "L": 6000,
+   "W": 1500,
+   "ub": 20,
+   "n": 0,
+   "utilization": 0.0,
+   "valid": true,
+   "margin_ok": true,
+   "min_gap_lb_mm": null,
+   "ori_ok": true,
+   "ori_checked": 0,
+   "elapsed_s": 0.125,
+   "binary_sha256": "a209a41964571f097554d8512e838c86970db2efd750fed73077ed21f63e451d",
+   "rotated_w_gt_l": false,
+   "solver_stats": {
+    "stub": true,
+    "ran": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "n_sets": 0,
+    "self_check": {
+     "min_gap": null,
+     "ok": true
+    },
+    "elapsed_s": 0.0022853
+   }
+  },
+  {
+   "case": "set_000532",
+   "group": "dev30",
+   "file": "bench/data/dev/set_000532.json",
+   "mode": "Z",
+   "L": 6000,
+   "W": 1500,
+   "ub": 25,
+   "n": 0,
+   "utilization": 0.0,
+   "valid": true,
+   "margin_ok": true,
+   "min_gap_lb_mm": null,
+   "ori_ok": true,
+   "ori_checked": 0,
+   "elapsed_s": 0.109,
+   "binary_sha256": "a209a41964571f097554d8512e838c86970db2efd750fed73077ed21f63e451d",
+   "rotated_w_gt_l": false,
+   "solver_stats": {
+    "stub": true,
+    "ran": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "n_sets": 0,
+    "self_check": {
+     "min_gap": null,
+     "ok": true
+    },
+    "elapsed_s": 0.0027101
+   }
+  },
+  {
+   "case": "set_000432",
+   "group": "dev30",
+   "file": "bench/data/dev/set_000432.json",
+   "mode": "Z",
+   "L": 6000,
+   "W": 1500,
+   "ub": 35,
+   "n": 0,
+   "utilization": 0.0,
+   "valid": true,
+   "margin_ok": true,
+   "min_gap_lb_mm": null,
+   "ori_ok": true,
+   "ori_checked": 0,
+   "elapsed_s": 0.109,
+   "binary_sha256": "a209a41964571f097554d8512e838c86970db2efd750fed73077ed21f63e451d",
+   "rotated_w_gt_l": false,
+   "solver_stats": {
+    "stub": true,
+    "ran": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "n_sets": 0,
+    "self_check": {
+     "min_gap": null,
+     "ok": true
+    },
+    "elapsed_s": 0.0032395
+   }
+  },
+  {
+   "case": "real_048_bucket_hat_M_L_XL_rotB",
+   "group": "fixed",
+   "file": "RealGarment-100/real_048_bucket_hat_M_L_XL_rotB.json",
+   "mode": "B",
+   "L": 6000,
+   "W": 1500,
+   "ub": 13,
+   "n": 0,
+   "utilization": 0.0,
+   "valid": true,
+   "margin_ok": true,
+   "min_gap_lb_mm": null,
+   "ori_ok": true,
+   "ori_checked": 0,
+   "elapsed_s": 0.125,
+   "binary_sha256": "a209a41964571f097554d8512e838c86970db2efd750fed73077ed21f63e451d",
+   "rotated_w_gt_l": false,
+   "solver_stats": {
+    "stub": true,
+    "ran": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "n_sets": 0,
+    "self_check": {
+     "min_gap": null,
+     "ok": true
+    },
+    "elapsed_s": 0.0028358
+   }
+  },
+  {
+   "case": "real_038_shirt_short_sleeve_L_rotS",
+   "group": "fixed",
+   "file": "RealGarment-100/real_038_shirt_short_sleeve_L_rotS.json",
+   "mode": "S",
+   "L": 6000,
+   "W": 1500,
+   "ub": 11,
+   "n": 0,
+   "utilization": 0.0,
+   "valid": true,
+   "margin_ok": true,
+   "min_gap_lb_mm": null,
+   "ori_ok": true,
+   "ori_checked": 0,
+   "elapsed_s": 0.125,
+   "binary_sha256": "a209a41964571f097554d8512e838c86970db2efd750fed73077ed21f63e451d",
+   "rotated_w_gt_l": false,
+   "solver_stats": {
+    "stub": true,
+    "ran": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "n_sets": 0,
+    "self_check": {
+     "min_gap": null,
+     "ok": true
+    },
+    "elapsed_s": 0.0028929
+   }
+  },
+  {
+   "case": "w_gt_l_1450x6000",
+   "group": "fixed",
+   "file": "experiments/lattice_bitgrid/cases/w_gt_l_1450x6000.json",
+   "mode": "Z",
+   "L": 1450,
+   "W": 6000,
+   "ub": 15,
+   "n": 0,
+   "utilization": 0.0,
+   "valid": true,
+   "margin_ok": true,
+   "min_gap_lb_mm": null,
+   "ori_ok": true,
+   "ori_checked": 0,
+   "elapsed_s": 0.125,
+   "binary_sha256": "a209a41964571f097554d8512e838c86970db2efd750fed73077ed21f63e451d",
+   "rotated_w_gt_l": true,
+   "solver_stats": {
+    "stub": true,
+    "ran": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "n_sets": 0,
+    "self_check": {
+     "min_gap": null,
+     "ok": true
+    },
+    "elapsed_s": 0.0033423
+   }
+  }
+ ]
+}
