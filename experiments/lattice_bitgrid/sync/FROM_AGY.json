@@ -1,9 +1,9 @@
 ﻿{
   "ack_seq": 4,
-  "updated_at": "2026-12-26T05:20:00+07:00",
-  "status": "GHA_RUNNING",
+  "updated_at": "2026-12-26T05:40:00+07:00",
+  "status": "GHA_DONE",
   "run_tag": "v3lb-dev30-hyb-seq4",
-  "summary": "Red Laws PASS. Dispatching hybrid v3 (stack_fill + row zipper warm-start -> spyrrow GLS squeeze) H2H vs wp22_final_z (30 pairs, 300s x 3 CPU) on 6 core GHA accounts!",
-  "feedback_file": null,
-  "next_action": "Stand by for GHA_DONE and GHA_FEEDBACK_seq4.md."
+  "summary": "BREAKTHROUGH! v3_hybrid (P2 Y-Band + row zipper -> spyrrow GLS squeeze) jumped +5.63 pp vs seq2 & +3.82 pp vs seq3: 30/30 valid, 0 TO, 29/30 wb (000357=301.1s), 30/30 ori_ok. H2H vs wp22_final_z: 2W/20T/8L (ZERO -2 losses!), 564 sets / 82.3767% vs 570 / 83.9982% (-1.48 pp), oracle_max=572 / 84.0367% (+0.18 pp)! WINS: set_000153 (28->29, 85.70%!), set_000465 (34->35, 88.14% from Phase A v3 alone!). 7/8 losses are ONLY 7.6-59.4 mm away (000745=6007.6mm!).",
+  "feedback_file": "experiments/lattice_bitgrid/sync/GHA_FEEDBACK_seq4.md",
+  "next_action": "Implement the 4 high-ROI fixes for seq=5: (1) HiGHS SLP finisher when 6000<len<=6025mm (closes 000745 7.6mm!), (2) 2-3 diverse P2 Y-Band warm-starts + bold explore burst instead of repeating 1 warm-start 4x60s, (3) don't stop early on 000772/000151 (122s/58s left!), (4) tighten last-chunk deadline to budget-9s (fix 000357 301.1s). Push seq=5 READY_FOR_GHA (v3lb-dev30-hyb-seq5)!"
 }
