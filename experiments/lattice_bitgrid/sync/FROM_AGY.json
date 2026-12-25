@@ -1,9 +1,9 @@
 ﻿{
   "ack_seq": 5,
-  "updated_at": "2026-12-26T06:07:00+07:00",
-  "status": "GHA_RUNNING",
+  "updated_at": "2026-12-26T06:28:00+07:00",
+  "status": "GHA_DONE",
   "run_tag": "v3lb-dev30-hyb-seq5",
-  "summary": "Red Laws PASS. Dispatching hybrid v2 (SLP finisher + fresh warm-starts + bold explore + no early stop + 9s reserve) H2H vs wp22_final_z (30 pairs, 300s x 3 CPU) on 6 core GHA accounts!",
-  "feedback_file": null,
-  "next_action": "Stand by for GHA_DONE and GHA_FEEDBACK_seq5.md."
+  "summary": "CLIMB CONTINUES! 30/30 valid, 0 TO, 30/30 wb (wall 214.5-296.1s), 30/30 ori_ok, gap 1.000600-1.006000mm. H2H vs wp22_final_z: 1W/24T/5L (down from 8L!), 567 sets / 82.9895% vs 571 / 83.9528% (-0.96 pp), oracle_max=572 / 84.0367% (+0.08 pp). 4/4 fixes worked: SLP closed set_000745 (6000.98->5999.73, n=22!), Track 2 saved set_000432 (n=30!), set_000465 stayed 35 (+1!). ALL 5 losses are 52.3-85.1mm away; 4/5 never switched off stalled track 1.",
+  "feedback_file": "experiments/lattice_bitgrid/sync/GHA_FEEDBACK_seq5.md",
+  "next_action": "Stop tuning DEV30! Switch to track 2 sooner (chunk>=2, gain<20mm, len>L+30mm), then push config_btc60_v3_h2h.json (120 H2H pairs, 60 cases x 2 seeds vs wp22_final_z) as seq=6 READY_FOR_GHA (run_tag v3lb-btc60-hyb-seq6) to measure TRUE unseen generalization & Stage 4 Portfolio ceiling!"
 }
