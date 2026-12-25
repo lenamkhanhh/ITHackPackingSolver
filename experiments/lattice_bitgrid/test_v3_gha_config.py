@@ -175,6 +175,79 @@ def test_thanh10_uses_the_protocol_list():
     assert modes == sorted("ZZZZBBBSSS")
 
 
+# ------------------------------------------------------------------ real wrapper inside the flat GHA payload
+PROBE_GRADERS = '''
+import sys
+sys.path.insert(0, sys.argv[1])
+import v3_wrapper as w
+g = w.load_graders()
+print(",".join(sorted(g)))
+print(w.find_bs_pair_runner())
+'''
+
+TINY_CASE = {"L": 400, "W": 200, "pieces": [
+    {"id": "r1", "quantity": 1, "vertices": [[0, 0], [80, 0], [80, 40], [0, 40]]},
+    {"id": "r2", "quantity": 1, "vertices": [[0, 0], [50, 0], [50, 60], [0, 60]]},
+    {"id": "c", "quantity": 1, "radius": 20}]}
+
+
+def _stage_payload(tmp_path: Path) -> Path:
+    """The payload layout build_v3_gha_config.v3_payload ships: graders under frozen/, bs_pair_runner.py at
+    the root, the wrapper mirrored under experiments/lattice_bitgrid/ (no experiments/wallpaper_router/)."""
+    root = tmp_path / "payload"
+    frozen = REPO / "experiments" / "hybrid_v1" / "frozen"
+    for sub, name in (("checker", "checker.py"), ("solver", "safety.py")):
+        (root / "frozen" / sub).mkdir(parents=True)
+        shutil.copy(frozen / sub / name, root / "frozen" / sub / name)
+    shutil.copy(REPO / "experiments" / "wallpaper_router" / "bs_pair_runner.py", root / "bs_pair_runner.py")
+    wr = root / "experiments" / "lattice_bitgrid"
+    wr.mkdir(parents=True)
+    shutil.copy(HERE / "v3_wrapper.py", wr / "v3_wrapper.py")
+    return root
+
+
+def _payload_env(root: Path) -> dict:
+    import os
+    env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "V3_RUST_BIN", "BOLT_ORIENTATION_MODE")}
+    env["PYTHONPATH"] = str(root)
+    env["V3_FROZEN_DIR"] = str(root / "frozen")
+    return env
+
+
+def test_wrapper_loads_graders_from_flat_payload(tmp_path):
+    """Regression for GHA seq 1 (30/30 rc=1): load_graders looked only at experiments/wallpaper_router/."""
+    import subprocess
+    root = _stage_payload(tmp_path)
+    probe = tmp_path / "probe_graders.py"
+    probe.write_text(PROBE_GRADERS, encoding="utf-8")
+    p = subprocess.run([sys.executable, str(probe), str(root / "experiments" / "lattice_bitgrid")], cwd=str(tmp_path),
+                       env=_payload_env(root), capture_output=True, text=True, timeout=120)
+    assert p.returncode == 0, p.stderr[-2000:]
+    lines = p.stdout.strip().splitlines()
+    assert lines[0] == "check,load_json_text,margin_audit,orientation"
+    assert Path(lines[1]).resolve() == (root / "bs_pair_runner.py").resolve()
+
+
+def test_wrapper_end_to_end_in_flat_payload(tmp_path):
+    """The real wrapper + the real release binary (via V3_RUST_BIN), run from the staged payload."""
+    import subprocess
+    name = "lattice_bitgrid.exe" if sys.platform.startswith("win") else "lattice_bitgrid"
+    exe = HERE / "rust_core" / "target" / "release" / name
+    if not exe.is_file():
+        pytest.skip("release binary not built")
+    root = _stage_payload(tmp_path)
+    inp = tmp_path / "tiny.json"
+    inp.write_text(json.dumps(TINY_CASE), encoding="utf-8")
+    out = tmp_path / "out.json"
+    env = _payload_env(root)
+    env["V3_RUST_BIN"] = str(exe)
+    p = subprocess.run([sys.executable, str(root / WRAPPER_TARGET), str(inp), str(out), "--budget", "8", "--seed", "1",
+                        "--mode", "auto"], cwd=str(tmp_path), env=env, capture_output=True, text=True, timeout=120)
+    assert p.returncode == 0, (p.stdout + p.stderr)[-2000:]
+    s = json.loads(p.stdout.strip().splitlines()[-1])
+    assert s["valid"] and s["margin_ok"] and s["ori_ok"] and s["n"] >= 1, s
+
+
 # ------------------------------------------------------------------ runner (fake wrapper, no cargo)
 FAKE_WRAPPER = '''
 import json, sys, time

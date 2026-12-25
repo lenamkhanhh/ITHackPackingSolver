@@ -128,16 +128,57 @@ def atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
 
 
 # --------------------------------------------------------------------------- graders (lazy, heavy imports)
+def _frozen_dirs() -> list[Path]:
+    """Directories that may hold the frozen `checker/` and `solver/` trees: the repo root, then the GHA flat
+    payload (`$V3_FROZEN_DIR`, `<root>/frozen`)."""
+    out = [REPO_ROOT]
+    env = os.environ.get("V3_FROZEN_DIR", "").strip()
+    if env:
+        out.append(Path(env))
+    out.append(REPO_ROOT / "frozen")
+    return out
+
+
+def find_grader_file(rel: str) -> Path | None:
+    """First existing `<dir>/<rel>` over `_frozen_dirs()`."""
+    for d in _frozen_dirs():
+        p = d / rel
+        if p.is_file():
+            return p
+    return None
+
+
+def find_bs_pair_runner() -> Path | None:
+    """bs_pair_runner.py in the repo layout or at the GHA payload root (also any PYTHONPATH / sys.path entry)."""
+    cands = [REPO_ROOT / "experiments" / "wallpaper_router" / "bs_pair_runner.py", REPO_ROOT / "bs_pair_runner.py"]
+    for entry in os.environ.get("PYTHONPATH", "").split(os.pathsep) + list(sys.path):
+        if entry:
+            cands.append(Path(entry) / "bs_pair_runner.py")
+    for c in cands:
+        if c.is_file():
+            return c
+    return None
+
+
 def load_graders() -> dict[str, Any]:
-    """Import checker, safety and bs_pair_runner.check_orientation_compliance (numpy + shapely, read-only)."""
-    for p in (REPO_ROOT / "checker", REPO_ROOT / "solver"):
+    """Import checker, safety and bs_pair_runner.check_orientation_compliance (numpy + shapely, read-only).
+
+    Works in the repo layout and in the flat GHA payload (`frozen/{checker,solver}`, `bs_pair_runner.py` at the
+    payload root)."""
+    checker_py = find_grader_file("checker/checker.py")
+    safety_py = find_grader_file("solver/safety.py")
+    if checker_py is None or safety_py is None:
+        raise FileNotFoundError(f"checker/checker.py or solver/safety.py not found under {_frozen_dirs()}")
+    for p in (checker_py.parent, safety_py.parent):
         if str(p) not in sys.path:
             sys.path.insert(0, str(p))
     from checker import check as checker_check, load_json_text  # noqa: E402
     import safety  # noqa: E402
 
     # bs_pair_runner imports only the standard library at module level, so it is loaded by file path.
-    path = REPO_ROOT / "experiments" / "wallpaper_router" / "bs_pair_runner.py"
+    path = find_bs_pair_runner()
+    if path is None:
+        raise FileNotFoundError("bs_pair_runner.py not found (repo experiments/wallpaper_router/ or payload root)")
     spec = importlib.util.spec_from_file_location("bs_pair_runner_v3lb", path)
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
@@ -225,7 +266,8 @@ def solve_file(inp_path: Path, out_path: Path, *, budget: float = 300.0, seed: i
     """Full wrapper pipeline. Always leaves a valid OUTPUT file behind (empty solution on any failure)."""
     t0 = time.monotonic()
     inp_path, out_path = Path(inp_path), Path(out_path)
-    binary = Path(binary) if binary else DEFAULT_BINARY
+    env_bin = os.environ.get("V3_RUST_BIN", "").strip()
+    binary = Path(binary) if binary else (Path(env_bin) if env_bin else DEFAULT_BINARY)
     summary: dict[str, Any] = {"input": str(inp_path), "output": str(out_path), "mode": None, "tilt_deg": float(tilt),
                                "rotated_w_gt_l": False, "valid": False, "margin_ok": False, "ori_ok": False,
                                "ori_checked": 0, "n": 0, "ub": None, "utilization": 0.0, "min_gap_lb_mm": None,

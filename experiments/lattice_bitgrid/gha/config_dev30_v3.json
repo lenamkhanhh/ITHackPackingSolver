@@ -1,5 +1,5 @@
 {
-  "run_tag": "v3lb-dev30-seq1",
+  "run_tag": "v3lb-dev30-seq2",
   "branch_prefix": "codex/",
   "state_dir": "../../../bench/work/lattice_bitgrid",
   "artifact_prefix": "multi-",
@@ -125,6 +125,14 @@
     {
       "source": "../rust_core/src",
       "target": "experiments/lattice_bitgrid/rust_core/src"
+    },
+    {
+      "source": "../quick_bench.py",
+      "target": "experiments/lattice_bitgrid/quick_bench.py"
+    },
+    {
+      "source": "../render_png.py",
+      "target": "experiments/lattice_bitgrid/render_png.py"
     },
     {
       "source": "../stage1_verify.py",
