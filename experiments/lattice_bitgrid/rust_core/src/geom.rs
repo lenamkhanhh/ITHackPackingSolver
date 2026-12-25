@@ -442,12 +442,19 @@ pub fn poly_circle_dist(p: &Polygon, c: &Circle, cap: f64) -> f64 {
     }
     let lim = cap + c.r;
     let mut best2 = lim * lim;
+    let mut found = false;
     let n = p.pts.len();
     for i in 0..n {
         let d2 = point_seg_dist2(c.c, p.pts[i], p.pts[(i + 1) % n]);
         if d2 < best2 {
             best2 = d2;
+            found = true;
         }
+    }
+    if !found {
+        // nothing closer than cap: return cap itself, never sqrt((cap + r)^2) - r, which can round
+        // just below cap and make `separated` reject a pair that is exactly at the gap
+        return cap.max(bd);
     }
     (best2.sqrt() - c.r).max(0.0)
 }
@@ -831,6 +838,22 @@ mod tests {
                     assert!((f(t) - GAP).abs() < 1e-7, "contact gap {}", f(t));
                 }
             }
+        }
+    }
+
+    #[test]
+    fn circle_polygon_early_exit_never_rounds_below_cap() {
+        // found by the solver task: a disk exactly GAP_VALID..GAP away from a polygon whose box is closer
+        // than the cap must count as separated
+        let poly = Shape::Poly(Polygon::from_xy(&[[0.0, 0.0], [100.0, 0.0], [0.0, 100.0]]));
+        for k in 0..2000 {
+            let r = 37.0 + (k as f64) * 0.013;
+            let s = 2f64.sqrt() / 2.0;
+            // centre on the hypotenuse's normal, distance r + GAP from it
+            let c = V2::new(50.0 + (r + GAP) * s, 50.0 + (r + GAP) * s);
+            let disk = Shape::Circle(Circle { c, r });
+            assert!(separated(&poly, &disk, GAP_VALID), "k={k} r={r}");
+            assert!(separated(&disk, &poly, GAP_VALID), "k={k} r={r}");
         }
     }
 

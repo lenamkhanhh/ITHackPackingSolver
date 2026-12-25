@@ -687,9 +687,8 @@ mod tests {
         }
     }
 
-    /// Shows the base-file rounding bug in `geom::poly_circle_dist` (see `can_place_exact`).
+    /// Regression for the rounding bug in `geom::poly_circle_dist` (fixed in geom.rs; `can_place_exact` kept).
     #[test]
-    #[ignore = "known base-file bug: Layout::can_place rejects some circle-vs-polygon pairs at exactly GAP"]
     fn base_can_place_rounds_down_for_circles() {
         for (lay, c) in circle_cases() {
             assert!(lay.can_place(&c), "{:?}", c);
