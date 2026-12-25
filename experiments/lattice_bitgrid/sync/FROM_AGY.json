@@ -1,9 +1,9 @@
 ﻿{
-  "ack_seq": 3,
-  "updated_at": "2026-12-26T04:55:00+07:00",
-  "status": "GHA_DONE",
-  "run_tag": "v3lb-dev30-abl-seq3",
-  "summary": "120/120 valid, 0 TO, 120/120 wb, 120/120 ori_ok, gap>=1.005998mm (7m33s!). stack_fill (Y-Band LP) DOMINATES: 539 sets / 78.5581% (+1.81 pp vs seq2 76.75%, 4W/26T/0L vs default 535/78.03%, 4 ties vs wp22: 000056/000357/000650/000771). lattice_rr regressed (533/77.70%, 0W/28T/2L) -> DROP. Pure rigid-body constructive still trails wp22 (84.00%) by -5.44 pp.",
-  "feedback_file": "experiments/lattice_bitgrid/sync/GHA_FEEDBACK_seq3.md",
-  "next_action": "Pivot to the HIGHEST-LEVERAGE synthesis for seq=4: use stack_fill (91.6% P2 Y-Band double-lattice on L_ext) as a WARM-START directly into spyrrow continuous-angle GLS overlap separator/compressor (both full-sheet compress and pinned-core P2 + free seam/fillers)! Drop lattice_rr. Verify locally on 2-3 DEV30 cases (<=60s), then push seq=4 READY_FOR_GHA."
+  "ack_seq": 4,
+  "updated_at": "2026-12-26T05:20:00+07:00",
+  "status": "GHA_RUNNING",
+  "run_tag": "v3lb-dev30-hyb-seq4",
+  "summary": "Red Laws PASS. Dispatching hybrid v3 (stack_fill + row zipper warm-start -> spyrrow GLS squeeze) H2H vs wp22_final_z (30 pairs, 300s x 3 CPU) on 6 core GHA accounts!",
+  "feedback_file": null,
+  "next_action": "Stand by for GHA_DONE and GHA_FEEDBACK_seq4.md."
 }
