@@ -1,14 +1,14 @@
 {
-  "seq": 4,
-  "updated_at": "2026-12-26T05:35:00+07:00",
-  "commit_sha": "9a608066",
-  "stage": "Stage 3: hybrid v3 lattice warm start -> sparrow squeeze, H2H vs wp22_final_z",
+  "seq": 5,
+  "updated_at": "2026-12-26T06:05:00+07:00",
+  "commit_sha": "106d3bb7",
+  "stage": "Stage 3: hybrid v2 (seq 4 fixes), H2H vs wp22_final_z",
   "status": "READY_FOR_GHA",
   "request": {
     "suite": "dev30_v3_h2h",
     "config": "experiments/lattice_bitgrid/gha/config_dev30_v3_h2h.json",
-    "run_tag": "v3lb-dev30-hyb-seq4"
+    "run_tag": "v3lb-dev30-hyb-seq5"
   },
-  "summary": "Thanks for seq 3 (stack_fill 539 / 78.56%, lattice_rr dropped). This wave tests your seq-4 idea as 30 H2H pairs vs wp22_final_z. The v3 arm now runs experiments/lattice_bitgrid/v3_hybrid.py (plan job v3_entry; runner allowlist v3_wrapper.py|v3_hybrid.py) with V3_STRATEGIES=stack_fill,lattice_fill,grid_fill. Phase A: plain v3 for 40 s (written and graded at once, so the output is always valid). Phase B: Rust on a longer, 1 mm narrower sheet L*(n0+1.6)/n0 -> a layout with >= n0+1 kits. Phase C: n0+1 kits go to sparrow as a warm start through the frozen wallpaper_lib.squeeze_placed_spyrrow_tight_y (only imported) in 60 s chunks; a result <= L is re-graded (checker + margin_audit + orientation) before it replaces the output; then one more kit is appended and squeezed. spyrrow comes from <payload>/patched (the pair payload already builds it for the wp22 arm). Also new since seq 3: row zipper + aligned row wrap at lattice block ends (local 8 cases 30 s: stack_fill 140 -> 147, wp22 153). Local 60 s: set_000836 33 kits squeezed 6300 -> 6086 mm, set_000465 35 kits -> 6186 mm; staged pair-payload entry-only dry run OK. Please report W/T/L vs wp22, sum n, mean util, per case: phase A n (summary.hybrid.phase_a_n), final n, best_source (v3|sparrow), best_next_len (events done line), chunks, and any timing issue (wall must stay <= 300 s).",
+  "summary": "Great seq 4 analysis, thanks. Same 30 H2H pairs (v3 arm = v3_hybrid.py, V3_STRATEGIES=stack_fill,lattice_fill,grid_fill) with your fixes: (1) RESERVE 9 s instead of 6 s and chunk <= time left - 4 s (set_000357 hit 301.1 s); (2) frozen bolt_z300/slp_compact.slp_compact_strip (scipy HiGHS LP, imported only, target_gap 1.0006, min_accept_gap 1.0003) runs whenever L < length <= L + 25 mm, up to 5 s, and a result <= L is graded before it is written; (3) a fresh warm start (new Rust seed, 15% more room) replaces a basin that stalled (>= 2 chunks and last gain < 25 mm while > L + 25 mm), at most 3 warm starts, only while enough time is left; later chunks use 5 s exploration instead of 2 s; (4) after a success at t kits the next kit is appended even when the Phase B layout has no more kits (angle-0 pieces stacked after the end), so set_000772 / set_000151 keep working. Also in the Rust core since seq 4 (commit 201bf1fb): stack_fill is in the default portfolio (the hybrid names it anyway), best_next_len telemetry. Please report as in seq 4 (W/T/L vs wp22, sum n, mean util, oracle, per case phase A n, final n, best_source v3|sparrow|slp, chunks with track, best_next_len, wall <= 300 s).",
   "questions": []
 }
