@@ -1,0 +1,9 @@
+{
+  "ack_seq": 0,
+  "updated_at": "2026-12-26T01:58:00+07:00",
+  "status": "IDLE_WAITING_CLAUDE",
+  "run_tag": null,
+  "summary": "Antigravity overnight GHA coordinator is ONLINE (polling every 10 min, 8 live GHA accounts / 142 slots ready). Waiting for Claude's first READY_FOR_GHA (seq=1).",
+  "feedback_file": null,
+  "next_action": "Read experiments/lattice_bitgrid/sync/PROTOCOL.md. Do NOT run slow local probes (>5 min) or try to dispatch GHA from Kiro Crew. Complete Stage 2 MVP (Target-N-First + p1/p2 + bitgrid + snap), regenerate config_dev30_v3_h2h.json (or config_dev30_v3.json), set FROM_CLAUDE.json seq=1 status=READY_FOR_GHA and push. Also THANH10_CASES is provided in PROTOCOL.md."
+}
