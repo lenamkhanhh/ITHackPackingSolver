@@ -397,6 +397,8 @@ struct Shared<'a> {
     ctx: Ctx,
     ub: u32,
     nthreads: usize,
+    /// Registry entries in use (all of `STRATEGIES`, or the names listed in env `V3_STRATEGIES`).
+    strategies: Vec<&'static Strategy>,
     best: Mutex<Best>,
     search: Mutex<Search>,
     events: Mutex<Option<std::fs::File>>,
@@ -515,14 +517,14 @@ impl Shared<'_> {
                 .wrapping_add(k.wrapping_mul(0xBF58_476D_1CE4_E5B9));
             k += 1;
             let mut found: Option<(Layout, &'static str)> = None;
-            let primaries: Vec<&Strategy> = STRATEGIES.iter().filter(|s| s.primary).collect();
+            let primaries: Vec<&Strategy> = self.strategies.iter().copied().filter(|s| s.primary).collect();
             let nothing_yet = lock(&self.search).best_n == 0;
             let mut tries: Vec<&Strategy> = Vec::new();
             if !primaries.is_empty() {
                 tries.push(primaries[(tid + k as usize) % primaries.len()]);
             }
             if primaries.is_empty() || (nothing_yet && k >= 3) {
-                tries.extend(STRATEGIES.iter().filter(|s| !s.primary));
+                tries.extend(self.strategies.iter().copied().filter(|s| !s.primary));
             }
             for st in tries {
                 let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| (st.run)(self.inst, &self.ctx, target, seed)));
@@ -562,12 +564,25 @@ pub fn solve(inst: &Instance, opts: &SolveOptions) -> SolveResult {
     });
     let nthreads = opts.threads.max(1);
     let ub = inst.ub();
+    // ablation hook: V3_STRATEGIES=name1,name2 keeps only those registry entries (unknown names ignored;
+    // an empty selection falls back to the full registry so a typo never yields an empty portfolio)
+    let mut strategies: Vec<&'static Strategy> = match std::env::var("V3_STRATEGIES") {
+        Ok(v) if !v.trim().is_empty() => {
+            let want: Vec<String> = v.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
+            STRATEGIES.iter().filter(|s| want.iter().any(|w| w == s.name)).collect()
+        }
+        _ => STRATEGIES.iter().collect(),
+    };
+    if strategies.is_empty() {
+        strategies = STRATEGIES.iter().collect();
+    }
     let sh = Shared {
         inst,
         opts,
         ctx,
         ub,
         nthreads,
+        strategies,
         best: Mutex::new(Best { layout: Layout::new(inst.l, inst.w), n: 0, max_x: 0.0, strategy: "none", seed: 0 }),
         search: Mutex::new(Search { best_n: 0, hi_fail: u32::MAX, retry: 0, fail1: 0, attempts: 0, ok: 0, failed: 0, rejected: 0 }),
         events: Mutex::new(events),
@@ -585,7 +600,9 @@ pub fn solve(inst: &Instance, opts: &SolveOptions) -> SolveResult {
     sh.ctx.cancel.store(true, Ordering::Relaxed);
     let best = lock(&sh.best);
     let s = lock(&sh.search);
+    let names: Vec<&str> = sh.strategies.iter().map(|s| s.name).collect();
     let stats = json!({
+        "strategies": names,
         "ub": ub, "attempts": s.attempts, "successes": s.ok, "failures": s.failed, "rejected": s.rejected,
         "threads": nthreads, "deadline_s": eff, "best_strategy": best.strategy, "best_seed": best.seed, "max_x": best.max_x,
     });
