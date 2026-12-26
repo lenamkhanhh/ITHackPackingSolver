@@ -285,3 +285,34 @@ def test_a_refused_layout_is_loaded_again_with_exact_outlines(datasets, monkeypa
     monkeypatch.setattr(engine, "_solve_once", refuse_simplified)
     again = engine.nest_marker(inst, replace(req, seed=2, continue_from=first))
     assert asked == [1e-4, None] and again.length <= first.length
+
+
+def test_big_first_nests_the_pieces_of_the_tail_with_the_big_ones(monkeypatch):
+    from finals_core.nesting import lns, shelf_nest
+
+    rect = lambda w, h: [[0, 0], [w, 0], [w, h], [0, h]]  # noqa: E731
+    inst = load_instance({"W": 1000, "order": {"M": 4}, "pieces": [
+        {"id": "LEG", "size": "M", "quantity": 1, "vertices": rect(900, 450)},
+        {"id": "BAND", "size": "M", "quantity": 1, "vertices": rect(60, 400)},     # fits no gap between the legs
+        {"id": "TAB", "size": "M", "quantity": 1, "vertices": rect(80, 50)}]}, "toy")
+    calls = []
+
+    def nest(instance, req):
+        calls.append((sorted(p.id for p in instance.pieces), req.warm_start))
+        res = shelf_nest(instance, req)
+        if req.warm_start:
+            res = replace(res, placements=req.warm_start, length=max(x for p in req.warm_start for x, _ in p.vertices),
+                          meta={"warm_start": "used", "attempts": 1})
+        return res
+
+    monkeypatch.setattr(lns, "nest_marker", nest)
+    req = NestRequest({"M": 2}, "one_way", 20.0, seed=1, workers=1)
+    plain = lns.nest_big_first(inst, req)
+    assert [c[0] for c in calls] == [["LEG"], ["BAND", "LEG", "TAB"]] and "tail" not in plain.meta["big_first"]
+    calls.clear()
+    res = lns.nest_big_first(inst, req, tail=True)
+    info = res.meta["big_first"]["tail"]
+    assert info["pieces"] == ["M:BAND"] and calls[1][0] == ["BAND", "LEG"]
+    assert sorted(p.piece_id for p in calls[-1][1]) == ["BAND"] * 2 + ["LEG"] * 2 + ["TAB"] * 2
+    assert res.length <= plain.length + 1e-6
+    assert info["used"] == (info["filled_length"] < res.meta["big_first"]["filled_all"][0] - 1e-3)
