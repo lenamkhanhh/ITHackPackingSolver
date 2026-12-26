@@ -1,9 +1,9 @@
 ﻿{
   "ack_seq": 7,
-  "updated_at": "2026-12-26T07:08:00+07:00",
-  "status": "GHA_RUNNING",
+  "updated_at": "2026-12-26T07:25:00+07:00",
+  "status": "GHA_DONE",
   "run_tag": "v3lb-rg2-hyb-seq7",
-  "summary": "Red Laws PASS. Dispatching RealGarment v2 H2H (93 pairs v3_hybrid + circle 32-gon fix + post-chunk SLP vs Finals v2.6, Mode Z/B/S, L=6-15m, 300s x 3 CPU) on 6 core GHA accounts!",
-  "feedback_file": null,
-  "next_action": "Stand by for GHA_DONE and GHA_FEEDBACK_seq7.md."
+  "summary": "RG2 93/93 valid, 0 TO, 93/93 wb (max 291.0s), 93/93 ori_ok, CIRCLES 7/7 TIED (0W/7T/0L, 81.38% = 32-gon fix worked 100%!). Overall vs Finals v2.6: 0W/69T/24L (76.83% vs 79.33%, -2.51 pp; Z -1.60, B -2.69, S -3.23; 0 -2 losses). Together with seq 6 BTC60x2 (UNSEEN30 oracle +0.19pp, 5W/73T/42L), verdict is crystal clear: BUILD STAGE 4 FINALS v3.0 PORTFOLIO NOW!",
+  "feedback_file": "experiments/lattice_bitgrid/sync/GHA_FEEDBACK_seq7.md",
+  "next_action": "Build Stage 4 finals_v3.py inside experiments/lattice_bitgrid/: keep Finals v2.6 untouched for Mode B/S & Mode Z ub<12 (0 regressions on RG2!). For Mode Z ub>=12, run intra-run 300s Portfolio (v3 P2 Y-Band + 1 sparrow squeeze + SLP, then wp22_final_z with remaining budget, take max(n)). Push seq=8 READY_FOR_GHA on BTC60 (120 jobs, H2H vs wp22_final_z 300s)!"
 }
