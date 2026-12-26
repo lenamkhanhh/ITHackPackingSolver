@@ -189,8 +189,9 @@ class Layout:
 
 
 def lp_step(lay: Layout, T: np.ndarray, delta: float, *, gap: float = GAP_MM, rng=None, pull: float = 1e-4,
-            time_limit: float = 5.0) -> np.ndarray | None:
-    """One LP in a trust box of +-delta mm around T; the new positions, or None when it has no solution."""
+            time_limit: float = 5.0, tight: set[int] | None = None) -> np.ndarray | None:
+    """One LP in a trust box of +-delta mm around T; the new positions, or None when it has no solution. `tight` receives
+    the pieces that hold the length: those with a constraint whose dual value is far above the small pull to the left."""
     n = len(T)
     ymin = -lay.bb[:, 1]
     ymax = np.maximum(lay.W - lay.bb[:, 3], ymin)
@@ -221,6 +222,10 @@ def lp_step(lay: Layout, T: np.ndarray, delta: float, *, gap: float = GAP_MM, rn
                   options={"time_limit": time_limit})
     if res.x is None or not res.success:
         return None
+    if tight is not None:
+        hot = np.nonzero(-res.ineqlin.marginals > 0.02)[0]
+        pair = k[hot[hot < m]]
+        tight.update(I[pair].tolist() + J[pair].tolist() + (hot[hot >= m] - m).tolist())
     T = T + np.column_stack([res.x[:n], res.x[n:2 * n]])
     T[:, 1] = np.clip(T[:, 1], ymin, ymax)
     return T

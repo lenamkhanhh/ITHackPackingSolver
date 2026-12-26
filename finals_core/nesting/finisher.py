@@ -23,10 +23,13 @@ import numpy as np
 from ..schema import Instance, Marker, Placement, make_placement, marker_length, normalize_left
 from . import nfp_lp
 from .fallback import check_one_marker
+from .refill import refill
 from .spyrrow_engine import _angle_rule, _load_spyrrow
 
 ENGINE_SEP_MM = 0.0005     # engine clearance; the LP leaves nfp_lp.GAP_MM (0.002) and restores it afterwards
 MIN_ENGINE_S = 2           # below this a restart is not worth it (spyrrow counts whole seconds, one per phase)
+REFILL = False              # first let small pieces jump into empty holes (docs/lab/refill.md)
+REFILL_SHARE = 0.2          # at most this part of the time goes to the jumps
 OVERHEAD_S = 1.0            # engine overrun + last LP + strict check, plus 3 ms per piece
 
 
@@ -151,6 +154,12 @@ def finish_marker(instance: Instance, marker: Marker, mode: str, *, time_s: floa
         T = np.array([[p.tx, p.ty] for p in pls], dtype=float)
         T = st.lp(ang, T, min(end - 0.2, t0 + 0.4 * time_s), True, 20.0)
         keep(st.placements(ang, T), "lp")
+        if REFILL:
+            a2, T2, jumps = refill(st.layout, ang, T, st.free, min(end - 0.2, time.perf_counter() + REFILL_SHARE * time_s))
+            rec["jumps"] = jumps
+            if jumps and valid(st.placements(a2, T2)) and st.layout(a2).length(T2) <= st.layout(ang).length(T) + 1e-6:
+                ang, T = a2, T2
+                keep(st.placements(ang, T), "refill")
         k = 0
         while engine:
             left = math.floor(end - time.perf_counter() - OVERHEAD_S - 0.003 * len(pls))
