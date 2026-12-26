@@ -61,6 +61,7 @@ LEGS_SEEDS = 0                   # > 0: orders of long pieces are nested big pie
 LEGS_TIME = 2.0                  # ... with this many times the nest time ...
 LEGS_PART = 0.4                  # ... of which this part is for the big pieces alone
 LEGS_TALL = 9.0                  # ... pieces taller than this part of the fabric width go in with the big ones
+LEGS_RACE = 0                    # > 0: that many nests each way first, then the way with the shorter markers gets 4 of 5
 LEGS_SHARE = 0.5                 # "long pieces" when they hold at least this part of the area
 ENGINE = {"poly_simpl_tolerance": 1e-4}      # precise outlines: a layout can be loaded again at a slightly smaller clearance
 
@@ -142,6 +143,7 @@ class Task:
     time_s: float
     bundle_k: dict[str, int] | None = None
     parent: Layout | None = None
+    legs: bool = False           # big pieces first
 
 
 def least_fabric(instance: Instance, cols: list[Column], limits: Limits, *, seconds: float, gap: float,
@@ -206,6 +208,7 @@ class Search:
         self.counter = 0
         self.legs = bool(LEGS_SEEDS) and self.mode != "free_180" and lns.long_share(self.inst) >= LEGS_SHARE
         lns.BIG_TALL = LEGS_TALL
+        self.way_started, self.way_scores = [0, 0], ([], [])  # nests from scratch: engine alone, big pieces first
         self.phase_next: dict[tuple, int] = {}
         self.variant_scores: dict[str, list[float]] = {v: [] for v in self.variants()}
         self.incumbent: CutPlan | None = None
@@ -289,24 +292,41 @@ class Search:
             i = self.phase_next.get(key, 0)
             self.phase_next[key] = i + 1
             task.bundle_k = options[i % len(options)]
-        if self.legs and task.parent is None:
+        if task.parent is None and self.legs and self.legs_first():
+            task.legs = True
             task.time_s = math.floor(min(LEGS_TIME * t, left))
         return task
 
+    def legs_first(self) -> bool:
+        """Big pieces first for the next nest from scratch? With LEGS_RACE both ways are tried on this very order."""
+        if not LEGS_RACE:
+            return True
+        n = self.way_started
+        if min(n) < LEGS_RACE:
+            way = n[1] < n[0]
+        elif min(len(x) for x in self.way_scores) < 2:
+            way = n[1] <= n[0]
+        else:
+            better = statistics.fmean(self.way_scores[1]) < statistics.fmean(self.way_scores[0])
+            way = better != (sum(n) % 5 == 4)
+        n[way] += 1
+        return bool(way)
+
     def nest(self, instance: Instance, key: tuple, time_s: float, seed: int, variant: str | None = None,
-             bundle_k: dict[str, int] | None = None, parent: Layout | None = None) -> Any:
+             bundle_k: dict[str, int] | None = None, parent: Layout | None = None,
+             legs: bool = False) -> Any:
         mode = {"free": "free_180", "bundle": "bundle_one_way", "one": "one_way"}[variant or self.variants()[0]]
         req = nesting.NestRequest(
             ratio=dict(key), mode=mode, time_s=max(1.0, time_s), seed=seed,
             sep_mm=max(FIRST_SEP_MM, self.run.opts.sep_mm), workers=self.threads, max_len=self.table,
             custom_piece_angles=self.run.custom_check if mode == "free_180" else None, bundle_k=bundle_k,
             continue_from=parent.result if parent else None, spyrrow_kwargs=ENGINE)
-        if self.legs and parent is None:
+        if legs:
             return lns.nest_big_first(instance, req, seeds=LEGS_SEEDS, part=LEGS_PART)
         return nesting.nest_marker(instance, req)
 
     def execute(self, task: Task) -> Any:
-        return self.nest(self.inst, task.key, task.time_s, task.seed, task.variant, task.bundle_k, task.parent)
+        return self.nest(self.inst, task.key, task.time_s, task.seed, task.variant, task.bundle_k, task.parent, task.legs)
 
     # ----- pool -----
     def entry(self, key: tuple) -> Entry:
@@ -337,7 +357,9 @@ class Search:
             return False
         self.run.n_nests += 1
         if task.parent is None:
-            self.variant_scores[task.variant].append(result.length / self.model.length(task.key))
+            score = result.length / self.model.length(task.key)
+            self.variant_scores[task.variant].append(score)
+            self.way_scores[task.legs].append(score)
         elif result.length < task.parent.result.length * (1.0 - 1e-4):
             task.parent.tries -= 1
         return self.learn(task.key, result, fresh=task.parent is None)
