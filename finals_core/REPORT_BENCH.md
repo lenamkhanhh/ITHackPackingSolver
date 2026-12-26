@@ -1,13 +1,44 @@
 <!-- BENCH:HEADER:BEGIN (hand-written, kept by the generator) -->
 # REPORT_BENCH: Gate 1 / Gate 2 benchmark
 
-Hand-written part (edit freely; the generator keeps everything between the HEADER markers): conclusions for round 2,
-caveats of the run (machine, time budgets, anything that was not run), and the commands that produced the tables.
+Phần viết tay (generator giữ nguyên mọi thứ giữa 2 dấu HEADER).
 
-- Status: PLACEHOLDER. No real sweep has been run yet (the harness was tested with a fake solver only).
-- Gate 1 sweep: `python -m finals_core.benchmark --profile demo_fast --jobs 1` (then `--profile deep --tag deep`).
-- Ablations: `python -m finals_core.benchmark --profile demo_fast --ablation all` (one result file per preset).
-- Report: `python -m finals_core.benchmark report --inputs finals_core/results/bench_*.json`.
+### Trạng thái (26/12/2026 12:20, bản push tạm để nhận xét)
+
+| Mục | Trạng thái |
+|---|---|
+| Lõi `finals_core/` (checker, COP MILP, spyrrow, dự phòng, khóa mảnh, SLP, pipeline, benchmark) | xong, `pytest finals_core/tests -q`: 236 qua, 10 bỏ qua (test chậm) |
+| **Cổng 1: 33 ca `demo_fast`** | **33/33 hợp lệ (checker nghiêm + official), `eta_all` 80,67 %, tổng 594 s** |
+| Thử giới hạn (`max_plies` 50, `max_sets` 6, `max_table_len` 8000) | đang chạy (3/33 xong lúc 12:17, đều hợp lệ) |
+| Ablation (`sep005`, `bundle_balanced`/`phase`, `single_size`, `no_feedback`, `no_slp`) | chưa chạy |
+| Profile `deep` (90 s/ca) | chưa chạy |
+
+| Chế độ | ca | hợp lệ | `eta_all` % | TB % | thấp nhất % |
+|---|---:|---:|---:|---:|---|
+| `one_way` | 11 | 11 | 79,30 | 80,33 | 72,72 (9968) |
+| `bundle_one_way` | 11 | 11 | 80,97 | 81,78 | 76,01 (9968) |
+| `free_180` | 11 | 11 | 81,77 | 82,46 | 78,30 (228) |
+| **Tất cả** | 33 | 33 | **80,67** | 81,52 | 72,72 |
+
+Máy: laptop 6 nhân / 12 luồng, PyPI `spyrrow 0.10.0`, khe giác 0,02 mm, 1 ca chạy một lúc, mỗi ca dùng mọi luồng.
+Giới hạn đề xuất tự động (không nhập tay): 100 lớp, 10 bộ/sơ đồ, bàn 7–17 m tùy mã hàng.
+
+### Điểm nghẽn cho vòng 2 (đo được)
+
+1. Sơ đồ lớn (10 bộ, ~200 mảnh) chỉ được giác 4–8 s trong `demo_fast` nên đạt ~78 %; sơ đồ 4 bộ giác 10 s đạt 83–84 %
+   (SA-3). Cần: chọn số bộ tối đa theo ngân sách thời gian, ít sơ đồ khác nhau hơn để mỗi sơ đồ có nhiều thời gian hơn.
+2. Ước lượng hiệu suất của planner gần như phẳng (82–83 %), nên lần lập đầu chọn sơ đồ dài; chỉ vòng lặp lại
+   (feedback) mới sửa. Cần học đường cong hiệu suất theo (số bộ, thời gian) từ số giác thật.
+3. 9968 (khổ 1390) thấp nhất ở mọi chế độ; `one_way` thấp hơn `free_180` 1,7–7 điểm %.
+4. `bundle_one_way`: cách chia bộ 0°/180° lệch tới 4,6 điểm % (SA-3); pipeline mới dùng cách chia mặc định.
+
+### Lệnh tái tạo
+
+- Cổng 1: `python -m finals_core.benchmark --profile demo_fast --tag demo_fast --jobs 1` (sau đó `--profile deep --tag deep`).
+- Thử giới hạn: `python -m finals_core.benchmark --profile demo_fast --tag demo_fast --ablation stress --jobs 1`.
+- Ablation: `python -m finals_core.benchmark --profile demo_fast --ablation all`.
+- Báo cáo: `python -m finals_core.benchmark report --inputs finals_core/results/bench_*.json`.
+- Một ca: `python -m finals_core.pipeline finals_data/228.json --mode free_180 --profile demo_fast --out OUT.json --report REPORT.json`.
 <!-- BENCH:HEADER:END -->
 
 <!-- BENCH:GENERATED:BEGIN (rewritten by `python -m finals_core.benchmark report`) -->
