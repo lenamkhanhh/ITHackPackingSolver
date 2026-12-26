@@ -15,7 +15,7 @@ param(
     [string]$Cpus = "0xF00",
     [int]$Jobs = 4,
     [string]$Patch = "",          # optional extra patch applied to the spyrrow checkout (after constructors.patch)
-    [string]$SparrowPatch = "",   # optional patch applied to a local sparrow checkout, built via [patch] (see below)
+    [string]$SparrowDir = "",     # optional local sparrow checkout (a modified copy of rev b8ef0331), used via [patch]
     [string]$Simd = "1"
 )
 $ErrorActionPreference = "Stop"
@@ -44,5 +44,13 @@ $env:RUSTFLAGS = "-C target-cpu=x86-64-v3 -C linker-flavor=lld-link"
 Set-Location $Work
 rustc --version
 New-Item -ItemType Directory -Force $Out | Out-Null
-python -m maturin build --release --locked --features $features -i $Python -o $Out
+$lock = @("--locked")
+if ($SparrowDir) {
+    $lock = @()      # the [patch] changes Cargo.lock
+    if (-not (Select-String -Path Cargo.toml -Pattern "^\[patch" -Quiet)) {
+        $p = $SparrowDir.Replace("\", "/")
+        Add-Content Cargo.toml "`n[patch.`"https://github.com/JeroenGar/sparrow.git`"]`nsparrow = { path = `"$p`" }"
+    }
+}
+python -m maturin build --release @lock --features $features -i $Python -o $Out
 Get-ChildItem $Out

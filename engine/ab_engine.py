@@ -69,7 +69,7 @@ def main(v):
                 json.dump(rows, open(out, "w"))
     else:
         case, mode, rat, sec, seeds, out, arms = v[1], v[2], v[3], v[4], int(v[5]), v[6], [a.split("=", 1) for a in v[7:]]
-        for seed in range(seeds):
+        for seed in range(int(os.environ.get("AB_SEED0", "0")), int(os.environ.get("AB_SEED0", "0")) + seeds):
             for arm in (arms if seed % 2 == 0 else arms[::-1]):
                 rows.append(spawn(arm, "ab", case, mode, rat, seed, sec))
                 print(json.dumps(rows[-1]), flush=True)
