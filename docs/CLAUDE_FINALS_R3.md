@@ -53,6 +53,22 @@ polish time was not the V2 winner's plan: plan choice, not nesting). Files: `fin
 | spyrrow knobs (early_termination, decay, separator limits, concavity closing, sampler mix) | no gain, `finals_core/results/knobs_r3.md` |
 | more spyrrow workers per nest (6, 12) instead of 3 x 4 | not better at 8 s |
 
+## Round 3.1 / 3.2 (same 33 cases, `demo_fast`)
+
+| version / option | eta_all % | vs R3.1 | W / T / L vs R3.1 | verdict |
+|---|---:|---:|---|---|
+| R3.1 `26e998dc` (review fixes: pool slot >= 8 %, warm bundle split from the current best, ...) | **83.3454** | - | - | kept (+0.20 pp vs R3, 19W/3T/11L, ~2 sigma) |
+| P1 `polish_dual` (polish the top-2 plans, then the winner) | 83.0975 | -0.25 | 6 / 2 / 25 | off (used in 25 runs, switched plan in 15) |
+| P2 `lead_rank="projected"` (rank plans by surrogate-projected post-polish fabric) | 83.1383 | -0.21 | 11 / 3 / 19 | off |
+| bundle polish warm-only (no cold split jobs), bundle runs only | 83.4737 (bundle) | +0.01 (bundle) | - | kept: simpler, cold split jobs won 0 of 3 |
+| `max_sets_cap` 6 (instead of the adaptive 6-8) | 83.2526 | -0.09 | - | not better: adaptive K stays |
+
+Run-to-run noise: std of a 30-run sum ~0.10 pp, so single-sweep effects below ~0.2 pp are not resolved.
+Loss analysis of R3.1 (`docs/R3_LOSS_ANALYSIS.md`): the heaviest marker is 64 % of the fabric at 83.8 %, within 0.2 %
+of the best length ever seen for its ratio; polish gain saturates beyond ~10 nest-seconds per marker; bigger markers do
+not pay after polish (-0.09 pp per set); tail markers (<= 5 plies) are 1.5 % of the fabric; 1.58 s of the 20 s is
+unused; SLP 0.9 m/s vs ~0.3 m/s for a marginal polish second.
+
 ## Open directions (not done)
 
 1. Plan choice robustness: the polish commits to the leading plan after a 1-2 s scout (44720 bundle lost 2 pp).
