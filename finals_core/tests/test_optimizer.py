@@ -2,6 +2,7 @@
 valid) with an artificial seed-dependent shortfall, so the tests exercise the search and not spyrrow."""
 from __future__ import annotations
 
+from concurrent.futures import Future
 from dataclasses import replace
 import threading
 import time
@@ -227,6 +228,86 @@ def test_race_keeps_big_pieces_first_only_when_clearly_shorter(monkeypatch, shor
     search.race()
     assert search.legs is wins
     assert {s[0] for s in seen} == {"plain", "big"} and seen[0][1:] == seen[1][1:]          # the same marker both ways
+
+
+KEY = ratio_key({"S": 1, "M": 1})
+
+
+@pytest.fixture
+def mix(monkeypatch):
+    """Makes one_way searches with LEGS_MIX on."""
+    monkeypatch.setattr(optimizer, "LEGS_SEEDS", 3)
+    monkeypatch.setattr(optimizer, "LEGS_SHARE", 0.0)
+    monkeypatch.setattr(optimizer, "LEGS_MIX", True)
+
+    def search(mode="one_way"):
+        run = pipeline._Run(order({"S": 20, "M": 20}), mode, None, profile="max", seed=1, custom_piece_angles=None,
+                            time_budget_s=600.0, progress=None, options={"workers": 4})
+        return optimizer.Search(run, 600.0)
+
+    return search
+
+
+def begin(search, key=KEY):
+    """The next task for `key`, from scratch, as the main loop starts it."""
+    search.entry(key).alive = []
+    task = search.make_task(key)
+    search.entry(key).running += 1
+    return task
+
+
+def end(search, task, factor=1.0, why=None, error=None):
+    """Finish `task` with the shelf layout, its length times `factor`. Returns whether it was big pieces first."""
+    future = Future()
+    if error:
+        future.set_exception(error)
+    else:
+        r = nesting.shelf_nest(search.inst, nesting.NestRequest(dict(task.key), search.mode, 1.0))
+        if task.legs:
+            r.meta["big_first"] = {"why": why} if why else {"big_length": 1.0}
+        future.set_result(replace(r, length=r.length * factor))
+    search.finished(task, future)
+    return task.legs
+
+
+@pytest.mark.parametrize("big_factor, better", [(1.05, False), (0.95, True)])
+def test_mix_three_each_way_then_the_better_way_gets_four_of_five(mix, big_factor, better):
+    search = mix()
+
+    def one():
+        task = begin(search)
+        assert task.time_s == int((optimizer.LEGS_TIME if task.legs else 1.0) * search.nest_seconds(KEY))
+        return end(search, task, big_factor if task.legs else 1.0)
+
+    assert [one() for _ in range(6)] == [False, True] * 3
+    ways = [one() for _ in range(20)]
+    assert all(ways[i:i + 5].count(better) == 4 for i in range(16))
+
+
+def test_mix_leaves_continuations_alone(mix):
+    search = mix()
+    e = search.entry(KEY)
+    e.runs = optimizer.FRESH_NESTS + 1
+    e.alive = [optimizer.Layout(nesting.shelf_nest(search.inst, nesting.NestRequest(dict(KEY), "one_way", 1.0)))]
+    task = search.make_task(KEY)
+    assert task.parent is not None and not task.legs and task.time_s == int(search.nest_seconds(KEY))
+    e.running += 1
+    end(search, task)
+    assert search.way_started == [0, 0] and search.way_results == ([], [])
+
+
+@pytest.mark.parametrize("flags, mode, legs", [
+    ({"LEGS_MIX": False}, "one_way", True), ({"LEGS_RACE": True}, "one_way", True), ({}, "bundle_one_way", True),
+    ({"LEGS_SEEDS": 0}, "one_way", False), ({"LEGS_SEEDS": 0, "LEGS_MIX": False}, "one_way", False), ({}, "free_180", False)])
+def test_mix_is_off_with_the_race_in_other_modes_and_without_seeds(mix, monkeypatch, flags, mode, legs):
+    for name, value in flags.items():
+        monkeypatch.setattr(optimizer, name, value)
+    search = mix(mode)
+    ways = []
+    for _ in range(8):
+        task = begin(search)
+        ways.append(end(search, task))
+    assert ways == [legs] * 8 and search.way_started == [0, 0] and search.way_results == ([], [])
 
 
 def test_engine_failure_still_gives_a_valid_plan(monkeypatch):

@@ -63,6 +63,8 @@ LEGS_PART = 0.4                  # ... of which this part is for the big pieces 
 LEGS_TALL = 9.0                  # ... pieces taller than this part of the fabric width go in with the big ones
 LEGS_RACE = False                # one marker is nested both ways first; big pieces first stays only if it is LEGS_GAIN shorter
 LEGS_GAIN = 0.006
+LEGS_MIX = False                 # one_way only: nests from scratch alternate between both ways, then the better way gets 4 of 5 ...
+LEGS_TRIALS = 3                  # ... after this many each way. LEGS_RACE switches it off
 LEGS_SHARE = 0.5                 # "long pieces" when they hold at least this part of the area
 ENGINE = {"poly_simpl_tolerance": 1e-4}      # precise outlines: a layout can be loaded again at a slightly smaller clearance
 
@@ -209,6 +211,8 @@ class Search:
         self.counter = 0
         self.legs = bool(LEGS_SEEDS) and self.mode != "free_180" and lns.long_share(self.inst) >= LEGS_SHARE
         lns.BIG_TALL = LEGS_TALL
+        self.mix = self.legs and LEGS_MIX and not LEGS_RACE and self.mode == "one_way"
+        self.way_started, self.way_results = [0, 0], ([], [])          # LEGS_MIX: engine alone, big pieces first
         self.phase_next: dict[tuple, int] = {}
         self.variant_scores: dict[str, list[float]] = {v: [] for v in self.variants()}
         self.incumbent: CutPlan | None = None
@@ -292,10 +296,28 @@ class Search:
             i = self.phase_next.get(key, 0)
             self.phase_next[key] = i + 1
             task.bundle_k = options[i % len(options)]
-        if task.parent is None and self.legs:
+        if task.parent is None and self.legs and (not self.mix or self.legs_first()):
             task.legs = True
             task.time_s = math.floor(min(LEGS_TIME * t, left))
         return task
+
+    def legs_first(self) -> bool:
+        """LEGS_MIX: big pieces first for the next nest from scratch? Both ways are tried on this very order."""
+        begun = self.way_started
+        if min(begun) < LEGS_TRIALS:
+            way = begun[1] < begun[0]
+        elif min(len(r) for r in self.way_results) < 2:
+            way = begun[1] <= begun[0]
+        else:
+            plain, big = (statistics.fmean(r) for r in self.way_results)
+            way = (big < plain) != (sum(begun) % 5 == 4)
+        self.way_started[way] += 1
+        return way
+
+    def judge(self, task: Task, result: Any) -> None:
+        """LEGS_MIX: remember how well a nest from scratch did."""
+        results = self.way_results[task.legs]
+        results.append(result.length / self.model.length(task.key))
 
     def nest(self, instance: Instance, key: tuple, time_s: float, seed: int, variant: str | None = None,
              bundle_k: dict[str, int] | None = None, parent: Layout | None = None,
@@ -343,6 +365,8 @@ class Search:
         self.run.n_nests += 1
         if task.parent is None:
             self.variant_scores[task.variant].append(result.length / self.model.length(task.key))
+            if self.mix:
+                self.judge(task, result)
         elif result.length < task.parent.result.length * (1.0 - 1e-4):
             task.parent.tries -= 1
         return self.learn(task.key, result, fresh=task.parent is None)
