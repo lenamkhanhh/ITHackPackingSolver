@@ -1,0 +1,36 @@
+diff --git a/src/lib.rs b/src/lib.rs
+index 11fd355..686d00c 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -152,7 +152,7 @@ impl ItemPy {
+     }
+ }
+ 
+-#[pyclass(name = "PlacedItem", get_all, skip_from_py_object)]
++#[pyclass(name = "PlacedItem", get_all, from_py_object)]
+ #[derive(Clone, Debug, Serialize)]
+ /// An object representing where a copy of an Item was placed inside the strip.
+ ///
+@@ -181,6 +181,11 @@ struct PlacedItemPy {
+ 
+ #[pymethods]
+ impl PlacedItemPy {
++    #[new]
++    #[pyo3(signature = (id, translation, rotation, reflected=false))]
++    fn new(id: String, translation: (f32, f32), rotation: f32, reflected: bool) -> Self {
++        PlacedItemPy { id, translation, rotation, reflected }
++    }
+ 
+     fn __deepcopy__(&self, _memo: Py<PyAny>) -> Self {
+         self.clone()
+@@ -206,6 +211,10 @@ struct StripPackingSolutionPy {
+ 
+ #[pymethods]
+ impl StripPackingSolutionPy {
++    #[new]
++    fn new(width: f32, placed_items: Vec<PlacedItemPy>) -> Self {
++        StripPackingSolutionPy { width, placed_items, density: 0.0 }
++    }
+ 
+     fn __deepcopy__(&self, _memo: Py<PyAny>) -> Self {
+         self.clone()
