@@ -118,6 +118,68 @@ eta_all = sum of order areas / sum of (W x fabric), valid runs only (statement s
 | free_180 | 198.49 | 3.31 | 20.26 |
 | ALL | 593.98 | 9.90 | 20.78 |
 
+### Limit stress, `demo_fast` (demo_fast)
+
+Limits {"max_plies": 50, "max_sets": 6, "max_table_len": 8000.0}: 33/33 valid, 0 invalid.
+
+| case | mode | valid | violations | markers | spreads | fabric m | eta % | proc s | wall s | best strategy | plans | proposed limits (plies / sets / len) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 228 | one_way | yes |  | 6 | 8 | 806.98 | 74.31 | 17.84 | 18.60 | high_eff_ratio+fb2+slp | 11 | plies=50 / sets=6 / table_len=8000.0 |
+| 228 | bundle_one_way | yes |  | 6 | 8 | 760.71 | 78.83 | 17.73 | 18.46 | high_eff_ratio+fb1+slp | 9 | plies=50 / sets=6 / table_len=8000.0 |
+| 228 | free_180 | yes |  | 5 | 7 | 739.13 | 81.13 | 18.11 | 18.93 | high_eff_ratio+fb2+slp | 12 | plies=50 / sets=6 / table_len=8000.0 |
+| 232161 | one_way | yes |  | 5 | 8 | 755.45 | 79.30 | 18.72 | 19.56 | high_eff_ratio+fb1+slp | 9 | plies=50 / sets=6 / table_len=8000.0 |
+| 232161 | bundle_one_way | yes |  | 4 | 7 | 735.45 | 81.45 | 18.10 | 18.90 | min_markers+fb1+slp | 8 | plies=50 / sets=6 / table_len=8000.0 |
+| 232161 | free_180 | yes |  | 5 | 7 | 737.90 | 81.18 | 18.72 | 19.51 | high_eff_ratio+fb1+slp | 9 | plies=50 / sets=6 / table_len=8000.0 |
+| 282626 | one_way | yes |  | 4 | 5 | 707.88 | 84.95 | 18.64 | 19.41 | min_markers+fb1+slp | 10 | plies=50 / sets=6 / table_len=8000.0 |
+| 282626 | bundle_one_way | yes |  | 4 | 5 | 708.22 | 84.91 | 17.61 | 18.47 | min_markers+fb1+slp | 10 | plies=50 / sets=6 / table_len=8000.0 |
+| 282626 | free_180 | yes |  | 4 | 5 | 704.12 | 85.40 | 18.75 | 19.56 | max_synergy_long+fb1+slp | 11 | plies=50 / sets=6 / table_len=8000.0 |
+| 44720 | one_way | yes |  | 6 | 7 | 711.65 | 84.69 | 17.81 | 18.62 | high_eff_ratio+fb2+slp | 9 | plies=50 / sets=6 / table_len=8000.0 |
+| 44720 | bundle_one_way | yes |  | 5 | 5 | 717.57 | 83.99 | 17.64 | 18.40 | high_eff_ratio+fb1+slp | 7 | plies=50 / sets=6 / table_len=8000.0 |
+| 44720 | free_180 | yes |  | 3 | 4 | 707.08 | 85.23 | 17.92 | 18.65 | min_markers+fb2+slp | 9 | plies=50 / sets=6 / table_len=8000.0 |
+| 54304 | one_way | yes |  | 3 | 5 | 727.07 | 82.23 | 15.08 | 15.78 | min_markers+fb1+slp | 7 | plies=50 / sets=6 / table_len=8000.0 |
+| 54304 | bundle_one_way | yes |  | 4 | 5 | 746.73 | 80.06 | 18.07 | 18.88 | high_eff_ratio+fb1+slp | 9 | plies=50 / sets=6 / table_len=8000.0 |
+| 54304 | free_180 | yes |  | 3 | 6 | 706.72 | 84.59 | 18.54 | 19.28 | min_markers+fb2+slp | 10 | plies=50 / sets=6 / table_len=8000.0 |
+| 9968 | one_way | yes |  | 4 | 7 | 885.84 | 73.77 | 17.68 | 18.59 | high_eff_ratio+fb2+slp | 11 | plies=50 / sets=6 / table_len=8000.0 |
+| 9968 | bundle_one_way | yes |  | 5 | 5 | 857.77 | 76.19 | 18.72 | 19.51 | single_size_baseline+fb1+slp | 7 | plies=50 / sets=6 / table_len=8000.0 |
+| 9968 | free_180 | yes |  | 3 | 4 | 817.84 | 79.90 | 18.69 | 19.43 | max_synergy_long+fb1+slp | 6 | plies=50 / sets=6 / table_len=8000.0 |
+| IN51 | one_way | yes |  | 4 | 4 | 747.39 | 80.84 | 17.75 | 18.61 | high_eff_ratio+fb2+slp | 13 | plies=50 / sets=6 / table_len=8000.0 |
+| IN51 | bundle_one_way | yes |  | 5 | 6 | 724.12 | 83.44 | 18.74 | 19.51 | high_eff_ratio+fb1+slp | 7 | plies=50 / sets=6 / table_len=8000.0 |
+| IN51 | free_180 | yes |  | 4 | 5 | 697.88 | 86.58 | 18.73 | 19.50 | high_eff_ratio+fb1+slp | 8 | plies=50 / sets=6 / table_len=8000.0 |
+| PPJ-QJM-002-100CT | one_way | yes |  | 4 | 6 | 771.71 | 77.55 | 17.81 | 18.56 | max_synergy_long+fb2 | 11 | plies=50 / sets=6 / table_len=8000.0 |
+| PPJ-QJM-002-100CT | bundle_one_way | yes |  | 6 | 7 | 741.51 | 80.71 | 18.08 | 18.80 | high_eff_ratio+fb1+slp | 10 | plies=50 / sets=6 / table_len=8000.0 |
+| PPJ-QJM-002-100CT | free_180 | yes |  | 4 | 6 | 734.29 | 81.50 | 18.68 | 19.35 | min_markers+fb1+slp | 9 | plies=50 / sets=6 / table_len=8000.0 |
+| V3207-BLUE | one_way | yes |  | 4 | 6 | 791.70 | 75.85 | 18.76 | 19.59 | max_synergy_long+fb1+slp | 11 | plies=50 / sets=6 / table_len=8000.0 |
+| V3207-BLUE | bundle_one_way | yes |  | 5 | 7 | 766.40 | 78.35 | 17.79 | 18.62 | single_size_baseline+fb1+slp | 9 | plies=50 / sets=6 / table_len=8000.0 |
+| V3207-BLUE | free_180 | yes |  | 3 | 5 | 748.36 | 80.24 | 17.46 | 18.22 | high_eff_ratio+fb2+slp | 7 | plies=50 / sets=6 / table_len=8000.0 |
+| Z80252 | one_way | yes |  | 4 | 7 | 706.11 | 85.22 | 17.61 | 18.42 | high_eff_ratio+fb2+slp | 12 | plies=50 / sets=6 / table_len=8000.0 |
+| Z80252 | bundle_one_way | yes |  | 3 | 6 | 687.21 | 87.56 | 18.70 | 19.43 | min_markers+fb1+slp | 9 | plies=50 / sets=6 / table_len=8000.0 |
+| Z80252 | free_180 | yes |  | 3 | 6 | 685.08 | 87.84 | 18.02 | 18.81 | min_markers+fb1+slp | 9 | plies=50 / sets=6 / table_len=8000.0 |
+| dev3-105-pcs | one_way | yes |  | 3 | 3 | 45.41 | 82.58 | 9.60 | 10.18 | high_eff_ratio+slp | 8 | plies=50 / sets=6 / table_len=8000.0 |
+| dev3-105-pcs | bundle_one_way | yes |  | 3 | 3 | 45.44 | 82.53 | 9.35 | 9.90 | high_eff_ratio+slp | 7 | plies=50 / sets=6 / table_len=8000.0 |
+| dev3-105-pcs | free_180 | yes |  | 3 | 3 | 46.54 | 80.58 | 10.21 | 10.77 | high_eff_ratio+slp | 8 | plies=50 / sets=6 / table_len=8000.0 |
+
+### Ablations vs base, `demo_fast` (demo_fast)
+
+| preset | shared runs | eta_all base % | eta_all preset % | delta pp | delta fabric m | delta proc s | invalid base | invalid preset |
+|---|---|---|---|---|---|---|---|---|
+| stress | 33 | 80.67 | 81.42 | 0.76 | -211.25 | -22.29 | 0 | 0 |
+
+`stress`: delta eta (pp) per case
+
+| case | one_way | bundle_one_way | free_180 |
+|---|---|---|---|
+| 228 | -0.26 | +2.41 | +2.82 |
+| 232161 | +0.71 | +1.44 | +0.77 |
+| 282626 | +0.98 | -0.34 | +0.66 |
+| 44720 | +0.86 | +2.02 | +1.71 |
+| 54304 | +0.31 | -0.76 | +1.80 |
+| 9968 | +1.05 | +0.18 | +1.16 |
+| IN51 | -1.02 | +0.36 | +3.15 |
+| PPJ-QJM-002-100CT | -0.11 | -1.27 | +0.36 |
+| V3207-BLUE | +0.90 | +0.17 | +1.41 |
+| Z80252 | +0.62 | +0.63 | +1.69 |
+| dev3-105-pcs | -6.40 | -6.45 | -8.41 |
+
 ### Top bottlenecks, `demo_fast` (demo_fast)
 
 Lowest-eta cases:
@@ -160,5 +222,6 @@ Longest runs:
 | file | tag | profile | preset | runs | invalid | git | complete |
 |---|---|---|---|---|---|---|---|
 | bench_demo_fast.json | demo_fast | demo_fast | base | 33 | 0 | 54755a01 | True |
+| bench_demo_fast__stress.json | demo_fast | demo_fast | stress | 33 | 0 | d1193a07 | True |
 
 <!-- BENCH:GENERATED:END -->
