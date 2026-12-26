@@ -12,7 +12,7 @@ import threading
 from typing import Any
 
 from finals_core import nesting
-from finals_core.pipeline import choose_theta, nest_single_marker, solve_order
+from finals_core.pipeline import THETA_SHARE, choose_theta, nest_single_marker, solve_order
 from finals_core.schema import Marker, rotate_instance, size_sort_key
 
 from .bridge import Request, RequestError, marker_to_renest, parse_request, web_piece, web_plan
@@ -29,11 +29,13 @@ def send(event: dict[str, Any]) -> None:
 
 
 def find_theta(req: Request) -> None:
-    """Spend 15 % of the time on the base angle, then turn the patterns."""
-    share = 0.15 * req.seconds
+    """Propose the base angle first, then turn the patterns."""
+    send({"event": "angle", "on": True})
+    share = THETA_SHARE * req.seconds
     req.theta = choose_theta(req.instance, req.mode, req.limits, time_s=share, custom_piece_angles=req.angles)
     req.instance = rotate_instance(req.instance, req.theta)
     req.seconds -= share
+    send({"event": "angle", "on": False})
 
 
 def solve(req: Request) -> None:

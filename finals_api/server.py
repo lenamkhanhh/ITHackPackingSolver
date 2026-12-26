@@ -65,6 +65,7 @@ class Job:
     error: str | None = None
     nested: int = 0
     finishing: bool = False
+    angle: bool = False                      # still choosing the base angle
     proc: subprocess.Popen | None = None
 
 
@@ -97,6 +98,7 @@ class Jobs:
             if job.started is not None:
                 out["elapsed"] = round((job.ended or time.monotonic()) - job.started, 1)
                 out["nested"] = job.nested
+                out["angle"] = job.angle
             if job.best and job.state == "running":
                 out["best"] = {k: job.best[k] for k in ("efficiency", "fabric")}
             if job.state == "ready":
@@ -183,6 +185,8 @@ class Jobs:
                 job.best = ev
             elif kind == "nested":
                 job.nested += 1
+            elif kind == "angle":
+                job.angle = ev["on"]
             elif kind == "done":
                 self._end(job, "ready", result={**ev, "stopped": job.finishing})
             elif kind == "error":

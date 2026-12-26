@@ -42,7 +42,7 @@ class Request:
     sets: list[dict[str, Any]]
     locked: list[Any]           # pieces that must not move
     others: list[Any]           # the other pieces on the table, where they lie now
-    find_theta: bool = False    # the user asked for a base angle other than the pattern file's
+    find_theta: bool = True     # no angle given: the program proposes one
 
 
 def _number(value: Any, label: str, *, whole: bool = False) -> float | None:
@@ -81,8 +81,8 @@ def parse_request(body: Any) -> Request:
     limits = Limits(_number(settings.get("maxLayers"), "Số lớp tối đa", whole=True),
                     _number(settings.get("maxSets"), "Số bộ tối đa", whole=True),
                     _number(settings.get("tableLength"), "Chiều dài bàn cắt"))
-    find_theta = settings.get("findTheta") is True and body.get("theta") is None and settings.get("theta") is None
-    theta = body["theta"] if body.get("theta") is not None else settings.get("theta")
+    theta = body.get("theta")                                # only re-nesting names one: the angle of the open plan
+    find_theta = theta is None
     theta = 0.0 if theta is None else theta
     if isinstance(theta, bool) or not isinstance(theta, (int, float)) or not math.isfinite(theta):
         raise RequestError("Góc gốc phải là một số độ.")

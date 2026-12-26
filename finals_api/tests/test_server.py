@@ -46,7 +46,7 @@ def core_markers(plan):
     {"task": "rm"}, {"input": None}, {"input": {"W": 1}}, {"input": {**INPUT, "W": -5}},
     {"input": {**INPUT, "order": {"S": 0}}}, {"input": {**INPUT, "order": {"XXL": 3}}},
     {"settings": {"mode": "sideways"}}, {"settings": {"maxSets": 2.5}}, {"settings": {"maxLayers": -1}},
-    {"settings": {"tableLength": "8000"}}, {"settings": {"angles": {"A": 90}}}, {"settings": {"theta": "x"}},
+    {"settings": {"tableLength": "8000"}}, {"settings": {"angles": {"A": 90}}}, {"theta": "x"},
     {"seconds": -3}, {"task": "nest", "sets": []}, {"task": "nest", "sets": [{"id": 1, "size": "L"}]},
     {"task": "nest", "sets": [{"id": 1, "size": "S"}, {"id": 1, "size": "M"}]}])
 def test_bad_requests_are_refused(change):
@@ -54,10 +54,11 @@ def test_bad_requests_are_refused(change):
         parse_request(request(**change))
 
 
-def test_time_is_clamped_and_theta_defaults_to_zero():
+def test_time_is_clamped_and_theta_is_proposed_unless_given():
     r = parse_request(request(seconds=9999))
-    assert r.seconds == 240.0 and r.theta == 0.0 and r.instance.pieces == load_instance(INPUT).pieces
-    assert parse_request(request(settings={"theta": 90})).instance.pieces[0].vertices[1] == (0.0, 100.0)
+    assert r.seconds == 240.0 and r.find_theta and r.instance.pieces == load_instance(INPUT).pieces
+    fixed = parse_request(request(theta=90))
+    assert not fixed.find_theta and fixed.instance.pieces[0].vertices[1] == (0.0, 100.0)
 
 
 def test_locked_pieces_with_quantity_two():
@@ -130,13 +131,13 @@ def start(base, body):
 
 
 def test_solve_gives_three_valid_plans(base):
-    view = until(start(base, request(settings={"maxLayers": 5, "theta": 90})), lambda v: v["state"] != "running" and v["state"] != "queued")
+    view = until(start(base, request(settings={"maxLayers": 5})), lambda v: v["state"] != "running" and v["state"] != "queued")
     assert view["state"] == "ready", view
     plans = view["result"]["plans"]
     assert len(plans) >= 3 and plans[0]["name"] == "Ít vải nhất"
     for plan in plans:
         inst, markers = core_markers(plan)
-        assert plan["theta"] == 90
+        assert plan["theta"] == plans[0]["theta"] and 0 <= plan["theta"] < 180
         assert check_solution(inst, Solution(markers).to_output_json(), "free_180", Limits(max_plies=5)).ok
 
 
@@ -159,7 +160,7 @@ def test_finish_keeps_the_best_plan_and_the_queue_moves_on(base):
 def test_nest_keeps_locked_pieces_and_set_ids(base):
     lock = {"type": 0, "set": 9, "turned": True, "x": 400.25, "y": 300.5, "locked": True}
     sets = [{"id": 4, "size": "M"}, {"id": 9, "size": "S"}]
-    view = until(start(base, request("nest", sets=sets, locked=[lock], seconds=3)), lambda v: v["state"] in server.DONE)
+    view = until(start(base, request("nest", theta=0, sets=sets, locked=[lock], seconds=3)), lambda v: v["state"] in server.DONE)
     placed = view["result"]["placed"]
     assert lock in placed and len(placed) == 6 and {p["set"] for p in placed} == {4, 9}
     free = until(start(base, request("nest", sets=sets, seconds=3)), lambda v: v["state"] in server.DONE)["result"]["placed"]

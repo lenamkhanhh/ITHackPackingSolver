@@ -873,21 +873,44 @@ def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, 
         run.close()
 
 
+THETA_STEP, THETA_FINE = 15, 5      # degrees: first pass over the half turn, second pass around the best angles
+THETA_SHARE = 0.15                  # part of the time spent on the angle
+THETA_MIN_GAIN = 0.005              # another angle has to beat the pattern file's own by more than the usual luck
+
+
 def choose_theta(instance: Instance, mode: str, limits: Limits | None = None, *, time_s: float = 36.0, seed: int = 0,
-                 custom_piece_angles: dict[str, int] | None = None) -> float:
-    """Base angle 0 or 90 degrees, whichever nests the same few sets shorter. Only called when the user asks for it:
-    the written statement allows 0 / 180 only, any other base angle relies on the organisers' oral confirmation."""
-    n = min(4, (limits or Limits()).max_sets or 4, instance.total_products)
-    best = (math.inf, 0.0)
-    for theta in (0.0, 90.0):
-        turned = rotate_instance(instance, theta)
-        if any(p.bbox[3] - p.bbox[1] > instance.W for s in instance.sizes() for p in turned.pieces_of(s)):
-            continue
-        run = _Run(turned, mode, limits, profile="max", seed=seed, custom_piece_angles=custom_piece_angles,
-                   time_budget_s=0.5 * time_s, progress=None, options=None)
-        search = Search(run, 0.5 * time_s)
-        best = min(best, (search.focus(search.proportional(n)).length, theta))
-    return best[1]
+                 custom_piece_angles: dict[str, int] | None = None, workers: int | None = None) -> float:
+    """The base angle proposed for this order, in [0, 180): every piece then lies at theta or theta + 180.
+
+    The same few sets are nested at every THETA_STEP degrees, then longer around the two best angles and at 0. Angles
+    at which a piece is taller than the fabric are skipped."""
+    run = _Run(instance, mode, limits, profile="max", seed=seed, custom_piece_angles=custom_piece_angles,
+               time_budget_s=time_s, progress=None, options={"workers": workers})
+    search = Search(run, time_s)
+    ratio = dict(search.proportional(min(4, search.max_sets)))
+
+    def lengths(angles: list[int], share: float, n: int) -> dict[int, float]:
+        seconds = max(1.0, math.floor(share * time_s / math.ceil(len(angles) / search.slots)))
+
+        def nest(theta: int) -> float:
+            turned = rotate_instance(instance, theta)
+            if any(p.bbox[3] - p.bbox[1] > instance.W for s in ratio for p in turned.pieces_of(s)):
+                return math.inf
+            try:
+                return nesting.nest_marker(turned, nesting.NestRequest(
+                    ratio, mode, seconds, seed=seed * 1000 + n, workers=search.threads,
+                    custom_piece_angles=run.custom_check)).length
+            except nesting.NestError:
+                return math.inf
+
+        with ThreadPoolExecutor(max_workers=search.slots) as pool:
+            return dict(zip(angles, pool.map(nest, angles)))
+
+    first = lengths(list(range(0, 180, THETA_STEP)), 0.4, 1)
+    leaders = sorted(first, key=lambda a: (first[a], a))[:2]
+    second = lengths(sorted({(a + d) % 180 for a in leaders for d in (-THETA_FINE, 0, THETA_FINE)} | {0}), 0.6, 2)
+    best = min(second, key=lambda a: (second[a], a))
+    return float(best) if second[best] < second[0] * (1.0 - THETA_MIN_GAIN) else 0.0
 
 
 def nest_single_marker(instance: Instance, ratio: dict[str, int] | None, mode: str, limits: Limits | None = None, *,
@@ -973,8 +996,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-table-len", type=float, default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--time-budget", type=float, default=None, help="seconds (overrides the profile)")
-    ap.add_argument("--theta", type=float, default=0.0,
-                    help="base angle in degrees for the whole order (statement: 0; pieces are placed at theta or theta + 180)")
+    ap.add_argument("--theta", default="0",
+                    help="base angle in degrees for the whole order, or auto to let the program propose it (15 %% of the time)")
     ap.add_argument("--custom-angles", default=None, help="JSON text or file: piece_id or size:piece_id -> 0|180")
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--sep-mm", type=float, default=None)
@@ -986,7 +1009,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--options", default=None,
                     help="JSON object passed to solve_order(options=...); env FINALS_OPTIONS (JSON) when absent")
     a = ap.parse_args(argv)
-    inst = rotate_instance(load_instance(a.input), a.theta)
+    inst = load_instance(a.input)
     raw_opts = a.options if a.options is not None else os.environ.get("FINALS_OPTIONS", "").strip()
     options: dict[str, Any] = {}
     if raw_opts:
@@ -1008,11 +1031,19 @@ def main(argv: list[str] | None = None) -> int:
         options["bundle_split"] = a.bundle_split
     if a.log:
         options["log_path"] = a.log
-    res = solve_order(inst, a.mode, Limits(a.max_plies, a.max_sets, a.max_table_len), profile=a.profile,
-                      seed=a.seed, custom_piece_angles=_load_custom_angles(a.custom_angles),
-                      time_budget_s=a.time_budget, options=options)
+    limits, custom = Limits(a.max_plies, a.max_sets, a.max_table_len), _load_custom_angles(a.custom_angles)
+    budget = a.time_budget or float(PROFILES[a.profile]["time_budget_s"])
+    if a.theta == "auto":
+        share = THETA_SHARE * budget
+        theta = choose_theta(inst, a.mode, limits, time_s=share, seed=a.seed, custom_piece_angles=custom, workers=a.workers)
+        budget -= share
+    else:
+        theta = float(a.theta)
+    inst = rotate_instance(inst, theta)
+    res = solve_order(inst, a.mode, limits, profile=a.profile, seed=a.seed, custom_piece_angles=custom,
+                      time_budget_s=budget, options=options)
     write_json(a.out, res.best.solution.to_output_json())
-    write_json(a.report, build_report(inst, a.mode, res, profile=a.profile, seed=a.seed), indent=1)
+    write_json(a.report, {**build_report(inst, a.mode, res, profile=a.profile, seed=a.seed), "theta": theta}, indent=1)
     m = res.best.metrics
     print(f"{inst.name} {a.mode}: valid={res.best.valid} eta={res.best.efficiency_pct:.3f}% "
           f"fabric={m.get('total_fabric_m')} m markers={m.get('n_markers')} spreads={m.get('n_spreads')} "
