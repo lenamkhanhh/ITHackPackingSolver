@@ -50,7 +50,7 @@ Bài kiểm tra gồm ví dụ 1 của đề, từng lỗi ở mục 6, và 10 b
 
 Trang luôn chấm lại mọi phương án bằng `check()` trong `js/plan.js`, không tin sẵn máy chủ. `python finals_web/tools/parity.py` (chạy từ gốc repo) đối chiếu bộ kiểm tra này với `finals_core/checker.py`; chạy lại khi một trong hai thay đổi.
 
-**Góc gốc θ:** bản đề bằng chữ chỉ ghi 0° và 180°. Theo xác nhận của BTC mà nhóm ghi lại ngày 26/12, được dùng góc gốc khác. Tệp kết quả không có trường ghi góc, nên trang đo lại θ từ các đỉnh khi mở tệp.
+**Góc gốc θ:** BTC cho phép góc gốc khác 0°, và phần mềm luôn tự chọn. Tệp kết quả không có trường ghi góc, nên trang đo lại θ từ các đỉnh khi mở tệp.
 
 `js/worker.js` là cách chạy bộ xếp JavaScript cũ, hiện trang không dùng.
 

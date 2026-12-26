@@ -49,7 +49,6 @@ Số "±" là sai số chuẩn. Cách đo, số liệu gốc và các hướng t
 
 - 90 % trung bình chưa tới. Dồn 15 phút cho riêng một sơ đồ ở sáu bộ thử cũng không ca nào chạm 90 %.
 - Yếu nhất: 9968 và 228 ở chế độ một chiều, dưới 80 %.
-- Đề bằng chữ chỉ ghi 0° và 180°; góc gốc 90° cần ban tổ chức xác nhận bằng văn bản.
 
 ## Chạy
 

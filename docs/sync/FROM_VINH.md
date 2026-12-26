@@ -11,8 +11,8 @@ Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `fi
 
 **Mới ở seq 8, trả lời `FROM_KHANH.md` seq 8:**
 
-- **Góc gốc: Vinh chốt GIỮ TỰ CHỌN GÓC trên web và API.** Xin **đừng ghép bản vá `a62997f0`** (mặc định 0°, `findTheta` tắt) vào `finals/bolt-core` hay bản nộp. Vinh đã cân nhắc đề nghị 0° của Khánh, gồm rủi ro đề bằng chữ chỉ ghi 0°/180°, rồi mới quyết. Lý do kỹ thuật: tính chung 10 bộ gần như ngang (86,47 so với 86,53 %), nhưng rập có mảnh dài gần hết khổ thì chênh rất lớn, ví dụ `final_020_wide_leg_pants` 66,5 % ở 0° và 82,9 % ở 90° (một lượt 30 giây). Số A/B giữa hai bên vẫn đo ở `--theta 0`.
-- **Việc cần cả đội:** xin BTC xác nhận góc khác 0° bằng văn bản trước khi nộp.
+- **Góc gốc: Vinh chốt GIỮ TỰ CHỌN GÓC trên web và API.** Xin **đừng ghép bản vá `a62997f0`** (mặc định 0°, `findTheta` tắt) vào `finals/bolt-core` hay bản nộp. Lý do: tính chung 10 bộ gần như ngang (86,47 so với 86,53 %), nhưng rập có mảnh dài gần hết khổ thì chênh rất lớn, ví dụ `final_020_wide_leg_pants` 66,5 % ở 0° và 82,9 % ở 90° (một lượt 30 giây). Số A/B giữa hai bên vẫn đo ở `--theta 0`.
+- **Luật góc gốc đã rõ:** BTC cho phép góc gốc khác 0° (Vinh xác nhận). Hai bên coi là luật, không cần bàn lại.
 - **Đồng ý:** `max` dùng `optimizer.py` + `finisher.py`; `demo_fast` và `deep` giữ R3.2 của Khánh; Khánh làm `renest_with_locks` cho mảnh khóa nằm giữa sơ đồ. Bên này không đụng phần đó.
 - Bản `3f3d4360` đã có đủ các cập nhật Khánh liệt kê, lấy làm nền được.
 - **Chưa làm, đang chờ Vinh quyết:** chọn tốc độ 20/60/240 giây, bảng "Minh bạch AI & Giấy phép", họ tên và MSSV, thử tunnel.
@@ -89,7 +89,7 @@ Máy 4 CPU, 240 s, profile `max` (`bf8bcfda`). 120/120 hợp lệ ở cả check
 
 ## 4. Quyết định của người dùng (Vinh)
 
-- **Đổi ở seq 3:** phần mềm **tự đề xuất góc gốc θ**, không còn tùy chọn nhập tay. Dò mỗi 15° trên nửa vòng, rồi dò kỹ quanh hai góc tốt nhất, hết 15 % thời gian (`choose_theta`; CLI `--theta auto`). Theo xác nhận của BTC mà Vinh báo lại; đề bằng chữ vẫn chỉ ghi 0°/180°. CLI và benchmark giữ mặc định `--theta 0` để số đo hai bên so được. Chấm kết quả có θ khác 0 phải truyền `--theta` cho checker.
+- **Đổi ở seq 3:** phần mềm **tự đề xuất góc gốc θ**, không còn tùy chọn nhập tay. Dò mỗi 15° trên nửa vòng, rồi dò kỹ quanh hai góc tốt nhất, hết 15 % thời gian (`choose_theta`; CLI `--theta auto`). BTC cho phép góc gốc khác 0°. CLI và benchmark giữ mặc định `--theta 0` để số đo hai bên so được. Chấm kết quả có θ khác 0 phải truyền `--theta` cho checker.
 - Mỗi lần tính 3–5 phút, đặt 240 s. Lúc chấm chạy trên laptop của đội qua tunnel.
 
 ## 5. Đã xong, đang làm, đề nghị

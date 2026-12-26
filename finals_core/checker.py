@@ -437,7 +437,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-plies", type=int, default=None)
     ap.add_argument("--max-sets", type=int, default=None)
     ap.add_argument("--max-table-len", type=float, default=None)
-    ap.add_argument("--theta", type=float, default=0.0, help="base angle the result was made with (statement: 0)")
+    ap.add_argument("--theta", type=float, default=0.0, help="base angle the result was made with")
     ap.add_argument("--official", action="store_true", help="apply the 0.01 mm tolerance instead of strict mode")
     a = ap.parse_args(argv)
     inst = rotate_instance(load_instance(a.input), a.theta)

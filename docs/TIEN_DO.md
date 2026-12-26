@@ -32,9 +32,10 @@ Cập nhật: **26/12/2026, 19:25**. Tệp này được cập nhật mỗi khi 
 
 ## Cần người trong đội quyết hoặc xác nhận
 
-1. **Góc gốc:** Vinh đã chốt **giữ tự chọn góc**. Còn thiếu xác nhận bằng văn bản của BTC: đề bằng chữ chỉ cho 0° và 180°, nếu máy chấm không nhận góc khác thì những bộ dùng góc khác bị tính không đạt.
-2. **Tệp biên dịch sẵn trong `engine/`:** đối chiếu Điều 9–10 của thể lệ về mã có sẵn và khai báo AI.
-3. **Họ tên và MSSV** của 4 thành viên để đưa lên web và báo cáo in, đề có yêu cầu.
+1. **Tệp biên dịch sẵn trong `engine/`:** đối chiếu Điều 9–10 của thể lệ về mã có sẵn và khai báo AI.
+2. **Họ tên và MSSV** của 4 thành viên để đưa lên web và báo cáo in, đề có yêu cầu.
+
+Đã chốt: phần mềm **luôn tự chọn góc gốc**, BTC cho phép góc khác 0°.
 
 Đã thống nhất với Khánh: `max` (240 giây) dùng `optimizer.py`; `demo_fast` và `deep` giữ bản R3.2 của Khánh.
 
