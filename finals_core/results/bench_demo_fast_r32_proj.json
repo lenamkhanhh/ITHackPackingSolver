@@ -1,0 +1,2909 @@
+{
+ "meta": {
+  "tag": "demo_fast_r32_proj",
+  "profile": "demo_fast",
+  "preset": "base",
+  "modes": [
+   "one_way",
+   "bundle_one_way",
+   "free_180"
+  ],
+  "cases": [
+   "228",
+   "232161",
+   "282626",
+   "44720",
+   "54304",
+   "9968",
+   "dev3-105-pcs",
+   "IN51",
+   "PPJ-QJM-002-100CT",
+   "V3207-BLUE",
+   "Z80252"
+  ],
+  "options": {
+   "lead_rank": "projected"
+  },
+  "limits": {
+   "max_plies": null,
+   "max_sets": null,
+   "max_table_len": null
+  },
+  "seed": 0,
+  "solver": "finals_core.pipeline",
+  "jobs": 1,
+  "git_sha": "5ebb8bdb",
+  "python": "3.12.9",
+  "cpu_count": 12,
+  "started": "2026-12-26 15:32:59",
+  "complete": true,
+  "time_budget_s": 20.0,
+  "margin_s": 60.0,
+  "free_ram_gb_at_start": 7.86,
+  "sweep_wall_s": 627.8,
+  "max_parallel": 1
+ },
+ "rows": [
+  {
+   "case": "228",
+   "mode": "one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 899454903.65623,
+   "wall_s": 18.389,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "min_markers+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 8500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 8500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\228__one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\228__one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\228__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 3,
+   "n_spreads": 3,
+   "fabric_m": 794.680281,
+   "eta_pct": 75.4563,
+   "fabric_area_mm2": 1192020421.71,
+   "waste_m": 195.043679,
+   "processing_s": 17.906,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S2-XL1",
+     "efficiency_pct": 75.0162,
+     "length_m": 5.878746,
+     "plies": 65,
+     "fabric_m": 382.11851
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2-M2-S2-XL1",
+     "efficiency_pct": 76.1606,
+     "length_m": 6.818887,
+     "plies": 55,
+     "fabric_m": 375.038764
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L3-M1-S1-XL2",
+     "efficiency_pct": 72.899,
+     "length_m": 7.504601,
+     "plies": 5,
+     "fabric_m": 37.523007
+    }
+   ],
+   "status": "OK",
+   "status_reason": "5 valid plan(s) strictly checked (selection checked 5); best by real fabric: min_markers+slp",
+   "n_valid_plans": 5,
+   "timings": {
+    "init_s": 0.003,
+    "plan_s": 1.25,
+    "scout_s": 6.919,
+    "feedback_s": 1.514,
+    "polish_s": 6.984,
+    "post_milp_s": 0.007,
+    "slp_s": 0.67,
+    "check_s": 0.463,
+    "write_s": 0.049,
+    "total_s": 17.906
+   }
+  },
+  {
+   "case": "228",
+   "mode": "bundle_one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 899454903.65623,
+   "wall_s": 18.616,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "min_markers+fb",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 8500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 8500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\228__bundle_one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\228__bundle_one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\228__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 3,
+   "n_spreads": 3,
+   "fabric_m": 751.836564,
+   "eta_pct": 79.7562,
+   "fabric_area_mm2": 1127754846.2984998,
+   "waste_m": 152.199962,
+   "processing_s": 18.126,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L2-M2-S2-XL1",
+     "efficiency_pct": 80.5495,
+     "length_m": 6.447345,
+     "plies": 69,
+     "fabric_m": 444.86683
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L1-M2-S2-XL1",
+     "efficiency_pct": 78.7669,
+     "length_m": 5.598812,
+     "plies": 52,
+     "fabric_m": 291.138215
+    },
+    {
+     "marker_id": 3,
+     "ratio": "M1-S1-XL3",
+     "efficiency_pct": 75.6579,
+     "length_m": 5.277173,
+     "plies": 3,
+     "fabric_m": 15.831519
+    }
+   ],
+   "status": "OK",
+   "status_reason": "5 valid plan(s) strictly checked (selection checked 5); best by real fabric: min_markers+fb",
+   "n_valid_plans": 5,
+   "timings": {
+    "init_s": 0.003,
+    "plan_s": 1.253,
+    "scout_s": 7.398,
+    "feedback_s": 1.593,
+    "polish_s": 7.355,
+    "post_milp_s": 0.007,
+    "slp_s": 0.0,
+    "check_s": 0.419,
+    "write_s": 0.032,
+    "total_s": 18.126
+   }
+  },
+  {
+   "case": "228",
+   "mode": "free_180",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 899454903.65623,
+   "wall_s": 18.608,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "balanced_factory",
+   "n_plans": 4,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 8000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 8000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\228__free_180.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\228__free_180.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\228__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 4,
+   "n_spreads": 4,
+   "fabric_m": 727.477651,
+   "eta_pct": 82.4268,
+   "fabric_area_mm2": 1091216476.2225,
+   "waste_m": 127.841048,
+   "processing_s": 18.112,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S2-XL1",
+     "efficiency_pct": 82.4881,
+     "length_m": 5.346244,
+     "plies": 80,
+     "fabric_m": 427.69948
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2-M1-S2-XL1",
+     "efficiency_pct": 82.6175,
+     "length_m": 5.428999,
+     "plies": 40,
+     "fabric_m": 217.159959
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L2-M3-XL1",
+     "efficiency_pct": 82.4658,
+     "length_m": 5.532331,
+     "plies": 10,
+     "fabric_m": 55.323312
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L2-M3-S1",
+     "efficiency_pct": 79.8702,
+     "length_m": 5.45898,
+     "plies": 5,
+     "fabric_m": 27.294899
+    }
+   ],
+   "status": "OK",
+   "status_reason": "4 valid plan(s) strictly checked (selection checked 4); best by real fabric: balanced_factory",
+   "n_valid_plans": 4,
+   "timings": {
+    "init_s": 0.003,
+    "plan_s": 1.435,
+    "scout_s": 6.146,
+    "feedback_s": 0.66,
+    "polish_s": 9.346,
+    "post_milp_s": 0.007,
+    "slp_s": 0.0,
+    "check_s": 0.428,
+    "write_s": 0.058,
+    "total_s": 18.112
+   }
+  },
+  {
+   "case": "232161",
+   "mode": "one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 898564688.442065,
+   "wall_s": 18.668,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+post+slp",
+   "n_plans": 6,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 5500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 5500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\232161__one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\232161__one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\232161__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 5,
+   "n_spreads": 6,
+   "fabric_m": 732.204639,
+   "eta_pct": 81.8136,
+   "fabric_area_mm2": 1098306958.0245,
+   "waste_m": 133.161513,
+   "processing_s": 18.17,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L2-M2-S3-XL1",
+     "efficiency_pct": 82.282,
+     "length_m": 4.377079,
+     "plies": 131,
+     "fabric_m": 573.397307
+    },
+    {
+     "marker_id": 2,
+     "ratio": "M4-S2-XL2",
+     "efficiency_pct": 80.7972,
+     "length_m": 4.509487,
+     "plies": 28,
+     "fabric_m": 126.265641
+    },
+    {
+     "marker_id": 3,
+     "ratio": "S6-XL1",
+     "efficiency_pct": 77.4201,
+     "length_m": 3.846417,
+     "plies": 5,
+     "fabric_m": 19.232084
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L1-M2-S2-XL1",
+     "efficiency_pct": 77.6687,
+     "length_m": 3.491313,
+     "plies": 3,
+     "fabric_m": 10.47394
+    },
+    {
+     "marker_id": 5,
+     "ratio": "M5",
+     "efficiency_pct": 77.4733,
+     "length_m": 2.835667,
+     "plies": 1,
+     "fabric_m": 2.835667
+    }
+   ],
+   "status": "OK",
+   "status_reason": "6 valid plan(s) strictly checked (selection checked 6); best by real fabric: measured_only+post+slp",
+   "n_valid_plans": 6,
+   "timings": {
+    "init_s": 0.003,
+    "plan_s": 1.686,
+    "scout_s": 6.497,
+    "feedback_s": 1.578,
+    "polish_s": 6.438,
+    "post_milp_s": 0.049,
+    "slp_s": 0.782,
+    "check_s": 0.902,
+    "write_s": 0.127,
+    "total_s": 18.17
+   }
+  },
+  {
+   "case": "232161",
+   "mode": "bundle_one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 898564688.442065,
+   "wall_s": 19.088,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+post",
+   "n_plans": 7,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 5500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 5500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\232161__bundle_one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\232161__bundle_one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\232161__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 5,
+   "n_spreads": 6,
+   "fabric_m": 726.614859,
+   "eta_pct": 82.443,
+   "fabric_area_mm2": 1089922288.7805002,
+   "waste_m": 127.571734,
+   "processing_s": 18.466,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L2-M2-S3-XL1",
+     "efficiency_pct": 82.3909,
+     "length_m": 4.371292,
+     "plies": 132,
+     "fabric_m": 577.010608
+    },
+    {
+     "marker_id": 2,
+     "ratio": "M4-S2-XL2",
+     "efficiency_pct": 83.6031,
+     "length_m": 4.358138,
+     "plies": 26,
+     "fabric_m": 113.311577
+    },
+    {
+     "marker_id": 3,
+     "ratio": "M1-S5-XL2",
+     "efficiency_pct": 79.1331,
+     "length_m": 4.481488,
+     "plies": 5,
+     "fabric_m": 22.407442
+    },
+    {
+     "marker_id": 4,
+     "ratio": "M1-S1",
+     "efficiency_pct": 80.9606,
+     "length_m": 1.045389,
+     "plies": 10,
+     "fabric_m": 10.453895
+    },
+    {
+     "marker_id": 5,
+     "ratio": "L1-M2-S2-XL1",
+     "efficiency_pct": 79.0263,
+     "length_m": 3.431338,
+     "plies": 1,
+     "fabric_m": 3.431338
+    }
+   ],
+   "status": "OK",
+   "status_reason": "7 valid plan(s) strictly checked (selection checked 7); best by real fabric: measured_only+post",
+   "n_valid_plans": 7,
+   "timings": {
+    "init_s": 0.003,
+    "plan_s": 1.689,
+    "scout_s": 6.691,
+    "feedback_s": 1.29,
+    "polish_s": 7.379,
+    "post_milp_s": 0.011,
+    "slp_s": 0.0,
+    "check_s": 1.157,
+    "write_s": 0.094,
+    "total_s": 18.466
+   }
+  },
+  {
+   "case": "232161",
+   "mode": "free_180",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 898564688.442065,
+   "wall_s": 19.264,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+post+slp",
+   "n_plans": 8,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 5500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 5500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\232161__free_180.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\232161__free_180.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\232161__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 5,
+   "n_spreads": 5,
+   "fabric_m": 722.626409,
+   "eta_pct": 82.898,
+   "fabric_area_mm2": 1083939612.987,
+   "waste_m": 123.583283,
+   "processing_s": 18.706,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L2-M1-S3",
+     "efficiency_pct": 83.2687,
+     "length_m": 3.153805,
+     "plies": 75,
+     "fabric_m": 236.535397
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2-M2-S3-XL1",
+     "efficiency_pct": 82.8856,
+     "length_m": 4.345201,
+     "plies": 52,
+     "fabric_m": 225.950439
+    },
+    {
+     "marker_id": 3,
+     "ratio": "M4-S2-XL2",
+     "efficiency_pct": 83.1357,
+     "length_m": 4.382641,
+     "plies": 51,
+     "fabric_m": 223.514691
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L1-XL4",
+     "efficiency_pct": 79.3604,
+     "length_m": 3.310294,
+     "plies": 10,
+     "fabric_m": 33.10294
+    },
+    {
+     "marker_id": 5,
+     "ratio": "L1-M2-S2-XL1",
+     "efficiency_pct": 76.9714,
+     "length_m": 3.522942,
+     "plies": 1,
+     "fabric_m": 3.522942
+    }
+   ],
+   "status": "OK",
+   "status_reason": "8 valid plan(s) strictly checked (selection checked 8); best by real fabric: measured_only+post+slp",
+   "n_valid_plans": 8,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.686,
+    "scout_s": 6.82,
+    "feedback_s": 1.71,
+    "polish_s": 5.624,
+    "post_milp_s": 0.011,
+    "slp_s": 1.358,
+    "check_s": 1.193,
+    "write_s": 0.16,
+    "total_s": 18.706
+   }
+  },
+  {
+   "case": "282626",
+   "mode": "one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 901986738.3907075,
+   "wall_s": 19.139,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+post+slp",
+   "n_plans": 9,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 9500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 9500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\282626__one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\282626__one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\282626__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 5,
+   "n_spreads": 5,
+   "fabric_m": 711.339473,
+   "eta_pct": 84.5341,
+   "fabric_area_mm2": 1067009210.0834999,
+   "waste_m": 110.014981,
+   "processing_s": 18.574,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S2-XL1",
+     "efficiency_pct": 84.6985,
+     "length_m": 6.665778,
+     "plies": 69,
+     "fabric_m": 459.93866
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L3-S1-XL2",
+     "efficiency_pct": 85.5169,
+     "length_m": 6.973334,
+     "plies": 18,
+     "fabric_m": 125.520015
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L1-M2-S2",
+     "efficiency_pct": 83.6039,
+     "length_m": 5.48105,
+     "plies": 17,
+     "fabric_m": 93.177858
+    },
+    {
+     "marker_id": 4,
+     "ratio": "M6",
+     "efficiency_pct": 81.0097,
+     "length_m": 6.847969,
+     "plies": 3,
+     "fabric_m": 20.543908
+    },
+    {
+     "marker_id": 5,
+     "ratio": "L5",
+     "efficiency_pct": 81.2531,
+     "length_m": 6.079516,
+     "plies": 2,
+     "fabric_m": 12.159033
+    }
+   ],
+   "status": "OK",
+   "status_reason": "9 valid plan(s) strictly checked (selection checked 9); best by real fabric: measured_only+post+slp",
+   "n_valid_plans": 9,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.437,
+    "scout_s": 6.771,
+    "feedback_s": 1.163,
+    "polish_s": 6.434,
+    "post_milp_s": 0.009,
+    "slp_s": 1.411,
+    "check_s": 1.099,
+    "write_s": 0.132,
+    "total_s": 18.574
+   }
+  },
+  {
+   "case": "282626",
+   "mode": "bundle_one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 901986738.3907075,
+   "wall_s": 19.07,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+post+slp",
+   "n_plans": 9,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 9000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 9000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\282626__bundle_one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\282626__bundle_one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\282626__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 3,
+   "n_spreads": 3,
+   "fabric_m": 695.309648,
+   "eta_pct": 86.483,
+   "fabric_area_mm2": 1042964472.7199999,
+   "waste_m": 93.985156,
+   "processing_s": 18.506,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S2-XL1",
+     "efficiency_pct": 87.0574,
+     "length_m": 6.485161,
+     "plies": 55,
+     "fabric_m": 356.683831
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2-M2-S2-XL1",
+     "efficiency_pct": 86.0308,
+     "length_m": 7.710926,
+     "plies": 40,
+     "fabric_m": 308.437029
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L3-XL2",
+     "efficiency_pct": 84.3153,
+     "length_m": 6.037758,
+     "plies": 5,
+     "fabric_m": 30.188789
+    }
+   ],
+   "status": "OK",
+   "status_reason": "9 valid plan(s) strictly checked (selection checked 9); best by real fabric: measured_only+post+slp",
+   "n_valid_plans": 9,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.614,
+    "scout_s": 7.205,
+    "feedback_s": 0.903,
+    "polish_s": 6.931,
+    "post_milp_s": 0.008,
+    "slp_s": 0.751,
+    "check_s": 0.898,
+    "write_s": 0.068,
+    "total_s": 18.506
+   }
+  },
+  {
+   "case": "282626",
+   "mode": "free_180",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 901986738.3907075,
+   "wall_s": 18.674,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+post+slp",
+   "n_plans": 10,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 9000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 9000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\282626__free_180.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\282626__free_180.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\282626__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 3,
+   "n_spreads": 3,
+   "fabric_m": 684.494822,
+   "eta_pct": 87.8494,
+   "fabric_area_mm2": 1026742233.7049998,
+   "waste_m": 83.17033,
+   "processing_s": 18.121,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S2-XL1",
+     "efficiency_pct": 88.1323,
+     "length_m": 6.406065,
+     "plies": 85,
+     "fabric_m": 544.515493
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2-M1-S1-XL1",
+     "efficiency_pct": 87.8917,
+     "length_m": 5.502868,
+     "plies": 20,
+     "fabric_m": 110.057361
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L5",
+     "efficiency_pct": 82.5446,
+     "length_m": 5.984394,
+     "plies": 5,
+     "fabric_m": 29.921969
+    }
+   ],
+   "status": "OK",
+   "status_reason": "10 valid plan(s) strictly checked (selection checked 10); best by real fabric: measured_only+post+slp",
+   "n_valid_plans": 10,
+   "timings": {
+    "init_s": 0.006,
+    "plan_s": 1.436,
+    "scout_s": 7.518,
+    "feedback_s": 0.668,
+    "polish_s": 6.618,
+    "post_milp_s": 0.008,
+    "slp_s": 0.808,
+    "check_s": 0.849,
+    "write_s": 0.088,
+    "total_s": 18.121
+   }
+  },
+  {
+   "case": "44720",
+   "mode": "one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 903989862.6933775,
+   "wall_s": 19.216,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "min_markers",
+   "n_plans": 6,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 11500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 11500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\44720__one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\44720__one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\44720__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 4,
+   "n_spreads": 4,
+   "fabric_m": 714.482253,
+   "eta_pct": 84.3492,
+   "fabric_area_mm2": 1071723379.8014998,
+   "waste_m": 111.822345,
+   "processing_s": 18.66,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-XL1",
+     "efficiency_pct": 85.665,
+     "length_m": 5.479099,
+     "plies": 44,
+     "fabric_m": 241.080362
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L1-M2-S2",
+     "efficiency_pct": 85.0069,
+     "length_m": 6.470091,
+     "plies": 36,
+     "fabric_m": 232.923293
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L1-S2-XL1",
+     "efficiency_pct": 82.3345,
+     "length_m": 5.543273,
+     "plies": 41,
+     "fabric_m": 227.274212
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L2-S3",
+     "efficiency_pct": 83.3997,
+     "length_m": 6.602193,
+     "plies": 2,
+     "fabric_m": 13.204387
+    }
+   ],
+   "status": "OK",
+   "status_reason": "6 valid plan(s) strictly checked (selection checked 6); best by real fabric: min_markers",
+   "n_valid_plans": 6,
+   "timings": {
+    "init_s": 0.005,
+    "plan_s": 1.611,
+    "scout_s": 7.586,
+    "feedback_s": 1.207,
+    "polish_s": 7.395,
+    "post_milp_s": 0.008,
+    "slp_s": 0.0,
+    "check_s": 0.692,
+    "write_s": 0.057,
+    "total_s": 18.66
+   }
+  },
+  {
+   "case": "44720",
+   "mode": "bundle_one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 903989862.6933775,
+   "wall_s": 19.295,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+post+slp",
+   "n_plans": 11,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 11000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 11000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\44720__bundle_one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\44720__bundle_one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\44720__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 5,
+   "n_spreads": 5,
+   "fabric_m": 729.624882,
+   "eta_pct": 82.5986,
+   "fabric_area_mm2": 1094437322.5185,
+   "waste_m": 126.964973,
+   "processing_s": 18.77,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M1-S1-XL1",
+     "efficiency_pct": 82.9724,
+     "length_m": 5.578781,
+     "plies": 83,
+     "fabric_m": 463.038833
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L1-M2-S1",
+     "efficiency_pct": 82.9529,
+     "length_m": 5.368243,
+     "plies": 21,
+     "fabric_m": 112.7331
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L1-M1-S2",
+     "efficiency_pct": 82.1254,
+     "length_m": 5.343401,
+     "plies": 21,
+     "fabric_m": 112.211425
+    },
+    {
+     "marker_id": 4,
+     "ratio": "M2-S2",
+     "efficiency_pct": 78.6805,
+     "length_m": 5.487108,
+     "plies": 7,
+     "fabric_m": 38.409759
+    },
+    {
+     "marker_id": 5,
+     "ratio": "XL2",
+     "efficiency_pct": 79.6758,
+     "length_m": 3.231764,
+     "plies": 1,
+     "fabric_m": 3.231764
+    }
+   ],
+   "status": "OK",
+   "status_reason": "11 valid plan(s) strictly checked (selection checked 11); best by real fabric: measured_only+post+slp",
+   "n_valid_plans": 11,
+   "timings": {
+    "init_s": 0.005,
+    "plan_s": 1.611,
+    "scout_s": 7.5,
+    "feedback_s": 0.457,
+    "polish_s": 7.249,
+    "post_milp_s": 0.008,
+    "slp_s": 0.682,
+    "check_s": 0.998,
+    "write_s": 0.072,
+    "total_s": 18.77
+   }
+  },
+  {
+   "case": "44720",
+   "mode": "free_180",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 903989862.6933775,
+   "wall_s": 19.678,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "min_markers+fb",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 11000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 11000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\44720__free_180.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\44720__free_180.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\44720__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 3,
+   "n_spreads": 3,
+   "fabric_m": 700.020815,
+   "eta_pct": 86.0917,
+   "fabric_area_mm2": 1050031222.1175,
+   "waste_m": 97.360906,
+   "processing_s": 19.14,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S2",
+     "efficiency_pct": 86.001,
+     "length_m": 6.395303,
+     "plies": 80,
+     "fabric_m": 511.624268
+    },
+    {
+     "marker_id": 2,
+     "ratio": "XL5",
+     "efficiency_pct": 87.1869,
+     "length_m": 7.383369,
+     "plies": 14,
+     "fabric_m": 103.367171
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L3-XL1",
+     "efficiency_pct": 85.3062,
+     "length_m": 5.668625,
+     "plies": 15,
+     "fabric_m": 85.029376
+    }
+   ],
+   "status": "OK",
+   "status_reason": "5 valid plan(s) strictly checked (selection checked 5); best by real fabric: min_markers+fb",
+   "n_valid_plans": 5,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.61,
+    "scout_s": 7.206,
+    "feedback_s": 0.945,
+    "polish_s": 8.695,
+    "post_milp_s": 0.007,
+    "slp_s": 0.0,
+    "check_s": 0.573,
+    "write_s": 0.046,
+    "total_s": 19.14
+   }
+  },
+  {
+   "case": "54304",
+   "mode": "one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 896774975.178925,
+   "wall_s": 18.825,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+post+slp",
+   "n_plans": 7,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 6000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 6000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\54304__one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\54304__one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\54304__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 5,
+   "n_spreads": 5,
+   "fabric_m": 717.383516,
+   "eta_pct": 83.3376,
+   "fabric_area_mm2": 1076075273.88,
+   "waste_m": 119.533532,
+   "processing_s": 18.266,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L2-M1-S3-XL1",
+     "efficiency_pct": 84.0099,
+     "length_m": 4.952895,
+     "plies": 70,
+     "fabric_m": 346.702684
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L1-M3-S2-XL1",
+     "efficiency_pct": 83.1777,
+     "length_m": 4.99325,
+     "plies": 64,
+     "fabric_m": 319.567999
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L1-M4-XL2",
+     "efficiency_pct": 80.0775,
+     "length_m": 5.351081,
+     "plies": 7,
+     "fabric_m": 37.45757
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L2-M2-S1-XL1",
+     "efficiency_pct": 79.5213,
+     "length_m": 4.568582,
+     "plies": 2,
+     "fabric_m": 9.137165
+    },
+    {
+     "marker_id": 5,
+     "ratio": "M2",
+     "efficiency_pct": 77.7961,
+     "length_m": 1.506033,
+     "plies": 3,
+     "fabric_m": 4.518098
+    }
+   ],
+   "status": "OK",
+   "status_reason": "7 valid plan(s) strictly checked (selection checked 7); best by real fabric: measured_only+post+slp",
+   "n_valid_plans": 7,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.488,
+    "scout_s": 6.232,
+    "feedback_s": 1.249,
+    "polish_s": 7.63,
+    "post_milp_s": 0.009,
+    "slp_s": 0.763,
+    "check_s": 0.71,
+    "write_s": 0.079,
+    "total_s": 18.266
+   }
+  },
+  {
+   "case": "54304",
+   "mode": "bundle_one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 896774975.178925,
+   "wall_s": 18.866,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "min_markers+fb+slp",
+   "n_plans": 8,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 6000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 6000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\54304__bundle_one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\54304__bundle_one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\54304__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 3,
+   "n_spreads": 3,
+   "fabric_m": 707.013193,
+   "eta_pct": 84.5599,
+   "fabric_area_mm2": 1060519789.71,
+   "waste_m": 109.16321,
+   "processing_s": 18.319,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M3-S2-XL1",
+     "efficiency_pct": 84.9015,
+     "length_m": 4.891869,
+     "plies": 80,
+     "fabric_m": 391.349497
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2-M1-S3-XL1",
+     "efficiency_pct": 84.383,
+     "length_m": 4.930998,
+     "plies": 60,
+     "fabric_m": 295.859889
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L3-XL2",
+     "efficiency_pct": 80.4535,
+     "length_m": 3.960761,
+     "plies": 5,
+     "fabric_m": 19.803807
+    }
+   ],
+   "status": "OK",
+   "status_reason": "8 valid plan(s) strictly checked (selection checked 8); best by real fabric: min_markers+fb+slp",
+   "n_valid_plans": 8,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.487,
+    "scout_s": 6.427,
+    "feedback_s": 1.019,
+    "polish_s": 7.709,
+    "post_milp_s": 0.009,
+    "slp_s": 0.71,
+    "check_s": 0.788,
+    "write_s": 0.079,
+    "total_s": 18.319
+   }
+  },
+  {
+   "case": "54304",
+   "mode": "free_180",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 896774975.178925,
+   "wall_s": 18.577,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "max_synergy_long+fb",
+   "n_plans": 8,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 6000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 7,
+    "max_table_len": 6000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\54304__free_180.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\54304__free_180.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\54304__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 4,
+   "n_spreads": 5,
+   "fabric_m": 700.237631,
+   "eta_pct": 85.3782,
+   "fabric_area_mm2": 1050356446.551,
+   "waste_m": 102.387648,
+   "processing_s": 18.059,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S2-XL1",
+     "efficiency_pct": 85.9324,
+     "length_m": 4.151466,
+     "plies": 110,
+     "fabric_m": 456.661313
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L1-M2-S3-XL1",
+     "efficiency_pct": 85.4384,
+     "length_m": 4.827252,
+     "plies": 27,
+     "fabric_m": 130.335794
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L4-M1-S1",
+     "efficiency_pct": 80.4348,
+     "length_m": 4.515885,
+     "plies": 13,
+     "fabric_m": 58.706499
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L2-M1-S2-XL1",
+     "efficiency_pct": 85.9146,
+     "length_m": 4.194925,
+     "plies": 13,
+     "fabric_m": 54.534026
+    }
+   ],
+   "status": "OK",
+   "status_reason": "8 valid plan(s) strictly checked (selection checked 8); best by real fabric: max_synergy_long+fb",
+   "n_valid_plans": 8,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.485,
+    "scout_s": 6.638,
+    "feedback_s": 0.907,
+    "polish_s": 8.186,
+    "post_milp_s": 0.007,
+    "slp_s": 0.0,
+    "check_s": 0.694,
+    "write_s": 0.047,
+    "total_s": 18.059
+   }
+  },
+  {
+   "case": "9968",
+   "mode": "one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1390.0,
+   "order_area_mm2": 908354864.455915,
+   "wall_s": 18.44,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "min_markers+slp",
+   "n_plans": 7,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 7500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 7500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\9968__one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\9968__one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\9968__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 2,
+   "n_spreads": 3,
+   "fabric_m": 881.680246,
+   "eta_pct": 74.119,
+   "fabric_area_mm2": 1225535541.4396002,
+   "waste_m": 228.187537,
+   "processing_s": 17.867,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M1-S1-XL1",
+     "efficiency_pct": 74.6971,
+     "length_m": 4.071617,
+     "plies": 140,
+     "fabric_m": 570.026416
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2-M2-S1-XL1",
+     "efficiency_pct": 73.0618,
+     "length_m": 6.233077,
+     "plies": 50,
+     "fabric_m": 311.65383
+    }
+   ],
+   "status": "OK",
+   "status_reason": "7 valid plan(s) strictly checked (selection checked 7); best by real fabric: min_markers+slp",
+   "n_valid_plans": 7,
+   "timings": {
+    "init_s": 0.007,
+    "plan_s": 1.067,
+    "scout_s": 5.368,
+    "feedback_s": 0.081,
+    "polish_s": 9.86,
+    "post_milp_s": 0.008,
+    "slp_s": 0.69,
+    "check_s": 0.646,
+    "write_s": 0.077,
+    "total_s": 17.867
+   }
+  },
+  {
+   "case": "9968",
+   "mode": "bundle_one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1390.0,
+   "order_area_mm2": 908354864.455915,
+   "wall_s": 18.911,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "min_markers",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 7500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 7500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\9968__bundle_one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\9968__bundle_one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\9968__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 2,
+   "n_spreads": 3,
+   "fabric_m": 819.83511,
+   "eta_pct": 79.7103,
+   "fabric_area_mm2": 1139570803.1363,
+   "waste_m": 166.342402,
+   "processing_s": 18.377,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M1-S1-XL1",
+     "efficiency_pct": 79.8712,
+     "length_m": 3.807855,
+     "plies": 190,
+     "fabric_m": 723.492492
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2-M2",
+     "efficiency_pct": 78.502,
+     "length_m": 3.853705,
+     "plies": 25,
+     "fabric_m": 96.342618
+    }
+   ],
+   "status": "OK",
+   "status_reason": "5 valid plan(s) strictly checked (selection checked 5); best by real fabric: min_markers",
+   "n_valid_plans": 5,
+   "timings": {
+    "init_s": 0.006,
+    "plan_s": 1.144,
+    "scout_s": 4.883,
+    "feedback_s": 0.057,
+    "polish_s": 11.711,
+    "post_milp_s": 0.007,
+    "slp_s": 0.0,
+    "check_s": 0.449,
+    "write_s": 0.051,
+    "total_s": 18.377
+   }
+  },
+  {
+   "case": "9968",
+   "mode": "free_180",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1390.0,
+   "order_area_mm2": 908354864.455915,
+   "wall_s": 19.233,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "min_markers+fb+slp",
+   "n_plans": 11,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 7000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 7000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\9968__free_180.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\9968__free_180.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\9968__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 3,
+   "n_spreads": 4,
+   "fabric_m": 797.463578,
+   "eta_pct": 81.9464,
+   "fabric_area_mm2": 1108474373.1044703,
+   "waste_m": 143.97087,
+   "processing_s": 18.669,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L2-M1-S1-XL1",
+     "efficiency_pct": 81.7374,
+     "length_m": 4.679921,
+     "plies": 120,
+     "fabric_m": 561.590507
+    },
+    {
+     "marker_id": 2,
+     "ratio": "M1-S2-XL2",
+     "efficiency_pct": 82.581,
+     "length_m": 4.58492,
+     "plies": 35,
+     "fabric_m": 160.472209
+    },
+    {
+     "marker_id": 3,
+     "ratio": "M5",
+     "efficiency_pct": 82.1526,
+     "length_m": 4.435345,
+     "plies": 17,
+     "fabric_m": 75.400862
+    }
+   ],
+   "status": "OK",
+   "status_reason": "11 valid plan(s) strictly checked (selection checked 11); best by real fabric: min_markers+fb+slp",
+   "n_valid_plans": 11,
+   "timings": {
+    "init_s": 0.005,
+    "plan_s": 1.15,
+    "scout_s": 6.409,
+    "feedback_s": 0.12,
+    "polish_s": 9.028,
+    "post_milp_s": 0.007,
+    "slp_s": 0.688,
+    "check_s": 1.035,
+    "write_s": 0.072,
+    "total_s": 18.669
+   }
+  },
+  {
+   "case": "IN51",
+   "mode": "one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 906294345.2985725,
+   "wall_s": 18.828,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+slp",
+   "n_plans": 6,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 9500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 9500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\IN51__one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\IN51__one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\IN51__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 4,
+   "n_spreads": 4,
+   "fabric_m": 718.330526,
+   "eta_pct": 84.1112,
+   "fabric_area_mm2": 1077495788.6025,
+   "waste_m": 114.134296,
+   "processing_s": 18.301,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S1-XL1",
+     "efficiency_pct": 85.2566,
+     "length_m": 6.277508,
+     "plies": 45,
+     "fabric_m": 282.487849
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2-M2-S1",
+     "efficiency_pct": 83.1206,
+     "length_m": 6.325087,
+     "plies": 25,
+     "fabric_m": 158.127167
+    },
+    {
+     "marker_id": 3,
+     "ratio": "M1-S2-XL1",
+     "efficiency_pct": 85.2902,
+     "length_m": 4.863445,
+     "plies": 30,
+     "fabric_m": 145.903339
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L2-S2-XL1",
+     "efficiency_pct": 81.5398,
+     "length_m": 6.590609,
+     "plies": 20,
+     "fabric_m": 131.812171
+    }
+   ],
+   "status": "OK",
+   "status_reason": "6 valid plan(s) strictly checked (selection checked 6); best by real fabric: measured_only+slp",
+   "n_valid_plans": 6,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.61,
+    "scout_s": 5.369,
+    "feedback_s": 0.384,
+    "polish_s": 9.41,
+    "post_milp_s": 0.005,
+    "slp_s": 0.689,
+    "check_s": 0.67,
+    "write_s": 0.1,
+    "total_s": 18.301
+   }
+  },
+  {
+   "case": "IN51",
+   "mode": "bundle_one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 906294345.2985725,
+   "wall_s": 19.999,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "balanced_factory",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 9500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 9500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\IN51__bundle_one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\IN51__bundle_one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\IN51__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 3,
+   "n_spreads": 3,
+   "fabric_m": 701.800071,
+   "eta_pct": 86.0924,
+   "fabric_area_mm2": 1052700105.9794998,
+   "waste_m": 97.60384,
+   "processing_s": 19.446,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S2",
+     "efficiency_pct": 85.9786,
+     "length_m": 5.90929,
+     "plies": 48,
+     "fabric_m": 283.645939
+    },
+    {
+     "marker_id": 2,
+     "ratio": "M2-S2-XL1",
+     "efficiency_pct": 86.3104,
+     "length_m": 5.996106,
+     "plies": 37,
+     "fabric_m": 221.855934
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L3-XL2",
+     "efficiency_pct": 86.0104,
+     "length_m": 6.768903,
+     "plies": 29,
+     "fabric_m": 196.298197
+    }
+   ],
+   "status": "OK",
+   "status_reason": "5 valid plan(s) strictly checked (selection checked 5); best by real fabric: balanced_factory",
+   "n_valid_plans": 5,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.61,
+    "scout_s": 5.312,
+    "feedback_s": 0.127,
+    "polish_s": 11.749,
+    "post_milp_s": 0.006,
+    "slp_s": 0.0,
+    "check_s": 0.523,
+    "write_s": 0.069,
+    "total_s": 19.446
+   }
+  },
+  {
+   "case": "IN51",
+   "mode": "free_180",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 906294345.2985725,
+   "wall_s": 19.145,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "min_markers+fb+slp",
+   "n_plans": 8,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 9000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 9000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\IN51__free_180.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\IN51__free_180.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\IN51__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 3,
+   "n_spreads": 3,
+   "fabric_m": 689.636322,
+   "eta_pct": 87.6108,
+   "fabric_area_mm2": 1034454483.2235,
+   "waste_m": 85.440092,
+   "processing_s": 18.606,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M1-S1-XL1",
+     "efficiency_pct": 87.4241,
+     "length_m": 4.94688,
+     "plies": 95,
+     "fabric_m": 469.953619
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L1-M2-S2",
+     "efficiency_pct": 88.1988,
+     "length_m": 5.760533,
+     "plies": 37,
+     "fabric_m": 213.139738
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L3-M1-S1",
+     "efficiency_pct": 81.8712,
+     "length_m": 6.542965,
+     "plies": 1,
+     "fabric_m": 6.542965
+    }
+   ],
+   "status": "OK",
+   "status_reason": "8 valid plan(s) strictly checked (selection checked 8); best by real fabric: min_markers+fb+slp",
+   "n_valid_plans": 8,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.61,
+    "scout_s": 5.537,
+    "feedback_s": 0.652,
+    "polish_s": 9.103,
+    "post_milp_s": 0.006,
+    "slp_s": 0.68,
+    "check_s": 0.817,
+    "write_s": 0.089,
+    "total_s": 18.606
+   }
+  },
+  {
+   "case": "PPJ-QJM-002-100CT",
+   "mode": "one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 897676514.2249725,
+   "wall_s": 18.504,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+post+slp",
+   "n_plans": 6,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 7000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 7000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\PPJ-QJM-002-100CT__one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\PPJ-QJM-002-100CT__one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\PPJ-QJM-002-100CT__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 5,
+   "n_spreads": 5,
+   "fabric_m": 740.404461,
+   "eta_pct": 80.8276,
+   "fabric_area_mm2": 1110606691.9455,
+   "waste_m": 141.953452,
+   "processing_s": 17.961,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M3-S2-XL2",
+     "efficiency_pct": 81.2818,
+     "length_m": 6.098775,
+     "plies": 96,
+     "fabric_m": 585.482396
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L4-S1",
+     "efficiency_pct": 79.6449,
+     "length_m": 3.91959,
+     "plies": 32,
+     "fabric_m": 125.426874
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L2-S2",
+     "efficiency_pct": 76.3886,
+     "length_m": 3.182107,
+     "plies": 7,
+     "fabric_m": 22.274752
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L1-M2-S1-XL1",
+     "efficiency_pct": 78.2191,
+     "length_m": 3.964848,
+     "plies": 1,
+     "fabric_m": 3.964848
+    },
+    {
+     "marker_id": 5,
+     "ratio": "L1-S1-XL2",
+     "efficiency_pct": 78.2533,
+     "length_m": 3.255592,
+     "plies": 1,
+     "fabric_m": 3.255592
+    }
+   ],
+   "status": "OK",
+   "status_reason": "6 valid plan(s) strictly checked (selection checked 6); best by real fabric: measured_only+post+slp",
+   "n_valid_plans": 6,
+   "timings": {
+    "init_s": 0.003,
+    "plan_s": 1.425,
+    "scout_s": 6.777,
+    "feedback_s": 1.266,
+    "polish_s": 7.012,
+    "post_milp_s": 0.012,
+    "slp_s": 0.704,
+    "check_s": 0.604,
+    "write_s": 0.081,
+    "total_s": 17.961
+   }
+  },
+  {
+   "case": "PPJ-QJM-002-100CT",
+   "mode": "bundle_one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 897676514.2249725,
+   "wall_s": 18.489,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+post+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 7000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 7000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\PPJ-QJM-002-100CT__bundle_one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\PPJ-QJM-002-100CT__bundle_one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\PPJ-QJM-002-100CT__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 5,
+   "n_spreads": 5,
+   "fabric_m": 714.85312,
+   "eta_pct": 83.7166,
+   "fabric_area_mm2": 1072279679.8320001,
+   "waste_m": 116.40211,
+   "processing_s": 17.922,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L2-M2-S2-XL1",
+     "efficiency_pct": 83.1925,
+     "length_m": 5.188753,
+     "plies": 73,
+     "fabric_m": 378.778974
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L1-M4-S1-XL2",
+     "efficiency_pct": 83.7897,
+     "length_m": 5.951984,
+     "plies": 32,
+     "fabric_m": 190.463486
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L2-S2-XL2",
+     "efficiency_pct": 85.5862,
+     "length_m": 4.396728,
+     "plies": 29,
+     "fabric_m": 127.505108
+    },
+    {
+     "marker_id": 4,
+     "ratio": "M5-S1",
+     "efficiency_pct": 78.9318,
+     "length_m": 4.598093,
+     "plies": 2,
+     "fabric_m": 9.196187
+    },
+    {
+     "marker_id": 5,
+     "ratio": "L2-M3-S1",
+     "efficiency_pct": 82.6209,
+     "length_m": 4.454683,
+     "plies": 2,
+     "fabric_m": 8.909366
+    }
+   ],
+   "status": "OK",
+   "status_reason": "5 valid plan(s) strictly checked (selection checked 5); best by real fabric: measured_only+post+slp",
+   "n_valid_plans": 5,
+   "timings": {
+    "init_s": 0.003,
+    "plan_s": 1.422,
+    "scout_s": 6.386,
+    "feedback_s": 1.578,
+    "polish_s": 6.996,
+    "post_milp_s": 0.013,
+    "slp_s": 0.682,
+    "check_s": 0.677,
+    "write_s": 0.13,
+    "total_s": 17.922
+   }
+  },
+  {
+   "case": "PPJ-QJM-002-100CT",
+   "mode": "free_180",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 897676514.2249725,
+   "wall_s": 18.603,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "high_eff_ratio+fb+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 7000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 7000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\PPJ-QJM-002-100CT__free_180.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\PPJ-QJM-002-100CT__free_180.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\PPJ-QJM-002-100CT__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 3,
+   "n_spreads": 3,
+   "fabric_m": 703.261599,
+   "eta_pct": 85.0965,
+   "fabric_area_mm2": 1054892398.3950001,
+   "waste_m": 104.810589,
+   "processing_s": 18.051,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L2-M2-S2-XL2",
+     "efficiency_pct": 85.7373,
+     "length_m": 5.811664,
+     "plies": 75,
+     "fabric_m": 435.874783
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2-M2-S2-XL1",
+     "efficiency_pct": 84.8629,
+     "length_m": 5.086619,
+     "plies": 45,
+     "fabric_m": 228.897846
+    },
+    {
+     "marker_id": 3,
+     "ratio": "M5",
+     "efficiency_pct": 79.2286,
+     "length_m": 3.848897,
+     "plies": 10,
+     "fabric_m": 38.48897
+    }
+   ],
+   "status": "OK",
+   "status_reason": "5 valid plan(s) strictly checked (selection checked 5); best by real fabric: high_eff_ratio+fb+slp",
+   "n_valid_plans": 5,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.42,
+    "scout_s": 5.973,
+    "feedback_s": 0.779,
+    "polish_s": 8.604,
+    "post_milp_s": 0.011,
+    "slp_s": 0.686,
+    "check_s": 0.456,
+    "write_s": 0.051,
+    "total_s": 18.051
+   }
+  },
+  {
+   "case": "V3207-BLUE",
+   "mode": "one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 900717376.99676,
+   "wall_s": 18.668,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "min_markers+fb+slp",
+   "n_plans": 7,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 6500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 6500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\V3207-BLUE__one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\V3207-BLUE__one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\V3207-BLUE__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 3,
+   "n_spreads": 3,
+   "fabric_m": 766.536086,
+   "eta_pct": 78.3366,
+   "fabric_area_mm2": 1149804129.06,
+   "waste_m": 166.057835,
+   "processing_s": 18.112,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "M3-S2-XL3",
+     "efficiency_pct": 78.3279,
+     "length_m": 5.638166,
+     "plies": 80,
+     "fabric_m": 451.053275
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L3-M1-S1-XL1",
+     "efficiency_pct": 78.601,
+     "length_m": 4.252105,
+     "plies": 40,
+     "fabric_m": 170.084214
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L5",
+     "efficiency_pct": 78.0543,
+     "length_m": 3.634965,
+     "plies": 40,
+     "fabric_m": 145.398597
+    }
+   ],
+   "status": "OK",
+   "status_reason": "7 valid plan(s) strictly checked (selection checked 7); best by real fabric: min_markers+fb+slp",
+   "n_valid_plans": 7,
+   "timings": {
+    "init_s": 0.003,
+    "plan_s": 1.612,
+    "scout_s": 6.76,
+    "feedback_s": 0.974,
+    "polish_s": 6.59,
+    "post_milp_s": 0.008,
+    "slp_s": 1.346,
+    "check_s": 0.656,
+    "write_s": 0.062,
+    "total_s": 18.112
+   }
+  },
+  {
+   "case": "V3207-BLUE",
+   "mode": "bundle_one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 900717376.99676,
+   "wall_s": 18.437,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "min_markers",
+   "n_plans": 6,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 6500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 6500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\V3207-BLUE__bundle_one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\V3207-BLUE__bundle_one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\V3207-BLUE__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 3,
+   "n_spreads": 3,
+   "fabric_m": 753.968896,
+   "eta_pct": 79.6423,
+   "fabric_area_mm2": 1130953343.9924998,
+   "waste_m": 153.490645,
+   "processing_s": 17.849,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L3-M2-S1-XL2",
+     "efficiency_pct": 80.589,
+     "length_m": 5.557527,
+     "plies": 70,
+     "fabric_m": 389.026908
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2-M2-S2-XL2",
+     "efficiency_pct": 79.165,
+     "length_m": 5.576449,
+     "plies": 55,
+     "fabric_m": 306.704685
+    },
+    {
+     "marker_id": 3,
+     "ratio": "M3-S2-XL3",
+     "efficiency_pct": 75.8321,
+     "length_m": 5.82373,
+     "plies": 10,
+     "fabric_m": 58.237304
+    }
+   ],
+   "status": "OK",
+   "status_reason": "6 valid plan(s) strictly checked (selection checked 6); best by real fabric: min_markers",
+   "n_valid_plans": 6,
+   "timings": {
+    "init_s": 0.005,
+    "plan_s": 1.812,
+    "scout_s": 7.011,
+    "feedback_s": 0.269,
+    "polish_s": 8.028,
+    "post_milp_s": 0.012,
+    "slp_s": 0.0,
+    "check_s": 0.583,
+    "write_s": 0.057,
+    "total_s": 17.849
+   }
+  },
+  {
+   "case": "V3207-BLUE",
+   "mode": "free_180",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 900717376.99676,
+   "wall_s": 18.767,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "min_markers+fb+slp",
+   "n_plans": 10,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 6500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 8,
+    "max_table_len": 6500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\V3207-BLUE__free_180.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\V3207-BLUE__free_180.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\V3207-BLUE__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 2,
+   "n_spreads": 3,
+   "fabric_m": 734.031628,
+   "eta_pct": 81.8055,
+   "fabric_area_mm2": 1101047442.7499998,
+   "waste_m": 133.553377,
+   "processing_s": 18.204,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S1-XL2",
+     "efficiency_pct": 82.1921,
+     "length_m": 4.068344,
+     "plies": 140,
+     "fabric_m": 569.568212
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L6-S2",
+     "efficiency_pct": 80.4668,
+     "length_m": 5.482114,
+     "plies": 30,
+     "fabric_m": 164.463417
+    }
+   ],
+   "status": "OK",
+   "status_reason": "10 valid plan(s) strictly checked (selection checked 10); best by real fabric: min_markers+fb+slp",
+   "n_valid_plans": 10,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.611,
+    "scout_s": 6.745,
+    "feedback_s": 0.12,
+    "polish_s": 7.996,
+    "post_milp_s": 0.01,
+    "slp_s": 0.678,
+    "check_s": 0.827,
+    "write_s": 0.077,
+    "total_s": 18.204
+   }
+  },
+  {
+   "case": "Z80252",
+   "mode": "one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 902631885.3314849,
+   "wall_s": 18.942,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+post",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 4500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 4500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\Z80252__one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\Z80252__one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\Z80252__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 4,
+   "n_spreads": 5,
+   "fabric_m": 692.39912,
+   "eta_pct": 86.9086,
+   "fabric_area_mm2": 1038598679.6850001,
+   "waste_m": 90.64453,
+   "processing_s": 18.395,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S2-XL1",
+     "efficiency_pct": 86.9894,
+     "length_m": 3.345909,
+     "plies": 140,
+     "fabric_m": 468.427259
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2-M2-S1-XL1",
+     "efficiency_pct": 86.6212,
+     "length_m": 3.465907,
+     "plies": 30,
+     "fabric_m": 103.977212
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L2-M1-S2-XL1",
+     "efficiency_pct": 86.9297,
+     "length_m": 3.393536,
+     "plies": 30,
+     "fabric_m": 101.806093
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L1",
+     "efficiency_pct": 86.3545,
+     "length_m": 0.606285,
+     "plies": 30,
+     "fabric_m": 18.188555
+    }
+   ],
+   "status": "OK",
+   "status_reason": "5 valid plan(s) strictly checked (selection checked 5); best by real fabric: measured_only+post",
+   "n_valid_plans": 5,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.609,
+    "scout_s": 6.486,
+    "feedback_s": 0.802,
+    "polish_s": 8.704,
+    "post_milp_s": 0.006,
+    "slp_s": 0.0,
+    "check_s": 0.645,
+    "write_s": 0.106,
+    "total_s": 18.395
+   }
+  },
+  {
+   "case": "Z80252",
+   "mode": "bundle_one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 902631885.3314849,
+   "wall_s": 18.939,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "high_eff_ratio+fb+slp",
+   "n_plans": 7,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 4500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 4500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\Z80252__bundle_one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\Z80252__bundle_one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\Z80252__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 4,
+   "n_spreads": 5,
+   "fabric_m": 678.747448,
+   "eta_pct": 88.6566,
+   "fabric_area_mm2": 1018121171.8889999,
+   "waste_m": 76.992858,
+   "processing_s": 18.359,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M1-S2-XL1",
+     "efficiency_pct": 88.8134,
+     "length_m": 2.732063,
+     "plies": 125,
+     "fabric_m": 341.507844
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L1-M2-S1-XL1",
+     "efficiency_pct": 88.6278,
+     "length_m": 2.796705,
+     "plies": 75,
+     "fabric_m": 209.752844
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L2-M2-S1",
+     "efficiency_pct": 88.4155,
+     "length_m": 2.767991,
+     "plies": 45,
+     "fabric_m": 124.559613
+    },
+    {
+     "marker_id": 4,
+     "ratio": "M5",
+     "efficiency_pct": 82.6996,
+     "length_m": 2.927148,
+     "plies": 1,
+     "fabric_m": 2.927148
+    }
+   ],
+   "status": "OK",
+   "status_reason": "7 valid plan(s) strictly checked (selection checked 7); best by real fabric: high_eff_ratio+fb+slp",
+   "n_valid_plans": 7,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.608,
+    "scout_s": 6.857,
+    "feedback_s": 0.802,
+    "polish_s": 7.379,
+    "post_milp_s": 0.007,
+    "slp_s": 0.752,
+    "check_s": 0.779,
+    "write_s": 0.109,
+    "total_s": 18.359
+   }
+  },
+  {
+   "case": "Z80252",
+   "mode": "free_180",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 902631885.3314849,
+   "wall_s": 19.038,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+post",
+   "n_plans": 7,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 4000.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 6,
+    "max_table_len": 4000.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\Z80252__free_180.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\Z80252__free_180.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\Z80252__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 4,
+   "n_spreads": 4,
+   "fabric_m": 679.188577,
+   "eta_pct": 88.599,
+   "fabric_area_mm2": 1018782865.2705001,
+   "waste_m": 77.433987,
+   "processing_s": 18.48,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S1-XL1",
+     "efficiency_pct": 88.5503,
+     "length_m": 2.799151,
+     "plies": 96,
+     "fabric_m": 268.718519
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L1-M1-S2-XL1",
+     "efficiency_pct": 89.0403,
+     "length_m": 2.7251,
+     "plies": 96,
+     "fabric_m": 261.609602
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L2-M2-S2",
+     "efficiency_pct": 88.7014,
+     "length_m": 3.246015,
+     "plies": 37,
+     "fabric_m": 120.102547
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L3-M1-S1-XL1",
+     "efficiency_pct": 84.6131,
+     "length_m": 3.594739,
+     "plies": 8,
+     "fabric_m": 28.757909
+    }
+   ],
+   "status": "OK",
+   "status_reason": "7 valid plan(s) strictly checked (selection checked 7); best by real fabric: measured_only+post",
+   "n_valid_plans": 7,
+   "timings": {
+    "init_s": 0.004,
+    "plan_s": 1.607,
+    "scout_s": 5.434,
+    "feedback_s": 0.685,
+    "polish_s": 9.783,
+    "post_milp_s": 0.006,
+    "slp_s": 0.0,
+    "check_s": 0.813,
+    "write_s": 0.081,
+    "total_s": 18.48
+   }
+  },
+  {
+   "case": "dev3-105-pcs",
+   "mode": "one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 56246224.4548575,
+   "wall_s": 19.089,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "max_synergy_long",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 16,
+    "max_table_len": 6500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 16,
+    "max_table_len": 6500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\dev3-105-pcs__one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\dev3-105-pcs__one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\dev3-105-pcs__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 1,
+   "n_spreads": 1,
+   "fabric_m": 40.147647,
+   "eta_pct": 93.399,
+   "fabric_area_mm2": 60221470.37550001,
+   "waste_m": 2.650164,
+   "processing_s": 18.542,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "M15",
+     "efficiency_pct": 93.399,
+     "length_m": 5.735378,
+     "plies": 7,
+     "fabric_m": 40.147647
+    }
+   ],
+   "status": "OK",
+   "status_reason": "5 valid plan(s) strictly checked (selection checked 5); best by real fabric: max_synergy_long",
+   "n_valid_plans": 5,
+   "timings": {
+    "init_s": 0.002,
+    "plan_s": 0.035,
+    "scout_s": 7.012,
+    "feedback_s": 0.009,
+    "polish_s": 11.406,
+    "post_milp_s": 0.002,
+    "slp_s": 0.0,
+    "check_s": 0.056,
+    "write_s": 0.006,
+    "total_s": 18.542
+   }
+  },
+  {
+   "case": "dev3-105-pcs",
+   "mode": "bundle_one_way",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 56246224.4548575,
+   "wall_s": 19.625,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "max_synergy_long",
+   "n_plans": 6,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 16,
+    "max_table_len": 6500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 16,
+    "max_table_len": 6500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\dev3-105-pcs__bundle_one_way.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\dev3-105-pcs__bundle_one_way.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\dev3-105-pcs__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 1,
+   "n_spreads": 1,
+   "fabric_m": 40.163262,
+   "eta_pct": 93.3626,
+   "fabric_area_mm2": 60244893.3135,
+   "waste_m": 2.665779,
+   "processing_s": 19.089,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "M15",
+     "efficiency_pct": 93.3626,
+     "length_m": 5.737609,
+     "plies": 7,
+     "fabric_m": 40.163262
+    }
+   ],
+   "status": "OK",
+   "status_reason": "6 valid plan(s) strictly checked (selection checked 6); best by real fabric: max_synergy_long",
+   "n_valid_plans": 6,
+   "timings": {
+    "init_s": 0.002,
+    "plan_s": 0.039,
+    "scout_s": 8.824,
+    "feedback_s": 0.01,
+    "polish_s": 10.112,
+    "post_milp_s": 0.004,
+    "slp_s": 0.0,
+    "check_s": 0.069,
+    "write_s": 0.003,
+    "total_s": 19.089
+   }
+  },
+  {
+   "case": "dev3-105-pcs",
+   "mode": "free_180",
+   "profile": "demo_fast",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 56246224.4548575,
+   "wall_s": 17.747,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 80.0,
+   "best_strategy": "measured_only+slp",
+   "n_plans": 8,
+   "proposed_limits": {
+    "max_plies": 100,
+    "max_sets": 16,
+    "max_table_len": 6500.0
+   },
+   "effective_limits": {
+    "max_plies": 100,
+    "max_sets": 16,
+    "max_table_len": 6500.0
+   },
+   "out": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\dev3-105-pcs__free_180.out.json",
+   "report": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\dev3-105-pcs__free_180.report.json",
+   "log": "D:\\.Code\\ITHack-wt-finals\\finals_core\\results\\work\\bench_demo_fast_r32_proj\\dev3-105-pcs__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 2,
+   "n_spreads": 2,
+   "fabric_m": 41.013615,
+   "eta_pct": 91.4269,
+   "fabric_area_mm2": 61520422.717499994,
+   "waste_m": 3.516132,
+   "processing_s": 17.219,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "M11",
+     "efficiency_pct": 92.2079,
+     "length_m": 4.260272,
+     "plies": 9,
+     "fabric_m": 38.342448
+    },
+    {
+     "marker_id": 2,
+     "ratio": "M6",
+     "efficiency_pct": 80.2164,
+     "length_m": 2.671167,
+     "plies": 1,
+     "fabric_m": 2.671167
+    }
+   ],
+   "status": "OK",
+   "status_reason": "8 valid plan(s) strictly checked (selection checked 8); best by real fabric: measured_only+slp",
+   "n_valid_plans": 8,
+   "timings": {
+    "init_s": 0.002,
+    "plan_s": 0.037,
+    "scout_s": 6.819,
+    "feedback_s": 0.024,
+    "polish_s": 9.46,
+    "post_milp_s": 0.006,
+    "slp_s": 0.789,
+    "check_s": 0.061,
+    "write_s": 0.008,
+    "total_s": 17.219
+   }
+  }
+ ],
+ "aggregates": {
+  "overall": {
+   "n": 33,
+   "n_valid": 33,
+   "n_invalid": 0,
+   "n_timeout": 0,
+   "n_infeasible": 0,
+   "n_unknown": 0,
+   "eta_all_pct": 83.1383,
+   "mean_eta_pct": 84.1013,
+   "min_eta_pct": 74.119,
+   "min_eta_at": "9968/one_way",
+   "total_fabric_m": 22008.808,
+   "total_processing_s": 605.35,
+   "total_wall_s": 623.38,
+   "max_processing_s": 19.45
+  },
+  "by_mode": {
+   "one_way": {
+    "n": 11,
+    "n_valid": 11,
+    "n_invalid": 0,
+    "n_timeout": 0,
+    "n_infeasible": 0,
+    "n_unknown": 0,
+    "eta_all_pct": 81.2427,
+    "mean_eta_pct": 82.4721,
+    "min_eta_pct": 74.119,
+    "min_eta_at": "9968/one_way",
+    "total_fabric_m": 7509.588,
+    "total_processing_s": 200.75,
+    "total_wall_s": 206.71,
+    "max_processing_s": 18.66
+   },
+   "bundle_one_way": {
+    "n": 11,
+    "n_valid": 11,
+    "n_invalid": 0,
+    "n_timeout": 0,
+    "n_infeasible": 0,
+    "n_unknown": 0,
+    "eta_all_pct": 83.3162,
+    "mean_eta_pct": 84.2747,
+    "min_eta_pct": 79.6423,
+    "min_eta_at": "V3207-BLUE/bundle_one_way",
+    "total_fabric_m": 7319.767,
+    "total_processing_s": 203.23,
+    "total_wall_s": 209.34,
+    "max_processing_s": 19.45
+   },
+   "free_180": {
+    "n": 11,
+    "n_valid": 11,
+    "n_invalid": 0,
+    "n_timeout": 0,
+    "n_infeasible": 0,
+    "n_unknown": 0,
+    "eta_all_pct": 84.9387,
+    "mean_eta_pct": 85.5572,
+    "min_eta_pct": 81.8055,
+    "min_eta_at": "V3207-BLUE/free_180",
+    "total_fabric_m": 7179.453,
+    "total_processing_s": 201.37,
+    "total_wall_s": 207.33,
+    "max_processing_s": 19.14
+   }
+  }
+ }
+}

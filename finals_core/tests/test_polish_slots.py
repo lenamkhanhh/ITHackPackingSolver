@@ -155,13 +155,25 @@ def test_polish_slots_survives_engine_errors_and_no_time(monkeypatch):
     assert polish_slots(object(), [], "one_way", deadline=time.monotonic() + 5, total_workers=4).best == {}
 
 
-def test_bundle_slots_warm_on_the_incumbent_split_and_cold_on_the_next(monkeypatch):
+def test_bundle_slots_default_is_warm_on_the_incumbent_split_only(monkeypatch):
     a = {"S": 3, "M": 1}
     k_inc = se.bundle_split.normalize_k(a, se.bundle_split.phase_variants(a, 1)[0])
     ta = PolishTarget(ratio_key(a), dict(a), 100, nr(4000.0, a, meta={"bundle_k": dict(k_inc)}), 400000.0)
     eng = FakeEngine(monkeypatch, {ratio_key(a): [3990.0, 3980.0, 3970.0]})
     polish_slots(object(), [ta], "bundle_one_way", deadline=time.monotonic() + 4.0, total_workers=12, conc=3,
                  overhead_s=0.5)
+    assert len(eng.calls) == 3 and all(r.warm_from is not None for r in eng.calls)
+    assert len({r.seed for r in eng.calls}) == 3
+    assert all(se.bundle_split.k_key(r.bundle_k) == se.bundle_split.k_key(k_inc) for r in eng.calls)
+
+
+def test_bundle_slots_cold_split_rule_warm_on_the_incumbent_split_and_cold_on_the_next(monkeypatch):
+    a = {"S": 3, "M": 1}
+    k_inc = se.bundle_split.normalize_k(a, se.bundle_split.phase_variants(a, 1)[0])
+    ta = PolishTarget(ratio_key(a), dict(a), 100, nr(4000.0, a, meta={"bundle_k": dict(k_inc)}), 400000.0)
+    eng = FakeEngine(monkeypatch, {ratio_key(a): [3990.0, 3980.0, 3970.0]})
+    polish_slots(object(), [ta], "bundle_one_way", deadline=time.monotonic() + 4.0, total_workers=12, conc=3,
+                 overhead_s=0.5, cold_split=True)
     by_seed = {r.seed: r for r in eng.calls}
     warm = [r for r in eng.calls if r.warm_from is not None]
     cold = [r for r in eng.calls if r.warm_from is None]

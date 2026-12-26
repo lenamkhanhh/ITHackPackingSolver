@@ -244,11 +244,12 @@ def plan_slots(weights: list[float], conc: int, window_s: float, *, floor_s: int
     return out
 
 
-def _slot_variants(t: PolishTarget, mode: str, seed: int) -> list[dict[str, Any]]:
+def _slot_variants(t: PolishTarget, mode: str, seed: int, cold_split: bool = False) -> list[dict[str, Any]]:
     """Nest settings of the successive jobs of one target (job k uses entry k mod len). Warm entries start from
     the best layout of the target at the time the job starts; one_way / free_180: warm starts, new seeds;
-    bundle_one_way: warm on the incumbent's 0/180 split, every second job a cold start on the next distinct split
-    (bundle_split.phase_variants order)."""
+    bundle_one_way: warm on the incumbent's 0/180 split with new seeds; with cold_split=True (the R3 rule) every
+    second job is a cold start on the next distinct split (bundle_split.phase_variants order). R3.1 sweep: the
+    non-toy cold split jobs never beat the incumbent (0 of 3) while warm jobs improved it 89 times out of 97."""
     offs = _race.SEED_OFFSETS
     if mode != "bundle_one_way":
         return [{"label": f"warm+{o + 1}", "mode": mode, "seed": seed + 1 + o, "bundle_k": None, "warm": True}
@@ -263,7 +264,7 @@ def _slot_variants(t: PolishTarget, mode: str, seed: int) -> list[dict[str, Any]
     for j, o in enumerate(offs):
         out.append({"label": f"warm+{o + 1}", "mode": mode, "seed": seed + 1 + o, "bundle_k": dict(k_inc),
                     "warm": True})
-        if j < len(others):
+        if cold_split and j < len(others):
             out.append({"label": f"split{j + 1}", "mode": mode, "seed": seed + o, "bundle_k": dict(others[j]),
                         "warm": False})
     return out
@@ -274,7 +275,8 @@ def polish_slots(instance: Instance, targets: list[PolishTarget], target_mode: s
                  max_len: float | None = None, custom_piece_angles: Mapping[str, int] | None = None,
                  cache: NestCache | None = None, warm: bool = True, own_frac: float = 0.5,
                  overhead_s: float = SLOT_OVERHEAD_S, expl_frac: float | None = None,
-                 pool_min_share: float = 0.08, join_grace_s: float = 2.0) -> PolishResult:
+                 pool_min_share: float = 0.08, join_grace_s: float = 2.0,
+                 cold_split: bool = False) -> PolishResult:
     """Round-3 polish: all `targets` at once in `conc` parallel slots until the shared absolute `deadline`
     (time.monotonic()), scheduled by plan_slots on the target weights (plies * length). Spyrrow workers per nest =
     total_workers // active slots. Every nest is strictly checked in `target_mode` (custom angles, max_len) and
@@ -299,7 +301,7 @@ def polish_slots(instance: Instance, targets: list[PolishTarget], target_mode: s
         workers = max(1, workers_total // len(plan))
         lock = threading.Lock()
         started = {t.key: 0 for t in targets}
-        variants = {t.key: _slot_variants(t, target_mode, seed) for t in targets}
+        variants = {t.key: _slot_variants(t, target_mode, seed, cold_split=cold_split) for t in targets}
         custom = dict(custom_piece_angles) if (custom_piece_angles and target_mode == "free_180") else None
 
         def run_job(slot: int, t: PolishTarget, secs: int) -> None:
