@@ -9,7 +9,7 @@ import pytest
 from finals_core import nesting
 from finals_core.checker import check_solution
 from finals_core.pipeline import solve_order
-from finals_core.schema import Limits, load_instance
+from finals_core.schema import Limits, Solution, load_instance
 from finals_core.tests.conftest import EX1_INPUT, EX2_INPUT
 
 SQUARE = [[0, 0], [100, 0], [100, 100], [0, 100]]
@@ -94,7 +94,7 @@ def test_every_incumbent_is_a_complete_valid_plan_and_shrinks(fake_engine):
     solve(inst, progress=lambda ev: seen.append(ev) if ev["event"] == "incumbent" else None)
     assert seen and seen[0]["t"] < 1.5
     for ev in seen:
-        assert check_solution(inst, ev["output"], "free_180").ok
+        assert check_solution(inst, Solution(ev["markers"]).to_output_json(), "free_180").ok
     assert all(b["fabric_m"] < a["fabric_m"] for a, b in zip(seen, seen[1:]))
 
 

@@ -1,0 +1,283 @@
+"""Serve finals_web and run the solver behind it.
+
+    python -m finals_api [--port 8150]
+
+    POST   /api/jobs             start a job (or queue it), returns {"id"}
+    GET    /api/jobs/ID          state, queue position, best result so far (numbers only); the plans once ready
+    POST   /api/jobs/ID/finish   stop searching and keep the best complete plan found so far
+    DELETE /api/jobs/ID          drop the job
+
+One job runs at a time and may use the whole machine. The page polls, so a public tunnel never has to hold a request
+open for minutes. The server listens on 127.0.0.1 only: a tunnel on the same machine publishes it.
+Orders stay in memory and are forgotten after KEEP_S.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import OrderedDict
+from dataclasses import dataclass, field
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import sys
+import threading
+import time
+from typing import Any
+
+from .bridge import RequestError, parse_request
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB = ROOT / "finals_web"
+MAX_BODY = 5_000_000
+MAX_WAITING = 8
+KEEP_S = 1800.0
+OVERTIME_S = 45.0                # a worker still silent this long after its own time limit is stopped
+DONE = ("ready", "failed", "cancelled")
+
+
+def kill_tree(proc: subprocess.Popen) -> None:
+    """A venv's python.exe on Windows only launches the real interpreter, so the children have to go too."""
+    if proc.poll() is not None:
+        return
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True, timeout=30, check=False)
+    if proc.poll() is None:
+        proc.kill()
+
+
+@dataclass
+class Job:
+    id: str
+    body: dict[str, Any]
+    seconds: float
+    state: str = "queued"
+    created: float = field(default_factory=time.monotonic)
+    started: float | None = None
+    ended: float | None = None
+    best: dict[str, Any] | None = None       # last complete plan of a running solve
+    result: dict[str, Any] | None = None
+    error: str | None = None
+    nested: int = 0
+    proc: subprocess.Popen | None = None
+
+
+class Jobs:
+    """The queue. Every change of a job happens under `lock`."""
+
+    def __init__(self) -> None:
+        self.lock = threading.Condition()
+        self.jobs: OrderedDict[str, Job] = OrderedDict()
+        threading.Thread(target=self._run, daemon=True).start()
+
+    def add(self, body: dict[str, Any]) -> Job:
+        seconds = parse_request(body).seconds                # RequestError -> 400 before anything is queued
+        with self.lock:
+            now = time.monotonic()
+            for job in [j for j in self.jobs.values() if j.ended is not None and now - j.ended > KEEP_S]:
+                del self.jobs[job.id]
+            if sum(j.state == "queued" for j in self.jobs.values()) >= MAX_WAITING:
+                raise OverflowError
+            job = Job(secrets.token_urlsafe(16), body, seconds)
+            self.jobs[job.id] = job
+            self.lock.notify_all()
+            return job
+
+    def view(self, job: Job) -> dict[str, Any]:
+        with self.lock:
+            out: dict[str, Any] = {"state": job.state, "seconds": job.seconds}
+            if job.state == "queued":
+                out["ahead"] = sum(j.state in ("queued", "running") for j in self.jobs.values() if j.created < job.created)
+            if job.started is not None:
+                out["elapsed"] = round((job.ended or time.monotonic()) - job.started, 1)
+                out["nested"] = job.nested
+            if job.best and job.state == "running":
+                out["best"] = {k: job.best[k] for k in ("efficiency", "fabric")}
+            if job.state == "ready":
+                out["result"] = job.result
+            if job.error:
+                out["error"] = job.error
+            return out
+
+    def finish(self, job: Job) -> bool:
+        """Keep the best plan so far. False when there is none yet."""
+        with self.lock:
+            if job.state in DONE:
+                return job.state == "ready"
+            if job.best is None:
+                return False
+            self._end(job, "ready", result={"plans": job.best["plans"], "stopped": True})
+        kill_tree(job.proc)
+        return True
+
+    def cancel(self, job: Job) -> None:
+        with self.lock:
+            if job.state in DONE:
+                return
+            self._end(job, "cancelled")
+        if job.proc:
+            kill_tree(job.proc)
+
+    def _end(self, job: Job, state: str, *, result: dict[str, Any] | None = None, error: str | None = None) -> None:
+        job.state, job.result, job.error, job.ended, job.best, job.body = state, result, error, time.monotonic(), None, {}
+        self.lock.notify_all()
+
+    def _run(self) -> None:
+        while True:
+            with self.lock:
+                job = next((j for j in self.jobs.values() if j.state == "queued"), None)
+                if job is None:
+                    self.lock.wait()
+                    continue
+                env = {**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "PYTHONIOENCODING": "utf-8"}
+                job.proc = subprocess.Popen([sys.executable, "-m", "finals_api.worker"], cwd=ROOT, env=env,
+                                            stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8")
+                job.state, job.started = "running", time.monotonic()
+                body = json.dumps(job.body)
+            self._follow(job, body)
+
+    def _follow(self, job: Job, body: str) -> None:
+        proc = job.proc
+        watchdog = threading.Timer(job.seconds + OVERTIME_S, kill_tree, [proc])
+        watchdog.daemon = True
+        watchdog.start()
+        try:
+            proc.stdin.write(body)
+            proc.stdin.close()
+            for line in proc.stdout:
+                self._event(job, json.loads(line))
+        except (OSError, ValueError):
+            pass                                              # the worker was stopped: handled just below
+        finally:
+            watchdog.cancel()
+            kill_tree(proc)
+            proc.wait()
+        with self.lock:
+            if job.state == "running":                        # ended without an answer
+                if job.best:
+                    self._end(job, "ready", result={"plans": job.best["plans"], "stopped": True})
+                else:
+                    self._end(job, "failed", error="Thuật toán dừng giữa chừng, chưa có kết quả.")
+
+    def _event(self, job: Job, ev: dict[str, Any]) -> None:
+        with self.lock:
+            if job.state != "running":
+                return
+            kind = ev.pop("event")
+            if kind == "best":
+                job.best = ev
+            elif kind == "nested":
+                job.nested += 1
+            elif kind == "done":
+                self._end(job, "ready", result=ev)
+            elif kind == "error":
+                self._end(job, "failed", error=ev["message"])
+
+
+class Handler(SimpleHTTPRequestHandler):
+    # Windows may register .js as text/plain, and a browser then refuses to run modules.
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".js": "text/javascript", ".woff2": "font/woff2",
+                      ".webp": "image/webp"}
+    server_version, sys_version = "BOLT", ""
+    timeout = 30
+
+    def __init__(self, *args: Any, jobs: Jobs, **kwargs: Any) -> None:
+        self.jobs = jobs
+        super().__init__(*args, directory=str(WEB), **kwargs)
+
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        super().end_headers()
+
+    def log_message(self, format: str, *args: Any) -> None:   # noqa: A002 - signature of the base class
+        if "/api/jobs/" not in self.path:                     # polling would flood the console
+            super().log_message(format, *args)
+
+    def list_directory(self, path: Any) -> None:
+        self.send_error(404)
+
+    def reply(self, status: int, body: dict[str, Any]) -> None:
+        data = json.dumps(body, ensure_ascii=False, allow_nan=False).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def job(self, suffix: str = "") -> Job | None:
+        m = re.fullmatch(rf"/api/jobs/([\w-]+){suffix}", self.path)
+        with self.jobs.lock:
+            job = self.jobs.jobs.get(m[1]) if m else None
+        if job is None:
+            self.reply(404, {"error": "Không còn lượt tính này trên máy chủ."})
+        return job
+
+    def do_GET(self) -> None:
+        if not self.path.startswith("/api/"):
+            return super().do_GET()
+        if job := self.job():
+            self.reply(200, self.jobs.view(job))
+
+    def do_DELETE(self) -> None:
+        if job := self.job():
+            self.jobs.cancel(job)
+            self.reply(200, self.jobs.view(job))
+
+    def do_POST(self) -> None:
+        # requiring JSON makes browsers ask first, so another site cannot start jobs through a visitor
+        if self.headers.get_content_type() != "application/json":
+            self.close_connection = True
+            return self.reply(415, {"error": "Cần gửi JSON."})
+        size = self.headers.get("Content-Length", "")
+        if not size.isdigit() or int(size) > MAX_BODY:
+            self.close_connection = True
+            return self.reply(413, {"error": f"Dữ liệu quá lớn, tối đa {MAX_BODY // 1_000_000} MB."})
+        data = self.rfile.read(int(size))
+        if self.path != "/api/jobs":
+            if job := self.job("/finish"):
+                if self.jobs.finish(job):
+                    self.reply(200, self.jobs.view(job))
+                else:
+                    self.reply(409, {"error": "Chưa có phương án hợp lệ nào để giữ lại."})
+            return
+        try:
+            job = self.jobs.add(json.loads(data))
+        except RequestError as exc:
+            return self.reply(400, {"error": str(exc)})
+        except (ValueError, RecursionError):
+            return self.reply(400, {"error": "Nội dung gửi lên không phải JSON hợp lệ."})
+        except OverflowError:
+            return self.reply(429, {"error": "Máy chủ đang có nhiều lượt chờ. Thử lại sau ít phút."})
+        self.reply(201, {"id": job.id})
+
+
+def keep_awake() -> None:
+    """Stop Windows from sleeping while the server runs."""
+    if os.name == "nt":
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)     # CONTINUOUS | SYSTEM_REQUIRED
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m finals_api", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--port", type=int, default=8150)
+    a = ap.parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8")
+    jobs = Jobs()
+    server = ThreadingHTTPServer(("127.0.0.1", a.port), partial(Handler, jobs=jobs))
+    keep_awake()
+    print(f"Mở http://127.0.0.1:{a.port}/ban-cat.html", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        for job in list(jobs.jobs.values()):
+            jobs.cancel(job)
+    return 0

@@ -1,0 +1,155 @@
+"""The bridge without HTTP, then the whole path: page request -> server -> worker process -> page data."""
+from __future__ import annotations
+
+from functools import partial
+from http.server import ThreadingHTTPServer
+import json
+import threading
+import time
+from urllib.error import HTTPError
+from urllib.request import Request as HttpRequest, urlopen
+
+import pytest
+
+from finals_api import server
+from finals_api.bridge import RequestError, locked_marker, parse_request
+from finals_core.checker import check_solution
+from finals_core.schema import Limits, Marker, Solution, load_instance, make_placement, rotate_instance
+
+SHAPE = [[0, 0], [300, 0], [300, 40], [120, 90], [0, 60]]
+INPUT = {"W": 500, "order": {"S": 12, "M": 18}, "pieces": [
+    {"id": pid, "size": s, "quantity": q, "vertices": v} for s in ("S", "M")
+    for pid, q, v in (("A", 2, [[0, 0], [100, 0], [100, 100], [0, 100]]), ("B", 1, SHAPE))]}
+SETTINGS = {"mode": "free", "theta": None, "maxLayers": None, "maxSets": None, "tableLength": None, "angles": {}}
+
+
+def request(task="solve", **kw):
+    settings = {**SETTINGS, **kw.pop("settings", {})}
+    return {"task": task, "input": INPUT, "settings": settings, "seconds": 10, **kw}
+
+
+def core_markers(plan):
+    """What finals_web/js/plan.js draws for a plan, as checkable markers."""
+    inst = rotate_instance(load_instance(INPUT), plan["theta"])
+    out = []
+    for m in plan["markers"]:
+        placed = [make_placement(inst.pieces[p["type"]], 180 if p["turned"] else 0, p["x"], p["y"], set_id=p["set"])
+                  for p in m["placed"]]
+        out.append(Marker(m["id"], {}, m["spreads"], placed))
+    return inst, out
+
+
+# ------------------------------------------------------------------------------------------------------- bridge
+@pytest.mark.parametrize("change", [
+    {"task": "rm"}, {"input": None}, {"input": {"W": 1}}, {"input": {**INPUT, "W": -5}},
+    {"input": {**INPUT, "order": {"S": 0}}}, {"input": {**INPUT, "order": {"XXL": 3}}},
+    {"settings": {"mode": "sideways"}}, {"settings": {"maxSets": 2.5}}, {"settings": {"maxLayers": -1}},
+    {"settings": {"tableLength": "8000"}}, {"settings": {"angles": {"A": 90}}}, {"settings": {"theta": "x"}},
+    {"seconds": -3}, {"task": "nest", "sets": []}, {"task": "nest", "sets": [{"id": 1, "size": "L"}]},
+    {"task": "nest", "sets": [{"id": 1, "size": "S"}, {"id": 1, "size": "M"}]}])
+def test_bad_requests_are_refused(change):
+    with pytest.raises(RequestError):
+        parse_request(request(**change))
+
+
+def test_time_is_clamped_and_theta_defaults_to_zero():
+    r = parse_request(request(seconds=9999))
+    assert r.seconds == 240.0 and r.theta == 0.0 and r.instance.pieces == load_instance(INPUT).pieces
+    assert parse_request(request(settings={"theta": 90})).instance.pieces[0].vertices[1] == (0.0, 100.0)
+
+
+def test_locked_pieces_with_quantity_two():
+    sets = [{"id": 7, "size": "S"}]
+    lock = {"type": 0, "set": 7, "turned": True, "x": 100, "y": 100}
+    marker, locked = locked_marker(parse_request(request("nest", sets=sets, locked=[lock])))
+    assert locked == [0] and [p.piece_id for p in marker.placements] == ["A", "A", "B"]
+    for bad in ([lock] * 3, [{**lock, "set": 8}], [{**lock, "type": 99}], [{**lock, "type": 2}], [{**lock, "x": None}], ["?"]):
+        with pytest.raises(RequestError):
+            locked_marker(parse_request(request("nest", sets=sets, locked=bad)))
+
+
+# ----------------------------------------------------------------------------------------------------------- HTTP
+@pytest.fixture(scope="module")
+def base():
+    jobs = server.Jobs()
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), partial(server.Handler, jobs=jobs))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{httpd.server_port}"
+    for job in list(jobs.jobs.values()):
+        jobs.cancel(job)
+    httpd.shutdown()
+
+
+def call(url, method="GET", body=None, kind="application/json"):
+    data = None if body is None else body if isinstance(body, bytes) else json.dumps(body).encode()
+    try:
+        with urlopen(HttpRequest(url, data, {"Content-Type": kind}, method=method), timeout=20) as r:
+            return r.status, json.loads(r.read())
+    except HTTPError as e:
+        return e.code, json.loads(e.read())
+
+
+def until(url, test, limit=40.0):
+    end = time.monotonic() + limit
+    while time.monotonic() < end:
+        view = call(url)[1]
+        if test(view):
+            return view
+        time.sleep(0.2)
+    raise AssertionError(f"timed out: {view}")
+
+
+def start(base, body):
+    status, out = call(f"{base}/api/jobs", "POST", body)
+    assert status == 201, out
+    return f"{base}/api/jobs/{out['id']}"
+
+
+def test_solve_gives_three_valid_plans(base):
+    view = until(start(base, request(settings={"maxLayers": 5, "theta": 90})), lambda v: v["state"] != "running" and v["state"] != "queued")
+    assert view["state"] == "ready", view
+    plans = view["result"]["plans"]
+    assert len(plans) >= 3 and plans[0]["name"] == "Ít vải nhất"
+    for plan in plans:
+        inst, markers = core_markers(plan)
+        assert plan["theta"] == 90
+        assert check_solution(inst, Solution(markers).to_output_json(), "free_180", Limits(max_plies=5)).ok
+
+
+def test_finish_keeps_the_best_plan_and_the_queue_moves_on(base):
+    first, second = start(base, request(seconds=200)), start(base, request(seconds=200))
+    assert until(second, lambda v: "ahead" in v)["ahead"] == 1
+    assert call(f"{second}/finish", "POST", {})[0] == 409
+    until(first, lambda v: v.get("best"))
+    status, view = call(f"{first}/finish", "POST", {})
+    assert status == 200 and view["state"] == "ready" and view["result"]["stopped"]
+    inst, markers = core_markers(view["result"]["plans"][0])
+    assert check_solution(inst, Solution(markers).to_output_json(), "free_180").ok
+    until(second, lambda v: v["state"] == "running", 10)
+    assert call(second, "DELETE")[1]["state"] == "cancelled"
+
+
+def test_nest_keeps_locked_pieces_and_set_ids(base):
+    lock = {"type": 0, "set": 9, "turned": True, "x": 400.25, "y": 300.5, "locked": True}
+    sets = [{"id": 4, "size": "M"}, {"id": 9, "size": "S"}]
+    view = until(start(base, request("nest", sets=sets, locked=[lock], seconds=3)), lambda v: v["state"] in server.DONE)
+    placed = view["result"]["placed"]
+    assert lock in placed and len(placed) == 6 and {p["set"] for p in placed} == {4, 9}
+    free = until(start(base, request("nest", sets=sets, seconds=3)), lambda v: v["state"] in server.DONE)["result"]["placed"]
+    assert {(p["set"], p["type"] >= 2) for p in free} == {(4, True), (9, False)}
+
+
+def test_impossible_limits_are_explained(base):
+    view = until(start(base, request(settings={"tableLength": 50})), lambda v: v["state"] in server.DONE)
+    assert view["state"] == "failed" and "giới hạn" in view["error"]
+
+
+def test_hostile_requests(base):
+    assert call(f"{base}/api/jobs", "POST", b"{", "application/json")[0] == 400
+    assert call(f"{base}/api/jobs", "POST", b"[" * 100000, "application/json")[0] == 400
+    assert call(f"{base}/api/jobs", "POST", request(), "text/plain")[0] == 415
+    assert call(f"{base}/api/jobs", "POST", [1])[0] == 400
+    assert call(f"{base}/api/jobs/unknown")[0] == 404
+    for path in ("/../pytest.ini", "/%2e%2e/pytest.ini", "/..%5cpytest.ini", "/js/"):
+        with pytest.raises(HTTPError):
+            urlopen(base + path, timeout=5)

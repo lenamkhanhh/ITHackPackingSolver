@@ -9,7 +9,7 @@ theta = 180: (tx - x, ty - y). The x axis runs along the fabric, y across the wi
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import json
 import math
 import os
@@ -70,6 +70,20 @@ def rigid_fit(local: Iterable[Iterable[float]], placed: Iterable[Iterable[float]
         err = float(np.hypot(d[:, 0] - t[0], d[:, 1] - t[1]).max())
         out[ang] = (float(t[0]), float(t[1]), err)
     return out
+
+
+def rotate_instance(instance: "Instance", theta: float) -> "Instance":
+    """The same order with every pattern turned by `theta` degrees counter-clockwise (one base angle for the whole
+    result). Right angles use exact integers. theta = 0 returns the instance itself."""
+    angle = float(theta) % 360.0
+    if angle == 0.0:
+        return instance
+    if angle % 90.0 == 0.0:
+        c, s = ((1, 0), (0, 1), (-1, 0), (0, -1))[int(angle // 90)]
+    else:
+        c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    return replace(instance, pieces=tuple(
+        replace(p, vertices=tuple((c * x - s * y, s * x + c * y) for x, y in p.vertices)) for p in instance.pieces))
 
 
 def bbox(vertices: Iterable[Iterable[float]]) -> tuple[float, float, float, float]:

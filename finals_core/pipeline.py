@@ -574,7 +574,7 @@ class _Run:
                    for i, pm in enumerate(plan.markers, start=1)]
         self.progress({"event": "incumbent", "t": round(self.elapsed(), 3), "strategy": plan.strategy,
                        "fabric_m": round(plan.est_fabric_mm / 1000.0, 6), "efficiency_pct": round(100 * plan.est_eff, 4),
-                       "output": Solution(markers).to_output_json()})
+                       "markers": markers})
 
     def search(self) -> None:
         """Plan and nest in one loop. Only the user's limits bind; the proposed ones are read off the best plan."""
@@ -894,7 +894,8 @@ def nest_single_marker(instance: Instance, ratio: dict[str, int] | None, mode: s
             warnings.append(f"{sum(ratio.values())} sets exceed max_sets={run.eff.max_sets}")
         key = ratio_key(ratio)
         t0 = time.perf_counter()
-        run.nest_one(key, ratio, max(1, int(round(time_s))), run.elapsed() + float(time_s) + 3.0, run.opts.workers)
+        best = Search(run, run.elapsed() + float(time_s)).focus(key).best
+        run._store(key, ratio, best if best is not None else run._shelf(ratio, "engine gave no layout"))
         res = run.layouts[key]
         L = run.length[key]
         marker = Marker(1, dict(ratio), [1], [replace(p, marker_id=1) for p in res.placements],

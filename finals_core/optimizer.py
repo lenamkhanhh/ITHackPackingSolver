@@ -19,7 +19,7 @@ from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass, field, replace
 import math
 import statistics
-from typing import Any
+from typing import Any, Callable
 
 import numpy as np
 
@@ -311,11 +311,22 @@ class Search:
     def optimise(self) -> None:
         self.seed_pool()
         queue = self.first_ratios()
+        self.loop(lambda: queue.pop(0) if queue else self.next_key(), self.update_incumbent)
+
+    def focus(self, key: tuple) -> Entry:
+        """All the time on one ratio (statement 1.3): two rounds of parallel seeds."""
+        self.scale = 1.0
+        self.scale = max(0.05, min(1.5, 0.5 * (self.deadline - self.start) / self.nest_seconds(key)))
+        self.loop(lambda: key, lambda: None)
+        return self.entry(key)
+
+    def loop(self, pick: Callable[[], tuple | None], on_better: Callable[[], None]) -> None:
+        """Keep every slot busy with the ratio `pick` names until the deadline."""
         running: dict[Future, Task] = {}
         with ThreadPoolExecutor(max_workers=self.slots) as pool:
             while True:
                 while len(running) < self.slots and not self.converged():
-                    key = queue.pop(0) if queue else self.next_key()
+                    key = pick()
                     task = self.make_task(key) if key is not None else None
                     if task is None:
                         break
@@ -335,7 +346,7 @@ class Search:
                                   efficiency=round(self.inst.ratio_area(dict(task.key)) / (e.length * self.inst.W), 4)
                                   if e.best else None)
                 if improved:
-                    self.update_incumbent()
+                    on_better()
 
     def converged(self) -> bool:
         """Processing time only breaks ties, so the search stops early only after a long stretch without any gain."""

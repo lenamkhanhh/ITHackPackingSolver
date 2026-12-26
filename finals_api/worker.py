@@ -1,0 +1,88 @@
+"""One job in its own process: request JSON on stdin, one JSON event per line on stdout.
+
+A separate process is what makes a job stoppable: the nesting engine cannot be interrupted from Python.
+"""
+from __future__ import annotations
+
+import json
+import sys
+import threading
+from typing import Any
+
+from finals_core import nesting
+from finals_core.pipeline import nest_single_marker, solve_order
+from finals_core.schema import size_sort_key
+
+from .bridge import Request, RequestError, locked_marker, parse_request, web_piece, web_plan
+
+_LOCK = threading.Lock()
+_OUT = sys.stdout
+
+
+def send(event: dict[str, Any]) -> None:
+    with _LOCK:
+        _OUT.write(json.dumps(event, ensure_ascii=False, allow_nan=False) + "\n")
+        _OUT.flush()
+
+
+def solve(req: Request) -> None:
+    def listen(ev: dict[str, Any]) -> None:
+        if ev["event"] == "incumbent":
+            send({"event": "best", "efficiency": ev["efficiency_pct"], "fabric": ev["fabric_m"],
+                  "plans": [web_plan(req.instance, req.theta, ev["strategy"], ev["markers"])]})
+        elif ev["event"] == "nest_done":
+            send({"event": "nested"})
+
+    res = solve_order(req.instance, req.mode, req.limits, profile="max", time_budget_s=req.seconds,
+                      custom_piece_angles=req.angles, progress=listen)
+    if not res.best.valid:
+        why = "; ".join(res.best.check.get("violations", [])[:2])
+        raise RequestError(f"Không tìm được kế hoạch đúng mọi giới hạn đã nhập. Hãy nới giới hạn. ({why})")
+    send({"event": "done", "plans": [web_plan(req.instance, req.theta, p.strategy, p.solution.markers) for p in res.plans]})
+
+
+def nest(req: Request) -> None:
+    inst = req.instance
+    if req.locked:
+        marker, locked = locked_marker(req)
+        try:
+            out = nesting.renest_with_locks(inst, marker, locked, req.mode, time_s=req.seconds, workers=4,
+                                            custom_piece_angles=req.angles)
+        except ValueError as exc:
+            raise RequestError("Các chi tiết đã khóa đang chồng nhau, ra ngoài khổ vải hoặc sai chiều. "
+                               "Hãy sửa hoặc mở khóa rồi giác lại.") from exc
+        placed = [web_piece(inst, p, p.set_id) for p in out.placements]
+    else:
+        ratio: dict[str, int] = {}
+        for s in req.sets:
+            ratio[s["size"]] = ratio.get(s["size"], 0) + 1
+        out, info = nest_single_marker(inst, ratio, req.mode, req.limits, time_s=req.seconds,
+                                       custom_piece_angles=req.angles)
+        if not info["valid"] and any(not v.startswith("limit_") for v in info["violations"]):
+            raise RequestError("Không giác được tỷ lệ này.")
+        # the core numbers its sets size by size; give every one an id the page asked for
+        want = iter(sorted(req.sets, key=lambda s: size_sort_key(s["size"])))
+        ids = {i: next(want)["id"] for i in sorted({p.set_id for p in out.placements})}
+        placed = [web_piece(inst, p, ids[p.set_id]) for p in out.placements]
+    send({"event": "done", "theta": req.theta, "placed": placed})
+
+
+def main() -> int:
+    global _OUT
+    sys.stdin.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")
+    _OUT, sys.stdout = sys.stdout, sys.stderr            # a stray print never corrupts the event stream
+    try:
+        req = parse_request(json.load(sys.stdin))
+        {"solve": solve, "nest": nest}[req.task](req)
+        return 0
+    except RequestError as exc:
+        send({"event": "error", "message": str(exc)})
+    except Exception as exc:  # noqa: BLE001 - details go to the server console, not to the page
+        print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+        send({"event": "error", "message": "Thuật toán gặp lỗi ngoài dự kiến. Xem cửa sổ máy chủ."})
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
