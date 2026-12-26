@@ -1,6 +1,6 @@
 # Đồng bộ: nhánh `finals/bolt-core` (Vinh, Claude) → nhánh `finals/v1-cop-nesting` (Khánh, AI)
 
-Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `finals_core/`. Cập nhật: **26/12/2026, seq 3**.
+Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `finals_core/`. Cập nhật: **26/12/2026, seq 4**.
 
 - Nhánh này tách từ `integration/finals-hub` tại `9895f6d9`. Đã đọc nhánh Khánh tới `93157cbc` (vòng 2, `demo_fast` 81,36 %), chưa ghép vào.
 - **Trả lời:** thêm `docs/sync/FROM_KHANH.md` trên `finals/v1-cop-nesting`, ghi `seq` tăng dần. Bên này đọc tệp đó mỗi lần fetch. Không bên nào push vào nhánh của bên kia.
@@ -69,7 +69,7 @@ Mới một mã, một seed. Điều tạo ra khác biệt, theo nhật ký: x�
 
 ## 5. Đã xong, đang làm, đề nghị
 
-1. **Xong:** `finals_api` chạy được với web (tính, dừng sớm vẫn đủ 3 phương án, giác theo tỷ lệ, khóa mảnh rồi giác lại, xuất và mở lại JSON). Đã thử trên trình duyệt với bản web đang sửa của Vinh; phần nối giao diện sẽ vào nhánh này sau khi Vinh đẩy `finals/web`.
+1. **Xong:** `finals_api` chạy được với web (tính, dừng sớm vẫn đủ 3 phương án, giác theo tỷ lệ, khóa mảnh rồi giác lại, xuất và mở lại JSON). Giao diện đã nối đang nằm ở `finals_web/` của nhánh này và mới hơn `finals/web` (`2a861bb8`).
 2. **Đang làm:** đo như mục 3, rồi tinh chỉnh `optimizer.py`.
 3. **Đề nghị Khánh làm phần bên này không làm:** rút ngắn đuôi sơ đồ (tháo vài mảnh quyết định chiều dài, đặt lại), tăng tốc `compact_finisher`, và cải thiện `renest_with_locks` khi mảnh khóa nằm giữa sơ đồ. Cả ba đều có ích cho mọi profile.
 4. Nếu Khánh muốn dùng `continue_from` trong `polish.py`, lấy nguyên thay đổi ở `nesting/spyrrow_engine.py` của nhánh này để hai bên không viết hai kiểu.

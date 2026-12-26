@@ -12,7 +12,7 @@ Khách đặt 60 sản phẩm S và 30 sản phẩm M. Nếu xếp được 2 b�
 
 | Phần | Trạng thái |
 |---|---|
-| [Web của team](finals_web/README.md) | Mở mẫu, thao tác trên bàn cắt và xuất kết quả. Trên nhánh này giao diện chưa đổi sang gọi máy chủ; phần nối chờ bản web mới. |
+| [Web của team](finals_web/README.md) | Mở mẫu, thao tác trên bàn cắt và xuất kết quả. Gọi lõi Python qua máy chủ tính toán. |
 | [Máy chủ tính toán](finals_api/server.py) | `python -m finals_api` phục vụ trang và chạy lõi Python: xếp hàng, hủy, dừng sớm lấy phương án tốt nhất. |
 | [Bộ tìm kiếm 240 giây](finals_core/optimizer.py) | Profile `max`: phối cỡ và giác trong cùng một vòng, xếp tiếp từ bố cục tốt nhất. |
 | [Lõi Python](finals_core/pipeline.py) | Tạo nhiều kế hoạch, xếp bằng Spyrrow, giải lại theo chiều dài đã đo, thử rút ngắn sơ đồ rồi kiểm tra. Chạy độc lập qua CLI. |

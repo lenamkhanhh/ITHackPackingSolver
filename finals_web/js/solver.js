@@ -1,15 +1,17 @@
 // THUẬT TOÁN TẠM, để giao diện có số liệu thật. Thay tệp này bằng thuật toán của đội.
 //
-// Trang chỉ dùng ba hàm dưới đây (hai hàm đầu chạy trong worker.js):
-//   solve(problem, settings, progress) → [{ name, markers }], ít nhất 3 phương án
-//   nest(problem, sets, settings, locked) → placed, các chi tiết của một sơ đồ
+// Trang chỉ dùng bốn hàm dưới đây (solve, nest, chooseTheta chạy trong worker.js):
+//   solve(problem, settings, progress) → [{ name, theta, markers }], ít nhất 3 phương án
+//   nest(problem, sets, settings, locked) → placed, các chi tiết của một sơ đồ; problem đã xoay theo góc gốc
+//   chooseTheta(problem, settings) → góc gốc (độ) dùng cho nest khi giác theo tỷ lệ cỡ
 //   suggestCounts(problem, settings) → { S, M, L, XL }, số bộ gợi ý cho một sơ đồ
 // marker = { id, spreads: [số lớp], sets: [{ id, size }], placed: [{ type, set, turned, x, y, locked }] }
-// problem do readProblem() trong plan.js trả về. settings = { mode, maxLayers, maxSets, tableLength, angles }:
-//   giới hạn không nhập là null; angles = { "id chi tiết": 0 | 180 }, chỉ dùng ở chế độ tự do.
+// problem do readProblem() trong plan.js trả về. settings = { mode, theta, maxLayers, maxSets, tableLength, angles }:
+//   theta là góc gốc (độ), giới hạn hay góc không nhập là null; angles = { "id chi tiết": 0 | 180 } so với góc gốc, chỉ dùng ở chế độ tự do.
+// Mọi chi tiết ở θ hoặc θ + 180°. Muốn thử góc gốc khác thì gọi turnProblem(problem, θ) rồi giác như thường, và ghi θ vào phương án.
 // Trang tự kiểm tra mọi phương án bằng check() rồi chọn phương án hợp lệ có hiệu suất cao nhất.
 
-import { SIZES, countSizes, markerLength, outline } from "./plan.js";
+import { SIZES, countSizes, markerLength, outline, turnProblem } from "./plan.js";
 
 const ROW = 5;  // mm, bề cao một hàng quét
 const DEFAULT_LAYERS = 80;
@@ -75,6 +77,7 @@ function nestInOrder(problem, sets, settings, locked, weight) {
     let best = { x: Infinity };
     for (const turned of turns) {
       const { rows, reached } = shape(type, turned), height = rows.at(-1)[0] + 1;
+      if (height > lanes) throw new Error(`Chi tiết ${type.id} cỡ ${type.size} cao ${type.box.h.toFixed(1)} mm ở góc gốc ${problem.theta}°, lớn hơn khổ vải.`);
       for (let dy = 0; dy + height <= lanes; dy++) {
         let x = reached[dy];
         for (let moved = true; moved && x < best.x;) {
@@ -101,6 +104,9 @@ const nestAll = (problem, sets, settings, locked = []) => ORDERS
   .map((weight) => nestInOrder(problem, sets, settings, locked, weight))
   .map((placed) => ({ placed, length: markerLength(problem, placed) }))
   .sort((a, b) => a.length - b.length);
+
+/** Bộ xếp tạm không dò góc: dùng số người dùng nhập, không nhập thì giữ chiều của file rập. */
+export const chooseTheta = (problem, settings) => settings.theta ?? 0;
 
 export const nest = (problem, sets, settings, locked) => nestAll(problem, sets, settings, locked)[0].placed;
 
@@ -140,7 +146,8 @@ function spreadsFor(layers, most) {
 }
 
 /** Thử số bộ mỗi sơ đồ từ nhiều xuống ít, bỏ phương án dài quá bàn cắt, tới khi đủ số phương án. */
-export function solve(problem, settings, progress = () => {}) {
+export function solve(source, settings, progress = () => {}) {
+  const theta = chooseTheta(source, settings), problem = turnProblem(source, theta);
   const most = Math.min(settings.maxSets ?? DEFAULT_SETS, problem.sizes.reduce((total, size) => total + problem.order[size], 0));
   const cache = new Map(), plans = [], seen = new Set();
   const nested = (counts) => {
@@ -153,7 +160,7 @@ export function solve(problem, settings, progress = () => {}) {
       id: i + 1, spreads: spreadsFor(layers, settings.maxLayers ?? DEFAULT_LAYERS), sets: setsFrom(counts),
       placed: nested(counts)[rank].placed.map((piece) => ({ ...piece })),
     }));
-    plans.push({ name, markers });
+    plans.push({ name, theta, markers });
   };
   const fits = (counts, rank) => !settings.tableLength || nested(counts)[rank].length <= settings.tableLength;
 

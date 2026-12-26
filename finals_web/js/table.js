@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "../vendor/OrbitControls.js";
 import { Cloth, Lines, Pieces, Stage, Tape, TOP, clamp, ease, hidden } from "./cloth.js";
-import { markerLength, outline } from "./plan.js";
+import { markerLength, measureGap, outline } from "./plan.js";
 
 const IDLE_LENGTH = 3000;  // Chiều dài vải (mm) khi chưa có sơ đồ.
 const SPARE = 300;  // Phần vải chừa sau sơ đồ, để thấy mép cuối và kéo chi tiết ra.
@@ -20,6 +20,7 @@ export class Table {
     this.controls.addEventListener("start", () => { this.flight = null; });
     this.top = false;
     this.placed = [];
+    this.picked = [];  // Hai chi tiết đang đo khe.
     this.bad = new Set();
     new ResizeObserver(() => { this.stage.resize(); this.fit(true); }).observe(canvas);
     const loop = (now) => { this.tick(now); requestAnimationFrame(loop); };
@@ -33,7 +34,7 @@ export class Table {
     this.reset();
     this.pieces?.dispose();
     this.setCloth(IDLE_LENGTH);
-    this.pieces = new Pieces(this.stage, problem.types, counts);
+    this.pieces = new Pieces(this.stage, problem.types, counts, undefined, problem.theta);
     this.animate(this.pieces.current, this.pieces.floating(problem.W, problem.sizes[0]), { duration: 1100, stagger: 0.4 });
     this.fit(true);
   }
@@ -59,6 +60,7 @@ export class Table {
     this.selected = null;
     this.bad = new Set();
     this.placed = [];
+    this.clearGap();
     this.endLine?.dispose();
     this.picks?.dispose();
     this.endLine = this.picks = null;
@@ -72,6 +74,7 @@ export class Table {
     if (need.some((count, type) => count > this.counts[type])) this.setProblem(this.problem, this.counts.map((count, type) => Math.max(count, need[type])));
     this.placed = placed;
     this.selected = null;
+    this.clearGap();
     const resized = this.measure();
     const { length, width } = this.stage;
     const [start, end] = this.pieces.arrange(this.pieces.current, placed, (type, target) => ({
@@ -97,6 +100,30 @@ export class Table {
     this.paint();
   }
 
+  clearGap() {
+    this.picked = [];
+    this.gapLine?.dispose();
+    this.gapLine = null;
+  }
+
+  /** Chọn chi tiết để đo khe. Đủ hai chi tiết thì vẽ khe, đưa máy quay lại gần và trả số đo. */
+  pickForGap(piece) {
+    if (this.picked.length === 2) this.clearGap();
+    if (!this.picked.includes(piece)) this.picked.push(piece);
+    this.paint();
+    if (this.picked.length < 2) return null;
+    const gap = measureGap(this.problem, ...this.picked), x = (gap.from[0] + gap.to[0]) / 2, y = (gap.from[1] + gap.to[1]) / 2;
+    // Chạm nhau thì khe không có chiều dài để vẽ, nên khoanh tròn điểm chạm.
+    const ring = Array.from({ length: 32 }, (_, i) => [x + 2.5 * Math.cos((i * Math.PI) / 16), y + 2.5 * Math.sin((i * Math.PI) / 16)]);
+    this.gapLine = new Lines(this.stage, [gap.distance < 0.5 ? ring : [gap.from, gap.to]], { color: "#141C3A", z: TOP + 1, front: true });
+    const target = this.stage.world(x, y, TOP), distance = clamp((gap.distance / 1000) * 14, 0.14, 6);
+    this.flight = {
+      from: performance.now(), duration: still.matches ? 0 : 1200, position: target.clone().add(new THREE.Vector3(0, distance, 0.0005)), target,
+      start: this.stage.camera.position.clone(), aim: this.controls.target.clone(),
+    };
+    return gap;
+  }
+
   setWaste(on) {
     this.waste = on;
     this.cloth?.showWaste(on);
@@ -111,7 +138,7 @@ export class Table {
       this.pieces.tint(({ pose }) => {
         if (this.waste) return "#343c5c";
         if (pose && this.bad.has(pose)) return "#ff6a55";
-        if (pose && pose === this.selected) return "#fff2b8";
+        if (pose && (pose === this.selected || this.picked.includes(pose))) return "#fff2b8";
         return pose?.locked ? "#a9b0c8" : "#ffffff";
       });
       const marked = this.placed.filter((piece) => piece === this.selected || piece.locked);

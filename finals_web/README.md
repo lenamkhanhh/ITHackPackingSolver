@@ -2,16 +2,17 @@
 
 Web app vòng chung kết IT Hackathon 2026 của đội **Khô Gà Xé Sợi**. Từ khổ vải, đơn hàng và bộ rập, trang phối cỡ, giác từng sơ đồ, so sánh ít nhất 3 phương án và xuất kế hoạch cắt. `index.html` là trang giới thiệu, `ban-cat.html` là phần mềm.
 
-> Bộ xếp trong `js/solver.js` là bản tạm để giao diện có số liệu thật. Thuật toán của đội sẽ thay vào tệp này.
+> Trang gọi thuật toán của đội qua máy chủ `finals_api`. Bộ xếp JavaScript trong `js/solver.js` chỉ còn dùng cho nút gợi ý số bộ, trang giới thiệu và bài kiểm tra.
 
 ## Chạy
 
+Chạy từ gốc repo, sau khi cài `requirements.lock.txt`:
+
 ```sh
-cd finals_web
-python serve.py
+python -m finals_api
 ```
 
-Mở <http://127.0.0.1:8150>. Trang chỉ gồm tệp tĩnh và không gọi ra mạng, nên có thể đưa lên GitHub Pages hoặc bất kỳ máy chủ tĩnh nào.
+Mở <http://127.0.0.1:8151/ban-cat.html>. `serve.py` chỉ phục vụ tệp tĩnh: xem trang và mở JSON kết quả được, nhưng không tính được.
 
 ## Kiểm tra
 
@@ -28,38 +29,30 @@ Bài kiểm tra gồm ví dụ 1 của đề, từng lỗi ở mục 6, và 10 b
 | --- | --- |
 | 1.2 | Lập kế hoạch cắt, so sánh phương án, tự chọn phương án hợp lệ có hiệu suất cao nhất |
 | 1.2, 3.1 | Nhập số lớp tối đa, số bộ tối đa, chiều dài bàn cắt; ô trống thì trang đề xuất |
-| 1.2, 4 | Ba chế độ chiều hướng; đặt 0° hoặc 180° cho từng chi tiết ở chế độ tự do |
+| 1.2, 4 | Ba chế độ chiều hướng, góc gốc θ chung do phần mềm tự chọn; đặt 0° hoặc 180° so với θ cho từng chi tiết ở chế độ tự do |
 | 1.2 | Kéo, xoay, khóa, bỏ ra, hoàn tác, giác lại phần chưa khóa, báo bộ thiếu chi tiết |
 | 1.3 | Giác một sơ đồ theo số bộ tự nhập hoặc được gợi ý |
 | 3.2 | Hình sơ đồ, 8 chỉ tiêu, JSON kết quả, báo cáo HTML in được ra PDF |
+| | Đo khe giữa hai chi tiết, soi vải thừa |
 | 6 | Kiểm tra mọi điều kiện, sai số 0,01 mm; mở lại được JSON kết quả để kiểm tra |
 
-## Thay thuật toán
+## Nối với thuật toán
 
-Trang chỉ gọi ba hàm trong `js/solver.js`, kiểu dữ liệu ghi ở đầu tệp:
-
-- `solve(problem, settings, progress)` trả ít nhất 3 phương án.
-- `nest(problem, sets, settings, locked)` giác một sơ đồ và giữ nguyên các chi tiết đã khóa.
-- `suggestCounts(problem, settings)` gợi ý số bộ mỗi cỡ.
-
-Sau khi thay, chạy `node tools/story.js` để trang giới thiệu dùng sơ đồ và số liệu mới.
-
-`js/worker.js` chạy hai hàm đầu ngoài luồng giao diện. Nếu thuật toán viết bằng Python hay Rust, đổi `js/worker.js` để gọi tới máy chủ của đội. 
-Khi `finals_core` xong, `js/worker.js` gọi một máy chủ Python bọc `finals_core.pipeline`. Tên tương ứng:
+`js/api-client.js` gửi việc tới `finals_api` rồi hỏi trạng thái đều đặn. Máy chủ trả sẵn dạng dữ liệu của trang: `placed: [{ type, set, turned, x, y, locked }]`, cùng góc gốc `theta` của phương án.
 
 | Trang | `finals_core` |
 | --- | --- |
-| `solve` | `pipeline.solve_order` |
-| `nest` không có chi tiết khóa | `pipeline.nest_single_marker` |
-| `nest` có `locked` | `nesting.renest_with_locks` |
-| `suggestCounts` | `cop.suggest_ratio` |
-| `mode`: `one`, `set`, `free` | `one_way`, `bundle_one_way`, `free_180` |
-| `maxLayers`, `maxSets`, `tableLength` | `max_plies`, `max_sets`, `max_table_len` |
-| `angles` | `custom_piece_angles` |
+| Lập kế hoạch cắt | `choose_theta`, rồi `solve_order` với profile `max` |
+| Giác theo tỷ lệ cỡ | `choose_theta`, rồi `nest_single_marker` |
+| Giác lại phần chưa khóa | `renest_with_locks`, bắt đầu từ vị trí đang có trên bàn |
+| Dừng, lấy phương án tốt nhất | sự kiện `stop` của `solve_order` |
+| `one`, `set`, `free` | `one_way`, `bundle_one_way`, `free_180` |
 
-JSON kết quả của `finals_core` đọc được ngay bằng `fromResult()` trong `js/plan.js`, hoặc mở bằng nút "Mở JSON kết quả".
+Trang luôn chấm lại mọi phương án bằng `check()` trong `js/plan.js`, không tin sẵn máy chủ. `python finals_web/tools/parity.py` (chạy từ gốc repo) đối chiếu bộ kiểm tra này với `finals_core/checker.py`; chạy lại khi một trong hai thay đổi.
 
-Trang luôn kiểm tra lại kết quả bằng `check()` trong `js/plan.js`, không tin sẵn vào thuật toán.
+**Góc gốc θ:** bản đề bằng chữ chỉ ghi 0° và 180°. Theo xác nhận của BTC mà nhóm ghi lại ngày 26/12, được dùng góc gốc khác. Tệp kết quả không có trường ghi góc, nên trang đo lại θ từ các đỉnh khi mở tệp.
+
+`js/worker.js` là cách chạy bộ xếp JavaScript cũ, hiện trang không dùng.
 
 ## Mã nguồn có sẵn và AI
 

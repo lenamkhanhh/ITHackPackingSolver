@@ -3,7 +3,7 @@
 
 import * as THREE from "three";
 import { RoomEnvironment } from "../vendor/RoomEnvironment.js";
-import { TILE, denim } from "./fabric.js";
+import { TILE, denim, labelPiece } from "./fabric.js";
 
 const INK = "#141C3A", TAPE = "#F5C53D", CHALK = "#F08A7B";
 const THICKNESS = 9;  // Dày hơn vải thật để nhìn rõ cạnh mảnh.
@@ -263,7 +263,7 @@ export class Tape {
 const shapeFrom = (points, cx, cy) => new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x - cx, y - cy)));
 
 /** Mặt mảnh rập: vân vải, đường may lùi vào trong, mũi tên chỉ chiều, mã và cỡ. */
-function pieceTexture({ box, points, color, id, size }) {
+function pieceTexture({ box, points, color, id, size }, theta) {
   const scale = Math.min(1.6, 480 / Math.max(box.w, box.h));
   const width = Math.max(8, Math.ceil(box.w * scale)), height = Math.max(8, Math.ceil(box.h * scale));
   return canvasTexture(width, height, (context) => {
@@ -295,20 +295,8 @@ function pieceTexture({ box, points, color, id, size }) {
     // Mã mảnh chỉ vẽ khi tâm khung bao nằm trong mảnh và còn đủ chỗ.
     if (Math.min(width, height) < 46 || !context.isPointInPath(path, width / 2, height / 2)) return;
     context.translate(width / 2, height / 2);
-    if (height > width * 1.25) context.rotate(-Math.PI / 2);
-    const long = Math.max(width, height), font = clamp(Math.min(width, height) * 0.2, 13, 34);
-    Object.assign(context, { globalAlpha: 0.72, fillStyle: INK, strokeStyle: INK, lineWidth: 2, textAlign: "center" });
-    context.font = `700 ${font}px 'Bricolage Grotesque'`;
-    context.fillText(`${id} ${size}`, 0, -font * 0.35, long * 0.6);
-    const arm = Math.min(long * 0.24, font * 3), y = font * 0.5;
-    context.beginPath();
-    context.moveTo(-arm, y);
-    context.lineTo(arm, y);
-    // Mũi tên một đầu: chỉ +x khi chi tiết ở 0°, chỉ -x khi xoay 180°.
-    context.moveTo(arm - 9, y - 6);
-    context.lineTo(arm, y);
-    context.lineTo(arm - 9, y + 6);
-    context.stroke();
+    Object.assign(context, { globalAlpha: 0.72, lineWidth: 2 });
+    labelPiece(context, `${id} ${size}`, { font: clamp(Math.min(width, height) * 0.2, 13, 34), tall: height > width * 1.25, room: Math.max(width, height), theta });
   });
 }
 
@@ -320,8 +308,8 @@ export const hidden = (x, y, z = 300) => ({ x, y, z, a: 0, tx: 0, ty: 0, s: 0, s
 /** Chi tiết ở bàn cắt: màu rõ theo cỡ, in mã. Trang giới thiệu dùng CARD và bundle() trong fabric.js. */
 const PRINTED = {
   depth: THICKNESS,
-  materials: (type) => [
-    new THREE.MeshStandardMaterial({ map: pieceTexture(type), roughness: 0.88 }),
+  materials: (type, theta) => [
+    new THREE.MeshStandardMaterial({ map: pieceTexture(type, theta), roughness: 0.88 }),
     new THREE.MeshStandardMaterial({ color: new THREE.Color(type.color).multiplyScalar(0.62), roughness: 0.95 }),
   ],
 };
@@ -332,7 +320,7 @@ const PRINTED = {
  * `blend(A, B, t)` vẽ điểm giữa hai mảng trạng thái, nên cuộn trang hay đồng hồ đều điều khiển được.
  */
 export class Pieces {
-  constructor(stage, types, capacities, look = PRINTED) {
+  constructor(stage, types, capacities, look = PRINTED, theta = 0) {
     this.types = types;
     this.length = stage.length;
     this.group = new THREE.Group();
@@ -347,7 +335,7 @@ export class Pieces {
         const [x, y] = [position.getX(i), position.getY(i)];
         uv.setXY(i, ...(look.uv ? look.uv([x, y, position.getZ(i)], i >= start) : [x / box.w + 0.5, y / box.h + 0.5]));
       }
-      const mesh = new THREE.InstancedMesh(geometry, look.materials(type), capacities[index]);
+      const mesh = new THREE.InstancedMesh(geometry, look.materials(type, theta), capacities[index]);
       mesh.castShadow = mesh.receiveShadow = true;
       mesh.frustumCulled = false;
       mesh.userData.first = this.items.length;

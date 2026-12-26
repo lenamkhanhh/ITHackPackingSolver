@@ -1,10 +1,11 @@
 // Hình SVG của sơ đồ, bảng tám chỉ tiêu và báo cáo Cutting Plan dạng một tệp HTML tự chứa.
 
-import { MODES, SIZES, SIZE_COLORS, markerLength, outline } from "./plan.js";
+import { MODES, SIZES, SIZE_COLORS, angleOf, markerLength, outline } from "./plan.js";
 
 export const vi = (value, digits = 0) => value.toLocaleString("vi-VN", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 export const metres = (mm, digits = 3) => vi(mm / 1000, digits);
 export const percent = (ratio) => `${vi(ratio * 100, 2)}%`;
+export const degrees = (angle) => `${Number(angle.toFixed(3)).toLocaleString("vi-VN", { maximumFractionDigits: 3 })}°`;
 export const escape = (text) => String(text).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 
 /** Gộp các bàn cùng số lớp: [80, 80, 20] → "2 × 80 + 20". */
@@ -32,7 +33,7 @@ export function markerSvg(problem, marker, { labels = false } = {}) {
       const sign = piece.turned ? -1 : 1, x = piece.x + sign * type.core[0], y = W - piece.y - sign * type.core[1];
       const upright = type.box.h > type.box.w * 1.25;
       const size = Math.max(9, Math.min(30, (upright ? type.box.h : type.box.w) / 8, (upright ? type.box.w : type.box.h) / 2.5));
-      label = `<text transform="translate(${x.toFixed(1)} ${y.toFixed(1)})${upright ? " rotate(-90)" : ""}" font-size="${size.toFixed(1)}">${escape(type.id)} ${type.size}${piece.set} ${piece.turned ? "180°" : "0°"}</text>`;
+      label = `<text transform="translate(${x.toFixed(1)} ${y.toFixed(1)})${upright ? " rotate(-90)" : ""}" font-size="${size.toFixed(1)}">${escape(type.id)} ${type.size}${piece.set} ${degrees(angleOf(problem, piece))}</text>`;
     }
     return `<polygon points="${points}" fill="${type.color}"/>${label}`;
   }).join("");
@@ -80,7 +81,7 @@ figure{margin:0 0 26px;break-inside:avoid}figcaption{margin-bottom:6px}.bad{colo
 button{padding:9px 18px;border:0;border-radius:99px;background:#141C3A;color:#fff;font:inherit;cursor:pointer}@media print{button{display:none}body{margin:0;max-width:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style><button onclick="print()">In hoặc lưu PDF</button>
 <h1>Kế hoạch cắt ${escape(name)}</h1>
-<p>${vi(report.products)} sản phẩm, khổ vải ${vi(problem.W)} mm. Chiều hướng: ${MODES[settings.mode]}. Phương án: ${escape(plan.name)}.</p>
+<p>${vi(report.products)} sản phẩm, khổ vải ${vi(problem.W)} mm. Chiều hướng: ${MODES[settings.mode]}, góc gốc ${degrees(problem.theta)}. Phương án: ${escape(plan.name)}.</p>
 <p>${report.valid ? `Đạt các điều kiện ở mục 6 của đề${wholeOrder ? "" : ", chưa xét đơn hàng"}.` : `<span class="bad">Chưa hợp lệ:</span> ${report.errors.map(escape).join(" ")}`}</p>
 <p>Số lớp tối đa: ${limit("maxLayers", "lớp")}. Số bộ tối đa: ${limit("maxSets", "bộ")}. Bàn cắt: ${limit("tableLength", "mm")}.</p>
 <h2>Bảng chỉ tiêu</h2><p>Hiệu suất sử dụng vải toàn đơn: <b>${percent(report.efficiency)}</b></p><table>${indicatorRows(report, seconds)}</table>

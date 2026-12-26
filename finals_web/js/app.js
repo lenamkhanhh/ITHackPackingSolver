@@ -1,5 +1,6 @@
-import { SIZES, SIZE_COLORS, check, fromResult, missingPieces, overlappingPairs, placedBox, readProblem, toResult } from "./plan.js";
-import { cutRows, indicatorRows, markerSvg, metres, percent, pieceSvg, ratioText, reportHtml, spreadText, vi } from "./report.js";
+import { SIZES, SIZE_COLORS, angleOf, check, fromResult, missingPieces, overlappingPairs, placedBox, readProblem, toResult, turnProblem, wrap } from "./plan.js";
+import { startJob } from "./api-client.js";
+import { cutRows, degrees, indicatorRows, markerSvg, metres, percent, pieceSvg, ratioText, reportHtml, spreadText, vi } from "./report.js";
 import { proposedLimits, setsFrom, suggestCounts } from "./solver.js";
 import { Table } from "./table.js";
 
@@ -9,8 +10,9 @@ const LIMITS = { maxLayers: "Số lớp tối đa", maxSets: "Số bộ mỗi s�
 const $ = (id) => document.getElementById(id);
 const sum = (values) => values.reduce((total, value) => total + value, 0);
 
-// run = { settings, plans: [{ name, markers, report }], plan, seconds, wholeOrder }; marker.history giữ các bước để hoàn tác.
-const state = { name: "", input: null, problem: null, angles: {}, size: "S", run: null, marker: null, editing: false, job: null };
+// problem là rập đúng như tệp; view là rập đã xoay theo góc gốc của phương án đang mở.
+// run = { settings, plans: [{ name, theta, markers, report }], plan, seconds, wholeOrder }; marker.history giữ các bước để hoàn tác.
+const state = { name: "", input: null, problem: null, view: null, angles: {}, size: "S", run: null, marker: null, editing: false, measuring: false, job: null };
 let table = null;
 try {
   table = new Table($("canvas"));
@@ -42,7 +44,7 @@ async function guarded(errorId, action) {
 }
 
 const setStatus = (text) => { $("status").textContent = text; };
-const typeOf = (piece) => state.problem.types[piece.type];
+const typeOf = (piece) => state.view.types[piece.type];
 
 /* ------------------------------------------------------------------ đầu vào */
 
@@ -58,7 +60,8 @@ function useInput(input, name) {
   const problem = readProblem(input);
   stopJob();
   setEditing(false);
-  Object.assign(state, { input, problem, name, angles: {}, size: problem.sizes[0], run: null, marker: null });
+  setMeasuring(false);
+  Object.assign(state, { input, problem, view: problem, name, angles: {}, size: problem.sizes[0], run: null, marker: null });
   $("sample").value = SAMPLES.includes(name) ? name : "";
   const { types, order, sizes } = problem;
   const ids = new Set(types.map((type) => type.id));
@@ -125,57 +128,67 @@ function readSettings() {
     if (!(value > 0) || (id !== "tableLength" && !Number.isInteger(value))) throw new Error(`${label} phải là số ${id === "tableLength" ? "dương" : "nguyên dương"}.`);
     return [id, value];
   });
-  return { ...Object.fromEntries(limits), mode: currentMode(), angles: { ...state.angles } };
+  return { ...Object.fromEntries(limits), theta: null, mode: currentMode(), angles: { ...state.angles } };
 }
 
 /* ------------------------------------------------------------------ chạy thuật toán */
 
 function stopJob() {
-  state.job?.stop();
+  state.job?.cancel();
   state.job = null;
   renderBusy();
 }
 
-/** Gọi worker; mỗi lúc chỉ một việc. Trả null khi người dùng bấm Dừng. */
-function runJob(message) {
+/** Gửi việc cho máy chủ tính toán; mỗi lúc chỉ một việc. Trả null khi người dùng hủy. */
+async function runJob(message) {
   stopJob();
-  return new Promise((resolve, reject) => {
-    const worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
-    const job = { stop: () => { worker.terminate(); resolve(null); } };
-    const finish = (settle, value) => {
-      worker.terminate();
+  const job = startJob({ input: state.input, ...message }, (view) => {
+    if (state.job !== job) return;
+    job.view = view;
+    setStatus(jobText(view));
+    renderBusy();
+  });
+  state.job = job;
+  renderBusy();
+  try {
+    return await job.done;
+  } finally {
+    if (state.job === job) {
       state.job = null;
       renderBusy();
-      settle(value);
-    };
-    worker.onmessage = ({ data }) => {
-      if (data.progress) setStatus(data.progress);
-      else if (data.error) finish(reject, new Error(data.error));
-      else finish(resolve, data.done);
-    };
-    worker.onerror = (event) => finish(reject, new Error(`Thuật toán dừng giữa chừng: ${event.message ?? "không tải được"}`));
-    state.job = job;
-    renderBusy();
-    worker.postMessage({ input: state.input, ...message });
-  });
+    }
+  }
+}
+
+function jobText({ state: phase, ahead, best, angle }) {
+  if (phase === "queued") return ahead ? `Đang chờ ${ahead} lượt tính trước` : "Đang chờ máy chủ";
+  if (angle) return "Đang dò góc gốc ít tốn vải nhất";
+  return best ? `Tốt nhất tới lúc này: ${percent(best.efficiency / 100)}, ${metres(best.fabric * 1000, 2)} m vải` : "Đang phối cỡ và giác sơ đồ";
 }
 
 function renderBusy() {
   const busy = Boolean(state.job);
   $("solve").hidden = busy;
-  $("stop").hidden = !busy;
+  const view = state.job?.view;
+  $("cancel").hidden = !busy;
+  $("stop").hidden = !view?.best;
+  $("progress").hidden = !busy;
+  $("progress").value = view?.elapsed ? Math.min(1, view.elapsed / view.seconds) : 0;
   for (const id of ["nestRatio", "renest"]) $(id).disabled = busy;
-  for (const id of ["edit", "waste"]) $(id).disabled = busy || !state.marker;
+  for (const id of ["edit", "waste", "measure"]) $(id).disabled = busy || !state.marker;
   $("canvas").setAttribute("aria-busy", busy);
 }
 
 async function solve() {
   const settings = readSettings();
   setEditing(false);
+  setMeasuring(false);
   setStatus("Đang phối cỡ");
   const from = performance.now();
-  const plans = await runJob({ task: "solve", settings });
-  if (!plans) return setStatus("Đã dừng");
+  const answer = await runJob({ task: "solve", settings });
+  if (!answer) return setStatus("Đã hủy");
+  // Không tin sẵn máy chủ: chấm lại từng phương án bằng bộ kiểm tra của trang.
+  const plans = answer.plans.map((plan) => ({ ...plan, report: check(turnProblem(state.problem, plan.theta), plan.markers, settings) }));
   const seconds = (performance.now() - from) / 1000;
   const ranked = [...plans].sort((a, b) => b.report.valid - a.report.valid || b.report.efficiency - a.report.efficiency);
   state.run = { settings, plans, plan: ranked[0], best: ranked[0], seconds, wholeOrder: true };
@@ -194,19 +207,19 @@ async function nestRatio() {
   setEditing(false);
   setStatus(`Đang giác ${ratioText(counts)}`);
   const from = performance.now();
-  const placed = await runJob({ task: "nest", sets, settings, locked: [] });
-  if (!placed) return setStatus("Đã dừng");
-  const plan = { name: `Theo tỷ lệ ${ratioText(counts)}`, markers: [{ id: 1, spreads: [1], sets, placed }] };
+  const nested = await runJob({ task: "nest", sets, settings, locked: [] });
+  if (!nested) return setStatus("Đã hủy");
+  const plan = { name: `Theo tỷ lệ ${ratioText(counts)}`, theta: nested.theta, markers: [{ id: 1, spreads: [1], sets, placed: nested.placed }] };
   state.run = { settings, plans: [plan], plan, best: null, seconds: (performance.now() - from) / 1000, wholeOrder: false };
   recheck();
   openPlan(plan);
 }
 
 function openResult(result) {
-  const settings = readSettings(), { markers, errors } = fromResult(state.problem, result);
+  const settings = readSettings(), { problem, markers, errors } = fromResult(state.problem, result, settings);
   if (!markers.length) throw new Error("Tệp không có sơ đồ nào.");
   setEditing(false);
-  const plan = { name: "Tệp đã mở", markers, imported: errors };
+  const plan = { name: "Tệp đã mở", theta: problem.theta, markers, imported: errors };
   state.run = { settings, plans: [plan], plan, best: null, seconds: null, wholeOrder: true };
   recheck();
   openPlan(plan);
@@ -214,17 +227,22 @@ function openResult(result) {
 
 function recheck() {
   const { run } = state;
-  run.plan.report = check(state.problem, run.plan.markers, run.settings, { wholeOrder: run.wholeOrder, errors: run.plan.imported });
+  run.plan.report = check(turnProblem(state.problem, run.plan.theta), run.plan.markers, run.settings, { wholeOrder: run.wholeOrder, errors: run.plan.imported });
 }
 
 /* ------------------------------------------------------------------ kết quả */
 
 function openPlan(plan) {
   state.run.plan = plan;
+  if (state.view.theta !== wrap(plan.theta)) {
+    state.view = turnProblem(state.problem, plan.theta);
+    table?.setProblem(state.view, table.counts);
+  }
   openMarker(plan.markers[0]);
 }
 
 function openMarker(marker) {
+  setMeasuring(false);
   state.marker = marker;
   drawMarker();
   render();
@@ -232,7 +250,7 @@ function openMarker(marker) {
 
 function drawMarker(duration) {
   if (table) table.show(state.marker.placed, duration);
-  else $("flat").innerHTML = markerSvg(state.problem, state.marker, { labels: false });
+  else $("flat").innerHTML = markerSvg(state.view, state.marker, { labels: false });
   markOverlaps();
 }
 
@@ -241,7 +259,7 @@ const markerReport = () => state.run.plan.report.rows[state.run.plan.markers.ind
 function markOverlaps() {
   if (!table) return;
   const { placed } = state.marker;
-  table.bad = new Set(overlappingPairs(state.problem, placed).flat().map((i) => placed[i]));
+  table.bad = new Set(overlappingPairs(state.view, placed).flat().map((i) => placed[i]));
   table.paint();
 }
 
@@ -252,15 +270,16 @@ function describe() {
 
 /** Giá trị phần mềm đề xuất cho phương án đang mở; giới hạn người dùng đã nhập khi tính thì ghi lại số đó. */
 function renderHints() {
-  const { run, problem } = state;
+  const { run, view: problem } = state;
   const proposed = run?.wholeOrder && run.seconds != null ? proposedLimits(problem, run.plan.markers) : null;
+  $("thetaHint").textContent = run ? `Góc gốc phần mềm chọn: ${degrees(problem.theta)}.` : "Phần mềm tự chọn góc gốc ít tốn vải nhất.";
   for (const id of Object.keys(LIMITS)) {
     $(`${id}Hint`).textContent = !proposed ? "" : run.settings[id] ? `Đã theo: ${vi(run.settings[id])}` : `Đề xuất: ${vi(proposed[id])}`;
   }
 }
 
 function render() {
-  const { run, problem } = state;
+  const { run, view: problem } = state;
   renderHints();
   $("results").hidden = !run;
   $("empty").hidden = Boolean(run);
@@ -309,7 +328,28 @@ function render() {
 
 /* ------------------------------------------------------------------ chỉnh tay */
 
+/** Đo khe: bấm lần lượt hai chi tiết. Tắt thì đưa máy quay về khung toàn sơ đồ nếu vừa phóng gần. */
+function setMeasuring(on) {
+  if (!table || state.measuring === on) return;
+  state.measuring = on;
+  $("measure").setAttribute("aria-pressed", on);
+  const zoomed = table.picked.length === 2;
+  table.clearGap();
+  table.paint();
+  if (zoomed) table.fit(false);
+  if (on) setStatus("Chọn hai chi tiết để đo khe");
+  else if (state.run) describe();
+}
+
+function pickForGap(piece) {
+  const gap = table.pickForGap(piece);
+  if (!gap) return setStatus(`Đã chọn ${typeOf(piece).id} cỡ ${typeOf(piece).size}. Bấm chi tiết thứ hai`);
+  // Đề cho chạm nhau, chỉ cấm chồng quá 0,01 mm.
+  setStatus(gap.overlap ? "Hai chi tiết chồng nhau, sai luật" : gap.distance < 0.0005 ? "Khe 0 mm: chạm nhau, hợp lệ" : `Khe ${vi(gap.distance, 3)} mm, hợp lệ`);
+}
+
 function setEditing(on) {
+  if (on) setMeasuring(false);
   if (state.editing === on) return;
   state.editing = on;
   if (table) {
@@ -345,15 +385,15 @@ function renderEditor() {
   $("edit").setAttribute("aria-pressed", state.editing);
   $("table").classList.toggle("editing", state.editing);
   if (!state.editing) return;
-  const { marker, problem } = state, piece = table.selected, { mode } = state.run.settings;
+  const { marker, view: problem } = state, piece = table.selected, { mode } = state.run.settings;
   if (piece) {
     const type = typeOf(piece), box = placedBox(problem, piece);
-    $("picked").textContent = `${type.id} cỡ ${type.size}, bộ ${piece.set}, góc ${piece.turned ? 180 : 0}°, cách đầu vải ${vi(box.x0, 1)} mm, cách biên dưới ${vi(box.y0, 1)} mm${piece.locked ? ", đã khóa" : ""}.`;
+    $("picked").textContent = `${type.id} cỡ ${type.size}, bộ ${piece.set}, góc ${degrees(angleOf(state.view, piece))}, cách đầu vải ${vi(box.x0, 1)} mm, cách biên dưới ${vi(box.y0, 1)} mm${piece.locked ? ", đã khóa" : ""}.`;
   } else $("picked").textContent = "Bấm một chi tiết để chọn rồi kéo. Phím mũi tên dời 1 mm, giữ Shift dời 10 mm.";
   $("lock").textContent = piece?.locked ? "Mở khóa" : "Khóa";
   $("turn").textContent = mode === "set" ? "Xoay cả bộ 180°" : "Xoay 180°";
   $("lock").disabled = !piece;
-  $("turn").disabled = !piece || mode === "one" || targets(piece).some((item) => item.locked);
+  $("turn").disabled = !piece || mode === "one" || (mode === "free" && typeOf(piece).id in state.run.settings.angles) || targets(piece).some((item) => item.locked);
   $("remove").disabled = !piece || piece.locked;
   $("undo").disabled = !marker.history?.length;
   $("unlockAll").disabled = !marker.placed.some((item) => item.locked);
@@ -377,7 +417,7 @@ const targets = (piece) => (state.run.settings.mode === "set" ? state.marker.pla
 
 function putBack({ set, type }) {
   remember();
-  const { marker, problem, run } = state, { box, id } = problem.types[type];
+  const { marker, view: problem, run } = state, { box, id } = problem.types[type];
   const mate = marker.placed.find((piece) => piece.set === set);
   const turned = run.settings.mode === "set" ? Boolean(mate?.turned) : run.settings.mode === "free" && run.settings.angles[id] === 180;
   const end = Math.max(0, ...marker.placed.map((piece) => placedBox(problem, piece).x1));
@@ -387,16 +427,18 @@ function putBack({ set, type }) {
 
 /** Dời chi tiết nhưng giữ nó trong khổ vải và không lùi quá x = 0. */
 function moveTo(piece, x, y) {
+  delete piece.raw;
   piece.x = x;
   piece.y = y;
-  const box = placedBox(state.problem, piece);
+  const box = placedBox(state.view, piece);
   piece.x -= Math.min(0, box.x0);
-  piece.y -= box.y0 < 0 ? box.y0 : Math.max(0, box.y1 - state.problem.W);
+  piece.y -= box.y0 < 0 ? box.y0 : Math.max(0, box.y1 - state.view.W);
 }
 
 function turn() {
   remember();
   for (const piece of targets(table.selected)) {
+    delete piece.raw;
     const { cx, cy } = typeOf(piece).box, sign = piece.turned ? -1 : 1;
     // Xoay quanh tâm khung bao nên chi tiết vẫn nằm đúng chỗ cũ.
     piece.x += 2 * sign * cx;
@@ -409,16 +451,25 @@ function turn() {
 async function renest() {
   const { marker, run } = state;
   setStatus("Đang giác lại phần chưa khóa");
-  const placed = await runJob({ task: "nest", sets: marker.sets, settings: run.settings, locked: marker.placed.filter((piece) => piece.locked) });
-  if (!placed) return describe();
+  const lying = (locked) => marker.placed.filter((piece) => Boolean(piece.locked) === locked).map(({ type, set, turned, x, y }) => ({ type, set, turned, x, y }));
+  const nested = await runJob({ task: "nest", theta: run.plan.theta, seconds: 15, sets: marker.sets, settings: run.settings, locked: lying(true), others: lying(false) });
+  if (!nested) return describe();
   remember();
-  marker.placed = placed;
+  marker.placed = nested.placed;
   commit(false);
 }
 
 if (table) {
   const canvas = $("canvas"), tag = $("tag");
-  let drag = null;
+  let drag = null, press = null;
+  canvas.addEventListener("pointerdown", (event) => { press = [event.clientX, event.clientY]; });
+  canvas.addEventListener("pointerup", (event) => {
+    // Kéo để xoay máy quay thì không tính là bấm chọn.
+    if (!state.measuring || !press || Math.hypot(event.clientX - press[0], event.clientY - press[1]) > 5) return;
+    const piece = table.pieceAt(event);
+    if (piece) pickForGap(piece);
+  });
+  addEventListener("keydown", (event) => { if (event.key === "Escape") setMeasuring(false); });
   // Bắt ở pha capture để tắt máy quay trước khi OrbitControls nhận cú kéo.
   canvas.addEventListener("pointerdown", (event) => {
     if (!state.editing || state.job || event.button) return;
@@ -437,7 +488,7 @@ if (table) {
       if (!point) return;
       moveTo(drag.piece, drag.x + point[0] - drag.from[0], drag.y + point[1] - drag.from[1]);
       drag.moved = true;
-      table.bad = new Set(overlappingPairs(state.problem, state.marker.placed).flat().map((i) => state.marker.placed[i]));
+      table.bad = new Set(overlappingPairs(state.view, state.marker.placed).flat().map((i) => state.marker.placed[i]));
       table.refresh();
       setStatus(table.bad.has(drag.piece) ? "Đang chồng lên chi tiết khác" : "Vị trí này đặt được");
       return;
@@ -446,7 +497,7 @@ if (table) {
     tag.hidden = !piece;
     if (!piece) return;
     const type = typeOf(piece);
-    tag.textContent = `${type.id} cỡ ${type.size}, bộ ${piece.set}, góc ${piece.turned ? 180 : 0}°${piece.locked ? ", đã khóa" : ""}`;
+    tag.textContent = `${type.id} cỡ ${type.size}, bộ ${piece.set}, góc ${degrees(angleOf(state.view, piece))}${piece.locked ? ", đã khóa" : ""}`;
     const left = event.clientX + 16 + tag.offsetWidth > innerWidth ? event.clientX - 16 - tag.offsetWidth : event.clientX + 16;
     tag.style.transform = `translate(${left}px, ${event.clientY + 16}px)`;
   });
@@ -473,7 +524,7 @@ if (table) {
     commit(true);
   });
 } else {
-  for (const id of ["edit", "waste", "view", "fit"]) $(id).hidden = true;
+  for (const id of ["edit", "waste", "measure", "view", "fit"]) $(id).hidden = true;
 }
 
 /* ------------------------------------------------------------------ nút bấm */
@@ -525,7 +576,8 @@ $("solve").addEventListener("click", () => guarded("solveError", async () => {
     throw error;
   }
 }));
-$("stop").addEventListener("click", stopJob);
+$("cancel").addEventListener("click", stopJob);
+$("stop").addEventListener("click", () => guarded("solveError", () => state.job?.keepBest()));
 $("nestRatio").addEventListener("click", () => guarded("ratioError", nestRatio));
 $("suggest").addEventListener("click", () => guarded("ratioError", () => {
   const counts = suggestCounts(state.problem, readSettings());
@@ -535,9 +587,16 @@ $("suggest").addEventListener("click", () => guarded("ratioError", () => {
 $("view").addEventListener("click", () => toggleTop(!table.top));
 $("fit").addEventListener("click", () => table.fit(false));
 $("edit").addEventListener("click", () => setEditing(!state.editing));
+$("measure").addEventListener("click", () => {
+  const on = !state.measuring;
+  setEditing(false);
+  if (table.waste) { table.setWaste(false); $("waste").setAttribute("aria-pressed", false); }
+  setMeasuring(on);
+});
 $("waste").addEventListener("click", () => {
   const on = !table.waste;
   setEditing(false);
+  setMeasuring(false);
   table.setWaste(on);
   $("waste").setAttribute("aria-pressed", on);
   if (on) setStatus(`Vùng hồng tới vạch đỏ là vải thừa, chiếm ${percent(1 - markerReport().efficiency)}`);
@@ -556,9 +615,9 @@ $("undo").addEventListener("click", () => { state.marker.placed = state.marker.h
 $("renest").addEventListener("click", () => guarded("solveError", renest));
 
 $("saveResult").addEventListener("click", () =>
-  save(JSON.stringify(toResult(state.problem, state.run.plan.markers)), `${state.name}-ket-qua.json`, "application/json"));
+  save(JSON.stringify(toResult(state.view, state.run.plan.markers)), `${state.name}-ket-qua.json`, "application/json"));
 $("saveReport").addEventListener("click", () => {
-  const { run, problem, name } = state;
+  const { run, view: problem, name } = state;
   save(reportHtml({ name, problem, ...run, proposed: proposedLimits(problem, run.plan.markers) }), `${name}-cutting-plan.html`, "text/html");
 });
 

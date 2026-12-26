@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { check, fromResult, markerLength, overlaps, readProblem, toResult } from "../js/plan.js";
+import { check, fromResult, markerLength, measureGap, overlaps, readProblem, toResult } from "../js/plan.js";
 import { nest, setsFrom, solve } from "../js/solver.js";
 
 const FREE = { mode: "free", maxLayers: null, maxSets: null, tableLength: null, angles: {} };
@@ -17,7 +17,7 @@ const answer = () => ({ markers: [{ marker_id: 1, spreads: [30] }], placements: 
   { marker_id: 1, set_id: 2, size: "S", piece_id: "R1", vertices: [[120, 80], [60, 80], [60, 0], [120, 0]] },
   { marker_id: 1, set_id: 3, size: "M", piece_id: "R1", vertices: [[120, 0], [184, 0], [184, 84], [120, 84]] }] });
 const judge = (result, settings = FREE, input = example) => {
-  const problem = readProblem(input), { markers, errors } = fromResult(problem, result);
+  const { problem, markers, errors } = fromResult(readProblem(input), result, settings);
   return check(problem, markers, settings, { errors });
 };
 
@@ -91,4 +91,57 @@ test("giác lại giữ nguyên chi tiết đã khóa và đủ bộ, kể cả 
   const placed = nest(problem, sets, settings, locked);
   for (const item of locked) assert.ok(placed.some((other) => other.locked && other.x === item.x && other.y === item.y && other.type === item.type));
   assert.deepEqual(check(problem, [{ id: 1, spreads: [1], sets, placed }], settings, { wholeOrder: false }).errors, []);
+});
+
+test("chấm đúng tọa độ trong tệp: đỉnh lệch dưới 0,01 mm so với rập nhưng đè lên chi tiết bên cạnh", () => {
+  const shifted = answer();
+  shifted.placements[0].vertices[1][0] += 0.013;  // Khớp rập trong dung sai nhờ trung bình bốn đỉnh, nhưng góc lấn sang bộ 2.
+  shifted.placements[0].vertices[2][0] += 0.013;
+  assert.ok(judge(shifted).errors.some((text) => text.includes("chồng nhau")));
+});
+
+test("góc đặt riêng và khóa thừa trong tệp đều bị báo", () => {
+  assert.ok(judge(answer(), { ...FREE, angles: { R1: 180 } }).errors.some((text) => text.includes("góc đã đặt riêng")));
+  assert.ok(judge({ ...answer(), note: 1 }).errors.some((text) => text.includes("note")));
+});
+
+/** Xoay cả tệp kết quả quanh gốc rồi dời lại vào khổ vải; vẫn cùng một cách xếp nhưng góc gốc khác. */
+const spin = (result, degrees) => {
+  const c = Math.cos((degrees * Math.PI) / 180), s = Math.sin((degrees * Math.PI) / 180);
+  const placements = result.placements.map((item) => ({ ...item, vertices: item.vertices.map(([x, y]) => [c * x - s * y, s * x + c * y]) }));
+  const all = placements.flatMap((item) => item.vertices), x0 = Math.min(...all.map(([x]) => x)), y0 = Math.min(...all.map(([, y]) => y));
+  return { ...result, placements: placements.map((item) => ({ ...item, vertices: item.vertices.map(([x, y]) => [Number((x - x0).toFixed(6)), Number((y - y0).toFixed(6))]) })) };
+};
+
+test("góc gốc bất kỳ: đo được từ tệp, chi tiết lệch 180° so với góc gốc vẫn hợp lệ", () => {
+  for (const degrees of [0.02, 17.3, 30, 90, 163.25]) {
+    const turned = spin(answer(), degrees), { problem } = fromResult(readProblem(example), turned, FREE);
+    assert.ok(Math.abs(problem.theta - degrees) < 1e-3, `${problem.theta} khác ${degrees}`);
+    assert.deepEqual(judge(turned).errors, []);
+    assert.ok(judge(turned, { ...FREE, mode: "set" }).valid);
+    assert.ok(!judge(turned, { ...FREE, mode: "one" }).valid);
+  }
+});
+
+test("tất cả 1 chiều: chung một góc nào cũng được, kể cả 180°; một chi tiết ở θ + 90° thì không", () => {
+  const same = answer();
+  same.placements[1].vertices = [[60, 0], [120, 0], [120, 80], [60, 80]];
+  for (const degrees of [0, 30, 180, 210]) assert.deepEqual(judge(spin(same, degrees), { ...FREE, mode: "one" }).errors, []);
+  same.placements[0].vertices = [[400, 0], [400, 60], [320, 60], [320, 0]];
+  for (const mode of ["one", "set", "free"]) assert.ok(!judge(same, { ...FREE, mode }).valid);
+});
+
+test("góc gốc người dùng nhập phải được tuân theo", () => {
+  assert.ok(judge(spin(answer(), 30), { ...FREE, theta: 30 }).valid);
+  assert.ok(!judge(spin(answer(), 30), { ...FREE, theta: 31 }).valid);
+  const problem = readProblem(JSON.parse(readFileSync(new URL("PPJ-QJM-002-100CT.json", folder), "utf8")));
+  for (const plan of solve(problem, { ...FREE, mode: "one", theta: 90, maxSets: 2 })) assert.equal(plan.theta, 90);
+});
+
+test("đo khe: cách 1 mm, chạm nhau, chồng nhau và cách chéo góc", () => {
+  const problem = readProblem(example), at = (x, y) => measureGap(problem, piece(0, 0, 0), piece(0, x, y));
+  assert.ok(Math.abs(at(61, 0).distance - 1) < 1e-9);
+  assert.ok(Math.abs(at(63, 84).distance - 5) < 1e-9);
+  assert.deepEqual([at(60, 0).distance, at(60, 0).overlap], [0, false]);
+  assert.deepEqual([at(50, 0).distance, at(50, 0).overlap], [0, true]);
 });

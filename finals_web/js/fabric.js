@@ -311,6 +311,34 @@ export class Plies {
 
 /* ------------------------------------------------------------------ bìa rập và phấn may */
 
+/**
+ * Ghi mã giữa chi tiết và mũi tên canh sợi. Gốc tọa độ đang ở tâm hình, `tall` là chi tiết đứng nên chữ dựng dọc.
+ * Mũi tên luôn chỉ theo chiều +x của file rập, tức hướng `theta` độ, và quay theo khi chi tiết xoay 180°.
+ */
+export function labelPiece(context, text, { font, tall, room, theta }) {
+  const long = Math.min(room * 0.6, (context.font = `700 ${font}px 'Bricolage Grotesque'`, context.measureText(text).width));
+  Object.assign(context, { fillStyle: INK, strokeStyle: INK, textAlign: "center" });
+  context.save();
+  if (tall) context.rotate(-Math.PI / 2);
+  context.fillText(text, 0, -font * 0.35, room * 0.6);
+  context.restore();
+  const angle = (theta * Math.PI) / 180, slant = Math.abs(Math.sin(angle)), across = tall ? 1 - slant : slant;
+  const arm = across > 0.5 ? font * 1.1 : Math.min(room * 0.24, font * 3);
+  // Mũi tên nằm dưới dòng chữ; khi nó cắt ngang chiều dài chi tiết thì lùi ra sau chữ.
+  const [x, y] = across > 0.35 ? (tall ? [0, long / 2 + font] : [long / 2 + font, 0]) : tall ? [font * 0.5, 0] : [0, font * 0.5 + arm * slant];
+  context.save();
+  context.translate(x, y);
+  context.rotate(-angle);
+  context.beginPath();
+  context.moveTo(-arm, 0);
+  context.lineTo(arm, 0);
+  context.moveTo(arm - 9, -6);
+  context.lineTo(arm, 0);
+  context.lineTo(arm - 9, 6);
+  context.stroke();
+  context.restore();
+}
+
 /** Mặt bìa rập: giấy bồi nhuộm nhạt theo cỡ, đường may bút chì, dấu bấm, lỗ treo, mã và mũi tên canh sợi. */
 export function cardFace({ box, points, color, id, size }) {
   const scale = Math.min(1.8, 1024 / Math.max(box.w, box.h)), width = Math.max(16, Math.ceil(box.w * scale)), height = Math.max(16, Math.ceil(box.h * scale));
@@ -356,17 +384,8 @@ export function cardFace({ box, points, color, id, size }) {
     context.restore();
     if (Math.min(width, height) < 46 || !context.isPointInPath(path, width / 2, height / 2)) return;
     context.translate(width / 2, height / 2);
-    if (height > width * 1.25) context.rotate(-Math.PI / 2);
-    const long = Math.max(width, height), font = Math.max(14, Math.min(44, Math.min(width, height) * 0.2)), arm = Math.min(long * 0.3, font * 4.5);
-    Object.assign(context, { globalAlpha: 0.82, fillStyle: INK, strokeStyle: INK, lineWidth: 1.8, textAlign: "center", font: `700 ${font}px 'Bricolage Grotesque'` });
-    context.fillText(`${id} ${size}`, 0, -font * 0.4, long * 0.6);
-    context.beginPath();
-    context.moveTo(-arm, font * 0.5);
-    context.lineTo(arm, font * 0.5);
-    context.moveTo(arm - 10, font * 0.5 - 6);
-    context.lineTo(arm, font * 0.5);
-    context.lineTo(arm - 10, font * 0.5 + 6);
-    context.stroke();
+    Object.assign(context, { globalAlpha: 0.82, lineWidth: 1.8 });
+    labelPiece(context, `${id} ${size}`, { font: Math.max(14, Math.min(44, Math.min(width, height) * 0.2)), tall: height > width * 1.25, room: Math.max(width, height), theta: 0 });
   });
 }
 

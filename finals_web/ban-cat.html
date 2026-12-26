@@ -44,6 +44,7 @@
       <label><input type="radio" name="mode" value="set">Mỗi bộ 1 chiều</label>
       <label><input type="radio" name="mode" value="free" checked>Tự do 180°</label>
     </div>
+    <p class="note"><b id="thetaHint"></b> Mọi chi tiết nằm ở góc này, hoặc góc này cộng 180° tùy chế độ.</p>
   </section>
 
   <section>
@@ -56,8 +57,10 @@
 
   <section class="solve">
     <button class="pill tape" id="solve" type="button">Lập kế hoạch cắt</button>
-    <button class="pill" id="stop" type="button" hidden>Dừng</button>
-    <p class="note">Đang dùng bộ xếp tạm. Thuật toán của đội sẽ thay vào sau.</p>
+    <progress id="progress" max="1" value="0" aria-label="Thời gian tính" hidden></progress>
+    <button class="pill tape" id="stop" type="button" hidden>Dừng, lấy phương án tốt nhất</button>
+    <button class="pill ghost small" id="cancel" type="button" hidden>Hủy</button>
+    <p class="note">Tính tối đa 4 phút. Dừng sớm vẫn có phương án đủ đơn hàng.</p>
     <p class="error" id="solveError" role="alert" hidden></p>
   </section>
 
@@ -75,7 +78,7 @@
   <section>
     <h2>Bộ rập</h2>
     <div class="seg four" id="pieceSizes" role="radiogroup" aria-label="Cỡ đang xem"></div>
-    <p class="note" id="angleNote">Bấm vào góc để đặt riêng cho từng chi tiết.</p>
+    <p class="note" id="angleNote">Bấm vào góc để đặt riêng cho từng chi tiết, tính so với góc gốc.</p>
     <ul class="types" id="types" aria-label="Các chi tiết trong một bộ"></ul>
   </section>
 
@@ -101,6 +104,7 @@
     <div class="bar bottom">
       <button class="pill ghost small" id="edit" type="button" aria-pressed="false" disabled>Chỉnh tay</button>
       <button class="pill ghost small" id="waste" type="button" aria-pressed="false" disabled>Soi vải thừa</button>
+      <button class="pill ghost small" id="measure" type="button" aria-pressed="false" disabled>Đo khe</button>
       <ul class="legend" id="legend" aria-label="Màu theo cỡ"></ul>
     </div>
     <div class="tag" id="tag" hidden></div>

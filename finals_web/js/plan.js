@@ -2,12 +2,18 @@
 // Tệp này không đụng tới giao diện, nên chạy được trong trang, trong worker và trong Node.
 //
 // Chi tiết đã đặt có dạng { type, set, turned, x, y, locked }:
-//   turned = false: đỉnh vải = (x + px, y + py);  turned = true (180°): đỉnh vải = (x − px, y − py).
+// Cả kết quả dùng chung một góc gốc θ. turnProblem() xoay sẵn mọi rập theo θ, nên phần còn lại chỉ còn hai trường hợp:
+//   turned = false (góc θ): đỉnh vải = (x + px, y + py);  turned = true (góc θ + 180°): đỉnh vải = (x − px, y − py).
+// Chi tiết đọc từ tệp kết quả có thêm `raw`: đúng các đỉnh ghi trong tệp, lệch rập gốc tối đa 0,01 mm. Mọi phép chấm dùng
+// `raw` khi có; sửa vị trí thì phải bỏ nó đi.
 
 export const SIZES = ["S", "M", "L", "XL"];
 export const SIZE_COLORS = { S: "#F08A7B", M: "#8FB3E8", L: "#7CC6B5", XL: "#B7A2E3" };
 export const MODES = { one: "Tất cả 1 chiều", set: "Mỗi bộ 1 chiều", free: "Tự do (xoay 180°)" };
 export const TOLERANCE = 0.01;  // mm, mục 6 của đề
+
+/** Đưa góc (độ) về [0, 360). */
+export const wrap = (angle) => ((angle % 360) + 360) % 360;
 
 const sum = (values) => values.reduce((total, value) => total + value, 0);
 const isPoint = (point) => Array.isArray(point) && point.length === 2 && point.every(Number.isFinite);
@@ -53,16 +59,32 @@ export function readProblem(data) {
     const key = JSON.stringify([piece.size, piece.id]);
     if (seen.has(key)) fail(`${name}: bị khai báo hai lần.`);
     seen.add(key);
-    const points = piece.vertices, box = bounds(points), area = polygonArea(points);
+    const points = piece.vertices, area = polygonArea(points);
     if (!(area > 0)) fail(`${name}: diện tích bằng 0.`);
-    if (box.h > data.W + TOLERANCE) fail(`${name}: cao ${box.h.toFixed(1)} mm, lớn hơn khổ vải.`);
-    return { index, id: piece.id, size: piece.size, quantity: piece.quantity, points, box, area, core: interiorPoint(points, box), color: SIZE_COLORS[piece.size] };
+    return { index, id: piece.id, size: piece.size, quantity: piece.quantity, area, color: SIZE_COLORS[piece.size], ...shapeOf(points) };
   });
   const sizes = SIZES.filter((size) => data.order[size] > 0);
   if (!sizes.length) fail("Đơn hàng không có sản phẩm nào.");
   for (const size of sizes) if (!types.some((type) => type.size === size)) fail(`Đơn hàng có cỡ ${size} nhưng không có chi tiết cỡ ${size}.`);
-  return { W: data.W, order: data.order, sizes, types };
+  return { W: data.W, order: data.order, sizes, types, theta: 0 };
 }
+
+const shapeOf = (points) => {
+  const box = bounds(points);
+  return { points, box, core: interiorPoint(points, box) };
+};
+
+/** Bản của `problem` (đọc từ readProblem, tức θ = 0) với mọi rập đã xoay ngược kim đồng hồ `theta` độ. */
+export function turnProblem(problem, theta) {
+  const angle = wrap(theta);
+  if (!angle) return problem;
+  // Góc vuông tính bằng số nguyên để không thêm sai số làm tròn.
+  const [c, s] = angle % 90 ? [Math.cos((angle * Math.PI) / 180), Math.sin((angle * Math.PI) / 180)] : [[1, 0], [0, 1], [-1, 0], [0, -1]][angle / 90];
+  return { ...problem, theta: angle, types: problem.types.map((type) => ({ ...type, ...shapeOf(type.points.map(([x, y]) => [c * x - s * y, s * x + c * y])) })) };
+}
+
+/** Góc thật của một chi tiết đã đặt, so với file rập. */
+export const angleOf = (problem, piece) => wrap(problem.theta + (piece.turned ? 180 : 0));
 
 /** Một điểm chắc chắn nằm trong đa giác: giữa đoạn trong dài nhất của vài đường ngang. */
 function interiorPoint(points, box) {
@@ -84,9 +106,10 @@ function interiorPoint(points, box) {
 /* ------------------------------------------------------------------ hình học */
 
 export const at = (piece, [x, y]) => (piece.turned ? [piece.x - x, piece.y - y] : [piece.x + x, piece.y + y]);
-export const outline = (problem, piece) => problem.types[piece.type].points.map((point) => at(piece, point));
+export const outline = (problem, piece) => piece.raw ?? problem.types[piece.type].points.map((point) => at(piece, point));
 
 export function placedBox(problem, piece) {
+  if (piece.raw) return bounds(piece.raw);
   const { x0, y0, x1, y1 } = problem.types[piece.type].box;
   return piece.turned
     ? { x0: piece.x - x1, y0: piece.y - y1, x1: piece.x - x0, y1: piece.y - y0 }
@@ -147,6 +170,25 @@ export function overlaps(problem, first, second) {
     enters(p, q, window) || enters(q, p, window);
 }
 
+/** Khe nhỏ nhất giữa hai chi tiết (mm) và hai điểm gần nhau nhất; chồng nhau thì khe bằng 0 và `overlap` là true. */
+export function measureGap(problem, first, second) {
+  const a = outline(problem, first), b = outline(problem, second);
+  const best = { distance: Infinity, from: a[0], to: b[0], overlap: overlaps(problem, first, second) };
+  const scan = (points, polygon, flip) => {
+    for (const point of points) {
+      polygon.forEach(([x0, y0], i) => {
+        const [x1, y1] = polygon[(i + 1) % polygon.length], dx = x1 - x0, dy = y1 - y0;
+        const t = Math.max(0, Math.min(1, ((point[0] - x0) * dx + (point[1] - y0) * dy) / (dx * dx + dy * dy || 1)));
+        const near = [x0 + t * dx, y0 + t * dy], distance = Math.hypot(point[0] - near[0], point[1] - near[1]);
+        if (distance < best.distance) Object.assign(best, { distance, from: flip ? near : point, to: flip ? point : near });
+      });
+    }
+  };
+  scan(a, b, false);
+  scan(b, a, true);
+  return best.overlap ? { ...best, distance: 0 } : best;
+}
+
 /** Mọi cặp chồng nhau trong một sơ đồ, dạng cặp chỉ số. */
 export function overlappingPairs(problem, placed) {
   const order = placed.map((piece, i) => ({ i, box: placedBox(problem, piece) })).sort((a, b) => a.box.x0 - b.box.x0);
@@ -190,7 +232,7 @@ export function toResult(problem, markers) {
   };
 }
 
-/** Khớp các đỉnh kết quả với rập gốc ở 0° hoặc 180°; null khi sai hình, sai góc hoặc bị lật. */
+/** Khớp các đỉnh kết quả với rập (đã xoay θ) ở θ hoặc θ + 180°; null khi sai hình, sai góc hoặc bị lật. */
 function fit(type, vertices) {
   const n = type.points.length;
   if (vertices.length !== n) return null;
@@ -203,10 +245,50 @@ function fit(type, vertices) {
   return null;
 }
 
-/** Đọc JSON kết quả thành các sơ đồ. Mục không đọc được nằm trong `errors`. */
-export function fromResult(problem, result) {
+/** Đo góc gốc θ từ các đỉnh trong tệp, trong [0, 180). `items` là [{ type, vertices }]. */
+function measureTheta(items) {
+  const centred = (points) => {
+    const x = sum(points.map((point) => point[0])) / points.length, y = sum(points.map((point) => point[1])) / points.length;
+    return points.map((point) => [point[0] - x, point[1] - y]);
+  };
+  const turns = items.map(({ type, vertices }) => {
+    const p = centred(type.points), q = centred(vertices);
+    return { size: type.area, dot: sum(p.map(([x, y], i) => x * q[i][0] + y * q[i][1])), cross: sum(p.map(([x, y], i) => x * q[i][1] - y * q[i][0])) };
+  }).sort((a, b) => b.size - a.size);
+  if (!turns.length) return 0;
+  // Chi tiết lớn nhất cho hướng gần đúng; mọi chi tiết cùng trục với nó góp vào số đo cuối.
+  const lead = turns[0], axis = Math.atan2(lead.cross, lead.dot);
+  let dot = 0, cross = 0;
+  for (const turn of turns) {
+    const gap = Math.sin(Math.atan2(turn.cross, turn.dot) - axis), sign = Math.cos(Math.atan2(turn.cross, turn.dot) - axis) < 0 ? -1 : 1;
+    if (Math.abs(gap) < 1e-3) { dot += sign * turn.dot; cross += sign * turn.cross; }
+  }
+  return wrap((Math.atan2(cross, dot) * 180) / Math.PI) % 180;
+}
+
+/**
+ * Đọc JSON kết quả thành các sơ đồ. Mục không đọc được nằm trong `errors`.
+ * Tệp không ghi góc, nên θ đo từ đỉnh, trừ khi người dùng đã nhập `settings.theta`. Trả kèm `problem` đã xoay theo θ.
+ */
+export function fromResult(source, result, settings = {}) {
   if (!Array.isArray(result?.markers) || !Array.isArray(result?.placements)) throw new Error("Kết quả phải có hai danh sách `markers` và `placements`.");
+  const shapes = new Map(source.types.map((type) => [JSON.stringify([type.size, type.id]), type]));
+  const items = result.placements.map((item) => ({ type: shapes.get(JSON.stringify([item?.size, item?.piece_id])), vertices: item?.vertices }))
+    .filter(({ type, vertices }) => type && Array.isArray(vertices) && vertices.length === type.points.length && vertices.every(isPoint));
+  const fitting = (problem) => items.filter(({ type, vertices }) => fit(problem.types[type.index], vertices)).length;
+  let problem = turnProblem(source, settings.theta ?? 0);
+  if (settings.theta == null && fitting(problem) < items.length) {
+    const measured = turnProblem(source, measureTheta(items));
+    if (fitting(measured) > fitting(problem)) problem = measured;
+  }
+  // Mọi chi tiết đều ở θ + 180° thì đó chính là góc gốc: chế độ tất cả 1 chiều chỉ cần chung một góc.
+  if (settings.theta == null && settings.mode === "one" && items.length) {
+    const opposite = turnProblem(source, problem.theta + 180);
+    if (items.every(({ type, vertices }) => fit(problem.types[type.index], vertices)?.turned)) problem = opposite;
+  }
   const errors = [], markers = new Map();
+  const extra = Object.keys(result).filter((key) => key !== "markers" && key !== "placements");
+  if (extra.length) errors.push(`Tệp chỉ được có hai danh sách markers và placements, đang thừa: ${extra.join(", ")}.`);
   for (const item of result.markers) {
     const id = item?.marker_id;
     if (!Number.isInteger(id)) { errors.push("Có sơ đồ thiếu marker_id nguyên."); continue; }
@@ -226,22 +308,24 @@ export function fromResult(problem, result) {
     if (!set) marker.sets.push({ id: item.set_id, size: type.size });
     else if (set.size !== type.size) return errors.push(`Sơ đồ ${marker.id}, bộ ${item.set_id}: lẫn cỡ ${set.size} và ${type.size}.`);
     const pose = Array.isArray(item.vertices) && item.vertices.every(isPoint) ? fit(type, item.vertices) : null;
-    if (!pose) return errors.push(`${label}: sai hình, bị lật, hoặc góc khác 0° và 180°.`);
-    marker.placed.push({ type: type.index, set: item.set_id, locked: false, ...pose });
+    if (!pose) return errors.push(`${label}: sai hình, bị lật, hoặc góc lệch khỏi góc gốc ${Number(problem.theta.toFixed(3))}° mà không phải 180°.`);
+    marker.placed.push({ type: type.index, set: item.set_id, locked: false, ...pose, raw: item.vertices });
   });
-  return { markers: [...markers.values()], errors };
+  return { problem, markers: [...markers.values()], errors };
 }
 
 /* ------------------------------------------------------------------ kiểm tra và chỉ tiêu */
 
 /**
  * Kiểm tra các điều kiện ở mục 6 và tính các chỉ tiêu ở mục 3.2.
- * settings: { mode, maxLayers, maxSets, tableLength } (null là không nhập).
+ * settings: { mode, theta, maxLayers, maxSets, tableLength, angles } (null là không nhập).
+ * `problem` phải đã xoay theo góc gốc của kết quả; `angles` tính so với góc gốc và chỉ xét ở chế độ tự do.
  * `wholeOrder = false` khi chỉ giác một sơ đồ theo tỷ lệ cỡ, lúc đó không so với đơn hàng.
  * Độ dài trong báo cáo tính bằng mm, tỷ lệ từ 0 đến 1.
  */
 export function check(problem, markers, settings, { wholeOrder = true, errors: known = [] } = {}) {
   const errors = [...known];
+  if (settings.theta != null && Math.abs(Math.sin(((problem.theta - settings.theta) * Math.PI) / 360)) > 1e-9) errors.push(`Góc gốc là ${problem.theta}°, khác ${settings.theta}° đã nhập.`);
   const rows = markers.map((marker) => {
     const { id, placed, sets, spreads } = marker, name = `Sơ đồ ${id}`;
     const length = markerLength(problem, placed);
@@ -267,7 +351,12 @@ export function check(problem, markers, settings, { wholeOrder = true, errors: k
         errors.push(`${name}, bộ ${set.id}: các chi tiết khác chiều nhau.`);
       }
     }
-    if (settings.mode === "one" && turned) errors.push(`${name}: ${turned} chi tiết bị xoay 180° trong chế độ tất cả 1 chiều.`);
+    if (settings.mode === "free" && settings.angles) {
+      const wrong = placed.filter((piece) => (settings.angles[problem.types[piece.type].id] ?? (piece.turned ? 180 : 0)) !== (piece.turned ? 180 : 0));
+      const ids = [...new Set(wrong.map((piece) => problem.types[piece.type].id))];
+      if (ids.length) errors.push(`${name}: ${wrong.length} chi tiết khác góc đã đặt riêng (${ids.join(", ")}).`);
+    }
+    if (settings.mode === "one" && turned) errors.push(`${name}: ${turned} chi tiết bị xoay 180° so với góc gốc trong chế độ tất cả 1 chiều.`);
     if (settings.maxSets && sets.length > settings.maxSets) errors.push(`${name}: ${sets.length} bộ, quá giới hạn ${settings.maxSets}.`);
     if (settings.tableLength && length > settings.tableLength + TOLERANCE) errors.push(`${name}: dài ${length.toFixed(1)} mm, quá bàn cắt ${settings.tableLength} mm.`);
     if (settings.maxLayers && spreads.some((layers) => layers > settings.maxLayers)) errors.push(`${name}: có bàn trải quá ${settings.maxLayers} lớp.`);
