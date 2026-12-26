@@ -151,5 +151,8 @@ def test_hostile_requests(base):
     assert call(f"{base}/api/jobs", "POST", [1])[0] == 400
     assert call(f"{base}/api/jobs/unknown")[0] == 404
     for path in ("/../pytest.ini", "/%2e%2e/pytest.ini", "/..%5cpytest.ini", "/js/"):
-        with pytest.raises(HTTPError):
-            urlopen(base + path, timeout=5)
+        try:
+            with urlopen(base + path, timeout=5) as r:       # an odd path may lead to the start page, never outside
+                assert r.read() == (server.WEB / "index.html").read_bytes()
+        except HTTPError as e:
+            assert e.code == 404
