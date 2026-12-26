@@ -805,7 +805,11 @@ class _Run:
         pr = self.grade(sol, best.strategy + "+finish", composed=False, notes={"finished_markers": sorted(done)})
         if not pr.valid or pr.fabric_mm >= best.fabric_mm - 1e-6:
             return None
-        return self.replan(pr) or pr
+        try:
+            return self.replan(pr) or pr
+        except Exception as exc:  # noqa: BLE001 - the finished plan is already valid and shorter: keep it
+            self.err("replan", exc)
+            return pr
 
     def replan(self, best: PlanResult) -> PlanResult | None:
         """Share the plies out again: the finished markers are shorter than when the plan was made. Every layout nested

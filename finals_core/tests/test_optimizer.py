@@ -178,6 +178,30 @@ def test_plies_are_shared_out_again_after_the_finisher():
     assert run.replan(after) is None
 
 
+def test_an_error_while_sharing_out_plies_keeps_the_finished_plan(fake_engine, monkeypatch):
+    def shorter(instance, marker, mode, **kw):
+        """The shelf layout without the 40 mm of slack: stands in for the real finisher."""
+        return replace(marker, placements=nesting.shelf_nest(instance, nesting.NestRequest(marker.ratio, mode, 1.0)).placements)
+
+    def broken(*a, **kw):
+        raise RuntimeError("planner failed")
+
+    inst = order({"S": 10, "M": 12})
+    run = pipeline._Run(inst, "free_180", None, profile="max", seed=0, custom_piece_angles=None, time_budget_s=30.0,
+                        progress=None, options={"workers": 1})
+    run.eff = Limits(max_plies=100)
+    r = nesting.shelf_nest(inst, nesting.NestRequest({"S": 5, "M": 6}, "free_180", 1.0))
+    loose = [make_placement(inst.piece(p.size, p.piece_id), p.angle, p.tx + 40.0, p.ty, marker_id=1, set_id=p.set_id)
+             for p in r.placements]
+    before = run.grade(Solution([Marker(1, {"S": 5, "M": 6}, [2], loose)]), "x", composed=False)
+    monkeypatch.setattr(pipeline, "finish_marker", shorter)
+    monkeypatch.setattr(pipeline.optimizer, "least_fabric", broken)
+    after = run.finisher_pass(before)
+    assert before.valid and after is not None and after.valid
+    assert before.fabric_mm - after.fabric_mm == pytest.approx(80.0, abs=1e-6)
+    assert any("planner failed" in e for e in run.errors)
+
+
 def test_engine_failure_still_gives_a_valid_plan(monkeypatch):
     def broken(instance, req):
         raise nesting.NestError("no engine")
