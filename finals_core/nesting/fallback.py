@@ -287,21 +287,38 @@ def shelf_nest(instance: Instance, req: NestRequest) -> NestResult:
 
     # Stage 2: bottom-left fill with exact polygon clearance (time-boxed, still valid when cut short).
     budget = max(0.3, min(0.7 * float(req.time_s), 2.0))
-    pk = BLPacker(W, sep, deadline=t0 + budget)
-    order = sorted(range(len(items)), key=lambda i: (-items[i][2].area, items[i][0]))
-    shapes2: list[Shape | None] = [None] * len(items)
-    pos2: list[tuple[float, float]] = [(0.0, 0.0)] * len(items)
-    try:
-        for i in order:
-            p = items[i][2]
-            cand = [get_shape(p, a) for a in _angles_for(req.mode, p, custom)]
-            sh, x, y = pk.place(cand)
-            shapes2[i], pos2[i] = sh, (x, y)
-        res2 = _make_result(instance, req, items, shapes2, pos2, "shelf-fallback", t0, {"stage": "bottom-left"})
-    except Exception:  # noqa: BLE001  (never let stage 2 break the guarantee)
-        res2 = None
 
-    for res in sorted([r for r in (res2, res1) if r is not None], key=lambda r: r.length):
+    def bottom_left(order_key, deadline: float, stage: str) -> NestResult | None:
+        pk = BLPacker(W, sep, deadline=deadline)
+        shapes2: list[Shape | None] = [None] * len(items)
+        pos2: list[tuple[float, float]] = [(0.0, 0.0)] * len(items)
+        try:
+            for i in sorted(range(len(items)), key=order_key):
+                p = items[i][2]
+                cand = [get_shape(p, a) for a in _angles_for(req.mode, p, custom)]
+                sh, x, y = pk.place(cand)
+                shapes2[i], pos2[i] = sh, (x, y)
+            return _make_result(instance, req, items, shapes2, pos2, "shelf-fallback", t0, {"stage": stage})
+        except Exception:  # noqa: BLE001  (never let stage 2 break the guarantee)
+            return None
+
+    res2 = bottom_left(lambda i: (-items[i][2].area, items[i][0]), t0 + budget, "bottom-left")
+    cands = [r for r in (res2, res1) if r is not None]
+    if req.max_len is not None and min(r.length for r in cands) > req.max_len + 1e-6:
+        # max_len awareness: other insertion orders, only while the best layout is still too long
+        t_end = t0 + max(budget, min(0.85 * float(req.time_s), 8.0))
+        for tag, key in (("bl-height", lambda i: (-get_shape(items[i][2], 0).h, -items[i][2].area)),
+                         ("bl-width", lambda i: (-get_shape(items[i][2], 0).w, -items[i][2].area)),
+                         ("bl-size-major", lambda i: (items[i][0], -items[i][2].area))):
+            if time.perf_counter() >= t_end:
+                break
+            extra = bottom_left(key, t_end, tag)
+            if extra is not None:
+                cands.append(extra)
+                if extra.length <= req.max_len + 1e-6:
+                    break
+
+    for res in sorted(cands, key=lambda r: r.length):
         rep = check_one_marker(instance, req.ratio, res.placements, req.mode, custom, marker_id=0)
         if rep.ok:
             res.time_s = time.perf_counter() - t0

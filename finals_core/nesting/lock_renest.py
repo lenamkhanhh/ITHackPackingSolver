@@ -1,20 +1,26 @@
-﻿"""Manual edit support: lock pieces, re-nest the rest (owner: SA-4).
+"""Manual edit support: lock pieces, re-nest the rest (owner: SA-4 / R2-D).
 
 Path B (always works, computed first): bottom-left fill of the free pieces around the locked polygons with exact
 shapely clearance checks (fallback.BLPacker); the marker grows to the right as far as needed.
-Path A (only when the loaded spyrrow supports the `pin_first_n` override, detected by a tiny probe solve): the Path B
-layout is the warm start, the locked items come first in `initial_solution` and `pin_first_n = n_locked`, so the
-solver compresses the free pieces around fixed ones. Locked pieces are never taken from the solver: they are copied
-from the input marker, and every result goes through the strict checker before it is returned.
+Path C: re-insertion descent from the input layout (or from the best layout so far); never longer than its start.
+Path A (only when the loaded spyrrow supports the `pin_first_n` override, detected by a tiny probe solve): the best
+layout so far is the warm start, the locked items come first in `initial_solution` and `pin_first_n = n_locked`, so
+the solver compresses the free pieces around fixed ones. Locked pieces are never taken from the solver: they are
+copied from the input marker, and every result goes through the strict checker before it is returned.
+
+`max_len` (max_table_len): the result is never longer than it. When the first pass is too long, other insertion
+orders and more descent rounds are tried until the deadline (1.5 x time_s); ValueError when the locked pieces alone
+are already longer, NestError when the free pieces cannot be fitted after all paths.
 """
 from __future__ import annotations
 
 from collections import defaultdict
 import os
 from pathlib import Path
+import random
 import sys
 import time
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 
 from shapely.geometry import Polygon
 
@@ -23,6 +29,11 @@ from .fallback import BLPacker, check_one_marker, custom_angle, get_shape
 from .spyrrow_engine import NestError
 
 _PIN_CAP: dict[str, Any] = {}
+_SetKey = tuple[int, int]  # (marker_id, set_id): the checker's identity of a set
+
+
+def _set_key(pl: Placement) -> _SetKey:
+    return (int(pl.marker_id), int(pl.set_id))
 
 
 # ----------------------------------------------------------------------------------------- spyrrow capability
@@ -57,26 +68,34 @@ def pin_supported() -> bool:
 
 
 # ------------------------------------------------------------------------------------------------- helpers
-def _free_angles(mode: str, pl: Placement, set_angle: dict[int, int], custom: dict[str, int] | None,
+def _free_angles(mode: str, pl: Placement, set_angle: dict[_SetKey, int], custom: dict[str, int] | None,
                  instance: Instance) -> tuple[int, ...]:
     if mode == "one_way":
         return (0,)
     if mode == "bundle_one_way":
-        return (set_angle.get(pl.set_id, 0),)
+        return (set_angle.get(_set_key(pl), 0),)
     c = custom_angle(custom, instance.piece(pl.size, pl.piece_id))
     return (c,) if c in (0, 180) else (0, 180)
 
 
+def _poly(vertices) -> Polygon:
+    p = Polygon(vertices)
+    return p if p.is_valid else p.buffer(0)
+
+
 def _path_b(instance: Instance, marker: Marker, locked: set[int], mode: str, sep: float, deadline: float,
-            set_angle: dict[int, int], custom: dict[str, int] | None) -> list[Placement]:
+            set_angle: dict[_SetKey, int], custom: dict[str, int] | None,
+            free_key: Callable[[int], Any] | None = None) -> list[Placement]:
+    """Bottom-left fill of the free pieces around the locked ones; `free_key` (index -> sort key) sets the
+    insertion order (default: largest area first)."""
     pk = BLPacker(instance.W, sep, deadline=deadline)
     for i in sorted(locked):
-        poly = Polygon(marker.placements[i].vertices)
-        pk.add(poly if poly.is_valid else poly.buffer(0))
+        pk.add(_poly(marker.placements[i].vertices))
     out: list[Placement | None] = [marker.placements[i] if i in locked else None
                                    for i in range(len(marker.placements))]
     free = [i for i in range(len(out)) if i not in locked]
-    free.sort(key=lambda i: -instance.piece(marker.placements[i].size, marker.placements[i].piece_id).area)
+    free.sort(key=free_key or (lambda i: -instance.piece(marker.placements[i].size,
+                                                          marker.placements[i].piece_id).area))
     for i in free:
         old = marker.placements[i]
         piece = instance.piece(old.size, old.piece_id)
@@ -87,18 +106,16 @@ def _path_b(instance: Instance, marker: Marker, locked: set[int], mode: str, sep
     return out  # type: ignore[return-value]
 
 
-def _path_c(instance: Instance, marker: Marker, locked: set[int], mode: str, sep: float, deadline: float,
-            set_angle: dict[int, int], custom: dict[str, int] | None) -> list[Placement]:
-    """Re-insertion descent from the input layout: take the free piece with the largest right edge out and put it
-    back at its bottom-left slot among all other pieces; keep the move only if its right edge gets smaller. Valid by
-    construction (every position is exact-checked) and never longer than the input."""
-    pls = marker.placements
+def _path_c(instance: Instance, pls: list[Placement], locked: set[int], mode: str, sep: float, deadline: float,
+            set_angle: dict[_SetKey, int], custom: dict[str, int] | None, rounds: int = 4) -> list[Placement]:
+    """Re-insertion descent from a VALID layout `pls`: take the free piece with the largest right edge out and put
+    it back at its bottom-left slot among all other pieces; keep the move only if its right edge gets smaller. Valid
+    by construction (every position is exact-checked) and never longer than the start. Locked pieces never move."""
     pk = BLPacker(instance.W, sep, deadline=deadline)
-    idx = [pk.add(Polygon(p.vertices) if Polygon(p.vertices).is_valid else Polygon(p.vertices).buffer(0))
-           for p in pls]
+    idx = [pk.add(_poly(p.vertices)) for p in pls]
     cur = list(pls)
     free = [i for i in range(len(pls)) if i not in locked]
-    for _ in range(4):
+    for _ in range(rounds):
         improved = False
         for i in sorted(free, key=lambda k: -max(x for x, _ in cur[k].vertices)):
             if time.perf_counter() > deadline:
@@ -115,15 +132,14 @@ def _path_c(instance: Instance, marker: Marker, locked: set[int], mode: str, sep
                 pk.set(idx[i], sh.poly_at(x, y))
                 improved = True
             else:
-                p0 = Polygon(old.vertices)
-                pk.set(idx[i], p0 if p0.is_valid else p0.buffer(0))
+                pk.set(idx[i], _poly(old.vertices))
         if not improved:
             break
     return cur
 
 
 def _path_a(instance: Instance, marker: Marker, locked: set[int], mode: str, warm: list[Placement], sep: float,
-            time_s: float, seed: int, workers: int, set_angle: dict[int, int], custom: dict[str, int] | None,
+            time_s: float, seed: int, workers: int, set_angle: dict[_SetKey, int], custom: dict[str, int] | None,
             *, pin: bool = True) -> list[Placement]:
     """Spyrrow with the locked items pinned first. `pin=False` is a test hook for the plumbing (the solver may then
     move locked items, so the caller must not treat the result as lock-preserving)."""
@@ -209,12 +225,14 @@ def _path_a(instance: Instance, marker: Marker, locked: set[int], mode: str, war
     return out  # type: ignore[return-value]
 
 
-def _bundle_angles(marker: Marker, locked: set[int]) -> dict[int, int]:
-    """bundle_one_way: a set with a locked piece keeps that piece's angle for all of its pieces."""
-    out: dict[int, int] = {}
+def _bundle_angles(marker: Marker, locked: set[int]) -> dict[_SetKey, int]:
+    """bundle_one_way, keyed by (marker_id, set_id): a set with a locked piece keeps that piece's angle for all of
+    its pieces; a set without locked pieces keeps the angle of its first piece in the input (0 if it has none)."""
+    out: dict[_SetKey, int] = {}
     for i in sorted(locked):
-        pl = marker.placements[i]
-        out.setdefault(pl.set_id, int(pl.angle))
+        out.setdefault(_set_key(marker.placements[i]), int(marker.placements[i].angle))
+    for pl in marker.placements:
+        out.setdefault(_set_key(pl), int(pl.angle) if int(pl.angle) in (0, 180) else 0)
     return out
 
 
@@ -225,62 +243,118 @@ def renest_with_locks(instance: Instance, marker: Marker, locked: Iterable[int],
                       max_len: float | None = None) -> Marker:
     """Keep marker.placements[i] for i in `locked` exactly (position and angle); re-place every other piece of the
     marker (same sets) as short as possible. Uses spyrrow `pin_first_n` when the patched build is present, else a
-    guaranteed-valid polygon fallback. The result passes the strict checker (same marker_id, ratio, spreads).
+    guaranteed-valid polygon fallback. The result passes the strict checker (same marker_id, ratio, spreads), keeps
+    the custom angles (free_180) and the one-angle-per-(marker_id, set_id) rule (bundle_one_way).
 
-    Raises ValueError for an out-of-range lock index or when the locked pieces are not valid themselves (the
-    request cannot be met then). Diagnostics: result.meta["renest"] = {engine, length_b, length_a, locked, ...}."""
+    max_len: the result length is <= max_len (the retry phase may use up to 1.5 x time_s when the first pass is too
+    long). Raises ValueError (Vietnamese message) for an out-of-range lock index, locked pieces that are not valid
+    themselves, or locked pieces whose own length already exceeds max_len; NestError when the free pieces cannot be
+    fitted within max_len. Diagnostics: result.meta["renest"] = {engine, length_b, length_a, locked, ...}."""
     t0 = time.perf_counter()
     n = len(marker.placements)
     lk = {int(i) for i in locked}
     if any(i < 0 or i >= n for i in lk):
-        raise ValueError(f"locked indices must be in 0..{n - 1}")
+        raise ValueError(f"chỉ số chi tiết khóa phải nằm trong 0..{n - 1}")
     custom = custom_piece_angles if mode == "free_180" else None
     meta = dict(marker.meta)
+    lim = None if max_len is None else float(max_len)
+    if lim is not None:
+        lock_len = marker_length([marker.placements[i] for i in sorted(lk)])
+        if lock_len > lim:
+            raise ValueError(f"các chi tiết bị khóa đã dài {lock_len:.2f} mm, vượt quá giới hạn bàn cắt "
+                             f"max_len = {lim:.2f} mm: không thể dàn lại trong giới hạn này")
     if len(lk) == n:
         meta["renest"] = {"engine": "all-locked", "locked": n}
         return Marker(marker.marker_id, dict(marker.ratio), list(marker.spreads), list(marker.placements), meta)
     set_angle = _bundle_angles(marker, lk) if mode == "bundle_one_way" else {}
     if mode == "bundle_one_way":  # a locked set must itself be one-angle
-        seen: dict[int, set[int]] = defaultdict(set)
+        seen: dict[_SetKey, set[int]] = defaultdict(set)
         for i in lk:
-            seen[marker.placements[i].set_id].add(int(marker.placements[i].angle))
+            seen[_set_key(marker.placements[i])].add(int(marker.placements[i].angle))
         if any(len(a) > 1 for a in seen.values()):
-            raise ValueError("bundle_one_way: locked pieces of one set have different angles")
+            raise ValueError("bundle_one_way: các chi tiết khóa của cùng một bộ có góc xoay khác nhau")
 
     sep = float(sep_mm)
     budget = max(0.5, float(time_s))
+
+    def strict(pls: list[Placement]) -> bool:
+        return check_one_marker(instance, marker.ratio, pls, mode, custom, marker_id=marker.marker_id,
+                                spreads=marker.spreads).ok
+
     out_b = _path_b(instance, marker, lk, mode, sep, t0 + 0.5 * budget, set_angle, custom)
     rep = check_one_marker(instance, marker.ratio, out_b, mode, custom, marker_id=marker.marker_id,
                            spreads=marker.spreads)
     if not rep.ok:
-        raise ValueError("cannot honour the locks (locked pieces overlap or break a mode rule): "
+        raise ValueError("không thể giữ nguyên các chi tiết khóa (chúng chồng nhau hoặc vi phạm luật chế độ): "
                          + "; ".join(v.message for v in rep.violations[:3]))
     best, info = out_b, {"engine": "bottom-left", "length_b": marker_length(out_b), "locked": len(lk)}
     # Path C: descent from the input layout (needs the input itself to be valid; never longer than the input)
-    if check_one_marker(instance, marker.ratio, list(marker.placements), mode, custom,
-                        marker_id=marker.marker_id, spreads=marker.spreads).ok:
-        out_c = _path_c(instance, marker, lk, mode, sep, t0 + 0.8 * budget, set_angle, custom)
-        rep_c = check_one_marker(instance, marker.ratio, out_c, mode, custom, marker_id=marker.marker_id,
-                                 spreads=marker.spreads)
+    if strict(list(marker.placements)):
+        out_c = _path_c(instance, list(marker.placements), lk, mode, sep, t0 + 0.8 * budget, set_angle, custom)
         info["length_c"] = marker_length(out_c)
         info["length_in"] = marker_length(marker.placements)
-        if rep_c.ok and info["length_c"] < info["length_b"] - 1e-6:
+        if info["length_c"] < marker_length(best) - 1e-6 and strict(out_c):
             best, info["engine"] = out_c, "reinsert"
 
-    if lk and pin_supported() and budget >= 3.0:
+    def spyrrow_pass(start: list[Placement], t_s: float, sd: int) -> None:
+        nonlocal best
         try:
-            left = max(2.0, budget - (time.perf_counter() - t0))
-            out_a = _path_a(instance, marker, lk, mode, best, sep, left, seed, workers, set_angle, custom)
+            out_a = _path_a(instance, marker, lk, mode, start, sep, t_s, sd, workers, set_angle, custom)
             ok = all(out_a[i] is marker.placements[i] for i in lk)
-            rep_a = check_one_marker(instance, marker.ratio, out_a, mode, custom, marker_id=marker.marker_id,
-                                     spreads=marker.spreads)
-            info["length_a"] = marker_length(out_a)
-            if ok and rep_a.ok and info["length_a"] < marker_length(best) - 1e-6:
+            la = marker_length(out_a)
+            info["length_a"] = min(la, info.get("length_a", la))
+            if ok and la < marker_length(best) - 1e-6 and strict(out_a):
                 best, info["engine"] = out_a, "spyrrow-pin"
-        except Exception as exc:  # noqa: BLE001  (path B stays the answer)
+        except Exception as exc:  # noqa: BLE001  (the best layout so far stays the answer)
             info["path_a_error"] = repr(exc)
+
+    use_a = bool(lk) and pin_supported()
+    if use_a and budget >= 3.0:
+        spyrrow_pass(best, max(2.0, budget - (time.perf_counter() - t0)), seed)
     elif lk:
         info["path_a_skipped"] = _PIN_CAP.get("why", "pin_first_n unsupported or budget < 3 s")
+
+    if lim is not None and marker_length(best) > lim:
+        # retry phase: other insertion orders + more descent rounds (+ spyrrow again) until 1.5 x time_s
+        t_end = t0 + 1.5 * budget
+        rng = random.Random(int(seed) + 12345)
+        pc = lambda i: instance.piece(marker.placements[i].size, marker.placements[i].piece_id)  # noqa: E731
+        keys: list[tuple[str, Callable[[int], Any]]] = [
+            ("height", lambda i: -get_shape(pc(i), 0).h), ("width", lambda i: -get_shape(pc(i), 0).w),
+            ("size-major", lambda i: (marker.placements[i].set_id, -pc(i).area)),
+            ("area-asc", lambda i: pc(i).area)]
+        tries = 0
+        while marker_length(best) > lim and time.perf_counter() < t_end - 0.05:
+            if tries < len(keys):
+                tag, fk = keys[tries]
+            else:
+                tag, perm = "shuffle", {i: rng.random() for i in range(n)}
+                fk = perm.__getitem__
+            tries += 1
+            slot = max(0.3, 0.3 * budget)
+            try:
+                cand = _path_b(instance, marker, lk, mode, sep, min(t_end, time.perf_counter() + slot), set_angle,
+                               custom, fk)
+            except NestError:
+                continue
+            if not strict(cand):
+                continue
+            cand = _path_c(instance, cand, lk, mode, sep, min(t_end, time.perf_counter() + slot), set_angle,
+                           custom, rounds=8)
+            if marker_length(cand) < marker_length(best) - 1e-6 and strict(cand):
+                best, info["engine"] = cand, f"retry-{tag}"
+            if tries % 4 == 0 and marker_length(best) > lim:  # more descent on the incumbent
+                again = _path_c(instance, best, lk, mode, sep, min(t_end, time.perf_counter() + slot), set_angle,
+                                custom, rounds=8)
+                if marker_length(again) < marker_length(best) - 1e-6 and strict(again):
+                    best, info["engine"] = again, "retry-descent"
+            if use_a and marker_length(best) > lim and t_end - time.perf_counter() >= 3.0:
+                spyrrow_pass(best, t_end - time.perf_counter(), int(seed) + tries)
+        info["retry_tries"] = tries
+        if marker_length(best) > lim:
+            raise NestError(f"không thể dàn các chi tiết còn lại trong max_len = {lim:.2f} mm: kết quả tốt nhất dài "
+                            f"{marker_length(best):.2f} mm sau {tries} lần thử thêm (đã thử mọi cách)")
+
     best = list(best)
     for i in lk:  # copies with locked=True: the input marker's objects stay untouched, values bit-identical
         o = best[i]
@@ -288,6 +362,3 @@ def renest_with_locks(instance: Instance, marker: Marker, locked: Iterable[int],
                             [[x, y] for x, y in o.vertices], True)
     meta["renest"] = {**info, "time_s": time.perf_counter() - t0}
     return Marker(marker.marker_id, dict(marker.ratio), list(marker.spreads), best, meta)
-
-
-
