@@ -1,8 +1,8 @@
 # Tiến độ nhánh `finals/bolt-core`
 
-Cập nhật: **27/12/2026, 03:20**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
+Cập nhật: **27/12/2026, 03:25**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
 
-**Hiệu suất hiện tại: 86,53 %** ở góc 0°, 86,47 % khi tự chọn góc. Bản đầu trong ngày là 85,33 %. Đo trên 10 bộ × 3 chế độ × 2 lượt, 240 giây, máy 4 CPU, 120/120 hợp lệ; cả 30 ca đều tăng.
+**Hiệu suất hiện tại: 86,46 %** khi tự chọn góc (bản `ad480898f`, 10 bộ × 3 chế độ × 4 lượt, 240 giây, máy 4 CPU, 120/120 hợp lệ): một chiều 84,68, mỗi bộ 1 chiều 86,88, tự do 87,87. Từng dòng: `finals_core/results/gha_final_10x3x4.json`. Bản đầu ngày 26/12 là 85,33 %.
 
 ## Xong
 
