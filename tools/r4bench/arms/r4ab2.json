@@ -1,0 +1,7 @@
+{
+  "native": {},
+  "pypi": {"env": {"FINALS_SPYRROW_DIR": "pypi"}},
+  "nosym": {"options": {"bundle_sym": false}, "modes": ["bundle_one_way"]},
+  "pairs": {"options": {"pairs": "auto", "pair_margin": 0.02}},
+  "one": {"options": {"bundle_one_variant": true, "free_one_variant": true}, "modes": ["bundle_one_way", "free_180"]}
+}

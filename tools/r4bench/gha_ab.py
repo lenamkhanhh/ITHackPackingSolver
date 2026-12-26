@@ -66,15 +66,20 @@ def build_jobs(arms: dict[str, dict], cases, modes, seeds, group: str, args) -> 
         return {"arm": arm, "case": c, "mode": m, "seed": s, "env": a.get("env") or {},
                 "options": a.get("options") or {}, "limits": a.get("limits") or {}}
 
+    def wants(n: str, m: str) -> bool:                       # an arm may name its own modes ("modes": [...])
+        return m in (arms[n].get("modes") or modes)
+
     if group == "cell":
         for i, (s, c, m) in enumerate(cells):
             rot = i % len(names)                                  # rotate the arm order so order effects cancel
-            order = names[rot:] + names[:rot]
-            jobs.append({"cases": [c], "runs": [mk(n, c, m, s) for n in order]})
+            order = [n for n in names[rot:] + names[:rot] if wants(n, m)]
+            if order:
+                jobs.append({"cases": [c], "runs": [mk(n, c, m, s) for n in order]})
     else:
         for (s, c, m) in cells:
             for n in names:
-                jobs.append({"cases": [c], "runs": [mk(n, c, m, s)]})
+                if wants(n, m):
+                    jobs.append({"cases": [c], "runs": [mk(n, c, m, s)]})
     out = []
     for i, j in enumerate(jobs):
         out.append({"batch_id": f"j{i:03d}", "runs_per_job": len(j["runs"]), "solver_budget_s": int(args.budget + args.pad),
@@ -111,8 +116,11 @@ def write_config(args, state: Path, jobs: list[dict]) -> Path:
         "compute": {"cpus": args.workers, "solver_budget_s": solver, "runs_per_job": max_runs,
                     "overhead_minutes": overhead, "workflow_timeout_minutes": math.ceil(max_runs * solver / 60) + overhead,
                     "runs_on": "ubuntu-24.04", "python_version": "3.12", "pip_packages": pins},
-        "encryption": {"secret_name": "MVP_ARTIFACT_KEY", "key_env": "MVP_ARTIFACT_KEY",
-                       "key_file_env": "MVP_ARTIFACT_KEY_FILE", "auto_discover_git_key": True,
+        # --secret-name: the Actions secret the runner decrypts with (MVP_ARTIFACT_KEY = the team's 10 repos; a repo we
+        # administer may carry our own, e.g. R4_ARTIFACT_KEY, matching --key-file). The local key never leaves the file.
+        "encryption": {"secret_name": args.secret_name, "key_env": args.secret_name,
+                       "key_file_env": "MVP_ARTIFACT_KEY_FILE",
+                       "auto_discover_git_key": args.secret_name == "MVP_ARTIFACT_KEY",
                        "cipher": "aes-256-cbc", "pbkdf2_iter": 200000},
         "repos": repos,
         "input_dir": str(ROOT / "finals_data"), "input_target_prefix": "finals_data",
@@ -211,6 +219,7 @@ def main() -> int:
     ap.add_argument("--margin", type=float, default=150.0, help="worker kills a pipeline at budget+margin")
     ap.add_argument("--overhead", type=int, default=15, help="workflow timeout overhead, minutes")
     ap.add_argument("--owners", nargs="+", default=OWNERS10)
+    ap.add_argument("--secret-name", default="MVP_ARTIFACT_KEY", help="Actions secret holding the --key-file value")
     ap.add_argument("--key-file", default=os.environ.get("MVP_ARTIFACT_KEY_FILE"))
     ap.add_argument("--interval", type=float, default=30.0)
     args = ap.parse_args()
