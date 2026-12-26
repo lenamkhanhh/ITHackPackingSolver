@@ -211,6 +211,9 @@ def check_one_marker(instance: Instance, ratio: dict[str, int], placements: list
     plies = sum(sp)
     inst = replace(instance, order={s: int(c) * plies for s, c in ratio.items() if int(c) > 0})
     mid = placements[0].marker_id if marker_id is None and placements else (marker_id or 0)
+    # NestResult placements carry marker_id 0 by contract; the checker requires a positive id, and
+    # Solution.to_output_json writes the Marker's id on every placement, so check under id 1 in that case
+    mid = int(mid) if mid and int(mid) > 0 else 1
     doc = Solution([Marker(mid, dict(ratio), sp, placements)]).to_output_json()
     return check_solution(inst, doc, mode, limits, custom if mode == "free_180" else None, strict=strict)
 
