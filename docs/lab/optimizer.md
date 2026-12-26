@@ -65,6 +65,25 @@ Phép đo trên chỉ gồm 6 bộ khó hơn, sơ đồ 6 bộ và engine cũ, n
 - Sơ đồ 12 bộ (80 s) kém 6 bộ (40 s) 0,96 điểm: trung bình 4 bộ khó × 2 seed.
 - Nới góc trái luật, chỉ để tham khảo (10 bộ × 2 seed, 20 s, sơ đồ 6 bộ): 0/180° 86,34; 0/90/180/270° 86,87; góc bất kỳ 86,36. Không cách nào tới 90 %.
 
+### Tối 26/12: thời gian mua được bao nhiêu
+
+**Vinh chốt: mỗi lượt tính phải dưới 5 phút.** Các lượt dài hơn chỉ để hiểu thuật toán, không nộp.
+
+| Tự chọn góc, 4 CPU | 240 s | Thay đổi | Số cặp |
+|---|---:|---|---:|
+| 285 s, ba chế độ, seed 6 và 7 | 86,40 | 86,53 (+0,12 ± 0,06) | 60 |
+| Trong đó `free_180` | 87,99 | 88,05 (+0,06 ± 0,12) | 20 |
+| 20 phút, `free_180`, một lượt | 88,00 | 88,73 (+0,72 ± 0,14, hơn 10/10 bộ) | 10 |
+| 20 phút, `one_way`, một lượt | 84,80 | 85,31 (+0,47 ± 0,26, hơn 8/10 bộ) | 10 |
+
+- Giữ 240 giây: 285 giây lợi quá ít.
+- `free_180`, lấy lần **may mắn nhất** của mỗi bộ trong khoảng 42 lượt dưới 5 phút: gộp lại 88,84 %. Đây không phải điểm của thuật toán, chỉ cho thấy tầm với của nó.
+- Nếu mọi sơ đồ phụ khít như sơ đồ tốt nhất, `free_180` mới lên khoảng 88,5 %. Phần lớn vải mất nằm trong lòng sơ đồ.
+- Sơ đồ dài và ghép khối: không lợi, xem nhánh `finals/bolt-long`, `docs/lab/long_marker.md`.
+- Xếp mảnh lớn trước: lợi ở 9968 và 228, hòa tính chung, xem nhánh `finals/bolt-lns`, `docs/lab/lns.md`. Đang đo trong cả đơn.
+
+Từng dòng: `gha_240_vs_285.json`, `gha_whole_order_20min.json`.
+
 ## Nén cuối và dồn thời gian
 
 `one_way` và `free_180`, 10 bộ, engine biên dịch riêng, góc 0°.
