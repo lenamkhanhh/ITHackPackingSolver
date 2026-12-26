@@ -54,6 +54,7 @@ class NestRequest:
     warm_start: list[Placement] | None = None      # optional initial layout of the same pieces
     spyrrow_kwargs: dict[str, Any] | None = None   # extra StripPackingConfig arguments (ablations), e.g.
     #                                                {"poly_simpl_tolerance": 0.0002, "early_termination": False}
+    one_way_ids: bool = False                      # bundle_one_way with every set at 0: items of one_way (see build_specs)
     continue_from: "NestResult | None" = None      # earlier result of the same ratio and bundle_k: the engine keeps
     #                                                shrinking it (the stock build takes back its own solutions, it only
     #                                                cannot build one from placements)
@@ -168,8 +169,16 @@ def _clean_ratio(instance: Instance, ratio: Mapping[str, int]) -> dict[str, int]
 
 
 def build_specs(instance: Instance, ratio: Mapping[str, int], mode: str,
-                custom: Mapping[str, int] | None = None, bundle_k: Mapping[str, int] | None = None) -> list[_Spec]:
-    """The spyrrow items of one marker (pure; see module docstring)."""
+                custom: Mapping[str, int] | None = None, bundle_k: Mapping[str, int] | None = None,
+                one_way_ids: bool = False) -> list[_Spec]:
+    """The spyrrow items of one marker (pure; see module docstring).
+
+    one_way_ids: a bundle_one_way split with every set at 0 degrees (k_s = c_s) gets the items of one_way ("id", not
+    "id#s@0"), so a one_way layout can be continued as a bundle layout and the other way round."""
+    if one_way_ids and mode == "bundle_one_way":
+        kk0 = bundle_split.normalize_k({s: int(c) for s, c in ratio.items() if int(c) > 0}, bundle_k)
+        if all(kk0[s] == int(ratio[s]) for s in kk0):
+            mode = "one_way"
     ratio = {s: int(c) for s, c in ratio.items() if int(c) > 0}
     specs: list[_Spec] = []
     base = 0
@@ -325,7 +334,7 @@ def nest_marker(instance: Instance, req: NestRequest) -> NestResult:
     mode = req.mode
     custom = req.custom_piece_angles if mode == "free_180" else None
     kk = bundle_split.normalize_k(ratio, req.bundle_k) if mode == "bundle_one_way" or req.bundle_k is not None else None
-    specs = build_specs(instance, ratio, mode, custom, kk)
+    specs = build_specs(instance, ratio, mode, custom, kk, one_way_ids=req.one_way_ids)
     sp = _load_spyrrow()
     tag = _engine_tag()
     seps = [float(req.sep_mm), max(float(req.sep_mm) * RETRY_SEP_FACTOR, RETRY_SEP_MIN_MM)]

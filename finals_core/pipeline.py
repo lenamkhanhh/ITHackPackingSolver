@@ -176,6 +176,9 @@ class _Opts:
     strategies: list[str] | None = None
     feedback: bool = True
     bundle_split: str = "phase"
+    bundle_sym: bool = True             # max profile, bundle_one_way: a 0 / 180 split and its complement are one problem
+    bundle_one_variant: bool = False    # max profile, bundle_one_way: also nest every set at 0 as one_way (variant "one")
+    free_one_variant: bool = False      # max profile, free_180 without custom angles: the same variant "one"
     slp: bool = True
     single_size_only: bool = False
     max_sets_cap: int | None = None
@@ -869,7 +872,9 @@ def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, 
     `options` (ablation / benchmark knobs, all optional): sep_mm (float, default 0.02), workers (int, default
     os.cpu_count()), strategies (list of cop.STRATEGY_NAMES), feedback (bool, default True: re-MILP with real
     lengths), bundle_split ("balanced" | "phase", default "phase"), slp (bool, default True: SLP finisher),
-    single_size_only (bool), max_sets_cap (int), log_path (str: JSONL events). Extra knobs: parallel (nests run side
+    single_size_only (bool), max_sets_cap (int), log_path (str: JSONL events). Profile max: bundle_sym (bool,
+    default True: never nest a bundle split and its half-turn complement), bundle_one_variant (bool, default False:
+    bundle_one_way also nests one_way layouts), free_one_variant (the same for free_180). Extra knobs: parallel (nests run side
     by side, default min(3, workers // 4)), floor_s (minimum nest seconds per column), feedback_rounds (default 2),
     full_check_all (bool, default True).
 

@@ -29,7 +29,7 @@ from . import nesting
 from .cop.column_gen import Column, generate_columns
 from .cop.milp_planner import CutPlan, plan_signature, solve_cop_milp
 from .cop.surrogate import MODE_BASE_EFF, Surrogate
-from .nesting.bundle_split import phase_variants
+from .nesting.bundle_split import phase_variants, symmetric_variants
 from .nesting.spyrrow_engine import continuable
 from .schema import Instance, Limits, ratio_key, ratio_str
 
@@ -52,6 +52,9 @@ FIRST_SEP_MM = 0.04              # clearance of a nest from scratch; every conti
 SURVIVORS = 3                    # layouts kept per ratio for continuation
 FINISH_SHARE = 0.08              # part of the time kept for shortening the markers of the best plan
 FINISH_MIN_FABRIC = 0.15         # markers with at least this part of the fabric are finished with the engine
+BUNDLE_SYM = True                # bundle_one_way: never nest a split and its complement (one problem turned by 180 degrees)
+BUNDLE_ONE_VARIANT = False       # bundle_one_way: also nest every set at 0 as one_way (variant "one"); run option bundle_one_variant
+FREE_ONE_VARIANT = False         # free_180 (no custom angles): the same variant "one"; run option free_one_variant
 ENGINE = {"poly_simpl_tolerance": 1e-4}      # precise outlines: a layout can be loaded again at a slightly smaller clearance
 
 
@@ -188,8 +191,24 @@ class Search:
     def variants(self) -> tuple[str, ...]:
         """A layout made under a stricter rule is valid in a looser mode and is sometimes shorter."""
         if self.mode == "free_180":
-            return ("free",) if self.run.custom_check else ("free", "bundle")
-        return ("bundle",) if self.mode == "bundle_one_way" else ("one",)
+            if self.run.custom_check:
+                return ("free",)
+            return ("free", "bundle", "one") if self.opt("free_one_variant", FREE_ONE_VARIANT) else ("free", "bundle")
+        if self.mode == "bundle_one_way":
+            return ("bundle", "one") if self.opt("bundle_one_variant", BUNDLE_ONE_VARIANT) else ("bundle",)
+        return ("one",)
+
+    def opt(self, name: str, default: Any) -> Any:
+        """A run option of the optimizer; the module constant when the run does not set it."""
+        return getattr(self.run.opts, name, default)
+
+    def splits(self, key: tuple) -> list[dict[str, int]]:
+        """The 0 / 180 splits a ratio cycles through. In bundle_one_way a split and its complement are one problem."""
+        ratio = dict(key)
+        if self.mode == "bundle_one_way" and self.opt("bundle_sym", BUNDLE_SYM):
+            covered = (dict(ratio),) if "one" in self.variants() else ()      # every set at 0 is nested as one_way
+            return symmetric_variants(ratio, 4, exclude=covered)
+        return phase_variants(ratio, 4)
 
     def choose_variant(self) -> str:
         """Two rounds over every variant, then the best average gets 3 of 4 nests."""
@@ -217,8 +236,10 @@ class Search:
             task.parent.tries += 1                           # taken back when the continuation helps
             task.bundle_k = task.parent.result.meta.get("bundle_k")
             task.variant = self.variants()[0]                # the loosest rule of the mode
-        elif task.variant == "bundle" or self.variants() == ("free", "bundle"):
-            options = phase_variants(dict(key), 4)
+            if task.bundle_k is None and task.variant == "bundle":
+                task.bundle_k = dict(key)                    # a one_way layout is the split with every set at 0
+        elif task.variant == "bundle" or (self.mode == "free_180" and not self.run.custom_check and task.variant == "free"):
+            options = self.splits(key)
             i = self.phase_next.get(key, 0)
             self.phase_next[key] = i + 1
             task.bundle_k = options[i % len(options)]
@@ -231,6 +252,7 @@ class Search:
             ratio=dict(key), mode=mode, time_s=max(1.0, time_s), seed=seed,
             sep_mm=max(FIRST_SEP_MM, self.run.opts.sep_mm), workers=self.threads, max_len=self.table,
             custom_piece_angles=self.run.custom_check if mode == "free_180" else None, bundle_k=bundle_k,
+            one_way_ids=mode == "bundle_one_way" and "one" in self.variants(),
             continue_from=parent.result if parent else None, spyrrow_kwargs=ENGINE))
 
     def execute(self, task: Task) -> Any:
@@ -434,3 +456,4 @@ class Search:
             add(plan, f"alternative_{len(out)}")
             rest.pop(max(plan.markers, key=lambda m: m.plies * m.est_len).column.key, None)
         return out
+
