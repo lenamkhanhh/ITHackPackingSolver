@@ -275,7 +275,7 @@ class Search:
             task.bundle_k = task.parent.result.meta.get("bundle_k")
             task.variant = self.variants()[0]                # the loosest rule of the mode
         elif task.variant == "bundle" or self.variants() == ("free", "bundle"):
-            if self.mode in MIXED_SPLITS:
+            if self.mode in MIXED_SPLITS and self.max_sets <= SETS_RANGE[1]:       # tiny kits (example 2) do worse with it
                 options = mixed_splits(dict(key), {s: self.inst.kit_area(s) for s, _ in key})
             else:
                 options = phase_variants(dict(key), 4)

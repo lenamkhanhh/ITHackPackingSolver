@@ -40,4 +40,8 @@ Lô quyết định: thắng 49/80 cặp, 8/10 đơn tốt hơn. Hai đơn kém 
 
 Sơ đồ rất nhiều bộ (ví dụ 2 của đề: 37/50/46/37) có hàng triệu cách chia. Khi vượt `MAX_SPLITS` = 20.000 cách, chương trình không duyệt hết mà lấy từ danh sách cũ, bỏ các cách mọi bộ cùng một chiều.
 
+### Rập tí hon: giữ danh sách cũ
+
+Khi phần mềm cho phép hơn 16 bộ một sơ đồ (bộ rập rất nhỏ như ví dụ 2 của đề), chương trình dùng danh sách cũ. Trên ví dụ 2, 2 luồng, laptop dùng chung, danh sách trộn kém hơn ở 7 trong 9 seed và mức giờ đã so một lần (ví dụ 30 giây: 68,6 và 70,5 so với 78,5 và 81,1 %). Mẫu nhỏ và dao động mạnh, chưa rõ nguyên nhân. Mười bộ chính thức cho 7 đến 12 bộ một sơ đồ nên không bị ảnh hưởng.
+
 Đã thử thêm "đua một cặp" (giác một sơ đồ theo cả hai cách, xếp mảnh lớn trước chỉ được dùng khi ngắn hơn rõ) trên nền danh sách trộn: +0,10 ± 0,15 (40 cặp), không giữ.

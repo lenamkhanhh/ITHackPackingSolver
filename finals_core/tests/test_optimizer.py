@@ -213,7 +213,7 @@ def test_mixed_splits_only_in_the_modes_listed(monkeypatch, on):
     inst = order({"S": 20, "M": 20, "L": 10, "XL": 10})
     ratio = {"S": 2, "M": 2, "L": 1, "XL": 1}
     for mode in ("one_way", "bundle_one_way", "free_180"):
-        run = pipeline._Run(inst, mode, None, profile="max", seed=1, custom_piece_angles=None, time_budget_s=60.0,
+        run = pipeline._Run(inst, mode, Limits(max_sets=6), profile="max", seed=1, custom_piece_angles=None, time_budget_s=60.0,
                             progress=None, options={"workers": 4})
         search = optimizer.Search(run, 60.0)
         used = [search.make_task(ratio_key(ratio)).bundle_k for _ in range(4)]
@@ -229,8 +229,19 @@ def test_mixed_splits_only_in_the_modes_listed(monkeypatch, on):
 def test_exact_order_with_mixed_splits(fake_engine, monkeypatch, mode):
     monkeypatch.setattr(optimizer, "MIXED_SPLITS", frozenset({mode}))
     inst = order({"S": 13, "M": 29, "XL": 1})
-    res = solve(inst, mode)
+    res = solve(inst, mode, Limits(max_sets=6))
     assert res.best.valid and check_solution(inst, res.best.solution.to_output_json(), mode, strict=True).ok
+
+
+def test_tiny_kits_keep_the_old_directions(monkeypatch):
+    """Example 2 puts up to 170 sets into one marker. The mixed list made it clearly worse there."""
+    monkeypatch.setattr(optimizer, "mixed_splits", lambda *a: pytest.fail("mixed list used for a tiny kit"))
+    run = pipeline._Run(load_instance(EX2_INPUT, "example"), "bundle_one_way", None, profile="max", seed=0,
+                        custom_piece_angles=None, time_budget_s=30.0, progress=None, options={"workers": 2})
+    search = optimizer.Search(run, 30.0)
+    key = search.first_ratios()[0]
+    assert search.max_sets > optimizer.SETS_RANGE[1]
+    assert search.make_task(key).bundle_k == optimizer.phase_variants(dict(key), 4)[0]
 
 
 def test_engine_failure_still_gives_a_valid_plan(monkeypatch):
