@@ -25,6 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Callable, Mapping, Sequence
 
 from . import checker, cop, nesting, optimizer
+from .cop.column_gen import Column
 from .nesting.finisher import finish_marker
 from .schema import (DEFAULT_SEP_MM, MODES, Instance, Limits, Marker, Placement, Solution, load_instance,
                      make_placement, marker_length, ratio_key, ratio_str, rotate_instance, size_sort_key, write_json)
@@ -802,7 +803,34 @@ class _Run:
             return None
         sol = Solution([done.get(m.marker_id, m) for m in best.solution.markers], meta=dict(best.solution.meta))
         pr = self.grade(sol, best.strategy + "+finish", composed=False, notes={"finished_markers": sorted(done)})
-        return pr if pr.valid and pr.fabric_mm < best.fabric_mm - 1e-6 else None
+        if not pr.valid or pr.fabric_mm >= best.fabric_mm - 1e-6:
+            return None
+        return self.replan(pr) or pr
+
+    def replan(self, best: PlanResult) -> PlanResult | None:
+        """Share the plies out again: the finished markers are shorter than when the plan was made. Every layout nested
+        so far may be used. None unless the new plan is valid and takes less fabric."""
+        placed = {k: r.placements for k, r in self.layouts.items() if self.colchk[k][0]}
+        length = {k: self.length[k] for k in placed}
+        for m in best.solution.markers:
+            key = ratio_key(m.ratio)
+            placed[key], length[key] = m.placements, m.length
+        cols = []
+        for k, mm in length.items():
+            area = self.inst.ratio_area(dict(k))
+            cols.append(Column(dict(k), k, sum(c for _, c in k), area, mm, area / (self.inst.W * mm), mm))
+        plan = optimizer.least_fabric(self.inst, cols, self.eff, seconds=min(0.6, 0.2 * self.left()), gap=1e-6,
+                                      name=best.strategy, known=set(length))
+        if plan is None or plan.est_fabric_mm >= best.fabric_mm - 1e-3:
+            return None
+        markers = [Marker(i, dict(pm.ratio), list(pm.spreads),
+                          [replace(p, marker_id=i) for p in placed[ratio_key(pm.ratio)]])
+                   for i, pm in enumerate(plan.markers, start=1)]
+        pr = self.grade(Solution(markers, meta=dict(best.solution.meta)), best.strategy + "+replan", composed=False)
+        if not pr.valid or pr.fabric_mm >= best.fabric_mm - 1e-6:
+            return None
+        self.emit("replan", gain_mm=round(best.fabric_mm - pr.fabric_mm, 3), markers=len(markers))
+        return pr
 
     def finish(self) -> SolveResult:
         t = time.perf_counter()

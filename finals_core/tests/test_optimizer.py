@@ -2,15 +2,16 @@
 valid) with an artificial seed-dependent shortfall, so the tests exercise the search and not spyrrow."""
 from __future__ import annotations
 
+from dataclasses import replace
 import threading
 import time
 
 import pytest
 
-from finals_core import nesting
+from finals_core import nesting, pipeline
 from finals_core.checker import check_solution
 from finals_core.pipeline import choose_theta, nest_single_marker, solve_order
-from finals_core.schema import Limits, Solution, load_instance, rotate_instance
+from finals_core.schema import Limits, Marker, Solution, load_instance, make_placement, ratio_key, rotate_instance
 from finals_core.tests.conftest import EX1_INPUT, EX2_INPUT
 
 SQUARE = [[0, 0], [100, 0], [100, 100], [0, 100]]
@@ -143,6 +144,38 @@ def test_finished_plan_is_valid_and_never_longer(fake_engine):
     plain = next(p for p in res.plans if p.strategy == "max_efficiency")
     assert res.best.fabric_mm <= plain.fabric_mm + 1e-6
     assert check_solution(inst, res.best.solution.to_output_json(), "bundle_one_way").ok
+
+
+def test_plies_are_shared_out_again_after_the_finisher():
+    """10 S and 12 M. With M at 150 mm too long the best plan is 10 x (S + M) and 2 x M. The finisher takes the 150 mm
+    away, and now single sizes need 500 mm less than that plan: 12 x M and 10 x S."""
+    inst = order({"S": 10, "M": 12})
+    run = pipeline._Run(inst, "free_180", None, profile="max", seed=0, custom_piece_angles=None, time_budget_s=30.0,
+                        progress=None, options={"workers": 1})
+    run.eff = Limits(max_plies=100)
+
+    def layout(ratio, extra):
+        r = nesting.shelf_nest(inst, nesting.NestRequest(ratio, "free_180", 1.0))
+        single = nesting.shelf_nest(inst, nesting.NestRequest({"M": 1}, "free_180", 1.0)).length
+        dx = sum(ratio.values()) * single + extra - r.length
+        moved = [make_placement(inst.piece(p.size, p.piece_id), p.angle, p.tx + dx, p.ty, set_id=p.set_id) for p in r.placements]
+        return replace(r, placements=moved, length=r.length + dx)
+
+    for ratio, extra in (({"S": 1, "M": 1}, 100.0), ({"M": 1}, 150.0), ({"S": 1}, 50.0)):
+        key, r = ratio_key(ratio), layout(ratio, extra)
+        run.layouts[key], run.length[key], run.colchk[key] = r, r.length, (True, [], set())
+
+    def marker(i, ratio, plies, placements):
+        return Marker(i, ratio, [plies], [replace(p, marker_id=i) for p in placements])
+
+    finished = [marker(1, {"S": 1, "M": 1}, 10, run.layouts[ratio_key({"S": 1, "M": 1})].placements),
+                marker(2, {"M": 1}, 2, layout({"M": 1}, 0.0).placements)]
+    before = run.grade(Solution(finished), "x", composed=False)
+    after = run.replan(before)
+    assert before.valid and after.valid
+    assert before.fabric_mm - after.fabric_mm == pytest.approx(500.0, abs=1e-6)
+    assert {ratio_key(m.ratio): m.plies for m in after.solution.markers} == {(("M", 1),): 12, (("S", 1),): 10}
+    assert run.replan(after) is None
 
 
 def test_engine_failure_still_gives_a_valid_plan(monkeypatch):
