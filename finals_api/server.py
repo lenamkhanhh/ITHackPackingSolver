@@ -1,6 +1,6 @@
 """Serve finals_web and run the solver behind it.
 
-    python -m finals_api [--port 8150]
+    python -m finals_api [--port 8151]
 
     POST   /api/jobs             start a job (or queue it), returns {"id"}
     GET    /api/jobs/ID          state, queue position, best result so far (numbers only); the plans once ready
@@ -266,7 +266,7 @@ def keep_awake() -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m finals_api", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--port", type=int, default=8150)
+    ap.add_argument("--port", type=int, default=8151)
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     jobs = Jobs()
