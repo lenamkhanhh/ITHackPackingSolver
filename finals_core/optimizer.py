@@ -50,6 +50,8 @@ FRESH_NESTS = 6                  # nests from scratch before a ratio starts cont
 FRESH_EVERY = 6                  # ... and then one of this many still starts from scratch
 FIRST_SEP_MM = 0.04              # clearance of a nest from scratch; every continuation asks for a little less
 SURVIVORS = 3                    # layouts kept per ratio for continuation
+FINISH_SHARE = 0.08              # part of the time kept for shortening the markers of the best plan
+FINISH_MIN_FABRIC = 0.15         # markers with at least this part of the fabric are finished with the engine
 ENGINE = {"poly_simpl_tolerance": 1e-4}      # precise outlines: a layout can be loaded again at a slightly smaller clearance
 
 

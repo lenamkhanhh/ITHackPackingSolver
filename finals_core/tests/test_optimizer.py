@@ -38,7 +38,7 @@ def fake_engine(monkeypatch):
 
 
 def solve(inst, mode="free_180", limits=None, budget=3.0, **kw):
-    return solve_order(inst, mode, limits, profile="max", time_budget_s=budget, options={"workers": 4, "slp": False}, **kw)
+    return solve_order(inst, mode, limits, profile="max", time_budget_s=budget, options={"workers": 4, "slp": kw.pop("slp", False)}, **kw)
 
 
 @pytest.mark.parametrize("mode", ["one_way", "bundle_one_way", "free_180"])
@@ -135,6 +135,14 @@ def test_stop_returns_complete_plans_at_once(monkeypatch):
     res = solve(order({"S": 60, "M": 90, "L": 45}), budget=60.0, stop=stop)
     assert time.perf_counter() - t < 4.0
     assert len(res.plans) >= 3 and all(p.valid for p in res.plans)
+
+
+def test_finished_plan_is_valid_and_never_longer(fake_engine):
+    inst = order({"S": 60, "M": 90, "L": 45})
+    res = solve(inst, "bundle_one_way", budget=5.0, slp=True)
+    plain = next(p for p in res.plans if p.strategy == "max_efficiency")
+    assert res.best.fabric_mm <= plain.fabric_mm + 1e-6
+    assert check_solution(inst, res.best.solution.to_output_json(), "bundle_one_way").ok
 
 
 def test_engine_failure_still_gives_a_valid_plan(monkeypatch):

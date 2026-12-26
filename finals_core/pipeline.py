@@ -24,7 +24,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Callable, Mapping, Sequence
 
-from . import checker, cop, nesting
+from . import checker, cop, nesting, optimizer
+from .nesting.finisher import finish_marker
 from .schema import (DEFAULT_SEP_MM, MODES, Instance, Limits, Marker, Placement, Solution, load_instance,
                      make_placement, marker_length, ratio_key, ratio_str, rotate_instance, size_sort_key, write_json)
 from .optimizer import Search
@@ -586,8 +587,8 @@ class _Run:
         self.reserve = max(1.0, 0.04 * self.budget)
         self.eff = Limits(self.user.max_plies or cop.strategies.PRACTICAL_PLIES, self.user.max_sets,
                           self.user.max_table_len)
-        slp = 0.05 * self.budget if self.opts.slp else 0.0
-        search = Search(self, self.budget - self.reserve - slp)
+        finisher = optimizer.FINISH_SHARE * self.budget if self.opts.slp else 0.0
+        search = Search(self, self.budget - self.reserve - finisher)
         search.optimise()
         for key, e in search.pool.items():
             if e.best is not None:
@@ -774,6 +775,35 @@ class _Run:
             return pr
         return None
 
+    def finisher_pass(self, best: PlanResult) -> PlanResult | None:
+        """Profile "max": shorten the markers of the best plan. Every marker gets the quick exact LP; the ones holding
+        most of the fabric also get the engine, for a time in proportion to their fabric."""
+        t_start = self.elapsed()
+        end = self.budget - 0.5 * self.reserve
+        order = sorted(best.solution.markers, key=lambda m: -(m.plies * m.length))
+        fabric = sum(m.plies * m.length for m in order)
+        heavy = [m for m in order if m.plies * m.length >= optimizer.FINISH_MIN_FABRIC * fabric]
+        light = [m for m in order if m not in heavy]
+        done: dict[int, Marker] = {}
+        for i, m in enumerate([*light, *heavy]):
+            left = end - self.elapsed()
+            if left < 1.0:
+                break
+            engine = m in heavy and not self.stop.is_set()          # asked to stop: only the quick step
+            rest = sum(h.plies * h.length for h in heavy[heavy.index(m):]) if engine else 0.0
+            seconds = left * m.plies * m.length / rest if engine else min(1.5, 0.15 * left)
+            inst1 = replace(self.inst, order={s: int(c) * m.plies for s, c in m.ratio.items()})
+            new = finish_marker(inst1, m, self.mode, time_s=seconds, workers=self.opts.workers, seed=self.seed * 1000 + i,
+                                custom_piece_angles=self.custom_check, engine=engine)
+            if new.length < m.length - 1e-6 and self.check_marker(m.ratio, new.placements, m.spreads)[0]:
+                done[m.marker_id] = new
+        self.timings["slp_s"] = self.elapsed() - t_start
+        if not done:
+            return None
+        sol = Solution([done.get(m.marker_id, m) for m in best.solution.markers], meta=dict(best.solution.meta))
+        pr = self.grade(sol, best.strategy + "+finish", composed=False, notes={"finished_markers": sorted(done)})
+        return pr if pr.valid and pr.fabric_mm < best.fabric_mm - 1e-6 else None
+
     def finish(self) -> SolveResult:
         t = time.perf_counter()
         results = self.evaluate_all() if self.cands else []
@@ -786,9 +816,9 @@ class _Run:
                 for p in plans:
                     self.full_check(p)
         self.timings["check_s"] = time.perf_counter() - t
-        if plans and plans[0].valid and self.opts.slp and not self.stop.is_set() and not self.fallback_used and self.left() > 0.5 * self.reserve + 1.5:
+        if plans and plans[0].valid and self.opts.slp and not self.fallback_used and self.left() > 0.5 * self.reserve + 1.5:
             try:
-                better = self.slp_pass(plans[0])
+                better = (self.finisher_pass if self.profile == "max" else self.slp_pass)(plans[0])
             except Exception as exc:  # noqa: BLE001
                 self.err("slp_pass", exc)
                 better = None
