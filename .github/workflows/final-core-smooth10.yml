@@ -1,0 +1,64 @@
+name: Final Core · Smooth10 · 290s
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        case:
+          - smooth_01_228
+          - smooth_02_232161
+          - smooth_03_282626
+          - smooth_04_44720
+          - smooth_05_54304
+          - smooth_06_9968
+          - smooth_07_IN51
+          - smooth_08_PPJ-QJM-002-100CT
+          - smooth_09_V3207-BLUE
+          - smooth_10_Z80252
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 93814d9c74700c8ac1ab49c764f4bd478678bc69
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.lock.txt
+      - name: Solve and grade one order
+        env:
+          BENCH_CASE: ${{ matrix.case }}
+        run: |
+          python -u experiments/smooth10/run_case.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.case }}
+          path: bench-output/
+          if-no-files-found: error
+
+  summary:
+    if: always()
+    needs: benchmark
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 93814d9c74700c8ac1ab49c764f4bd478678bc69
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: smooth_*
+          path: results
+      - run: python experiments/smooth10/summarize.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmark-summary
+          path: results/summary.csv
