@@ -214,6 +214,7 @@ class Search:
         self.fallbacks = 0                                   # nests meant to be big pieces first that were made without
         self.mix = self.legs and LEGS_MIX and not LEGS_RACE and self.mode == "one_way"
         self.way_started, self.way_results = [0, 0], ([], [])          # LEGS_MIX: engine alone, big pieces first
+        self.way_failed = [0, 0]
         self.phase_next: dict[tuple, int] = {}
         self.variant_scores: dict[str, list[float]] = {v: [] for v in self.variants()}
         self.incumbent: CutPlan | None = None
@@ -307,10 +308,12 @@ class Search:
     def legs_first(self) -> bool:
         """LEGS_MIX: big pieces first for the next nest from scratch? Both ways are tried on this very order."""
         begun = self.way_started
-        if min(begun) < LEGS_TRIALS:
-            way = begun[1] < begun[0]
-        elif min(len(r) for r in self.way_results) < 2:
-            way = begun[1] <= begun[0]
+        good = [n - f for n, f in zip(begun, self.way_failed)]                 # finished or still running
+        given_up = [f >= max(LEGS_TRIALS, len(r)) for f, r in zip(self.way_failed, self.way_results)]
+        if any(given_up):
+            way = given_up[0] and not given_up[1]
+        elif min(len(r) for r in self.way_results) < LEGS_TRIALS:
+            way = good[1] < good[0]
         else:
             plain, big = (statistics.fmean(L / self.model.length(k) for k, L in r) for r in self.way_results)
             way = (big < plain) != (sum(begun) % 5 == 4)
@@ -347,13 +350,16 @@ class Search:
     def entry(self, key: tuple) -> Entry:
         return self.pool.setdefault(key, Entry(key))
 
+    def valid(self, key: tuple, result: Any) -> bool:
+        ok, _why, codes = self.run.check_marker(dict(key), result.placements)
+        return ok or codes == {"limit_length"}               # too long for the table: kept, a later seed may fit
+
     def offer(self, key: tuple, result: Any) -> bool:
         """Keep `result` when it is shorter and passes the strict check of this order's own mode."""
         e = self.entry(key)
         if not result.placements or result.length >= e.length:
             return False
-        ok, _why, codes = self.run.check_marker(dict(key), result.placements)
-        if not ok and codes != {"limit_length"}:             # too long for the table: kept, a later seed may fit
+        if not self.valid(key, result):
             return False
         e.best, e.length = result, result.length
         return True
@@ -366,6 +372,7 @@ class Search:
         except Exception as exc:  # noqa: BLE001 - one failed nest never stops the search
             if task.parent is None:
                 e.failures += 1
+                self.way_failed[task.legs] += 1
             else:
                 e.alive = [a for a in e.alive if a is not task.parent]
             self.run.err(f"nest {ratio_str(dict(task.key))}", exc)
@@ -373,8 +380,10 @@ class Search:
         self.run.n_nests += 1
         if task.parent is None:
             self.variant_scores[task.variant].append(result.length / self.model.length(task.key))
-            if self.mix:
+            if self.mix and self.valid(task.key, result):
                 self.judge(task, result)
+            elif self.mix:
+                self.way_failed[task.legs] += 1
         elif result.length < task.parent.result.length * (1.0 - 1e-4):
             task.parent.tries -= 1
         return self.learn(task.key, result, fresh=task.parent is None)

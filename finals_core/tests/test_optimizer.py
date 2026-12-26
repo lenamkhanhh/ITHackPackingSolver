@@ -348,6 +348,34 @@ def test_engine_failure_still_gives_a_valid_plan(monkeypatch):
     assert res.best.valid and time.perf_counter() - t < 6.0
 
 
+def test_mix_counts_finished_and_running_nests(mix):
+    search = mix()
+    tasks = [begin(search) for _ in range(8)]
+    assert [t.legs for t in tasks] == [False, True] * 4      # nothing is finished: still alternating
+    for t in tasks[:5]:
+        end(search, t, 0.95 if t.legs else 1.0)
+    assert not begin(search).legs                            # 3 and 2 finished, 4 and 4 with those running
+
+
+def test_mix_failed_and_invalid_nests_do_not_block(mix, monkeypatch):
+    def ways(search, broken):
+        out = []
+        for _ in range(12):
+            task = begin(search)
+            out.append(end(search, task, error=nesting.NestError("no layout") if task.legs in broken else None))
+        return out
+
+    got = ways(mix(), {False})
+    assert got.count(False) == 3 and all(got[-5:])
+    got = ways(mix(), {True})
+    assert got.count(True) == 3 and not any(got[-5:])
+    assert not any(ways(mix(), {True, False})[-5:])          # no way works: the plain one goes on
+    search = mix()
+    monkeypatch.setattr(search.run, "check_marker", lambda *a, **kw: (False, ["overlap"], {"overlap"}))
+    end(search, begin(search))
+    assert search.way_results == ([], []) and search.way_failed == [1, 0]
+
+
 @pytest.mark.parametrize("doc, mode, budget, at_least", [(EX1_INPUT, "bundle_one_way", 8.0, 80.0),
                                                          (EX2_INPUT, "free_180", 30.0, 85.0)])
 def test_real_engine_on_the_statement_examples(doc, mode, budget, at_least):
