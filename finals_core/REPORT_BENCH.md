@@ -217,6 +217,119 @@ Longest runs:
 | 228 | free_180 | 19.21 | 19.99 | False | True |
 | 44720 | bundle_one_way | 19.14 | 20.21 | False | True |
 
+## Gate 1: `demo_fast_r3` (demo_fast)
+
+33/33 runs valid (11 cases x 3 modes), 0 invalid, 0 timeouts. Strict + official checker, re-graded by the harness. git fc1ab7ff, seed 0, started 2026-12-26 13:55:57, complete=True.
+
+| case | mode | valid | status | violations | markers | spreads | fabric m | eta % | proc s | wall s | best strategy | plans | proposed limits (plies / sets / len) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 228 | one_way | yes | OK |  | 5 | 5 | 789.10 | 75.99 | 17.88 | 18.41 | measured_only+post | 5 | plies=100 / sets=7 / table_len=8500.0 |
+| 228 | bundle_one_way | yes | OK |  | 3 | 3 | 752.79 | 79.66 | 18.44 | 18.97 | measured_only+post | 5 | plies=100 / sets=7 / table_len=8500.0 |
+| 228 | free_180 | yes | OK |  | 5 | 6 | 721.54 | 83.11 | 18.95 | 19.50 | measured_only+post+slp | 6 | plies=100 / sets=7 / table_len=8000.0 |
+| 232161 | one_way | yes | OK |  | 5 | 6 | 732.91 | 81.73 | 19.09 | 19.62 | min_markers+fb+slp | 5 | plies=100 / sets=8 / table_len=5500.0 |
+| 232161 | bundle_one_way | yes | OK |  | 6 | 7 | 721.18 | 83.06 | 18.83 | 19.37 | measured_only+post | 6 | plies=100 / sets=8 / table_len=5500.0 |
+| 232161 | free_180 | yes | OK |  | 5 | 5 | 717.48 | 83.49 | 19.16 | 19.75 | measured_only+post | 6 | plies=100 / sets=8 / table_len=5500.0 |
+| 282626 | one_way | yes | OK |  | 3 | 3 | 712.03 | 84.45 | 18.41 | 19.25 | measured_only+slp | 7 | plies=100 / sets=7 / table_len=9500.0 |
+| 282626 | bundle_one_way | yes | OK |  | 5 | 5 | 693.79 | 86.67 | 18.54 | 19.15 | measured_only+post | 7 | plies=100 / sets=7 / table_len=9000.0 |
+| 282626 | free_180 | yes | OK |  | 3 | 3 | 688.26 | 87.37 | 18.17 | 18.70 | min_markers+fb | 9 | plies=100 / sets=7 / table_len=9000.0 |
+| 44720 | one_way | yes | OK |  | 4 | 4 | 706.05 | 85.36 | 18.28 | 18.84 | min_markers | 5 | plies=100 / sets=7 / table_len=11500.0 |
+| 44720 | bundle_one_way | yes | OK |  | 5 | 5 | 727.19 | 82.88 | 18.61 | 19.20 | measured_only+post | 9 | plies=100 / sets=7 / table_len=11000.0 |
+| 44720 | free_180 | yes | OK |  | 3 | 3 | 708.63 | 85.05 | 17.94 | 18.46 | min_markers+fb | 5 | plies=100 / sets=7 / table_len=11000.0 |
+| 54304 | one_way | yes | OK |  | 5 | 5 | 711.39 | 84.04 | 18.55 | 19.12 | measured_only+post+slp | 7 | plies=100 / sets=7 / table_len=6000.0 |
+| 54304 | bundle_one_way | yes | OK |  | 3 | 3 | 707.30 | 84.53 | 18.98 | 19.50 | high_eff_ratio+fb+slp | 6 | plies=100 / sets=7 / table_len=6000.0 |
+| 54304 | free_180 | yes | OK |  | 3 | 4 | 702.14 | 85.15 | 18.31 | 18.84 | measured_only+slp | 8 | plies=100 / sets=7 / table_len=6000.0 |
+| 9968 | one_way | yes | OK |  | 3 | 3 | 880.02 | 74.26 | 17.98 | 18.46 | balanced_factory | 6 | plies=100 / sets=6 / table_len=7500.0 |
+| 9968 | bundle_one_way | yes | OK |  | 2 | 3 | 823.51 | 79.35 | 17.86 | 18.37 | min_markers+fb+slp | 8 | plies=100 / sets=6 / table_len=7500.0 |
+| 9968 | free_180 | yes | OK |  | 3 | 3 | 804.61 | 81.22 | 18.09 | 18.59 | high_eff_ratio+slp | 8 | plies=100 / sets=6 / table_len=7000.0 |
+| IN51 | one_way | yes | OK |  | 4 | 4 | 716.24 | 84.36 | 18.29 | 18.78 | measured_only+post+slp | 7 | plies=100 / sets=6 / table_len=9500.0 |
+| IN51 | bundle_one_way | yes | OK |  | 3 | 3 | 704.13 | 85.81 | 17.82 | 18.31 | min_markers | 5 | plies=100 / sets=6 / table_len=9500.0 |
+| IN51 | free_180 | yes | OK |  | 4 | 4 | 690.50 | 87.50 | 18.14 | 18.66 | balanced_factory+slp | 7 | plies=100 / sets=6 / table_len=9000.0 |
+| PPJ-QJM-002-100CT | one_way | yes | OK |  | 4 | 4 | 744.48 | 80.39 | 18.30 | 18.81 | high_eff_ratio+fb+slp | 5 | plies=100 / sets=8 / table_len=7000.0 |
+| PPJ-QJM-002-100CT | bundle_one_way | yes | OK |  | 6 | 6 | 715.24 | 83.67 | 18.25 | 18.75 | measured_only+slp | 5 | plies=100 / sets=8 / table_len=7000.0 |
+| PPJ-QJM-002-100CT | free_180 | yes | OK |  | 2 | 3 | 697.68 | 85.78 | 18.21 | 18.72 | measured_only+post | 6 | plies=100 / sets=8 / table_len=7000.0 |
+| V3207-BLUE | one_way | yes | OK |  | 3 | 3 | 783.80 | 76.61 | 18.42 | 18.95 | min_markers+fb | 8 | plies=100 / sets=8 / table_len=6500.0 |
+| V3207-BLUE | bundle_one_way | yes | OK |  | 3 | 3 | 749.71 | 80.10 | 18.34 | 18.89 | min_markers+fb+slp | 7 | plies=100 / sets=8 / table_len=6500.0 |
+| V3207-BLUE | free_180 | yes | OK |  | 3 | 4 | 734.02 | 81.81 | 18.20 | 18.73 | balanced_factory+fb | 8 | plies=100 / sets=8 / table_len=6500.0 |
+| Z80252 | one_way | yes | OK |  | 3 | 4 | 686.22 | 87.69 | 18.08 | 18.60 | balanced_factory+slp | 5 | plies=100 / sets=6 / table_len=4500.0 |
+| Z80252 | bundle_one_way | yes | OK |  | 4 | 5 | 684.41 | 87.92 | 18.83 | 19.38 | min_markers+fb | 7 | plies=100 / sets=6 / table_len=4500.0 |
+| Z80252 | free_180 | yes | OK |  | 4 | 4 | 680.11 | 88.48 | 19.17 | 19.73 | measured_only | 8 | plies=100 / sets=6 / table_len=4000.0 |
+| dev3-105-pcs | one_way | yes | OK |  | 1 | 1 | 40.15 | 93.40 | 18.17 | 18.66 | max_synergy_long | 5 | plies=100 / sets=16 / table_len=6500.0 |
+| dev3-105-pcs | bundle_one_way | yes | OK |  | 1 | 1 | 40.16 | 93.36 | 18.76 | 19.24 | max_synergy_long | 6 | plies=100 / sets=16 / table_len=6500.0 |
+| dev3-105-pcs | free_180 | yes | OK |  | 2 | 2 | 41.01 | 91.43 | 17.03 | 17.52 | measured_only+slp | 8 | plies=100 / sets=16 / table_len=6500.0 |
+
+### Order efficiency per case (eta %), `demo_fast_r3` (demo_fast)
+
+| case | one_way | bundle_one_way | free_180 |
+|---|---|---|---|
+| 228 | 75.99 | 79.66 | 83.11 |
+| 232161 | 81.73 | 83.06 | 83.49 |
+| 282626 | 84.45 | 86.67 | 87.37 |
+| 44720 | 85.36 | 82.88 | 85.05 |
+| 54304 | 84.04 | 84.53 | 85.15 |
+| 9968 | 74.26 | 79.35 | 81.22 |
+| IN51 | 84.36 | 85.81 | 87.50 |
+| PPJ-QJM-002-100CT | 80.39 | 83.67 | 85.78 |
+| V3207-BLUE | 76.61 | 80.10 | 81.81 |
+| Z80252 | 87.69 | 87.92 | 88.48 |
+| dev3-105-pcs | 93.40 | 93.36 | 91.43 |
+
+### eta_all per mode and overall, `demo_fast_r3` (demo_fast)
+
+eta_all = sum of order areas / sum of (W x fabric), valid runs only (statement section 7).
+
+| scope | cases | invalid | timeouts | infeasible | unknown | eta_all % | mean eta % | min eta % | min at | fabric m | total proc s | max proc s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| one_way | 11 | 0 | 0 | 0 | 0 | 81.32 | 82.57 | 74.26 | 9968/one_way | 7502.39 | 201.45 | 19.09 |
+| bundle_one_way | 11 | 0 | 0 | 0 | 0 | 83.32 | 84.27 | 79.35 | 9968/bundle_one_way | 7319.42 | 203.25 | 18.98 |
+| free_180 | 11 | 0 | 0 | 0 | 0 | 84.87 | 85.49 | 81.22 | 9968/free_180 | 7185.99 | 201.36 | 19.17 |
+| ALL | 33 | 0 | 0 | 0 | 0 | 83.14 | 84.11 | 74.26 | 9968/one_way | 22007.80 | 606.07 | 19.17 |
+
+### Total processing time, `demo_fast_r3` (demo_fast)
+
+| scope | total proc s | total proc min | max per case s |
+|---|---|---|---|
+| one_way | 201.45 | 3.36 | 19.09 |
+| bundle_one_way | 203.25 | 3.39 | 18.98 |
+| free_180 | 201.36 | 3.36 | 19.17 |
+| ALL | 606.07 | 10.10 | 19.17 |
+
+### Top bottlenecks, `demo_fast_r3` (demo_fast)
+
+Lowest-eta cases:
+
+| case | mode | eta % | fabric m | markers | best strategy |
+|---|---|---|---|---|---|
+| 9968 | one_way | 74.26 | 880.02 | 3 | balanced_factory |
+| 228 | one_way | 75.99 | 789.10 | 5 | measured_only+post |
+| V3207-BLUE | one_way | 76.61 | 783.80 | 3 | min_markers+fb |
+| 9968 | bundle_one_way | 79.35 | 823.51 | 2 | min_markers+fb+slp |
+| 228 | bundle_one_way | 79.66 | 752.79 | 3 | measured_only+post |
+
+Markers wasting the most fabric (waste m = fabric m x (1 - eta)):
+
+| case | mode | marker | ratio | plies | length m | eta % | waste m |
+|---|---|---|---|---|---|---|---|
+| 228 | one_way | 1 | L2-M2-S2-XL1 | 94 | 6.78 | 76.54 | 149.61 |
+| 9968 | bundle_one_way | 1 | L1-M1-S1-XL1 | 190 | 3.81 | 79.82 | 146.12 |
+| 228 | free_180 | 1 | L1-M2-S2-XL1 | 121 | 5.27 | 83.66 | 104.23 |
+| V3207-BLUE | one_way | 1 | L2-M1-S1-XL2 | 100 | 4.38 | 77.07 | 100.33 |
+| 232161 | one_way | 1 | L2-M2-S3-XL1 | 130 | 4.37 | 82.36 | 100.26 |
+| V3207-BLUE | bundle_one_way | 1 | L3-M2-S1-XL2 | 90 | 5.55 | 80.67 | 96.61 |
+| 232161 | bundle_one_way | 1 | L2-M2-S3-XL1 | 132 | 4.33 | 83.20 | 95.96 |
+| 9968 | one_way | 1 | L1-M1-S1-XL1 | 90 | 4.05 | 75.06 | 90.96 |
+| 228 | bundle_one_way | 1 | L2-M2-S2-XL1 | 70 | 6.46 | 80.35 | 88.91 |
+| V3207-BLUE | free_180 | 1 | L1-M2-S1-XL2 | 120 | 4.04 | 82.69 | 83.98 |
+
+Longest runs:
+
+| case | mode | processing s | wall s | timeout | valid |
+|---|---|---|---|---|---|
+| Z80252 | free_180 | 19.17 | 19.73 | False | True |
+| 232161 | free_180 | 19.16 | 19.75 | False | True |
+| 232161 | one_way | 19.09 | 19.62 | False | True |
+| 54304 | bundle_one_way | 18.98 | 19.50 | False | True |
+| 228 | free_180 | 18.95 | 19.50 | False | True |
+
 ## Gate 1: `demo_fast_v2` (demo_fast)
 
 33/33 runs valid (11 cases x 3 modes), 0 invalid, 0 timeouts. Strict + official checker, re-graded by the harness. git 5c968d3c, seed 0, started 2026-12-26 13:13:57, complete=True.
@@ -336,6 +449,7 @@ Longest runs:
 |---|---|---|---|---|---|---|---|
 | bench_demo_fast.json | demo_fast | demo_fast | base | 33 | 0 | 54755a01 | True |
 | bench_demo_fast__stress.json | demo_fast | demo_fast | stress | 33 | 0 | d1193a07 | True |
+| bench_demo_fast_r3.json | demo_fast_r3 | demo_fast | base | 33 | 0 | fc1ab7ff | True |
 | bench_demo_fast_v2.json | demo_fast_v2 | demo_fast | base | 33 | 0 | 5c968d3c | True |
 
 <!-- BENCH:GENERATED:END -->
