@@ -48,6 +48,9 @@ class NestRequest:
     warm_start: list[Placement] | None = None      # optional initial layout of the same pieces
     spyrrow_kwargs: dict[str, Any] | None = None   # extra StripPackingConfig arguments (ablations), e.g.
     #                                                {"poly_simpl_tolerance": 0.0002, "early_termination": False}
+    continue_from: Any = None                      # meta["solution"] of an earlier result of the same ratio and bundle_k:
+    #                                                the engine keeps shrinking it (the stock build takes back its own
+    #                                                solutions, it only cannot build one from placements)
 
 
 @dataclass
@@ -154,7 +157,8 @@ def build_specs(instance: Instance, ratio: Mapping[str, int], mode: str,
     ratio = {s: int(c) for s, c in ratio.items() if int(c) > 0}
     specs: list[_Spec] = []
     base = 0
-    kk = bundle_split.normalize_k(ratio, bundle_k) if mode == "bundle_one_way" else None
+    kk = (bundle_split.normalize_k(ratio, bundle_k)
+          if mode == "bundle_one_way" or (mode == "free_180" and bundle_k is not None and not custom) else None)
     for size in sorted(ratio, key=size_sort_key):
         c = ratio[size]
         all_sets = list(range(base + 1, base + c + 1))
@@ -162,6 +166,11 @@ def build_specs(instance: Instance, ratio: Mapping[str, int], mode: str,
             iid = f"{size}:{p.id}"
             if mode == "one_way":
                 specs.append(_Spec(iid, size, p.id, [0], c * p.quantity, all_sets))
+            elif mode == "free_180" and kk is not None:         # same items as the bundle split, but free to turn:
+                k0 = kk[size]                                      # a bundle layout can be continued without its rule
+                for name, n, sets in (("0", k0, all_sets[:k0]), ("180", c - k0, all_sets[k0:])):
+                    if n > 0:
+                        specs.append(_Spec(f"{iid}#s@{name}", size, p.id, [0, 180], n * p.quantity, sets))
             elif mode == "free_180":
                 a = _angle_rule(custom, size, p.id)
                 specs.append(_Spec(iid, size, p.id, [0, 180] if a is None else [a], c * p.quantity, all_sets))
@@ -265,8 +274,8 @@ def _solve_once(sp: Any, instance: Instance, specs: list[_Spec], req: NestReques
         kw.update(req.spyrrow_kwargs)
     cfg = sp.StripPackingConfig(**kw)
     meta: dict[str, Any] = {"spyrrow_budget_s": budget}
-    init = None
-    if req.warm_start and custom_warm:
+    init = req.continue_from
+    if init is None and req.warm_start and custom_warm:
         init, why = _warm_solution(sp, specs, req.warm_start, safety, sep)
         meta["warm_start"] = why
     t0 = time.perf_counter()
@@ -278,6 +287,7 @@ def _solve_once(sp: Any, instance: Instance, specs: list[_Spec], req: NestReques
         raise NestError(f"spyrrow failed: {type(exc).__name__}: {exc}") from exc
     meta["spyrrow_s"] = time.perf_counter() - t0
     meta["spyrrow_width"] = float(sol.width)
+    meta["solution"] = sol
     meta["spyrrow_density"] = float(sol.density)
     placed: dict[str, list[tuple[float, float, int]]] = defaultdict(list)
     for pi in sol.placed_items:
@@ -293,7 +303,7 @@ def nest_marker(instance: Instance, req: NestRequest) -> NestResult:
     ratio = _clean_ratio(instance, req.ratio)
     mode = req.mode
     custom = req.custom_piece_angles if mode == "free_180" else None
-    kk = bundle_split.normalize_k(ratio, req.bundle_k) if mode == "bundle_one_way" else None
+    kk = bundle_split.normalize_k(ratio, req.bundle_k) if mode == "bundle_one_way" or req.bundle_k is not None else None
     specs = build_specs(instance, ratio, mode, custom, kk)
     sp = _load_spyrrow()
     tag = _engine_tag()

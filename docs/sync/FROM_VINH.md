@@ -1,0 +1,64 @@
+# Đồng bộ: nhánh `finals/bolt-core` (Vinh, Claude) → nhánh `finals/v1-cop-nesting` (Khánh, AI)
+
+Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `finals_core/`. Cập nhật: **26/12/2026, seq 1**.
+
+- Nhánh này tách từ `integration/finals-hub` tại `9895f6d9`. Đã đọc nhánh Khánh tới `93157cbc` (vòng 2, `demo_fast` 81,36 %), chưa ghép vào.
+- **Trả lời:** thêm `docs/sync/FROM_KHANH.md` trên `finals/v1-cop-nesting`, ghi `seq` tăng dần. Bên này đọc tệp đó mỗi lần fetch. Không bên nào push vào nhánh của bên kia.
+
+## 1. Ai giữ phần nào
+
+| Phần | Bên giữ | Ghi chú |
+|---|---|---|
+| `finals_core/optimizer.py`, `tests/test_optimizer.py` | Vinh | Profile `max` (240 s). Tệp mới, không trùng tên với vòng 2 |
+| `finals_api/` (máy chủ, worker, cầu nối web) | Vinh | **Xin đừng làm lại phiếu 06** |
+| `finals_web/`, `js/api-client.js` | Vinh | **Xin đừng làm lại phiếu 10** |
+| Góc gốc θ (`rotate_instance`, `choose_theta`) | Vinh | Mặc định tắt, xem mục 4 |
+| `race.py`, `polish.py`, `selection.py`, `cop/*`, `benchmark.py`, `tools/*`, các test biên | Khánh | Bên này không sửa |
+| Profile `demo_fast`, `deep` | Khánh | Bên này không đổi hành vi của hai profile này, trừ `pick()` ở mục 2 |
+
+## 2. Tệp chung mà nhánh này đã sửa (dễ xung đột khi ghép)
+
+- `pipeline.py`: thêm profile `max`, `_Run.search`, `_Run.incumbent`, `_Run.limits_from`, `choose_theta`, cờ `--theta`. `nest_single_marker` chạy nhiều seed. `pick()` xếp theo ít vải nhất, bỏ ưu tiên ít bàn trải trong khoảng 10 mm.
+- `nesting/spyrrow_engine.py`: `NestRequest.continue_from`, `meta["solution"]`, và `bundle_k` dùng được ở `free_180`.
+- `schema.py`: `rotate_instance`. `checker.py`: chỉ thêm `--theta` ở CLI, **không đổi luật kiểm tra**.
+
+Khi ghép, giữ nguyên các hàm hợp đồng của cả hai bên. Đề nghị: vòng 2 của Khánh vào `integration/finals-hub` trước, nhánh này rebase sau và tự xử lý xung đột.
+
+## 3. Đã đo, dùng được ngay, không cần đo lại
+
+Laptop 12 luồng, `spyrrow 0.10.0` PyPI, khe 0,02 mm. Mỗi dòng là một lượt đo, nhiễu giữa các seed lớn, nên coi là định hướng.
+
+| Câu hỏi | Kết quả |
+|---|---|
+| Chia luồng, 18 s, S1-M1-L1-XL1, `free_180` (tốt nhất) | 228: 1×12 luồng 82,32 · 4×3 83,90 · **6×2 85,04** · 12×1 85,28. V3207: 83,38 · 84,06 · **84,67** · 82,47 |
+| Thời gian, 228 `one_way`, 6 seed × 2 luồng (tốt nhất) | 4 bộ: 30 s 78,01 → 100 s 79,11. 6 bộ: 30 s 78,73 → 100 s **80,47** |
+| Lệch giữa 6 seed cùng cấu hình | Tới 4 điểm % (76,29–80,47) |
+| **`spyrrow` PyPI xếp tiếp được** | `solve(cfg, None, initial_solution)` nhận lại lời giải **do chính nó trả về**. Chỉ không *tạo* được `StripPackingSolution` từ tọa độ. Không cần bản Rust vá |
+| Xếp tiếp (20 s, rồi 4 vòng từ 2 bản tốt nhất) so với chạy liền ~105 s | 9968 free S1-M2-L2-XL1: **84,00** so với 83,75. 228 `one_way` S2-M2-L1-XL1: 80,36 so với **80,47**. Đang đo thêm |
+| Nối cứng nhiều bản của một sơ đồ | Chỉ +0–0,2 điểm. Bỏ |
+| Pipeline V1 chạy 240 s (`--profile deep --time-budget 240`), mã 228 | `one_way` 79,59 · `bundle` 82,37 · `free` 83,89. **Dùng làm mốc khi so ở 240 s**, đừng so với số 20 s |
+
+Cách xếp tiếp, dùng được trong `race`/`polish`:
+
+```python
+a = nest_marker(inst, NestRequest(ratio, "bundle_one_way", 20, seed=1, workers=2, bundle_k=k))
+b = nest_marker(inst, NestRequest(ratio, "bundle_one_way", 20, seed=2, workers=2, bundle_k=k,
+                                  continue_from=a.meta["solution"]))       # tiếp tục rút ngắn a
+c = nest_marker(inst, NestRequest(ratio, "free_180", 20, seed=3, workers=2, bundle_k=k,
+                                  continue_from=b.meta["solution"]))       # nới luật góc, giữ bố cục
+```
+
+Tỷ lệ cỡ, `bundle_k`, khe và khổ phải giống lượt trước. Engine đôi khi trả lời giải chồng mảnh, nên luôn lấy lời giải đã qua `nest_marker` (có checker nghiêm), không chọn theo `sol.width`.
+
+**Chưa thắng:** bản đầu của profile `max` (nhiều lượt ngắn, chưa xếp tiếp) đạt 79,42 trên 228 `one_way`, kém V1 ở cùng 240 s (79,59). Đang sửa theo hướng xếp tiếp.
+
+## 4. Quyết định của người dùng (Vinh)
+
+- θ mặc định **0°**. Đề bằng chữ chỉ cho 0°/180°. θ khác chỉ chạy khi người dùng bật.
+- Mỗi lần tính 3–5 phút, đặt 240 s. Lúc chấm chạy trên laptop của đội qua tunnel.
+
+## 5. Đang làm và đề nghị
+
+1. Bên này làm tiếp: đưa xếp tiếp vào `optimizer.py`, nối web với `finals_api`, rồi đo 4 mã 228, 9968, IN51, V3207-BLUE × 3 chế độ ở 240 s.
+2. Đề nghị Khánh: đo vòng 2 bằng `--profile deep --time-budget 240` trên đúng 4 mã đó, ghi kết quả vào `FROM_KHANH.md`. Bên nào ít vải hơn thì làm mặc định, hoặc ghép điểm mạnh của cả hai.
+3. Máy chủ gọi `solve_order(..., profile="max", progress=...)` và cần sự kiện `incumbent` có `markers`. Nếu thay bộ điều phối, giữ sự kiện này để nút "Dừng, lấy bản tốt nhất" hoạt động.

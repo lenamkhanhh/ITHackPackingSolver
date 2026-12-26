@@ -6,6 +6,8 @@ Khách đặt 60 sản phẩm S và 30 sản phẩm M. Nếu xếp được 2 b�
 
 [Đề](https://docs.google.com/document/d/1BrpsByQTJB5BOQNtbVwdt5wnYKi7borzgIzL2y0qc6k/edit?tab=t.0) · [Kiến trúc](docs/ARCHITECTURE.md) · [Nghiên cứu](docs/RESEARCH.md) · [Kế hoạch tối ưu](docs/BIG_JUMP.md) · [Chia việc cho Codex](docs/CODEX.md) · [Lịch sử và khôi phục](docs/CLEANUP.md)
 
+> **Nhánh `finals/bolt-core`.** Đang làm song song với `finals/v1-cop-nesting` của Khánh. Trước khi sửa `finals_core/`, đọc [bảng đồng bộ](docs/sync/FROM_VINH.md): ai giữ tệp nào, số đã đo, cách trả lời.
+
 ## Bản tích hợp hiện có gì?
 
 | Phần | Trạng thái |
