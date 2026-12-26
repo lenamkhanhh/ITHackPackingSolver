@@ -5,13 +5,13 @@ prefix, arm = sys.argv[1], sys.argv[2]
 folder = sys.argv[3] if len(sys.argv) > 3 else "E:/r4rust"
 allp = []
 for case in ["9968", "228", "V3207-BLUE"]:
-    p = f"{folder}/ab_{prefix}_{case}.json"
-    if not os.path.exists(p):
-        continue
     by = {}
-    for r in json.load(open(p)):
-        if "eff" in r:
-            by.setdefault(r["seed"], {})[r["arm"]] = r["eff"]
+    for pre in prefix.split(","):             # several prefixes (e.g. extra seeds) are merged
+        p = f"{folder}/ab_{pre}_{case}.json"
+        if os.path.exists(p):
+            for r in json.load(open(p)):
+                if "eff" in r:
+                    by.setdefault(r["seed"], {})[r["arm"]] = r["eff"]
     d = [v[arm] - v["base"] for v in by.values() if arm in v and "base" in v]
     if len(d) < 2:
         continue
