@@ -5,14 +5,14 @@ Sau 12 giây xếp, hiệu suất một sơ đồ tăng trung bình 0,76 ± 0,09
 
 ## Bật
 
-Windows, Python 3.13 (chạy một lần ở gốc repo, rồi đặt biến trước khi mở chương trình):
+Windows, Python 3.13 (giải nén một lần ở gốc repo, không cần pip, rồi đặt biến trước khi mở chương trình):
 
-    python -m pip install --no-deps --target engine/native engine/wheels/spyrrow-0.10.0-cp313-cp313-win_amd64.whl
+    python -m zipfile -e engine/wheels/spyrrow-0.10.0-cp313-cp313-win_amd64.whl engine/native
     $env:FINALS_SPYRROW_DIR = "$PWD\engine\native"
 
 Linux, Python 3.12 (cần glibc >= 2.34):
 
-    python -m pip install --no-deps --target engine/native engine/wheels/spyrrow-0.10.0-cp312-cp312-manylinux_2_34_x86_64.whl
+    python -m zipfile -e engine/wheels/spyrrow-0.10.0-cp312-cp312-manylinux_2_34_x86_64.whl engine/native
     export FINALS_SPYRROW_DIR="$PWD/engine/native"
 
 Kiểm tra: `finals_core.nesting.spyrrow_engine.engine_info()["module"]` phải trỏ vào `engine/native`. Số bản vẫn là 0.10.0
