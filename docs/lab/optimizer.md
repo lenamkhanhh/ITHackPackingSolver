@@ -86,6 +86,17 @@ Phép đo trên chỉ gồm 6 bộ khó hơn, sơ đồ 6 bộ và engine cũ, n
 
 Từng dòng: `gha_240_vs_285.json`, `gha_whole_order_20min.json`.
 
+### Tính lại số lớp sau bước nén cuối
+
+Ý của Khánh (`FROM_KHANH.md` seq 9), mở rộng để chọn trong mọi sơ đồ đã giác. Đo trước và sau ngay trong cùng một lượt nên không có nhiễu seed. 10 bộ × 3 chế độ × seed 16 và 17, 240 giây, 120/120 hợp lệ.
+
+| | Lượt có lợi | Tiết kiệm tổng | Nhiều nhất một lượt |
+|---|---:|---:|---:|
+| Không giới hạn | 1/60 | 0,02 m | 0,02 m |
+| 50 lớp, 6 bộ, bàn 8 m | 3/60 | 0,33 m | 0,26 m |
+
+Hiệu suất gộp không đổi (86,50 % và 86,62 %). Giữ lại vì không bao giờ kém đi và gần như không tốn giờ. Từng dòng: `gha_replan.json`.
+
 ## Nén cuối và dồn thời gian
 
 `one_way` và `free_180`, 10 bộ, engine biên dịch riêng, góc 0°.
