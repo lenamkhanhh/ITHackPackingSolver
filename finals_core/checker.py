@@ -33,7 +33,7 @@ import shapely
 from shapely.geometry import Polygon
 from shapely.strtree import STRtree
 
-from .schema import MODES, TOL_MM, Instance, Limits, load_instance, read_json, rigid_fit
+from .schema import MODES, TOL_MM, Instance, Limits, load_instance, read_json, rigid_fit, rotate_instance
 
 STRICT_AREA_MM2 = 1e-6
 STRICT_EDGE_MM = 1e-6
@@ -437,9 +437,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-plies", type=int, default=None)
     ap.add_argument("--max-sets", type=int, default=None)
     ap.add_argument("--max-table-len", type=float, default=None)
+    ap.add_argument("--theta", type=float, default=0.0, help="base angle the result was made with (statement: 0)")
     ap.add_argument("--official", action="store_true", help="apply the 0.01 mm tolerance instead of strict mode")
     a = ap.parse_args(argv)
-    inst = load_instance(a.input)
+    inst = rotate_instance(load_instance(a.input), a.theta)
     rep = check_solution(inst, read_json(a.output), a.mode, Limits(a.max_plies, a.max_sets, a.max_table_len),
                          strict=not a.official)
     print(json.dumps(rep.to_dict(), ensure_ascii=False, indent=1, default=str))

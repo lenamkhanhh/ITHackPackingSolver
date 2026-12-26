@@ -10,8 +10,8 @@ import threading
 from typing import Any
 
 from finals_core import nesting
-from finals_core.pipeline import nest_single_marker, solve_order
-from finals_core.schema import size_sort_key
+from finals_core.pipeline import choose_theta, nest_single_marker, solve_order
+from finals_core.schema import rotate_instance, size_sort_key
 
 from .bridge import Request, RequestError, locked_marker, parse_request, web_piece, web_plan
 
@@ -23,6 +23,14 @@ def send(event: dict[str, Any]) -> None:
     with _LOCK:
         _OUT.write(json.dumps(event, ensure_ascii=False, allow_nan=False) + "\n")
         _OUT.flush()
+
+
+def find_theta(req: Request) -> None:
+    """Spend 15 % of the time on the base angle, then turn the patterns."""
+    share = 0.15 * req.seconds
+    req.theta = choose_theta(req.instance, req.mode, req.limits, time_s=share, custom_piece_angles=req.angles)
+    req.instance = rotate_instance(req.instance, req.theta)
+    req.seconds -= share
 
 
 def solve(req: Request) -> None:
@@ -74,6 +82,8 @@ def main() -> int:
     _OUT, sys.stdout = sys.stdout, sys.stderr            # a stray print never corrupts the event stream
     try:
         req = parse_request(json.load(sys.stdin))
+        if req.find_theta:
+            find_theta(req)
         {"solve": solve, "nest": nest}[req.task](req)
         return 0
     except RequestError as exc:

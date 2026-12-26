@@ -26,7 +26,7 @@ from typing import Any, Callable, Mapping
 
 from . import checker, cop, nesting
 from .schema import (DEFAULT_SEP_MM, MODES, Instance, Limits, Marker, Placement, Solution, load_instance,
-                     make_placement, marker_length, ratio_key, ratio_str, size_sort_key, write_json)
+                     make_placement, marker_length, ratio_key, ratio_str, rotate_instance, size_sort_key, write_json)
 from .optimizer import Search
 from .transparency import build_transparency
 
@@ -869,6 +869,23 @@ def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, 
         run.close()
 
 
+def choose_theta(instance: Instance, mode: str, limits: Limits | None = None, *, time_s: float = 36.0, seed: int = 0,
+                 custom_piece_angles: dict[str, int] | None = None) -> float:
+    """Base angle 0 or 90 degrees, whichever nests the same few sets shorter. Only called when the user asks for it:
+    the written statement allows 0 / 180 only, any other base angle relies on the organisers' oral confirmation."""
+    n = min(4, (limits or Limits()).max_sets or 4, instance.total_products)
+    best = (math.inf, 0.0)
+    for theta in (0.0, 90.0):
+        turned = rotate_instance(instance, theta)
+        if any(p.bbox[3] - p.bbox[1] > instance.W for s in instance.sizes() for p in turned.pieces_of(s)):
+            continue
+        run = _Run(turned, mode, limits, profile="max", seed=seed, custom_piece_angles=custom_piece_angles,
+                   time_budget_s=0.5 * time_s, progress=None, options=None)
+        search = Search(run, 0.5 * time_s)
+        best = min(best, (search.focus(search.proportional(n)).length, theta))
+    return best[1]
+
+
 def nest_single_marker(instance: Instance, ratio: dict[str, int] | None, mode: str, limits: Limits | None = None, *,
                        time_s: float = 15.0, seed: int = 0,
                        custom_piece_angles: dict[str, int] | None = None, sep_mm: float = DEFAULT_SEP_MM,
@@ -952,6 +969,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-table-len", type=float, default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--time-budget", type=float, default=None, help="seconds (overrides the profile)")
+    ap.add_argument("--theta", type=float, default=0.0,
+                    help="base angle in degrees for the whole order (statement: 0; pieces are placed at theta or theta + 180)")
     ap.add_argument("--custom-angles", default=None, help="JSON text or file: piece_id or size:piece_id -> 0|180")
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--sep-mm", type=float, default=None)
@@ -963,7 +982,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--options", default=None,
                     help="JSON object passed to solve_order(options=...); env FINALS_OPTIONS (JSON) when absent")
     a = ap.parse_args(argv)
-    inst = load_instance(a.input)
+    inst = rotate_instance(load_instance(a.input), a.theta)
     raw_opts = a.options if a.options is not None else os.environ.get("FINALS_OPTIONS", "").strip()
     options: dict[str, Any] = {}
     if raw_opts:

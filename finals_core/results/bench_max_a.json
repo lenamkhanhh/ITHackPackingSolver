@@ -1,0 +1,158 @@
+{
+ "meta": {
+  "tag": "max_a",
+  "profile": "max",
+  "preset": "base",
+  "modes": [
+   "one_way",
+   "bundle_one_way",
+   "free_180"
+  ],
+  "cases": [
+   "228"
+  ],
+  "options": {},
+  "limits": {
+   "max_plies": null,
+   "max_sets": null,
+   "max_table_len": null
+  },
+  "seed": 0,
+  "solver": "finals_core.pipeline",
+  "jobs": 1,
+  "git_sha": "d9d43064",
+  "python": "3.13.17",
+  "cpu_count": 12,
+  "started": "2026-12-26 13:10:14",
+  "complete": false,
+  "time_budget_s": 240.0,
+  "margin_s": 60.0,
+  "free_ram_gb_at_start": 2.06,
+  "sweep_wall_s": 225.3,
+  "max_parallel": 1
+ },
+ "rows": [
+  {
+   "case": "228",
+   "mode": "one_way",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 899454903.65623,
+   "wall_s": 225.014,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 81,
+    "max_sets": 7,
+    "max_table_len": 7220.0
+   },
+   "effective_limits": {
+    "max_plies": 81,
+    "max_sets": 7,
+    "max_table_len": 7220.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-finals\\finals_core\\results\\work\\bench_max_a\\228__one_way.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-finals\\finals_core\\results\\work\\bench_max_a\\228__one_way.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-finals\\finals_core\\results\\work\\bench_max_a\\228__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 6,
+   "n_spreads": 6,
+   "fabric_m": 755.06275,
+   "eta_pct": 79.4155,
+   "fabric_area_mm2": 1132594124.6069999,
+   "waste_m": 155.426147,
+   "processing_s": 223.175,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S3-XL1",
+     "efficiency_pct": 79.8339,
+     "length_m": 6.36262,
+     "plies": 81,
+     "fabric_m": 515.372199
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L3-M3-XL1",
+     "efficiency_pct": 78.7787,
+     "length_m": 6.785562,
+     "plies": 27,
+     "fabric_m": 183.210186
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L5-XL2",
+     "efficiency_pct": 78.4648,
+     "length_m": 7.213242,
+     "plies": 5,
+     "fabric_m": 36.066211
+    },
+    {
+     "marker_id": 4,
+     "ratio": "XL2",
+     "efficiency_pct": 75.0619,
+     "length_m": 2.322605,
+     "plies": 5,
+     "fabric_m": 11.613024
+    },
+    {
+     "marker_id": 5,
+     "ratio": "L1-M1-S1-XL1",
+     "efficiency_pct": 78.163,
+     "length_m": 3.879714,
+     "plies": 2,
+     "fabric_m": 7.759428
+    },
+    {
+     "marker_id": 6,
+     "ratio": "L1",
+     "efficiency_pct": 75.1935,
+     "length_m": 1.041702,
+     "plies": 1,
+     "fabric_m": 1.041702
+    }
+   ]
+  }
+ ],
+ "aggregates": {
+  "overall": {
+   "n": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_timeout": 0,
+   "eta_all_pct": 79.4155,
+   "mean_eta_pct": 79.4155,
+   "min_eta_pct": 79.4155,
+   "min_eta_at": "228/one_way",
+   "total_fabric_m": 755.063,
+   "total_processing_s": 223.18,
+   "total_wall_s": 225.01,
+   "max_processing_s": 223.18
+  },
+  "by_mode": {
+   "one_way": {
+    "n": 1,
+    "n_valid": 1,
+    "n_invalid": 0,
+    "n_timeout": 0,
+    "eta_all_pct": 79.4155,
+    "mean_eta_pct": 79.4155,
+    "min_eta_pct": 79.4155,
+    "min_eta_at": "228/one_way",
+    "total_fabric_m": 755.063,
+    "total_processing_s": 223.18,
+    "total_wall_s": 225.01,
+    "max_processing_s": 223.18
+   }
+  }
+ }
+}

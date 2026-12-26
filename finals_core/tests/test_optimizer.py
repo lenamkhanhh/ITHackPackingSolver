@@ -8,8 +8,8 @@ import pytest
 
 from finals_core import nesting
 from finals_core.checker import check_solution
-from finals_core.pipeline import solve_order
-from finals_core.schema import Limits, Solution, load_instance
+from finals_core.pipeline import choose_theta, nest_single_marker, solve_order
+from finals_core.schema import Limits, Solution, load_instance, rotate_instance
 from finals_core.tests.conftest import EX1_INPUT, EX2_INPUT
 
 SQUARE = [[0, 0], [100, 0], [100, 100], [0, 100]]
@@ -96,6 +96,25 @@ def test_every_incumbent_is_a_complete_valid_plan_and_shrinks(fake_engine):
     for ev in seen:
         assert check_solution(inst, Solution(ev["markers"]).to_output_json(), "free_180").ok
     assert all(b["fabric_m"] < a["fabric_m"] for a, b in zip(seen, seen[1:]))
+
+
+def test_base_angle_is_exact_and_only_found_on_request(fake_engine):
+    tall = [[0, 0], [100, 0], [100, 150], [0, 150]]            # upright 4 x 100 mm, lying 2 x 150 mm for four sets
+    inst = load_instance({"W": 210, "order": {"S": 8}, "pieces": [{"id": "A", "size": "S", "quantity": 1, "vertices": tall}]})
+    assert rotate_instance(inst, 0) is inst and rotate_instance(inst, 360) is inst
+    assert rotate_instance(inst, 90).pieces[0].vertices[2] == (-150, 100)
+    assert choose_theta(inst, "one_way", time_s=4.0) == 90.0
+    res = solve(inst, "one_way")
+    assert all(p.angle == 0 for m in res.best.solution.markers for p in m.placements)
+    assert check_solution(inst, res.best.solution.to_output_json(), "one_way").ok
+    turned = rotate_instance(inst, 90)
+    out = solve(turned, "one_way").best.solution.to_output_json()
+    assert check_solution(turned, out, "one_way").ok and not check_solution(inst, out, "free_180").ok
+
+
+def test_single_marker_tries_many_seeds(fake_engine):
+    marker, info = nest_single_marker(order({"S": 20, "M": 20}), {"S": 2, "M": 1}, "free_180", time_s=2.0, workers=4)
+    assert info["valid"] and marker.n_sets == 3 and len({r.seed for r in fake_engine}) == len(fake_engine) > 2
 
 
 def test_engine_failure_still_gives_a_valid_plan(monkeypatch):
