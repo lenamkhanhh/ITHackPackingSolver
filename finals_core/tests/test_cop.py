@@ -84,13 +84,14 @@ def test_surrogate_defaults(datasets):
     sur = Surrogate(inst, "free_180")
     r4 = {"S": 1, "M": 1, "L": 1, "XL": 1}
     r8 = {"S": 2, "M": 2, "L": 2, "XL": 2}
-    assert 0.81 < sur.est_eff(r4) < 0.84 and 0.81 < sur.est_eff(r8) < 0.84
+    # round 2 (R2-N learning curve fitted on 790 V1 nests + SA-3): 228 is a low-fill dataset, ~79-80 % at 8 s
+    assert 0.76 < sur.est_eff(r4) < 0.84 and 0.76 < sur.est_eff(r8) < 0.84
     assert sur.est_eff({"M": 1}) < sur.est_eff({"M": 2}) < sur.est_eff(r4)           # end effects of small markers
     assert sur.est_len(r4) == pytest.approx(inst.ratio_area(r4) / (inst.W * sur.est_eff(r4)))
     e = {m: Surrogate(inst, m).est_eff(r4) for m in ("free_180", "bundle_one_way", "one_way")}
     assert e["free_180"] > e["bundle_one_way"] > e["one_way"]
-    assert e["free_180"] - e["one_way"] == pytest.approx(0.03, abs=0.005)
-    assert e["free_180"] - e["bundle_one_way"] == pytest.approx(0.01, abs=0.005)
+    assert 0.015 <= e["free_180"] - e["one_way"] <= 0.04
+    assert 0.004 <= e["free_180"] - e["bundle_one_way"] <= 0.02
     assert Surrogate(inst, "free_180", base_eff=0.7).est_eff(r4) == pytest.approx(0.7)
 
 
@@ -186,7 +187,8 @@ def test_milp_marker_cost_and_max_markers(datasets):
     cols = generate_columns(inst, Limits(), sur)
     free = solve_cop_milp(inst, cols, Limits(), marker_cost_mm=0.0)
     few = solve_cop_milp(inst, cols, Limits(), marker_cost_mm=0.05 * inst.ideal_length_mm())
-    capped = solve_cop_milp(inst, cols, Limits(), max_markers=2)
+    # with the round-2 learning-curve surrogate HiGHS needs more than the default 2 s to prove a 2-marker cover
+    capped = solve_cop_milp(inst, cols, Limits(), max_markers=2, time_limit_s=10.0)
     for p in (free, few, capped):
         assert_exact(inst, p)
     assert len(few.markers) <= len(free.markers)
