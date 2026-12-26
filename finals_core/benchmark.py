@@ -10,6 +10,18 @@ Report (Gate 2): rewrite the generated part of finals_core/REPORT_BENCH.md from 
 
     python -m finals_core.benchmark report --inputs finals_core/results/bench_*.json [--out finals_core/REPORT_BENCH.md]
 
+V1 vs V2 (round 2): compare two result files (delta = new - base, W/T/L with tie |dF| <= 10 mm, fabric saved,
+worst regression, time per phase, invalid counts, valid plans, freer-mode-lower table, focus cases), or add the same
+section to the report:
+
+    python -m finals_core.benchmark compare --base A.json --new B.json [--label-base V1 --label-new V2]
+        [--out compare.json] [--md compare.md]
+    python -m finals_core.benchmark report --inputs ... --compare-base A.json --compare-new B.json
+
+Every row also records the pipeline status (OK / INFEASIBLE / UNKNOWN: report "status", else exit code 0 / 2 / 3,
+else UNKNOWN), the valid-plan count and the REPORT.json timings. Exit 2 / 3 without an OUT.json is an invalid row
+whose violation text names the status.
+
 Every case runs in its own subprocess (isolation + hard timeout = budget + margin):
 
     python -m finals_core.pipeline INPUT --mode M --profile P --out OUT --report REPORT
@@ -255,9 +267,32 @@ def read_report_fields(report: Mapping[str, Any] | None) -> dict[str, Any]:
     lim = r.get("limits") if isinstance(r.get("limits"), Mapping) else {}
     proposed = r.get("proposed_limits") or lim.get("proposed")
     effective = r.get("effective_limits") or lim.get("effective")
+    eng = r.get("engine") if isinstance(r.get("engine"), Mapping) else {}
+    status = r.get("status") or eng.get("status")
+    reason = r.get("status_reason") or eng.get("status_reason")
+    n_valid = (sum(1 for p in plans if isinstance(p, Mapping) and p.get("valid")) if isinstance(plans, list)
+               else None)
+    tim = {str(k): round(v, 3) for k, x in timings.items() if (v := _num(x)) is not None}
     return {"best_strategy": strategy, "n_plans": len(plans) if isinstance(plans, list) else None,
+            "n_valid_plans": n_valid, "timings": tim or None,
+            "status": str(status).upper() if status else None, "status_reason": str(reason)[:200] if reason else None,
             "processing_s": proc, "proposed_limits": proposed if isinstance(proposed, Mapping) else None,
             "effective_limits": effective if isinstance(effective, Mapping) else None}
+
+
+STATUSES = ("OK", "INFEASIBLE", "UNKNOWN")
+EXIT_STATUS = {0: "OK", 2: "INFEASIBLE", 3: "UNKNOWN"}      # pipeline CLI contract (docs/CLAUDE_FINALS_R2.md)
+
+
+def pipeline_status(fields: Mapping[str, Any], returncode: int | None, timed_out: bool, valid: bool) -> str:
+    """OK / INFEASIBLE / UNKNOWN: the report's own status wins, then the exit code (0 OK, 2 INFEASIBLE, 3 UNKNOWN);
+    a timeout, a crash or any other exit is UNKNOWN. An invalid output is never OK."""
+    st = fields.get("status")
+    if st not in STATUSES:
+        st = None if timed_out else EXIT_STATUS.get(returncode if returncode is not None else -1)
+    if st is None:
+        return "OK" if valid else "UNKNOWN"
+    return "UNKNOWN" if st == "OK" and not valid else st
 
 
 def grade(instance: Instance, out_path: Path, mode: str, user_limits: Limits,
@@ -348,7 +383,11 @@ def run_case(case_path: str | Path, mode: str, *, profile: str = "demo_fast", pr
         g = {"valid": False, "strict_ok": False, "official_ok": False, "metrics": {}, "n_violations": 1,
              "violations": [f"timeout: killed after {timeout:.0f} s (budget {budget:.0f} s + margin)"]}
     elif not out.exists():
-        why = f"no_output: exit code {run['returncode']}"
+        # exit 2 / 3 = the pipeline wrote no OUT.json on purpose (INFEASIBLE / UNKNOWN): invalid, status shown
+        st0 = pipeline_status(fields, run["returncode"], False, False)
+        why = f"no_output: exit code {run['returncode']}, status {st0}"
+        if fields.get("status_reason"):
+            why += f" ({fields['status_reason']})"
         tail = _tail(log)
         g = {"valid": False, "strict_ok": False, "official_ok": False, "metrics": {}, "n_violations": 1,
              "violations": [why + (f"; log tail: {tail[-200:]}" if tail else "")]}
@@ -365,6 +404,9 @@ def run_case(case_path: str | Path, mode: str, *, profile: str = "demo_fast", pr
         "fabric_m": m.get("total_fabric_m"), "eta_pct": m.get("order_efficiency_pct"),
         "fabric_area_mm2": m.get("fabric_area_mm2"), "waste_m": m.get("waste_m"),
         "processing_s": round(float(proc), 3), "markers": _marker_stats(m),
+        "status": pipeline_status(fields, run["returncode"], bool(run["timeout"]), bool(g["valid"])),
+        "status_reason": fields["status_reason"], "n_valid_plans": fields["n_valid_plans"],
+        "timings": fields["timings"],
     })
     if not g["valid"]:
         row["log_tail"] = _tail(log, 300)
@@ -384,6 +426,8 @@ def _agg(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     return {
         "n": len(rows), "n_valid": len(valid), "n_invalid": len(rows) - len(valid),
         "n_timeout": sum(1 for r in rows if r.get("timeout")),
+        "n_infeasible": sum(1 for r in rows if r.get("status") == "INFEASIBLE"),
+        "n_unknown": sum(1 for r in rows if r.get("status") == "UNKNOWN"),
         "eta_all_pct": round(100.0 * order / fabric, 4) if fabric > 0 else None,
         "mean_eta_pct": round(sum(e[0] for e in etas) / len(etas), 4) if etas else None,
         "min_eta_pct": low[0] if low else None, "min_eta_at": f"{low[1]}/{low[2]}" if low else None,
@@ -518,7 +562,8 @@ def run_sweep(cases: Sequence[str | Path], modes: Sequence[str], *, profile: str
                            workdir=work, python=python)
         except Exception as exc:  # noqa: BLE001 - one bad case must not stop the sweep
             row = {"case": case.stem, "mode": mode, "profile": profile, "preset": preset, "valid": False,
-                   "timeout": False, "violations": [f"harness_error: {type(exc).__name__}: {str(exc)[:200]}"],
+                   "timeout": False, "status": "UNKNOWN",
+                   "violations": [f"harness_error: {type(exc).__name__}: {str(exc)[:200]}"],
                    "n_violations": 1, "order_area_mm2": 0.0, "processing_s": 0.0, "wall_s": 0.0}
         finally:
             guard.release()
@@ -527,7 +572,7 @@ def run_sweep(cases: Sequence[str | Path], modes: Sequence[str], *, profile: str
             snapshot()
             if log:
                 log(f"[{preset}] {row['case']:<24}{row['mode']:<15}"
-                    f"{'OK ' if row['valid'] else 'BAD'} eta={row.get('eta_pct')} fabric_m={row.get('fabric_m')} "
+                    f"{'OK ' if row['valid'] else 'BAD'} {row.get('status') or '-'} eta={row.get('eta_pct')} fabric_m={row.get('fabric_m')} "
                     f"t={row.get('processing_s')}s {row['violations'][:1] if not row['valid'] else ''}")
 
     todo = [(c, m) for c in paths for m in modes if (c.stem, m) not in done]
@@ -566,23 +611,24 @@ def _lim_str(d: Mapping[str, Any] | None) -> str:
 
 
 def rows_table(rows: Sequence[Mapping[str, Any]]) -> str:
-    hdr = ["case", "mode", "valid", "violations", "markers", "spreads", "fabric m", "eta %", "proc s", "wall s",
-           "best strategy", "plans", "proposed limits (plies / sets / len)"]
+    hdr = ["case", "mode", "valid", "status", "violations", "markers", "spreads", "fabric m", "eta %", "proc s",
+           "wall s", "best strategy", "plans", "proposed limits (plies / sets / len)"]
     body = []
     for r in rows:
         v = "; ".join(x[:70] for x in r.get("violations", [])[:3]) if not r.get("valid") else ""
-        body.append([r["case"], r["mode"], "yes" if r.get("valid") else "NO", v, r.get("n_markers"),
+        body.append([r["case"], r["mode"], "yes" if r.get("valid") else "NO", r.get("status"), v, r.get("n_markers"),
                      r.get("n_spreads"), r.get("fabric_m"), r.get("eta_pct"), r.get("processing_s"),
                      r.get("wall_s"), r.get("best_strategy"), r.get("n_plans"), _lim_str(r.get("proposed_limits"))])
     return md_table(hdr, body)
 
 
 def agg_table(aggs: Mapping[str, Any]) -> str:
-    hdr = ["scope", "cases", "invalid", "timeouts", "eta_all %", "mean eta %", "min eta %", "min at",
-           "fabric m", "total proc s", "max proc s"]
+    hdr = ["scope", "cases", "invalid", "timeouts", "infeasible", "unknown", "eta_all %", "mean eta %", "min eta %",
+           "min at", "fabric m", "total proc s", "max proc s"]
     body = []
     for name, a in [*aggs["by_mode"].items(), ("ALL", aggs["overall"])]:
-        body.append([name, a["n"], a["n_invalid"], a["n_timeout"], a["eta_all_pct"], a["mean_eta_pct"],
+        body.append([name, a["n"], a["n_invalid"], a["n_timeout"], a.get("n_infeasible", 0), a.get("n_unknown", 0),
+                     a["eta_all_pct"], a["mean_eta_pct"],
                      a["min_eta_pct"], a["min_eta_at"], a["total_fabric_m"], a["total_processing_s"],
                      a["max_processing_s"]])
     return md_table(hdr, body)
@@ -672,8 +718,8 @@ def bottlenecks(rows: Sequence[Mapping[str, Any]], n_cases: int = 5, n_markers: 
     return s
 
 
-def build_generated(results: Sequence[dict[str, Any]]) -> str:
-    if not results:
+def build_generated(results: Sequence[dict[str, Any]], compare_md: str | None = None) -> str:
+    if not results and not compare_md:
         return "_No result files were given._\n"
     out: list[str] = []
     groups = _groups(results)
@@ -736,6 +782,8 @@ def build_generated(results: Sequence[dict[str, Any]]) -> str:
         if base is not None:
             out.append(f"### Top bottlenecks, {title}\n")
             out.append(bottlenecks(base["rows"]) + "\n")
+    if compare_md:
+        out.append(compare_md)
     out.append("## Provenance\n")
     out.append(md_table(["file", "tag", "profile", "preset", "runs", "invalid", "git", "complete"],
                         [[Path(r["_path"]).name, r["meta"]["tag"], r["meta"]["profile"], r["meta"]["preset"],
@@ -744,8 +792,11 @@ def build_generated(results: Sequence[dict[str, Any]]) -> str:
     return "\n".join(out)
 
 
-def write_report(patterns: Sequence[str], out_md: str | Path = REPORT_MD) -> str:
-    """Rewrite the generated part of REPORT_BENCH.md; the text between the HEADER markers is kept."""
+def write_report(patterns: Sequence[str], out_md: str | Path = REPORT_MD, *,
+                 compare_base: str | Path | None = None, compare_new: str | Path | None = None,
+                 label_base: str = "V1", label_new: str = "V2") -> str:
+    """Rewrite the generated part of REPORT_BENCH.md; the text between the HEADER markers is kept. With
+    compare_base + compare_new a "V1 vs V2" section (see compare_runs) is added before the provenance table."""
     out_md = Path(out_md)
     header = DEFAULT_HEADER
     if out_md.exists():
@@ -753,11 +804,247 @@ def write_report(patterns: Sequence[str], out_md: str | Path = REPORT_MD) -> str
                       re.S)
         if m:
             header = m.group(1).rstrip("\n") + "\n"
+    cmp_md = None
+    if compare_base and compare_new:
+        cmp_md = render_compare_markdown(compare_files(compare_base, compare_new, label_base, label_new)) + "\n"
     text = (f"{HEADER_BEGIN}\n{header}{HEADER_END}\n\n{GEN_BEGIN}\n"
-            f"{build_generated(load_results(patterns))}\n{GEN_END}\n")
+            f"{build_generated(load_results(patterns), cmp_md)}\n{GEN_END}\n")
     out_md.parent.mkdir(parents=True, exist_ok=True)
     out_md.write_text(text, encoding="utf-8")
     return text
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# V1 vs V2 comparison
+# ----------------------------------------------------------------------------------------------------------------
+# `python -m finals_core.benchmark compare --base A.json --new B.json [--label-base V1 --label-new V2] [--out c.json]`
+# and the "V1 vs V2" section of REPORT_BENCH.md. Conventions: delta = new - base; fabric saved = base - new (m);
+# W/T/L is per (case, mode) on the total fabric, a tie is |dF| <= 10 mm (statement section 7); a valid row beats an
+# invalid one; two invalid rows are not counted.
+
+TIE_M = 0.010
+PHASE_KEYS = ("init_s", "plan_s", "scout_s", "feedback_s", "polish_s", "post_milp_s", "slp_s", "check_s", "write_s",
+              "total_s")
+FOCUS_CASES = ("9968", "228", "V3207-BLUE")
+STRICTER_FREER = (("one_way", "bundle_one_way"), ("bundle_one_way", "free_180"), ("one_way", "free_180"))
+
+
+def _extras(row: Mapping[str, Any]) -> tuple[int | None, dict[str, float] | None]:
+    """(valid plans, timings) of a row; rows written before the harness stored them are read from their REPORT.json."""
+    nv, tim = row.get("n_valid_plans"), row.get("timings")
+    if (nv is None or tim is None) and row.get("report"):
+        try:
+            f = read_report_fields(read_json(row["report"]))
+        except Exception:  # noqa: BLE001
+            f = {}
+        nv = f.get("n_valid_plans") if nv is None else nv
+        tim = tim or f.get("timings")
+    return nv, (dict(tim) if tim else None)
+
+
+def outcome(rb: Mapping[str, Any], rn: Mapping[str, Any]) -> tuple[str, float | None]:
+    """('W' | 'T' | 'L' | '-', dF in m): the new run against the base run on total fabric."""
+    vb, vn = bool(rb.get("valid")), bool(rn.get("valid"))
+    if vb and vn:
+        d = round(rn["fabric_m"] - rb["fabric_m"], 6)
+        return ("W" if d < -TIE_M else "L" if d > TIE_M else "T"), d
+    if vn:
+        return "W", None
+    if vb:
+        return "L", None
+    return "-", None
+
+
+def _eta_all(rows: Sequence[Mapping[str, Any]]) -> float | None:
+    f = sum(r["fabric_area_mm2"] for r in rows)
+    return 100.0 * sum(r["order_area_mm2"] for r in rows) / f if f > 0 else None
+
+
+def _r(v: float | None, n: int = 4) -> float | None:
+    return None if v is None else round(v, n)
+
+
+def non_monotone(rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Cases where a freer mode is LOWER than a stricter one (both valid). The order area is the same in every mode,
+    so a lower eta is the same event as more fabric."""
+    idx = {_key(r): r for r in rows if r.get("valid") and r.get("eta_pct") is not None and r.get("fabric_m")}
+    out = []
+    for c in sorted({k[0] for k in idx}):
+        for stricter, freer in STRICTER_FREER:
+            a, b = idx.get((c, stricter)), idx.get((c, freer))
+            if a and b and b["fabric_m"] > a["fabric_m"] + 1e-6 and b["eta_pct"] < a["eta_pct"]:
+                out.append({"case": c, "stricter": stricter, "freer": freer, "eta_stricter": a["eta_pct"],
+                            "eta_freer": b["eta_pct"], "gap_pp": round(b["eta_pct"] - a["eta_pct"], 4),
+                            "gap_fabric_m": round(b["fabric_m"] - a["fabric_m"], 3)})
+    return out
+
+
+def compare_runs(base: Mapping[str, Any], new: Mapping[str, Any], label_base: str = "V1",
+                 label_new: str = "V2") -> dict[str, Any]:
+    """Full comparison of two result files (see the conventions above). Tolerant of V1 rows (no status, no timings)."""
+    b = {_key(r): r for r in base["rows"]}
+    n = {_key(r): r for r in new["rows"]}
+    keys = sorted(set(b) | set(n), key=lambda k: (k[0], MODES.index(k[1]) if k[1] in MODES else 99))
+    pairs = []
+    for k in keys:
+        rb, rn = b.get(k), n.get(k)
+        row: dict[str, Any] = {"case": k[0], "mode": k[1], "in_base": rb is not None, "in_new": rn is not None}
+        for side, r in (("base", rb), ("new", rn)):
+            if r is None:
+                continue
+            nv, tim = _extras(r)
+            row.update({f"valid_{side}": bool(r.get("valid")), f"eta_{side}": r.get("eta_pct"),
+                        f"fabric_m_{side}": r.get("fabric_m"), f"proc_s_{side}": r.get("processing_s"),
+                        f"plans_valid_{side}": nv, f"plans_{side}": r.get("n_plans"), f"status_{side}": r.get("status"),
+                        f"_timings_{side}": tim})
+        if rb is not None and rn is not None:
+            row["outcome"], row["d_fabric_m"] = outcome(rb, rn)
+            both = rb.get("valid") and rn.get("valid")
+            row["d_eta_pp"] = _r(rn["eta_pct"] - rb["eta_pct"]) if both else None
+        pairs.append(row)
+    shared = [k for k in keys if k in b and k in n and b[k].get("valid") and n[k].get("valid")]
+    scopes: dict[str, Any] = {}
+    for scope in [*[m for m in MODES if any(k[1] == m for k in keys)], "ALL"]:
+        sel = [k for k in keys if scope == "ALL" or k[1] == scope]
+        rb_all = [b[k] for k in sel if k in b]
+        rn_all = [n[k] for k in sel if k in n]
+        sh = [k for k in sel if k in shared]
+        ab, an = _agg(rb_all), _agg(rn_all)
+        sb, sn = _eta_all([b[k] for k in sh]), _eta_all([n[k] for k in sh])
+        wtl = [p["outcome"] for p in pairs if (scope == "ALL" or p["mode"] == scope) and "outcome" in p]
+        scopes[scope] = {
+            "n_base": ab["n"], "n_new": an["n"], "invalid_base": ab["n_invalid"], "invalid_new": an["n_invalid"],
+            "eta_all_base_pct": ab["eta_all_pct"], "eta_all_new_pct": an["eta_all_pct"],
+            "d_eta_all_pp": _r(an["eta_all_pct"] - ab["eta_all_pct"])
+            if ab["eta_all_pct"] is not None and an["eta_all_pct"] is not None else None,
+            "n_shared": len(sh), "eta_all_shared_base_pct": _r(sb), "eta_all_shared_new_pct": _r(sn),
+            "d_eta_all_shared_pp": _r(sn - sb) if sb is not None and sn is not None else None,
+            "fabric_saved_m": round(sum(b[k]["fabric_m"] - n[k]["fabric_m"] for k in sh), 3),
+            "wins": wtl.count("W"), "ties": wtl.count("T"), "losses": wtl.count("L"),
+            "proc_s_base": ab["total_processing_s"], "proc_s_new": an["total_processing_s"],
+        }
+    regress = [p for p in pairs if p.get("d_fabric_m") is not None and p["d_fabric_m"] > 0]
+    worst = max(regress, key=lambda p: p["d_fabric_m"], default=None)
+    phases: dict[str, dict[str, Any]] = {}
+    for p in pairs:
+        for side in ("base", "new"):
+            for key, v in (p.get(f"_timings_{side}") or {}).items():
+                e = phases.setdefault(key, {"base_s": 0.0, "new_s": 0.0, "n_base": 0, "n_new": 0})
+                e[f"{side}_s"] = round(e[f"{side}_s"] + v, 3)
+                e[f"n_{side}"] += 1
+    for key in PHASE_KEYS:
+        phases.setdefault(key, {"base_s": 0.0, "new_s": 0.0, "n_base": 0, "n_new": 0})
+    for p in pairs:
+        p.pop("_timings_base", None)
+        p.pop("_timings_new", None)
+
+    def invalid_list(side: Mapping[tuple[str, str], Mapping[str, Any]]) -> list[dict[str, Any]]:
+        return [{"case": k[0], "mode": k[1], "status": r.get("status"), "timeout": bool(r.get("timeout")),
+                 "violation": (r.get("violations") or [""])[0][:160]}
+                for k, r in sorted(side.items()) if not r.get("valid")]
+
+    return {
+        "label_base": label_base, "label_new": label_new,
+        "meta_base": {k: base["meta"].get(k) for k in ("tag", "profile", "preset", "git_sha", "started")},
+        "meta_new": {k: new["meta"].get(k) for k in ("tag", "profile", "preset", "git_sha", "started")},
+        "tie_mm": TIE_M * 1000.0, "scopes": scopes, "pairs": pairs,
+        "worst_regression": None if worst is None else {k: worst[k] for k in ("case", "mode", "d_fabric_m",
+                                                                                "d_eta_pp")},
+        "phases": phases, "invalid_base": invalid_list(b), "invalid_new": invalid_list(n),
+        "non_monotone_base": non_monotone(base["rows"]), "non_monotone_new": non_monotone(new["rows"]),
+        "focus": [p for p in pairs if p["case"] in FOCUS_CASES],
+    }
+
+
+def _f(v: Any, n: int = 2, sign: bool = False) -> str:
+    return "-" if v is None else (f"{v:+.{n}f}" if sign else f"{v:.{n}f}")
+
+
+def _plans(p: Mapping[str, Any], side: str) -> str:
+    nv, n = p.get(f"plans_valid_{side}"), p.get(f"plans_{side}")
+    return "-" if n is None and nv is None else f"{'?' if nv is None else nv}/{'?' if n is None else n}"
+
+
+def _wtl_cell(p: Mapping[str, Any]) -> str:
+    o = p.get("outcome")
+    if o is None:
+        return "-"
+    d = p.get("d_fabric_m")
+    return o if d is None else f"{o} {d:+.2f}"
+
+
+def render_compare_markdown(c: Mapping[str, Any], level: int = 2) -> str:
+    lb, ln, h = c["label_base"], c["label_new"], "#" * level
+    pairs = c["pairs"]
+    mb, mn = c["meta_base"], c["meta_new"]
+    out = [f"{h} {lb} vs {ln}\n",
+           f"{lb}: tag `{mb['tag']}` / {mb['profile']} / {mb['preset']}, git {mb['git_sha']}. {ln}: tag `{mn['tag']}` / "
+           f"{mn['profile']} / {mn['preset']}, git {mn['git_sha']}. Delta = {ln} - {lb}; fabric saved = {lb} - {ln}; "
+           f"W/T/L on total fabric, tie = |dF| <= {c['tie_mm']:g} mm; a valid run beats an invalid one.\n"]
+    sc = c["scopes"]
+    out.append(f"{h}# eta_all, fabric, W/T/L, time and invalid runs per mode\n")
+    out.append(md_table(
+        ["scope", f"valid {lb}", f"valid {ln}", f"invalid {lb}", f"invalid {ln}", f"eta_all {lb} %",
+         f"eta_all {ln} %", "delta pp", "shared", f"delta pp (shared)", "fabric saved m", "W", "T", "L",
+         f"proc s {lb}", f"proc s {ln}"],
+        [[k, v["n_base"] - v["invalid_base"], v["n_new"] - v["invalid_new"], v["invalid_base"], v["invalid_new"],
+          _f(v["eta_all_base_pct"]), _f(v["eta_all_new_pct"]), _f(v["d_eta_all_pp"], 2, True), v["n_shared"],
+          _f(v["d_eta_all_shared_pp"], 2, True), _f(v["fabric_saved_m"], 1, True), v["wins"], v["ties"], v["losses"],
+          _f(v["proc_s_base"], 1), _f(v["proc_s_new"], 1)] for k, v in sc.items()]) + "\n")
+    w = c["worst_regression"]
+    out.append("Worst regression: " + (
+        f"`{w['case']}` / {w['mode']}: {w['d_fabric_m']:+.2f} m fabric, {_f(w['d_eta_pp'], 2, True)} pp eta."
+        if w else "none (no shared valid run uses more fabric).") + "\n")
+    inv = [(lb, x) for x in c["invalid_base"]] + [(ln, x) for x in c["invalid_new"]]
+    if inv:
+        out.append(f"{h}# Invalid runs\n")
+        out.append(md_table(["side", "case", "mode", "status", "timeout", "first violation"],
+                            [[s, x["case"], x["mode"], x["status"], x["timeout"], x["violation"]] for s, x in inv])
+                   + "\n")
+    out.append(f"{h}# W/T/L per case x mode (W/T/L, dF m = {ln} - {lb}; negative dF = less fabric)\n")
+    out.append(_pivot([p for p in pairs if "outcome" in p], _wtl_cell) + "\n")
+    out.append(f"{h}# Valid plans per case x mode (valid/total plans)\n")
+    out.append(md_table(["case", "mode", lb, ln],
+                        [[p["case"], p["mode"], _plans(p, "base"), _plans(p, "new")] for p in pairs]) + "\n")
+    ph = c["phases"]
+    names = [*PHASE_KEYS, *sorted(k for k in ph if k not in PHASE_KEYS)]
+    out.append(f"{h}# Time per phase (s, summed over the runs whose REPORT.json has the key; "
+               f"`-` = key absent on that side)\n")
+    out.append(md_table(["phase", f"{lb} s", f"{ln} s", "delta s", f"runs {lb}", f"runs {ln}"],
+                        [[k, _f(ph[k]["base_s"], 1) if ph[k]["n_base"] else None,
+                          _f(ph[k]["new_s"], 1) if ph[k]["n_new"] else None,
+                          _f(ph[k]["new_s"] - ph[k]["base_s"], 1, True) if ph[k]["n_base"] and ph[k]["n_new"] else None,
+                          ph[k]["n_base"], ph[k]["n_new"]] for k in names]) + "\n")
+    out.append(f"{h}# A freer mode LOWER than a stricter one (both valid)\n")
+    for side, lab in (("base", lb), ("new", ln)):
+        nm = c[f"non_monotone_{side}"]
+        out.append(f"{lab}: {len(nm)} case(s)" + (":\n" if nm else ".\n"))
+        if nm:
+            out.append(md_table(["case", "stricter", "freer", "eta stricter %", "eta freer %", "gap pp",
+                                 "extra fabric m"],
+                                [[x["case"], x["stricter"], x["freer"], x["eta_stricter"], x["eta_freer"],
+                                  _f(x["gap_pp"], 2, True), _f(x["gap_fabric_m"], 2, True)] for x in nm]) + "\n")
+    out.append(f"{h}# Focus cases ({', '.join(FOCUS_CASES)})\n")
+    foc = c["focus"]
+    out.append(md_table(
+        ["case", "mode", f"eta {lb} %", f"eta {ln} %", "delta pp", f"fabric {lb} m", f"fabric {ln} m", "dF m", "W/T/L",
+         f"proc s {lb}", f"proc s {ln}", f"plans {lb}", f"plans {ln}"],
+        [[p["case"], p["mode"], _f(p.get("eta_base")), _f(p.get("eta_new")), _f(p.get("d_eta_pp"), 2, True),
+          _f(p.get("fabric_m_base")), _f(p.get("fabric_m_new")), _f(p.get("d_fabric_m"), 2, True),
+          p.get("outcome", "-"), _f(p.get("proc_s_base"), 1), _f(p.get("proc_s_new"), 1), _plans(p, "base"),
+          _plans(p, "new")] for p in foc]) + "\n" if foc else "_none of the focus cases is in the inputs._\n")
+    return "\n".join(out)
+
+
+def compare_files(base_path: str | Path, new_path: str | Path, label_base: str = "V1",
+                  label_new: str = "V2") -> dict[str, Any]:
+    docs = []
+    for p in (base_path, new_path):
+        d = read_json(p)
+        if not (isinstance(d, dict) and "rows" in d and "meta" in d):
+            raise SystemExit(f"{p}: not a benchmark result file (needs 'meta' and 'rows')")
+        docs.append(d)
+    return compare_runs(docs[0], docs[1], label_base, label_new)
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -785,8 +1072,10 @@ def _run_solver_main(argv: Sequence[str]) -> int:
     options = json.loads(a.options) if a.options else {}
     doc, report = solver(load_instance(a.input), a.mode, Limits(a.max_plies, a.max_sets, a.max_table_len),
                          a.profile, a.seed, options)
-    write_json(a.out, doc)
     write_json(a.report, report if report is not None else {})
+    if doc is None:        # like the pipeline: no OUT.json, exit 2 INFEASIBLE / 3 UNKNOWN
+        return {"INFEASIBLE": 2}.get(str((report or {}).get("status", "")).upper(), 3)
+    write_json(a.out, doc)
     return 0
 
 
@@ -802,9 +1091,33 @@ def main(argv: list[str] | None = None) -> int:
         ap = argparse.ArgumentParser(prog="benchmark report")
         ap.add_argument("--inputs", nargs="+", default=[str(RESULTS_DIR / "bench_*.json")])
         ap.add_argument("--out", default=str(REPORT_MD))
+        ap.add_argument("--compare-base", default=None, help="add a 'V1 vs V2' section: base result JSON")
+        ap.add_argument("--compare-new", default=None, help="add a 'V1 vs V2' section: new result JSON")
+        ap.add_argument("--label-base", default="V1")
+        ap.add_argument("--label-new", default="V2")
         a = ap.parse_args(argv[1:])
-        write_report(a.inputs, a.out)
+        if bool(a.compare_base) != bool(a.compare_new):
+            ap.error("--compare-base and --compare-new go together")
+        write_report(a.inputs, a.out, compare_base=a.compare_base, compare_new=a.compare_new,
+                     label_base=a.label_base, label_new=a.label_new)
         print(f"wrote {a.out}")
+        return 0
+    if argv and argv[0] == "compare":
+        ap = argparse.ArgumentParser(prog="benchmark compare")
+        ap.add_argument("--base", required=True, help="result JSON of the base run (V1)")
+        ap.add_argument("--new", required=True, help="result JSON of the new run (V2)")
+        ap.add_argument("--label-base", default="V1")
+        ap.add_argument("--label-new", default="V2")
+        ap.add_argument("--out", default=None, help="write the comparison as JSON (compare.json)")
+        ap.add_argument("--md", default=None, help="also write the markdown section to this file")
+        a = ap.parse_args(argv[1:])
+        cmp = compare_files(a.base, a.new, a.label_base, a.label_new)
+        md = render_compare_markdown(cmp)
+        if a.out:
+            write_json(a.out, cmp, indent=1)
+        if a.md:
+            Path(a.md).write_text(md, encoding="utf-8")
+        sys.stdout.buffer.write((md + "\n").encode("utf-8", "replace"))
         return 0
     ap = argparse.ArgumentParser(prog="benchmark", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)

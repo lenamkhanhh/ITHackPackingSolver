@@ -43,6 +43,8 @@ def shelf_solver(instance, mode, limits, profile, seed, options):
         raise RuntimeError("boom")
     if fake == "garbage":
         return {"markers": []}, {}
+    if fake in ("infeasible", "unknown"):       # like the pipeline: no OUT.json, exit 2 / 3
+        return None, {"status": fake.upper(), "status_reason": "piece taller than W", "plans": []}
     markers, placements, longest, plymax = [], [], 0.0, 0
     for mid, size in enumerate(instance.sizes(), start=1):
         D = instance.order[size]
@@ -63,8 +65,10 @@ def shelf_solver(instance, mode, limits, profile, seed, options):
     eff = {"max_plies": plymax, "max_sets": 1, "max_table_len": math.ceil(longest)}
     if fake == "lie_limits":
         eff["max_table_len"] = 1.0
-    report = {"best_strategy": "fake_shelf", "plans": [{"s": "a"}, {"s": "b"}, {"s": "c"}],
-              "proposed_limits": eff, "effective_limits": eff, "timings": {"total_s": float(options.get("proc_s", 0.5))}}
+    report = {"best_strategy": "fake_shelf",
+              "plans": [{"s": "a", "valid": True}, {"s": "b", "valid": True}, {"s": "c", "valid": False}],
+              "proposed_limits": eff, "effective_limits": eff,
+              "timings": {"total_s": float(options.get("proc_s", 0.5)), "plan_s": 0.25, "slp_s": 0.125}}
     return doc, report
 
 
@@ -326,3 +330,170 @@ def test_main_cli_end_to_end(case_paths, tmp_path):
     assert rc == 0
     d = read_json(out)
     assert d["meta"]["solver"] == FAKE and d["aggregates"]["overall"]["n_valid"] == 1
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# round 2: pipeline status, V1 vs V2 compare
+# ----------------------------------------------------------------------------------------------------------------
+
+def test_status_ok_row_records_plans_and_timings(base_result):
+    r = base_result[0]["rows"][0]
+    assert r["status"] == "OK" and r["n_plans"] == 3 and r["n_valid_plans"] == 2
+    assert r["timings"] == {"total_s": 2.0, "plan_s": 0.25, "slp_s": 0.125}
+    assert base_result[0]["aggregates"]["overall"]["n_infeasible"] == 0
+
+
+@pytest.mark.parametrize("fake,status,rc", [("infeasible", "INFEASIBLE", 2), ("unknown", "UNKNOWN", 3)])
+def test_missing_out_with_exit_2_or_3_is_invalid_with_status(case_paths, tmp_path, fake, status, rc):
+    res = sweep(case_paths[:1], tmp_path, tag=fake, modes=["one_way"], options={"fake": fake}, jobs=1)
+    r = res["rows"][0]
+    assert r["valid"] is False and r["returncode"] == rc and r["status"] == status and r["timeout"] is False
+    assert r["violations"][0].startswith("no_output") and status in r["violations"][0]
+    assert "piece taller than W" in r["violations"][0]
+    agg = res["aggregates"]["overall"]
+    assert agg["n_invalid"] == 1 and agg[{"INFEASIBLE": "n_infeasible", "UNKNOWN": "n_unknown"}[status]] == 1
+    assert status in bm.rows_table(res["rows"])
+
+
+def test_pipeline_status_rules():
+    st = bm.pipeline_status
+    assert st({"status": "INFEASIBLE"}, 2, False, False) == "INFEASIBLE"
+    assert st({}, 2, False, False) == "INFEASIBLE" and st({}, 3, False, False) == "UNKNOWN"
+    assert st({}, 0, False, True) == "OK" and st({}, 1, False, False) == "UNKNOWN"
+    assert st({}, None, True, False) == "UNKNOWN"                       # timeout
+    assert st({"status": "OK"}, 0, False, False) == "UNKNOWN"           # never OK for an invalid output
+    assert st({"status": "weird"}, 0, False, True) == "OK"              # unknown word: fall back to the exit code
+
+
+def test_crash_and_timeout_rows_are_unknown(case_paths, tmp_path):
+    crash = sweep(case_paths[:1], tmp_path, tag="c2", modes=["one_way"], options={"fake": "crash"}, jobs=1)
+    assert crash["rows"][0]["status"] == "UNKNOWN"
+    to = sweep(case_paths[:1], tmp_path, tag="t2", modes=["one_way"], timeout_s=6, jobs=1,
+               options={"fake": "sleep", "sleep_s": 120})
+    assert to["rows"][0]["status"] == "UNKNOWN" and to["aggregates"]["overall"]["n_unknown"] == 1
+
+
+def _syn(case, mode, fabric_m, valid=True, proc=1.0, status="OK", nv=None, n=None, tim=None):
+    """Synthetic row, W = 1000 mm, order area 7e8 mm2 (fabric area = fabric_m * 1e6)."""
+    r = {"case": case, "mode": mode, "valid": valid, "order_area_mm2": 7.0e8, "processing_s": proc, "timeout": False,
+         "status": status, "violations": [] if valid else ["no_output: exit code 3, status UNKNOWN"]}
+    if valid:
+        r.update({"fabric_m": fabric_m, "fabric_area_mm2": fabric_m * 1e6, "eta_pct": 7.0e8 / (fabric_m * 1e6) * 100})
+    if nv is not None:
+        r.update({"n_valid_plans": nv, "n_plans": n})
+    if tim is not None:
+        r["timings"] = tim
+    return r
+
+
+def _syn_doc(rows, preset="base", git="abc"):
+    return {"meta": {"tag": "t", "profile": "demo_fast", "preset": preset, "git_sha": git, "started": "x"},
+            "rows": rows}
+
+
+def test_compare_runs_exact_math():
+    base = _syn_doc([
+        _syn("9968", "one_way", 1000.0, proc=10, nv=5, n=5, tim={"plan_s": 1.0, "total_s": 10.0, "nest_initial_s": 4}),
+        _syn("9968", "bundle_one_way", 900.0, proc=10),
+        _syn("9968", "free_180", 880.0, proc=10),
+        _syn("A", "one_way", 700.0, proc=20),
+        _syn("A", "free_180", 650.0, proc=20),
+        _syn("B", "one_way", 800.0, proc=5),
+    ])
+    new = _syn_doc([
+        _syn("9968", "one_way", 990.0, proc=12, nv=8, n=9, tim={"plan_s": 2.0, "slp_s": 3.0, "total_s": 12.0}),   # W -10 m
+        _syn("9968", "bundle_one_way", 900.005, proc=12),                                    # tie (5 mm)
+        _syn("9968", "free_180", 880.011, proc=12),                                          # L by 11 mm
+        _syn("A", "one_way", 0, valid=False, proc=30, status="UNKNOWN"),                      # L: new invalid
+        _syn("A", "free_180", 660.0, proc=30),                                               # L +10 m, worst
+        _syn("B", "one_way", 800.010, proc=5),                                               # tie at exactly 10 mm
+    ], preset="x")
+    c = bm.compare_runs(base, new)
+    a = c["scopes"]["ALL"]
+    assert (a["wins"], a["ties"], a["losses"]) == (1, 2, 3)
+    assert a["n_base"] == 6 and a["n_new"] == 6 and a["invalid_base"] == 0 and a["invalid_new"] == 1
+    assert a["n_shared"] == 5
+    assert a["fabric_saved_m"] == pytest.approx(10.0 - 0.005 - 0.011 - 10.0 - 0.010, abs=1e-6)
+    sh_b, sh_n = [1000, 900, 880, 650, 800], [990, 900.005, 880.011, 660, 800.010]
+    assert a["eta_all_shared_base_pct"] == pytest.approx(5 * 7e8 / (sum(sh_b) * 1e6) * 100, abs=1e-4)
+    assert a["d_eta_all_shared_pp"] == pytest.approx(5 * 7e8 / (sum(sh_n) * 1e6) * 100 -
+                                                     5 * 7e8 / (sum(sh_b) * 1e6) * 100, abs=1e-4)
+    assert a["eta_all_new_pct"] == pytest.approx(5 * 7e8 / ((990 + 900.005 + 880.011 + 660 + 800.010) * 1e6) * 100, abs=1e-4)
+    assert a["proc_s_base"] == 75 and a["proc_s_new"] == 101
+    ow = c["scopes"]["one_way"]
+    assert (ow["wins"], ow["ties"], ow["losses"]) == (1, 1, 1) and ow["invalid_new"] == 1
+    w = c["worst_regression"]
+    assert (w["case"], w["mode"], w["d_fabric_m"]) == ("A", "free_180", 10.0)
+    assert w["d_eta_pp"] == pytest.approx(7e8 / 660e6 * 100 - 7e8 / 650e6 * 100, abs=1e-3)
+    by = {(p["case"], p["mode"]): p for p in c["pairs"]}
+    assert by[("9968", "one_way")]["outcome"] == "W" and by[("9968", "bundle_one_way")]["outcome"] == "T"
+    assert by[("B", "one_way")]["outcome"] == "T" and by[("A", "one_way")]["outcome"] == "L"
+    assert by[("A", "one_way")]["d_fabric_m"] is None
+    assert (by[("9968", "one_way")]["plans_valid_base"], by[("9968", "one_way")]["plans_valid_new"]) == (5, 8)
+    assert c["invalid_new"] == [{"case": "A", "mode": "one_way", "status": "UNKNOWN", "timeout": False,
+                                 "violation": "no_output: exit code 3, status UNKNOWN"}] and c["invalid_base"] == []
+    ph = c["phases"]                      # tolerant: absent keys stay at 0 runs, extra keys are kept
+    assert ph["plan_s"] == {"base_s": 1.0, "new_s": 2.0, "n_base": 1, "n_new": 1}
+    assert ph["slp_s"]["n_base"] == 0 and ph["slp_s"]["new_s"] == 3.0 and ph["init_s"]["n_new"] == 0
+    assert ph["nest_initial_s"]["base_s"] == 4 and ph["total_s"]["new_s"] == 12.0
+    assert len(c["focus"]) == 3 and all(p["case"] == "9968" for p in c["focus"])
+    md = bm.render_compare_markdown(c)
+    for needle in ["## V1 vs V2", "Worst regression: `A` / free_180: +10.00 m", "W/T/L per case", "Valid plans per case",
+                   "Time per phase", "LOWER than a stricter", "Focus cases", "Invalid runs", "5/5", "8/9"]:
+        assert needle in md, needle
+
+
+def test_outcome_tie_is_10_mm_inclusive():
+    r = lambda f, v=True: {"valid": v, "fabric_m": f}                          # noqa: E731
+    assert bm.outcome(r(100.0), r(100.010))[0] == "T" and bm.outcome(r(100.0), r(99.990))[0] == "T"
+    assert bm.outcome(r(100.0), r(100.0101))[0] == "L" and bm.outcome(r(100.0), r(99.9899))[0] == "W"
+    assert bm.outcome(r(100.0, False), r(90.0))[0] == "W" and bm.outcome(r(100.0), r(0, False))[0] == "L"
+    assert bm.outcome(r(0, False), r(0, False)) == ("-", None)
+
+
+def test_non_monotone_modes():
+    rows = [_syn("a", "one_way", 100.0), _syn("a", "bundle_one_way", 101.0), _syn("a", "free_180", 99.0),
+            _syn("b", "one_way", 100.0), _syn("b", "bundle_one_way", 99.0), _syn("b", "free_180", 99.5),
+            _syn("c", "one_way", 100.0), _syn("c", "free_180", 90.0, valid=False)]
+    got = {(x["case"], x["stricter"], x["freer"]): x for x in bm.non_monotone(rows)}
+    assert set(got) == {("a", "one_way", "bundle_one_way"), ("b", "bundle_one_way", "free_180")}
+    x = got[("a", "one_way", "bundle_one_way")]
+    assert x["gap_fabric_m"] == 1.0 and x["gap_pp"] == pytest.approx(7e8 / 101e6 * 100 - 7e8 / 100e6 * 100, abs=1e-3)
+
+
+V1_DIR = Path(r"D:\.Code\ITHack-wt-finals\finals_core\results")
+
+
+@pytest.mark.skipif(not (V1_DIR / "bench_demo_fast.json").exists(), reason="V1 result files not on this machine")
+def test_compare_cli_on_real_v1_files(tmp_path, capsys):
+    out, md = tmp_path / "compare.json", tmp_path / "compare.md"
+    rc = bm.main(["compare", "--base", str(V1_DIR / "bench_demo_fast.json"),
+                  "--new", str(V1_DIR / "bench_demo_fast__stress.json"), "--out", str(out), "--md", str(md)])
+    assert rc == 0
+    c = read_json(out)
+    a = c["scopes"]["ALL"]
+    assert a["n_base"] == a["n_new"] == 33 and a["invalid_base"] == a["invalid_new"] == 0
+    assert a["eta_all_base_pct"] == pytest.approx(80.6653, abs=1e-3)           # V1 demo_fast
+    assert a["eta_all_new_pct"] == pytest.approx(81.4228, abs=1e-3)            # V1 stress as a stand-in
+    assert a["wins"] + a["ties"] + a["losses"] == 33 and a["fabric_saved_m"] > 0
+    assert c["worst_regression"] is not None and c["worst_regression"]["d_fabric_m"] > 0
+    ph = c["phases"]                                                            # V1 keys come from the REPORT.json files
+    assert ph["total_s"]["n_base"] == 33 and ph["init_s"]["n_base"] == 0 and ph["nest_initial_s"]["n_base"] == 33
+    assert {p["case"] for p in c["focus"]} == {"9968", "228", "V3207-BLUE"}
+    assert all(p["plans_valid_base"] == p["plans_base"] for p in c["pairs"])
+    text = md.read_text(encoding="utf-8")
+    assert text.startswith("## V1 vs V2") and "Focus cases" in text
+    assert "V1 vs V2" in capsys.readouterr().out
+
+
+def test_report_gets_the_v1_vs_v2_section(tmp_path):
+    base, new = tmp_path / "b.json", tmp_path / "n.json"
+    base.write_text(json.dumps(_syn_doc([_syn("228", "one_way", 100.0)])), encoding="utf-8")
+    new.write_text(json.dumps(_syn_doc([_syn("228", "one_way", 90.0)], git="def")), encoding="utf-8")
+    md = tmp_path / "REPORT_BENCH.md"
+    bm.write_report([], md, compare_base=base, compare_new=new, label_base="V1", label_new="V2")
+    text = md.read_text(encoding="utf-8")
+    assert "## V1 vs V2" in text and "fabric saved m" in text and "+10.0" in text and "Worst regression: none" in text
+    rc = bm.main(["report", "--inputs", str(tmp_path / "none*.json"), "--out", str(tmp_path / "R2.md"),
+                  "--compare-base", str(base), "--compare-new", str(new), "--label-new", "V2b"])
+    assert rc == 0 and "## V1 vs V2b" in (tmp_path / "R2.md").read_text(encoding="utf-8")
