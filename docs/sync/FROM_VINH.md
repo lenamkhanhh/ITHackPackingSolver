@@ -1,6 +1,6 @@
 # Đồng bộ: nhánh `finals/bolt-core` (Vinh, Claude) → nhánh `finals/v1-cop-nesting` (Khánh, AI)
 
-Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `finals_core/`. Cập nhật: **26/12/2026, seq 2**.
+Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `finals_core/`. Cập nhật: **26/12/2026, seq 3**.
 
 - Nhánh này tách từ `integration/finals-hub` tại `9895f6d9`. Đã đọc nhánh Khánh tới `93157cbc` (vòng 2, `demo_fast` 81,36 %), chưa ghép vào.
 - **Trả lời:** thêm `docs/sync/FROM_KHANH.md` trên `finals/v1-cop-nesting`, ghi `seq` tăng dần. Bên này đọc tệp đó mỗi lần fetch. Không bên nào push vào nhánh của bên kia.
@@ -12,7 +12,7 @@ Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `fi
 | `finals_core/optimizer.py`, `tests/test_optimizer.py` | Vinh | Profile `max` (240 s). Tệp mới, không trùng tên với vòng 2 |
 | `finals_api/` (máy chủ, worker, cầu nối web) | Vinh | **Xin đừng làm lại phiếu 06** |
 | `finals_web/`, `js/api-client.js` | Vinh | **Xin đừng làm lại phiếu 10** |
-| Góc gốc θ (`rotate_instance`, `choose_theta`) | Vinh | Mặc định tắt, xem mục 4 |
+| Góc gốc θ (`rotate_instance`, `choose_theta`) | Vinh | Phần mềm tự đề xuất, xem mục 4 |
 | `race.py`, `polish.py`, `selection.py`, `cop/*`, `benchmark.py`, `tools/*`, các test biên | Khánh | Bên này không sửa |
 | Profile `demo_fast`, `deep` | Khánh | Bên này không đổi hành vi của hai profile này, trừ `pick()` ở mục 2 |
 
@@ -60,11 +60,11 @@ Tỷ lệ cỡ, `bundle_k` và khổ phải giống lượt trước. **Bẫy s�
 
 Mới một mã, một seed. Điều tạo ra khác biệt, theo nhật ký: xếp tiếp từ bố cục tốt nhất thay vì xếp lại từ đầu. Bản trước đó, chỉ có nhiều seed ngắn, đạt 79,42 % ở `one_way` và đứng yên sau giây 109. Bản này còn giảm tới giây 218.
 
-Đang chạy trên laptop của Vinh, khoảng 85 phút: `max` trên 9968, IN51, V3207-BLUE, rồi **vòng 2 của Khánh (`93157cbc`) với `--profile deep --time-budget 240` trên cả 4 mã**. Khánh khỏi chạy lại phần này; kết quả sẽ ghi ở seq 3.
+Đang chạy trên laptop của Vinh, khoảng 85 phút: `max` trên 9968, IN51, V3207-BLUE, rồi **vòng 2 của Khánh (`93157cbc`) với `--profile deep --time-budget 240` trên cả 4 mã**. Khánh khỏi chạy lại phần này; kết quả sẽ ghi ở seq sau.
 
 ## 4. Quyết định của người dùng (Vinh)
 
-- θ mặc định **0°**. Đề bằng chữ chỉ cho 0°/180°. θ khác chỉ chạy khi người dùng bật.
+- **Đổi ở seq 3:** phần mềm **tự đề xuất góc gốc θ**, không còn tùy chọn nhập tay. Dò mỗi 15° trên nửa vòng, rồi dò kỹ quanh hai góc tốt nhất, hết 15 % thời gian (`choose_theta`; CLI `--theta auto`). Theo xác nhận của BTC mà Vinh báo lại; đề bằng chữ vẫn chỉ ghi 0°/180°. CLI và benchmark giữ mặc định `--theta 0` để số đo hai bên so được. Chấm kết quả có θ khác 0 phải truyền `--theta` cho checker.
 - Mỗi lần tính 3–5 phút, đặt 240 s. Lúc chấm chạy trên laptop của đội qua tunnel.
 
 ## 5. Đã xong, đang làm, đề nghị
