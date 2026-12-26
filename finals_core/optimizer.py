@@ -61,6 +61,7 @@ LEGS_SEEDS = 0                   # > 0: orders of long pieces are nested big pie
 LEGS_TIME = 2.0                  # ... with this many times the nest time ...
 LEGS_PART = 0.4                  # ... of which this part is for the big pieces alone
 LEGS_TALL = 9.0                  # ... pieces taller than this part of the fabric width go in with the big ones
+COLUMNS = False                  # one_way: a layout of the big pieces built from stacks of legs competes too (nesting/columns.py)
 LEGS_RACE = 0                    # > 0: that many nests each way first, then the way with the shorter markers gets 4 of 5
 LEGS_SHARE = 0.5                 # "long pieces" when they hold at least this part of the area
 ENGINE = {"poly_simpl_tolerance": 1e-4}      # precise outlines: a layout can be loaded again at a slightly smaller clearance
@@ -322,7 +323,7 @@ class Search:
             custom_piece_angles=self.run.custom_check if mode == "free_180" else None, bundle_k=bundle_k,
             continue_from=parent.result if parent else None, spyrrow_kwargs=ENGINE)
         if legs:
-            return lns.nest_big_first(instance, req, seeds=LEGS_SEEDS, part=LEGS_PART)
+            return lns.nest_big_first(instance, req, seeds=LEGS_SEEDS, part=LEGS_PART, columns=COLUMNS)
         return nesting.nest_marker(instance, req)
 
     def execute(self, task: Task) -> Any:

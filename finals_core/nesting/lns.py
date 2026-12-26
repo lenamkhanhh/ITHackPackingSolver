@@ -19,14 +19,17 @@ from shapely.geometry import Polygon
 
 from ..schema import Instance, Placement, make_placement
 from . import bundle_split
+from .columns import column_skeleton
 from .fallback import BLPacker, get_shape
 from .spyrrow_engine import NestError, NestRequest, NestResult, _clean_ratio, build_specs, nest_marker
 
 BIG_SHARE = 0.3            # "big" = at least this share of the largest piece's area
 BIG_TALL = 9.0             # pieces at least this part of the fabric width tall count as big too (waistbands: 0.25)
 SKELETON_TIME = 0.25       # share of the time for the big pieces alone
+COLUMN_TIME = 3.0          # s, at most, for building the column layout: later rounds gain little
 FILL_TIME = 0.15           # at most this share for placing the small ones
 START_SEP_MM = 0.012       # engine clearance afterwards: less than the layout has, so the engine accepts it
+COLUMN_SEP_MM = 0.02       # between the clearance of a column layout and START_SEP_MM, so both steps are accepted
 FILL_SEP_MM = 0.08         # wide, because the engine widens sharp corners by more than its clearance
 EDGE_MM = 0.04             # the engine wants half its clearance at the fabric edges too
 
@@ -56,6 +59,21 @@ def _fill(instance: Instance, req: NestRequest, ratio: dict[str, int], big: set[
     return out
 
 
+def _from_columns(only: Instance, req: NestRequest, time_s: float) -> list[NestResult]:
+    """The column layout of the big pieces, tightened by the engine for half the time; [] when there is none."""
+    t0 = time.perf_counter()
+    start = column_skeleton(only, req.ratio, req.seed, min(COLUMN_TIME, time_s / 2))
+    if start is None:
+        return []
+    try:
+        out = nest_marker(only, replace(req, time_s=max(1.0, time_s - (time.perf_counter() - t0)), sep_mm=COLUMN_SEP_MM,
+                                        warm_start=start,
+                                        spyrrow_kwargs={**(req.spyrrow_kwargs or {}), "poly_simpl_tolerance": None}))
+    except NestError:                                      # the layouts of the engine are still there
+        return []
+    return [out] if out.meta.get("warm_start") == "used" else []
+
+
 def long_share(instance: Instance) -> float:
     """Part of the order's pattern area in pieces longer than 0.6 of the fabric width (trouser legs: 0.8 to 0.9)."""
     area = {p: p.area * p.quantity * instance.order.get(p.size, 0) for p in instance.pieces}
@@ -64,11 +82,12 @@ def long_share(instance: Instance) -> float:
 
 
 def nest_big_first(instance: Instance, req: NestRequest, big_share: float = BIG_SHARE, seeds: int = 1,
-                   part: float = SKELETON_TIME) -> NestResult:
+                   part: float = SKELETON_TIME, columns: bool = False) -> NestResult:
     """Nest one marker, big pieces first, within req.time_s. The result passes the strict checker (as `nest_marker`).
 
     `seeds` > 1: that many layouts of the big pieces share their part of the time, the shortest is filled. Big pieces
-    decide the length and their layouts differ by 1 to 4 % between seeds.
+    decide the length and their layouts differ by 1 to 4 % between seeds. `columns` adds one more layout to that
+    contest in one_way mode, built from stacks of legs (columns.py) and tightened by the engine.
 
     Falls back to a plain `nest_marker` in the time left when there is nothing to split or a step fails.
     result.meta["big_first"] = {"big_length", "filled_length"} tells how far the big pieces alone reach, or {"why"}."""
@@ -88,10 +107,15 @@ def nest_big_first(instance: Instance, req: NestRequest, big_share: float = BIG_
         only = replace(instance, pieces=tuple(p for p in instance.pieces if (p.size, p.id) in big))
         some = {s: c for s, c in ratio.items() if only.pieces_of(s)}
         k = {s: v for s, v in req.bundle_k.items() if s in some} if req.bundle_k is not None else None
-        each = max(2.0, part * req.time_s / seeds)
-        skeleton = min((nest_marker(only, replace(req, ratio=some, bundle_k=k, time_s=each, seed=req.seed + 7919 * i,
-                                                  max_len=None, continue_from=None, warm_start=None))
-                        for i in range(seeds)), key=lambda r: r.length)
+        columns = columns and req.mode == "one_way"
+        each = max(2.0, part * req.time_s / (seeds + columns))
+        layouts = [nest_marker(only, replace(req, ratio=some, bundle_k=k, time_s=each, seed=req.seed + 7919 * i,
+                                             max_len=None, continue_from=None, warm_start=None))
+                   for i in range(seeds)]
+        if columns:
+            layouts += _from_columns(only, replace(req, ratio=some, max_len=None, continue_from=None), each)
+            info["lengths"] = [r.length for r in layouts]          # the engine's, then the one from columns
+        skeleton = min(layouts, key=lambda r: r.length)
         info["big_length"] = skeleton.length
         start = _fill(instance, req, ratio, big, skeleton.placements, time.perf_counter() + FILL_TIME * req.time_s)
         info["filled_length"] = max(x for p in start for x, _ in p.vertices)
