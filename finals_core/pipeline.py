@@ -403,12 +403,16 @@ class _Run:
     # ----- nesting -----
     def _request(self, ratio: Mapping[str, int], t_s: float, workers: int) -> Any:
         bundle_k = None
-        if self.mode == "bundle_one_way" and self.opts.bundle_split == "balanced":
+        if self.mode == "bundle_one_way":
             try:
                 from .nesting import bundle_split
-                bundle_k = bundle_split.default_k(ratio)
+                if self.opts.bundle_split == "balanced":
+                    bundle_k = bundle_split.default_k(ratio)                 # floor split
+                else:
+                    # R2-G (52 runs): the first phase variant (alt_true) beats floor by ~1.5 % length on average
+                    bundle_k = bundle_split.phase_variants(ratio, 1)[0]
             except Exception as exc:  # noqa: BLE001
-                self.err("default_k", exc)
+                self.err("bundle_k", exc)
         return nesting.NestRequest(ratio=dict(ratio), mode=self.mode, time_s=float(t_s), seed=self.seed,
                                    sep_mm=self.opts.sep_mm, workers=int(workers), max_len=self.eff.max_table_len,
                                    custom_piece_angles=self.custom_check, bundle_k=bundle_k,

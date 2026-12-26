@@ -103,8 +103,11 @@ def test_variants_bundle_odd_sizes_and_all0():
     inst = _inst()
     ratio = {"S": 3, "M": 3}                                  # two odd sizes: floor, alt0, alt1 differ
     bs = race_variants(inst, ratio, "bundle_one_way")
-    assert [b.label for b in bs] == ["bundle:floor", "bundle:alt0", "bundle:alt1", "bundle:all0"]
-    assert [b.bundle_k for b in bs] == [{"S": 1, "M": 1}, {"S": 2, "M": 1}, {"S": 1, "M": 2}, {"S": 3, "M": 3}]
+    # integration (R2-G): phase_variants is now ordered best-first (alt_true measured ~1.5 % shorter than floor)
+    got = {b.label: b.bundle_k for b in bs}
+    assert got == {"bundle:floor": {"S": 1, "M": 1}, "bundle:alt0": {"S": 2, "M": 1},
+                   "bundle:alt1": {"S": 1, "M": 2}, "bundle:all0": {"S": 3, "M": 3}}
+    assert bs[0].label == "bundle:alt0" and bs[-1].label == "bundle:all0"
     assert all(b.mode == "bundle_one_way" for b in bs)
     big = {"S": 3, "M": 4}                                   # 7 sets: all-0 only when deep
     assert "bundle:all0" not in [b.label for b in race_variants(inst, big, "bundle_one_way")]
