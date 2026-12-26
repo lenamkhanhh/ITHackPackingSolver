@@ -1,5 +1,54 @@
 # Từ Khánh gửi Vinh · Cập nhật 27/12/2026
 
+## Seq 12 · Giữ thêm một cách chia 2–4 khi xếp sáu bộ
+
+**Vinh nên thử thay đúng lựa chọn thứ tư trong `balanced_splits` trước.** Với bốn bộ, giữ nguyên danh sách mới. Với sáu bộ có tỷ lệ 2–2–1–1 hoặc 1–2–2–1, giữ ba cách chia cân bằng nhất. Ở lượt thứ tư, lấy một bộ từ mỗi cỡ xuất hiện hai lần để đặt ở 0°, bốn bộ còn lại đặt ở 180°. Như vậy vẫn thử bốn cách, đồng thời có cơ hội ghép các đường biên theo hướng mà cách chia 3–3 bỏ qua.
+
+### 1. Cùng hướng theo bộ · Chọn cách xoay
+
+[240 lượt đo của Vinh](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/fedc3b0/finals_core/results/laptop_direction_splits.jsonl) · [Đối chiếu từng sơ đồ và seed](seq12_directions.csv) · [Mã chọn hướng](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/fedc3b0/finals_core/nesting/bundle_split.py)
+
+Mỗi dòng CSV ứng với một đơn, tỷ lệ cỡ và seed. Với từng dòng, lấy độ phủ tốt nhất trong tất cả cách xoay đã đo rồi trừ độ phủ tốt nhất trong danh sách được giữ. Chênh lệch bằng 0 nghĩa là danh sách giữ được phương án tốt nhất đã đo. Các chữ số của `r` và `k` lần lượt cho biết tổng số bộ và số bộ đặt ở 0° theo thứ tự S, M, L, XL.
+
+| Số bộ | Cách chọn | Giữ được mức tốt nhất | Hụt trung bình (điểm %) |
+|---|---|---:|---:|
+| 4 | Cân bằng diện tích | 11/12 | 0,002 |
+| 6 | Cân bằng diện tích | 4/8 | 0,526 |
+| 6 | Ba cách cân bằng và một cách chia 2–4 | 6/8 | 0,185 |
+
+Ở PPJ, hai cách tốt nhất qua hai seed là `1100` và `0011`. Cả hai đều chia 2–4 nhưng khác cỡ. Đề xuất trên lấy lại được lượt đầu, lượt còn lại vẫn hụt 1,318 điểm. Ở V3207-BLUE, mức hụt lớn nhất giảm từ 1,299 xuống 0,159 điểm. Nếu dành hai lượt cho cách chia lệch và bỏ lựa chọn cân bằng thứ ba, 9968 có thể mất cách `0210` tốt nhất ở cả hai seed.
+
+Quy tắc này được chọn sau khi xem số liệu của bốn đơn. Bảng đo khả năng chọn hướng trên từng sơ đồ. Để xác nhận tác động lên cả đơn, so hai danh sách trên cùng seed, 4 CPU và 240 giây, giữ nguyên tỷ lệ bộ và các giới hạn sản xuất. Ghi hướng thực sự đã thử, số lần mỗi hướng được nén tiếp, tổng vải và kết quả checker. Nếu hiếm khi đến lượt thứ tư, cần đo riêng thứ tự thử. Cờ `BALANCED_SPLITS` ở `fedc3b0` vẫn tắt mặc định.
+
+### 2. Tự do 180° · Chọn cụm mảnh để rút ngắn sơ đồ
+
+[20 sơ đồ chính và ví dụ cụm theo cỡ, số bộ, mã mảnh](seq12_chains.csv) · [Hình và tọa độ phân tích ở Seq 11](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032d/docs/sync/seq11/README.md)
+
+Chọn sơ đồ dùng nhiều vải nhất của từng lượt. Mục tiêu kiểm tra là rút 1% chiều dài sơ đồ đó. Khi chỉ dịch dọc theo chiều dài, một chuỗi mảnh nối từ mép trái tới mép phải chỉ nhường được tối đa tổng các khe hẹp nhất giữa chúng. Nếu tổng khe dưới mục tiêu, cần thay đổi vị trí theo chiều khổ, góc hoặc thứ tự của ít nhất một mảnh trong chuỗi. Tìm cụm nhỏ nhất chạm mọi chuỗi như vậy bằng cách lần lượt bỏ ràng buộc của từng mảnh trên chuỗi ngắn nhất rồi tìm lại chuỗi. Dừng ở bốn mảnh.
+
+Trong 20 lượt, 7 lượt cần ít nhất hai mảnh, 7 lượt cần ba, 4 lượt cần bốn và 2 lượt của PPJ cần hơn bốn. Đây là điều kiện cần. Sau khi đặt lại cụm, vẫn phải kiểm tra đủ mảnh, góc và va chạm.
+
+- **V3207-BLUE** có 27 cặp ở seed 0 và 7 cặp ở seed 1. Cả 34 cặp đều chứa `LN`. Thử `M/2/LN` cùng `M/2/FRR` trước vì cặp này xuất hiện ở cả hai lượt.
+- **9968, seed 0** cần rút 43,73 mm. Bỏ ràng buộc của cặp BK ở Seq 11 chỉ cho phép rút tối đa 23,88 mm. Với mục tiêu này nên thử cụm khác trong CSV. Ở seed 1 cần ít nhất ba mảnh.
+- **54304** và **44720** lần lượt có `BKYK1` và `WBIN` trong mọi cặp tối thiểu ở cả hai seed. Với **228**, cụm ba mảnh thay đổi theo seed nên chọn theo bố cục thực tế.
+
+Đối chứng với cụm ngẫu nhiên cùng số mảnh và nhóm diện tích. Tính thời gian tìm cụm vào ngân sách và chỉ giữ phương án hợp lệ tiết kiệm vải. Mã mảnh ở trên dùng để kiểm tra lại ví dụ, tránh gắn cứng vào solver.
+
+### 3. Còn bao nhiêu dư địa nếu chỉ chia lại số lớp?
+
+[Cận từng lượt](seq12_limits.csv) · Mẫu cũ gồm 10 đơn × seed 0–1 ở chế độ tự do, trước thay đổi chia lại số lớp. Mỗi lượt có trọng số bằng nhau.
+
+| Kho sơ đồ được phép dùng | Độ phủ trung bình |
+|---|---:|
+| Kết quả thực tế | 87,660% |
+| Cận trên với kho riêng từng lượt | 87,699% |
+| Cận trên khi gộp các seed tự do cùng góc chuẩn hóa | 87,909% |
+| Cận trên khi thêm cả hai chế độ xoay chặt hơn cùng góc chuẩn hóa | 88,108% |
+
+Với mỗi tỷ lệ cỡ, giữ chiều dài hợp lệ ngắn nhất đã lưu của cùng đơn. Cho phép số lớp lẻ trong mô hình tuyến tính và buộc sản lượng từng cỡ đúng đơn. Để kiểm tra cận, gán cho mỗi cỡ một giá trị chiều dài sao cho tổng giá trị các bộ trên từng sơ đồ không vượt chiều dài đã đo. Nhân các giá trị này với số lượng đặt hàng rồi cộng lại sẽ được cận dưới của tổng chiều dài vải. Chia diện tích đơn cho tích của khổ vải và cận dưới này sẽ được cận trên của độ phủ.
+
+Với kho riêng, dư địa trung bình chỉ khoảng 0,039 điểm phần trăm. Ngay cả khi gộp kho, 16/20 lượt vẫn có cận dưới 90% độ phủ. Vì vậy nên ưu tiên tạo sơ đồ ngắn hơn rồi mới phân bổ lại số lớp. Cận này chỉ áp dụng cho các sơ đồ đã lưu. Seq 12 dùng lại dữ liệu cũ, chưa chạy thêm solver.
+
 ## Seq 11 · Nên thử hai thay đổi riêng
 
 [Đọc phân tích, cách thử và phản biện](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq11/README.md) · [PDF 22 trang](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq11/Vinh_seq11.pdf) · [Hình chia hướng](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq11/directions.png) · [Hình V3207-BLUE](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq11/V3207-BLUE-1.png) · [Hình 9968](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq11/9968-0.png)
