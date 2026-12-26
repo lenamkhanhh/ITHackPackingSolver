@@ -80,6 +80,21 @@ Cùng 10 bộ, `one_way` và `free_180`, seed 3, so với cấu hình đang bậ
 
 Chỉnh thông số đã chững. Muốn tăng tiếp cần thêm sức tính (máy nhiều nhân hơn, thời gian dài hơn) hoặc một cách giác khác.
 
+## Lập kế hoạch cho bộ rập rất nhỏ
+
+Chạy lại trọn bộ kiểm thử mới thấy: "ít tỷ lệ cỡ, lượt ngắn" làm Ví dụ 2 của đề tụt từ 88 % xuống 73 % (240 giây, 4 CPU). Mười bộ chính thức không có rập nhỏ nên không lộ ra. Ba nguyên nhân, đã sửa cả ba:
+
+1. Bài toán chọn kế hoạch có biến có/không cho từng sơ đồ. Trong 0,4 giây bộ giải hay dừng ở kế hoạch dài gấp đôi, và bộ tìm kiếm tin theo. Không phạt số sơ đồ thì không cần các biến đó.
+2. Mô hình ước lượng cho rằng 4 bộ tí hon dài 15 mm trong khi một mảnh đã rộng 72 mm. Nay không bao giờ ngắn hơn mảnh dài nhất.
+3. Bước lọc tỷ lệ vứt các sơ đồ nhỏ dùng để cắt số lẻ. Nay luôn giữ tỷ lệ đã đo và vài ứng viên ở mỗi mức số bộ.
+
+| GitHub, 240 giây, seed 4 và 5 | Trước | Sau |
+|---|---:|---:|
+| Ví dụ 2 của đề (4 lượt) | 72,69 % | **93,02 %** |
+| 10 bộ chính thức (40 lượt) | 86,27 % | 86,21 % (−0,06 ± 0,08, ngang nhau) |
+
+Từng dòng: `gha_planner_two_seeds.json`. Với thời gian rất ngắn trên máy đang bận, Ví dụ 2 vẫn dao động nhiều.
+
 ## Xếp tiếp bị từ chối trên rập lạ
 
 Engine nới đường viền theo khe rồi mới đơn giản hóa. Đổi khe thì hình đơn giản hóa cũng đổi một chút, nên đôi khi engine từ chối nạp lại chính bố cục của nó. Trên 10 bộ chính thức hiếm gặp (5 trong 836 lượt giác), nhưng trên FinalGarment-100 gặp ở 6 trong 23 đơn đầu, và bố cục bị bỏ thường là bản tốt nhất.

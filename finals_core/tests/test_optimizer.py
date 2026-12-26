@@ -155,11 +155,13 @@ def test_engine_failure_still_gives_a_valid_plan(monkeypatch):
     assert res.best.valid and time.perf_counter() - t < 6.0
 
 
-@pytest.mark.parametrize("doc, mode, budget", [(EX1_INPUT, "bundle_one_way", 6.0), (EX2_INPUT, "free_180", 14.0)])
-def test_real_engine_on_the_statement_examples(doc, mode, budget):
-    """Tiny kits: a good marker needs dozens of sets to fill the fabric width."""
+@pytest.mark.parametrize("doc, mode, budget, at_least", [(EX1_INPUT, "bundle_one_way", 8.0, 80.0),
+                                                         (EX2_INPUT, "free_180", 30.0, 85.0)])
+def test_real_engine_on_the_statement_examples(doc, mode, budget, at_least):
+    """Tiny kits: a good marker needs dozens of sets to fill the fabric width, and the odd products left over need small
+    markers of their own. Tuning for the ten orders once dropped example 2 from 88 % to 73 % unnoticed."""
     inst = load_instance(doc, "example")
     t = time.perf_counter()
-    res = solve_order(inst, mode, profile="max", time_budget_s=budget, options={"workers": 2})
+    res = solve_order(inst, mode, profile="max", time_budget_s=budget, options={"workers": 4})
     assert time.perf_counter() - t < budget + 2.0
-    assert res.best.valid and res.best.efficiency_pct > 80.0
+    assert res.best.valid and res.best.efficiency_pct > at_least
