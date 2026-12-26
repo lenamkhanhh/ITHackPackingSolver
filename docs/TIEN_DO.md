@@ -1,6 +1,6 @@
 # Tiến độ nhánh `finals/bolt-core`
 
-Cập nhật: **26/12/2026, 23:00**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
+Cập nhật: **26/12/2026, 23:10**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
 
 **Hiệu suất hiện tại: 86,53 %** ở góc 0°, 86,47 % khi tự chọn góc. Bản đầu trong ngày là 85,33 %. Đo trên 10 bộ × 3 chế độ × 2 lượt, 240 giây, máy 4 CPU, 120/120 hợp lệ; cả 30 ca đều tăng.
 
@@ -12,6 +12,7 @@ Cập nhật: **26/12/2026, 23:00**. Tệp này được cập nhật mỗi khi 
 | Động cơ giác biên dịch riêng | Nhanh gấp ~1,9 lần, tự bật, +0,52 điểm trên cả đơn |
 | Nén cuối mới, dồn giờ vào ít tỷ lệ cỡ | +0,51 ± 0,20 điểm, thắng ở hai lượt độc lập |
 | Dò lỗi trên FinalGarment-100 | 28/28 mẫu rập hợp lệ, đủ 3 phương án. Đã sửa lỗi làm mất bố cục tốt trên rập lạ |
+| 10 bộ `free_180` trên laptop demo, 240 giây | 87,85 %, ngang GitHub (88,00 %), 10/10 hợp lệ, lâu nhất 236 giây |
 | Đo với khổ 1450 mm, 80 lớp, bàn 8 m | 120/120 hợp lệ, gộp 86,35 % khi tự chọn góc (không giới hạn: 86,47 %) |
 | Ô nhập khổ vải trên web | Để trống thì theo tệp, nhập thì tính theo khổ mới; phương án đang mở giữ khổ cũ của nó |
 | Sửa bộ lập kế hoạch | Ví dụ 2 của đề: 72,7 → 93,0 %. Mười bộ chính thức ngang nhau (−0,06 ± 0,08) |
@@ -24,7 +25,7 @@ Mục tiêu: chế độ Tự do 180° từ 88,0 % lên gần 90 %, mỗi lượ
 
 | Việc | Nơi | Tình trạng |
 |---|---|---|
-| 10 bộ `free_180` trên laptop demo, 240 giây | laptop | Đang chạy, xong khoảng 23:10 |
+| Tính lại số lớp sau bước nén cuối (ý của Khánh, seq 9) | `finals/bolt-core` | Đang làm |
 
 ## Đã thử và bỏ
 
