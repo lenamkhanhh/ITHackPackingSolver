@@ -1,0 +1,301 @@
+﻿case,mode,mode_set,eligible,kind,count,ratios,est_slot_seconds,gain_m,gain_m2
+228,bundle_one_way,same,11,ratio,2,1.2.2.1 + 3.1.1.1,52.0,0.0,0.0
+228,bundle_one_way,same,11,mass,2,1.2.2.1 + 3.1.1.1,52.0,0.0,0.0
+228,bundle_one_way,same,11,solo,2,0.0.1.3 + 1.2.2.1,43.6,0.0,0.0
+228,bundle_one_way,same,11,pair,2,2.3.0.2 + 3.1.1.1,52.0,0.0,0.0
+228,bundle_one_way,same,11,oracle,0,,0,0.0,0.0
+228,free_180,same,6,ratio,2,1.2.2.1 + 2.1.2.1,52.0,0.0,0.0
+228,free_180,same,6,mass,2,1.2.2.1 + 2.1.2.1,52.0,0.0,0.0
+228,free_180,same,6,solo,2,0.0.4.1 + 1.1.2.1,44.0,0.492486,0.738729
+228,free_180,same,6,pair,2,0.0.4.1 + 0.1.1.0,30.8,0.0,0.0
+228,free_180,same,6,oracle,2,1.1.2.1 + 0.0.4.1,44.0,0.492486,0.738729
+228,one_way,same,10,ratio,2,1.1.1.1 + 2.2.0.0,35.2,0.0,0.0
+228,one_way,same,10,mass,2,1.1.1.1 + 2.2.0.0,35.2,0.0,0.0
+228,one_way,same,10,solo,2,1.1.1.1 + 2.2.0.0,35.2,0.0,0.0
+228,one_way,same,10,pair,2,0.5.0.1 + 1.4.0.0,48.0,0.917206,1.375809
+228,one_way,same,10,oracle,2,1.4.0.0 + 0.5.0.1,48.0,0.917206,1.375809
+232161,bundle_one_way,same,8,ratio,2,2.1.1.1 + 3.3.1.1,44.0,0.0,0.0
+232161,bundle_one_way,same,8,mass,2,3.3.1.1 + 2.1.1.1,44.0,0.0,0.0
+232161,bundle_one_way,same,8,solo,2,2.0.0.0 + 3.1.1.1,28.8,0.346993,0.520489
+232161,bundle_one_way,same,8,pair,2,3.1.1.1 + 5.0.0.0,39.6,0.496266,0.744399
+232161,bundle_one_way,same,8,oracle,2,5.0.0.0 + 2.1.1.1,36.0,0.760291,1.140436
+232161,free_180,same,10,ratio,2,1.2.1.1 + 2.0.2.1,36.0,0.0,0.0
+232161,free_180,same,10,mass,2,1.2.1.1 + 1.3.2.0,39.6,0.0,0.0
+232161,free_180,same,10,solo,2,5.0.0.1 + 3.0.1.2,43.2,0.47212,0.70818
+232161,free_180,same,10,pair,2,2.0.2.1 + 5.0.0.0,36.0,0.124917,0.187375
+232161,free_180,same,10,oracle,1,5.0.0.1,21.6,0.47212,0.70818
+232161,one_way,same,10,ratio,2,2.3.2.1 + 2.2.1.0,44.0,0.0,0.0
+232161,one_way,same,10,mass,2,2.3.2.1 + 1.2.1.1,44.0,0.0,0.0
+232161,one_way,same,10,solo,2,5.0.0.0 + 4.1.0.0,36.0,0.665342,0.998013
+232161,one_way,same,10,pair,2,3.1.1.1 + 5.0.0.0,39.6,1.050711,1.576066
+232161,one_way,same,10,oracle,2,5.0.0.0 + 3.1.1.1,39.6,1.050711,1.576066
+282626,bundle_one_way,same,11,ratio,2,1.2.2.1 + 2.1.2.1,52.0,0.0,0.0
+282626,bundle_one_way,same,11,mass,2,2.2.0.1 + 1.2.2.1,48.0,0.0,0.0
+282626,bundle_one_way,same,11,solo,2,1.1.2.2 + 1.1.0.2,43.6,0.0,0.0
+282626,bundle_one_way,same,11,pair,2,1.1.0.2 + 1.1.2.2,43.6,0.0,0.0
+282626,bundle_one_way,same,11,oracle,0,,0,0.0,0.0
+282626,free_180,same,7,ratio,2,2.2.2.1 + 1.2.2.1,52.0,0.0,0.0
+282626,free_180,same,7,mass,2,2.2.2.1 + 2.1.1.1,48.0,0.0,0.0
+282626,free_180,same,7,solo,2,0.0.0.5 + 2.2.2.1,48.0,0.670172,1.005258
+282626,free_180,same,7,pair,2,0.0.0.5 + 1.1.4.0,48.0,0.670172,1.005258
+282626,free_180,same,7,oracle,1,0.0.0.5,22.0,0.670172,1.005258
+282626,one_way,same,6,ratio,2,2.1.2.1 + 2.2.1.0,48.0,0.0,0.0
+282626,one_way,same,6,mass,2,2.2.1.0 + 2.1.2.1,48.0,0.0,0.0
+282626,one_way,same,6,solo,2,1.1.2.2 + 2.1.2.1,52.0,0.560141,0.840212
+282626,one_way,same,6,pair,2,1.1.2.2 + 2.2.1.0,48.0,0.654137,0.981205
+282626,one_way,same,6,oracle,2,1.1.2.2 + 2.2.1.0,48.0,0.654137,0.981205
+44720,bundle_one_way,same,9,ratio,2,1.1.2.0 + 2.1.0.1,30.4,9.127958,13.691937
+44720,bundle_one_way,same,9,mass,2,2.1.0.1 + 0.2.2.2,38.0,7.226806,10.840209
+44720,bundle_one_way,same,9,solo,2,0.5.0.0 + 3.1.1.0,38.0,4.829718,7.244577
+44720,bundle_one_way,same,9,pair,2,0.5.0.0 + 3.1.1.0,38.0,4.829718,7.244577
+44720,bundle_one_way,same,9,oracle,2,2.1.0.1 + 1.1.2.0,30.4,9.127958,13.691937
+44720,free_180,same,3,ratio,2,2.2.0.1 + 1.3.2.0,41.8,0.0,0.0
+44720,free_180,same,3,mass,2,2.2.0.1 + 1.3.2.0,41.8,0.0,0.0
+44720,free_180,same,3,solo,2,0.0.2.3 + 2.2.0.1,38.0,5.508538,8.262807
+44720,free_180,same,3,pair,2,0.0.2.3 + 2.2.0.1,38.0,5.508538,8.262807
+44720,free_180,same,3,oracle,2,0.0.2.3 + 2.2.0.1,38.0,5.508538,8.262807
+44720,one_way,same,8,ratio,2,1.1.2.1 + 0.2.1.1,34.2,0.0,0.0
+44720,one_way,same,8,mass,2,0.2.1.1 + 1.1.2.1,34.2,0.0,0.0
+44720,one_way,same,8,solo,2,0.0.2.3 + 1.1.2.1,38.0,0.0,0.0
+44720,one_way,same,8,pair,2,0.2.1.1 + 5.0.0.0,34.2,0.0,0.0
+44720,one_way,same,8,oracle,2,0.5.0.0 + 5.0.0.0,38.0,0.015669,0.023504
+54304,bundle_one_way,same,9,ratio,2,2.3.1.0 + 2.0.3.2,51.2,0.0,0.0
+54304,bundle_one_way,same,9,mass,2,2.3.1.0 + 2.0.3.2,51.2,0.0,0.0
+54304,bundle_one_way,same,9,solo,2,2.3.1.0 + 2.0.3.2,51.2,0.0,0.0
+54304,bundle_one_way,same,9,pair,2,0.0.1.0 + 2.0.3.2,31.0,0.0,0.0
+54304,bundle_one_way,same,9,oracle,0,,0,0.0,0.0
+54304,free_180,same,6,ratio,2,2.1.2.1 + 2.2.2.0,50.4,0.0,0.0
+54304,free_180,same,6,mass,2,2.1.2.1 + 2.2.2.0,50.4,0.0,0.0
+54304,free_180,same,6,solo,2,5.0.0.0 + 2.1.2.1,46.2,0.0,0.0
+54304,free_180,same,6,pair,2,2.1.2.1 + 2.2.2.0,50.4,0.0,0.0
+54304,free_180,same,6,oracle,0,,0,0.0,0.0
+54304,one_way,same,6,ratio,2,2.2.1.1 + 3.0.2.1,50.4,0.0,0.0
+54304,one_way,same,6,mass,2,2.2.1.1 + 3.0.2.1,50.4,0.0,0.0
+54304,one_way,same,6,solo,2,0.0.1.0 + 2.2.1.1,30.2,0.795769,1.193654
+54304,one_way,same,6,pair,2,0.0.5.0 + 3.0.2.1,46.2,0.0,0.0
+54304,one_way,same,6,oracle,1,0.0.1.0,5.0,0.795769,1.193654
+9968,bundle_one_way,same,6,ratio,2,0.2.2.0 + 0.0.6.0,40.0,0.0,0.0
+9968,bundle_one_way,same,6,mass,2,0.2.2.0 + 0.0.6.0,40.0,0.0,0.0
+9968,bundle_one_way,same,6,solo,2,0.2.2.0 + 0.0.6.0,40.0,0.0,0.0
+9968,bundle_one_way,same,6,pair,2,0.0.6.0 + 0.6.0.0,48.0,0.0,0.0
+9968,bundle_one_way,same,6,oracle,0,,0,0.0,0.0
+9968,free_180,same,3,ratio,2,1.1.1.1 + 1.2.2.1,40.0,0.0,0.0
+9968,free_180,same,3,mass,2,1.1.1.1 + 1.2.2.1,40.0,0.0,0.0
+9968,free_180,same,3,solo,2,1.1.1.1 + 2.1.1.2,40.0,0.0,0.0
+9968,free_180,same,3,pair,2,1.1.1.1 + 1.2.2.1,40.0,0.0,0.0
+9968,free_180,same,3,oracle,0,,0,0.0,0.0
+9968,one_way,same,5,ratio,2,1.2.2.1 + 1.1.3.1,48.0,0.0,0.0
+9968,one_way,same,5,mass,2,1.2.2.1 + 1.1.3.1,48.0,0.0,0.0
+9968,one_way,same,5,solo,2,1.2.2.1 + 0.0.5.0,44.0,2.51501,3.495864
+9968,one_way,same,5,pair,2,0.0.5.0 + 0.5.0.0,40.0,2.933,4.07687
+9968,one_way,same,5,oracle,2,0.0.6.0 + 0.5.0.0,44.0,2.995606,4.163892
+IN51,bundle_one_way,same,8,ratio,2,2.2.1.1 + 1.1.1.1,44.4,0.878256,1.317384
+IN51,bundle_one_way,same,8,mass,2,2.2.1.1 + 2.2.1.0,49.0,0.0,0.0
+IN51,bundle_one_way,same,8,solo,2,2.2.1.1 + 2.2.1.0,49.0,0.0,0.0
+IN51,bundle_one_way,same,8,pair,2,1.1.1.1 + 2.2.1.0,41.4,0.878256,1.317384
+IN51,bundle_one_way,same,8,oracle,1,1.1.1.1,18.4,0.878256,1.317384
+IN51,free_180,same,5,ratio,2,2.2.1.1 + 0.0.3.2,49.0,0.039292,0.058938
+IN51,free_180,same,5,mass,2,2.2.1.1 + 0.0.3.2,49.0,0.039292,0.058938
+IN51,free_180,same,5,solo,2,2.2.1.1 + 0.0.1.4,49.0,0.039292,0.058938
+IN51,free_180,same,5,pair,2,0.0.5.1 + 2.2.1.1,52.0,0.039292,0.058938
+IN51,free_180,same,5,oracle,1,2.2.1.1,26.0,0.039292,0.058938
+IN51,one_way,same,5,ratio,2,2.2.1.1 + 2.3.1.0,52.0,0.19046,0.28569
+IN51,one_way,same,5,mass,2,2.2.1.1 + 2.0.1.1,44.4,0.0,0.0
+IN51,one_way,same,5,solo,2,1.1.3.0 + 2.2.1.1,49.0,0.540587,0.810881
+IN51,one_way,same,5,pair,2,2.2.1.1 + 2.3.1.0,52.0,0.19046,0.28569
+IN51,one_way,same,5,oracle,2,2.3.1.0 + 1.1.3.0,49.0,0.787744,1.181616
+PPJ-QJM-002-100CT,bundle_one_way,same,5,ratio,2,1.1.3.1 + 2.3.1.0,33.6,0.0,0.0
+PPJ-QJM-002-100CT,bundle_one_way,same,5,mass,2,2.3.1.0 + 1.1.3.1,33.6,0.0,0.0
+PPJ-QJM-002-100CT,bundle_one_way,same,5,solo,2,4.1.1.0 + 1.1.3.1,33.6,0.0,0.0
+PPJ-QJM-002-100CT,bundle_one_way,same,5,pair,2,1.1.4.0 + 4.1.1.0,33.6,0.0,0.0
+PPJ-QJM-002-100CT,bundle_one_way,same,5,oracle,0,,0,0.0,0.0
+PPJ-QJM-002-100CT,free_180,same,9,ratio,2,1.2.1.1 + 1.3.2.2,36.4,0.0,0.0
+PPJ-QJM-002-100CT,free_180,same,9,mass,2,1.3.2.2 + 1.2.1.1,36.4,0.0,0.0
+PPJ-QJM-002-100CT,free_180,same,9,solo,2,1.2.1.1 + 1.3.2.2,36.4,0.0,0.0
+PPJ-QJM-002-100CT,free_180,same,9,pair,2,1.2.1.1 + 1.3.2.2,36.4,0.0,0.0
+PPJ-QJM-002-100CT,free_180,same,9,oracle,0,,0,0.0,0.0
+PPJ-QJM-002-100CT,one_way,same,8,ratio,2,1.2.1.1 + 2.2.3.1,36.4,0.0,0.0
+PPJ-QJM-002-100CT,one_way,same,8,mass,2,1.2.1.1 + 2.2.3.1,36.4,0.0,0.0
+PPJ-QJM-002-100CT,one_way,same,8,solo,2,2.2.3.1 + 0.0.6.0,39.2,0.0,0.0
+PPJ-QJM-002-100CT,one_way,same,8,pair,2,0.2.3.0 + 0.3.0.2,28.0,0.0,0.0
+PPJ-QJM-002-100CT,one_way,same,8,oracle,0,,0,0.0,0.0
+V3207-BLUE,bundle_one_way,same,9,ratio,2,2.2.2.2 + 1.1.2.1,44.0,0.0,0.0
+V3207-BLUE,bundle_one_way,same,9,mass,2,1.1.2.1 + 2.2.2.2,44.0,0.0,0.0
+V3207-BLUE,bundle_one_way,same,9,solo,2,2.2.2.2 + 2.3.0.3,52.0,0.0,0.0
+V3207-BLUE,bundle_one_way,same,9,pair,2,2.2.2.2 + 2.3.0.3,52.0,0.0,0.0
+V3207-BLUE,bundle_one_way,same,9,oracle,1,5.0.0.0,18.0,0.948366,1.422549
+V3207-BLUE,free_180,same,1,ratio,1,4.0.0.0,14.4,0.0,0.0
+V3207-BLUE,free_180,same,1,mass,1,4.0.0.0,14.4,0.0,0.0
+V3207-BLUE,free_180,same,1,solo,1,4.0.0.0,14.4,0.0,0.0
+V3207-BLUE,free_180,same,1,pair,1,4.0.0.0,14.4,0.0,0.0
+V3207-BLUE,free_180,same,1,oracle,0,,0,0.0,0.0
+V3207-BLUE,one_way,same,11,ratio,2,1.2.2.1 + 0.2.2.2,43.2,0.0,0.0
+V3207-BLUE,one_way,same,11,mass,2,0.2.2.2 + 1.2.2.1,43.2,0.0,0.0
+V3207-BLUE,one_way,same,11,solo,2,1.2.2.1 + 0.2.2.2,43.2,0.0,0.0
+V3207-BLUE,one_way,same,11,pair,2,1.2.2.1 + 2.3.0.3,47.6,0.0,0.0
+V3207-BLUE,one_way,same,11,oracle,0,,0,0.0,0.0
+Z80252,bundle_one_way,same,5,ratio,2,2.2.1.1 + 1.2.1.1,49.0,0.89087,1.336305
+Z80252,bundle_one_way,same,5,mass,2,2.2.1.1 + 1.2.1.1,49.0,0.89087,1.336305
+Z80252,bundle_one_way,same,5,solo,2,1.2.2.0 + 0.0.6.0,49.0,0.492519,0.738779
+Z80252,bundle_one_way,same,5,pair,2,1.2.1.1 + 1.2.2.0,46.0,0.492519,0.738779
+Z80252,bundle_one_way,same,5,oracle,2,2.2.1.1 + 0.0.6.0,52.0,1.84055,2.760825
+Z80252,free_180,same,4,ratio,2,1.2.1.0 + 0.1.2.3,44.4,0.777615,1.166422
+Z80252,free_180,same,4,mass,2,1.2.1.0 + 0.1.2.3,44.4,0.777615,1.166422
+Z80252,free_180,same,4,solo,2,1.2.1.0 + 0.0.6.0,44.4,0.777615,1.166422
+Z80252,free_180,same,4,pair,2,0.1.2.3 + 1.2.1.0,44.4,0.777615,1.166422
+Z80252,free_180,same,4,oracle,1,1.2.1.0,18.4,0.777615,1.166422
+Z80252,one_way,same,9,ratio,2,1.2.2.1 + 2.1.2.1,52.0,0.0,0.0
+Z80252,one_way,same,9,mass,2,2.1.1.1 + 2.2.1.0,46.0,0.0,0.0
+Z80252,one_way,same,9,solo,2,2.2.1.0 + 1.2.2.1,49.0,0.0,0.0
+Z80252,one_way,same,9,pair,2,0.0.0.4 + 2.2.1.0,41.4,0.0,0.0
+Z80252,one_way,same,9,oracle,0,,0,0.0,0.0
+228,bundle_one_way,compatible,21,ratio,2,1.1.1.1 + 1.2.2.1,43.6,0.0,0.0
+228,bundle_one_way,compatible,21,mass,2,1.2.2.1 + 1.1.1.1,43.6,0.0,0.0
+228,bundle_one_way,compatible,21,solo,2,0.0.1.3 + 1.1.1.1,35.2,0.0,0.0
+228,bundle_one_way,compatible,21,pair,2,1.6.0.0 + 3.2.0.2,52.0,0.0,0.0
+228,bundle_one_way,compatible,21,oracle,2,1.1.1.1 + 0.0.0.4,35.2,0.07529,0.112935
+228,free_180,compatible,26,ratio,2,2.2.2.1 + 1.1.1.1,43.6,0.0,0.0
+228,free_180,compatible,26,mass,2,2.2.2.1 + 1.2.2.1,52.0,0.0,0.0
+228,free_180,compatible,26,solo,2,0.0.6.0 + 0.0.4.1,48.0,0.0,0.0
+228,free_180,compatible,26,pair,2,0.0.1.3 + 0.0.6.0,43.6,0.0,0.0
+228,free_180,compatible,26,oracle,2,1.1.2.1 + 0.0.4.1,44.0,0.492486,0.738729
+228,one_way,compatible,10,ratio,2,1.1.1.1 + 2.2.0.0,35.2,0.0,0.0
+228,one_way,compatible,10,mass,2,1.1.1.1 + 2.2.0.0,35.2,0.0,0.0
+228,one_way,compatible,10,solo,2,1.1.1.1 + 2.2.0.0,35.2,0.0,0.0
+228,one_way,compatible,10,pair,2,0.5.0.1 + 1.4.0.0,48.0,0.917206,1.375809
+228,one_way,compatible,10,oracle,2,1.4.0.0 + 0.5.0.1,48.0,0.917206,1.375809
+232161,bundle_one_way,compatible,17,ratio,2,2.1.1.1 + 3.3.1.1,44.0,0.0,0.0
+232161,bundle_one_way,compatible,17,mass,2,2.3.2.1 + 3.3.1.1,52.0,0.0,0.0
+232161,bundle_one_way,compatible,17,solo,2,2.0.0.0 + 3.0.1.0,21.6,0.333325,0.499988
+232161,bundle_one_way,compatible,17,pair,2,3.1.1.1 + 5.0.0.0,39.6,0.496266,0.744399
+232161,bundle_one_way,compatible,17,oracle,2,5.0.0.0 + 2.1.1.1,36.0,0.760291,1.140436
+232161,free_180,compatible,26,ratio,2,3.2.2.1 + 2.1.1.1,44.0,0.093272,0.139908
+232161,free_180,compatible,26,mass,2,3.2.2.1 + 2.3.2.1,52.0,0.093272,0.139908
+232161,free_180,compatible,26,solo,2,5.0.0.1 + 2.0.0.0,28.8,0.557805,0.836707
+232161,free_180,compatible,26,pair,2,4.0.1.0 + 5.0.0.1,39.6,0.600991,0.901487
+232161,free_180,compatible,26,oracle,2,3.2.2.1 + 5.0.0.1,47.6,0.775193,1.162789
+232161,one_way,compatible,10,ratio,2,2.3.2.1 + 2.2.1.0,44.0,0.0,0.0
+232161,one_way,compatible,10,mass,2,2.3.2.1 + 1.2.1.1,44.0,0.0,0.0
+232161,one_way,compatible,10,solo,2,5.0.0.0 + 4.1.0.0,36.0,0.665342,0.998013
+232161,one_way,compatible,10,pair,2,3.1.1.1 + 5.0.0.0,39.6,1.050711,1.576066
+232161,one_way,compatible,10,oracle,2,5.0.0.0 + 3.1.1.1,39.6,1.050711,1.576066
+282626,bundle_one_way,compatible,15,ratio,2,2.2.1.1 + 1.2.2.1,52.0,0.0,0.0
+282626,bundle_one_way,compatible,15,mass,2,2.2.1.1 + 2.2.0.1,48.0,0.0,0.0
+282626,bundle_one_way,compatible,15,solo,2,1.1.2.2 + 0.0.4.1,48.0,0.0,0.0
+282626,bundle_one_way,compatible,15,pair,2,0.0.4.1 + 1.1.0.2,39.6,0.0,0.0
+282626,bundle_one_way,compatible,15,oracle,0,,0,0.0,0.0
+282626,free_180,compatible,22,ratio,2,2.2.2.1 + 1.2.2.1,52.0,0.0,0.0
+282626,free_180,compatible,22,mass,2,2.2.2.1 + 2.1.1.1,48.0,0.0,0.0
+282626,free_180,compatible,22,solo,2,0.0.4.1 + 0.0.3.2,44.0,1.117496,1.676244
+282626,free_180,compatible,22,pair,2,0.0.6.0 + 2.2.0.3,52.0,0.0,0.0
+282626,free_180,compatible,22,oracle,1,0.0.3.2,22.0,1.117496,1.676244
+282626,one_way,compatible,6,ratio,2,2.1.2.1 + 2.2.1.0,48.0,0.0,0.0
+282626,one_way,compatible,6,mass,2,2.2.1.0 + 2.1.2.1,48.0,0.0,0.0
+282626,one_way,compatible,6,solo,2,1.1.2.2 + 2.1.2.1,52.0,0.560141,0.840212
+282626,one_way,compatible,6,pair,2,1.1.2.2 + 2.2.1.0,48.0,0.654137,0.981205
+282626,one_way,compatible,6,oracle,2,1.1.2.2 + 2.2.1.0,48.0,0.654137,0.981205
+44720,bundle_one_way,compatible,18,ratio,2,2.2.1.0 + 1.1.2.1,38.0,11.056626,16.584939
+44720,bundle_one_way,compatible,18,mass,2,2.2.1.0 + 0.2.1.1,34.2,9.195174,13.792761
+44720,bundle_one_way,compatible,18,solo,2,5.0.0.0 + 0.5.0.0,38.0,2.672574,4.008861
+44720,bundle_one_way,compatible,18,pair,2,5.0.0.0 + 2.2.1.0,38.0,9.195174,13.792761
+44720,bundle_one_way,compatible,18,oracle,2,0.1.2.1 + 2.1.0.1,30.4,15.390212,23.085318
+44720,free_180,compatible,24,ratio,2,1.1.1.1 + 1.1.2.1,34.2,3.631476,5.447214
+44720,free_180,compatible,24,mass,2,2.2.0.1 + 1.1.1.1,34.2,0.0,0.0
+44720,free_180,compatible,24,solo,2,0.0.3.2 + 1.1.2.1,38.0,3.631476,5.447214
+44720,free_180,compatible,24,pair,2,0.0.2.3 + 2.2.0.1,38.0,5.508538,8.262807
+44720,free_180,compatible,24,oracle,2,0.1.2.1 + 2.1.0.1,30.4,8.102892,12.154338
+44720,one_way,compatible,8,ratio,2,1.1.2.1 + 0.2.1.1,34.2,0.0,0.0
+44720,one_way,compatible,8,mass,2,0.2.1.1 + 1.1.2.1,34.2,0.0,0.0
+44720,one_way,compatible,8,solo,2,0.0.2.3 + 1.1.2.1,38.0,0.0,0.0
+44720,one_way,compatible,8,pair,2,0.2.1.1 + 5.0.0.0,34.2,0.0,0.0
+44720,one_way,compatible,8,oracle,2,0.5.0.0 + 5.0.0.0,38.0,0.015669,0.023504
+54304,bundle_one_way,compatible,15,ratio,2,2.2.1.1 + 2.2.2.1,51.2,0.0,0.0
+54304,bundle_one_way,compatible,15,mass,2,2.2.1.1 + 2.2.2.1,51.2,0.0,0.0
+54304,bundle_one_way,compatible,15,solo,2,2.2.1.1 + 2.2.2.1,51.2,0.0,0.0
+54304,bundle_one_way,compatible,15,pair,2,2.2.2.1 + 3.0.2.1,51.2,0.0,0.0
+54304,bundle_one_way,compatible,15,oracle,0,,0,0.0,0.0
+54304,free_180,compatible,21,ratio,2,2.2.2.1 + 2.3.1.1,52.0,0.0,0.0
+54304,free_180,compatible,21,mass,2,2.2.2.1 + 3.1.2.1,52.0,0.0,0.0
+54304,free_180,compatible,21,solo,2,2.2.2.1 + 0.0.5.0,47.0,1.713556,2.570334
+54304,free_180,compatible,21,pair,2,2.2.2.1 + 6.0.0.0,51.2,0.0,0.0
+54304,free_180,compatible,21,oracle,1,0.0.5.0,21.0,1.713556,2.570334
+54304,one_way,compatible,6,ratio,2,2.2.1.1 + 3.0.2.1,50.4,0.0,0.0
+54304,one_way,compatible,6,mass,2,2.2.1.1 + 3.0.2.1,50.4,0.0,0.0
+54304,one_way,compatible,6,solo,2,0.0.1.0 + 2.2.1.1,30.2,0.795769,1.193654
+54304,one_way,compatible,6,pair,2,0.0.5.0 + 3.0.2.1,46.2,0.0,0.0
+54304,one_way,compatible,6,oracle,1,0.0.1.0,5.0,0.795769,1.193654
+9968,bundle_one_way,compatible,12,ratio,2,1.2.2.1 + 1.1.2.1,44.0,0.0,0.0
+9968,bundle_one_way,compatible,12,mass,2,1.2.2.1 + 1.1.2.1,44.0,0.0,0.0
+9968,bundle_one_way,compatible,12,solo,2,1.2.2.1 + 0.2.2.0,40.0,0.0,0.0
+9968,bundle_one_way,compatible,12,pair,2,1.2.2.1 + 1.1.2.1,44.0,0.0,0.0
+9968,bundle_one_way,compatible,12,oracle,0,,0,0.0,0.0
+9968,free_180,compatible,13,ratio,2,1.1.1.1 + 1.2.2.1,40.0,0.0,0.0
+9968,free_180,compatible,13,mass,2,1.1.1.1 + 1.2.2.1,40.0,0.0,0.0
+9968,free_180,compatible,13,solo,2,1.1.1.1 + 2.1.1.2,40.0,0.0,0.0
+9968,free_180,compatible,13,pair,2,0.5.0.0 + 2.1.1.2,44.0,0.0,0.0
+9968,free_180,compatible,13,oracle,0,,0,0.0,0.0
+9968,one_way,compatible,5,ratio,2,1.2.2.1 + 1.1.3.1,48.0,0.0,0.0
+9968,one_way,compatible,5,mass,2,1.2.2.1 + 1.1.3.1,48.0,0.0,0.0
+9968,one_way,compatible,5,solo,2,1.2.2.1 + 0.0.5.0,44.0,2.51501,3.495864
+9968,one_way,compatible,5,pair,2,0.0.5.0 + 0.5.0.0,40.0,2.933,4.07687
+9968,one_way,compatible,5,oracle,2,0.0.6.0 + 0.5.0.0,44.0,2.995606,4.163892
+IN51,bundle_one_way,compatible,14,ratio,2,2.2.1.1 + 1.1.1.1,44.4,0.878256,1.317384
+IN51,bundle_one_way,compatible,14,mass,2,2.2.1.1 + 1.2.1.1,49.0,0.0,0.0
+IN51,bundle_one_way,compatible,14,solo,2,2.2.1.1 + 2.2.1.0,49.0,0.0,0.0
+IN51,bundle_one_way,compatible,14,pair,2,1.1.1.1 + 2.2.1.0,41.4,0.878256,1.317384
+IN51,bundle_one_way,compatible,14,oracle,1,1.1.1.1,18.4,0.878256,1.317384
+IN51,free_180,compatible,17,ratio,2,2.2.1.1 + 1.1.1.1,44.4,0.039292,0.058938
+IN51,free_180,compatible,17,mass,2,2.2.1.1 + 2.2.0.1,49.0,0.446528,0.669792
+IN51,free_180,compatible,17,solo,2,2.2.1.1 + 5.0.0.0,49.0,0.727584,1.091376
+IN51,free_180,compatible,17,pair,2,0.0.5.0 + 2.2.0.1,46.0,0.446528,0.669792
+IN51,free_180,compatible,17,oracle,1,5.0.0.0,23.0,0.727584,1.091376
+IN51,one_way,compatible,5,ratio,2,2.2.1.1 + 2.3.1.0,52.0,0.19046,0.28569
+IN51,one_way,compatible,5,mass,2,2.2.1.1 + 2.0.1.1,44.4,0.0,0.0
+IN51,one_way,compatible,5,solo,2,1.1.3.0 + 2.2.1.1,49.0,0.540587,0.810881
+IN51,one_way,compatible,5,pair,2,2.2.1.1 + 2.3.1.0,52.0,0.19046,0.28569
+IN51,one_way,compatible,5,oracle,2,2.3.1.0 + 1.1.3.0,49.0,0.787744,1.181616
+PPJ-QJM-002-100CT,bundle_one_way,compatible,17,ratio,2,1.2.1.1 + 1.2.2.1,30.8,0.056747,0.085121
+PPJ-QJM-002-100CT,bundle_one_way,compatible,17,mass,2,2.3.1.2 + 1.2.1.1,36.4,0.056747,0.085121
+PPJ-QJM-002-100CT,bundle_one_way,compatible,17,solo,2,2.0.1.3 + 0.3.0.2,30.8,0.0,0.0
+PPJ-QJM-002-100CT,bundle_one_way,compatible,17,pair,2,1.1.3.1 + 2.0.1.3,33.6,0.0,0.0
+PPJ-QJM-002-100CT,bundle_one_way,compatible,17,oracle,1,1.2.1.1,14.0,0.056747,0.085121
+PPJ-QJM-002-100CT,free_180,compatible,29,ratio,2,1.2.1.1 + 1.2.2.1,30.8,0.0,0.0
+PPJ-QJM-002-100CT,free_180,compatible,29,mass,2,1.3.2.2 + 2.3.1.2,44.8,0.0,0.0
+PPJ-QJM-002-100CT,free_180,compatible,29,solo,2,1.2.1.1 + 1.2.2.1,30.8,0.0,0.0
+PPJ-QJM-002-100CT,free_180,compatible,29,pair,2,1.4.1.2 + 2.0.2.2,39.2,0.0,0.0
+PPJ-QJM-002-100CT,free_180,compatible,29,oracle,0,,0,0.0,0.0
+PPJ-QJM-002-100CT,one_way,compatible,8,ratio,2,1.2.1.1 + 2.2.3.1,36.4,0.0,0.0
+PPJ-QJM-002-100CT,one_way,compatible,8,mass,2,1.2.1.1 + 2.2.3.1,36.4,0.0,0.0
+PPJ-QJM-002-100CT,one_way,compatible,8,solo,2,2.2.3.1 + 0.0.6.0,39.2,0.0,0.0
+PPJ-QJM-002-100CT,one_way,compatible,8,pair,2,0.2.3.0 + 0.3.0.2,28.0,0.0,0.0
+PPJ-QJM-002-100CT,one_way,compatible,8,oracle,0,,0,0.0,0.0
+V3207-BLUE,bundle_one_way,compatible,20,ratio,2,2.2.2.2 + 1.1.2.2,47.6,0.0,0.0
+V3207-BLUE,bundle_one_way,compatible,20,mass,2,0.2.2.2 + 1.1.2.2,43.2,0.0,0.0
+V3207-BLUE,bundle_one_way,compatible,20,solo,2,2.2.2.2 + 2.3.0.3,52.0,0.0,0.0
+V3207-BLUE,bundle_one_way,compatible,20,pair,2,2.2.2.2 + 2.3.0.3,52.0,0.0,0.0
+V3207-BLUE,bundle_one_way,compatible,20,oracle,1,5.0.0.0,18.0,0.948366,1.422549
+V3207-BLUE,free_180,compatible,22,ratio,2,2.2.2.2 + 1.2.3.2,52.0,0.0,0.0
+V3207-BLUE,free_180,compatible,22,mass,2,0.2.2.2 + 1.2.3.2,47.6,0.0,0.0
+V3207-BLUE,free_180,compatible,22,solo,2,1.2.3.2 + 1.0.6.0,51.2,0.0,0.0
+V3207-BLUE,free_180,compatible,22,pair,2,1.2.3.2 + 2.2.2.2,52.0,0.0,0.0
+V3207-BLUE,free_180,compatible,22,oracle,0,,0,0.0,0.0
+V3207-BLUE,one_way,compatible,11,ratio,2,1.2.2.1 + 0.2.2.2,43.2,0.0,0.0
+V3207-BLUE,one_way,compatible,11,mass,2,0.2.2.2 + 1.2.2.1,43.2,0.0,0.0
+V3207-BLUE,one_way,compatible,11,solo,2,1.2.2.1 + 0.2.2.2,43.2,0.0,0.0
+V3207-BLUE,one_way,compatible,11,pair,2,1.2.2.1 + 2.3.0.3,47.6,0.0,0.0
+V3207-BLUE,one_way,compatible,11,oracle,0,,0,0.0,0.0
+Z80252,bundle_one_way,compatible,13,ratio,2,2.2.1.1 + 2.1.2.1,52.0,0.89087,1.336305
+Z80252,bundle_one_way,compatible,13,mass,2,2.2.1.1 + 1.2.1.1,49.0,0.89087,1.336305
+Z80252,bundle_one_way,compatible,13,solo,2,1.3.1.0 + 2.2.1.0,46.0,0.335748,0.503622
+Z80252,bundle_one_way,compatible,13,pair,2,0.0.6.0 + 0.5.0.0,49.0,0.0,0.0
+Z80252,bundle_one_way,compatible,13,oracle,2,2.2.1.1 + 1.1.3.1,52.0,2.284286,3.426429
+Z80252,free_180,compatible,16,ratio,2,2.1.2.1 + 1.2.1.1,49.0,0.0,0.0
+Z80252,free_180,compatible,16,mass,2,1.2.1.1 + 2.2.1.0,46.0,0.0,0.0
+Z80252,free_180,compatible,16,solo,2,1.3.1.0 + 1.2.1.0,41.4,0.777615,1.166422
+Z80252,free_180,compatible,16,pair,2,0.1.2.3 + 2.2.1.0,49.0,0.0,0.0
+Z80252,free_180,compatible,16,oracle,1,1.2.1.0,18.4,0.777615,1.166422
+Z80252,one_way,compatible,9,ratio,2,1.2.2.1 + 2.1.2.1,52.0,0.0,0.0
+Z80252,one_way,compatible,9,mass,2,2.1.1.1 + 2.2.1.0,46.0,0.0,0.0
+Z80252,one_way,compatible,9,solo,2,2.2.1.0 + 1.2.2.1,49.0,0.0,0.0
+Z80252,one_way,compatible,9,pair,2,0.0.0.4 + 2.2.1.0,41.4,0.0,0.0
+Z80252,one_way,compatible,9,oracle,0,,0,0.0,0.0
