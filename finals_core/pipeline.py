@@ -248,6 +248,7 @@ class _Opts:
     polish_impl: str = "slots"             # "slots" = polish.polish_slots (every marker, warm starts); "race" = R2
     polish_min_share: float = 0.01         # slots: markers below this share of the plan's fabric are not polished
     polish_own_frac: float = 0.5           # slots: a marker needing >= this many slots gets slots of its own
+    polish_pool_min_share: float = 0.08    # slots: light markers holding >= this share get one slot (R3 review)
     warm: bool = True                      # slots: warm-start every polish nest from the best layout so far
     polish_allow_s: float = 0.8            # kept after the polish for the re-MILP + incumbent refresh (cap 6 % B)
     slp_min_share: float = 0.10            # SLP only on markers with at least this share of the plan's fabric
@@ -1024,7 +1025,7 @@ class _Run:
                     if slots:
                         out = _call_flex(_polish.polish_slots, self.inst, targets, self.mode, conc=self.conc,
                                          warm=bool(self.opts.warm), own_frac=float(self.opts.polish_own_frac),
-                                         **common)
+                                         pool_min_share=float(self.opts.polish_pool_min_share), **common)
                     else:
                         out = _call_flex(_polish.polish_plan, self.inst, targets, self.mode,
                                          race_n=int(self.opts.race_n), **common)

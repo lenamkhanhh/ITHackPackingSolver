@@ -326,11 +326,12 @@ def _solve_once(sp: Any, instance: Instance, specs: list[_Spec], req: NestReques
     try:
         try:
             sol = inst.solve(cfg, None, init) if init is not None else inst.solve(cfg)
-        except ValueError as exc:
+        except (ValueError, RuntimeError) as exc:
             if init is None:
                 raise
-            # the engine refused the initial solution (it checks feasibility first, so almost no time is lost)
-            meta["warm"] = f"refused: {exc}"[:200]
+            # the engine refused the initial solution (it checks feasibility first, so almost no time is lost);
+            # a cold solve at the SAME separation, not the caller's retry at 4x the separation
+            meta["warm"] = f"refused: {type(exc).__name__}: {exc}"[:200]
             init = None
             sol = inst.solve(cfg)
     except BaseException as exc:  # pyo3 PanicException derives from BaseException

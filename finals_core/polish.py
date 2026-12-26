@@ -171,16 +171,19 @@ SLOT_OVERHEAD_S = 0.6
 
 
 def plan_slots(weights: list[float], conc: int, window_s: float, *, floor_s: int = 1,
-               overhead_s: float = SLOT_OVERHEAD_S, own_frac: float = 0.5) -> list[list[tuple[int, int]]]:
+               overhead_s: float = SLOT_OVERHEAD_S, own_frac: float = 0.5,
+               pool_min_share: float = 0.08) -> list[list[tuple[int, int]]]:
     """Pure schedule: `conc` parallel slots of `window_s` seconds; per slot a list of jobs (target index, seconds).
 
     share_i = w_i / sum(w), demand_i = share_i * conc slots. A target whose demand is >= own_frac gets slots of
     its own, each one job of the whole window (window - overhead, whole seconds); the conc slots are apportioned
     by largest remainder between those targets and the pool of the lighter ones (ties: heavier first; an own
-    target left without a slot joins the pool). The pool's slots run its targets one after the other, heaviest
-    first into the slot with the most time left, each for a time proportional to its weight (at least floor_s;
-    the seconds a slot has left at the end go to its heaviest job). A job that does not fit is dropped: its
-    incumbent stays. Every job costs overhead_s on top of its seconds."""
+    target left without a slot joins the pool). When the pool got no slot but holds >= pool_min_share of the
+    weight (and conc >= 2), the own target with the most slots (>= 2; ties: the lighter) gives one to the pool.
+    The pool's slots run its targets one after the other, heaviest first into the slot with the most time left,
+    each for a time proportional to its weight (at least floor_s; the seconds a slot has left at the end go to
+    its heaviest job). A job that does not fit is dropped: its incumbent stays. Every job costs overhead_s on top
+    of its seconds."""
     n = len(weights)
     conc = max(0, int(conc))
     if n == 0 or conc == 0:
@@ -201,15 +204,19 @@ def plan_slots(weights: list[float], conc: int, window_s: float, *, floor_s: int
     left = conc - sum(alloc)
     for g in sorted(range(len(groups)), key=lambda g: (-(groups[g][1] - alloc[g]), g))[:max(0, left)]:
         alloc[g] += 1
+    own_alloc = {i: k for (i, _), k in zip(groups, alloc) if i is not None}
+    pool_slots = alloc[-1] if pool else 0
+    pool = pool + [i for i in own if own_alloc[i] == 0]
+    if (pool and pool_slots == 0 and conc >= 2
+            and sum(w[i] for i in pool) / tot >= pool_min_share - 1e-12):
+        donors = [i for i in own if own_alloc[i] >= 2]
+        if donors:
+            d = max(donors, key=lambda i: (own_alloc[i], -w[i], -i))
+            own_alloc[d] -= 1
+            pool_slots = 1
     slot = 0
-    pool_slots = 0
-    for (i, _), k in zip(groups, alloc):
-        if i is None:
-            pool_slots = k
-            continue
-        if k == 0:
-            pool.append(i)
-        for _ in range(k):
+    for i in own:
+        for _ in range(own_alloc[i]):
             out[slot].append((i, full))
             slot += 1
     if pool_slots and pool:
@@ -266,7 +273,8 @@ def polish_slots(instance: Instance, targets: list[PolishTarget], target_mode: s
                  total_workers: int, conc: int = 3, seed: int = 0, sep_mm: float = DEFAULT_SEP_MM,
                  max_len: float | None = None, custom_piece_angles: Mapping[str, int] | None = None,
                  cache: NestCache | None = None, warm: bool = True, own_frac: float = 0.5,
-                 overhead_s: float = SLOT_OVERHEAD_S, expl_frac: float | None = None) -> PolishResult:
+                 overhead_s: float = SLOT_OVERHEAD_S, expl_frac: float | None = None,
+                 pool_min_share: float = 0.08, join_grace_s: float = 2.0) -> PolishResult:
     """Round-3 polish: all `targets` at once in `conc` parallel slots until the shared absolute `deadline`
     (time.monotonic()), scheduled by plan_slots on the target weights (plies * length). Spyrrow workers per nest =
     total_workers // active slots. Every nest is strictly checked in `target_mode` (custom angles, max_len) and
@@ -283,7 +291,7 @@ def polish_slots(instance: Instance, targets: list[PolishTarget], target_mode: s
         conc = max(1, min(int(conc), workers_total))
         window = deadline - time.monotonic()
         plan = [jobs for jobs in plan_slots([t.weight for t in targets], conc, window, overhead_s=overhead_s,
-                                            own_frac=own_frac) if jobs]
+                                            own_frac=own_frac, pool_min_share=pool_min_share) if jobs]
         log.append({"plan": [[(ratio_str(targets[i].ratio), s) for i, s in jobs] for jobs in plan],
                     "window_s": round(window, 3), "conc": conc})
         if not plan:
@@ -312,9 +320,12 @@ def polish_slots(instance: Instance, targets: list[PolishTarget], target_mode: s
                     row["error"] = "skipped: no whole second left before the deadline"
                     return
                 row["budget_s"] = budget
+                bk = v["bundle_k"]
+                if v["warm"] and v["mode"] == "bundle_one_way" and cur is not None:
+                    bk = (cur.meta or {}).get("bundle_k") or bk         # warm = the split of the CURRENT best
                 req = NestRequest(dict(t.ratio), v["mode"], float(budget), seed=int(v["seed"]), sep_mm=sep_mm,
                                   workers=workers, max_len=max_len, custom_piece_angles=custom,
-                                  bundle_k=v["bundle_k"], expl_frac=expl_frac,
+                                  bundle_k=bk, expl_frac=expl_frac if budget >= 3 else None,   # (1, 1) = 2 s
                                   warm_from=cur if (warm and v["warm"]) else None)
                 res = nest_marker(instance, req)
                 row["warm"] = (res.meta or {}).get("warm", "cold")
@@ -327,11 +338,12 @@ def polish_slots(instance: Instance, targets: list[PolishTarget], target_mode: s
                         cache.put(NestCache.key_for(req), res)
                     except Exception as exc:  # noqa: BLE001 - a cache problem must not lose the layout
                         row["cache_error"] = f"{type(exc).__name__}: {exc}"
-                if max_len is not None and not feasible:
-                    return
                 with lock:
                     ref = best[t.key]
-                    if ref is None or res.length < ref.length - 1e-9:
+                    ref_feas = True if (ref is None or max_len is None) else bool(ref.feasible)
+                    feas = True if max_len is None else bool(feasible)
+                    # within max_len beats beyond it, then strictly shorter (nesting.race._better)
+                    if ref is None or _race._better(res.length, feas, ref.length - 1e-9, ref_feas):
                         best[t.key] = replace(res, mode=target_mode,
                                               meta=dict(res.meta or {}, polish_label=v["label"], polish_seed=v["seed"],
                                                         polish_slot=slot, polish_workers=workers))
@@ -353,8 +365,13 @@ def polish_slots(instance: Instance, targets: list[PolishTarget], target_mode: s
                    for s, jobs in enumerate(plan)]
         for th in threads:
             th.start()
-        for th in threads:
-            th.join()
+        for th in threads:       # a nest that overruns the deadline badly is abandoned (daemon thread)
+            th.join(max(0.0, deadline - time.monotonic() + float(join_grace_s)))
+        with lock:               # snapshot: an abandoned thread can only write into the dicts nobody reads
+            late = [th.name for th in threads if th.is_alive()]
+            result = PolishResult(best=dict(best), gains_mm=dict(gains), log=list(log))
+        if late:
+            result.log.append({"error": f"abandoned after the deadline: {late}"})
     except Exception as exc:  # noqa: BLE001 - never raise: `best` holds incumbents or accepted wins only
         log.append({"error": f"{type(exc).__name__}: {exc}"})
     return result
