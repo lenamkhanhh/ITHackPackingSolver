@@ -80,6 +80,7 @@ Phép đo trên chỉ gồm 6 bộ khó hơn, sơ đồ 6 bộ và engine cũ, n
 - `free_180`, lấy lần **may mắn nhất** của mỗi bộ trong khoảng 42 lượt dưới 5 phút: gộp lại 88,84 %. Đây không phải điểm của thuật toán, chỉ cho thấy tầm với của nó.
 - Nếu mọi sơ đồ phụ khít như sơ đồ tốt nhất, `free_180` mới lên khoảng 88,5 %. Phần lớn vải mất nằm trong lòng sơ đồ.
 - Sơ đồ dài và ghép khối: không lợi, xem nhánh `finals/bolt-long`, `docs/lab/long_marker.md`.
+- Cho sơ đồ tới 270 mảnh thay vì 170 (`one_way`, bundle, 10 bộ × seed 8 và 9): 85,89 → 85,69 %, −0,21 ± 0,10. Riêng 228, bộ gợi ra ý này, cũng giảm (−0,64 ± 0,55). Từng dòng: `gha_marker_cap.json`.
 - Xếp mảnh lớn trước: lợi ở 9968 và 228, hòa tính chung, xem nhánh `finals/bolt-lns`, `docs/lab/lns.md`. Đang đo trong cả đơn.
 
 Từng dòng: `gha_240_vs_285.json`, `gha_whole_order_20min.json`.
