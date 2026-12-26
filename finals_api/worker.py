@@ -9,6 +9,7 @@ import json
 import os
 import sys
 import threading
+import time
 from typing import Any
 
 from finals_core import nesting
@@ -31,10 +32,11 @@ def send(event: dict[str, Any]) -> None:
 def find_theta(req: Request) -> None:
     """Propose the base angle first, then turn the patterns."""
     send({"event": "angle", "on": True})
-    share = THETA_SHARE * req.seconds
-    req.theta = choose_theta(req.instance, req.mode, req.limits, time_s=share, custom_piece_angles=req.angles)
+    t = time.perf_counter()
+    req.theta, req.start = choose_theta(req.instance, req.mode, req.limits, time_s=THETA_SHARE * req.seconds,
+                                        custom_piece_angles=req.angles)
     req.instance = rotate_instance(req.instance, req.theta)
-    req.seconds -= share
+    req.seconds -= time.perf_counter() - t
     send({"event": "angle", "on": False})
 
 
@@ -47,7 +49,8 @@ def solve(req: Request) -> None:
             send({"event": "nested"})
 
     res = solve_order(req.instance, req.mode, req.limits, profile="max", time_budget_s=req.seconds,
-                      custom_piece_angles=req.angles, progress=listen, stop=STOP)
+                      custom_piece_angles=req.angles, progress=listen, stop=STOP,
+                      start=req.start)
     if not res.best.valid:
         why = "; ".join(res.best.check.get("violations", [])[:2])
         raise RequestError(f"Không tìm được kế hoạch đúng mọi giới hạn đã nhập. Hãy nới giới hạn. ({why})")

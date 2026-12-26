@@ -6,7 +6,7 @@ taken from the pattern already turned by the base angle. That is exactly Placeme
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import math
 from typing import Any, Iterable, Mapping
 
@@ -43,6 +43,7 @@ class Request:
     locked: list[Any]           # pieces that must not move
     others: list[Any]           # the other pieces on the table, where they lie now
     find_theta: bool = True     # no angle given: the program proposes one
+    start: list[Any] = field(default_factory=list)       # layouts made while choosing it
 
 
 def _number(value: Any, label: str, *, whole: bool = False) -> float | None:

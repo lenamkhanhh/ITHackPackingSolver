@@ -43,6 +43,7 @@ FULL_MARKER_MM = 3000.0         # small kits: allow enough sets for a marker abo
 SEED_SPREAD = 0.009              # relative spread of the length between seeds, until measured
 EXPLORE_UNTIL = 0.65             # share of the search time in which ratios never nested may start
 MIN_PLANS = 3
+STALE_NESTS = 60                 # the search may stop early after this many nests without a gain
 FRESH_NESTS = 6                  # nests from scratch before a ratio starts continuing its best layouts ...
 FRESH_EVERY = 6                  # ... and then one of this many still starts from scratch
 FIRST_SEP_MM = 0.04              # clearance of a nest from scratch; every continuation asks for a little less
@@ -141,7 +142,7 @@ class Search:
         self.variant_scores: dict[str, list[float]] = {v: [] for v in self.variants()}
         self.incumbent: CutPlan | None = None
         self.incumbent_mm = math.inf
-        self.last_gain = self.start
+        self.last_gain, self.nests_at_gain = self.start, 0
         self.columns = self._columns()
         self.trace: list[dict[str, float]] = []
 
@@ -217,14 +218,17 @@ class Search:
             task.bundle_k = options[i % len(options)]
         return task
 
+    def nest(self, instance: Instance, key: tuple, time_s: float, seed: int, variant: str | None = None,
+             bundle_k: dict[str, int] | None = None, parent: Layout | None = None) -> Any:
+        mode = {"free": "free_180", "bundle": "bundle_one_way", "one": "one_way"}[variant or self.variants()[0]]
+        return nesting.nest_marker(instance, nesting.NestRequest(
+            ratio=dict(key), mode=mode, time_s=max(1.0, time_s), seed=seed,
+            sep_mm=max(FIRST_SEP_MM, self.run.opts.sep_mm), workers=self.threads, max_len=self.table,
+            custom_piece_angles=self.run.custom_check if mode == "free_180" else None, bundle_k=bundle_k,
+            continue_from=parent.result if parent else None, spyrrow_kwargs=ENGINE))
+
     def execute(self, task: Task) -> Any:
-        mode = {"free": "free_180", "bundle": "bundle_one_way", "one": "one_way"}[task.variant]
-        return nesting.nest_marker(self.inst, nesting.NestRequest(
-            ratio=dict(task.key), mode=mode, time_s=max(1.0, task.time_s), seed=task.seed,
-            sep_mm=max(FIRST_SEP_MM, self.run.opts.sep_mm),
-            workers=self.threads, max_len=self.table,
-            custom_piece_angles=self.run.custom_check if mode == "free_180" else None, bundle_k=task.bundle_k,
-            continue_from=task.parent.result if task.parent else None, spyrrow_kwargs=ENGINE))
+        return self.nest(self.inst, task.key, task.time_s, task.seed, task.variant, task.bundle_k, task.parent)
 
     # ----- pool -----
     def entry(self, key: tuple) -> Entry:
@@ -253,16 +257,22 @@ class Search:
                 e.alive = [a for a in e.alive if a is not task.parent]
             self.run.err(f"nest {ratio_str(dict(task.key))}", exc)
             return False
-        e.runs += 1
         self.run.n_nests += 1
         if task.parent is None:
-            e.fresh.append(result.length)
             self.variant_scores[task.variant].append(result.length / self.model.length(task.key))
         elif result.length < task.parent.result.length * (1.0 - 1e-4):
             task.parent.tries -= 1
+        return self.learn(task.key, result, fresh=task.parent is None)
+
+    def learn(self, key: tuple, result: Any, *, fresh: bool) -> bool:
+        """Add one engine layout to the pool. True when it is the new best of its ratio."""
+        e = self.entry(key)
+        e.runs += 1
+        if fresh:
+            e.fresh.append(result.length)
         if continuable(result) and all(abs(a.result.length - result.length) > 1e-3 for a in e.alive):
             e.alive = sorted([*e.alive, Layout(result)], key=lambda a: a.result.length)[:SURVIVORS]
-        better = self.offer(task.key, result)
+        better = self.offer(key, result)
         self.model.fit({k: v.length for k, v in self.pool.items() if v.runs and math.isfinite(v.length)})
         spreads = [statistics.stdev(v.fresh) / statistics.fmean(v.fresh) for v in self.pool.values() if len(v.fresh) > 2]
         if spreads:
@@ -301,7 +311,7 @@ class Search:
         if plan is None or plan.est_fabric_mm >= self.incumbent_mm - 1e-6:
             return
         if plan.est_fabric_mm < self.incumbent_mm * (1.0 - 2e-4):
-            self.last_gain = self.run.elapsed()
+            self.last_gain, self.nests_at_gain = self.run.elapsed(), self.run.n_nests
         self.incumbent, self.incumbent_mm = plan, plan.est_fabric_mm
         self.trace.append({"t": round(self.run.elapsed(), 1), "fabric_m": round(plan.est_fabric_mm / 1000, 3)})
         self.run.incumbent(plan, {k: self.pool[k].best for k in {m.column.key for m in plan.markers}})
@@ -342,7 +352,10 @@ class Search:
 
     def optimise(self) -> None:
         self.seed_pool()
-        queue = self.first_ratios()
+        for result in self.run.start:                        # layouts made while choosing the base angle
+            self.learn(ratio_key(result.ratio), result, fresh=True)
+        queue = [k for k in self.first_ratios() if not self.entry(k).runs]
+        self.update_incumbent()
         self.loop(lambda: queue.pop(0) if queue else self.next_key(), self.update_incumbent)
 
     def focus(self, key: tuple) -> Entry:
@@ -384,10 +397,10 @@ class Search:
             pool.shutdown(wait=False, cancel_futures=True)   # after `stop` the engine's threads run out on their own
 
     def converged(self) -> bool:
-        """Processing time only breaks ties, so the search stops early only after a long stretch without any gain."""
-        now = self.run.elapsed()
-        span = self.deadline - self.start
-        return self.incumbent is not None and now - self.start > 0.6 * span and now - self.last_gain > 0.35 * span
+        """Small orders are solved long before the time is up. "No gain for a while" only counts once many nests have
+        failed to bring one: on a slow machine a third of the time may hold just a handful of nests."""
+        return (self.incumbent is not None and self.run.n_nests - self.nests_at_gain >= STALE_NESTS
+                and self.run.elapsed() - self.last_gain > 0.35 * (self.deadline - self.start))
 
     # ----- result -----
     def plans(self) -> list[tuple[CutPlan, str]]:

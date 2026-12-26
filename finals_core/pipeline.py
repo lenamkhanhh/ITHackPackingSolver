@@ -22,7 +22,7 @@ from pathlib import Path
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any, Callable, Mapping
+from typing import Any, Callable, Mapping, Sequence
 
 from . import checker, cop, nesting
 from .schema import (DEFAULT_SEP_MM, MODES, Instance, Limits, Marker, Placement, Solution, load_instance,
@@ -223,6 +223,7 @@ class _Run:
         self.reserve = max(1.0, 0.10 * self.budget)
         self.progress = progress
         self.stop = stop or threading.Event()
+        self.start: list[Any] = []
         self.opts = _Opts.parse(options)
         self.floor = self.opts.floor_s or (2 if self.budget >= 60 else 1)
         self.lock = threading.RLock()
@@ -831,7 +832,8 @@ class _Run:
 def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, profile: str = "demo_fast",
                 seed: int = 0, custom_piece_angles: dict[str, int] | None = None, time_budget_s: float | None = None,
                 progress: Callable[[dict[str, Any]], None] | None = None,
-                options: dict[str, Any] | None = None, stop: threading.Event | None = None) -> SolveResult:
+                options: dict[str, Any] | None = None, stop: threading.Event | None = None,
+                start: Sequence[Any] = ()) -> SolveResult:
     """Full cutting plan for one order. Always returns a strictly valid best plan (fallback when needed).
 
     `options` (ablation / benchmark knobs, all optional): sep_mm (float, default 0.02), workers (int, default
@@ -841,6 +843,7 @@ def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, 
     by side, default min(3, workers // 4)), floor_s (minimum nest seconds per column), feedback_rounds (default 2),
     full_check_all (bool, default True).
 
+    `start` (profile "max"): layouts of this very instance to begin with, as returned by `choose_theta`.
     `stop` (profile "max"): set it from another thread to end the search now; the plans found so far are returned.
 
     `progress(event)` receives dicts {"event": name, "t": seconds, ...}: start, limits, plans, nest_batch,
@@ -852,6 +855,7 @@ def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, 
     """
     run = _Run(instance, mode, limits, profile=profile, seed=seed, custom_piece_angles=custom_piece_angles,
                time_budget_s=time_budget_s, progress=progress, options=options, stop=stop)
+    run.start = list(start)
     try:
         try:
             if profile == "max":
@@ -873,44 +877,45 @@ def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, 
         run.close()
 
 
-THETA_STEP, THETA_FINE = 15, 5      # degrees: first pass over the half turn, second pass around the best angles
-THETA_SHARE = 0.15                  # part of the time spent on the angle
-THETA_MIN_GAIN = 0.005              # another angle has to beat the pattern file's own by more than the usual luck
+THETA_CHOICES = (0.0, 90.0)          # in 60 measured runs every angle chosen lay within 5 degrees of one of these
+THETA_NESTS = 2                     # seeds per angle
+THETA_SHARE = 0.15                  # at most this part of the time is spent on the angle
+THETA_MIN_GAIN = 0.01               # 90 degrees has to be this much shorter: two seeds alone differ by about 1 %
 
 
 def choose_theta(instance: Instance, mode: str, limits: Limits | None = None, *, time_s: float = 36.0, seed: int = 0,
-                 custom_piece_angles: dict[str, int] | None = None, workers: int | None = None) -> float:
-    """The base angle proposed for this order, in [0, 180): every piece then lies at theta or theta + 180.
+                 custom_piece_angles: dict[str, int] | None = None, workers: int | None = None) -> tuple[float, list[Any]]:
+    """The base angle proposed for this order and the layouts already made at it.
 
-    The same few sets are nested at every THETA_STEP degrees, then longer around the two best angles and at 0. Angles
-    at which a piece is taller than the fabric are skipped."""
+    The same few sets are nested at each angle of THETA_CHOICES. Pass the layouts on as `solve_order(start=...)`: the
+    search then starts from them, so choosing the angle costs only the nests of the angle that lost. An angle at which
+    a piece is taller than the fabric is skipped."""
     run = _Run(instance, mode, limits, profile="max", seed=seed, custom_piece_angles=custom_piece_angles,
                time_budget_s=time_s, progress=None, options={"workers": workers})
     search = Search(run, time_s)
-    ratio = dict(search.proportional(min(4, search.max_sets)))
+    key = search.proportional(min(4, search.max_sets))
+    turned = {a: rotate_instance(instance, a) for a in THETA_CHOICES}
+    usable = [a for a, inst in turned.items()
+              if all(p.bbox[3] - p.bbox[1] <= inst.W for s in inst.sizes() for p in inst.pieces_of(s))]
+    if len(usable) < 2:
+        return (usable or [0.0])[0], []
+    jobs = [(a, n) for n in range(THETA_NESTS) for a in usable]
+    rounds = math.ceil(len(jobs) / search.slots)
+    seconds = max(1.0, math.floor(min(time_s / rounds, search.nest_seconds(key) / search.scale)))
 
-    def lengths(angles: list[int], share: float, n: int) -> dict[int, float]:
-        seconds = max(1.0, math.floor(share * time_s / math.ceil(len(angles) / search.slots)))
+    def nest(job: tuple[float, int]) -> tuple[float, Any]:
+        angle, n = job
+        try:
+            return angle, search.nest(turned[angle], key, seconds, seed * 1000 + 900 + n)
+        except Exception as exc:  # noqa: BLE001 - an angle without a layout simply cannot win
+            run.err(f"angle {angle}", exc)
+            return angle, None
 
-        def nest(theta: int) -> float:
-            turned = rotate_instance(instance, theta)
-            if any(p.bbox[3] - p.bbox[1] > instance.W for s in ratio for p in turned.pieces_of(s)):
-                return math.inf
-            try:
-                return nesting.nest_marker(turned, nesting.NestRequest(
-                    ratio, mode, seconds, seed=seed * 1000 + n, workers=search.threads,
-                    custom_piece_angles=run.custom_check)).length
-            except nesting.NestError:
-                return math.inf
-
-        with ThreadPoolExecutor(max_workers=search.slots) as pool:
-            return dict(zip(angles, pool.map(nest, angles)))
-
-    first = lengths(list(range(0, 180, THETA_STEP)), 0.4, 1)
-    leaders = sorted(first, key=lambda a: (first[a], a))[:2]
-    second = lengths(sorted({(a + d) % 180 for a in leaders for d in (-THETA_FINE, 0, THETA_FINE)} | {0}), 0.6, 2)
-    best = min(second, key=lambda a: (second[a], a))
-    return float(best) if second[best] < second[0] * (1.0 - THETA_MIN_GAIN) else 0.0
+    with ThreadPoolExecutor(max_workers=search.slots) as pool:
+        made = [(a, r) for a, r in pool.map(nest, jobs) if r is not None]
+    shortest = {a: min((r.length for b, r in made if b == a), default=math.inf) for a in usable}
+    theta = min(usable, key=lambda a: shortest[a] * (1.0 + THETA_MIN_GAIN * (a != usable[0]))) if made else usable[0]
+    return theta, [r for a, r in made if a == theta]
 
 
 def nest_single_marker(instance: Instance, ratio: dict[str, int] | None, mode: str, limits: Limits | None = None, *,
@@ -1035,13 +1040,14 @@ def main(argv: list[str] | None = None) -> int:
     budget = a.time_budget or float(PROFILES[a.profile]["time_budget_s"])
     if a.theta == "auto":
         share = THETA_SHARE * budget
-        theta = choose_theta(inst, a.mode, limits, time_s=share, seed=a.seed, custom_piece_angles=custom, workers=a.workers)
-        budget -= share
+        t = time.perf_counter()
+        theta, start = choose_theta(inst, a.mode, limits, time_s=share, seed=a.seed, custom_piece_angles=custom, workers=a.workers)
+        budget -= time.perf_counter() - t
     else:
-        theta = float(a.theta)
+        theta, start = float(a.theta), []
     inst = rotate_instance(inst, theta)
     res = solve_order(inst, a.mode, limits, profile=a.profile, seed=a.seed, custom_piece_angles=custom,
-                      time_budget_s=budget, options=options)
+                      time_budget_s=budget, options=options, start=start)
     write_json(a.out, res.best.solution.to_output_json())
     write_json(a.report, {**build_report(inst, a.mode, res, profile=a.profile, seed=a.seed), "theta": theta}, indent=1)
     m = res.best.metrics

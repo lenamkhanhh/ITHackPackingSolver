@@ -104,7 +104,11 @@ def test_base_angle_is_exact_and_only_found_on_request(fake_engine):
     inst = load_instance({"W": 210, "order": {"S": 8}, "pieces": [{"id": "A", "size": "S", "quantity": 1, "vertices": tall}]})
     assert rotate_instance(inst, 0) is inst and rotate_instance(inst, 360) is inst
     assert rotate_instance(inst, 90).pieces[0].vertices[2] == (-150, 100)
-    assert choose_theta(inst, "one_way", time_s=4.0) == 90.0
+    theta, start = choose_theta(inst, "one_way", time_s=4.0)
+    assert theta == 90.0 and len(start) == 2
+    lying = rotate_instance(inst, theta)
+    first = solve(lying, "one_way", start=start)
+    assert first.best.valid and all(p.angle == 0 for m in first.best.solution.markers for p in m.placements)
     res = solve(inst, "one_way")
     assert all(p.angle == 0 for m in res.best.solution.markers for p in m.placements)
     assert check_solution(inst, res.best.solution.to_output_json(), "one_way").ok
