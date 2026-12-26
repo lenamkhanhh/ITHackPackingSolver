@@ -306,7 +306,7 @@ const shortest = (angle) => Math.atan2(Math.sin(angle), Math.cos(angle));
 export const hidden = (x, y, z = 300) => ({ x, y, z, a: 0, tx: 0, ty: 0, s: 0, set: 0 });
 
 /** Chi tiết ở bàn cắt: màu rõ theo cỡ, in mã. Trang giới thiệu dùng CARD và bundle() trong fabric.js. */
-const PRINTED = {
+export const PRINTED = {
   depth: THICKNESS,
   materials: (type, theta) => [
     new THREE.MeshStandardMaterial({ map: pieceTexture(type, theta), roughness: 0.88 }),
@@ -333,7 +333,7 @@ export class Pieces {
       const { start } = geometry.groups[1];  // Từ đây trở đi là các đỉnh của cạnh bên.
       for (let i = 0; i < position.count; i++) {
         const [x, y] = [position.getX(i), position.getY(i)];
-        uv.setXY(i, ...(look.uv ? look.uv([x, y, position.getZ(i)], i >= start) : [x / box.w + 0.5, y / box.h + 0.5]));
+        uv.setXY(i, ...(look.uv ? look.uv([x, y, position.getZ(i)], i >= start, box) : [x / box.w + 0.5, y / box.h + 0.5]));
       }
       const mesh = new THREE.InstancedMesh(geometry, look.materials(type, theta), capacities[index]);
       mesh.castShadow = mesh.receiveShadow = true;

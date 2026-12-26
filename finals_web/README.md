@@ -34,6 +34,9 @@ Bài kiểm tra gồm ví dụ 1 của đề, từng lỗi ở mục 6, và 10 b
 | 1.3 | Giác một sơ đồ theo số bộ tự nhập hoặc được gợi ý |
 | 3.2 | Hình sơ đồ, 8 chỉ tiêu, JSON kết quả, báo cáo HTML in được ra PDF |
 | | Đo khe giữa hai chi tiết, soi vải thừa |
+| | Giác trực tiếp: mỗi bản tốt hơn bay lên bàn cắt ngay lúc đang tính, có đường hiệu suất, nhật ký và nút tua lại (`js/live.js`) |
+| | Chạy thử xưởng: diễn cả kế hoạch, trải từng bàn, cắt, chia thùng theo cỡ, số còn thiếu đếm về 0 (`js/factory.js`) |
+| | Danh sách các lần chạy trong phiên, bấm để mở lại |
 | 6 | Kiểm tra mọi điều kiện, sai số 0,01 mm; mở lại được JSON kết quả để kiểm tra |
 
 ## Nối với thuật toán

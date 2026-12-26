@@ -1,5 +1,7 @@
-import { SIZES, SIZE_COLORS, angleOf, check, fromResult, missingPieces, overlappingPairs, placedBox, readProblem, toResult, turnProblem, wrap } from "./plan.js";
+import { MODES, SIZES, SIZE_COLORS, angleOf, check, fromResult, missingPieces, overlappingPairs, placedBox, readProblem, toResult, turnProblem, wrap } from "./plan.js";
 import { startJob } from "./api-client.js";
+import { Workshop } from "./factory.js";
+import { Timeline } from "./live.js";
 import { cutRows, degrees, indicatorRows, markerSvg, metres, percent, pieceSvg, ratioText, reportHtml, spreadText, vi } from "./report.js";
 import { proposedLimits, setsFrom, suggestCounts } from "./solver.js";
 import { Table } from "./table.js";
@@ -12,8 +14,9 @@ const sum = (values) => values.reduce((total, value) => total + value, 0);
 
 // problem là rập đúng như tệp; view là rập đã xoay theo góc gốc của phương án đang mở.
 // run.problem là rập với khổ vải đã dùng khi tính: sửa ô khổ vải sau đó không làm sai phương án đang mở.
-// run = { problem, settings, plans: [{ name, theta, markers, report }], plan, seconds, wholeOrder }; marker.history giữ các bước để hoàn tác.
-const state = { name: "", input: null, problem: null, view: null, angles: {}, size: "S", run: null, marker: null, editing: false, measuring: false, job: null };
+// run = { problem, settings, plans: [{ name, theta, markers, report }], plan, seconds, wholeOrder, frames }; frames là các mốc của lượt tính. marker.history giữ các bước để hoàn tác.
+const state = { name: "", input: null, problem: null, view: null, angles: {}, size: "S", run: null, marker: null, editing: false, measuring: false, job: null, runs: [], shop: null };
+const KEEP_RUNS = 12;
 let table = null;
 try {
   table = new Table($("canvas"));
@@ -60,8 +63,10 @@ function parseJson(text) {
 function useInput(input, name) {
   const problem = readProblem(input);
   stopJob();
+  leaveShop();
   setEditing(false);
   setMeasuring(false);
+  timeline.clear();
   Object.assign(state, { input, problem, view: problem, name, angles: {}, size: problem.sizes[0], run: null, marker: null });
   $("sample").value = SAMPLES.includes(name) ? name : "";
   const { types, order, sizes } = problem;
@@ -154,11 +159,12 @@ function stopJob() {
 }
 
 /** Gửi việc cho máy chủ tính toán; mỗi lúc chỉ một việc. Trả null khi người dùng hủy. */
-async function runJob(message) {
+async function runJob(message, watch) {
   stopJob();
   const job = startJob(message, (view) => {
     if (state.job !== job) return;
     job.view = view;
+    watch?.(view);
     setStatus(jobText(view));
     renderBusy();
   });
@@ -190,6 +196,8 @@ function renderBusy() {
   $("progress").value = view?.elapsed ? Math.min(1, view.elapsed / view.seconds) : 0;
   for (const id of ["nestRatio", "renest"]) $(id).disabled = busy;
   for (const id of ["edit", "waste", "measure"]) $(id).disabled = busy || !state.marker;
+  $("factory").disabled = busy || !state.run?.wholeOrder;
+  for (const button of $("runs").querySelectorAll("button")) button.disabled = busy;
   $("canvas").setAttribute("aria-busy", busy);
 }
 
@@ -198,15 +206,99 @@ async function solve() {
   setEditing(false);
   setMeasuring(false);
   setStatus("Đang phối cỡ");
+  state.watch = null;
   const from = performance.now();
-  const answer = await runJob({ task: "solve", input: inputFor(problem), settings });
-  if (!answer) return setStatus("Đã hủy");
+  leaveShop();
+  const before = state.run, follow = liveRun(problem, settings);
+  let answer;
+  try {
+    answer = await runJob({ task: "solve", input: inputFor(problem), settings }, follow.watch);
+  } finally {
+    // Hủy hay lỗi giữa chừng thì trả lại phương án đang mở trước đó, trừ khi người dùng đã chuyển sang mã khác.
+    if (!answer && (state.run === follow.run || state.run === before) && state.problem === follow.source) showRun(before);
+  }
+  if (!answer) return state.problem === follow.source && setStatus("Đã hủy");
   // Không tin sẵn máy chủ: chấm lại từng phương án bằng bộ kiểm tra của trang.
   const plans = answer.plans.map((plan) => ({ ...plan, report: check(turnProblem(problem, plan.theta), plan.markers, settings) }));
   const seconds = (performance.now() - from) / 1000;
   const ranked = [...plans].sort((a, b) => b.report.valid - a.report.valid || b.report.efficiency - a.report.efficiency);
-  state.run = { problem, settings, plans, plan: ranked[0], best: ranked[0], seconds, wholeOrder: true };
-  openPlan(state.run.plan);
+  const best = ranked[0], { frames } = follow, last = frames.at(-1), fabric = best.report.fabric / 1000;
+  // Bước hoàn thiện cuối thường còn bớt được chút vải: thêm một mốc. Không thì mốc cuối chính là phương án này.
+  if (last && fabric > last.fabric - 0.005) last.plan = best;
+  else frames.push({ at: Math.round(seconds), efficiency: best.report.efficiency * 100, fabric, plan: best });
+  keepRun({ problem, settings, plans, plan: best, best, seconds, wholeOrder: true, frames, how: answer.stopped ? "Cả đơn, dừng sớm" : "Cả đơn" });
+}
+
+/** Lượt tính đang chạy, xem được ngay: mỗi bản tốt hơn hiện lên bàn cắt cùng số liệu của nó. */
+function liveRun(problem, settings) {
+  const run = { problem, settings, plans: [], plan: null, best: null, seconds: null, wholeOrder: true }, frames = [];
+  let waiting = null;
+  timeline.clear();
+  const watch = (view) => {
+    if (!timeline.running) timeline.start(view.seconds);
+    timeline.clock(view.elapsed ?? 0);
+    if (view.fresh) {
+      const { at, efficiency, fabric, plans: [plan] } = view.fresh;
+      const frame = { at, efficiency, fabric, plan };
+      frames.push(frame);
+      timeline.add(frame);
+      waiting = plan;
+    }
+    // Chờ các chi tiết bay xong mới vẽ bản kế tiếp; bản tới dồn dập thì chỉ vẽ bản mới nhất.
+    if (!waiting || table?.motion) return;
+    const shown = run.plan;
+    run.plans = [waiting];
+    run.seconds = view.elapsed;
+    state.run = run;
+    openPlan(judged(run, waiting), watched(waiting, shown));
+    waiting = null;
+  };
+  return { run, frames, watch, source: state.problem };
+}
+
+/** Phương án kèm báo cáo của bộ kiểm tra trên trang. */
+function judged(run, plan) {
+  plan.report ??= check(turnProblem(run.problem, plan.theta), plan.markers, run.settings);
+  return plan;
+}
+
+/**
+ * Sơ đồ đáng xem của một bản mới: cái người xem đã bấm; chưa bấm thì cái tốn nhiều vải nhất trong những cái vừa đổi
+ * so với bản `before`, để lần nào cũng thấy chỗ được cải thiện.
+ */
+function watched(plan, before) {
+  if (state.watch != null && plan.markers[state.watch]) return plan.markers[state.watch];
+  const same = (row) => before?.report.rows.some((old) => Math.abs(old.length - row.length) < 0.01 && SIZES.every((size) => old.counts[size] === row.counts[size]));
+  const { rows } = plan.report, fresh = rows.some((row) => !same(row)) ? rows.map((row) => !same(row)) : rows.map(() => true);
+  const use = rows.map((row, i) => (fresh[i] ? row.length * row.layers : 0));
+  return plan.markers[use.indexOf(Math.max(...use))];
+}
+
+const timeline = new Timeline($("timeline"), ({ plan }) => {
+  leaveShop();
+  setEditing(false);
+  const shown = state.run.plan;
+  openPlan(judged(state.run, plan), watched(plan, shown));
+});
+
+function keepRun(run) {
+  Object.assign(run, { input: state.input, name: state.name, number: (state.runs.at(-1)?.number ?? 0) + 1 });
+  state.runs = [...state.runs, run].slice(-KEEP_RUNS);
+  state.watch = null;
+  showRun(run);
+}
+
+/** Mở một lượt đã có, hoặc bàn trống khi `run` là null. */
+function showRun(run) {
+  if (run && run.input !== state.input) useInput(run.input, run.name);
+  leaveShop();
+  setEditing(false);
+  state.run = run;
+  timeline.load(run?.frames, run?.seconds);
+  if (run) return openPlan(run.plan);
+  Object.assign(state, { marker: null, view: state.problem });
+  table?.setProblem(state.problem, table.counts);
+  render();
 }
 
 async function nestRatio() {
@@ -224,9 +316,9 @@ async function nestRatio() {
   const nested = await runJob({ task: "nest", input: inputFor(problem), sets, settings, locked: [] });
   if (!nested) return setStatus("Đã hủy");
   const plan = { name: `Theo tỷ lệ ${ratioText(counts)}`, theta: nested.theta, markers: [{ id: 1, spreads: [1], sets, placed: nested.placed }] };
-  state.run = { problem, settings, plans: [plan], plan, best: null, seconds: (performance.now() - from) / 1000, wholeOrder: false };
-  recheck();
-  openPlan(plan);
+  const run = { problem, settings, plans: [plan], plan, best: null, seconds: (performance.now() - from) / 1000, wholeOrder: false, how: "Theo tỷ lệ cỡ" };
+  recheck(run);
+  keepRun(run);
 }
 
 function openResult(result) {
@@ -234,25 +326,24 @@ function openResult(result) {
   if (!markers.length) throw new Error("Tệp không có sơ đồ nào.");
   setEditing(false);
   const plan = { name: "Tệp đã mở", theta: turned.theta, markers, imported: errors };
-  state.run = { problem, settings, plans: [plan], plan, best: null, seconds: null, wholeOrder: true };
-  recheck();
-  openPlan(plan);
+  const run = { problem, settings, plans: [plan], plan, best: null, seconds: null, wholeOrder: true, how: "Mở tệp" };
+  recheck(run);
+  keepRun(run);
 }
 
-function recheck() {
-  const { run } = state;
+function recheck(run = state.run) {
   run.plan.report = check(turnProblem(run.problem, run.plan.theta), run.plan.markers, run.settings, { wholeOrder: run.wholeOrder, errors: run.plan.imported });
 }
 
 /* ------------------------------------------------------------------ kết quả */
 
-function openPlan(plan) {
+function openPlan(plan, marker = plan.markers[0]) {
   state.run.plan = plan;
   if (state.view.theta !== wrap(plan.theta) || state.view.W !== state.run.problem.W) {
     state.view = turnProblem(state.run.problem, plan.theta);
     table?.setProblem(state.view, table.counts);
   }
-  openMarker(plan.markers[0]);
+  openMarker(marker);
 }
 
 function openMarker(marker) {
@@ -298,6 +389,7 @@ function render() {
   renderHints();
   $("results").hidden = !run;
   $("empty").hidden = Boolean(run);
+  renderRuns();
   renderBusy();
   renderEditor();
   $("waste").setAttribute("aria-pressed", Boolean(table?.waste));
@@ -312,7 +404,7 @@ function render() {
     card.append(element("b", `Sơ đồ ${row.id}: ${ratioText(row.counts)}`),
       element("span", `${run.wholeOrder ? `${spreadText(row.spreads)} lớp, ` : ""}dài ${metres(row.length)} m, ${percent(row.efficiency)}`));
     if (row.pairs.length || row.missing.length) card.append(element("span", row.missing.length ? "✕ Bộ chưa đủ chi tiết" : "✕ Có chi tiết chồng nhau", { class: "bad" }));
-    card.addEventListener("click", () => { setEditing(false); openMarker(marker); });
+    card.addEventListener("click", () => { state.watch = i; leaveShop(); setEditing(false); openMarker(marker); });
     return card;
   }));
 
@@ -330,7 +422,7 @@ function render() {
   $("plansBox").hidden = plans.length < 2;
   $("plans").replaceChildren(...plans.map((item) => {
     const line = element("tr", undefined, item === plan ? { class: "current" } : {}), first = element("td"), open = element("button", item.name, { type: "button" });
-    open.addEventListener("click", () => { setEditing(false); openPlan(item); });
+    open.addEventListener("click", () => { leaveShop(); timeline.pause(); setEditing(false); openPlan(item); });
     first.append(open);
     if (item === run.best) first.append(element("span", "Phần mềm chọn", { class: "best" }));
     line.append(first, ...[item.report.rows.length, item.report.spreads, metres(item.report.fabric, 2), percent(item.report.efficiency), item.report.valid ? "✓ Hợp lệ" : "✕ Chưa đạt"].map((value) => element("td", value)));
@@ -340,6 +432,70 @@ function render() {
   $("cuts").innerHTML = cutRows(problem, report, run.wholeOrder);
   $("indicators").innerHTML = indicatorRows(report, run.seconds);
 }
+
+function renderRuns() {
+  $("runsBox").hidden = !state.runs.length;
+  $("runs").replaceChildren(...state.runs.map((run) => {
+    const line = element("tr", undefined, run === state.run ? { class: "current" } : {}), first = element("td"), open = element("button", `Lần ${run.number}`, { type: "button" });
+    open.disabled = Boolean(state.job);
+    open.addEventListener("click", () => showRun(run));
+    first.append(open);
+    const { report } = run.plan;
+    line.append(first, ...[run.name, run.how, MODES[run.settings.mode], metres(report.fabric, 2), percent(report.efficiency), run.seconds == null ? "" : `${vi(run.seconds, 1)} s`].map((value) => element("td", value)));
+    return line;
+  }).reverse());
+}
+
+/* ------------------------------------------------------------------ xưởng chạy thử */
+
+const SPEEDS = [1, 2, 4];
+
+function enterShop() {
+  timeline.pause();
+  setEditing(false);
+  setMeasuring(false);
+  if (table.top) toggleTop(false);
+  $("table").classList.add("working");
+  $("workshop").hidden = false;
+  $("shopSpeed").textContent = "Tốc độ 1×";
+  $("shopPause").textContent = "Tạm dừng";
+  state.shop = new Workshop(table, state.view, state.run.plan.markers, renderShop);
+  $("table").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  $("shopPause").focus({ preventScroll: true });
+}
+
+function leaveShop() {
+  if (!state.shop) return;
+  state.shop.close();
+  state.shop = null;
+  $("workshop").hidden = true;
+  $("table").classList.remove("working");
+}
+
+function renderShop({ over, index, total, job, note, used, left }) {
+  const short = Object.values(left).some((count) => count);
+  setText("shopNote", over
+    ? (short ? "Cắt xong nhưng chưa khớp đơn hàng. Xem phần kiểm tra bên dưới." : `Đủ đơn: ${vi(state.run.plan.report.products)} sản phẩm, dùng ${metres(used, 2)} m vải.`)
+    : `Bàn ${index + 1}/${total}, sơ đồ ${job.marker.id}. ${note}. Đã dùng ${metres(used, 1)} m vải`);
+  const list = $("shopDue");
+  if (list.children.length !== Object.keys(left).length) {
+    list.replaceChildren(...Object.keys(left).map((size) => {
+      const item = element("li");
+      item.innerHTML = `<span>${dot(size)}${size}</span><b></b><small></small>`;
+      return item;
+    }));
+  }
+  Object.entries(left).forEach(([size, count], i) => {
+    const item = list.children[i], text = count < 0 ? `+${vi(-count)}` : vi(count);
+    if (item.children[1].textContent === text && item.children[2].textContent) return;
+    item.children[1].textContent = text;
+    item.children[2].textContent = count > 0 ? `còn thiếu trong ${vi(state.view.order[size])}` : count ? "cắt thừa" : `đủ ${vi(state.view.order[size])}`;
+    item.classList.toggle("met", !count);
+  });
+  $("shopPause").disabled = $("shopNext").disabled = over;
+}
+
+const setText = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
 
 /* ------------------------------------------------------------------ chỉnh tay */
 
@@ -484,7 +640,7 @@ if (table) {
     const piece = table.pieceAt(event);
     if (piece) pickForGap(piece);
   });
-  addEventListener("keydown", (event) => { if (event.key === "Escape") setMeasuring(false); });
+  addEventListener("keydown", (event) => { if (event.key === "Escape") { setMeasuring(false); leaveShop(); } });
   // Bắt ở pha capture để tắt máy quay trước khi OrbitControls nhận cú kéo.
   canvas.addEventListener("pointerdown", (event) => {
     if (!state.editing || state.job || event.button) return;
@@ -539,7 +695,7 @@ if (table) {
     commit(true);
   });
 } else {
-  for (const id of ["edit", "waste", "measure", "view", "fit"]) $(id).hidden = true;
+  for (const id of ["edit", "waste", "measure", "factory", "view", "fit"]) $(id).hidden = true;
 }
 
 /* ------------------------------------------------------------------ nút bấm */
@@ -616,6 +772,18 @@ $("waste").addEventListener("click", () => {
   $("waste").setAttribute("aria-pressed", on);
   if (on) setStatus(`Vùng hồng tới vạch đỏ là vải thừa, chiếm ${percent(1 - markerReport().efficiency)}`);
   else describe();
+});
+
+$("factory").addEventListener("click", enterShop);
+$("shopClose").addEventListener("click", leaveShop);
+$("shopNext").addEventListener("click", () => state.shop.open(state.shop.index + 1));
+$("shopPause").addEventListener("click", () => {
+  state.shop.paused = !state.shop.paused;
+  $("shopPause").textContent = state.shop.paused ? "Chạy tiếp" : "Tạm dừng";
+});
+$("shopSpeed").addEventListener("click", () => {
+  state.shop.speed = SPEEDS[(SPEEDS.indexOf(state.shop.speed) + 1) % SPEEDS.length];
+  $("shopSpeed").textContent = `Tốc độ ${state.shop.speed}×`;
 });
 
 $("lock").addEventListener("click", () => { remember(); table.selected.locked = !table.selected.locked; commit(true); });

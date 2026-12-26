@@ -22,6 +22,8 @@ export class Table {
     this.placed = [];
     this.picked = [];  // Hai chi tiết đang đo khe.
     this.bad = new Set();
+    this.guest = null;  // Xưởng chạy thử, khi nó đang mượn bàn.
+    this.low = -130;  // Mép trước khung hình, mm.
     new ResizeObserver(() => { this.stage.resize(); this.fit(true); }).observe(canvas);
     const loop = (now) => { this.tick(now); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
@@ -150,7 +152,7 @@ export class Table {
   /** Đặt máy quay vừa đủ thấy tấm vải. */
   fit(instant) {
     const { stage } = this;
-    const tilt = this.top ? 0.0005 : 0.62, low = -130;
+    const { low } = this, tilt = this.top ? 0.0005 : 0.62;
     const direction = new THREE.Vector3(0, Math.cos(tilt), Math.sin(tilt));
     const corners = [[-110, low], [stage.length + 30, low], [-110, stage.width + 60], [stage.length + 30, stage.width + 60]].map(([x, y]) => stage.world(x, y));
     const target = stage.world(stage.length / 2, (stage.width + low) / 2);
@@ -176,6 +178,35 @@ export class Table {
     };
   }
 
+  /** Nhường bàn cho `guest`: ẩn vải và chi tiết đang bày, chừa chỗ tới `low` phía trước bàn. Khách đặt chiều dài bằng bench(). */
+  enter(guest, low) {
+    this.setWaste(false);
+    this.clearGap();
+    this.guest = guest;
+    this.low = low;
+    this.hush(true);
+  }
+
+  bench(length) {
+    if (!this.setCloth(Math.ceil(length / 100) * 100)) return;
+    this.hush(true);
+    this.fit(false);
+  }
+
+  leave() {
+    this.guest = null;
+    this.low = -130;
+    this.hush(false);
+    this.measure();
+    this.paint();
+    this.fit(false);
+  }
+
+  hush(on) {
+    this.cloth.group.visible = this.pieces.group.visible = !on;
+    for (const lines of [this.endLine, this.picks]) if (lines) lines.mesh.visible = !on;
+  }
+
   setTop(on) {
     this.top = on;
     this.fit(false);
@@ -188,7 +219,7 @@ export class Table {
 
   /** Chi tiết dưới con trỏ, hoặc null. */
   pieceAt(event) {
-    if (!this.pieces || this.motion || !this.placed.length) return null;
+    if (!this.pieces || this.guest || this.motion || !this.placed.length) return null;
     this.aim(event);
     const index = this.pieces.pick(raycaster);
     return index < 0 ? null : this.pieces.current[index].pose ?? null;
@@ -219,6 +250,10 @@ export class Table {
       this.controls.target.lerpVectors(aim, target, t);
       if (t === 1) this.flight = null;
       this.controls.update();
+      this.dirty = true;
+    }
+    if (this.guest) {
+      this.guest.tick(now);
       this.dirty = true;
     }
     if (this.dirty) {

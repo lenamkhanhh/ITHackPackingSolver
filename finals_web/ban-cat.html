@@ -106,10 +106,35 @@
       <button class="pill ghost small" id="edit" type="button" aria-pressed="false" disabled>Chỉnh tay</button>
       <button class="pill ghost small" id="waste" type="button" aria-pressed="false" disabled>Soi vải thừa</button>
       <button class="pill ghost small" id="measure" type="button" aria-pressed="false" disabled>Đo khe</button>
+      <button class="pill tape small" id="factory" type="button" disabled>Chạy thử xưởng</button>
       <ul class="legend" id="legend" aria-label="Màu theo cỡ"></ul>
     </div>
     <div class="tag" id="tag" hidden></div>
+    <div class="workshop" id="workshop" hidden>
+      <p class="status" id="shopNote" role="status"></p>
+      <ul class="due" id="shopDue" aria-label="Số sản phẩm còn phải cắt"></ul>
+      <div class="row">
+        <button class="pill small" id="shopPause" type="button">Tạm dừng</button>
+        <button class="pill ghost small" id="shopSpeed" type="button">Tốc độ 1×</button>
+        <button class="pill ghost small" id="shopNext" type="button">Bàn kế tiếp</button>
+        <button class="pill ghost small" id="shopClose" type="button">Rời xưởng</button>
+      </div>
+    </div>
   </div>
+
+  <section class="timeline" id="timeline" aria-label="Diễn biến lượt tính" hidden>
+    <div class="timeline-head">
+      <h2>Diễn biến lượt tính</h2>
+      <p data-part="now"></p>
+      <button class="pill ghost small" data-part="play" type="button">Tua lại lượt tính</button>
+    </div>
+    <div class="plot" data-part="plot"></div>
+    <input data-part="scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Chọn một mốc của lượt tính">
+    <details>
+      <summary>Nhật ký từng mốc</summary>
+      <ol class="log" data-part="log"></ol>
+    </details>
+  </section>
 
   <section class="editor" id="editor" aria-label="Chỉnh tay" hidden>
     <p id="picked"></p>
@@ -163,6 +188,14 @@
       <button class="pill ghost" id="saveReport" type="button">Xuất báo cáo</button>
     </div>
   </div>
+
+  <section class="runs" id="runsBox" hidden>
+    <h2>Các lần chạy</h2>
+    <div class="scroll-x"><table>
+      <thead><tr><th>Lần</th><th>Mã hàng</th><th>Cách chạy</th><th>Chiều hướng</th><th>Tổng vải (m)</th><th>Hiệu suất</th><th>Thời gian</th></tr></thead>
+      <tbody id="runs"></tbody>
+    </table></div>
+  </section>
 </main>
 <noscript>Trang này cần JavaScript để giác sơ đồ và vẽ bàn cắt.</noscript>
 </body>

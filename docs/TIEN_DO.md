@@ -23,6 +23,7 @@ Cập nhật: **27/12/2026, 03:25**. Tệp này được cập nhật mỗi khi 
 | Sửa bộ lập kế hoạch | Ví dụ 2 của đề: 72,7 → 93,0 %. Mười bộ chính thức ngang nhau (−0,06 ± 0,08) |
 | Máy chủ `finals_api` | Hàng đợi, hủy, dừng sớm vẫn đủ 3 phương án |
 | Web nối thuật toán | Tính, chỉnh tay, khóa mảnh rồi giác lại, xuất và mở lại JSON |
+| Web: giác trực tiếp và chạy thử xưởng, 27/12 | Bàn cắt đổi theo từng bản tốt hơn lúc đang tính (`GET /api/jobs/ID/best`), tua lại được; diễn cả kế hoạch tới khi đủ đơn; danh sách các lần chạy |
 
 ## Đang làm
 

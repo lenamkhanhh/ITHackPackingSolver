@@ -146,6 +146,11 @@ def test_finish_keeps_the_best_plan_and_the_queue_moves_on(base):
     assert until(second, lambda v: "ahead" in v)["ahead"] == 1
     assert call(f"{second}/finish", "POST", {})[0] == 409
     until(first, lambda v: v.get("best") and v["nested"] >= 6)
+    status, live = call(f"{first}/best")                       # drawn by the page while the search runs
+    assert status == 200 and live["version"] >= 1 and 0 < live["at"] <= 200
+    inst, markers = core_markers(live["plans"][0])
+    assert check_solution(inst, Solution(markers).to_output_json(), "free_180").ok
+    assert call(f"{second}/best")[0] == 409
     status, view = call(f"{first}/finish", "POST", {})
     assert status == 200
     view = until(first, lambda v: v["state"] in server.DONE, server.FINISH_S + 5)

@@ -4,6 +4,7 @@
 
     POST   /api/jobs             start a job (or queue it), returns {"id"}
     GET    /api/jobs/ID          state, queue position, best result so far (numbers only); the plans once ready
+    GET    /api/jobs/ID/best     the best complete plan so far with every piece, for drawing it while the search runs
     POST   /api/jobs/ID/finish   stop searching; the job is ready a moment later with the plans found so far
     DELETE /api/jobs/ID          drop the job
 
@@ -63,6 +64,7 @@ class Job:
     best: dict[str, Any] | None = None       # last complete plan of a running solve
     result: dict[str, Any] | None = None
     error: str | None = None
+    version: int = 0                         # grows with every better plan
     nested: int = 0
     finishing: bool = False
     angle: bool = False                      # still choosing the base angle
@@ -100,12 +102,17 @@ class Jobs:
                 out["nested"] = job.nested
                 out["angle"] = job.angle
             if job.best and job.state == "running":
-                out["best"] = {k: job.best[k] for k in ("efficiency", "fabric")}
+                out["best"] = {k: job.best[k] for k in ("efficiency", "fabric", "version", "at")}
             if job.state == "ready":
                 out["result"] = job.result
             if job.error:
                 out["error"] = job.error
             return out
+
+    def best(self, job: Job) -> dict[str, Any] | None:
+        """The last incumbent in full. `best` is replaced, never changed, so it is safe to send outside the lock."""
+        with self.lock:
+            return job.best
 
     def finish(self, job: Job) -> bool:
         """Keep the best plan so far. False when there is none yet."""
@@ -182,7 +189,8 @@ class Jobs:
                 return
             kind = ev.pop("event")
             if kind == "best":
-                job.best = ev
+                job.version += 1
+                job.best = {**ev, "version": job.version, "at": round(time.monotonic() - job.started, 1)}
             elif kind == "nested":
                 job.nested += 1
             elif kind == "angle":
@@ -235,6 +243,11 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self) -> None:
         if not self.path.startswith("/api/"):
             return super().do_GET()
+        if self.path.endswith("/best"):
+            if job := self.job("/best"):
+                best = self.jobs.best(job)
+                self.reply(200, best) if best else self.reply(409, {"error": "Chưa có phương án nào."})
+            return
         if job := self.job():
             self.reply(200, self.jobs.view(job))
 

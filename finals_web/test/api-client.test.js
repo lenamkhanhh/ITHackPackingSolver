@@ -61,3 +61,12 @@ test("giữ phương án tốt nhất gọi đúng địa chỉ", async () => {
   assert.equal((await job.done).stopped, true);
   assert.ok(calls.includes("POST /api/jobs/a1/finish"));
 });
+
+test("bản tốt hơn được tải đúng một lần, và lỗi khi tải nó không làm hỏng lượt tính", async () => {
+  const best = (version) => ({ body: { state: "running", elapsed: 1, seconds: 240, nested: 2, best: { efficiency: 80, fabric: 9, version, at: 1 } } });
+  const calls = server([best(1), { body: { version: 1, at: 1, plans: ["a"] } }, best(1), best(2), { status: 409, body: { error: "Chưa có phương án nào." } }, { body: { state: "ready", result: { plans: [1] } } }]);
+  const seen = [];
+  await startJob({}, (view) => seen.push(view.fresh?.plans?.[0] ?? null), 1).done;
+  assert.deepEqual(seen, ["a", null, null]);
+  assert.equal(calls.filter((call) => call.endsWith("/best")).length, 2);
+});

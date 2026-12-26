@@ -4,7 +4,8 @@
 //   done      Promise: solve → { plans: [{ name, theta, markers }], stopped }, nest → { theta, placed }; null khi đã hủy
 //   keepBest  dừng tìm và lấy phương án tốt nhất đang có; báo lỗi khi chưa có phương án nào
 //   cancel    bỏ lượt tính
-// onUpdate nhận { state, ahead, elapsed, seconds, nested, best: { efficiency, fabric } } sau mỗi lần hỏi.
+// onUpdate nhận { state, ahead, elapsed, seconds, nested, best: { efficiency, fabric, version, at } } sau mỗi lần hỏi.
+// Khi có bản tốt hơn, view.fresh = { version, at, efficiency, fabric, plans: [{ name, theta, markers }] } là cả sơ đồ để vẽ.
 // Trang hỏi lại đều đặn thay vì giữ một kết nối vài phút, vì đường hầm công khai thường ngắt kết nối dài.
 
 const EVERY = 700;       // ms giữa hai lần hỏi
@@ -23,7 +24,7 @@ async function call(path, method = "GET", body) {
 }
 
 export function startJob(message, onUpdate = () => {}, every = EVERY) {
-  let path = null, stopped = false;
+  let path = null, stopped = false, drawn = 0;
 
   const run = async () => {
     try {
@@ -37,6 +38,11 @@ export function startJob(message, onUpdate = () => {}, every = EVERY) {
       let view;
       try {
         view = await call(path);
+        if (view.best?.version > drawn) {
+          // Chỉ để xem: lượt tính có thể vừa xong giữa hai câu hỏi, khi đó lần hỏi sau có kết quả cuối.
+          view.fresh = await call(`${path}/best`).catch(() => null);
+          drawn = view.fresh?.version ?? drawn;
+        }
         failures = 0;
       } catch (error) {
         if (stopped) return null;

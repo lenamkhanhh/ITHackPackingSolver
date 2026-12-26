@@ -307,6 +307,13 @@ export class Plies {
     });
     this.mesh.instanceMatrix.needsUpdate = true;
   }
+
+  dispose() {
+    this.mesh.removeFromParent();
+    this.mesh.geometry.dispose();
+    for (const material of new Set(this.mesh.material)) material.dispose();
+    this.mesh.dispose();
+  }
 }
 
 /* ------------------------------------------------------------------ bìa rập và phấn may */
