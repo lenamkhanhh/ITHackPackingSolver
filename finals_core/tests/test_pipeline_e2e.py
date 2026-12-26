@@ -850,6 +850,8 @@ def test_race_n_and_expl_frac_are_forwarded_when_polish_accepts_them(env, ex2, m
                                                               "polish_targets": 1})
     assert seen["race_n"] == 5 and seen["expl_frac"] == 0.6 and seen["total_workers"] == 4 and seen["deep"] is False
     assert env.target_calls[-1] == 1
+    solve_order(inst, "free_180", profile="deep", time_budget_s=10, options={"workers": 4})
+    assert seen["deep"] is True                                        # deep follows the profile, not the budget
 
 
 def test_single_set_limit_and_single_size_orders_work(env, ex1, ex2):

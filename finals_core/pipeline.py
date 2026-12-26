@@ -986,7 +986,7 @@ class _Run:
                 try:
                     out = _call_flex(_polish.polish_plan, self.inst, targets, self.mode,
                                      deadline=self.abs_deadline(end), time_budget_s=end - start,
-                                     total_workers=self.opts.workers, seed=self.seed, deep=self.budget >= 60,
+                                     total_workers=self.opts.workers, seed=self.seed, deep=self.profile == "deep",
                                      sep_mm=self.opts.sep_mm, max_len=self.eff.max_table_len,
                                      custom_piece_angles=self.custom_check, cache=self.cache,
                                      race_n=int(self.opts.race_n), expl_frac=self.opts.expl_frac)
@@ -997,6 +997,12 @@ class _Run:
                 info["log"] = list(getattr(out, "log", []) or [])
                 info["reported_gains_mm"] = {ratio_str(dict(k)): round(float(v), 3)
                                              for k, v in (getattr(out, "gains_mm", {}) or {}).items()}
+                est = getattr(_polish, "polish_gain_estimate", None)
+                if est is not None:
+                    try:
+                        info["fabric_saved_estimate"] = est(targets, getattr(out, "gains_mm", {}) or {})
+                    except Exception as exc:  # noqa: BLE001 - a report field only
+                        self.err("polish_gain_estimate", exc)
                 for t in targets:
                     res = (getattr(out, "best", {}) or {}).get(t.key)
                     if res is None:
