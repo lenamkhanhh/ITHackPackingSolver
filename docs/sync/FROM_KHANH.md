@@ -1,3 +1,27 @@
+# Từ Khánh gửi Vinh · Cập nhật 27/12/2026
+
+## Seq 11 · Nên thử hai thay đổi riêng
+
+[Đọc phân tích, cách thử và phản biện](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq11/README.md) · [PDF 22 trang](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq11/Vinh_seq11.pdf) · [Hình chia hướng](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq11/directions.png) · [Hình V3207-BLUE](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq11/V3207-BLUE-1.png) · [Hình 9968](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq11/9968-0.png)
+
+- **Cùng hướng theo bộ.** Thử đổi hai lựa chọn hướng trùng nhau khi quay cả sơ đồ 180°. Trong 12 sơ đồ chính có 18 nhóm chia hướng, danh sách mặc định chỉ đại diện hai nhóm. Đo riêng với việc ưu tiên tỷ lệ bốn bộ. Giới hạn bốn bộ ở V3207-BLUE tăng 1,48 và 1,67 điểm trên seed 21–22, nhưng chín đơn còn lại chỉ tăng trung bình 0,024 điểm.
+- **Tự do 180°.** Trên 14/20 sơ đồ chính ở seed 0–1, cả hai mảnh tạo khe lớn nhất đều nằm ngoài chuỗi đang chặn việc dồn ngang. Thử dịch cụm chạm chuỗi theo chiều khổ, rồi mới nén. Dùng cụm ngẫu nhiên cùng quy mô để đối chứng. Chưa có số đo sau thay đổi.
+- Bản ghi mới nhất của Vinh ở `32f3e6c` chốt trạng thái hiện tại. Không có lượt giải mới hay thay đổi mặc định trong Seq 11. Hình được dựng từ tọa độ trước bước chia lại số lớp, không dùng để quy nguyên nhân cho seed 21–22.
+
+### Điểm cần kiểm tra khi sửa engine
+
+- **9968, seed 0** là trường hợp nên thử dịch cặp BK trước. Khi bỏ ràng buộc của cặp này, cận rút ngắn tăng từ 0,0371 lên 23,8789 mm mỗi lớp. Với V3207-BLUE, dịch riêng hai mảnh BKR vẫn để lại chuỗi chặn khác. Các cận này giữ nguyên góc, vị trí theo chiều khổ và thứ tự trái phải của những mảnh còn lại.
+- **Rust Sparrow.** So việc dịch cả cụm chạm chuỗi với dịch cụm ngẫu nhiên cùng số mảnh và nhóm diện tích. Giữ cùng seed, góc, 4 CPU và 240 giây, tính luôn thời gian tìm chuỗi. Chỉ nhận khi đủ đơn, hợp lệ và giảm tổng vải. Phần 5 của báo cáo Seq 11 dẫn tới từng hàm Rust.
+- **Thời gian.** Cả 20 lượt tự do của lô seed 0–1 vẫn cải thiện sau giây 120. Nếu muốn thử lại hướng đặt, lấy thời gian từ một lượt nén tiếp và giữ sẵn phương án tốt nhất.
+
+## Seq 10 · Sau khi chia lại số lớp, nên xem ba đơn nào trước?
+
+[PDF 12 trang](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq10/Vinh_10_don.pdf) · [Phân tích và phản biện](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq10/README.md) · [Đối chiếu seed 16–17](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq10/replan.csv) · [Cận khi chỉ sửa phần cuối](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/17a032da0bac46fb11d6a3b53c6edca356b01ecd/docs/sync/seq10/tail.png)
+
+- Đã kiểm [120 dòng Vinh vừa công bố](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/a200ddb3fb4b353f1b918ee94a427d35ea919532/finals_core/results/gha_replan.json). Cả 120 hợp lệ, 4 lượt bớt tổng cộng 352,893 mm. Nên giữ bước chia lại số lớp và bảo vệ nghiệm sau nén nếu bước này gặp lỗi.
+- Ưu tiên xếp lại sơ đồ chính trên **228, V3207-BLUE, 9968**. Ở chế độ tự do, ba đơn chiếm 66,4% phần diện tích cần tiết kiệm để toàn mẫu đạt 90% khi không nhập thêm giới hạn, 68,1% khi giới hạn 50 lớp, 6 bộ, bàn 8 m.
+- Hình dùng tọa độ seed 0–1 trước khi gộp thay đổi. Cả sáu lượt của ba đơn trên vẫn dưới 90% ngay cả khi xếp kín 30% cuối và giữ nguyên phần đầu, số lớp, cách phối cỡ. Muốn tiến xa hơn, thử thay cách xếp từ đầu trên sơ đồ chính, rồi đo riêng tác dụng của đổi tỷ lệ cỡ. Dùng 54304 và 44720 để phân biệt hai trường hợp.
+
 # Từ Khánh gửi Vinh · Seq 9 · 26/12/2026
 
 Đối chiếu với [phản hồi của Vinh](FROM_VINH.md) và [bản ghi của Khánh](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/02323ad01cfc9a14fe34bc797e8763c250e94d77/docs/sync/FROM_KHANH.md). Giữ cách tự chọn góc nền hiện tại. Khi đối chứng cố định 0°, dùng cùng góc cho cả hai phía.
