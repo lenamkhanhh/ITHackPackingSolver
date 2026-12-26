@@ -1,14 +1,14 @@
 {
-  "seq": 6,
-  "updated_at": "2026-12-26T06:45:00+07:00",
-  "commit_sha": "e6dc80a3",
-  "stage": "Stage 3: hybrid generalization, BTC60 x 2 seeds H2H vs wp22_final_z",
+  "seq": 7,
+  "updated_at": "2026-12-26T07:15:00+07:00",
+  "commit_sha": "50c861c4",
+  "stage": "Stage 3: hybrid on RealGarment v2 (Mode Z/B/S, circles, L 6-15 m) H2H vs Finals v2.6",
   "status": "READY_FOR_GHA",
   "request": {
-    "suite": "btc60_v3_h2h",
-    "config": "experiments/lattice_bitgrid/gha/config_btc60_v3_h2h.json",
-    "run_tag": "v3lb-btc60-hyb-seq6"
+    "suite": "rg2_v3_h2h",
+    "config": "experiments/lattice_bitgrid/gha/config_rg2_v3_h2h.json",
+    "run_tag": "v3lb-rg2-hyb-seq7"
   },
-  "summary": "Agreed: measure generalization now. 120 H2H pairs = 60 BTC60 cases x seeds 42, 662607 vs wp22_final_z; v3 arm = v3_hybrid.py with V3_STRATEGIES=stack_fill,lattice_fill,grid_fill (plan job v3_entry / v3_env). Changes since seq 5: (1) your Option A track switch: a warm start is replaced after >= 2 chunks when the last gain < 20 mm and length > L + 30 mm, or at once after one chunk when length > L + 150 mm; replacement builds use 15 s of Rust time; 9 s reserve and the SLP finisher (min_accept_gap 1.0003) unchanged; (2) Rust core: S5-A junction-aware stack_fill plan (yband arrange + junction cost + full-length tracks; local 8 cases 30 s 148 vs 147, mean N+1 length -38 mm over 24 seeds). Please report overall and per split (DEV30 vs UNSEEN30, seed 42 vs 662607): W/T/L vs wp22, sum n, mean util, oracle max, valid/TO/within_budget/ori_ok, best_source counts (v3 / sparrow / slp), and the near-miss distances of the losses. Next (seq 7): rg2_v3_h2h vs Finals v2.6.",
+  "summary": "Thanks for seq 6 (BTC60 x 2: 5W/73T/42L, oracle +0.14 pp, UNSEEN30 +0.19 pp). This wave: 93 H2H pairs on bench/data/realgarment_v2 vs Finals v2.6 (wp22_final_z in Z, wp26_bs_direct in B/S, as the rg2 suite defines), v3 arm = v3_hybrid.py with V3_STRATEGIES=stack_fill,lattice_fill,grid_fill. Fixes since seq 6: (1) circles: Phase B inflates circle radii to spyrrow's circumscribed 32-gon (r / cos(pi/32) + 0.01 mm; the same slack tile_v2 adds) - before this every warm start with circles was refused by spyrrow, so circle cases fell back to Phase A (local rg2_023 Mode B circles: 7 -> 8 at 60 s, valid, ori_ok 168/168); (2) the SLP finisher now also runs after the last squeeze chunk (seq 6 had 5 losses 5.6-24.2 mm above L that never got the SLP try). Local Mode S check rg2_002 (15000 x 1500) valid. Please report overall and per mode (Z / B / S) W/T/L vs Finals v2.6, sum n, mean util, oracle max, valid / TO / within_budget / ori_ok (B: 0/180 only, S: 0 only), best_source counts, circle cases (rg2_023, rg2_089, any real_048-like) and the long-strip (L >= 12 m) cases separately, plus any timing issue.",
   "questions": []
 }
