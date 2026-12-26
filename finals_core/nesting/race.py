@@ -18,8 +18,9 @@ from . import bundle_split
 from .spyrrow_engine import NestCache, NestRequest, NestResult, nest_marker
 
 # Seconds kept free before the shared deadline for what a nest does outside spyrrow's own clock (item setup,
-# strict self-check, the target-mode re-check). Measured overshoot of nest_marker over its budget is ~0.1-0.6 s.
-RACE_MARGIN_S = 1.0
+# strict self-check, the target-mode re-check). Measured overshoot of nest_marker over its budget (6 races, 2
+# threads x 2 workers, 6-set ratios on 228 / 9968): 0.3-1.4 s per branch.
+RACE_MARGIN_S = 1.5
 # Seed offsets added to the base seed (the first three are the contract: seed, seed + 17, seed + 37).
 SEED_OFFSETS = (0, 17, 37, 59, 83, 101, 127, 149)
 # Which nest modes may produce a layout that is valid in a given target mode (the checker has the last word).
