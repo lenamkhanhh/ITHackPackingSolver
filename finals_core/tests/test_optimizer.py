@@ -330,6 +330,14 @@ def test_mix_is_off_with_the_race_in_other_modes_and_without_seeds(mix, monkeypa
     assert ways == [legs] * 8 and search.way_started == [0, 0] and search.way_results == ([], [])
 
 
+def test_mix_first_ratios_know_the_cost_of_big_pieces_first(mix, monkeypatch):
+    monkeypatch.setattr(optimizer, "FIRST_SHARE", 0.06)
+    monkeypatch.setattr(optimizer.Search, "nest_seconds", lambda self, key: 10.0)
+    assert len(mix().first_ratios()) == 4                    # 2 slots x 600 s: 80 nests, half of them twice as long
+    monkeypatch.setattr(optimizer, "LEGS_MIX", False)
+    assert len(mix().first_ratios()) == 7                    # 120 nests
+
+
 def test_engine_failure_still_gives_a_valid_plan(monkeypatch):
     def broken(instance, req):
         raise nesting.NestError("no engine")

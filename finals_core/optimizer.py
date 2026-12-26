@@ -255,6 +255,8 @@ class Search:
         keys += [ratio_key({s: 1}) for s in self.sizes]
         keys = [k for k in dict.fromkeys(keys) if k in self.columns]
         affordable = self.slots * (self.deadline - self.start) / self.nest_seconds(keys[0])
+        if self.mix:                                         # half of the first nests take LEGS_TIME times as long
+            affordable /= (1.0 + LEGS_TIME) / 2.0
         return keys[:max(3, int(FIRST_SHARE * affordable))]
 
     # ----- engine variants -----
