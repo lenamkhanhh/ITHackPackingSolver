@@ -309,7 +309,7 @@ class Search:
         elif min(len(r) for r in self.way_results) < 2:
             way = begun[1] <= begun[0]
         else:
-            plain, big = (statistics.fmean(r) for r in self.way_results)
+            plain, big = (statistics.fmean(L / self.model.length(k) for k, L in r) for r in self.way_results)
             way = (big < plain) != (sum(begun) % 5 == 4)
         self.way_started[way] += 1
         return way
@@ -317,7 +317,7 @@ class Search:
     def judge(self, task: Task, result: Any) -> None:
         """LEGS_MIX: remember how well a nest from scratch did."""
         results = self.way_results[task.legs]
-        results.append(result.length / self.model.length(task.key))
+        results.append((task.key, result.length))            # raw: the model is refitted after every nest
 
     def nest(self, instance: Instance, key: tuple, time_s: float, seed: int, variant: str | None = None,
              bundle_k: dict[str, int] | None = None, parent: Layout | None = None,

@@ -284,6 +284,18 @@ def test_mix_three_each_way_then_the_better_way_gets_four_of_five(mix, big_facto
     assert all(ways[i:i + 5].count(better) == 4 for i in range(16))
 
 
+def test_mix_compares_both_ways_with_the_model_of_the_moment(mix, monkeypatch):
+    keys = ratio_key({"S": 1}), ratio_key({"S": 4})          # one for each way
+    predicted = {k: nesting.shelf_nest(order({"S": 20, "M": 20}), nesting.NestRequest(dict(k), "one_way", 1.0)).length for k in keys}
+    monkeypatch.setattr(optimizer.LengthModel, "length", lambda self, key: predicted[key])
+    search = mix()
+    shelf = predicted[keys[1]]
+    predicted[keys[1]] = 1.05 * shelf                        # big pieces first looks 5 % shorter than expected ...
+    assert [end(search, begin(search, keys[i % 2])) for i in range(6)] == [False, True] * 3
+    predicted[keys[1]] = 0.95 * shelf                        # ... until the model has learnt that ratio
+    assert not begin(search, keys[0]).legs
+
+
 def test_mix_leaves_continuations_alone(mix):
     search = mix()
     e = search.entry(KEY)
