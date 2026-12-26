@@ -1,6 +1,6 @@
 # Nhật ký tối ưu profile `max`
 
-Cập nhật 26/12/2026, 18:00. Tỷ lệ là hiệu suất gộp theo công thức của đề: tổng diện tích rập ÷ tổng diện tích vải. Trừ khi ghi khác, đo trên GitHub Actions, 4 CPU, tối đa 240 giây mỗi ca, 10 bộ của ban tổ chức, checker nghiêm. "±" là sai số chuẩn của chênh lệch ghép cặp theo ca.
+Cập nhật 27/12/2026, 00:55. Tỷ lệ là hiệu suất gộp theo công thức của đề: tổng diện tích rập ÷ tổng diện tích vải. Trừ khi ghi khác, đo trên GitHub Actions, 4 CPU, tối đa 240 giây mỗi ca, 10 bộ của ban tổ chức, checker nghiêm. "±" là sai số chuẩn của chênh lệch ghép cặp theo ca.
 
 ## Kết quả hiện tại
 
@@ -168,6 +168,36 @@ Lỗi này không làm sai kết quả, chỉ mất bố cục tốt. Phiên cha
 Trong 60 lượt tự chọn, 9 lượt chọn 90°. 9968 `free_180` đúng cả hai lượt (+2,4 điểm). V3207-BLUE chọn nhầm ở ba lượt và mất khoảng 0,7–1,1 điểm, vì ngưỡng 1 % nhỏ hơn độ lệch thường gặp giữa hai seed. Đã nâng ngưỡng lên 2 %, **chưa đo lại**.
 
 **Khi nào góc đáng giá:** rập có mảnh dài gần hết khổ. Ví dụ `final_020_wide_leg_pants` của FinalGarment-100, thân quần cao 950–1.140 mm trên khổ 1.500 mm nên ở 0° không xếp chồng được hai mảnh: 66,5 % ở 0°, **82,9 % ở 90°** (`free_180`, một lượt 30 giây). Phần mềm tự chọn đúng 90°.
+
+### Quét 16 góc trên bốn bộ yếu (27/12)
+
+Laptop demo, một sơ đồ 1/1/1/1, 20 giây × 2 luồng, seed 1 và 2, 256 lượt đều hợp lệ. Hiệu suất trung bình, %:
+
+| Bộ, chế độ | 0° | 5° | 15° | 45° | 75° | 90° | 175° |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 9968 `one_way` | **75,8** | 74,9 | 72,5 | 67,6 | 64,7 | 67,1 | 75,5 |
+| 9968 `free_180` | 81,9 | 83,5 | 81,2 | 74,9 | 82,6 | **85,3** | 83,3 |
+| 228 `one_way` | **77,5** | 75,5 | 71,8 | 69,0 | 65,5 | 68,4 | 76,8 |
+| 228 `free_180` | **84,8** | 83,5 | 80,5 | 74,4 | 79,7 | 84,6 | 83,5 |
+| PPJ-QJM-002-100CT `one_way` | **82,8** | 81,1 | 76,6 | 75,0 | 68,4 | 72,2 | 80,4 |
+| PPJ-QJM-002-100CT `free_180` | **85,9** | 84,5 | 82,3 | 77,5 | 78,4 | 83,6 | 85,4 |
+| V3207-BLUE `one_way` | 81,2 | 79,3 | 79,5 | 75,2 | 78,9 | **81,8** | 79,9 |
+| V3207-BLUE `free_180` | 82,9 | 82,4 | 79,9 | 77,1 | 81,7 | **83,7** | 82,9 |
+
+Trong 16 góc, 0° hoặc 90° tốt nhất ở cả 8 trường hợp. Kiểm tra thêm góc lệch 2° và 5° ở `free_180`, bốn seed mới (3–6), 84 lượt:
+
+| Bộ | 0° | 2° | 5° | 88° | 90° | 92° | 178° |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 228 | 82,83 | 83,33 | 83,52 | 83,67 | **84,62** | 83,68 | 83,47 |
+| 9968 | 82,08 | 82,00 | 83,27 | 84,49 | **85,28** | 84,61 | 82,53 |
+| V3207-BLUE | **84,64** | 83,25 | 82,17 | 82,37 | 84,23 | 83,44 | 83,61 |
+
+- **Giữ hai góc 0° và 90°.** Không góc nghiêng nào hơn góc tốt nhất trong hai góc này.
+- 9968 `free_180`: 90° hơn 0° 3,20 ± 0,54 điểm trên sơ đồ nhỏ này.
+- 228 `free_180`: 90° hơn 0° 1,80 ± 0,49 điểm ở seed 3–6, nhưng ngang nhau (−0,17) ở seed 1–2. Chưa đo trên cả đơn.
+- Quần dài ở `one_way`: 90° kém 0° khoảng 9–11 điểm.
+
+Từng dòng: `laptop_angle_scan.jsonl`, `laptop_angle_small_tilts.jsonl`. Mã đo: `experiments/angles/angle_scan.py`.
 
 ## Dò lỗi trên FinalGarment-100
 
