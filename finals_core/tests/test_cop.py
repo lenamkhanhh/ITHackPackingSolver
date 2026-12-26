@@ -596,8 +596,8 @@ def test_pessimism_changes_the_plan(datasets):
         assert m.est_len == pytest.approx(c.est_len * c.est_eff / (c.est_eff - 0.025))
     assert all(c.real_len is None for c in cols)
     # pessimism 0 reproduces the V1 behaviour (plan identical to the one without the argument)
-    a = replan_with_real(inst, "high_eff_ratio", cols, lim, real)
-    b = replan_with_real(inst, "high_eff_ratio", cols, lim, real, pessimism_pp=0.0)
+    a = replan_with_real(inst, "high_eff_ratio", cols, lim, real, time_limit_s=3.0)
+    b = replan_with_real(inst, "high_eff_ratio", cols, lim, real, pessimism_pp=0.0, time_limit_s=3.0)
     assert plan_signature(a) == plan_signature(b)
 
 
