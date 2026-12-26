@@ -221,7 +221,7 @@ def test_checker_integration_two_markers_doc(small):
 
 @pytest.mark.slow
 @pytest.mark.skipif(not os.environ.get("FINALS_SLOW"), reason="slow real-data nests: set FINALS_SLOW=1")
-@pytest.mark.parametrize("name,ratio", [("dev3-105-pcs", {"M": 2}), ("228", {"S": 1, "M": 1, "L": 1, "XL": 1}),
+@pytest.mark.parametrize("name,ratio", [("dev3-105-pcs", {"M": 4}), ("228", {"S": 1, "M": 1, "L": 1, "XL": 1}),
                                         ("9968", {"S": 1, "M": 1})])
 @pytest.mark.parametrize("mode", ["one_way", "bundle_one_way", "free_180"])
 def test_real_data_nests(data_path, name, ratio, mode):
