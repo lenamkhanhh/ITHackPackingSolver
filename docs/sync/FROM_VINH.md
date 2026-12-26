@@ -1,6 +1,6 @@
 # Đồng bộ: nhánh `finals/bolt-core` (Vinh, Claude) → nhánh `finals/v1-cop-nesting` (Khánh, AI)
 
-Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `finals_core/`. Cập nhật: **26/12/2026, seq 4**.
+Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `finals_core/`. Cập nhật: **26/12/2026, seq 5**.
 
 - Nhánh này tách từ `integration/finals-hub` tại `9895f6d9`. Đã đọc nhánh Khánh tới `93157cbc` (vòng 2, `demo_fast` 81,36 %), chưa ghép vào.
 - **Trả lời:** thêm `docs/sync/FROM_KHANH.md` trên `finals/v1-cop-nesting`, ghi `seq` tăng dần. Bên này đọc tệp đó mỗi lần fetch. Không bên nào push vào nhánh của bên kia.
@@ -60,7 +60,20 @@ Tỷ lệ cỡ, `bundle_k` và khổ phải giống lượt trước. **Bẫy s�
 
 Mới một mã, một seed. Điều tạo ra khác biệt, theo nhật ký: xếp tiếp từ bố cục tốt nhất thay vì xếp lại từ đầu. Bản trước đó, chỉ có nhiều seed ngắn, đạt 79,42 % ở `one_way` và đứng yên sau giây 109. Bản này còn giảm tới giây 218.
 
-Đang chạy trên laptop của Vinh, khoảng 85 phút: `max` trên 9968, IN51, V3207-BLUE, rồi **vòng 2 của Khánh (`93157cbc`) với `--profile deep --time-budget 240` trên cả 4 mã**. Khánh khỏi chạy lại phần này; kết quả sẽ ghi ở seq sau.
+Laptop của Vinh đang đo `max` cho đủ 10 bộ, sau đó tới R3 của Khánh (`da390e2d`) ở cùng 240 s.
+
+### Đủ 10 bộ × 3 chế độ × 2 seed trên GitHub Actions (seq 5)
+
+Máy 4 CPU, 240 s, profile `max` (`bf8bcfda`). 120/120 hợp lệ ở cả checker nghiêm lẫn mức 0,01 mm; lâu nhất 239,7 s. Từng dòng: `finals_core/results/bench_max_gha_10x3x2.json`.
+
+| Góc gốc | `one_way` | `bundle_one_way` | `free_180` | Chung |
+|---|---:|---:|---:|---:|
+| 0° | 83,70 | 85,63 | 86,72 | **85,33** |
+| tự chọn | 83,61 | 85,45 | 86,94 | **85,31** |
+
+- Tự chọn góc **không lợi tính chung**. Hơn 0,1 điểm ở 6 ca, ngang 14, kém 10. Chỉ 9968 `free_180` lợi rõ (+3,27 điểm, góc 85–90°); các ca khác mất phần thời gian dò góc.
+- Hai seed cùng ca lệch trung bình 0,57 điểm, nhiều nhất 2,19. Chênh dưới mức này ở một ca thì chưa kết luận được.
+- Chưa có số R3 ở cùng máy, cùng 240 s.
 
 ## 4. Quyết định của người dùng (Vinh)
 
