@@ -13,6 +13,8 @@ Nesting a ratio is a small evolution. The first nests start from scratch with di
 26/12/2026, 18 s, 4 sets, 12 threads: six such nests reach 85.0 % where one nest with all threads reaches 82.3 % on 228).
 Later nests continue one of the shortest layouts instead of starting over. A layout found under the stricter "one way per
 set" rule is continued with free angles when the mode allows it.
+Few ratios get many nests: on 4 CPUs 240 s hold only about 40 nests, and the main marker carries most of the fabric.
+Trying 7 ratios instead of 17 with shorter nests gained 0.3-0.5 points on ten orders with two seeds (docs/lab/optimizer.md).
 Nothing here depends on a particular order.
 """
 from __future__ import annotations
@@ -34,15 +36,15 @@ from .nesting.spyrrow_engine import continuable
 from .schema import Instance, Limits, ratio_key, ratio_str
 
 THREADS_PER_NEST = 2
-SECONDS_PER_PIECE = 0.2          # one nest of 90 pieces gets about 18 s ...
-NEST_S = (5.0, 26.0)             # ... inside this range, for a budget of REFERENCE_BUDGET_S
+SECONDS_PER_PIECE = 0.12         # one nest of 90 pieces gets about 11 s ...
+NEST_S = (4.0, 15.0)             # ... inside this range, for a budget of REFERENCE_BUDGET_S
 REFERENCE_BUDGET_S = 240.0
 PIECES_PER_MARKER = 170          # larger markers nest worse in the time available
 SETS_RANGE = (6, 16)
 FULL_MARKER_MM = 3000.0         # small kits: allow enough sets for a marker about this long
 SEED_SPREAD = 0.009              # relative spread of the length between seeds, until measured
-FIRST_SHARE = 1.0                # at most this part of the affordable nests goes to the fixed first ratios
-OPTIMISM = 0.7                   # how many model errors shorter than predicted a ratio never nested may turn out
+FIRST_SHARE = 0.12               # at most this part of the affordable nests goes to the fixed first ratios
+OPTIMISM = 0.3                   # how many model errors shorter than predicted a ratio never nested may turn out
 EXPLORE_UNTIL = 0.65             # share of the search time in which ratios never nested may start
 MIN_PLANS = 3
 STALE_NESTS = 60                 # the search may stop early after this many nests without a gain

@@ -1,6 +1,6 @@
 # Nhật ký tối ưu profile `max`
 
-Cập nhật 26/12/2026, 16:45. Tỷ lệ là hiệu suất gộp theo công thức của đề: tổng diện tích rập ÷ tổng diện tích vải. Trừ khi ghi khác, đo trên GitHub Actions, 4 CPU, tối đa 240 giây mỗi ca, 10 bộ của ban tổ chức, checker nghiêm. "±" là sai số chuẩn của chênh lệch ghép cặp theo ca.
+Cập nhật 26/12/2026, 17:55. Tỷ lệ là hiệu suất gộp theo công thức của đề: tổng diện tích rập ÷ tổng diện tích vải. Trừ khi ghi khác, đo trên GitHub Actions, 4 CPU, tối đa 240 giây mỗi ca, 10 bộ của ban tổ chức, checker nghiêm. "±" là sai số chuẩn của chênh lệch ghép cặp theo ca.
 
 ## Kết quả hiện tại
 
@@ -50,10 +50,20 @@ Dồn 900 giây cho **một** sơ đồ 6 bộ (`gha_single_marker_ceiling.json`
 
 Đây là giới hạn của engine này, không phải giới hạn toán học.
 
-## Đang đo
+## Nén cuối và dồn thời gian (17:55)
 
-- **Dồn thời gian vào ít tỷ lệ cỡ hơn.** Trên máy 4 CPU, 240 giây chỉ được ~27 lượt giác mà loạt dò đầu dùng ~10. Các hằng số `FIRST_SHARE`, `OPTIMISM` đã có trong `optimizer.py`, giá trị hiện tại giữ nguyên hành vi cũ.
-- Nhánh `finals/bolt-finisher`: nén và đặt lại đuôi sơ đồ. Nhánh `finals/bolt-periodic`: xếp tuần hoàn cho sơ đồ dài.
+`one_way` và `free_180`, 10 bộ, engine biên dịch riêng, góc 0°.
+
+| Cấu hình | Seed 0 so với gốc | Seed 1 so với gốc |
+|---|---|---|
+| Lượt giác ngắn hơn | +0,03 ± 0,11 | |
+| Ít tỷ lệ cỡ hơn | +0,08 ± 0,16 | |
+| **Cả hai: ~7 tỷ lệ cỡ thay vì ~17, lượt ngắn** | **+0,33 ± 0,15** | |
+| Nén cuối mới (`finisher.py`) | | +0,12 ± 0,08 |
+| **Nén cuối mới + ít tỷ lệ cỡ, lượt ngắn** | | **+0,51 ± 0,20** |
+| Như trên, nén 14 % thời gian thay vì 8 % | | +0,45 ± 0,13 |
+
+Đã bật dòng in đậm cuối làm mặc định: thắng ở seed 0, rồi thắng lại ở seed 1 chưa từng xem. Từng dòng: `gha_concentration.json`, `gha_finisher_and_concentration_seed1.json`. Chi tiết nén cuối: [finisher.md](finisher.md). Hướng xếp tuần hoàn không đạt: [periodic.md](periodic.md).
 
 ## Lưu ý khi đọc số
 
