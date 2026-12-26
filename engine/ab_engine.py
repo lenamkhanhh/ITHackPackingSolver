@@ -42,8 +42,9 @@ def child(kind, case, mode, rat, seed, seconds, extra):
 
 
 def spawn(arm, *a, extra=None):
+    folder, *more = arm[1].split("|")            # "dir|VAR=value|VAR2=value": extra environment of this arm
     env = {**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "PYTHONUTF8": "1",
-           "FINALS_SPYRROW_DIR": arm[1]}
+           "FINALS_SPYRROW_DIR": folder, **dict(m.split("=", 1) for m in more)}
     p = subprocess.run([sys.executable, os.path.abspath(__file__), "child", *map(str, a), json.dumps(extra or {})],
                        env=env, capture_output=True, text=True)
     if p.returncode or not p.stdout.strip():
