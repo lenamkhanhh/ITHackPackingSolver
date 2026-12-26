@@ -1,8 +1,0 @@
-{"t": 0.5, "event": "start", "version": "bolt_z_wallpaper_wp22_cavity", "variant": "wp22_cavity", "mode": "Z", "budget_s": 60.0, "seed": 8675309, "workers": 3, "L": 6000, "W": 1500, "rotated": false, "types": 15, "per_set": 35, "ub": 18, "guess": 2, "k_p1": 1, "k_p2": 1, "use_optcut": true, "expl_pin": true, "use_direct_smalln": false, "tilt_deg": 0.0}
-{"t": 0.516, "event": "incumbent", "n": 0, "u": 0.0, "source": "empty_fallback", "gap_lb": null, "jittered": false}
-{"t": 3.047, "event": "incumbent", "n": 15, "u": 0.794929, "source": "dp_quick1", "gap_lb": 1.010017, "jittered": false}
-{"t": 3.047, "event": "dp_eval", "stage": "quick1", "best_n": 15, "p1_rho": null, "p2_rho": null, "flat_rho": 0.81198, "next_n": 16, "next_len": 6265.17, "next_src": "all_quick1"}
-{"t": 21.469, "event": "phase3_track_b", "iter": 1, "target_n": 16, "src": "all_quick1", "init_tiles": 16, "before": 6265.17, "after": 6122.06, "stages": [{"mode": "tb_grp3", "n_tiles": 3, "before": 6265.17, "after": 6147.47, "gain_mm": 117.7, "sec": 7}, {"mode": "tb_whole_fwd", "n_tiles": 1, "before": 6147.47, "after": 6122.06, "gain_mm": 25.4, "sec": 9}]}
-{"t": 42.016, "event": "wp22_cavity_found", "xa": 2024.03, "xb": 2523.79, "free_area": 145736.939, "free_frac": 0.194, "center_frac": 0.371, "extent": 6122.065, "x0": 0.0, "n_ruined": 58, "n_right": 321}
-{"t": 42.016, "event": "wp22_cavity_done", "target_n": 16, "src": "p3_tb_1", "before": 6122.06, "ok": false, "reason": "no_gain", "after": 6274.577, "gain_mm": -152.512, "adopted": false}
-{"t": 42.016, "event": "done", "reason": "budget_complete", "best_n": 15, "best_source": "dp_quick1", "best_gap_lb": 1.010017, "best_next_len": 6122.06, "p1_best_rho": null, "p2_best_rho": null, "wall_s": 42.016}
