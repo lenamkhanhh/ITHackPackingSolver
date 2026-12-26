@@ -1,5 +1,7 @@
 # Kế hoạch tối ưu theo tầng
 
+Trước J1–J8, xem [ví dụ 9968 và bản đồ chuyển mã cũ](QUALIFICATION_TO_FINALS.md) cùng [các đối chứng từ quy trình xưởng](FIELD_NOTES.md). Ưu tiên J1 + J2 và kiểm tra warm-start của J5 trước khi sửa Rust.
+
 [Phân công](CODEX.md) · [Nghiên cứu](RESEARCH.md) · [Số đo gốc](../finals_core/REPORT_BENCH.md) · [Kinh nghiệm vòng loại](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/0b1619c513c4eea7411e2758d5acc3956b2c23f5/docs/research/bolt300/E2E_GAP_ANALYSIS.md)
 
 ## 1. Điểm xuất phát và thứ tự đầu tư
@@ -65,7 +67,7 @@ Tách khóa của yêu cầu thử (hình, cỡ, mode, góc, khóa, khe, engine,
 
 - Một chiều thử seed gốc, +17 và +37. Theo bộ gọi `phase_variants`, thử chia cân bằng và xen kẽ hai điểm bắt đầu. Thêm toàn 0° khi hợp lệ. Loại mẫu trùng trước khi phân giờ.
 - Tự do thử hai seed độc lập và một cách chia theo bộ. Một bố cục theo bộ có thể dùng ở chế độ tự do nếu thỏa cả góc do người dùng ấn định, khóa, cùng đơn và cùng giới hạn. Không lấy kết quả của lượt chấm khác làm đầu vào miễn phí.
-- So từng nhánh tại cùng tổng thời gian. Đếm lần thắng của từng cách và mức thiệt do chia CPU. Chỉ thử chia thời gian khám phá/nén 70/30 sau khi xác nhận API ở bản cài thực tế.
+- So từng nhánh tại cùng tổng thời gian. Đếm lần thắng của từng cách và mức thiệt do chia CPU. Đã kiểm tra bản cài 0.10.0 tạo được cấu hình 7 s khám phá và 3 s nén. Cần so 70/30 với lịch gốc ở cùng tổng thời gian trước khi áp dụng.
 
 ### J7 · Ghép biên và rút ngắn có kiểm soát
 
