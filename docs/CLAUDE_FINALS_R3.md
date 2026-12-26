@@ -63,6 +63,13 @@ polish time was not the V2 winner's plan: plan choice, not nesting). Files: `fin
 | bundle polish warm-only (no cold split jobs), bundle runs only | 83.4737 (bundle) | +0.01 (bundle) | - | kept: simpler, cold split jobs won 0 of 3 |
 | `max_sets_cap` 6 (instead of the adaptive 6-8) | 83.2526 | -0.09 | - | not better: adaptive K stays |
 
+`deep` profile (90 s per case), R3.2 `8ba0b8d2`, 33/33 strictly valid: **eta_all 85.2713 %** (one_way 83.38,
+bundle 85.69, free_180 86.81), +1.93 pp vs `demo_fast` R3.1, better in 33 of 33 runs, 494.7 m less fabric,
+2752 s in total (83.4 s per run). Files: `finals_core/results/bench_deep_r32.*`, `compare_fast_deep_r32.*`.
+
+Stress limits (max_plies 50, max_sets 6, max_table_len 8000 mm), `demo_fast`, R3.2: 33/33 strictly valid (every limit
+respected), eta_all 83.4047 %. File: `finals_core/results/bench_demo_fast_r32__stress.*`.
+
 Run-to-run noise: std of a 30-run sum ~0.10 pp, so single-sweep effects below ~0.2 pp are not resolved.
 Loss analysis of R3.1 (`docs/R3_LOSS_ANALYSIS.md`): the heaviest marker is 64 % of the fabric at 83.8 %, within 0.2 %
 of the best length ever seen for its ratio; polish gain saturates beyond ~10 nest-seconds per marker; bigger markers do

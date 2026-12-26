@@ -9,7 +9,14 @@ Phần viết tay (generator giữ nguyên mọi thứ giữa 2 dấu HEADER).
 |---|---:|---:|---:|---:|---|
 | V1 `54755a01` | 80.6653 | 79.30 | 80.97 | 81.77 | - |
 | V2 `5c968d3c` | 81.3641 | 79.71 | 81.79 | 82.64 | +0.70 pp, 27W/0T/6L |
-| R3 `fc1ab7ff` | **83.1447** | 81.32 | 83.32 | 84.87 | +2.48 pp, 33W/0T/0L, 676.7 m |
+| R3 `fc1ab7ff` | 83.1447 | 81.32 | 83.32 | 84.87 | +2.48 pp, 33W/0T/0L, 676.7 m |
+| R3.1 `26e998dc` | **83.3454** | 81.59 | 83.46 | 85.06 | +2.68 pp |
+| **deep** 90 s, R3.2 `8ba0b8d2` | **85.2713** | 83.38 | 85.69 | 86.81 | +1.93 pp vs R3.1 demo_fast, 33W/0T/0L, 494.7 m |
+| stress (≤ 50 lớp, ≤ 6 bộ, bàn ≤ 8 m), R3.2 | 83.4047 | – | – | – | 33/33 hợp lệ, 0 vi phạm giới hạn |
+
+Thử ở vòng 3.2 và bỏ (so với R3.1, nhiễu ~±0.10 pp): polish 2 plan đầu −0.25 pp; xếp plan theo vải dự đoán −0.21 pp;
+tối đa 6 bộ/marker −0.09 pp. Giữ: bundle polish chỉ warm (+0.01 pp trên 11 bài bundle). Phân tích chỗ mất vải:
+`docs/R3_LOSS_ANALYSIS.md`.
 
 R3 so với V2: +1.78 pp, 29W/2T/2L, tiết kiệm 480.7 m; 33/33 hợp lệ (strict). Lý do: V2 cho marker nặng nhất (~2/3 vải)
 chỉ 1 s scout + 2 s race; R3 polish mọi marker của plan dẫn đầu song song 3 slot tới hết cửa sổ (~8 s), warm-start từ
