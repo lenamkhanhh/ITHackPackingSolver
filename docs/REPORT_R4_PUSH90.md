@@ -23,18 +23,44 @@ VÀ official 0.01 mm. Công cụ: `tools/r4bench/ab.py` (`summary FILE --base AR
 | PPJ-QJM-002-100CT | 83.88 / 82.79 | 86.16 / 85.70 | 87.20 / 86.11 |
 | 44720 | 86.31 / 85.94 | 86.79 / 86.43 | 88.30 / 86.98 |
 
-## Go / No-Go của vòng 4
+## GitHub Actions, 10 mã × 3 mode, 240 s, 4 CPU, θ = 0 (8 repo geo-sweeps, secret `WP23_ARTIFACT_KEY`)
+
+Mỗi job chạy mọi bản của một ô (mã, mode, seed) trên CÙNG một máy runner, nên chênh lệch là ghép cặp. 1080 lần chạy,
+0 lần sai (strict + official sau khi đọc lại OUT.json).
+
+| Bản (native = đối chứng) | eta | one_way | bundle | free_180 |
+|---|---:|---:|---:|---:|
+| **native, A/B2 (3 seed)** | **86.38 %** | 84.85 | 86.62 | 87.68 |
+
+Theo mã (native, trung bình 3 seed): Z80252 **90.08**, 282626 89.64, IN51 88.59, 54304 87.98, 44720 87.44,
+232161 86.07, PPJ 85.94, V3207-BLUE 84.65, 228 82.53, 9968 80.92.
+
+## Go / No-Go của vòng 4 (chênh so với native, ghép cặp, ± là sai số chuẩn)
 
 | Hướng | Đo | Kết quả | Quyết định |
 |---|---|---|---|
-| Engine native AVX2 + SIMD (cp313 win) | A/B0, 15 cặp 240 s | +0.83 pp | GO (mặc định, tự bật) |
-| Khử đối xứng 180° của cách chia bundle (`bundle_sym`) | A/B1 đang chạy | – | mặc định bật (chỉ bỏ bài toán trùng) |
-| Biến thể `one` cho bundle / free (`bundle_one_variant`, `free_one_variant`) | A/B1 đang chạy | – | tắt chờ số |
-| Cặp phần dư + đổi 2-lấy-2 (`pairs=auto`) | 1 cặp 60 s 44720: +0.72 (nhiễu); A/B1 đang chạy | – | tắt chờ số |
-| Engine: phá ưu tiên đuôi phải (patch sparrow) | 60 cặp 10 s | +0.11 ± 0.06 pp (1.9 se) | chưa chắc; A/B1 đo ở 240 s |
-| Engine: "trọng lực" khi hết chồng lấn (patch sparrow) | 36 cặp 10 s | −0.12 ± 0.19 | NO-GO |
+| Engine native AVX2 + SIMD | GHA 90 cặp; máy này 15 cặp | **+0.59 ± 0.07** (GHA), +0.83 ± 0.13 (local) | **GO** (mặc định, tự bật; thêm wheel cp312 win) |
+| Khử đối xứng 180° bundle (`bundle_sym`) | GHA 30 cặp bundle | +0.04 ± 0.08 (tắt so với bật) | giữ bật (chỉ bỏ bài toán trùng, trung tính) |
+| Biến thể `one` (`bundle_one_variant`, `free_one_variant`) | GHA 60 cặp | −0.09 ± 0.08; free −0.24 ± 0.08 | NO-GO (tắt); lỗi chia 0 đã sửa |
+| Cặp phần dư + đổi 2-lấy-2 (`pairs=auto`) | GHA 90 cặp | −0.11 ± 0.06 | NO-GO (tắt) |
+| Khe `FIRST_SEP_MM` 0.015 thay 0.04 | GHA 60 cặp | −0.12 ± 0.07 (bundle −0.21, free −0.25) | NO-GO |
+| Nest ngắn / dài hơn | GHA 60 cặp mỗi bản | −0.03 ± 0.06 / −0.04 ± 0.06 | NO-GO |
+| Dò ít hơn (`EXPLORE_UNTIL` 0.5) | GHA 60 cặp | +0.02 ± 0.05 | trung tính |
+| Nối tiếp sớm (`FRESH_NESTS` 3) | GHA 60 cặp | +0.02 ± 0.05 | trung tính |
+| Giữ 5 layout (`SURVIVORS` 5) | GHA 60 cặp | −0.03 ± 0.04 | trung tính |
+| Bớt lạc quan (`OPTIMISM` 0.4) | GHA 60 cặp | −0.08 ± 0.05 | NO-GO |
+| Nén cuối 15 % thời gian | GHA 60 cặp | 0.00 ± 0.06 | trung tính |
+| Marker ≤ 140 mảnh | GHA 60 cặp | +0.03 ± 0.07 | trung tính |
+| Không dừng sớm (`STALE_NESTS` ∞) | GHA 60 cặp | +0.03 ± 0.04 | trung tính |
+| Engine: phá ưu tiên đuôi phải | 60 cặp 10 s; 15 cặp 240 s | +0.11 ± 0.06; +0.03 ± 0.11 | NO-GO ở 240 s |
+| Engine: "trọng lực" khi hết chồng lấn | 36 cặp 10 s | −0.12 ± 0.19 | NO-GO |
+| Engine: chia việc các luồng (M4) | 60 cặp 10 s; 30 cặp 20 s | −0.55 / +0.12 ± 0.21 / +0.02 ± 0.29 | NO-GO |
+| Engine bản AVX-512 (x86-64-v4) | lượt thử / giây | −3.9 % / +1.7 % | NO-GO (không nhanh hơn) |
 | Ghép cụm mảnh khác cỡ làm mầm | cận lý tưởng +1.6–1.9 điểm < ngưỡng 3 | – | NO-GO (khổ vải vừa 3 hàng XL, dư 14 %) |
 | Góc gốc tự dò (`theta auto`) | GHA 120 ca của Vinh | thua tính chung | NO-GO, mặc định 0° (cả web) |
+
+Kết luận vòng 4: trong 240 s × 4 CPU, chỉ engine native thắng rõ. Mọi hằng số của bộ tìm kiếm `max` đang ở vùng
+phẳng (mọi thay đổi trong ±0.12 pp). Phần còn lại tới 90 % chủ yếu do hình mảnh (EDA bên dưới).
 
 ## Chẩn đoán (EDA, `C:\Users\Administrator\.kiro\crew\workspace\r4eda\R4_EDA.md`)
 
@@ -47,6 +73,9 @@ VÀ official 0.01 mm. Công cụ: `tools/r4bench/ab.py` (`summary FILE --base AR
 
 - Engine build được trên Windows (Rust ở `E:\r4rust`, `engine/build_spyrrow_native_win.ps1`, ~1.5 phút, cho kết quả giống
   hệt wheel đã có).
-- GitHub Actions 10 tài khoản × 20 job (`tools/r4bench/gha_ab.py`): **bị chặn**, cần file khóa
-  `ithack-mvp-dataset-20261213-artifact.key` (khóa `wp23` có trên máy không giải mã được).
+- GitHub Actions: `tools/r4bench/gha_ab.py run --owners <8 repo> --secret-name WP23_ARTIFACT_KEY --key-file
+  <wp23 key> --arms-file tools/r4bench/arms/<file>.json --seeds ...`. 8 repo có secret `WP23_ARTIFACT_KEY`
+  (lenamkhanhh, KenGieth, lenamkhanh070820072-cloud, thegayaic-cpu, user07080403-lab, wibulord2k7, khanhdz36667,
+  Nhan-cpp) = 160 job cùng lúc. Cần `http.postBuffer` lớn (gói ~2.6 MB, nếu không git trả 401). 2 repo còn lại
+  (huypham1042007-alt, KhangCloudOps) chỉ có `MVP_ARTIFACT_KEY` (thiếu khóa trên máy này).
 - Bộ kiểm hợp lệ ngoài BTC: `finals_data_ext/` (28 đơn cohort FinalGarment-100 + 10 đơn GCD = 1), `tools/r4bench/validity.py`.
