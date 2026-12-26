@@ -10,9 +10,6 @@ from the input marker, and every result goes through the strict checker before i
 from __future__ import annotations
 
 from collections import defaultdict
-import os
-from pathlib import Path
-import sys
 import time
 from typing import Any, Iterable
 
@@ -20,18 +17,14 @@ from shapely.geometry import Polygon
 
 from ..schema import DEFAULT_SEP_MM, Instance, Marker, Placement, make_placement, marker_length
 from .fallback import BLPacker, check_one_marker, custom_angle, get_shape
-from .spyrrow_engine import NestError
+from .spyrrow_engine import NestError, _load_spyrrow
 
 _PIN_CAP: dict[str, Any] = {}
 
 
 # ----------------------------------------------------------------------------------------- spyrrow capability
 def _import_spyrrow():
-    d = os.environ.get("FINALS_SPYRROW_DIR", "").strip()
-    if d and Path(d).is_dir() and d not in sys.path and "spyrrow" not in sys.modules:
-        sys.path.insert(0, d)
-    import spyrrow  # noqa: WPS433
-    return spyrrow
+    return _load_spyrrow()          # the same module for everybody, whoever asks first
 
 
 def pin_supported() -> bool:

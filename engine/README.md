@@ -15,6 +15,8 @@ Linux, Python 3.12 (cần glibc >= 2.34):
     python -m zipfile -e engine/wheels/spyrrow-0.10.0-cp312-cp312-manylinux_2_34_x86_64.whl engine/native
     export FINALS_SPYRROW_DIR="$PWD/engine/native"
 
+Từ bản này `finals_core` **tự bật** bản biên dịch riêng (kiểm mã băm, kiểm AVX2, không hợp thì dùng bản PyPI), không cần làm hai lệnh trên. Đặt `FINALS_SPYRROW_DIR=pypi` để ép dùng bản PyPI.
+
 Kiểm tra: `finals_core.nesting.spyrrow_engine.engine_info()["module"]` phải trỏ vào `engine/native`. Số bản vẫn là 0.10.0
 nên nhãn engine trong báo cáo vẫn ghi `spyrrow-pypi-0.10.0`. Nếu biến trỏ vào thư mục không tồn tại, chương trình lặng lẽ
 dùng bản PyPI. Bỏ biến là quay về bản PyPI.

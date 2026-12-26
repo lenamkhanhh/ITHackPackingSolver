@@ -13,6 +13,7 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass, field, replace
 import math
+from pathlib import Path
 import sys
 import threading
 import time
@@ -22,6 +23,7 @@ from ..checker import check_solution
 from ..schema import (DEFAULT_SEP_MM, Instance, Marker, Placement, Solution, make_placement, marker_length,
                       normalize_left, ratio_key, ratio_str, size_sort_key)
 from . import bundle_split
+from .native_engine import ENGINE, native_dir
 
 # Distance kept between every vertex and the strip borders y = 0 / y = W, on top of the engine separation (mm).
 # spyrrow translations are float32 (error ~1e-4 mm at 1500), the strict checker allows 1e-6 mm.
@@ -77,20 +79,30 @@ _SP_LOCK = threading.Lock()
 
 
 def _load_spyrrow() -> Any:
-    """Import spyrrow once; FINALS_SPYRROW_DIR (read at the first call) goes first on sys.path."""
+    """Import spyrrow once: FINALS_SPYRROW_DIR if set, else the native build of this repository, else the installed one."""
     global _SP
     with _SP_LOCK:
         if _SP is None:
             import os
-            d = os.environ.get("FINALS_SPYRROW_DIR", "").strip()
+            d = os.environ.get("FINALS_SPYRROW_DIR", "").strip()      # a folder, or "pypi" for the installed wheel
+            try:
+                native = None if d else native_dir()
+            except OSError:                                  # e.g. a read-only checkout: the installed wheel still works
+                native = None
+            d = d or str(native or "")
             if d and os.path.isdir(d):
                 if d in sys.path:
                     sys.path.remove(d)
                 sys.path.insert(0, d)
             try:
                 import spyrrow
-            except Exception as exc:  # pragma: no cover - depends on the install
-                raise NestError(f"spyrrow is not importable: {exc!r}") from exc
+            except Exception as exc:
+                if native is None:
+                    raise NestError(f"spyrrow is not importable: {exc!r}") from exc
+                sys.path.remove(d)                           # e.g. an older glibc: fall back to the installed wheel
+                sys.modules.pop("spyrrow", None)
+                sys.modules.pop("spyrrow.spyrrow", None)
+                import spyrrow
             _SP = spyrrow
     return _SP
 
@@ -110,12 +122,12 @@ def engine_info() -> dict[str, Any]:
     set_tuning = hasattr(sp, "set_tuning")
     sig = getattr(sp.StripPackingInstance.solve, "__text_signature__", None) or ""
     return {"module": getattr(sp, "__file__", None), "version": ver, "patched": bool(set_tuning),
-            "set_tuning": bool(set_tuning), "pin_first_n": "overrides" in sig, "available": True}
+            "native": Path(str(sp.__file__)).is_relative_to(ENGINE), "set_tuning": bool(set_tuning), "pin_first_n": "overrides" in sig, "available": True}
 
 
 def _engine_tag() -> str:
     info = engine_info()
-    return "spyrrow-patched" if info["patched"] else f"spyrrow-pypi-{info['version']}"
+    return "spyrrow-patched" if info["patched"] else f"spyrrow-{'native' if info.get('native') else 'pypi'}-{info['version']}"
 
 
 # --------------------------------------------------------------------------------------------------- item model
