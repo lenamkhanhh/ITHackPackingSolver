@@ -60,6 +60,7 @@ BALANCED_SPLITS = False          # directions of the sets: only splits with abou
 LEGS_SEEDS = 0                   # > 0: orders of long pieces are nested big pieces first, the best of this many layouts of them
 LEGS_TIME = 2.0                  # ... with this many times the nest time ...
 LEGS_PART = 0.4                  # ... of which this part is for the big pieces alone
+LEGS_TALL = 9.0                  # ... pieces taller than this part of the fabric width go in with the big ones
 LEGS_SHARE = 0.5                 # "long pieces" when they hold at least this part of the area
 ENGINE = {"poly_simpl_tolerance": 1e-4}      # precise outlines: a layout can be loaded again at a slightly smaller clearance
 
@@ -204,6 +205,7 @@ class Search:
         self.spread = SEED_SPREAD
         self.counter = 0
         self.legs = bool(LEGS_SEEDS) and self.mode != "free_180" and lns.long_share(self.inst) >= LEGS_SHARE
+        lns.BIG_TALL = LEGS_TALL
         self.phase_next: dict[tuple, int] = {}
         self.variant_scores: dict[str, list[float]] = {v: [] for v in self.variants()}
         self.incumbent: CutPlan | None = None

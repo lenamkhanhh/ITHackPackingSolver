@@ -23,6 +23,7 @@ from .fallback import BLPacker, get_shape
 from .spyrrow_engine import NestError, NestRequest, NestResult, _clean_ratio, build_specs, nest_marker
 
 BIG_SHARE = 0.3            # "big" = at least this share of the largest piece's area
+BIG_TALL = 9.0             # pieces at least this part of the fabric width tall count as big too (waistbands: 0.25)
 SKELETON_TIME = 0.25       # share of the time for the big pieces alone
 FILL_TIME = 0.15           # at most this share for placing the small ones
 START_SEP_MM = 0.012       # engine clearance afterwards: less than the layout has, so the engine accepts it
@@ -34,7 +35,7 @@ def split_big(instance: Instance, ratio: dict[str, int], share: float = BIG_SHAR
     """(size, piece id) of the big pieces of a marker."""
     pieces = [p for s in ratio for p in instance.pieces_of(s)]
     limit = share * max(p.area for p in pieces)
-    return {(p.size, p.id) for p in pieces if p.area >= limit}
+    return {(p.size, p.id) for p in pieces if p.area >= limit or p.bbox[3] - p.bbox[1] >= BIG_TALL * instance.W}
 
 
 def _fill(instance: Instance, req: NestRequest, ratio: dict[str, int], big: set[tuple[str, str]],
