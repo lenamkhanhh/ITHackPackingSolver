@@ -13,9 +13,9 @@ from typing import Any
 
 from finals_core import nesting
 from finals_core.pipeline import choose_theta, nest_single_marker, solve_order
-from finals_core.schema import rotate_instance, size_sort_key
+from finals_core.schema import Marker, rotate_instance, size_sort_key
 
-from .bridge import Request, RequestError, locked_marker, parse_request, web_piece, web_plan
+from .bridge import Request, RequestError, marker_to_renest, parse_request, web_piece, web_plan
 
 _LOCK = threading.Lock()
 _OUT = sys.stdout
@@ -52,17 +52,30 @@ def solve(req: Request) -> None:
     send({"event": "done", "plans": [web_plan(req.instance, req.theta, p.strategy, p.solution.markers) for p in res.plans]})
 
 
+def renest(req: Request) -> Marker:
+    """Around the locked pieces: first find places only for the pieces without one, then shorten the whole marker.
+    A complete marker that is already valid never gets longer. Starting over is the last resort."""
+    marker, locked, settled = marker_to_renest(req)
+    common = dict(workers=4, custom_piece_angles=req.angles)
+    try:
+        if len(locked) + len(settled) < len(marker.placements):
+            marker = nesting.renest_with_locks(req.instance, marker, [*locked, *settled], req.mode,
+                                               time_s=0.4 * req.seconds, **common)
+        return nesting.renest_with_locks(req.instance, marker, locked, req.mode, time_s=0.6 * req.seconds, **common)
+    except ValueError:                     # e.g. a set whose settled pieces no longer agree on one direction
+        return nesting.renest_with_locks(req.instance, marker, locked, req.mode, time_s=0.6 * req.seconds, **common)
+
+
 def nest(req: Request) -> None:
     inst = req.instance
-    if req.locked:
-        marker, locked = locked_marker(req)
+    if req.locked or req.others:
         try:
-            out = nesting.renest_with_locks(inst, marker, locked, req.mode, time_s=req.seconds, workers=4,
-                                            custom_piece_angles=req.angles)
+            out = renest(req)
         except ValueError as exc:
             raise RequestError("Các chi tiết đã khóa đang chồng nhau, ra ngoài khổ vải hoặc sai chiều. "
                                "Hãy sửa hoặc mở khóa rồi giác lại.") from exc
-        placed = [web_piece(inst, p, p.set_id) for p in out.placements]
+        keep = set(range(len(req.locked)))
+        placed = [{**web_piece(inst, p, p.set_id), "locked": i in keep} for i, p in enumerate(out.placements)]
     else:
         ratio: dict[str, int] = {}
         for s in req.sets:

@@ -10,6 +10,8 @@ from dataclasses import dataclass
 import math
 from typing import Any, Iterable, Mapping
 
+from shapely.geometry import Polygon
+
 from finals_core.schema import (SIZE_ORDER, InputError, Instance, Limits, Marker, Placement, load_instance,
                                 make_placement, rotate_instance)
 
@@ -38,7 +40,8 @@ class Request:
     angles: dict[str, int] | None
     seconds: float
     sets: list[dict[str, Any]]
-    locked: list[dict[str, Any]]
+    locked: list[Any]           # pieces that must not move
+    others: list[Any]           # the other pieces on the table, where they lie now
     find_theta: bool = False    # the user asked for a base angle other than the pattern file's
 
 
@@ -89,10 +92,11 @@ def parse_request(body: Any) -> Request:
     shortest, longest, default = SECONDS[task]
     seconds = min(longest, max(shortest, _number(body.get("seconds"), "Thời gian tính") or default))
 
-    sets, locked = body.get("sets") or [], body.get("locked") or []
+    sets, locked, others = body.get("sets") or [], body.get("locked") or [], body.get("others") or []
     if task == "nest":
         sizes = {p.size for p in instance.pieces}
-        if not isinstance(sets, list) or not 1 <= len(sets) <= MAX_SETS or not isinstance(locked, list):
+        if not isinstance(sets, list) or not 1 <= len(sets) <= MAX_SETS or not isinstance(locked, list) \
+                or not isinstance(others, list):
             raise RequestError(f"Sơ đồ cần từ 1 tới {MAX_SETS} bộ.")
         if any(not isinstance(s, Mapping) or s.get("size") not in sizes or not isinstance(s.get("id"), int) for s in sets) \
                 or len({s["id"] for s in sets}) != len(sets):
@@ -101,7 +105,8 @@ def parse_request(body: Any) -> Request:
     theta = float(theta) % 360.0
     return Request(task, rotate_instance(instance, theta), theta, mode, limits,
                    {str(k): int(a) for k, a in angles.items()} if angles and mode == "free_180" else None,
-                   float(seconds), [dict(s) for s in sets], list(locked), find_theta)
+                   float(seconds), [dict(s) for s in sets], list(locked), list(others),
+                   find_theta)
 
 
 def web_piece(instance: Instance, p: Placement, set_id: int) -> dict[str, Any]:
@@ -121,25 +126,44 @@ def web_plan(instance: Instance, theta: float, strategy: str, markers: Iterable[
     return {"name": name, "theta": theta, "markers": [web_marker(instance, m) for m in markers]}
 
 
-def locked_marker(req: Request) -> tuple[Marker, list[int]]:
-    """The marker to re-nest: locked pieces where the user left them, every other piece of the sets still to place."""
+def marker_to_renest(req: Request) -> tuple[Marker, list[int], list[int]]:
+    """The marker on the table, the indices of its locked pieces and of the pieces that lie well where they are.
+
+    Pieces the user removed, and unlocked ones that overlap or stick out, come last and still need a place."""
     inst = req.instance
     size_of = {s["id"]: s["size"] for s in req.sets}
-    placements: list[Placement] = []
     have: dict[tuple[int, str], int] = {}
-    for item in req.locked:
+
+    def read(item: Any, locked: bool) -> Placement:
         try:
-            piece, set_id = inst.pieces[int(item["type"])], item["set"]
-            x, y, turned = float(item["x"]), float(item["y"]), bool(item["turned"])
-            if item["type"] < 0 or size_of[set_id] != piece.size or not (math.isfinite(x) and math.isfinite(y)):
+            if item["type"] < 0:
                 raise ValueError
+            piece, set_id = inst.pieces[item["type"]], item["set"]
+            x, y = float(item["x"]), float(item["y"])
+            if size_of[set_id] != piece.size or not (math.isfinite(x) and math.isfinite(y)):
+                raise ValueError
+            angle = 180 if item["turned"] else 0
         except (KeyError, IndexError, TypeError, ValueError):
-            raise RequestError("Danh sách chi tiết đã khóa không hợp lệ.") from None
+            raise RequestError("Danh sách chi tiết trên sơ đồ không hợp lệ.") from None
         have[(set_id, piece.id)] = have.get((set_id, piece.id), 0) + 1
         if have[(set_id, piece.id)] > piece.quantity:
-            raise RequestError(f"Bộ {set_id} có thừa chi tiết {piece.id} đã khóa.")
-        placements.append(make_placement(piece, 180 if turned else 0, x, y, marker_id=1, set_id=set_id, locked=True))
+            raise RequestError(f"Bộ {set_id} có thừa chi tiết {piece.id}.")
+        return make_placement(piece, angle, x, y, marker_id=1, set_id=set_id, locked=locked)
+
+    placements = [read(item, True) for item in req.locked]
     n_locked = len(placements)
+    lying = [Polygon(p.vertices).buffer(0) for p in placements]
+    homeless: list[Placement] = []
+    for p in sorted((read(item, False) for item in req.others), key=lambda p: min(x for x, _ in p.vertices)):
+        shape = Polygon(p.vertices).buffer(0)
+        x0, y0, _, y1 = shape.bounds
+        if x0 >= -1e-6 and y0 >= -1e-6 and y1 <= inst.W + 1e-6 and all(shape.intersection(q).area <= 1e-6 for q in lying):
+            placements.append(p)
+            lying.append(shape)
+        else:
+            homeless.append(p)
+    settled = list(range(n_locked, len(placements)))
+    placements += homeless
     for set_id, size in size_of.items():
         for piece in inst.pieces_of(size):
             for _ in range(piece.quantity - have.get((set_id, piece.id), 0)):
@@ -147,4 +171,4 @@ def locked_marker(req: Request) -> tuple[Marker, list[int]]:
     ratio: dict[str, int] = {}
     for size in size_of.values():
         ratio[size] = ratio.get(size, 0) + 1
-    return Marker(1, ratio, [1], placements), list(range(n_locked))
+    return Marker(1, ratio, [1], placements), list(range(n_locked)), settled

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from functools import partial
 from http.server import ThreadingHTTPServer
+from dataclasses import replace
 import json
 import threading
 import time
@@ -12,8 +13,9 @@ from urllib.request import Request as HttpRequest, urlopen
 import pytest
 
 from finals_api import server
-from finals_api.bridge import RequestError, locked_marker, parse_request
+from finals_api.bridge import RequestError, marker_to_renest, parse_request, web_piece
 from finals_core.checker import check_solution
+from finals_core.pipeline import nest_single_marker
 from finals_core.schema import Limits, Marker, Solution, load_instance, make_placement, rotate_instance
 
 SHAPE = [[0, 0], [300, 0], [300, 40], [120, 90], [0, 60]]
@@ -61,11 +63,33 @@ def test_time_is_clamped_and_theta_defaults_to_zero():
 def test_locked_pieces_with_quantity_two():
     sets = [{"id": 7, "size": "S"}]
     lock = {"type": 0, "set": 7, "turned": True, "x": 100, "y": 100}
-    marker, locked = locked_marker(parse_request(request("nest", sets=sets, locked=[lock])))
-    assert locked == [0] and [p.piece_id for p in marker.placements] == ["A", "A", "B"]
+    marker, locked, settled = marker_to_renest(parse_request(request("nest", sets=sets, locked=[lock])))
+    assert locked == [0] and settled == [] and [p.piece_id for p in marker.placements] == ["A", "A", "B"]
     for bad in ([lock] * 3, [{**lock, "set": 8}], [{**lock, "type": 99}], [{**lock, "type": 2}], [{**lock, "x": None}], ["?"]):
         with pytest.raises(RequestError):
-            locked_marker(parse_request(request("nest", sets=sets, locked=bad)))
+            marker_to_renest(parse_request(request("nest", sets=sets, locked=bad)))
+
+
+def test_only_pieces_in_the_way_lose_their_place():
+    sets = [{"id": 1, "size": "S"}]
+    lock = {"type": 0, "set": 1, "turned": False, "x": 0, "y": 0}
+    others = [{**lock, "x": 50}, {"type": 1, "set": 1, "turned": False, "x": 0, "y": 120}]        # 50 overlaps the lock
+    marker, locked, settled = marker_to_renest(parse_request(request("nest", sets=sets, locked=[lock], others=others)))
+    assert locked == [0] and settled == [1] and [p.piece_id for p in marker.placements] == ["A", "B", "A"]
+
+
+def test_renest_keeps_locks_and_never_makes_a_good_marker_longer():
+    from finals_api.worker import renest
+    inst = load_instance(INPUT)
+    ratio = {"S": 2, "M": 2}
+    start, _ = nest_single_marker(inst, ratio, "free_180", time_s=3.0, workers=4)
+    pieces = [web_piece(inst, p, p.set_id) for p in start.placements]
+    sets = [{"id": i, "size": s} for i, s in enumerate(["S", "S", "M", "M"], start=1)]
+    out = renest(parse_request(request("nest", sets=sets, locked=pieces[3:5], others=pieces[:3] + pieces[5:], seconds=3)))
+    assert out.length <= start.length + 1e-6 and len(out.placements) == len(pieces)
+    assert [web_piece(inst, p, p.set_id)["x"] for p in out.placements[:2]] == [p["x"] for p in pieces[3:5]]
+    one = replace(inst, order=ratio)
+    assert check_solution(one, Solution([out]).to_output_json(), "free_180").ok
 
 
 # ----------------------------------------------------------------------------------------------------------- HTTP
