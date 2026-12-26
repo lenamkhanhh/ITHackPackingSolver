@@ -83,6 +83,12 @@ Lỗi này không làm sai kết quả, chỉ mất bố cục tốt. Phiên cha
 
 Trong 60 lượt tự chọn, 9 lượt chọn 90°. 9968 `free_180` đúng cả hai lượt (+2,4 điểm). V3207-BLUE chọn nhầm ở ba lượt và mất khoảng 0,7–1,1 điểm, vì ngưỡng 1 % nhỏ hơn độ lệch thường gặp giữa hai seed. Đã nâng ngưỡng lên 2 %, **chưa đo lại**.
 
+**Khi nào góc đáng giá:** rập có mảnh dài gần hết khổ. Ví dụ `final_020_wide_leg_pants` của FinalGarment-100, thân quần cao 950–1.140 mm trên khổ 1.500 mm nên ở 0° không xếp chồng được hai mảnh: 66,5 % ở 0°, **82,9 % ở 90°** (`free_180`, một lượt 30 giây). Phần mềm tự chọn đúng 90°.
+
+## Dò lỗi trên FinalGarment-100
+
+Một test cho mỗi mẫu trong 28 mẫu rập gốc, ba chế độ xen kẽ, 60 giây, góc 0°, một nửa có giới hạn 50 lớp, 6 bộ, bàn 8 m: **28/28 hợp lệ, đều có ít nhất 3 phương án**. Hai ca lố 60 giây, nhiều nhất 63,8 giây, lúc máy đang chạy việc khác. Chạy trước khi sửa lỗi nạp lại, và 9 ca có gặp lỗi đó. Bộ này dễ hơn dữ liệu chính thức nên chỉ dùng để bắt lỗi. Từng dòng: `smoke_finalgarment_28.json`.
+
 ## Lưu ý khi đọc số
 
 - Hai seed cùng ca lệch trung bình 0,57 điểm, nhiều nhất 2,19. Đừng kết luận từ một ca.
