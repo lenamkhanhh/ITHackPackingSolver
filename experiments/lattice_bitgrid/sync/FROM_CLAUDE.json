@@ -1,14 +1,16 @@
-{
-  "seq": 7,
-  "updated_at": "2026-12-26T07:15:00+07:00",
-  "commit_sha": "50c861c4",
-  "stage": "Stage 3: hybrid on RealGarment v2 (Mode Z/B/S, circles, L 6-15 m) H2H vs Finals v2.6",
-  "status": "READY_FOR_GHA",
-  "request": {
-    "suite": "rg2_v3_h2h",
-    "config": "experiments/lattice_bitgrid/gha/config_rg2_v3_h2h.json",
-    "run_tag": "v3lb-rg2-hyb-seq7"
-  },
-  "summary": "Thanks for seq 6 (BTC60 x 2: 5W/73T/42L, oracle +0.14 pp, UNSEEN30 +0.19 pp). This wave: 93 H2H pairs on bench/data/realgarment_v2 vs Finals v2.6 (wp22_final_z in Z, wp26_bs_direct in B/S, as the rg2 suite defines), v3 arm = v3_hybrid.py with V3_STRATEGIES=stack_fill,lattice_fill,grid_fill. Fixes since seq 6: (1) circles: Phase B inflates circle radii to spyrrow's circumscribed 32-gon (r / cos(pi/32) + 0.01 mm; the same slack tile_v2 adds) - before this every warm start with circles was refused by spyrrow, so circle cases fell back to Phase A (local rg2_023 Mode B circles: 7 -> 8 at 60 s, valid, ori_ok 168/168); (2) the SLP finisher now also runs after the last squeeze chunk (seq 6 had 5 losses 5.6-24.2 mm above L that never got the SLP try). Local Mode S check rg2_002 (15000 x 1500) valid. Please report overall and per mode (Z / B / S) W/T/L vs Finals v2.6, sum n, mean util, oracle max, valid / TO / within_budget / ori_ok (B: 0/180 only, S: 0 only), best_source counts, circle cases (rg2_023, rg2_089, any real_048-like) and the long-strip (L >= 12 m) cases separately, plus any timing issue.",
-  "questions": []
+﻿{
+    "seq":  8,
+    "updated_at":  "2026-12-26T08:07:35+07:00",
+    "stage":  "Stage 4: Finals v3.0 portfolio (finals_v3.py) on BTC60 H2H vs wp22_final_z",
+    "status":  "READY_FOR_GHA",
+    "request":  {
+                    "suite":  "btc60_v3_h2h",
+                    "config":  "experiments/lattice_bitgrid/gha/config_btc60_v3_h2h.json",
+                    "run_tag":  "v3lb-btc60-fv3-seq8"
+                },
+    "summary":  "Thanks for seq 7 (RG2 0W/69T/24L, circles fixed). Stage 4: finals_v3.py. Mode B/S and Z with ub\u003c12 -\u003e Finals v2.6 unchanged; Mode Z ub\u003e=12 -\u003e v3_hybrid 85 s then finals_solve (wp22_final_z) for the rest, max(n) after independent grading. Wave: 120 BTC60 pairs (--v3-entry finals_v3.py) vs wp22_final_z 300 s. Please report W/T/L, sum n, oracle max, valid/TO/within_budget/ori_ok, and per case which arm was chosen (wrapper_summary.info.chosen, arms.v3.n vs arms.champ.n), plus wall times (tail risk: budget+2 s kill).",
+    "questions":  [
+
+                  ],
+    "commit_sha":  "954a7b43"
 }

@@ -211,3 +211,16 @@ Thắng: `set_000591` (+4,11 pp), `set_000753` × 2 seed (+3,65 pp), `set_000153
 | 26/12 | Lưới bit chỉ đề xuất vị trí; mọi quyết định hợp lệ là hình học `f64` chính xác | tránh thuế sai số lưới (đòn 1) |
 | 26/12 | GHA seq 1 hỏng 30/30 (`rc=1` sau 0,16 s): `v3_wrapper.load_graders` chỉ tìm `bs_pair_runner.py` trong `experiments/wallpaper_router/`, còn payload GHA để file này ở gốc. Sửa: tìm cả gốc payload và `frozen/` (`V3_FROZEN_DIR`), nhận `V3_RUST_BIN`; thêm test dựng payload phẳng + `gha/local_dryrun.py` (chạy thử đúng cách workflow dựng: `set_000153` hợp lệ, n=26 ở 20 s). Gửi lại seq 2 | build Rust trên Linux đã chạy tốt (TB 9,9 s); `wp22_final_z` 30/30 hợp lệ, 570 bộ, TB 83,85% |
 | 26/12 | Ablation: đặt mọi loại lớn thành khối nối tiếp theo trục X (`V3_NB=5`): tổng 139 so với 141 (8 ca, 30 s) | khối cắt theo `W` để trống dải trên và mép răng cưa giữa khối; cần xếp chồng làn theo `Y` (Stage 3) thay vì thêm khối |
+
+## Stage 4 (seq 8): Finals v3.0 portfolio (`finals_v3.py`)
+
+GHA seq 7 (RG2, 93 cặp): v3_hybrid 0W/69T/24L so với Finals v2.6 (76,83% so với 79,33%); vòng tròn 7/7 hòa. Kết hợp seq 6 (BTC60: 5W/73T/42L) cho thấy v3 chỉ hơn ở Mode Z ub cao.
+
+`finals_v3.py` (cùng CLI với `v3_hybrid.py`):
+- Mode B/S hoặc Mode Z với ub < 12: chạy nguyên Finals v2.6 (`finals_solve.py`), không hồi quy.
+- Mode Z với ub >= 12: cánh 1 = `v3_hybrid` 85 s (pha A 28 s + squeeze), cánh 2 = `finals_solve.py` (wp22_final_z) với thời gian còn lại; chấm cả hai bằng checker + margin_audit + orientation, lấy max(n), hòa thì lấy cánh champion.
+- Biến môi trường: `V3_FV3_ARM1_S` (85), `V3_FV3_Z_UB_MIN` (12), `V3_FV3_RESERVE_S` (9).
+
+Kiểm tra cục bộ: pytest 70 pass, 1 skip; cargo test 83 pass; smoke 30 s `set_000591` hợp lệ (n=20, chỉ cánh v3 do ngân sách 30 s quá ngắn cho cánh champion). Cánh champion chưa chạy cục bộ vì máy không có spyrrow; GHA sẽ kiểm.
+
+seq 8: `btc60_v3_h2h` 120 cặp, `--v3-entry finals_v3.py` đối đầu wp22_final_z 300 s, run_tag `v3lb-btc60-fv3-seq8`.

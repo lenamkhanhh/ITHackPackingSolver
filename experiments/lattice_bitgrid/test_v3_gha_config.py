@@ -353,7 +353,7 @@ def test_payload_ships_only_the_entry_scripts():
     plan, cfg = B.build_suite("dev30_v3", run_tag="t")
     py = sorted(f["target"] for f in cfg["payload_files"] if f["target"].startswith("experiments/lattice_bitgrid/")
                 and f["target"].endswith(".py"))
-    assert py == ["experiments/lattice_bitgrid/v3_hybrid.py", "experiments/lattice_bitgrid/v3_wrapper.py"]
+    assert py == ["experiments/lattice_bitgrid/finals_v3.py", "experiments/lattice_bitgrid/v3_hybrid.py", "experiments/lattice_bitgrid/v3_wrapper.py"]
 
 
 def test_hybrid_entry_only_for_pair_suites_and_env_keys_checked():

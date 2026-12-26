@@ -49,7 +49,7 @@ LOCAL = os.environ.get("V3_GHA_LOCAL") == "1"
 RUST_REL = Path("experiments") / "lattice_bitgrid" / "rust_core"
 WRAPPER_REL = Path("experiments") / "lattice_bitgrid" / "v3_wrapper.py"
 # Entry scripts a plan job may name in "v3_entry" (same CLI and summary line as v3_wrapper.py).
-V3_ENTRIES = ("v3_wrapper.py", "v3_hybrid.py")
+V3_ENTRIES = ("v3_wrapper.py", "v3_hybrid.py", "finals_v3.py")
 BIN_NAME = "lattice_bitgrid"
 V3_VARIANT = "v3_lattice_bitgrid"
 

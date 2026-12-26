@@ -67,9 +67,9 @@ THANH10_CASES: list[str] = [
 LB_PY_EXCLUDE_PREFIXES = ("test_", "build_")
 # The only Python files of experiments/lattice_bitgrid/ the runner needs (local tools such as quick_bench.py,
 # render_png.py or finals_smoke.py are not shipped, so adding a tool never changes the payload).
-LB_PAYLOAD_PY = ("v3_wrapper.py", "v3_hybrid.py")
+LB_PAYLOAD_PY = ("v3_wrapper.py", "v3_hybrid.py", "finals_v3.py")
 # Entry scripts the v3 arm may run (plan job "v3_entry"); v3_hybrid.py needs spyrrow, so pair suites only.
-V3_ENTRIES = ("v3_wrapper.py", "v3_hybrid.py")
+V3_ENTRIES = ("v3_wrapper.py", "v3_hybrid.py", "finals_v3.py")
 
 # Named v3 solver variants for ablation waves: name -> environment of the Rust driver (keys must start with V3_).
 # A name "v3s:<a>+<b>+..." means V3_STRATEGIES=<a>,<b>,... (registry names in rust_core/src/solver.rs).
@@ -276,7 +276,7 @@ def pair_payload(plan_name: str) -> list[dict[str, str]]:
 # ------------------------------------------------------------------ config
 def needs_spyrrow(jobs: list[dict]) -> bool:
     """Pair jobs (champion arm) and v3_hybrid.py jobs need the patched spyrrow build and the wallpaper helpers."""
-    return any(j["kind"] == "pair" or j.get("v3_entry") == "v3_hybrid.py" for j in jobs)
+    return any(j["kind"] == "pair" or j.get("v3_entry") in ("v3_hybrid.py", "finals_v3.py") for j in jobs)
 
 
 def build_command(kind: str, spyrrow: bool | None = None) -> str:
