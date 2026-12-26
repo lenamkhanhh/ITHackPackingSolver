@@ -52,6 +52,19 @@ Dồn 900 giây cho **một** sơ đồ 6 bộ (`gha_single_marker_ceiling.json`
 
 Đây là giới hạn của engine này, không phải giới hạn toán học.
 
+Phép đo trên chỉ gồm 6 bộ khó hơn, sơ đồ 6 bộ và engine cũ, nên không chứng minh được 90 % là bất khả thi. Đo thêm tối 26/12 trên laptop, `free_180`:
+
+| Cả đơn, engine biên dịch riêng, 4 luồng, seed 11, ba ca chạy cùng lúc | 240 s | 900 s | Chênh |
+|---|---:|---:|---:|
+| 228 (0°) | 85,42 | 85,47 | +0,05 |
+| V3207-BLUE (0°) | 84,77 | 85,34 | +0,57 |
+| 9968 (90°) | 85,66 | 86,31 | +0,65 |
+
+6/6 hợp lệ ở checker nghiêm. Mỗi ô một lượt, nên từng ca còn trong nhiễu.
+
+- Sơ đồ 12 bộ (80 s) kém 6 bộ (40 s) 0,96 điểm: trung bình 4 bộ khó × 2 seed.
+- Nới góc trái luật, chỉ để tham khảo (10 bộ × 2 seed, 20 s, sơ đồ 6 bộ): 0/180° 86,34; 0/90/180/270° 86,87; góc bất kỳ 86,36. Không cách nào tới 90 %.
+
 ## Nén cuối và dồn thời gian
 
 `one_way` và `free_180`, 10 bộ, engine biên dịch riêng, góc 0°.
