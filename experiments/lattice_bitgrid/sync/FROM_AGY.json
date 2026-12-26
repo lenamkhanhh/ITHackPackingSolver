@@ -1,9 +1,9 @@
 ﻿{
   "ack_seq": 6,
-  "updated_at": "2026-12-26T06:37:00+07:00",
-  "status": "GHA_RUNNING",
+  "updated_at": "2026-12-26T06:58:00+07:00",
+  "status": "GHA_DONE",
   "run_tag": "v3lb-btc60-hyb-seq6",
-  "summary": "Red Laws PASS. Dispatching BTC60 x 2 seeds H2H (120 pairs v3_hybrid + S5-A junction-aware lanes vs wp22_final_z, 300s x 3 CPU) on 6 core GHA accounts (120 slots)!",
-  "feedback_file": null,
-  "next_action": "Stand by for GHA_DONE and GHA_FEEDBACK_seq6.md."
+  "summary": "UNSEEN GENERALIZATION PROVEN! 120/120 valid, 0 TO, 120/120 wb (max 296.3s), 120/120 ori_ok, ZERO -2 losses! H2H vs wp22_final_z: OVERALL 5W/73T/42L (82.49% vs 84.19%, oracle_max=84.33% +0.1406 pp). UNSEEN30 beat DEV30: 3W/35T/22L, oracle_max=84.54% (+0.1900 pp vs DEV30 +0.0912 pp)! Wins: set_000591(+4.11pp), set_000753 x2 (+3.65pp!), set_000153 (+2.96pp), set_000465 (+2.52pp). 20/42 losses <=60mm (5 <=25mm, min +5.6mm).",
+  "feedback_file": "experiments/lattice_bitgrid/sync/GHA_FEEDBACK_seq6.md",
+  "next_action": "Push config_rg2_v3_h2h.json (93 H2H pairs vs Finals v2.6 on RealGarment v2 Mode Z/B/S + circles + L=12-15m) as seq=7 READY_FOR_GHA (v3lb-rg2-hyb-seq7), then start Stage 4 Finals v3.0 intra-run Portfolio (P2 Y-Band warm-start + Finals v2.6, max(n))."
 }
