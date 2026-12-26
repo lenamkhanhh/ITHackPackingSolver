@@ -1,0 +1,61 @@
+# Nhật ký tối ưu profile `max`
+
+Cập nhật 26/12/2026, 16:45. Tỷ lệ là hiệu suất gộp theo công thức của đề: tổng diện tích rập ÷ tổng diện tích vải. Trừ khi ghi khác, đo trên GitHub Actions, 4 CPU, tối đa 240 giây mỗi ca, 10 bộ của ban tổ chức, checker nghiêm. "±" là sai số chuẩn của chênh lệch ghép cặp theo ca.
+
+## Kết quả hiện tại
+
+| Bản | 1 chiều | Mỗi bộ 1 chiều | Tự do | Chung | Hợp lệ |
+|---|---:|---:|---:|---:|---:|
+| Bản đầu của `max` (`bf8bcfda`), 0°, 2 seed | 83,70 | 85,63 | 86,72 | 85,33 | 60/60 |
+| Sửa luật dừng sớm, engine PyPI, 0° | 84,02 | 85,72 | 86,75 | 85,48 | 30/30 |
+| **Thêm engine biên dịch riêng, 0°** | **84,59** | **86,20** | **87,27** | **86,01** | 30/30 |
+| Như trên, tự chọn góc (web đang dùng) | 84,28 | 86,19 | 87,21 | 85,88 | 30/30 |
+
+Từng dòng: `finals_core/results/gha_native_engine.json`, `bench_max_gha_10x3x2.json`.
+
+## Giữ lại
+
+| Thay đổi | Bằng chứng |
+|---|---|
+| Xếp tiếp từ bố cục tốt nhất (`continue_from`) | Bản chỉ có nhiều seed ngắn: 79,42 % trên 228 `one_way`, đứng từ giây 109. Có xếp tiếp: 80,74 % (laptop, 240 s) |
+| Engine `spyrrow` biên dịch riêng (AVX2, SIMD) | Nhanh gấp ~1,9 lần. Cả đơn: **+0,52 ± 0,10** điểm, hơn 23/30 ca |
+| Bỏ luật dừng sớm dựa trên thời gian | Trước đó 9968, IN51, Z80252, 282626 dừng ở giây 142–161. Mức tăng +0,12 điểm, nằm trong nhiễu |
+| Dò góc 0° và 90°, giữ lại bố cục đã giác | Theo yêu cầu của Vinh. Tính chung kém 0° khoảng 0,13 điểm; 9968 `free_180` lợi 1,9 điểm |
+
+## Đã thử, không giữ
+
+| Ý tưởng | Kết quả |
+|---|---|
+| 1 luồng mỗi lượt giác | −0,18 ± 0,19 |
+| Lượt giác ngắn bằng nửa | −0,06 ± 0,18 (với engine cũ) |
+| Xếp tiếp sau 3 thay vì 6 seed | +0,13 ± 0,08, chưa đủ chắc |
+| Chốt tỷ lệ cỡ sớm hơn | +0,10 ± 0,09, chưa đủ chắc |
+| Ghép hai sơ đồ tốt rồi xếp tiếp | −0,19 ± 0,15 so với xếp tiếp sơ đồ cũ (19 ca) |
+| Dò góc mỗi 15° | Không lợi tính chung, tốn 15 % thời gian |
+
+Từng dòng của năm cấu hình tìm kiếm: `finals_core/results/gha_search_settings.json`.
+
+## Trần thực tế: 90 % trung bình chưa khả thi
+
+Dồn 900 giây cho **một** sơ đồ 6 bộ (`gha_single_marker_ceiling.json`, engine PyPI). Không ca nào chạm 90 %.
+
+| Bộ | `one_way` 240 s → 900 s | `free_180` 240 s → 900 s |
+|---|---:|---:|
+| 9968 | 76,55 → 77,47 | 83,62 → 84,67 (góc 90°: 86,37 → 86,50) |
+| 228 | 80,69 → 81,29 | 85,68 → 85,80 |
+| V3207-BLUE | 83,22 → 83,27 | 84,80 → 85,56 |
+| PPJ-QJM-002-100CT | 83,44 → 85,25 | 88,40 → 88,75 |
+| 232161 | 85,04 → 85,14 | 86,72 → 87,15 |
+| 44720 | 87,94 → 88,51 | 88,31 → 89,69 |
+
+Đây là giới hạn của engine này, không phải giới hạn toán học.
+
+## Đang đo
+
+- **Dồn thời gian vào ít tỷ lệ cỡ hơn.** Trên máy 4 CPU, 240 giây chỉ được ~27 lượt giác mà loạt dò đầu dùng ~10. Các hằng số `FIRST_SHARE`, `OPTIMISM` đã có trong `optimizer.py`, giá trị hiện tại giữ nguyên hành vi cũ.
+- Nhánh `finals/bolt-finisher`: nén và đặt lại đuôi sơ đồ. Nhánh `finals/bolt-periodic`: xếp tuần hoàn cho sơ đồ dài.
+
+## Lưu ý khi đọc số
+
+- Hai seed cùng ca lệch trung bình 0,57 điểm, nhiều nhất 2,19. Đừng kết luận từ một ca.
+- Laptop 12 luồng cao hơn GitHub khoảng 0,7 điểm trên 17 ca chung. `laptop_max_240s_partial.json` là lượt đo dở, vài ca chạy chung máy với việc khác.

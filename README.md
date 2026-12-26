@@ -63,6 +63,8 @@ Cùng 11 đơn × 3 chế độ, `demo_fast`, seed 0. Tỷ lệ chung bằng t�
 
 Bộ giới hạn thứ hai tiết kiệm **211,25 m** trên 33 lượt. Cả ba giới hạn thay đổi cùng lúc nên cần thử riêng từng yếu tố. Hướng ưu tiên là cho sơ đồ nhỏ cạnh tranh với sơ đồ lớn trong cùng điều kiện, sau đó dồn thời gian vào nơi tiết kiệm được nhiều mét vải nhất.
 
+**Profile `max` (240 giây, 4 CPU, 10 bộ × 3 chế độ, 30/30 hợp lệ):** 86,01 % ở góc 0°, 85,88 % khi tự chọn góc. Cách đo, hướng thất bại và trần thực tế nằm ở [nhật ký tối ưu](docs/lab/optimizer.md). Hai bảng trên đo ở 20 giây nên không so trực tiếp.
+
 **Bắt đầu làm song song** bằng [bảng phân công](docs/CODEX.md). Mỗi người lấy cùng một commit, tách nhánh riêng và gửi kết quả theo từng đơn. Chỉ một người ghép thay đổi vào pipeline.
 
 [Quyền sử dụng và nguồn](THIRD_PARTY.md) · [Kho vòng loại trước khi dọn](https://github.com/lenamkhanhh/ITHackPackingSolver/tree/0b1619c513c4eea7411e2758d5acc3956b2c23f5)

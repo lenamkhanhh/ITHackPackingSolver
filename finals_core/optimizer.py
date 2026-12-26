@@ -41,6 +41,8 @@ PIECES_PER_MARKER = 170          # larger markers nest worse in the time availab
 SETS_RANGE = (6, 16)
 FULL_MARKER_MM = 3000.0         # small kits: allow enough sets for a marker about this long
 SEED_SPREAD = 0.009              # relative spread of the length between seeds, until measured
+FIRST_SHARE = 1.0                # at most this part of the affordable nests goes to the fixed first ratios
+OPTIMISM = 0.7                   # how many model errors shorter than predicted a ratio never nested may turn out
 EXPLORE_UNTIL = 0.65             # share of the search time in which ratios never nested may start
 MIN_PLANS = 3
 STALE_NESTS = 60                 # the search may stop early after this many nests without a gain
@@ -176,7 +178,9 @@ class Search:
         keys = [self.proportional(n) for n in (*large, 4, 3, 6, 2, 5, 8) if n <= cap]
         keys += [ratio_key({s: 2}) for s in self.sizes if cap >= 2 and self.inst.order[s] >= 2]
         keys += [ratio_key({s: 1}) for s in self.sizes]
-        return [k for k in dict.fromkeys(keys) if k in self.columns]
+        keys = [k for k in dict.fromkeys(keys) if k in self.columns]
+        affordable = self.slots * (self.deadline - self.start) / self.nest_seconds(keys[0])
+        return keys[:max(3, int(FIRST_SHARE * affordable))]
 
     # ----- engine variants -----
     def variants(self) -> tuple[str, ...]:
@@ -288,7 +292,7 @@ class Search:
     def potential(self, key: tuple) -> float:
         e = self.pool.get(key)
         if e is None or not e.runs or not math.isfinite(e.length):
-            guess = self.model.length(key) * (1.0 - 0.7 * self.model.error)
+            guess = self.model.length(key) * (1.0 - OPTIMISM * self.model.error)
             if e and e.running:                              # already being nested: no extra optimism
                 guess = self.model.length(key)
             return min(guess, e.length) if e else guess

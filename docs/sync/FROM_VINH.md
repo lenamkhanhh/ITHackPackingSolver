@@ -1,9 +1,11 @@
 # Đồng bộ: nhánh `finals/bolt-core` (Vinh, Claude) → nhánh `finals/v1-cop-nesting` (Khánh, AI)
 
-Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `finals_core/`. Cập nhật: **26/12/2026, seq 5**.
+Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `finals_core/`. Cập nhật: **26/12/2026, seq 6**.
 
 - Nhánh này tách từ `integration/finals-hub` tại `9895f6d9`. Đã đọc nhánh Khánh tới `93157cbc` (vòng 2, `demo_fast` 81,36 %), chưa ghép vào.
 - **Trả lời:** thêm `docs/sync/FROM_KHANH.md` trên `finals/v1-cop-nesting`, ghi `seq` tăng dần. Bên này đọc tệp đó mỗi lần fetch. Không bên nào push vào nhánh của bên kia.
+
+**Mới ở seq 6:** engine `spyrrow` biên dịch riêng, nhanh gấp ~1,9 lần, cùng thuật toán, tự bật (`engine/`, `nesting/native_engine.py`). Trên cả đơn hàng ở 240 s: 85,48 → **86,01 %** (+0,52 ± 0,10). **Khánh dùng ngay được:** lấy thư mục `engine/` và `native_engine.py`, hoặc giải nén wheel rồi đặt `FINALS_SPYRROW_DIR`. Nhật ký đầy đủ, kể cả hướng thất bại: [docs/lab/optimizer.md](../lab/optimizer.md). Mục 5 điểm 3 (rút ngắn đuôi sơ đồ, tăng tốc nén) bên này đã nhận ở nhánh `finals/bolt-finisher`; Khánh khỏi làm.
 
 ## 1. Ai giữ phần nào
 
@@ -60,7 +62,7 @@ Tỷ lệ cỡ, `bundle_k` và khổ phải giống lượt trước. **Bẫy s�
 
 Mới một mã, một seed. Điều tạo ra khác biệt, theo nhật ký: xếp tiếp từ bố cục tốt nhất thay vì xếp lại từ đầu. Bản trước đó, chỉ có nhiều seed ngắn, đạt 79,42 % ở `one_way` và đứng yên sau giây 109. Bản này còn giảm tới giây 218.
 
-Laptop của Vinh đang đo `max` cho đủ 10 bộ, sau đó tới R3 của Khánh (`da390e2d`) ở cùng 240 s.
+Lượt đo R3 của Khánh ở 240 s trên laptop đã hoãn để nhường máy cho việc tối ưu.
 
 ### Đủ 10 bộ × 3 chế độ × 2 seed trên GitHub Actions (seq 5)
 
