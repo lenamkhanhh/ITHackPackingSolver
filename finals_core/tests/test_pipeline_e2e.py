@@ -261,7 +261,7 @@ def test_exact_valid_and_at_least_three_plans(env, ex2, mode):
     assert ids == list(range(1, len(ids) + 1))
     assert all(p.valid and p.check.get("ok") for p in res.plans)
     assert res.best.check["method"] == "full"
-    assert res.best.fabric_mm <= min(p.fabric_mm for p in res.plans) + pipeline.TIE_MM
+    assert res.best.fabric_mm <= min(p.fabric_mm for p in res.plans)
     assert abs(rep.metrics["order_efficiency_pct"] - res.best.efficiency_pct) < 1e-6
     assert res.best.metrics["processing_time_min"] > 0 and res.timings["total_s"] > 0
     assert res.engine["limits"]["max_plies"]["source"] == "proposed"

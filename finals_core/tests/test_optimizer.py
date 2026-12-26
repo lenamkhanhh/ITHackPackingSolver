@@ -1,0 +1,118 @@
+"""The `max` profile: optimistic plan-and-nest search. The engine is replaced by the shelf nester (instant, always
+valid) with an artificial seed-dependent shortfall, so the tests exercise the search and not spyrrow."""
+from __future__ import annotations
+
+import time
+
+import pytest
+
+from finals_core import nesting
+from finals_core.checker import check_solution
+from finals_core.pipeline import solve_order
+from finals_core.schema import Limits, load_instance
+from finals_core.tests.conftest import EX1_INPUT, EX2_INPUT
+
+SQUARE = [[0, 0], [100, 0], [100, 100], [0, 100]]
+SHAPE = [[0, 0], [300, 0], [300, 40], [120, 90], [0, 60]]
+
+
+def order(quantities, W=500.0, quantity=1):
+    return load_instance({"W": W, "order": quantities, "pieces": [
+        {"id": pid, "size": s, "quantity": q, "vertices": v}
+        for s in quantities for pid, v, q in (("A", SQUARE, 1), ("B", SHAPE, quantity))]}, "toy")
+
+
+@pytest.fixture
+def fake_engine(monkeypatch):
+    """Counts the calls; every call sleeps a little like a real nest."""
+    calls = []
+
+    def nest(instance, req):
+        calls.append(req)
+        time.sleep(0.02)
+        return nesting.shelf_nest(instance, req)
+
+    monkeypatch.setattr(nesting, "nest_marker", nest)
+    return calls
+
+
+def solve(inst, mode="free_180", limits=None, budget=3.0, **kw):
+    return solve_order(inst, mode, limits, profile="max", time_budget_s=budget, options={"workers": 4, "slp": False}, **kw)
+
+
+@pytest.mark.parametrize("mode", ["one_way", "bundle_one_way", "free_180"])
+@pytest.mark.parametrize("quantities", [{"M": 105}, {"S": 7}, {"S": 1}, {"S": 13, "M": 29, "XL": 1},
+                                        {"S": 245, "M": 245, "L": 190, "XL": 130}])
+def test_exact_order_in_every_mode(fake_engine, mode, quantities):
+    inst = order(quantities)
+    res = solve(inst, mode)
+    assert fake_engine
+    for plan in res.plans:
+        assert check_solution(inst, plan.solution.to_output_json(), mode, Limits(max_plies=100)).ok
+
+
+def test_limits_are_hard_and_missing_ones_come_from_the_best_plan(fake_engine):
+    inst = order({"S": 200, "M": 275, "L": 250, "XL": 200})
+    user = Limits(max_plies=30, max_sets=3)
+    res = solve(inst, limits=user)
+    assert res.best.valid and all(h <= 30 for m in res.best.solution.markers for h in m.spreads)
+    assert all(m.n_sets <= 3 for m in res.best.solution.markers)
+    assert (res.effective_limits.max_plies, res.effective_limits.max_sets) == (30, 3)
+    longest = max(m.length for m in res.best.solution.markers)
+    assert longest <= res.proposed_limits.max_table_len < longest + 10.0 + 1e-6
+    assert check_solution(inst, res.best.solution.to_output_json(), "free_180", res.effective_limits).ok
+
+
+def test_one_set_per_marker(fake_engine):
+    inst = order({"S": 5, "M": 3})
+    res = solve(inst, limits=Limits(max_sets=1), budget=3.0)
+    assert res.best.valid and all(m.n_sets == 1 for m in res.best.solution.markers)
+
+
+def test_impossible_table_is_reported_not_hidden(fake_engine):
+    res = solve(order({"S": 5}), limits=Limits(max_table_len=50.0), budget=3.0)
+    assert not res.best.valid
+
+
+def test_three_different_plans(fake_engine):
+    res = solve(order({"S": 60, "M": 90, "L": 45}))
+    shapes = {tuple(sorted((tuple(sorted(m.ratio.items())), m.plies) for m in p.solution.markers)) for p in res.plans}
+    assert len(shapes) == len(res.plans) >= 3
+    assert res.best.fabric_mm == min(p.fabric_mm for p in res.plans)
+
+
+def test_custom_angles_only_use_the_free_engine(fake_engine):
+    inst = order({"S": 20, "M": 20})
+    res = solve(inst, custom_piece_angles={"A": 180}, budget=3.0)
+    assert {r.mode for r in fake_engine} == {"free_180"}
+    assert check_solution(inst, res.best.solution.to_output_json(), "free_180", None, {"A": 180}).ok
+
+
+def test_every_incumbent_is_a_complete_valid_plan_and_shrinks(fake_engine):
+    inst = order({"S": 60, "M": 90, "L": 45})
+    seen = []
+    solve(inst, progress=lambda ev: seen.append(ev) if ev["event"] == "incumbent" else None)
+    assert seen and seen[0]["t"] < 1.5
+    for ev in seen:
+        assert check_solution(inst, ev["output"], "free_180").ok
+    assert all(b["fabric_m"] < a["fabric_m"] for a, b in zip(seen, seen[1:]))
+
+
+def test_engine_failure_still_gives_a_valid_plan(monkeypatch):
+    def broken(instance, req):
+        raise nesting.NestError("no engine")
+
+    monkeypatch.setattr(nesting, "nest_marker", broken)
+    t = time.perf_counter()
+    res = solve(order({"S": 12, "M": 30}), budget=2.0)
+    assert res.best.valid and time.perf_counter() - t < 6.0
+
+
+@pytest.mark.parametrize("doc, mode, budget", [(EX1_INPUT, "bundle_one_way", 6.0), (EX2_INPUT, "free_180", 14.0)])
+def test_real_engine_on_the_statement_examples(doc, mode, budget):
+    """Tiny kits: a good marker needs dozens of sets to fill the fabric width."""
+    inst = load_instance(doc, "example")
+    t = time.perf_counter()
+    res = solve_order(inst, mode, profile="max", time_budget_s=budget, options={"workers": 2})
+    assert time.perf_counter() - t < budget + 2.0
+    assert res.best.valid and res.best.efficiency_pct > 80.0

@@ -27,14 +27,14 @@ from typing import Any, Callable, Mapping
 from . import checker, cop, nesting
 from .schema import (DEFAULT_SEP_MM, MODES, Instance, Limits, Marker, Placement, Solution, load_instance,
                      make_placement, marker_length, ratio_key, ratio_str, size_sort_key, write_json)
+from .optimizer import Search
 from .transparency import build_transparency
 
 PROFILES: dict[str, dict[str, Any]] = {
     "demo_fast": {"time_budget_s": 20.0},
     "deep": {"time_budget_s": 90.0},
+    "max": {"time_budget_s": 240.0},       # optimizer.Search: plan and nest in one loop
 }
-
-TIE_MM = 10.0   # statement: |dF| <= 10 mm counts as a tie
 
 
 @dataclass
@@ -243,6 +243,7 @@ class _Run:
         self.timings: dict[str, float] = {}
         self.fallback_used = False
         self.n_nests = 0
+        self.trace: list[dict[str, float]] = []
 
     # ----- plumbing -----
     def elapsed(self) -> float:
@@ -559,16 +560,53 @@ class _Run:
 
     @staticmethod
     def pick(results: list[PlanResult]) -> list[PlanResult]:
-        """Valid plans, best first: least fabric; plans within 10 mm of the least count as a tie and the one with
-        fewer spreads (less handling time) goes first."""
-        valid = [p for p in results if p.valid]
-        if not valid:
-            return []
-        fmin = min(p.fabric_mm for p in valid)
-        tie = sorted((p for p in valid if p.fabric_mm <= fmin + TIE_MM),
-                     key=lambda p: (p.metrics.get("n_spreads", 0), p.metrics.get("n_markers", 0), p.fabric_mm))
-        rest = sorted((p for p in valid if p.fabric_mm > fmin + TIE_MM), key=lambda p: p.fabric_mm)
-        return tie + rest
+        """Valid plans, least fabric first (the statement's ranking); equal fabric goes to fewer spreads."""
+        return sorted((p for p in results if p.valid),
+                      key=lambda p: (round(p.fabric_mm, 3), p.metrics.get("n_spreads", 0), p.metrics.get("n_markers", 0)))
+
+    # ----- profile "max" -----
+    def incumbent(self, plan: Any, layouts: Mapping[tuple, Any]) -> None:
+        """Hand every better complete plan to the listener, so a caller may stop at any time and keep it."""
+        if not self.progress:
+            return
+        markers = [Marker(i, dict(pm.ratio), list(pm.spreads),
+                          [replace(p, marker_id=i) for p in layouts[ratio_key(pm.ratio)].placements])
+                   for i, pm in enumerate(plan.markers, start=1)]
+        self.progress({"event": "incumbent", "t": round(self.elapsed(), 3), "strategy": plan.strategy,
+                       "fabric_m": round(plan.est_fabric_mm / 1000.0, 6), "efficiency_pct": round(100 * plan.est_eff, 4),
+                       "output": Solution(markers).to_output_json()})
+
+    def search(self) -> None:
+        """Plan and nest in one loop. Only the user's limits bind; the proposed ones are read off the best plan."""
+        self.emit("start", instance=self.inst.name, mode=self.mode, budget_s=self.budget, profile=self.profile)
+        self.strategies = ["max_efficiency"]
+        self.reserve = max(1.0, 0.04 * self.budget)
+        self.eff = Limits(self.user.max_plies or cop.strategies.PRACTICAL_PLIES, self.user.max_sets,
+                          self.user.max_table_len)
+        slp = 0.05 * self.budget if self.opts.slp else 0.0
+        search = Search(self, self.budget - self.reserve - slp)
+        search.optimise()
+        for key, e in search.pool.items():
+            if e.best is not None:
+                self.layouts[key], self.length[key] = e.best, e.length
+                self.colchk[key] = ((True, [], set()) if self.eff.max_table_len is None or e.length <= self.eff.max_table_len
+                                    else (False, ["limit_length: longer than the table"], {"limit_length"}))
+        for plan, name in search.plans():
+            self.add_cand(plan, name)
+        self.strategies = [name for _, name in self.cands]
+        self.timings["search_s"] = self.elapsed()
+        self.trace = search.trace
+
+    def limits_from(self, best: PlanResult) -> None:
+        """Statement 3.1: the proposed limits are the values of the most efficient plan found."""
+        ms = best.solution.markers
+        length = math.ceil(max(m.length for m in ms) / 10.0) * 10.0
+        self.proposed = Limits(self.user.max_plies or max(h for m in ms for h in m.spreads),
+                               self.user.max_sets or max(m.n_sets for m in ms), self.user.max_table_len or length)
+        found = "Giá trị của phương án ít vải nhất đã tìm được."
+        self.reasons = {k: "Giữ giá trị người dùng nhập." if getattr(self.user, k) else found
+                        for k in ("max_plies", "max_sets", "max_table_len")}
+        self.eff = self.user.merged(self.proposed)
 
     # ----- phases -----
     def build(self) -> None:
@@ -763,11 +801,15 @@ class _Run:
             except Exception as exc:  # noqa: BLE001
                 self.err("compute_metrics", exc)
         self.timings["total_s"] = total
+        if self.profile == "max" and plans[0].valid:
+            self.limits_from(plans[0])
         try:
             info = dict(nesting.engine_info())
         except Exception as exc:  # noqa: BLE001
             info = {"error": f"{type(exc).__name__}: {exc}"}
         engine = dict(info)
+        if self.trace:
+            engine["trace"] = self.trace
         engine.update({
             "pipeline": "finals_core.pipeline", "profile": self.profile, "budget_s": self.budget, "seed": self.seed,
             "workers": self.opts.workers, "parallel_nests": self.opts.parallel, "sep_mm": self.opts.sep_mm,
@@ -800,7 +842,7 @@ def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, 
     `progress(event)` receives dicts {"event": name, "t": seconds, ...}: start, limits, plans, nest_batch,
     nest_start, nest_done, column_invalid, feedback, fallback, slp, error, done.
 
-    The returned plans are sorted best first (least fabric; ties within 10 mm go to fewer spreads). If the user
+    The returned plans are sorted best first (least fabric; equal fabric goes to fewer spreads). If the user
     limits cannot be met by any layout (e.g. max_table_len shorter than one set) the least-bad plan comes back with
     valid=False and the violations in `check`: callers must look at `best.valid`.
     """
@@ -808,9 +850,12 @@ def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, 
                time_budget_s=time_budget_s, progress=progress, options=options)
     try:
         try:
-            run.build()
-            run.nest_initial()
-            run.feedback()
+            if profile == "max":
+                run.search()
+            else:
+                run.build()
+                run.nest_initial()
+                run.feedback()
         except Exception as exc:  # noqa: BLE001 - whatever broke, finish() still produces a valid plan
             run.err("optimisation", exc)
             if run.surrogate is None:
