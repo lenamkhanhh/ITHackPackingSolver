@@ -32,6 +32,7 @@ from . import nesting
 from .cop.column_gen import Column, generate_columns
 from .cop.milp_planner import CutPlan, PlanMarker, plan_signature, solve_cop_milp, split_spreads
 from .cop.surrogate import MODE_BASE_EFF, Surrogate
+from .nesting import lns
 from .nesting.bundle_split import balanced_splits, phase_variants
 from .nesting.spyrrow_engine import continuable
 from .schema import Instance, Limits, ratio_key, ratio_str
@@ -56,6 +57,10 @@ SURVIVORS = 3                    # layouts kept per ratio for continuation
 FINISH_SHARE = 0.08              # part of the time kept for shortening the markers of the best plan
 FINISH_MIN_FABRIC = 0.15         # markers with at least this part of the fabric are finished with the engine
 BALANCED_SPLITS = False          # directions of the sets: only splits with about the same area each way (docs/lab/directions.md)
+LEGS_SEEDS = 0                   # > 0: orders of long pieces are nested big pieces first, the best of this many layouts of them
+LEGS_TIME = 2.0                  # ... with this many times the nest time ...
+LEGS_PART = 0.4                  # ... of which this part is for the big pieces alone
+LEGS_SHARE = 0.5                 # "long pieces" when they hold at least this part of the area
 ENGINE = {"poly_simpl_tolerance": 1e-4}      # precise outlines: a layout can be loaded again at a slightly smaller clearance
 
 
@@ -198,6 +203,7 @@ class Search:
         self.scale = min(1.5, max(0.1, run.budget / REFERENCE_BUDGET_S))
         self.spread = SEED_SPREAD
         self.counter = 0
+        self.legs = bool(LEGS_SEEDS) and self.mode != "free_180" and lns.long_share(self.inst) >= LEGS_SHARE
         self.phase_next: dict[tuple, int] = {}
         self.variant_scores: dict[str, list[float]] = {v: [] for v in self.variants()}
         self.incumbent: CutPlan | None = None
@@ -280,16 +286,21 @@ class Search:
             i = self.phase_next.get(key, 0)
             self.phase_next[key] = i + 1
             task.bundle_k = options[i % len(options)]
+        if self.legs and task.parent is None:
+            task.time_s = math.floor(min(LEGS_TIME * t, left))
         return task
 
     def nest(self, instance: Instance, key: tuple, time_s: float, seed: int, variant: str | None = None,
              bundle_k: dict[str, int] | None = None, parent: Layout | None = None) -> Any:
         mode = {"free": "free_180", "bundle": "bundle_one_way", "one": "one_way"}[variant or self.variants()[0]]
-        return nesting.nest_marker(instance, nesting.NestRequest(
+        req = nesting.NestRequest(
             ratio=dict(key), mode=mode, time_s=max(1.0, time_s), seed=seed,
             sep_mm=max(FIRST_SEP_MM, self.run.opts.sep_mm), workers=self.threads, max_len=self.table,
             custom_piece_angles=self.run.custom_check if mode == "free_180" else None, bundle_k=bundle_k,
-            continue_from=parent.result if parent else None, spyrrow_kwargs=ENGINE))
+            continue_from=parent.result if parent else None, spyrrow_kwargs=ENGINE)
+        if self.legs and parent is None:
+            return lns.nest_big_first(instance, req, seeds=LEGS_SEEDS, part=LEGS_PART)
+        return nesting.nest_marker(instance, req)
 
     def execute(self, task: Task) -> Any:
         return self.nest(self.inst, task.key, task.time_s, task.seed, task.variant, task.bundle_k, task.parent)
