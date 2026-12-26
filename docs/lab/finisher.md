@@ -1,7 +1,7 @@
 # Marker finisher (`finals_core/nesting/finisher.py`)
 
 **Status.** Working, tests pass, not wired into `pipeline.py`.
-Measured: 30 dominant markers x 2 seeds at a 10 s budget, 7 freshly nested markers, old SLP as baseline.
+Measured: 30 dominant markers x 2 seeds at a 10 s budget, 8 freshly nested markers, old SLP as baseline.
 Also measured: one seed with the native engine build of `finals/bolt-core`.
 Not measured: gain inside a full 240 s solve, base angles other than 0.
 
@@ -80,6 +80,7 @@ Single runs. `continue` is the existing `continue_from` with 4 workers: the fair
 | 54304 one_way | 0.026 | 0.033 | 0.594 | 0.390 |
 | Z80252 free_180 | 0.227 | 0.472 | 0.954 | failed (start judged infeasible) |
 | 44720 bundle_one_way | 0.027 | 0.034 | 0.106 | 0.100 |
+| PPJ-QJM-002-100CT one_way | 0.422 | 0.529 | 1.596 | 1.193 |
 
 ## Limits
 
