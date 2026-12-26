@@ -1,5 +1,7 @@
 # Chia việc cho 10 phiên Codex
 
+**Bổ sung cho phiếu 01–10.** Đọc [bản đồ mã và kiểm tra API](QUALIFICATION_TO_FINALS.md) cùng [thí nghiệm theo phiên](FIELD_NOTES.md). Phiên 02 có thể tái lập bảng từ JSON trước khi có code mới. Phiên 05 phải xác nhận warm-start thật trước khi đo. Giữ nguyên quyền sở hữu bên dưới.
+
 [Đọc kiến trúc](ARCHITECTURE.md) · [Mã thí nghiệm J1–J8](BIG_JUMP.md) · [Nguồn tham khảo](RESEARCH.md) · [Lỗi tái hiện](CLEANUP.md)
 
 ## Cách bắt đầu

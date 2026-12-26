@@ -1,5 +1,7 @@
 # Nghiên cứu phục vụ vòng chung kết
 
+Đọc tiếp [ma trận tính năng và 5 thí nghiệm từ nguồn thực tế](FIELD_NOTES.md) và [bản đồ mã vòng loại, cách đo trên 66 dòng cũ](QUALIFICATION_TO_FINALS.md).
+
 [Kiến trúc](ARCHITECTURE.md) · [Thí nghiệm](BIG_JUMP.md) · [Giao việc](CODEX.md)
 
 Đọc theo ba câu hỏi. Chia đơn ra sao để không dư một cỡ? Cách nào xếp ngắn hơn khi đã biết cỡ? Nếu máy chỉ còn vài giây thì nên cải thiện sơ đồ nào? Ngày rà soát 26/12/2026. Đây là tập nguồn công khai có liên quan trực tiếp. Tài liệu bán hàng mô tả tính năng, các bài chỉ có tóm tắt được dùng ở mức ý tưởng. Không có căn cứ suy ra thuật toán nội bộ của nhà cung cấp từ ảnh màn hình.

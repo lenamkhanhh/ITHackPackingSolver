@@ -8,6 +8,8 @@ Khách đặt 60 sản phẩm S và 30 sản phẩm M. Nếu xếp được 2 b�
 
 > **Nhánh `finals/bolt-core`.** Đang làm song song với `finals/v1-cop-nesting` của Khánh. Trước khi sửa `finals_core/`, đọc [bảng đồng bộ](docs/sync/FROM_VINH.md): ai giữ tệp nào, số đã đo, cách trả lời.
 
+**Trước khi tối ưu**, đọc [thuật toán vòng loại nào còn dùng được](docs/QUALIFICATION_TO_FINALS.md) và [đối chiếu quy trình xưởng, blog và diễn đàn](docs/FIELD_NOTES.md). Ví dụ đơn 9968 cho thấy vì sao nên lưu riêng bố cục của từng sơ đồ dù bỏ kế hoạch đã sinh ra nó.
+
 ## Bản tích hợp hiện có gì?
 
 | Phần | Trạng thái |
