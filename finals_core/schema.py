@@ -16,6 +16,8 @@ import os
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
+import numpy as np
+
 SIZE_ORDER = ("S", "M", "L", "XL")
 MODES = ("one_way", "bundle_one_way", "free_180")
 MODE_LABELS_VI = {
@@ -50,6 +52,24 @@ def transform(vertices: Iterable[Iterable[float]], angle: int, tx: float, ty: fl
     if angle == 180:
         return [[tx - float(x), ty - float(y)] for x, y in vertices]
     raise ValueError(f"angle must be 0 or 180, got {angle!r}")
+
+
+def rigid_fit(local: Iterable[Iterable[float]], placed: Iterable[Iterable[float]]) -> dict[int, tuple[float, float, float]]:
+    """Least-squares fit of `placed` to Q = T + Rot(angle) P, vertex order kept, for angle 0 and 180.
+
+    Returns {angle: (tx, ty, max_vertex_error_mm)}. Both arrays must be (n, 2) with the same n.
+    """
+    P = np.asarray(local, dtype=float)
+    Q = np.asarray(placed, dtype=float)
+    if P.ndim != 2 or P.shape != Q.shape or P.shape[1] != 2 or P.shape[0] == 0:
+        raise ValueError(f"vertex arrays must both be (n, 2), got {P.shape} and {Q.shape}")
+    out: dict[int, tuple[float, float, float]] = {}
+    for ang, sg in ((0, 1.0), (180, -1.0)):
+        d = Q - sg * P
+        t = d.mean(axis=0)
+        err = float(np.hypot(d[:, 0] - t[0], d[:, 1] - t[1]).max())
+        out[ang] = (float(t[0]), float(t[1]), err)
+    return out
 
 
 def bbox(vertices: Iterable[Iterable[float]]) -> tuple[float, float, float, float]:
@@ -98,6 +118,10 @@ class Instance:
     W: float
     order: dict[str, int]
     pieces: tuple[Piece, ...]
+
+    def with_order(self, order: Mapping[str, int]) -> "Instance":
+        """Copy of this instance with another order (e.g. one marker's ratio x plies for a single-marker check)."""
+        return Instance(self.name, self.W, {str(k): int(v) for k, v in order.items()}, self.pieces)
 
     def sizes(self) -> list[str]:
         """Sizes to cut (order > 0 and at least one piece), S, M, L, XL first."""
@@ -289,6 +313,73 @@ class Solution:
 
     markers: list[Marker]
     meta: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def total_fabric_mm(self) -> float:
+        """F = sum_m H_m * L_m, mm."""
+        return float(sum(m.plies * m.length for m in self.markers))
+
+    def marker(self, marker_id: int) -> Marker:
+        for m in self.markers:
+            if m.marker_id == marker_id:
+                return m
+        raise KeyError(f"no marker {marker_id!r}")
+
+    @classmethod
+    def from_output_json(cls, instance: Instance, doc: Mapping[str, Any], *, tol: float = TOL_MM) -> "Solution":
+        """Rebuild a Solution from an output document: angle / tx / ty by the exact 0/180 rigid match of each
+        placement against its pattern piece, the Marker ratio from its sets (one size per set), the spreads.
+
+        The vertices of every placement are kept exactly as in `doc`, so `to_output_json()` returns the same
+        document (up to the 6-decimal rounding of the writer). Raises InputError when the document cannot be
+        interpreted (unknown marker / piece, wrong vertex count, no 0/180 match within `tol`); it does not judge
+        validity (overlaps, order...): use checker.check_solution for that.
+        """
+        try:
+            raw_markers = list(doc["markers"])
+            raw_places = list(doc["placements"])
+        except (KeyError, TypeError) as exc:
+            raise InputError(f"output needs markers and placements: {exc}") from exc
+        markers: dict[int, Marker] = {}
+        for m in raw_markers:
+            try:
+                mid = int(m["marker_id"])
+                spreads = [int(h) for h in m["spreads"]]
+            except (KeyError, TypeError, ValueError) as exc:
+                raise InputError(f"bad marker {m!r}: {exc}") from exc
+            if mid in markers:
+                raise InputError(f"duplicate marker_id {mid}")
+            markers[mid] = Marker(mid, {}, spreads, [])
+        set_size: dict[tuple[int, int], str] = {}
+        for i, pl in enumerate(raw_places):
+            try:
+                mid, sid = int(pl["marker_id"]), int(pl["set_id"])
+                size, pid = str(pl["size"]), str(pl["piece_id"])
+                verts = [[float(x), float(y)] for x, y in pl["vertices"]]
+            except (KeyError, TypeError, ValueError) as exc:
+                raise InputError(f"placement #{i} malformed: {exc}") from exc
+            if mid not in markers:
+                raise InputError(f"placement #{i} refers to unknown marker {mid}")
+            try:
+                piece = instance.piece(size, pid)
+            except KeyError as exc:
+                raise InputError(f"placement #{i}: unknown piece {size}:{pid}") from exc
+            if len(verts) != len(piece.vertices):
+                raise InputError(f"placement #{i} ({size}:{pid}): {len(verts)} vertices, pattern has "
+                                 f"{len(piece.vertices)}")
+            fit = rigid_fit(piece.vertices, verts)
+            ang = min(fit, key=lambda a: fit[a][2])
+            tx, ty, err = fit[ang]
+            if not err <= tol:
+                raise InputError(f"placement #{i} ({size}:{pid}) is not a 0/180 rigid motion (error {err:.4g} mm)")
+            markers[mid].placements.append(Placement(mid, sid, size, pid, ang, tx, ty, verts))
+            set_size.setdefault((mid, sid), size)
+        for (mid, _sid), size in set_size.items():
+            r = markers[mid].ratio
+            r[size] = r.get(size, 0) + 1
+        for m in markers.values():
+            m.ratio = {s: m.ratio[s] for s in sorted(m.ratio, key=size_sort_key)}
+        return cls(list(markers.values()))
 
     def to_output_json(self) -> dict[str, Any]:
         markers = [{"marker_id": int(m.marker_id), "spreads": [int(h) for h in m.spreads]} for m in self.markers]

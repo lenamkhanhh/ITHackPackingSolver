@@ -1,14 +1,22 @@
 """Strict checker for the final round output (statement section 6) + the 8 KPIs (section 3.2).
 
-Owner after the scaffold: SA-1 (this is the v0 written for the scaffold; SA-1 hardens it and adds tests).
+Owner: SA-1.
 
     python -m finals_core.checker INPUT.json OUTPUT.json --mode free_180 [--max-plies N] [--max-sets N]
         [--max-table-len MM] [--official]
 
-`strict=True` (default) never relies on the 0.01 mm tolerance: overlaps must have area <= 1e-6 mm^2 and pieces must
-stay inside the fabric within 1e-6 mm. `strict=False` applies the official 0.01 mm tolerance (pieces may overlap or
-cross the fabric edge by up to 0.01 mm). Vertex positions must match an exact 0/180 rigid motion within 0.01 mm in
-both modes. Every produced solution must pass strict mode.
+Two strictness levels:
+
+* ``strict=True`` (default, the level every produced solution must pass): overlaps must have intersection area
+  <= 1e-6 mm^2, pieces stay inside the fabric within 1e-6 mm, and the 0/180 rigid motion must hold within 1e-3 mm.
+  It never relies on the official 0.01 mm tolerance.
+* ``strict=False`` (official): the statement's 0.01 mm tolerance. Two pieces may penetrate each other by up to
+  0.01 mm (both polygons are shrunk by tol/2 with mitred joins, then they must not intersect); a piece may cross
+  x = 0, y = 0, y = W by up to 0.01 mm; vertices must match the 0/180 rigid motion within 0.01 mm.
+
+A document is "dat" (ok) only with zero violations. The checker never raises on a malformed document: it returns
+violations (codes: format, spreads, piece, shape, transform, nan, bounds, overlap, orientation, bundle,
+limit_plies, limit_sets, limit_length, order, internal).
 """
 from __future__ import annotations
 
@@ -16,16 +24,22 @@ import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 import json
-import math
+import numbers
+import time
 from typing import Any, Iterable, Mapping
 
+import numpy as np
+import shapely
 from shapely.geometry import Polygon
 from shapely.strtree import STRtree
 
-from .schema import MODES, TOL_MM, Instance, Limits, load_instance, read_json
+from .schema import MODES, TOL_MM, Instance, Limits, load_instance, read_json, rigid_fit
 
 STRICT_AREA_MM2 = 1e-6
 STRICT_EDGE_MM = 1e-6
+STRICT_VERTEX_MM = 1e-3          # strict mode: written coordinates are rounded to 1e-6, so 1e-3 is generous
+OFFICIAL_AREA_MM2 = 1e-9         # official: area left after shrinking both pieces by tol/2
+MAX_OVERLAP_REPORTED = 50        # per marker; the rest is summarised in one violation
 ROOT_KEYS = {"markers", "placements"}
 MARKER_KEYS = {"marker_id", "spreads"}
 PLACEMENT_KEYS = {"marker_id", "set_id", "size", "piece_id", "vertices"}
@@ -55,24 +69,28 @@ class CheckReport:
                 "violations": [v.to_dict() for v in self.violations[:max_violations]],
                 "metrics": self.metrics, "stats": self.stats}
 
+    def codes(self) -> set[str]:
+        return {v.code for v in self.violations}
+
+
+def _is_int(v: Any) -> bool:
+    return isinstance(v, numbers.Integral) and not isinstance(v, bool)
+
+
+def _is_num(v: Any) -> bool:
+    return isinstance(v, numbers.Real) and not isinstance(v, bool)
+
 
 def rigid_match(local: list[tuple[float, float]], placed: list[list[float]]) -> tuple[int, float, float, float] | None:
     """Best (angle, tx, ty, max_err) over angle 0 / 180 with the vertex order kept; None if counts differ."""
     if len(local) != len(placed) or not local:
         return None
-    best = None
-    n = len(local)
-    for ang in (0, 180):
-        sg = 1.0 if ang == 0 else -1.0
-        tx = sum(float(q[0]) - sg * p[0] for p, q in zip(local, placed)) / n
-        ty = sum(float(q[1]) - sg * p[1] for p, q in zip(local, placed)) / n
-        err = max(math.hypot(tx + sg * p[0] - float(q[0]), ty + sg * p[1] - float(q[1])) for p, q in zip(local, placed))
-        if best is None or err < best[3]:
-            best = (ang, tx, ty, err)
-    return best
+    fit = rigid_fit(local, placed)
+    ang = min(fit, key=lambda a: fit[a][2])          # a tie goes to 0
+    return ang, fit[ang][0], fit[ang][1], fit[ang][2]
 
 
-def _angle_rule(custom: Mapping[str, int] | None, size: str, piece_id: str) -> int | None:
+def _custom_angle(custom: Mapping[str, int] | None, size: str, piece_id: str) -> int | None:
     if not custom:
         return None
     for k in (f"{size}:{piece_id}", piece_id):
@@ -81,8 +99,24 @@ def _angle_rule(custom: Mapping[str, int] | None, size: str, piece_id: str) -> i
     return None
 
 
+def _get(p: Any, key: str) -> Any:
+    return p[key] if isinstance(p, Mapping) else getattr(p, key)
+
+
+def _poly_area(verts: Any) -> float:
+    v = np.asarray(verts, dtype=float)
+    x, y = v[:, 0], v[:, 1]
+    return float(abs(np.dot(x, np.roll(y, -1)) - np.dot(np.roll(x, -1), y)) / 2.0)
+
+
 def compute_metrics(instance: Instance, doc: Mapping[str, Any], processing_time_s: float | None = None) -> dict[str, Any]:
-    """The 8 KPIs of statement 3.2 from an output document (lengths in m, efficiencies in %)."""
+    """The 8 KPIs of statement 3.2 from an output document (lengths in m, efficiencies in %).
+
+    L_m = farthest x of marker m; F = sum_m H_m L_m; marker efficiency = piece area / (W L_m);
+    DM_s = (1/D_s) sum_m H_m (L_m/1000) c_ms A_s / sum_s' c_ms' A_s' (c_ms = sets of size s on marker m, A_s = set
+    area); average consumption = F / total products; waste = F/1000 - A_order/(1000 W); order efficiency =
+    A_order / (W F).
+    """
     W = instance.W
     spreads = {int(m["marker_id"]): [int(h) for h in m.get("spreads", [])] for m in doc.get("markers", [])}
     per_marker: dict[int, dict[str, Any]] = {}
@@ -91,15 +125,13 @@ def compute_metrics(instance: Instance, doc: Mapping[str, Any], processing_time_
     length: dict[int, float] = defaultdict(float)
     for pl in doc.get("placements", []):
         mid = int(pl["marker_id"])
-        sets[mid][int(pl["set_id"])] = str(pl["size"])
-        verts = pl["vertices"]
-        a = 0.0
-        for i in range(len(verts)):
-            x0, y0 = verts[i]
-            x1, y1 = verts[(i + 1) % len(verts)]
-            a += x0 * y1 - x1 * y0
-        area[mid] += abs(a) / 2.0
-        length[mid] = max(length[mid], max(float(x) for x, _ in verts))
+        size, pid = str(pl["size"]), str(pl["piece_id"])
+        sets[mid].setdefault(int(pl["set_id"]), size)
+        try:
+            area[mid] += instance.piece(size, pid).area
+        except KeyError:
+            area[mid] += _poly_area(pl["vertices"])
+        length[mid] = max(length[mid], max(float(x) for x, _ in pl["vertices"]))
     fabric_mm = 0.0
     size_fabric: dict[str, float] = defaultdict(float)
     for mid, sp in spreads.items():
@@ -138,20 +170,29 @@ def compute_metrics(instance: Instance, doc: Mapping[str, Any], processing_time_
     }
 
 
-def check_bundle_completeness(instance: Instance, placements: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
-    """Per (marker_id, set_id): missing / extra pieces against the size's kit. Empty list = every set complete."""
-    groups: dict[tuple[int, int], list[Mapping[str, Any]]] = defaultdict(list)
+def check_bundle_completeness(instance: Instance, placements: Iterable[Any]) -> list[dict[str, Any]]:
+    """Per (marker_id, set_id): missing / extra pieces against the size's kit (real-time check of partial layouts).
+
+    `placements` holds output dicts or Placement objects. Empty list = every set complete. A problem entry is
+    {"marker_id", "set_id", "size", "missing": {piece_id: n}, "extra": {piece_id: n}} or, for a set mixing sizes,
+    {"marker_id", "set_id", "sizes": [...], "problem": "mixed_sizes"}.
+    """
+    groups: dict[tuple[int, int], list[tuple[str, str]]] = defaultdict(list)
     for pl in placements:
-        groups[(int(pl["marker_id"]), int(pl["set_id"]))].append(pl)
+        groups[(int(_get(pl, "marker_id")), int(_get(pl, "set_id")))].append(
+            (str(_get(pl, "size")), str(_get(pl, "piece_id"))))
+    kits: dict[str, dict[str, int]] = {}
     out = []
-    for (mid, sid), pls in sorted(groups.items()):
-        sizes = sorted({str(p["size"]) for p in pls})
+    for (mid, sid), items in sorted(groups.items()):
+        sizes = sorted({s for s, _ in items})
         if len(sizes) != 1:
             out.append({"marker_id": mid, "set_id": sid, "sizes": sizes, "problem": "mixed_sizes"})
             continue
         size = sizes[0]
-        need = {p.id: p.quantity for p in instance.pieces_of(size)}
-        have = Counter(str(p["piece_id"]) for p in pls)
+        if size not in kits:
+            kits[size] = {p.id: p.quantity for p in instance.pieces_of(size)}
+        need = kits[size]
+        have = Counter(pid for _, pid in items)
         missing = {k: q - have.get(k, 0) for k, q in need.items() if have.get(k, 0) < q}
         extra = {k: c - need.get(k, 0) for k, c in have.items() if c > need.get(k, 0)}
         if missing or extra:
@@ -162,128 +203,230 @@ def check_bundle_completeness(instance: Instance, placements: Iterable[Mapping[s
 def check_solution(instance: Instance, doc: Mapping[str, Any], mode: str, limits: Limits | None = None,
                    custom_piece_angles: Mapping[str, int] | None = None, *, strict: bool = True,
                    tol: float = TOL_MM, processing_time_s: float | None = None) -> CheckReport:
-    """All validity conditions of statement section 6. `doc` is the output JSON (2 root keys)."""
+    """All validity conditions of statement section 6. `doc` is the output JSON (2 root keys).
+
+    Never raises on a malformed `doc` (returns violations). Raises ValueError only for a bad `mode` or a custom
+    angle other than 0 / 180 (a caller bug).
+    """
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
+    custom = {str(k): int(v) for k, v in (custom_piece_angles or {}).items()}
+    if any(v not in (0, 180) for v in custom.values()):
+        raise ValueError("custom_piece_angles values must be 0 or 180")
     limits = limits or Limits()
     V: list[Violation] = []
-    edge_tol = STRICT_EDGE_MM if strict else tol
-    if not isinstance(doc, Mapping) or set(doc.keys()) != ROOT_KEYS:
-        V.append(Violation("format", f"root keys must be exactly {sorted(ROOT_KEYS)}"))
-        if not isinstance(doc, Mapping) or not ROOT_KEYS <= set(doc.keys()):
-            return CheckReport(False, V)
-    markers = list(doc["markers"])
-    placements = list(doc["placements"])
-    spreads: dict[int, list[int]] = {}
-    for m in markers:
-        if strict and set(m.keys()) != MARKER_KEYS:
-            V.append(Violation("format", f"marker keys must be exactly {sorted(MARKER_KEYS)}"))
+    stats: dict[str, Any] = {"strict": strict, "tol_mm": tol}
+    t0 = time.perf_counter()
+    try:
+        _check(instance, doc, mode, limits, custom, strict, tol, V, stats)
+    except Exception as exc:                                    # a checker bug must never look like a pass
+        V.append(Violation("internal", f"checker error: {type(exc).__name__}: {exc}"))
+    stats["check_time_s"] = round(time.perf_counter() - t0, 4)
+    metrics: dict[str, Any] = {}
+    if not any(v.code in ("format", "internal", "nan") for v in V):
         try:
-            mid = int(m["marker_id"])
-            sp = [int(h) for h in m["spreads"]]
-        except (KeyError, TypeError, ValueError):
-            V.append(Violation("format", "marker needs integer marker_id and a list of integer spreads"))
+            metrics = compute_metrics(instance, doc, processing_time_s)
+        except Exception:
+            metrics = {}
+    return CheckReport(not V, V, metrics, stats)
+
+
+def _check(instance: Instance, doc: Any, mode: str, limits: Limits, custom: dict[str, int], strict: bool,
+           tol: float, V: list[Violation], stats: dict[str, Any]) -> None:
+    edge_tol = STRICT_EDGE_MM if strict else tol
+    vtx_tol = min(tol, STRICT_VERTEX_MM) if strict else tol
+    W = instance.W
+    if not isinstance(doc, Mapping):
+        V.append(Violation("format", "the output must be a JSON object"))
+        return
+    if set(doc.keys()) != ROOT_KEYS:
+        V.append(Violation("format", f"root keys must be exactly {sorted(ROOT_KEYS)}, got {sorted(map(str, doc))}"))
+    if not isinstance(doc.get("markers"), list) or not isinstance(doc.get("placements"), list):
+        V.append(Violation("format", "markers and placements must be lists"))
+        return
+    markers, placements = doc["markers"], doc["placements"]
+
+    # --- markers -----------------------------------------------------------------------------------
+    spreads: dict[int, list[int]] = {}
+    for k, m in enumerate(markers):
+        if not isinstance(m, Mapping):
+            V.append(Violation("format", f"marker #{k} is not an object"))
             continue
+        if set(m.keys()) != MARKER_KEYS:
+            V.append(Violation("format", f"marker #{k} keys must be exactly {sorted(MARKER_KEYS)}"))
+        mid, sp = m.get("marker_id"), m.get("spreads")
+        if not _is_int(mid) or int(mid) <= 0:
+            V.append(Violation("format", f"marker #{k}: marker_id must be a positive integer, got {mid!r}"))
+            continue
+        mid = int(mid)
         if mid in spreads:
             V.append(Violation("format", "duplicate marker_id", mid))
-        if not sp or any(h <= 0 for h in sp):
-            V.append(Violation("spreads", "spreads must be a non-empty list of positive integers", mid))
+            continue
+        if not isinstance(sp, list) or not sp or not all(_is_int(h) and h > 0 for h in sp):
+            V.append(Violation("spreads", f"spreads must be a non-empty list of positive integers, got {sp!r}", mid))
+            spreads[mid] = []
+            continue
+        sp = [int(h) for h in sp]
         if limits.max_plies is not None and any(h > limits.max_plies for h in sp):
             V.append(Violation("limit_plies", f"a spread exceeds max_plies={limits.max_plies}: {sp}", mid))
         spreads[mid] = sp
-    by_marker: dict[int, list[tuple[int, Mapping[str, Any]]]] = defaultdict(list)
-    angles: dict[tuple[int, int], set[int]] = defaultdict(set)
+
+    # --- placements: parse, shape, transform, bounds -------------------------------------------------
+    by_marker: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    allowed_angles: dict[tuple[int, int], set[int] | None] = {}   # bundle_one_way: common angles of a set
     worst_vertex_err = 0.0
+    nan_seen = False
+    piece_cache: dict[tuple[str, str], Any] = {}
     for i, pl in enumerate(placements):
-        if strict and set(pl.keys()) != PLACEMENT_KEYS:
-            V.append(Violation("format", f"placement keys must be exactly {sorted(PLACEMENT_KEYS)}"))
-        try:
-            mid, sid = int(pl["marker_id"]), int(pl["set_id"])
-            size, pid = str(pl["size"]), str(pl["piece_id"])
-            verts = [[float(x), float(y)] for x, y in pl["vertices"]]
-        except (KeyError, TypeError, ValueError):
-            V.append(Violation("format", f"placement #{i} malformed"))
+        if not isinstance(pl, Mapping):
+            V.append(Violation("format", f"placement #{i} is not an object"))
+            continue
+        if set(pl.keys()) != PLACEMENT_KEYS:
+            V.append(Violation("format", f"placement #{i} keys must be exactly {sorted(PLACEMENT_KEYS)}"))
+        mid, sid, size, pid, raw = (pl.get("marker_id"), pl.get("set_id"), pl.get("size"), pl.get("piece_id"),
+                                    pl.get("vertices"))
+        if not (_is_int(mid) and _is_int(sid) and isinstance(size, str) and isinstance(pid, str)):
+            V.append(Violation("format", f"placement #{i}: marker_id/set_id must be integers, size/piece_id strings"))
+            continue
+        mid, sid = int(mid), int(sid)
+        tag = f"{size}:{pid}"
+        if not (isinstance(raw, list) and all(isinstance(p, (list, tuple)) and len(p) == 2
+                                              and _is_num(p[0]) and _is_num(p[1]) for p in raw)):
+            V.append(Violation("format", f"placement #{i}: vertices must be a list of [x, y] numbers", mid, sid, tag))
             continue
         if mid not in spreads:
-            V.append(Violation("format", "placement refers to an unknown marker", mid, sid, pid))
-        try:
-            piece = instance.piece(size, pid)
-        except KeyError:
-            V.append(Violation("piece", f"unknown piece {size}:{pid}", mid, sid, pid))
+            V.append(Violation("format", "placement refers to an unknown marker", mid, sid, tag))
             continue
-        rm = rigid_match(list(piece.vertices), verts)
-        if rm is None:
-            V.append(Violation("shape", "vertex count differs from the pattern", mid, sid, f"{size}:{pid}"))
+        verts = np.asarray(raw, dtype=float).reshape(-1, 2)
+        if not np.isfinite(verts).all():
+            V.append(Violation("nan", "NaN or infinite coordinate", mid, sid, tag))
+            nan_seen = True
             continue
-        ang, _, _, err = rm
-        worst_vertex_err = max(worst_vertex_err, err)
-        if err > tol:
-            V.append(Violation("transform", f"not a 0/180 rigid placement with the original vertex order "
-                                            f"(max error {err:.4g} mm)", mid, sid, f"{size}:{pid}"))
+        key = (size, pid)
+        if key not in piece_cache:
+            try:
+                piece_cache[key] = instance.piece(size, pid)
+            except KeyError:
+                piece_cache[key] = None
+        piece = piece_cache[key]
+        if piece is None:
+            V.append(Violation("piece", f"unknown piece {tag}", mid, sid, tag))
             continue
-        if mode == "one_way" and ang != 0:
-            V.append(Violation("orientation", "one_way requires 0 degrees", mid, sid, f"{size}:{pid}"))
-        req = _angle_rule(custom_piece_angles, size, pid)
-        if req is not None and ang != req:
-            V.append(Violation("orientation", f"custom angle {req} required", mid, sid, f"{size}:{pid}"))
-        angles[(mid, sid)].add(ang)
-        xs = [x for x, _ in verts]
-        ys = [y for _, y in verts]
-        if min(xs) < -edge_tol or min(ys) < -edge_tol or max(ys) > instance.W + edge_tol:
-            V.append(Violation("bounds", f"outside the fabric (x>=0, 0<=y<=W={instance.W})", mid, sid, f"{size}:{pid}"))
-        by_marker[mid].append((i, pl))
+        if len(verts) != len(piece.vertices):
+            V.append(Violation("shape", f"{len(verts)} vertices, the pattern has {len(piece.vertices)}", mid, sid, tag))
+            continue
+        fit = rigid_fit(piece.vertices, verts)
+        ok_ang = {a for a, (_, _, e) in fit.items() if e <= vtx_tol}
+        worst_vertex_err = max(worst_vertex_err, min(e for _, _, e in fit.values()))
+        if not ok_ang:
+            err = min(e for _, _, e in fit.values())
+            V.append(Violation("transform", f"not a 0/180 rigid motion with the original vertex order "
+                                            f"(best max error {err:.4g} mm)", mid, sid, tag))
+            continue
+        if mode == "one_way" and 0 not in ok_ang:
+            V.append(Violation("orientation", "one_way requires 0 degrees", mid, sid, tag))
+        req = _custom_angle(custom, size, pid)
+        if req is not None and req not in ok_ang:
+            V.append(Violation("orientation", f"custom angle {req} required", mid, sid, tag))
+        if mode == "bundle_one_way":
+            cur = allowed_angles.get((mid, sid), set(ok_ang))
+            allowed_angles[(mid, sid)] = (cur if cur is not None else set(ok_ang)) & ok_ang
+        if (verts[:, 0].min() < -edge_tol or verts[:, 1].min() < -edge_tol or verts[:, 1].max() > W + edge_tol):
+            V.append(Violation("bounds", f"outside the fabric (x>=0, 0<=y<=W={W:g})", mid, sid, tag))
+        by_marker[mid].append({"set_id": sid, "size": size, "piece_id": pid, "verts": verts, "raw": raw})
     if mode == "bundle_one_way":
-        for (mid, sid), a in angles.items():
-            if len(a) > 1:
-                V.append(Violation("orientation", "bundle_one_way: one set has pieces at 0 and 180", mid, sid))
-    for prob in check_bundle_completeness(instance, (pl for pls in by_marker.values() for _, pl in pls)):
-        V.append(Violation("bundle", f"incomplete or mixed set: {prob}", prob["marker_id"], prob["set_id"]))
+        for (mid, sid), a in sorted(allowed_angles.items()):
+            if not a:
+                V.append(Violation("orientation", "bundle_one_way: the pieces of one set are at 0 and 180", mid, sid))
+
+    # --- sets ---------------------------------------------------------------------------------------
+    flat = [{"marker_id": mid, "set_id": p["set_id"], "size": p["size"], "piece_id": p["piece_id"]}
+            for mid, pls in by_marker.items() for p in pls]
+    for prob in check_bundle_completeness(instance, flat):
+        if prob.get("problem") == "mixed_sizes":
+            msg = f"a set mixes sizes {prob['sizes']}"
+        else:
+            msg = f"size {prob['size']}: missing {prob['missing']}, extra {prob['extra']}"
+        V.append(Violation("bundle", msg, prob["marker_id"], prob["set_id"]))
+
+    # --- per marker: limits, length, overlaps ------------------------------------------------------------
     produced: Counter[str] = Counter()
     lengths: dict[int, float] = {}
     max_overlap = 0.0
+    n_pieces = 0
+    t_ov = time.perf_counter()
     for mid in sorted(spreads):
         pls = by_marker.get(mid, [])
         if not pls:
             V.append(Violation("format", "marker without placements", mid))
             continue
-        set_size = {int(pl["set_id"]): str(pl["size"]) for _, pl in pls}
+        n_pieces += len(pls)
+        set_size: dict[int, str] = {}
+        for p in pls:
+            set_size.setdefault(p["set_id"], p["size"])
         if limits.max_sets is not None and len(set_size) > limits.max_sets:
             V.append(Violation("limit_sets", f"{len(set_size)} sets > max_sets={limits.max_sets}", mid))
         for s in set_size.values():
             produced[s] += sum(spreads[mid])
-        L = max(float(x) for _, pl in pls for x, _ in pl["vertices"])
+        L = max(float(p["verts"][:, 0].max()) for p in pls)
         lengths[mid] = L
         if limits.max_table_len is not None and L > limits.max_table_len + edge_tol:
             V.append(Violation("limit_length", f"length {L:.3f} > max_table_len={limits.max_table_len}", mid))
-        polys = [Polygon(pl["vertices"]) for _, pl in pls]
-        for k, poly in enumerate(polys):
-            if not poly.is_valid:
-                polys[k] = poly.buffer(0)
-        tree = STRtree(polys)
-        shrink = None if strict else [p.buffer(-tol / 2.0, join_style="mitre") for p in polys]
-        for a_idx, poly in enumerate(polys):
-            for b_idx in tree.query(poly):
-                b_idx = int(b_idx)
-                if b_idx <= a_idx:
+        max_overlap = max(max_overlap, _check_overlaps(pls, mid, strict, tol, V))
+    stats["overlap_time_s"] = round(time.perf_counter() - t_ov, 4)
+
+    # --- exact order ------------------------------------------------------------------------------------
+    for s in sorted(set(produced) | {s for s, q in instance.order.items() if q > 0}):
+        got, want = produced.get(s, 0), instance.order.get(s, 0)
+        if got != want:
+            why = "not ordered" if want <= 0 else ("shortage" if got < want else "surplus")
+            V.append(Violation("order", f"size {s}: cut {got} != ordered {want} ({why})"))
+    stats.update({"max_vertex_err_mm": worst_vertex_err, "max_overlap_area_mm2": max_overlap,
+                  "marker_lengths_mm": lengths, "n_pieces": n_pieces, "nan": nan_seen})
+
+
+def _check_overlaps(pls: list[dict[str, Any]], mid: int, strict: bool, tol: float, V: list[Violation]) -> float:
+    """Append overlap violations of one marker; return the largest intersection area seen."""
+    polys = []
+    for p in pls:
+        g = Polygon(p["verts"])
+        if not g.is_valid:
+            g = shapely.make_valid(g)
+        polys.append(g)
+    arr = np.empty(len(polys), dtype=object)
+    arr[:] = polys
+    tree = STRtree(arr)
+    pairs = tree.query(arr, predicate="intersects")
+    mask = pairs[0] < pairs[1]
+    ia, ib = pairs[0][mask], pairs[1][mask]
+    if len(ia) == 0:
+        return 0.0
+    thr = STRICT_AREA_MM2 if strict else OFFICIAL_AREA_MM2
+    shrunk: dict[int, Any] = {}
+    n_bad, worst = 0, 0.0
+    # chunked, and stop once the report is full: a hopeless marker (100k overlapping pairs) must not cost minutes
+    for lo in range(0, len(ia), 4096):
+        ca, cb = ia[lo:lo + 4096], ib[lo:lo + 4096]
+        areas = shapely.area(shapely.intersection(arr[ca], arr[cb]))
+        worst = max(worst, float(areas.max()))
+        for c in np.nonzero(areas > thr)[0]:
+            a, b = int(ca[c]), int(cb[c])
+            if not strict:
+                for k in (a, b):
+                    if k not in shrunk:
+                        shrunk[k] = polys[k].buffer(-tol / 2.0, join_style="mitre")
+                if shrunk[a].intersection(shrunk[b]).area <= OFFICIAL_AREA_MM2:
                     continue
-                other = polys[b_idx]
-                if not poly.intersects(other):
-                    continue
-                inter = poly.intersection(other).area
-                max_overlap = max(max_overlap, inter)
-                bad = inter > STRICT_AREA_MM2 if strict else shrink[a_idx].intersection(shrink[b_idx]).area > 1e-9
-                if bad:
-                    pa, pb = pls[a_idx][1], pls[b_idx][1]
-                    V.append(Violation("overlap", f"overlap {inter:.6g} mm^2 between set {pa['set_id']} "
-                                                  f"{pa['size']}:{pa['piece_id']} and set {pb['set_id']} "
-                                                  f"{pb['size']}:{pb['piece_id']}", mid, int(pa["set_id"])))
-    for s in set(produced) | {s for s, q in instance.order.items() if q > 0}:
-        if produced.get(s, 0) != instance.order.get(s, 0):
-            V.append(Violation("order", f"size {s}: cut {produced.get(s, 0)} != ordered {instance.order.get(s, 0)}"))
-    metrics = compute_metrics(instance, doc, processing_time_s) if not any(v.code == "format" for v in V) else {}
-    stats = {"strict": strict, "tol_mm": tol, "max_vertex_err_mm": worst_vertex_err,
-             "max_overlap_area_mm2": max_overlap, "marker_lengths_mm": lengths}
-    return CheckReport(not V, V, metrics, stats)
+            n_bad += 1
+            if n_bad <= MAX_OVERLAP_REPORTED:
+                pa, pb = pls[a], pls[b]
+                V.append(Violation("overlap", f"overlap {areas[c]:.6g} mm^2 between set {pa['set_id']} "
+                                              f"{pa['size']}:{pa['piece_id']} and set {pb['set_id']} "
+                                              f"{pb['size']}:{pb['piece_id']}", mid, int(pa["set_id"])))
+        if n_bad > MAX_OVERLAP_REPORTED:
+            V.append(Violation("overlap", f"more overlapping pairs exist (stopped after {n_bad})", mid))
+            break
+    return worst
 
 
 def main(argv: list[str] | None = None) -> int:
