@@ -252,6 +252,11 @@ class _Opts:
     warm: bool = True                      # slots: warm-start every polish nest from the best layout so far
     polish_allow_s: float = 0.8            # kept after the polish for the re-MILP + incumbent refresh (cap 6 % B)
     slp_min_share: float = 0.10            # SLP only on markers with at least this share of the plan's fabric
+    # ---- round 3.2: dual-plan polish (successive halving over the two best plans) ----
+    polish_dual: bool = False              # False = the R3 single-stage polish of the leading plan only
+    dual_gap: float = 0.03                 # runner-up real fabric within this share of the leader's
+    dual_frac: float = 0.4                 # share of the polish window spent on stage A (both plans' markers)
+    dual_min_stage_s: float = 2.0          # each stage needs at least this many seconds, else single stage
 
     @staticmethod
     def parse(options: Mapping[str, Any] | None) -> "_Opts":
@@ -690,16 +695,21 @@ class _Run:
     def leading_plan(self) -> tuple[Any, str] | None:
         """The plan phase 3 polishes: least real fabric among the plans whose columns were all measured by an
         engine; any plan with valid layouts when there is none."""
-        best, best_rank = None, None
+        ranked = self.ranked_plans()
+        return (ranked[0][2], ranked[0][3]) if ranked else None
+
+    def ranked_plans(self) -> list[tuple[tuple, float, Any, str]]:
+        """Plans with valid layouts, best first: (rank, real fabric, plan, label); rank = (not all measured, fabric).
+        Stable: ties keep the candidate order, so [0] is what leading_plan always returned."""
+        rows = []
         for plan, lab in self.cands:
             f = self.plan_real_fabric(plan)
             if f is None:
                 continue
             all_meas = all(ratio_key(pm.ratio) in self.measured for pm in plan.markers)
-            rank = (not all_meas, f)
-            if best_rank is None or rank < best_rank:
-                best, best_rank = (plan, lab), rank
-        return best
+            rows.append(((not all_meas, f), f, plan, lab))
+        rows.sort(key=lambda r: r[0])
+        return rows
 
     def assemble(self, plan: Any, label: str) -> Solution:
         markers = []
@@ -974,6 +984,148 @@ class _Run:
         self.phases["feedback"] = info
 
     # ----- phase 3: polish -----
+    def _plan_rows(self, plan: Any) -> list[tuple[dict[str, int], int, Any]]:
+        """(ratio, plies, current layout) per distinct marker ratio of the plan (select_polish_targets input)."""
+        agg: dict[tuple, list[Any]] = {}
+        for pm in plan.markers:
+            k = ratio_key(pm.ratio)
+            if k in agg:
+                agg[k][1] += int(sum(pm.spreads))
+            else:
+                agg[k] = [{s: int(c) for s, c in k}, int(sum(pm.spreads)), self.layouts[k]]
+        return [(r, h, lay) for r, h, lay in agg.values()]
+
+    def _heaviest(self, rows: list[tuple[dict[str, int], int, Any]]) -> tuple | None:
+        best, bw = None, -1.0
+        for r, h, _lay in rows:
+            k = ratio_key(r)
+            w = h * self.length.get(k, 0.0)
+            if w > bw:
+                best, bw = k, w
+        return best
+
+    def _dual_runner_up(self, plan: Any, lab: str, window: float, slots: bool,
+                        dual: dict[str, Any]) -> tuple[Any, str] | None:
+        """The close runner-up whose heaviest marker differs from the leader's (None = single-stage polish).
+        Fills `dual` with the reason / gap."""
+        if not slots:
+            dual["reason"] = "race impl"
+            return None
+        if window < float(self.opts.dual_min_stage_s) / max(1e-9, min(float(self.opts.dual_frac), 1.0 - float(self.opts.dual_frac))):
+            dual["reason"] = "window too short"
+            return None
+        ranked = self.ranked_plans()
+        if len(ranked) < 2 or ranked[0][2] is not plan or ranked[0][0][0]:
+            dual["reason"] = "no fully measured leader"
+            return None
+        f1 = ranked[0][1]
+        heavy1 = self._heaviest(self._plan_rows(plan))
+        dual["leader_fabric_mm"] = round(f1, 3)
+        for rank, f2, plan2, lab2 in ranked[1:]:
+            if rank[0]:
+                break                                  # sorted: the rest has unmeasured columns
+            gap = (f2 - f1) / f1 if f1 > 0 else 0.0
+            if gap > float(self.opts.dual_gap):
+                dual["reason"] = "runner-up too far"
+                dual["gap"] = round(gap, 5)
+                return None
+            if self._heaviest(self._plan_rows(plan2)) != heavy1:
+                dual["gap"] = round(gap, 5)
+                dual["runner_up_fabric_mm"] = round(f2, 3)
+                return plan2, lab2
+        dual.setdefault("reason", "no runner-up with a different heaviest marker")
+        return None
+
+    @staticmethod
+    def _dual_union(rows1: list[tuple[dict[str, int], int, Any]],
+                    rows2: list[tuple[dict[str, int], int, Any]]) -> list[tuple[dict[str, int], int, Any]]:
+        """Markers of both plans merged by ratio: plies = max of the two, layout = the shared incumbent, so the
+        target weight is the max over the plans of plies x incumbent length."""
+        merged: dict[tuple, list[Any]] = {}
+        for r, h, lay in list(rows1) + list(rows2):
+            k = ratio_key(r)
+            if k in merged:
+                merged[k][1] = max(merged[k][1], h)
+            else:
+                merged[k] = [r, h, lay]
+        return [(r, h, lay) for r, h, lay in merged.values()]
+
+    def _dual_rerank(self, dual: dict[str, Any]) -> None:
+        """After stage A: re-measure the plan set (real lengths changed). Adds the measured-only plan like
+        post_milp does (it may mix markers of both plans); guarded, never raises."""
+        try:
+            np_ = cop.plan_measured_only(self.inst, self.columns(), self.eff, self.real_lengths(),
+                                         strategy="measured_only_dual")
+            if np_ is not None:
+                dual["milp_added"] = bool(self.add_cand(np_, "measured_only+dual"))
+        except Exception as exc:  # noqa: BLE001
+            self.err("plan_measured_only (dual)", exc)
+            dual["milp_error"] = f"{type(exc).__name__}: {exc}"
+        ranked = self.ranked_plans()
+        dual["ranking_after"] = [{"plan": r[3], "fabric_mm": round(r[1], 3)} for r in ranked[:3]]
+
+    def _polish_stage(self, rows: list[tuple[dict[str, int], int, Any]], slots: bool, t_from: float, t_to: float,
+                      info: dict[str, Any]) -> dict[str, Any]:
+        """One polish call on `rows` between t_from and t_to (seconds since t0); adopts every improved layout
+        through self.adopt and folds the outcome into `info` (adopted / gains_mm / rejected / log / ...)."""
+        if slots:     # round 3: every marker of the plan above polish_min_share, heaviest first
+            targets = _polish.select_polish_targets(rows, max_targets=max(1, len(rows)),
+                                                    second_min_share=float(self.opts.polish_min_share))
+        else:
+            targets = _polish.select_polish_targets(rows, max_targets=int(self.opts.polish_targets))
+        tinfo = [{"ratio": ratio_str(t.ratio), "plies": t.plies, "incumbent_mm": round(
+            marker_length(t.incumbent.placements), 3)} for t in targets]
+        info.setdefault("targets", tinfo)
+        st: dict[str, Any] = {"start_s": round(t_from, 3), "end_s": round(t_to, 3), "targets": tinfo,
+                              "adopted": [], "gains_mm": {}}
+        out = None
+        if targets:
+            try:
+                common = dict(deadline=self.abs_deadline(t_to), time_budget_s=t_to - t_from,
+                              total_workers=self.opts.workers, seed=self.seed, deep=self.profile == "deep",
+                              sep_mm=self.opts.sep_mm, max_len=self.eff.max_table_len,
+                              custom_piece_angles=self.custom_check, cache=self.cache,
+                              expl_frac=self.opts.expl_frac)
+                if slots:
+                    out = _call_flex(_polish.polish_slots, self.inst, targets, self.mode, conc=self.conc,
+                                     warm=bool(self.opts.warm), own_frac=float(self.opts.polish_own_frac),
+                                     pool_min_share=float(self.opts.polish_pool_min_share), **common)
+                else:
+                    out = _call_flex(_polish.polish_plan, self.inst, targets, self.mode,
+                                     race_n=int(self.opts.race_n), **common)
+            except Exception as exc:  # noqa: BLE001 - the scout layouts stay the incumbents
+                self.err("polish_plan", exc)
+                st["error"] = info["error"] = f"{type(exc).__name__}: {exc}"
+        if out is not None:
+            log = list(getattr(out, "log", []) or [])
+            info.setdefault("log", []).extend(log)
+            st["log_n"] = len(log)
+            rep = {ratio_str(dict(k)): round(float(v), 3) for k, v in (getattr(out, "gains_mm", {}) or {}).items()}
+            info.setdefault("reported_gains_mm", {}).update(rep)
+            est = getattr(_polish, "polish_gain_estimate", None)
+            if est is not None:
+                try:
+                    e = est(targets, getattr(out, "gains_mm", {}) or {})
+                    info["fabric_saved_estimate"] = info.get("fabric_saved_estimate", 0.0) + e
+                except Exception as exc:  # noqa: BLE001 - a report field only
+                    self.err("polish_gain_estimate", exc)
+            for t in targets:
+                res = (getattr(out, "best", {}) or {}).get(t.key)
+                if res is None:
+                    continue
+                before = self.length.get(t.key)
+                name = ratio_str(t.ratio)
+                if self.adopt(t.key, t.ratio, res, "polish"):
+                    gain = (before or 0.0) - self.length[t.key]
+                    info["gains_mm"][name] = round(info["gains_mm"].get(name, 0.0) + gain, 3)
+                    st["gains_mm"][name] = round(gain, 3)
+                    if name not in info["adopted"]:
+                        info["adopted"].append(name)
+                    st["adopted"].append(name)
+                else:
+                    info["rejected"].append(name)
+        return st
+
     def polish_phase(self) -> None:
         if not self.opts.polish or not self.cands:
             return
@@ -994,65 +1146,39 @@ class _Run:
             self.phases["polish"] = {"skipped": "no time", "start_s": round(start, 3), "end_s": round(end, 3)}
             return
         self.emit("phase", name="polish", start_s=round(start, 3), end_s=round(end, 3), plan=lab)
-        agg: dict[tuple, list[Any]] = {}
-        for pm in plan.markers:
-            k = ratio_key(pm.ratio)
-            if k in agg:
-                agg[k][1] += int(sum(pm.spreads))
-            else:
-                agg[k] = [{s: int(c) for s, c in k}, int(sum(pm.spreads)), self.layouts[k]]
         slots = str(self.opts.polish_impl) == "slots"
         info: dict[str, Any] = {"plan": lab, "start_s": round(start, 3), "end_s": round(end, 3),
                                 "impl": "slots" if slots else "race", "race_n": self.opts.race_n, "gains_mm": {},
                                 "adopted": [], "rejected": []}
+        dual: dict[str, Any] = {"used": False}
+        info["dual"] = dual
         with self.timed("polish_s"):
-            rows = [(r, h, lay) for r, h, lay in agg.values()]
-            if slots:     # round 3: every marker of the plan above polish_min_share, heaviest first
-                targets = _polish.select_polish_targets(rows, max_targets=max(1, len(rows)),
-                                                        second_min_share=float(self.opts.polish_min_share))
+            rows = self._plan_rows(plan)
+            second = self._dual_runner_up(plan, lab, end - start, slots, dual) if self.opts.polish_dual else None
+            if second is None:
+                if not self.opts.polish_dual:
+                    dual["reason"] = "off"
+                self._polish_stage(rows, slots, start, end, info)
             else:
-                targets = _polish.select_polish_targets(rows, max_targets=int(self.opts.polish_targets))
-            info["targets"] = [{"ratio": ratio_str(t.ratio), "plies": t.plies, "incumbent_mm": round(
-                marker_length(t.incumbent.placements), 3)} for t in targets]
-            out = None
-            if targets:
-                try:
-                    common = dict(deadline=self.abs_deadline(end), time_budget_s=end - start,
-                                  total_workers=self.opts.workers, seed=self.seed, deep=self.profile == "deep",
-                                  sep_mm=self.opts.sep_mm, max_len=self.eff.max_table_len,
-                                  custom_piece_angles=self.custom_check, cache=self.cache,
-                                  expl_frac=self.opts.expl_frac)
-                    if slots:
-                        out = _call_flex(_polish.polish_slots, self.inst, targets, self.mode, conc=self.conc,
-                                         warm=bool(self.opts.warm), own_frac=float(self.opts.polish_own_frac),
-                                         pool_min_share=float(self.opts.polish_pool_min_share), **common)
-                    else:
-                        out = _call_flex(_polish.polish_plan, self.inst, targets, self.mode,
-                                         race_n=int(self.opts.race_n), **common)
-                except Exception as exc:  # noqa: BLE001 - the scout layouts stay the incumbents
-                    self.err("polish_plan", exc)
-                    info["error"] = f"{type(exc).__name__}: {exc}"
-            if out is not None:
-                info["log"] = list(getattr(out, "log", []) or [])
-                info["reported_gains_mm"] = {ratio_str(dict(k)): round(float(v), 3)
-                                             for k, v in (getattr(out, "gains_mm", {}) or {}).items()}
-                est = getattr(_polish, "polish_gain_estimate", None)
-                if est is not None:
-                    try:
-                        info["fabric_saved_estimate"] = est(targets, getattr(out, "gains_mm", {}) or {})
-                    except Exception as exc:  # noqa: BLE001 - a report field only
-                        self.err("polish_gain_estimate", exc)
-                for t in targets:
-                    res = (getattr(out, "best", {}) or {}).get(t.key)
-                    if res is None:
-                        continue
-                    before = self.length.get(t.key)
-                    if self.adopt(t.key, t.ratio, res, "polish"):
-                        gain = (before or 0.0) - self.length[t.key]
-                        info["gains_mm"][ratio_str(t.ratio)] = round(gain, 3)
-                        info["adopted"].append(ratio_str(t.ratio))
-                    else:
-                        info["rejected"].append(ratio_str(t.ratio))
+                plan2, lab2 = second
+                union = self._dual_union(rows, self._plan_rows(plan2))
+                end_a = start + float(self.opts.dual_frac) * (end - start)
+                dual.update(used=True, plan=lab, leader_before=lab, runner_up=lab2)
+                self.emit("phase", name="polish_dual_a", start_s=round(start, 3), end_s=round(end_a, 3),
+                          plan=lab, runner_up=lab2)
+                dual["stage_a"] = self._polish_stage(union, slots, start, end_a, info)
+                self._dual_rerank(dual)
+                lead2 = self.leading_plan()
+                plan_b, lab_b = lead2 if lead2 is not None else (plan, lab)
+                dual["leader_after"] = lab_b
+                dual["switched"] = lab_b != lab
+                start_b = self.elapsed()
+                if end - start_b < 1.0:
+                    dual["stage_b"] = {"skipped": "no time", "start_s": round(start_b, 3), "end_s": round(end, 3)}
+                else:
+                    self.emit("phase", name="polish_dual_b", start_s=round(start_b, 3), end_s=round(end, 3),
+                              plan=lab_b)
+                    dual["stage_b"] = self._polish_stage(self._plan_rows(plan_b), slots, start_b, end, info)
         self.phases["polish"] = info
         self.emit("polish_done", adopted=info["adopted"], gains_mm=info["gains_mm"])
 
