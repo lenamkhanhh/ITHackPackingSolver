@@ -201,6 +201,60 @@ def concurrency_plan(workers: int, parallel: int = 0) -> tuple[int, int]:
     return conc, max(1, workers // conc)
 
 
+MIN_PROJ_FACTOR = 0.5       # a projection never shortens a marker by more than half
+DEFAULT_SCOUT_T_S = 1.0     # nest time assumed for a layout that does not say how long it was nested
+
+
+def projected_lengths(rows: list[tuple[Mapping[str, int], int, float, float | None]],
+                      model_eff: Callable[[Mapping[str, int], float], float], window_s: float,
+                      conc: int) -> list[tuple[float, float]]:
+    """Per row (ratio, plies, length, t_meas): (projected length, extra polish seconds T_m).
+
+    T_m follows the slot logic of the polish: a marker cannot run longer than the window W and a share
+    s_m = plies * L / sum(plies * L) of the `conc` slots, so T_m = min(W, s_m * conc * W). The projected length is
+    L * model_eff(ratio, t) / model_eff(ratio, t + T_m) (efficiency ~ 1 / length), the model being the learning
+    curve without the observed override. Pure; no growth (factor <= 1), at most MIN_PROJ_FACTOR shrink; a missing
+    t_meas counts as DEFAULT_SCOUT_T_S; a model error or a non-positive efficiency leaves the row real."""
+    W = max(0.0, float(window_s))
+    tot = sum(max(0, int(h)) * max(0.0, float(L)) for _, h, L, _ in rows)
+    out: list[tuple[float, float]] = []
+    for ratio, plies, length, t_meas in rows:
+        L = float(length)
+        share = (max(0, int(plies)) * max(0.0, L) / tot) if tot > 0 else 0.0
+        T = min(W, share * max(1, int(conc)) * W)
+        proj = L
+        if T > 0.0 and L > 0.0:
+            t0 = float(t_meas) if t_meas is not None and float(t_meas) > 0.0 else DEFAULT_SCOUT_T_S
+            try:
+                e0, e1 = float(model_eff(ratio, t0)), float(model_eff(ratio, t0 + T))
+                if e0 > 0.0 and e1 > 0.0:
+                    proj = L * min(1.0, max(MIN_PROJ_FACTOR, e0 / e1))
+            except Exception:  # noqa: BLE001 - a broken model must not break the ranking
+                proj = L
+        out.append((proj, T))
+    return out
+
+
+def projected_fabric(rows: list[tuple[Mapping[str, int], int, float, float | None]],
+                     model_eff: Callable[[Mapping[str, int], float], float], window_s: float, conc: int) -> float:
+    """sum plies x projected length (see projected_lengths). With window_s <= 0 this is the real fabric."""
+    return sum(max(0, int(r[1])) * p for r, (p, _) in zip(rows, projected_lengths(rows, model_eff, window_s, conc)))
+
+
+def layout_nest_time(res: Any) -> float | None:
+    """Seconds a layout was nested for: the engine's spyrrow budget, else the requested time, else time_s.
+    (A layout inside the scout/feedback phases comes from ONE cold nest, so its last budget is its whole history;
+    the polish chains are only built after the leader is chosen.)"""
+    meta = getattr(res, "meta", None) or {}
+    for v in (meta.get("spyrrow_budget_s"), meta.get("requested_time_s"), getattr(res, "time_s", None)):
+        try:
+            if v is not None and float(v) > 0.0:
+                return float(v)
+        except (TypeError, ValueError):
+            continue
+    return None
+
+
 def _call_flex(fn: Callable[..., Any], *args: Any, **kw: Any) -> Any:
     """Call `fn`, dropping keyword arguments its signature does not know (a module that has not added an optional
     parameter yet must not break the pipeline)."""
@@ -257,6 +311,9 @@ class _Opts:
     dual_gap: float = 0.03                 # runner-up real fabric within this share of the leader's
     dual_frac: float = 0.4                 # share of the polish window spent on stage A (both plans' markers)
     dual_min_stage_s: float = 2.0          # each stage needs at least this many seconds, else single stage
+    # ---- round 3.2: projected ranking of the plans for the polish ----
+    lead_rank: str = "real"                # plan whose markers get the polish: "real" = least scout fabric (R3);
+    #                                        "projected" = least fabric expected AFTER the polish (surrogate curve)
 
     @staticmethod
     def parse(options: Mapping[str, Any] | None) -> "_Opts":
@@ -695,21 +752,67 @@ class _Run:
     def leading_plan(self) -> tuple[Any, str] | None:
         """The plan phase 3 polishes: least real fabric among the plans whose columns were all measured by an
         engine; any plan with valid layouts when there is none."""
-        ranked = self.ranked_plans()
+        ranked = self.ranked_plans(record=True)
         return (ranked[0][2], ranked[0][3]) if ranked else None
 
-    def ranked_plans(self) -> list[tuple[tuple, float, Any, str]]:
-        """Plans with valid layouts, best first: (rank, real fabric, plan, label); rank = (not all measured, fabric).
-        Stable: ties keep the candidate order, so [0] is what leading_plan always returned."""
+    def ranked_plans(self, record: bool = False) -> list[tuple[tuple, float, Any, str]]:
+        """Plans with valid layouts, best first: (rank, real fabric, plan, label); rank = (not all measured, f) with
+        f = real fabric, or the projected post-polish fabric when lead_rank == "projected" (R3.2 P2; a plan without
+        a projection ranks by its real fabric). Stable: ties keep the candidate order, so with lead_rank "real" [0]
+        is what leading_plan always returned. record=True writes phases["lead"] (the first call; later ones go to
+        phases["lead"]["after"])."""
+        projected = str(getattr(self.opts, "lead_rank", "real")) == "projected"
         rows = []
+        rows_info: list[dict[str, Any]] = []
         for plan, lab in self.cands:
             f = self.plan_real_fabric(plan)
             if f is None:
                 continue
             all_meas = all(ratio_key(pm.ratio) in self.measured for pm in plan.markers)
-            rows.append(((not all_meas, f), f, plan, lab))
+            pf = self.plan_projected_fabric(plan) if (projected or record) else None
+            rank_f = pf if (projected and pf is not None) else f
+            rows.append(((not all_meas, rank_f), f, plan, lab))
+            rows_info.append({"plan": lab, "all_measured": all_meas, "real_mm": round(f, 3),
+                              "projected_mm": round(pf, 3) if pf is not None else None, "_rank": (not all_meas, rank_f)})
         rows.sort(key=lambda r: r[0])
+        if record:
+            rows_info.sort(key=lambda r: r["_rank"])
+            for r in rows_info:
+                r.pop("_rank", None)
+            rec = {"rank": "projected" if projected else "real", "window_s": round(self.polish_window_s(), 3),
+                   "conc": self.conc, "chosen": rows[0][3] if rows else None, "top": rows_info[:3]}
+            if "lead" in self.phases:
+                self.phases["lead"]["after"] = rec
+            else:
+                self.phases["lead"] = rec
         return rows
+
+    def polish_window_s(self) -> float:
+        """Seconds the polish will have when it starts now: nest_end - allow - elapsed (as in polish_phase)."""
+        allow = min(float(self.opts.polish_allow_s), 0.06 * self.budget)
+        return max(0.0, self.nest_end - allow - self.elapsed())
+
+    def plan_projected_fabric(self, plan: Any) -> float | None:
+        """Fabric the plan is expected to reach after the polish (projected_fabric over its distinct markers);
+        None when a marker has no valid layout or the surrogate has no `model_eff`."""
+        model_eff = getattr(self.surrogate, "model_eff", None)
+        if model_eff is None:
+            return None
+        agg: dict[tuple, list[Any]] = {}
+        for pm in plan.markers:
+            k = ratio_key(pm.ratio)
+            if k not in self.length or not self.colchk[k][0]:
+                return None
+            if k in agg:
+                agg[k][1] += int(sum(pm.spreads))
+            else:
+                agg[k] = [{s: int(c) for s, c in k}, int(sum(pm.spreads)), self.length[k],
+                          layout_nest_time(self.layouts.get(k))]
+        try:
+            return projected_fabric([tuple(r) for r in agg.values()], model_eff, self.polish_window_s(), self.conc)
+        except Exception as exc:  # noqa: BLE001 - the ranking falls back to the real fabric
+            self.err("projected_fabric", exc)
+            return None
 
     def assemble(self, plan: Any, label: str) -> Solution:
         markers = []
