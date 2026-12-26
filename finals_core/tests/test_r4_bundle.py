@@ -105,6 +105,22 @@ def test_splits_follow_the_symmetry_option():
     assert make_search("free_180").splits(key) == bs.phase_variants(dict(key), 4)       # free_180 unchanged
 
 
+@pytest.mark.parametrize("ratio", [{"S": 1}, {"M": 3}, {"XL": 1}])
+def test_single_class_ratio_with_the_one_variant_still_has_a_split(ratio):
+    """A/B1 regression: 9968 bundle_one_way with bundle_one_variant crashed the search (modulo by zero) on a ratio
+    whose only class is 'every set at 0'."""
+    key = ratio_key(ratio)
+    s = make_search("bundle_one_way", {"bundle_one_variant": True})
+    got = s.splits(key)
+    assert got
+    if sum(ratio.values()) == 1:             # one set: its only class is "at 0", nested as that split itself
+        assert got == [dict(key)]
+    for _ in range(4):                       # both variants come up in the first rounds; none may raise
+        task = s.make_task(key)
+        assert task is not None
+        assert task.variant == "one" or task.bundle_k in got
+
+
 def one_way_parent(search, key):
     res = nesting.shelf_nest(search.inst, NestRequest(ratio=dict(key), mode="one_way", time_s=1.0))
     res.meta = dict(res.meta or {}, solution=object(), sep_used=0.04, bundle_k=None)

@@ -320,8 +320,10 @@ class Search:
         ratio = dict(key)
         if self.mode == "bundle_one_way" and self.opt("bundle_sym", BUNDLE_SYM):
             covered = (dict(ratio),) if "one" in self.variants() else ()      # every set at 0 is nested as one_way
-            return symmetric_variants(ratio, 4, exclude=covered)
-        return phase_variants(ratio, 4)
+            # a ratio whose only class is "every set at 0" (one set, or one size) has nothing left after the
+            # exclusion: nest that split itself (A/B1: 9968 bundle crashed the search with a modulo by zero)
+            return symmetric_variants(ratio, 4, exclude=covered) or [dict(ratio)]
+        return phase_variants(ratio, 4) or [dict(ratio)]
 
     def choose_variant(self) -> str:
         """Two rounds over every variant, then the best average gets 3 of 4 nests."""
