@@ -81,7 +81,7 @@ Phép đo trên chỉ gồm 6 bộ khó hơn, sơ đồ 6 bộ và engine cũ, n
 - Nếu mọi sơ đồ phụ khít như sơ đồ tốt nhất, `free_180` mới lên khoảng 88,5 %. Phần lớn vải mất nằm trong lòng sơ đồ.
 - Sơ đồ dài và ghép khối: không lợi, xem nhánh `finals/bolt-long`, `docs/lab/long_marker.md`.
 - Cho sơ đồ tới 270 mảnh thay vì 170 (`one_way`, bundle, 10 bộ × seed 8 và 9): 85,89 → 85,69 %, −0,21 ± 0,10. Riêng 228, bộ gợi ra ý này, cũng giảm (−0,64 ± 0,55). Từng dòng: `gha_marker_cap.json`.
-- Xếp mảnh lớn trước (`finals/bolt-lns`, `docs/lab/lns.md`), tự thích nghi theo đơn, đo cả đơn ở `one_way` và bundle, 10 bộ × seed 10 và 11, 120/120 hợp lệ. Cùng thời gian mỗi lượt giác: −0,01 ± 0,08. Lượt dài gấp đôi: +0,07 ± 0,12. **Hòa, không bật.** Lợi lớn thấy ở từng sơ đồ của 9968 và 228 không còn khi vào cả đơn. Riêng `one_way` với lượt gấp đôi được +0,25 ± 0,13 (15/20), nhưng nhóm này chọn sau khi xem số nên đang đo lại bằng seed 12–15. Từng dòng: `gha_big_first_orders.json`.
+- Xếp mảnh lớn trước (`finals/bolt-lns`, `docs/lab/lns.md`), tự thích nghi theo đơn, đo cả đơn ở `one_way` và bundle, 10 bộ × seed 10 và 11, 120/120 hợp lệ. Cùng thời gian mỗi lượt giác: −0,01 ± 0,08. Lượt dài gấp đôi: +0,07 ± 0,12. **Hòa, không bật.** Lợi lớn thấy ở từng sơ đồ của 9968 và 228 không còn khi vào cả đơn. Riêng `one_way` với lượt gấp đôi được +0,25 ± 0,13 (15/20), nhưng nhóm này chọn sau khi xem số. Đo lại bằng seed 12–15: chỉ +0,07 ± 0,14 (21/40), không lặp lại. Từng dòng: `gha_big_first_orders.json`, `gha_big_first_one_way_retest.json`.
 
 Từng dòng: `gha_240_vs_285.json`, `gha_whole_order_20min.json`.
 
