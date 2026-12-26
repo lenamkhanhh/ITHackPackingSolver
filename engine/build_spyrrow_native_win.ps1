@@ -16,7 +16,8 @@ param(
     [int]$Jobs = 4,
     [string]$Patch = "",          # optional extra patch applied to the spyrrow checkout (after constructors.patch)
     [string]$SparrowDir = "",     # optional local sparrow checkout (a modified copy of rev b8ef0331), used via [patch]
-    [string]$Simd = "1"
+    [string]$Simd = "1",
+    [string]$TargetCpu = "x86-64-v3"   # "x86-64-v4" = AVX-512 variant (only for CPUs with avx512f/bw/vl)
 )
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -40,7 +41,7 @@ $features = "pyo3/extension-module"
 if ($Simd -eq "1") { $features += ",sparrow/simd"; $env:RUSTC_BOOTSTRAP = "1" }
 $env:CARGO_PROFILE_RELEASE_OPT_LEVEL = "3"; $env:CARGO_PROFILE_RELEASE_LTO = "fat"
 $env:CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1"; $env:CARGO_PROFILE_RELEASE_PANIC = "unwind"
-$env:RUSTFLAGS = "-C target-cpu=x86-64-v3 -C linker-flavor=lld-link"
+$env:RUSTFLAGS = "-C target-cpu=$TargetCpu -C linker-flavor=lld-link"
 Set-Location $Work
 rustc --version
 New-Item -ItemType Directory -Force $Out | Out-Null
