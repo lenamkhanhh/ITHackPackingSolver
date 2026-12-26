@@ -67,6 +67,19 @@ Dồn 900 giây cho **một** sơ đồ 6 bộ (`gha_single_marker_ceiling.json`
 
 Đã bật dòng in đậm cuối làm mặc định: thắng ở seed 0, rồi thắng lại ở seed 1 chưa từng xem. Từng dòng: `gha_concentration.json`, `gha_finisher_and_concentration_seed1.json`. Chi tiết nén cuối: [finisher.md](finisher.md). Hướng xếp tuần hoàn không đạt: [periodic.md](periodic.md).
 
+### Dồn mạnh hơn nữa: không cách nào hơn
+
+Cùng 10 bộ, `one_way` và `free_180`, seed 3, so với cấu hình đang bật (86,45 %). Từng dòng: `gha_concentration_round2.json`.
+
+| Cách | Chênh |
+|---|---|
+| Phạt nặng mỗi sơ đồ thêm vào | −0,04 ± 0,15 |
+| Lượt giác ngắn hơn nữa (~40 → ~63 lượt) | −0,22 ± 0,16 |
+| 10 seed đầu thay vì 6 | +0,08 ± 0,12 |
+| Chỉ giữ một bố cục để xếp tiếp | −0,17 ± 0,12 |
+
+Chỉnh thông số đã chững. Muốn tăng tiếp cần thêm sức tính (máy nhiều nhân hơn, thời gian dài hơn) hoặc một cách giác khác.
+
 ## Xếp tiếp bị từ chối trên rập lạ
 
 Engine nới đường viền theo khe rồi mới đơn giản hóa. Đổi khe thì hình đơn giản hóa cũng đổi một chút, nên đôi khi engine từ chối nạp lại chính bố cục của nó. Trên 10 bộ chính thức hiếm gặp (5 trong 836 lượt giác), nhưng trên FinalGarment-100 gặp ở 6 trong 23 đơn đầu, và bố cục bị bỏ thường là bản tốt nhất.
