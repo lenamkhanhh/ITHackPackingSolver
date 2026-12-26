@@ -48,6 +48,8 @@ class NestRequest:
     warm_start: list[Placement] | None = None      # optional initial layout of the same pieces
     spyrrow_kwargs: dict[str, Any] | None = None   # extra StripPackingConfig arguments (ablations), e.g.
     #                                                {"poly_simpl_tolerance": 0.0002, "early_termination": False}
+    expl_frac: float | None = None                 # round 2 (R2-G): None = total_computation_time only; else
+    #                                                exploration_time = round(frac * T), compression_time = rest
 
 
 @dataclass

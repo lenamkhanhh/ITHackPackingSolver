@@ -13,6 +13,8 @@ from .milp_planner import CutPlan, plan_signature, solve_cop_milp
 from .surrogate import Surrogate
 
 STRATEGY_NAMES = ("min_markers", "max_synergy_long", "high_eff_ratio", "balanced_factory", "single_size_baseline")
+# round 2: solve_order's default list (single_size_baseline stays available for ablations and as the fallback)
+DEFAULT_STRATEGIES = ("min_markers", "high_eff_ratio", "max_synergy_long", "balanced_factory")
 
 PIECES_PER_MARKER = 250        # practical cap of pieces in one marker (nesting time / readability)
 PRACTICAL_PLIES = 100
@@ -40,8 +42,11 @@ def _fit_sets(instance: Instance, surrogate: Surrogate, n: int) -> dict[str, int
     return ratio
 
 
-def propose_limits(instance: Instance, user: Limits, mode: str) -> tuple[Limits, dict[str, str]]:
-    """Proposed values for the limits the user left empty (+ a short reason per value). User values are kept."""
+def propose_limits(instance: Instance, user: Limits, mode: str, *,
+                   time_budget_s: float | None = None) -> tuple[Limits, dict[str, str]]:
+    """Proposed values for the limits the user left empty (+ a short reason per value). User values are kept.
+    Round 2 (R2-B): max_sets depends on time_budget_s (<= 25 s: about 6-8 sets / <= ~150-160 pieces; >= 60 s:
+    10-14 sets) and on pieces per set, total vertices and max_table_len."""
     sur = Surrogate(instance, mode)
     sizes = instance.sizes()
     total_sets = sum(int(instance.order[s]) for s in sizes) or 1
@@ -143,8 +148,9 @@ def _run(instance: Instance, strategy: str, columns: list[Column], limits: Limit
 
 
 def build_plans(instance: Instance, limits: Limits, surrogate: Surrogate,
-                strategies: tuple[str, ...] = STRATEGY_NAMES) -> list[CutPlan]:
-    """One feasible exact plan per strategy (>= 3 distinct plans for every dataset)."""
+                strategies: tuple[str, ...] = STRATEGY_NAMES, *, k_caps: list[int] | None = None) -> list[CutPlan]:
+    """One feasible exact plan per strategy (>= 3 distinct plans for every dataset).
+    Round 2 (R2-B): with k_caps (e.g. from k_scales), plans per (strategy, K cap) within limits.max_sets."""
     t0 = time.perf_counter()
     columns = generate_columns(instance, limits, surrogate)
     by_name: dict[str, CutPlan] = {}
@@ -182,8 +188,11 @@ def build_plans(instance: Instance, limits: Limits, surrogate: Surrogate,
 
 
 def replan_with_real(instance: Instance, strategy: str, columns: list[Column], limits: Limits,
-                     real_lengths: Mapping[tuple, float]) -> CutPlan | None:
-    """Re-solve one strategy with the real nested lengths (columns longer than max_table_len dropped)."""
+                     real_lengths: Mapping[tuple, float], *, pessimism_pp: float = 0.0,
+                     marker_cost_mm: float | None = None) -> CutPlan | None:
+    """Re-solve one strategy with the real nested lengths (columns longer than max_table_len dropped).
+    Round 2 (R2-B): unmeasured columns get est_eff - pessimism_pp / 100 (the pipeline passes 2.5); marker_cost_mm
+    overrides the strategy's marker cost (e.g. 0.002 * ideal for high_eff_ratio in feedback)."""
     cols: list[Column] = []
     for c in columns:
         L = real_lengths.get(c.key)
@@ -196,6 +205,24 @@ def replan_with_real(instance: Instance, strategy: str, columns: list[Column], l
         plan.notes["replanned"] = True
         plan.notes["n_real"] = sum(1 for c in cols if c.real_len is not None)
     return plan
+
+
+def k_scales(instance: Instance, limits: Limits, *, time_budget_s: float | None = None) -> list[int]:
+    """Round 2 (R2-B): small / medium / large K (max sets per marker) to try, within limits.max_sets, chosen from
+    the time budget, pieces per set, total vertices and max_table_len (bigger K is not assumed better). STUB."""
+    raise NotImplementedError
+
+
+def plan_measured_only(instance: Instance, columns: list[Column], limits: Limits, real_lengths: Mapping[tuple, float],
+                       *, marker_cost_mm: float = 0.0, time_limit_s: float = 0.5,
+                       strategy: str = "measured_only") -> CutPlan | None:
+    """Round 2 (R2-B): exact plan using ONLY columns with a real nested length (zero optimism). STUB."""
+    raise NotImplementedError
+
+
+def single_size_plan(instance: Instance, limits: Limits, surrogate: Surrogate) -> CutPlan | None:
+    """Round 2 (R2-B): one-size-per-marker exact plan; always available (max_sets = 1, single-size orders). STUB."""
+    raise NotImplementedError
 
 
 def suggest_ratio(instance: Instance, limits: Limits, surrogate: Surrogate) -> dict[str, int]:

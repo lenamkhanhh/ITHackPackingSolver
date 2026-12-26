@@ -72,6 +72,8 @@ class SolveResult:
     timings: dict[str, float]
     transparency: dict[str, Any]
     engine: dict[str, Any]
+    status: str = "OK"               # round 2: "OK" | "INFEASIBLE" | "UNKNOWN" (selection.classify_no_solution)
+    status_reason: str = ""
 
 
 # ---------------------------------------------------------------------------------------------------------------
