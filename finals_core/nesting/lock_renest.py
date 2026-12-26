@@ -87,6 +87,41 @@ def _path_b(instance: Instance, marker: Marker, locked: set[int], mode: str, sep
     return out  # type: ignore[return-value]
 
 
+def _path_c(instance: Instance, marker: Marker, locked: set[int], mode: str, sep: float, deadline: float,
+            set_angle: dict[int, int], custom: dict[str, int] | None) -> list[Placement]:
+    """Re-insertion descent from the input layout: take the free piece with the largest right edge out and put it
+    back at its bottom-left slot among all other pieces; keep the move only if its right edge gets smaller. Valid by
+    construction (every position is exact-checked) and never longer than the input."""
+    pls = marker.placements
+    pk = BLPacker(instance.W, sep, deadline=deadline)
+    idx = [pk.add(Polygon(p.vertices) if Polygon(p.vertices).is_valid else Polygon(p.vertices).buffer(0))
+           for p in pls]
+    cur = list(pls)
+    free = [i for i in range(len(pls)) if i not in locked]
+    for _ in range(4):
+        improved = False
+        for i in sorted(free, key=lambda k: -max(x for x, _ in cur[k].vertices)):
+            if time.perf_counter() > deadline:
+                return cur
+            old = cur[i]
+            right = max(x for x, _ in old.vertices)
+            piece = instance.piece(old.size, old.piece_id)
+            pk.remove(idx[i])
+            cand = [get_shape(piece, a) for a in _free_angles(mode, old, set_angle, custom, instance)]
+            sh, x, y = pk.place(cand, add=False)
+            if x + sh.w < right - 1e-6:
+                tx, ty = sh.tx_ty(x, y)
+                cur[i] = make_placement(piece, sh.angle, tx, ty, marker_id=old.marker_id, set_id=old.set_id)
+                pk.set(idx[i], sh.poly_at(x, y))
+                improved = True
+            else:
+                p0 = Polygon(old.vertices)
+                pk.set(idx[i], p0 if p0.is_valid else p0.buffer(0))
+        if not improved:
+            break
+    return cur
+
+
 def _path_a(instance: Instance, marker: Marker, locked: set[int], mode: str, warm: list[Placement], sep: float,
             time_s: float, seed: int, workers: int, set_angle: dict[int, int], custom: dict[str, int] | None,
             *, pin: bool = True) -> list[Placement]:
@@ -113,19 +148,24 @@ def _path_a(instance: Instance, marker: Marker, locked: set[int], mode: str, war
         piece = instance.piece(c[0], c[1])
         orient = [0.0, 180.0] if c[2] is None else [float(c[2])]
         items.append(sp.Item(cid(c), [(x, y) for x, y in piece.vertices], demand=d, allowed_orientations=orient))
-    inst = sp.StripPackingInstance(f"{instance.name}-renest", float(instance.W), items)
+    # sparrow keeps items >= min_items_separation away from the strip walls too, so an item touching x = 0 or
+    # y = 0 / W is "infeasible": work in a frame shifted by m (a hair more than the solver separation) and clamp
+    # the < 1 micron the solver may take back at the end.
+    s_c = 0.9 * sep
+    m = s_c + 0.001
+    inst = sp.StripPackingInstance(f"{instance.name}-renest", float(instance.W) + 2.0 * m, items)
 
     order = sorted(locked) + [i for i in range(n) if i not in locked]  # locked items FIRST (pin_first_n)
     placed = []
     for i in order:
         pl = warm[i]
-        placed.append(sp.PlacedItem(cid(classes[i]), (float(pl.tx), float(pl.ty)), float(pl.angle)))
-    width0 = marker_length(warm) + 2.0 * sep
+        placed.append(sp.PlacedItem(cid(classes[i]), (float(pl.tx) + m, float(pl.ty) + m), float(pl.angle)))
+    width0 = marker_length(warm) + 2.0 * m + s_c
     init = sp.StripPackingSolution(float(width0), placed)
     expl = max(1, int(round(0.3 * time_s)))
     cmpr = max(1, int(round(time_s)) - expl)
     cfg = sp.StripPackingConfig(total_computation_time=None, exploration_time=expl, compression_time=cmpr,
-                                min_items_separation=0.9 * sep, num_workers=max(1, min(int(workers), 2)),
+                                min_items_separation=s_c, num_workers=max(1, min(int(workers), 2)),
                                 seed=int(seed), early_termination=False)
     ov = {"pin_first_n": float(len(locked))} if pin else None
     sol = inst.solve(cfg, initial_solution=init, overrides=ov)
@@ -139,7 +179,7 @@ def _path_a(instance: Instance, marker: Marker, locked: set[int], mode: str, war
         lp = marker.placements[i]
         pool = pools[cid(classes[i])]
         for k, p in enumerate(pool):
-            if abs(p.translation[0] - lp.tx) < 1e-6 and abs(p.translation[1] - lp.ty) < 1e-6:
+            if abs(p.translation[0] - m - lp.tx) < 1e-6 and abs(p.translation[1] - m - lp.ty) < 1e-6:
                 pool.pop(k)
                 break
         else:
@@ -157,8 +197,15 @@ def _path_a(instance: Instance, marker: Marker, locked: set[int], mode: str, war
         if ang not in (0, 180):
             raise NestError(f"solver returned angle {p.rotation}")
         piece = instance.piece(old.size, old.piece_id)
-        out[i] = make_placement(piece, ang, p.translation[0], p.translation[1], marker_id=old.marker_id,
-                                set_id=old.set_id)
+        tx, ty = p.translation[0] - m, p.translation[1] - m
+        q = make_placement(piece, ang, tx, ty, marker_id=old.marker_id, set_id=old.set_id)
+        xs = [v[0] for v in q.vertices]
+        ys = [v[1] for v in q.vertices]
+        dx = -min(xs) if min(xs) < 0 else 0.0
+        dy = -min(ys) if min(ys) < 0 else (instance.W - max(ys) if max(ys) > instance.W else 0.0)
+        if dx or dy:  # clamp the micron the solver took back from the fabric edge (clearance stays > 0.017)
+            q = make_placement(piece, ang, tx + dx, ty + dy, marker_id=old.marker_id, set_id=old.set_id)
+        out[i] = q
     return out  # type: ignore[return-value]
 
 
@@ -208,16 +255,26 @@ def renest_with_locks(instance: Instance, marker: Marker, locked: Iterable[int],
         raise ValueError("cannot honour the locks (locked pieces overlap or break a mode rule): "
                          + "; ".join(v.message for v in rep.violations[:3]))
     best, info = out_b, {"engine": "bottom-left", "length_b": marker_length(out_b), "locked": len(lk)}
+    # Path C: descent from the input layout (needs the input itself to be valid; never longer than the input)
+    if check_one_marker(instance, marker.ratio, list(marker.placements), mode, custom,
+                        marker_id=marker.marker_id, spreads=marker.spreads).ok:
+        out_c = _path_c(instance, marker, lk, mode, sep, t0 + 0.8 * budget, set_angle, custom)
+        rep_c = check_one_marker(instance, marker.ratio, out_c, mode, custom, marker_id=marker.marker_id,
+                                 spreads=marker.spreads)
+        info["length_c"] = marker_length(out_c)
+        info["length_in"] = marker_length(marker.placements)
+        if rep_c.ok and info["length_c"] < info["length_b"] - 1e-6:
+            best, info["engine"] = out_c, "reinsert"
 
     if lk and pin_supported() and budget >= 3.0:
         try:
             left = max(2.0, budget - (time.perf_counter() - t0))
-            out_a = _path_a(instance, marker, lk, mode, out_b, sep, left, seed, workers, set_angle, custom)
+            out_a = _path_a(instance, marker, lk, mode, best, sep, left, seed, workers, set_angle, custom)
             ok = all(out_a[i] is marker.placements[i] for i in lk)
             rep_a = check_one_marker(instance, marker.ratio, out_a, mode, custom, marker_id=marker.marker_id,
                                      spreads=marker.spreads)
             info["length_a"] = marker_length(out_a)
-            if ok and rep_a.ok and info["length_a"] < info["length_b"] - 1e-6:
+            if ok and rep_a.ok and info["length_a"] < marker_length(best) - 1e-6:
                 best, info["engine"] = out_a, "spyrrow-pin"
         except Exception as exc:  # noqa: BLE001  (path B stays the answer)
             info["path_a_error"] = repr(exc)
@@ -230,5 +287,6 @@ def renest_with_locks(instance: Instance, marker: Marker, locked: Iterable[int],
                             [[x, y] for x, y in o.vertices], True)
     meta["renest"] = {**info, "time_s": time.perf_counter() - t0}
     return Marker(marker.marker_id, dict(marker.ratio), list(marker.spreads), best, meta)
+
 
 

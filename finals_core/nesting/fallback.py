@@ -78,7 +78,7 @@ class BLPacker:
         self.max_x = 0.0
 
     # obstacles ------------------------------------------------------------------------------------------
-    def add(self, poly: Polygon) -> None:
+    def add(self, poly: Polygon) -> int:
         if self.n == self._cap:
             self._cap *= 2
             box = np.zeros((self._cap, 4))
@@ -91,6 +91,15 @@ class BLPacker:
         self.polys[self.n] = poly
         self.n += 1
         self.max_x = max(self.max_x, b[2])
+        return self.n - 1
+
+    def remove(self, i: int) -> None:
+        """Take obstacle i out (its box moves far away; the slot stays so indices are stable)."""
+        self.box[i] = (-1e12, -1e12, -1e12 + 1.0, -1e12 + 1.0)
+
+    def set(self, i: int, poly: Polygon) -> None:
+        self.box[i] = poly.bounds
+        self.polys[i] = poly
 
     def _collides(self, poly: Polygon, x0: float, y0: float, w: float, h: float) -> bool:
         n, s = self.n, self.sep
@@ -112,6 +121,7 @@ class BLPacker:
             return 0.0, 0.0
         bx = self.box[:n]
         xs = np.unique(np.concatenate(([0.0], bx[:, 2] + s)))
+        xs = xs[xs >= 0.0]
         for x in xs:
             rel = (bx[:, 0] - s < x + w) & (bx[:, 2] + s > x)
             if not rel.any():
@@ -146,7 +156,7 @@ class BLPacker:
                 break
         return x, y
 
-    def place(self, shapes: Sequence[Shape], slide: bool = True) -> tuple[Shape, float, float]:
+    def place(self, shapes: Sequence[Shape], slide: bool = True, add: bool = True) -> tuple[Shape, float, float]:
         """Place the best of `shapes` (alternative angles of one piece). Returns (shape, x0, y0) of its bbox corner."""
         cands = []
         for sh in shapes:
@@ -160,7 +170,8 @@ class BLPacker:
         _, y, sh, x = cands[0]
         if slide and (self.deadline is None or time.perf_counter() < self.deadline):
             x, y = self._slide(sh, x, y)
-        self.add(sh.poly_at(x, y))
+        if add:
+            self.add(sh.poly_at(x, y))
         return sh, x, y
 
 
