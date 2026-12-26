@@ -4,7 +4,7 @@
 
     POST   /api/jobs             start a job (or queue it), returns {"id"}
     GET    /api/jobs/ID          state, queue position, best result so far (numbers only); the plans once ready
-    POST   /api/jobs/ID/finish   stop searching and keep the best complete plan found so far
+    POST   /api/jobs/ID/finish   stop searching; the job is ready a moment later with the plans found so far
     DELETE /api/jobs/ID          drop the job
 
 One job runs at a time and may use the whole machine. The page polls, so a public tunnel never has to hold a request
@@ -36,6 +36,7 @@ WEB = ROOT / "finals_web"
 MAX_BODY = 5_000_000
 MAX_WAITING = 8
 KEEP_S = 1800.0
+FINISH_S = 12.0                  # after "finish": time to complete the plans before the last incumbent is used instead
 OVERTIME_S = 45.0                # a worker still silent this long after its own time limit is stopped
 DONE = ("ready", "failed", "cancelled")
 
@@ -63,6 +64,7 @@ class Job:
     result: dict[str, Any] | None = None
     error: str | None = None
     nested: int = 0
+    finishing: bool = False
     proc: subprocess.Popen | None = None
 
 
@@ -110,8 +112,16 @@ class Jobs:
                 return job.state == "ready"
             if job.best is None:
                 return False
-            self._end(job, "ready", result={"plans": job.best["plans"], "stopped": True})
-        kill_tree(job.proc)
+            if not job.finishing:
+                job.finishing = True
+                try:
+                    job.proc.stdin.write("finish\n")
+                    job.proc.stdin.flush()
+                except OSError:
+                    pass                                      # already leaving: _follow settles the job
+                late = threading.Timer(FINISH_S, kill_tree, [job.proc])
+                late.daemon = True
+                late.start()
         return True
 
     def cancel(self, job: Job) -> None:
@@ -146,8 +156,8 @@ class Jobs:
         watchdog.daemon = True
         watchdog.start()
         try:
-            proc.stdin.write(body)
-            proc.stdin.close()
+            proc.stdin.write(body + "\n")
+            proc.stdin.flush()
             for line in proc.stdout:
                 self._event(job, json.loads(line))
         except (OSError, ValueError):
@@ -156,6 +166,7 @@ class Jobs:
             watchdog.cancel()
             kill_tree(proc)
             proc.wait()
+            proc.stdout.close()
         with self.lock:
             if job.state == "running":                        # ended without an answer
                 if job.best:
@@ -173,7 +184,7 @@ class Jobs:
             elif kind == "nested":
                 job.nested += 1
             elif kind == "done":
-                self._end(job, "ready", result=ev)
+                self._end(job, "ready", result={**ev, "stopped": job.finishing})
             elif kind == "error":
                 self._end(job, "failed", error=ev["message"])
 

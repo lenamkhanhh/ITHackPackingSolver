@@ -2,6 +2,7 @@
 valid) with an artificial seed-dependent shortfall, so the tests exercise the search and not spyrrow."""
 from __future__ import annotations
 
+import threading
 import time
 
 import pytest
@@ -115,6 +116,21 @@ def test_base_angle_is_exact_and_only_found_on_request(fake_engine):
 def test_single_marker_tries_many_seeds(fake_engine):
     marker, info = nest_single_marker(order({"S": 20, "M": 20}), {"S": 2, "M": 1}, "free_180", time_s=2.0, workers=4)
     assert info["valid"] and marker.n_sets == 3 and len({r.seed for r in fake_engine}) == len(fake_engine) > 2
+
+
+def test_stop_returns_complete_plans_at_once(monkeypatch):
+    stop = threading.Event()
+
+    def slow(instance, req):
+        time.sleep(0.1 if req.seed < 12 else 5.0)
+        return nesting.shelf_nest(instance, req)
+
+    monkeypatch.setattr(nesting, "nest_marker", slow)
+    threading.Timer(1.5, stop.set).start()
+    t = time.perf_counter()
+    res = solve(order({"S": 60, "M": 90, "L": 45}), budget=60.0, stop=stop)
+    assert time.perf_counter() - t < 4.0
+    assert len(res.plans) >= 3 and all(p.valid for p in res.plans)
 
 
 def test_engine_failure_still_gives_a_valid_plan(monkeypatch):

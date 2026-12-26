@@ -1,10 +1,12 @@
-"""One job in its own process: request JSON on stdin, one JSON event per line on stdout.
+"""One job in its own process: the request as one JSON line on stdin, one JSON event per line on stdout. A second line,
+"finish", ends the search: the plans found so far are completed and sent.
 
-A separate process is what makes a job stoppable: the nesting engine cannot be interrupted from Python.
+A separate process is what makes a job cancellable: the nesting engine cannot be interrupted from Python.
 """
 from __future__ import annotations
 
 import json
+import os
 import sys
 import threading
 from typing import Any
@@ -17,6 +19,7 @@ from .bridge import Request, RequestError, locked_marker, parse_request, web_pie
 
 _LOCK = threading.Lock()
 _OUT = sys.stdout
+STOP = threading.Event()
 
 
 def send(event: dict[str, Any]) -> None:
@@ -42,7 +45,7 @@ def solve(req: Request) -> None:
             send({"event": "nested"})
 
     res = solve_order(req.instance, req.mode, req.limits, profile="max", time_budget_s=req.seconds,
-                      custom_piece_angles=req.angles, progress=listen)
+                      custom_piece_angles=req.angles, progress=listen, stop=STOP)
     if not res.best.valid:
         why = "; ".join(res.best.check.get("violations", [])[:2])
         raise RequestError(f"Không tìm được kế hoạch đúng mọi giới hạn đã nhập. Hãy nới giới hạn. ({why})")
@@ -81,7 +84,8 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     _OUT, sys.stdout = sys.stdout, sys.stderr            # a stray print never corrupts the event stream
     try:
-        req = parse_request(json.load(sys.stdin))
+        req = parse_request(json.loads(sys.stdin.readline()))
+        threading.Thread(target=lambda: sys.stdin.readline().strip() == "finish" and STOP.set(), daemon=True).start()
         if req.find_theta:
             find_theta(req)
         {"solve": solve, "nest": nest}[req.task](req)
@@ -95,4 +99,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    code = main()
+    sys.stderr.flush()
+    os._exit(code)          # engine threads of a stopped search may still be running

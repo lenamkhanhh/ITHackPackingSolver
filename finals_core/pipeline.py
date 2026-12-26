@@ -203,7 +203,8 @@ class _Opts:
 class _Run:
     def __init__(self, instance: Instance, mode: str, limits: Limits | None, *, profile: str, seed: int,
                  custom_piece_angles: dict[str, int] | None, time_budget_s: float | None,
-                 progress: Callable[[dict[str, Any]], None] | None, options: Mapping[str, Any] | None):
+                 progress: Callable[[dict[str, Any]], None] | None, options: Mapping[str, Any] | None,
+                 stop: threading.Event | None = None):
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}, got {mode!r}")
         if time_budget_s is None:
@@ -221,6 +222,7 @@ class _Run:
         self.budget = float(time_budget_s)
         self.reserve = max(1.0, 0.10 * self.budget)
         self.progress = progress
+        self.stop = stop or threading.Event()
         self.opts = _Opts.parse(options)
         self.floor = self.opts.floor_s or (2 if self.budget >= 60 else 1)
         self.lock = threading.RLock()
@@ -783,7 +785,7 @@ class _Run:
                 for p in plans:
                     self.full_check(p)
         self.timings["check_s"] = time.perf_counter() - t
-        if plans and plans[0].valid and self.opts.slp and not self.fallback_used and self.left() > 0.5 * self.reserve + 1.5:
+        if plans and plans[0].valid and self.opts.slp and not self.stop.is_set() and not self.fallback_used and self.left() > 0.5 * self.reserve + 1.5:
             try:
                 better = self.slp_pass(plans[0])
             except Exception as exc:  # noqa: BLE001
@@ -829,7 +831,7 @@ class _Run:
 def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, profile: str = "demo_fast",
                 seed: int = 0, custom_piece_angles: dict[str, int] | None = None, time_budget_s: float | None = None,
                 progress: Callable[[dict[str, Any]], None] | None = None,
-                options: dict[str, Any] | None = None) -> SolveResult:
+                options: dict[str, Any] | None = None, stop: threading.Event | None = None) -> SolveResult:
     """Full cutting plan for one order. Always returns a strictly valid best plan (fallback when needed).
 
     `options` (ablation / benchmark knobs, all optional): sep_mm (float, default 0.02), workers (int, default
@@ -839,6 +841,8 @@ def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, 
     by side, default min(3, workers // 4)), floor_s (minimum nest seconds per column), feedback_rounds (default 2),
     full_check_all (bool, default True).
 
+    `stop` (profile "max"): set it from another thread to end the search now; the plans found so far are returned.
+
     `progress(event)` receives dicts {"event": name, "t": seconds, ...}: start, limits, plans, nest_batch,
     nest_start, nest_done, column_invalid, feedback, fallback, slp, error, done.
 
@@ -847,7 +851,7 @@ def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, 
     valid=False and the violations in `check`: callers must look at `best.valid`.
     """
     run = _Run(instance, mode, limits, profile=profile, seed=seed, custom_piece_angles=custom_piece_angles,
-               time_budget_s=time_budget_s, progress=progress, options=options)
+               time_budget_s=time_budget_s, progress=progress, options=options, stop=stop)
     try:
         try:
             if profile == "max":

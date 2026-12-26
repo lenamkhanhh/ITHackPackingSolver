@@ -355,8 +355,9 @@ class Search:
     def loop(self, pick: Callable[[], tuple | None], on_better: Callable[[], None]) -> None:
         """Keep every slot busy with the ratio `pick` names until the deadline."""
         running: dict[Future, Task] = {}
-        with ThreadPoolExecutor(max_workers=self.slots) as pool:
-            while True:
+        pool = ThreadPoolExecutor(max_workers=self.slots)
+        try:
+            while not self.run.stop.is_set():
                 while len(running) < self.slots and not self.converged():
                     key = pick()
                     task = self.make_task(key) if key is not None else None
@@ -367,7 +368,7 @@ class Search:
                     running[pool.submit(self.execute, task)] = task
                 if not running:
                     break
-                done, _ = wait(running, return_when=FIRST_COMPLETED)
+                done, _ = wait(running, timeout=0.3, return_when=FIRST_COMPLETED)      # wakes up to look at `stop`
                 improved = False
                 for f in done:
                     task = running.pop(f)
@@ -379,6 +380,8 @@ class Search:
                                   if e.best else None)
                 if improved:
                     on_better()
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)   # after `stop` the engine's threads run out on their own
 
     def converged(self) -> bool:
         """Processing time only breaks ties, so the search stops early only after a long stretch without any gain."""

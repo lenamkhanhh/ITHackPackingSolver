@@ -120,11 +120,14 @@ def test_finish_keeps_the_best_plan_and_the_queue_moves_on(base):
     first, second = start(base, request(seconds=200)), start(base, request(seconds=200))
     assert until(second, lambda v: "ahead" in v)["ahead"] == 1
     assert call(f"{second}/finish", "POST", {})[0] == 409
-    until(first, lambda v: v.get("best"))
+    until(first, lambda v: v.get("best") and v["nested"] >= 6)
     status, view = call(f"{first}/finish", "POST", {})
-    assert status == 200 and view["state"] == "ready" and view["result"]["stopped"]
-    inst, markers = core_markers(view["result"]["plans"][0])
-    assert check_solution(inst, Solution(markers).to_output_json(), "free_180").ok
+    assert status == 200
+    view = until(first, lambda v: v["state"] in server.DONE, server.FINISH_S + 5)
+    assert view["state"] == "ready" and view["result"]["stopped"] and len(view["result"]["plans"]) >= 3
+    for plan in view["result"]["plans"]:
+        inst, markers = core_markers(plan)
+        assert check_solution(inst, Solution(markers).to_output_json(), "free_180").ok
     until(second, lambda v: v["state"] == "running", 10)
     assert call(second, "DELETE")[1]["state"] == "cancelled"
 
