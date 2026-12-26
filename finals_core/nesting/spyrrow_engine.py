@@ -50,6 +50,16 @@ class NestRequest:
     #                                                {"poly_simpl_tolerance": 0.0002, "early_termination": False}
     expl_frac: float | None = None                 # round 2 (R2-G): None = total_computation_time only; else
     #                                                exploration_time = round(frac * T), compression_time = rest
+    warm_from: Any = None                          # round 3: an earlier NestResult of the same marker; its spyrrow
+    #                                                solution (`raw`) is the initial solution of this nest when the
+    #                                                items, the strip and the separation match (else a cold start)
+
+
+@dataclass
+class RawSolution:
+    """The engine's own solution object of a nest (warm start of a later nest of the same items, same process)."""
+    sol: Any                       # spyrrow.StripPackingSolution (not constructible from Python, only kept)
+    sig: tuple                     # (strip height, separation, items) it is valid for
 
 
 @dataclass
@@ -63,6 +73,7 @@ class NestResult:
     time_s: float
     engine: str                    # "spyrrow-pypi-0.10.0" | "spyrrow-patched" | "shelf-fallback" | ...
     meta: dict[str, Any] = field(default_factory=dict)
+    raw: RawSolution | None = field(default=None, repr=False, compare=False)   # round 3: warm-start handle
 
 
 # ---------------------------------------------------------------------------------------------- engine detection
@@ -266,12 +277,32 @@ def expl_split(budget_s: int, frac: float | None) -> tuple[int, int] | None:
     return expl, max(1, int(budget_s) - expl)
 
 
+def warm_signature(instance: Instance, specs: list[_Spec], sep: float) -> tuple:
+    """What a spyrrow solution is valid for: strip height, separation and the items (id, demand, angles)."""
+    return (round(float(instance.W) - 2.0 * Y_SAFETY_MM, 6), round(float(sep), 6),
+            tuple((s.item_id, int(s.demand), tuple(int(a) for a in s.angles)) for s in specs))
+
+
+def _warm_raw(req: NestRequest, sig: tuple) -> tuple[Any, str]:
+    """(spyrrow solution or None, why) for req.warm_from: only a solution of exactly the same items is used."""
+    src = req.warm_from
+    if src is None:
+        return None, ""
+    raw = getattr(src, "raw", src)
+    if not isinstance(raw, RawSolution) or raw.sol is None:
+        return None, "no engine solution"
+    if raw.sig != sig:
+        return None, "different items / strip / separation"
+    return raw.sol, "used"
+
+
 def _solve_once(sp: Any, instance: Instance, specs: list[_Spec], req: NestRequest, sep: float,
                 custom_warm: bool = True) -> tuple[list[Placement], dict[str, Any]]:
     safety = Y_SAFETY_MM
     items = [sp.Item(s.item_id, [tuple(v) for v in instance.piece(s.size, s.piece_id).vertices], s.demand,
                      [float(a) for a in s.angles]) for s in specs]
     inst = sp.StripPackingInstance(f"{instance.name}:{ratio_str(req.ratio)}", float(instance.W) - 2.0 * safety, items)
+    sig = warm_signature(instance, specs, sep)
     budget = max(1, int(round(req.time_s)))
     kw: dict[str, Any] = dict(min_items_separation=float(sep), total_computation_time=budget,
                               num_workers=max(1, int(req.workers)), seed=int(req.seed))
@@ -288,9 +319,20 @@ def _solve_once(sp: Any, instance: Instance, specs: list[_Spec], req: NestReques
     if req.warm_start and custom_warm:
         init, why = _warm_solution(sp, specs, req.warm_start, safety, sep)
         meta["warm_start"] = why
+    if init is None and req.warm_from is not None:
+        init, why = _warm_raw(req, sig)
+        meta["warm"] = why
     t0 = time.perf_counter()
     try:
-        sol = inst.solve(cfg, None, init) if init is not None else inst.solve(cfg)
+        try:
+            sol = inst.solve(cfg, None, init) if init is not None else inst.solve(cfg)
+        except ValueError as exc:
+            if init is None:
+                raise
+            # the engine refused the initial solution (it checks feasibility first, so almost no time is lost)
+            meta["warm"] = f"refused: {exc}"[:200]
+            init = None
+            sol = inst.solve(cfg)
     except BaseException as exc:  # pyo3 PanicException derives from BaseException
         if isinstance(exc, (KeyboardInterrupt, SystemExit)):
             raise
@@ -298,6 +340,7 @@ def _solve_once(sp: Any, instance: Instance, specs: list[_Spec], req: NestReques
     meta["spyrrow_s"] = time.perf_counter() - t0
     meta["spyrrow_width"] = float(sol.width)
     meta["spyrrow_density"] = float(sol.density)
+    meta["_raw"] = RawSolution(sol, sig)
     placed: dict[str, list[tuple[float, float, int]]] = defaultdict(list)
     for pi in sol.placed_items:
         tx, ty = pi.translation
@@ -324,6 +367,7 @@ def nest_marker(instance: Instance, req: NestRequest) -> NestResult:
         except NestError as exc:
             problems.append(f"attempt {attempt} (sep {sep}): {exc}")
             continue
+        raw = meta.pop("_raw", None)
         bad = check_marker_strict(instance, ratio, mode, pls, custom)
         if bad:
             problems.append(f"attempt {attempt} (sep {sep}): strict checker: {bad[:3]}")
@@ -335,7 +379,7 @@ def nest_marker(instance: Instance, req: NestRequest) -> NestResult:
                      "bundle_k": kk, "engine_info": engine_info()})
         return NestResult(ratio=ratio, mode=mode, length=length, efficiency=area / (length * instance.W),
                           placements=pls, feasible=req.max_len is None or length <= req.max_len,
-                          time_s=time.perf_counter() - t_start, engine=tag, meta=meta)
+                          time_s=time.perf_counter() - t_start, engine=tag, meta=meta, raw=raw)
     raise NestError(f"nest_marker failed for {instance.name} {ratio_str(ratio)} {mode}: " + " | ".join(problems))
 
 

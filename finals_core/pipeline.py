@@ -13,6 +13,12 @@ init -> scout (~30 %: unique columns of cop.DEFAULT_STRATEGIES) -> feedback (one
 pessimism + plan_measured_only) -> polish (~55 %: polish.polish_plan on the leading plan) -> post-polish
 measured-only re-MILP -> SLP (~8 %) -> selection.select_best (real fabric). Marker-level and plan-level incumbents are
 never lost. Nothing in here depends on a particular dataset.
+
+Round 3 (time concentration): the V2 sweep gave every scout column 1 s and the polish 2-s races from scratch, so the
+marker carrying ~2/3 of the fabric ended ~4 pp below what an 8 s nest reaches (54304 free_180: 82.4 % vs 86.3 %).
+Now scout 25 %, feedback nests >= 1.2 s window, and the polish (polish.polish_slots, option polish_impl) runs every
+marker of the leading plan side by side until the end of the nest window, each nest warm-started from the best
+layout of its marker (spyrrow initial_solution); SLP 5 % on the heavy markers only; reserve 6 %.
 """
 from __future__ import annotations
 
@@ -223,20 +229,28 @@ class _Opts:
     floor_s: int | None = None
     full_check_all: bool = True            # local selection fallback only
     # ---- round 2 ----
-    scout_frac: float = 0.30               # phase 1 share of the budget
+    scout_frac: float = 0.25               # phase 1 share of the budget (round 3: 0.30 -> 0.25)
     polish_frac: float = 0.55              # phase 3 share
-    slp_frac: float = 0.08                 # phase 4 share
+    slp_frac: float = 0.05                 # phase 4 share (round 3: 0.08 -> 0.05)
     polish: bool = True                    # phase 3 on / off
-    polish_targets: int = 2                # markers polished (polish.select_polish_targets max_targets)
+    polish_targets: int = 2                # markers polished by the "race" polish (select_polish_targets max_targets)
     race_n: int = 3                        # race branches per target (forwarded when polish_plan accepts it)
     polish_cap_frac: bool = False          # True = polish ends at start + polish_frac * budget (R2-A default)
     pessimism_pp: float = 2.5              # replan_with_real: unmeasured columns lose this many points of eff
     feedback_marker_cost: float = 0.002    # x ideal length, high_eff_ratio replan only; 0 = strategy default
     k_caps: list[int] | None = None        # None = cop.k_scales(...); [] = no K scaling
     expl_frac: float | None = None         # NestRequest.expl_frac of every scout nest (None = engine default)
-    fb_nest_frac: float = 0.15             # share of the scout window kept for columns found by the feedback
-    reserve_frac: float = 0.10             # kept free at the end for the final strict checks
+    fb_nest_frac: float = 0.05             # nest window for columns found by the feedback (round 3: 0.15 -> 0.05)
+    reserve_frac: float = 0.06             # kept free at the end for the final strict checks (round 3: 0.10 -> 0.06;
+    #                                        the select + checks + write took 0.5-1.3 s in the 33 V2 runs)
     feedback_max_s: float | None = None    # wall cap of the feedback MILPs (default max(1 s, 6 % of the budget))
+    # ---- round 3 ----
+    polish_impl: str = "slots"             # "slots" = polish.polish_slots (every marker, warm starts); "race" = R2
+    polish_min_share: float = 0.01         # slots: markers below this share of the plan's fabric are not polished
+    polish_own_frac: float = 0.5           # slots: a marker needing >= this many slots gets slots of its own
+    warm: bool = True                      # slots: warm-start every polish nest from the best layout so far
+    polish_allow_s: float = 0.8            # kept after the polish for the re-MILP + incumbent refresh (cap 6 % B)
+    slp_min_share: float = 0.10            # SLP only on markers with at least this share of the plan's fabric
 
     @staticmethod
     def parse(options: Mapping[str, Any] | None) -> "_Opts":
@@ -951,7 +965,9 @@ class _Run:
         # columns the re-plan found that no engine has measured yet: nest them in the window kept for that
         fresh = [it for it in self.weights(new_plans) if it[0] not in self.layouts]
         if fresh:
-            end = min(self.nest_end, max(self.scout_end, self.elapsed() + self.opts.fb_nest_frac * self.budget))
+            # round 3: at least 1.2 s, else the whole-second floors round a 1.0 s window down to no nest at all
+            win = max(self.opts.fb_nest_frac * self.budget, 1.2)
+            end = min(self.nest_end, max(self.scout_end, self.elapsed() + win))
             with self.timed("scout_s"):
                 info["nest"] = self.nest_batch(fresh, end, "feedback")
         self.phases["feedback"] = info
@@ -966,7 +982,7 @@ class _Run:
             return
         plan, lab = lead
         start = self.elapsed()
-        allow = min(1.5, 0.06 * self.budget)                     # kept for post-polish MILP + incumbent refresh
+        allow = min(float(self.opts.polish_allow_s), 0.06 * self.budget)   # post-polish MILP + incumbent refresh
         # integration (round 2): plan building, scout overrun and feedback leave less than polish_frac of the budget
         # (228 free_180 at 20 s: polish window 4.1 s instead of 11 s), so polish takes ALL the nest time that is left;
         # polish_frac only sizes the other phases. Old behaviour: option polish_cap_frac = True.
@@ -984,22 +1000,34 @@ class _Run:
                 agg[k][1] += int(sum(pm.spreads))
             else:
                 agg[k] = [{s: int(c) for s, c in k}, int(sum(pm.spreads)), self.layouts[k]]
+        slots = str(self.opts.polish_impl) == "slots"
         info: dict[str, Any] = {"plan": lab, "start_s": round(start, 3), "end_s": round(end, 3),
-                                "race_n": self.opts.race_n, "gains_mm": {}, "adopted": [], "rejected": []}
+                                "impl": "slots" if slots else "race", "race_n": self.opts.race_n, "gains_mm": {},
+                                "adopted": [], "rejected": []}
         with self.timed("polish_s"):
-            targets = _polish.select_polish_targets([(r, h, lay) for r, h, lay in agg.values()],
-                                                    max_targets=int(self.opts.polish_targets))
+            rows = [(r, h, lay) for r, h, lay in agg.values()]
+            if slots:     # round 3: every marker of the plan above polish_min_share, heaviest first
+                targets = _polish.select_polish_targets(rows, max_targets=max(1, len(rows)),
+                                                        second_min_share=float(self.opts.polish_min_share))
+            else:
+                targets = _polish.select_polish_targets(rows, max_targets=int(self.opts.polish_targets))
             info["targets"] = [{"ratio": ratio_str(t.ratio), "plies": t.plies, "incumbent_mm": round(
                 marker_length(t.incumbent.placements), 3)} for t in targets]
             out = None
             if targets:
                 try:
-                    out = _call_flex(_polish.polish_plan, self.inst, targets, self.mode,
-                                     deadline=self.abs_deadline(end), time_budget_s=end - start,
-                                     total_workers=self.opts.workers, seed=self.seed, deep=self.profile == "deep",
-                                     sep_mm=self.opts.sep_mm, max_len=self.eff.max_table_len,
-                                     custom_piece_angles=self.custom_check, cache=self.cache,
-                                     race_n=int(self.opts.race_n), expl_frac=self.opts.expl_frac)
+                    common = dict(deadline=self.abs_deadline(end), time_budget_s=end - start,
+                                  total_workers=self.opts.workers, seed=self.seed, deep=self.profile == "deep",
+                                  sep_mm=self.opts.sep_mm, max_len=self.eff.max_table_len,
+                                  custom_piece_angles=self.custom_check, cache=self.cache,
+                                  expl_frac=self.opts.expl_frac)
+                    if slots:
+                        out = _call_flex(_polish.polish_slots, self.inst, targets, self.mode, conc=self.conc,
+                                         warm=bool(self.opts.warm), own_frac=float(self.opts.polish_own_frac),
+                                         **common)
+                    else:
+                        out = _call_flex(_polish.polish_plan, self.inst, targets, self.mode,
+                                         race_n=int(self.opts.race_n), **common)
                 except Exception as exc:  # noqa: BLE001 - the scout layouts stay the incumbents
                     self.err("polish_plan", exc)
                     info["error"] = f"{type(exc).__name__}: {exc}"
@@ -1058,6 +1086,9 @@ class _Run:
         fabric (H x L). Keeps only improvements that stay strictly valid."""
         end = self.hard_end
         order = sorted(best.solution.markers, key=lambda m: -(m.plies * m.length))
+        tot = sum(m.plies * m.length for m in order) or 1.0
+        # round 3: SLP gained 37.8 m in 90.7 s over the 33 V2 runs (polish: 205 m in 112 s); light markers are skipped
+        order = [m for i, m in enumerate(order) if i == 0 or m.plies * m.length / tot >= self.opts.slp_min_share]
         done: dict[tuple, Marker] = {}
         new_markers: dict[int, Marker] = {}
         extra = {"custom_piece_angles": self.custom_check} if self.custom_check else {}

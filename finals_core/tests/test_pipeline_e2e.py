@@ -325,6 +325,7 @@ def env(monkeypatch):
     monkeypatch.setattr(cop, "single_size_plan", single_size)
     monkeypatch.setattr(polish_mod, "select_polish_targets", select_targets)
     monkeypatch.setattr(polish_mod, "polish_plan", polish_plan)
+    monkeypatch.setattr(polish_mod, "polish_slots", polish_plan)     # round 3 default (extra kwargs are dropped)
     monkeypatch.setattr(selection_mod, "select_best", select_best)
     monkeypatch.setattr(selection_mod, "classify_no_solution", classify)
     monkeypatch.setattr(cop, "generate_columns", lambda *a, **k: [])
@@ -708,11 +709,14 @@ def test_phase_order_budgets_and_planner_contract(env, ex2):
     assert ph["polish"]["start_s"] >= ph["scout"]["start_s"]
     call = env.polish_calls[0]
     # integration (round 2): polish takes all the nest time left (>= ~50 % of the budget), up to nest_end - allow
-    assert 0.5 * 20 <= call["time_budget_s"] <= 20 * (1 - 0.10 - 0.08) + 1e-6
+    # (round 3: reserve 6 %, SLP 5 %)
+    assert 0.5 * 20 <= call["time_budget_s"] <= 20 * (1 - 0.06 - 0.05) + 1e-6
     assert call["deadline"] - call["now"] == pytest.approx(call["time_budget_s"], abs=0.5)
-    assert call["deadline"] <= t_before + 20 * (1 - 0.10 - 0.08) + 0.5                # shared absolute deadline
+    assert call["deadline"] <= t_before + 20 * (1 - 0.06 - 0.05) + 0.5                # shared absolute deadline
     assert call["total_workers"] == 2 and call["mode"] == "free_180" and call["n_targets"] >= 1
-    assert env.target_calls == [2]
+    # round 3 (polish_impl "slots"): every marker of the leading plan is a candidate target
+    assert len(env.target_calls) == 1 and env.target_calls[0] >= 1
+    assert res.phases["polish"]["impl"] == "slots"
     # feedback: ONE round, pessimism 2.5, marker cost only for high_eff_ratio, plus the measured-only plan
     strategies = [c[0] for c in env.replan_calls]
     assert sorted(strategies) == sorted(cop.DEFAULT_STRATEGIES)
@@ -848,11 +852,29 @@ def test_race_n_and_expl_frac_are_forwarded_when_polish_accepts_them(env, ex2, m
 
     monkeypatch.setattr(polish_mod, "polish_plan", polish_kw)
     solve_order(inst, "free_180", time_budget_s=10, options={"workers": 4, "race_n": 5, "expl_frac": 0.6,
-                                                              "polish_targets": 1})
+                                                              "polish_targets": 1, "polish_impl": "race"})
     assert seen["race_n"] == 5 and seen["expl_frac"] == 0.6 and seen["total_workers"] == 4 and seen["deep"] is False
     assert env.target_calls[-1] == 1
-    solve_order(inst, "free_180", profile="deep", time_budget_s=10, options={"workers": 4})
+    solve_order(inst, "free_180", profile="deep", time_budget_s=10, options={"workers": 4, "polish_impl": "race"})
     assert seen["deep"] is True                                        # deep follows the profile, not the budget
+
+
+def test_slots_polish_gets_concurrency_warm_and_own_frac(env, ex2, monkeypatch):
+    inst, _ = ex2
+    seen = {}
+
+    def slots_kw(instance, targets, mode, **kw):
+        seen.update(kw)
+        seen["n_targets"] = len(targets)
+        return polish_mod.PolishResult({t.key: t.incumbent for t in targets}, {}, [])
+
+    monkeypatch.setattr(polish_mod, "polish_slots", slots_kw)
+    res = solve_order(inst, "free_180", time_budget_s=10, options={"workers": 12, "expl_frac": 0.6, "warm": False,
+                                                                    "polish_own_frac": 0.4})
+    assert seen["conc"] == 3 and seen["total_workers"] == 12 and seen["warm"] is False
+    assert seen["own_frac"] == 0.4 and seen["expl_frac"] == 0.6 and "race_n" not in seen
+    assert seen["deadline"] > time.monotonic() - 10 and seen["n_targets"] >= 1
+    assert res.phases["polish"]["impl"] == "slots"
 
 
 def test_single_set_limit_and_single_size_orders_work(env, ex1, ex2):
