@@ -211,6 +211,7 @@ class Search:
         self.counter = 0
         self.legs = bool(LEGS_SEEDS) and self.mode != "free_180" and lns.long_share(self.inst) >= LEGS_SHARE
         lns.BIG_TALL = LEGS_TALL
+        self.fallbacks = 0                                   # nests meant to be big pieces first that were made without
         self.mix = self.legs and LEGS_MIX and not LEGS_RACE and self.mode == "one_way"
         self.way_started, self.way_results = [0, 0], ([], [])          # LEGS_MIX: engine alone, big pieces first
         self.phase_next: dict[tuple, int] = {}
@@ -311,11 +312,16 @@ class Search:
         else:
             plain, big = (statistics.fmean(L / self.model.length(k) for k, L in r) for r in self.way_results)
             way = (big < plain) != (sum(begun) % 5 == 4)
+        if self.fallbacks >= max(LEGS_TRIALS, len(self.way_results[True])):
+            way = False                                      # this order does not take big pieces first
         self.way_started[way] += 1
         return way
 
     def judge(self, task: Task, result: Any) -> None:
         """LEGS_MIX: remember how well a nest from scratch did."""
+        if task.legs and "why" in result.meta.get("big_first", {}):
+            self.fallbacks += 1                              # an engine nest with other seconds: a sample of neither way
+            return
         results = self.way_results[task.legs]
         results.append((task.key, result.length))            # raw: the model is refitted after every nest
 

@@ -308,6 +308,14 @@ def test_mix_leaves_continuations_alone(mix):
     assert search.way_started == [0, 0] and search.way_results == ([], [])
 
 
+def test_mix_a_fallback_is_no_sample_and_three_of_them_end_big_pieces_first(mix):
+    search = mix()
+    ways = [end(search, begin(search), why="nothing to split") for _ in range(12)]
+    assert ways.count(True) == 3 and not any(ways[-6:])
+    assert search.way_results[True] == [] and len(search.way_results[False]) == 9
+    assert search.entry(KEY).runs == 12                      # their layouts are used all the same
+
+
 @pytest.mark.parametrize("flags, mode, legs", [
     ({"LEGS_MIX": False}, "one_way", True), ({"LEGS_RACE": True}, "one_way", True), ({}, "bundle_one_way", True),
     ({"LEGS_SEEDS": 0}, "one_way", False), ({"LEGS_SEEDS": 0, "LEGS_MIX": False}, "one_way", False), ({}, "free_180", False)])
