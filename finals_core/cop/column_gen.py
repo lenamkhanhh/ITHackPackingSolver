@@ -106,6 +106,37 @@ def order_gcd(instance: Instance) -> int:
     return reduce(gcd, [instance.order[s] for s in instance.sizes()] or [1])
 
 
+def piece_extents(instance: Instance) -> dict[str, float]:
+    """Longest piece x-extent (bbox width, mm) per size: a marker is at least that long (angles 0 / 180 only)."""
+    out: dict[str, float] = {}
+    for p in instance.pieces:
+        b = p.bbox
+        out[p.size] = max(out.get(p.size, 0.0), b[2] - b[0])
+    return out
+
+
+def make_column(instance: Instance, surrogate: Surrogate, ratio: dict[str, int], tag: str = "",
+                ext: dict[str, float] | None = None) -> Column:
+    """One Column from a ratio, with the surrogate's estimate (the real length when the surrogate knows it). An
+    estimate is never shorter than the longest piece of the ratio (a thin long piece makes area / (W * eff) tiny)."""
+    area = surrogate.ratio_area(ratio)
+    eff = surrogate.est_eff(ratio)
+    key = ratio_key(ratio)
+    est = area / (instance.W * eff)
+    real = surrogate.real.get(key)
+    if real is None:
+        ext = ext if ext is not None else piece_extents(instance)
+        floor = max([ext.get(s, 0.0) for s, c in ratio.items() if c] or [0.0])
+        if floor > est:
+            est = floor
+            eff = area / (instance.W * est) if est > 0 else eff
+    col = Column(dict(ratio), key, sum(ratio.values()), area, est, eff, real)
+    col.meta["tag"] = tag
+    if col.real_len is not None:
+        col.est_len = col.real_len
+    return col
+
+
 def generate_columns(instance: Instance, limits: Limits, surrogate: Surrogate, *, max_sets_cap: int | None = None,
                      single_size_only: bool = False, max_columns: int = 5000) -> list[Column]:
     """Every useful ratio with 1 <= n_sets <= max_sets (limits or cap) and est_len <= max_table_len (if set).
@@ -136,6 +167,8 @@ def generate_columns(instance: Instance, limits: Limits, surrogate: Surrogate, *
         v[i] = 1
         vecs[tuple(v)] = "single"
     cols: list[Column] = []
+    allc: list[Column] = []
+    ext = piece_extents(instance)
     for v in sorted(vecs):
         if single_size_only and sum(1 for x in v if x) != 1:
             continue
@@ -143,16 +176,14 @@ def generate_columns(instance: Instance, limits: Limits, surrogate: Surrogate, *
         n = sum(v)
         if n < 1 or n > cap:
             continue
-        area = surrogate.ratio_area(ratio)
-        eff = surrogate.est_eff(ratio)
-        key = ratio_key(ratio)
-        col = Column(ratio, key, n, area, area / (instance.W * eff), eff, surrogate.real.get(key))
-        col.meta["tag"] = vecs[v]
-        if col.real_len is not None:
-            col.est_len = col.real_len
+        col = make_column(instance, surrogate, ratio, vecs[v], ext)
+        allc.append(col)
         if not column_fits_table(col, limits.max_table_len):
             continue
         cols.append(col)
+    if not cols and limits.max_table_len:
+        # the 97 % margin dropped everything: accept the estimates that still fit the table itself
+        cols = [c for c in allc if c.length <= limits.max_table_len]
     if len(cols) > max_columns:
         cols = _cap_columns(cols, max_columns)
     return cols
