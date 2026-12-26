@@ -1,6 +1,6 @@
 # Tiến độ nhánh `finals/bolt-core`
 
-Cập nhật: **26/12/2026, 16:55**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
+Cập nhật: **26/12/2026, 17:25**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
 
 **Hiệu suất hiện tại:** 86,01 % ở góc 0°, 85,88 % khi tự chọn góc. Đo trên 10 bộ × 3 chế độ, 240 giây, máy 4 CPU, 30/30 hợp lệ.
 
@@ -15,11 +15,17 @@ Cập nhật: **26/12/2026, 16:55**. Tệp này được cập nhật mỗi khi 
 
 ## Đang làm
 
-| Việc | Nhánh | Tình trạng |
-|---|---|---|
-| Dồn thời gian vào ít tỷ lệ cỡ hơn | `finals/bolt-core` | Đang đo trên GitHub Actions |
-| Rút ngắn đuôi sơ đồ | `finals/bolt-finisher` | Đang viết, chưa có số |
-| Xếp tuần hoàn cho sơ đồ dài | `finals/bolt-periodic` | Đang thử, bỏ nếu không hơn 1 điểm |
+| Việc | Tình trạng |
+|---|---|
+| Nén cuối bằng LP chính xác rồi cho động cơ xếp tiếp | Đã ghép. Rút ngắn 0,28–0,48 % mỗi sơ đồ chính, thắng bước cũ 30/30. Đang đo trên cả đơn |
+| Dồn thời gian vào ít tỷ lệ cỡ hơn, lượt giác ngắn hơn | +0,33 ± 0,15 điểm ở seed 0. Đang xác nhận bằng seed 1, chưa bật |
+
+## Đã thử và bỏ
+
+| Hướng | Lý do |
+|---|---|
+| [Xếp tuần hoàn cho sơ đồ dài](lab/periodic.md) | Không đạt +1 điểm: `one_way` +0,52 ± 0,21, `free_180` khoảng 0, kể cả khi tính cho sơ đồ dài vô hạn |
+| Ghép hai sơ đồ tốt rồi xếp tiếp | −0,19 ± 0,15 điểm |
 
 ## Chưa làm
 
