@@ -9,9 +9,14 @@ Everything here is pure (no spyrrow, no geometry).
 """
 from __future__ import annotations
 
+from itertools import product
+import math
 from typing import Mapping
 
 from ..schema import size_sort_key
+
+BALANCE_SLACK = 0.1        # part of the marker's area
+MAX_SPLITS = 20_000        # markers with more splits than this (15 sizes, or dozens of sets) are not searched through
 
 
 def _sizes(ratio: Mapping[str, int]) -> list[str]:
@@ -92,4 +97,35 @@ def phase_variants(ratio: Mapping[str, int], n: int = 4) -> list[dict[str, int]]
         out.append(dict(v))
         if len(out) >= n:
             break
+    return out
+
+
+def balanced_splits(ratio: Mapping[str, int], area: Mapping[str, float], n: int) -> list[dict[str, int]]:
+    """Up to `n` splits whose two directions carry about the same pattern area, the most even one first.
+
+    `area`: pattern area of one set per size. A split and its complement are one marker turned by 180 degrees, so only
+    one of them is listed. Listed are the splits at most BALANCE_SLACK less even than the best."""
+    sizes = _sizes(ratio)
+    c = [int(ratio[s]) for s in sizes]
+    if math.prod(m + 1 for m in c) > MAX_SPLITS:
+        return [k for k in phase_variants(ratio, 8) if any(k.values()) and k != dict(zip(sizes, c))][:n]
+    a = [float(area[s]) for s in sizes]
+    total = sum(x * y for x, y in zip(a, c))
+    found = []
+    for k in product(*(range(m + 1) for m in c)):
+        if k <= tuple(m - v for m, v in zip(c, k)):
+            uneven = abs(2.0 * sum(x * v for x, v in zip(a, k)) / total - 1.0)
+            found.append((round(uneven, 9), k))
+    found.sort()
+    return [dict(zip(sizes, k)) for uneven, k in found[:n] if uneven <= found[0][0] + BALANCE_SLACK]
+
+
+def mixed_splits(ratio: Mapping[str, int], area: Mapping[str, float]) -> list[dict[str, int]]:
+    """The three most even splits and the engine default (2 of 6 sets against 4 for 2/2/1/1), unless that puts every set
+    the same way. Khanh's proposal, docs/sync/FROM_KHANH.md seq 12."""
+    out = balanced_splits(ratio, area, 3)
+    k = default_k(ratio)
+    turned = {s: int(ratio[s]) - v for s, v in k.items()}
+    if any(k.values()) and any(turned.values()) and k not in out and turned not in out:
+        out.append(k)
     return out

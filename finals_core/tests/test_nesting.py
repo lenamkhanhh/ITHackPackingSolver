@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 import os
 import threading
+import time
 
 import pytest
 
@@ -60,6 +61,42 @@ def test_phase_variants_are_distinct_valid_and_start_with_default():
     assert {"S": 3, "M": 3, "L": 2, "XL": 1} in vs and {"S": 0, "M": 0, "L": 0, "XL": 0} in vs
     assert len(bundle_split.phase_variants(r, 2)) == 2
     assert len(bundle_split.phase_variants({"M": 2}, 8)) == 3                # floor == ceil: only all-0/all-180 extra
+
+
+def test_balanced_splits_are_different_markers_with_even_directions():
+    area = {"S": 0.90, "M": 0.97, "L": 1.03, "XL": 1.10}
+    one = bundle_split.balanced_splits({"S": 1, "M": 1, "L": 1, "XL": 1}, area, 4)
+    assert [sum(k.values()) for k in one] == [2, 2, 2]                      # never all sets the same way
+    for r in ({"S": 1, "M": 1, "L": 1, "XL": 1}, {"S": 2, "M": 2, "L": 1, "XL": 1}, {"S": 2, "M": 2, "L": 2, "XL": 2}):
+        ks = bundle_split.balanced_splits(r, area, 4)
+        turned = [min(tuple(k.values()), tuple(r[s] - k[s] for s in r)) for k in ks]
+        assert len(set(turned)) == len(ks) >= 3
+        for k in ks:
+            assert bundle_split.normalize_k(r, k) == k
+            assert abs(2 * sum(area[s] * k[s] for s in r) / sum(area[s] * r[s] for s in r) - 1) < 0.11
+    assert bundle_split.balanced_splits({"L": 8}, area, 4) == [{"L": 4}]
+    assert bundle_split.balanced_splits({"L": 1}, area, 4) == [{"L": 0}]
+    assert bundle_split.balanced_splits({"L": 3}, area, 4) == [{"L": 1}]
+
+
+def test_mixed_splits_add_the_uneven_default():
+    area = {"S": 0.90, "M": 0.97, "L": 1.03, "XL": 1.10}
+    six = {"S": 2, "M": 2, "L": 1, "XL": 1}
+    assert bundle_split.mixed_splits(six, area) == bundle_split.balanced_splits(six, area, 3) + [{"S": 1, "M": 1, "L": 0, "XL": 0}]
+    four = {"S": 1, "M": 1, "L": 1, "XL": 1}                                # the default turns every set the same way
+    assert bundle_split.mixed_splits(four, area) == bundle_split.balanced_splits(four, area, 3)
+    assert bundle_split.mixed_splits({"L": 8}, area) == [{"L": 4}]          # the default is in the list already
+    assert bundle_split.mixed_splits({"L": 1}, area) == [{"L": 0}]
+
+
+@pytest.mark.parametrize("ratio", [{"S": 37, "M": 50, "L": 46, "XL": 37},               # example 2 of the statement: 3.5 million splits
+                                   {str(s): 1 for s in range(36, 76)}])                 # 2 ** 40 splits
+def test_mixed_splits_of_huge_markers_are_quick(ratio):
+    area = {s: 1.0 + 0.05 * i for i, s in enumerate(ratio)}
+    t = time.perf_counter()
+    ks = bundle_split.mixed_splits(ratio, area)
+    assert time.perf_counter() - t < 0.1
+    assert ks and all(bundle_split.normalize_k(ratio, k) == k and 0 < sum(k.values()) < sum(ratio.values()) for k in ks)
 
 
 # ------------------------------------------------------------------------------------------- item model (pure)

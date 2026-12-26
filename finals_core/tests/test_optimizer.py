@@ -8,8 +8,9 @@ import time
 
 import pytest
 
-from finals_core import nesting, pipeline
+from finals_core import nesting, optimizer, pipeline
 from finals_core.checker import check_solution
+from finals_core.nesting import bundle_split
 from finals_core.pipeline import choose_theta, nest_single_marker, solve_order
 from finals_core.schema import Limits, Marker, Solution, load_instance, make_placement, ratio_key, rotate_instance
 from finals_core.tests.conftest import EX1_INPUT, EX2_INPUT
@@ -200,6 +201,36 @@ def test_an_error_while_sharing_out_plies_keeps_the_finished_plan(fake_engine, m
     assert before.valid and after is not None and after.valid
     assert before.fabric_mm - after.fabric_mm == pytest.approx(80.0, abs=1e-6)
     assert any("planner failed" in e for e in run.errors)
+
+
+@pytest.mark.parametrize("on", [None, set(), {"free_180"}])
+def test_mixed_splits_only_in_the_modes_listed(monkeypatch, on):
+    if on is None:
+        on = {"bundle_one_way"}                              # the default
+        assert optimizer.MIXED_SPLITS == on
+    else:
+        monkeypatch.setattr(optimizer, "MIXED_SPLITS", frozenset(on))
+    inst = order({"S": 20, "M": 20, "L": 10, "XL": 10})
+    ratio = {"S": 2, "M": 2, "L": 1, "XL": 1}
+    for mode in ("one_way", "bundle_one_way", "free_180"):
+        run = pipeline._Run(inst, mode, None, profile="max", seed=1, custom_piece_angles=None, time_budget_s=60.0,
+                            progress=None, options={"workers": 4})
+        search = optimizer.Search(run, 60.0)
+        used = [search.make_task(ratio_key(ratio)).bundle_k for _ in range(4)]
+        if mode == "one_way":
+            assert used == [None] * 4
+        elif mode in on:
+            assert used == bundle_split.mixed_splits(ratio, {s: inst.kit_area(s) for s in ratio})
+        else:
+            assert used == bundle_split.phase_variants(ratio, 4)
+
+
+@pytest.mark.parametrize("mode", ["bundle_one_way", "free_180"])
+def test_exact_order_with_mixed_splits(fake_engine, monkeypatch, mode):
+    monkeypatch.setattr(optimizer, "MIXED_SPLITS", frozenset({mode}))
+    inst = order({"S": 13, "M": 29, "XL": 1})
+    res = solve(inst, mode)
+    assert res.best.valid and check_solution(inst, res.best.solution.to_output_json(), mode, strict=True).ok
 
 
 def test_engine_failure_still_gives_a_valid_plan(monkeypatch):
