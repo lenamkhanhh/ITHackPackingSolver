@@ -301,15 +301,18 @@ def solve(inp: Path, out: Path, *, budget: float, seed: int, mode: str, tilt: fl
         t += 1
         on_track, last_len, best_next = 0, cur_len, cur_len
 
+    slp_tried_at = None   # length the SLP finisher last ran on (run it once per new near-miss)
     while True:
         left = deadline - time.monotonic()
-        if left < MIN_CHUNK_S + 4:
-            break
-        if slp is not None and L < cur_len <= L + SLP_REACH_MM and left > 8:
+        # the SLP finisher runs before the time check: it needs only a few seconds, and seq 6 lost 5 cases that
+        # ended 5.6-24.2 mm above L after the last squeeze chunk
+        if (slp is not None and L < cur_len <= L + SLP_REACH_MM and left > 4.0
+                and (slp_tried_at is None or cur_len < slp_tried_at - 0.5)):
+            slp_tried_at = cur_len
             try:
                 s_tup, s_ext, s_st = slp.slp_compact_strip(cur, pieces, width=W, target_length=L,
                                                            allow_rotation=bool(getattr(policy, "continuous_allowed", False)),
-                                                           max_iters=14, time_budget_s=min(5.0, left - 6),
+                                                           max_iters=14, time_budget_s=max(1.5, min(5.0, left - 2.5)),
                                                            target_gap=1.0006, min_accept_gap=1.0003)
                 ev(event="slp", t=t, before=round(cur_len, 2), after=round(float(s_ext), 2))
                 hy["chunks"].append({"t": t, "slp": round(float(s_ext), 2)})

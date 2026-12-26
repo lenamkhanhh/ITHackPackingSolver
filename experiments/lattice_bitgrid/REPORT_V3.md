@@ -185,6 +185,18 @@ Thắng: `set_000153` 28 → 29 (sparrow ép 29 bộ còn 5973,6 mm), `set_00046
 
 **Kết quả GHA seq 5 (`v3lb-dev30-hyb-seq5`, bản lai sau 4 sửa):** 30/30 hợp lệ, 0 quá giờ, **30/30 trong 300 s** (wall 214,5–296,1 s), góc đúng 30/30, khe nhỏ nhất 1,0006 mm. So với `wp22`: **1 thắng / 24 hòa / 5 thua**, 567 vs 571 bộ, **82,99% vs 83,95% (−0,96 pp)**, `max(wp22, v3)` 572 bộ (+0,08 pp). SLP khép `set_000745` (6000,98 → 5999,73 mm, n = 22); điểm khởi đầu thứ 2 cứu `set_000432` (n = 30); `set_000465` giữ 35 (+1). 5 ca thua còn thiếu 52–85 mm; 4/5 chưa từng đổi điểm khởi đầu. Nguồn: [sync/GHA_FEEDBACK_seq5.md](sync/GHA_FEEDBACK_seq5.md).
 
+**Kết quả GHA seq 6 (`v3lb-btc60-hyb-seq6`, `BTC60 × 2 seed` = 120 cặp bản lai vs `wp22`):** 120/120 hợp lệ, 0 quá giờ, 120/120 trong 300 s (216,6–296,3 s), góc đúng 120/120, khe nhỏ nhất 1,0006 mm.
+
+| Phần | Cặp | Thắng / hòa / thua | `wp22` | bản lai | `max(wp22, v3)` |
+|---|---:|---|---:|---:|---:|
+| Toàn bộ | 120 | 5 / 73 / 42 (không ca nào ±2) | 84,19% | 82,49% (−1,69 pp) | 84,33% (+0,14 pp) |
+| DEV30 | 60 | 2 / 38 / 20 | 84,02% | 82,25% | 84,12% (+0,09 pp) |
+| UNSEEN30 | 60 | 3 / 35 / 22 | 84,35% | 82,73% | 84,54% (+0,19 pp) |
+
+Thắng: `set_000591` (+4,11 pp), `set_000753` × 2 seed (+3,65 pp), `set_000153` (+2,96 pp), `set_000465` (+2,52 pp). 20/42 ca thua còn thiếu ≤ 60 mm, 5 ca ≤ 25 mm (ít nhất 5,6 mm). Ca chưa tinh chỉnh (UNSEEN30) không kém DEV30, nên chưa thấy học thuộc DEV30. Nguồn: [sync/GHA_FEEDBACK_seq6.md](sync/GHA_FEEDBACK_seq6.md).
+
+**Sửa cho seq 7:** SLP chạy cả sau đợt ép cuối (trước đây bị bỏ qua khi còn < 12 s, nên 5 ca thiếu 5,6–24,2 mm không được thử); sửa mảnh tròn bị sparrow từ chối (phóng bán kính bằng đa giác 32 cạnh của spyrrow ở pha B; local `rg2_023` B tròn 7 → 8). **seq 7 = `RealGarment v2` (93 cặp vs `Finals v2.6`)**.
+
 **Sửa cho seq 6:** đổi điểm khởi đầu sớm hơn (sau ≥ 2 đợt, lợi < 20 mm, còn > L + 30 mm; hoặc sau 1 đợt còn > L + 150 mm), dựng điểm mới 15 s; lõi Rust thêm S5-A (xếp làn ít chỗ nối: kế hoạch LP + chi phí chỗ nối + làn dài hết dải; local 8 ca: 148). **seq 6 = `BTC60 × 2 seed` (120 cặp vs `wp22`)** để đo trên ca chưa tinh chỉnh.
 
 **Sửa cho seq 5:** dừng sớm hơn 9 s (thay 6 s); khi còn thiếu ≤ 25 mm thì chạy bộ tinh chỉnh SLP (`bolt_z300/slp_compact.py`, chỉ import); khi một điểm khởi đầu hết tiến (2 đợt, đợt sau lợi < 25 mm) thì dựng điểm khởi đầu mới (seed khác, tấm dài hơn 15%); khi đã được n0+1 mà bố cục pha B hết bộ thì thêm 1 bộ các mảnh góc 0 (không dừng sớm như `set_000772` còn 122 s).
