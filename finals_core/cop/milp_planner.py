@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from math import ceil
-from typing import Any, Mapping
+from typing import Any, Iterable, Mapping
 
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, linprog, milp
@@ -55,8 +55,9 @@ def plan_signature(plan: CutPlan) -> tuple:
     return tuple(sorted((tuple(sorted(m.ratio.items())), m.plies) for m in plan.markers))
 
 
-def _prune_by_reduced_cost(sizes, D, cols, weights, marker_cost_mm, keep):
-    """Keep the `keep` columns with the smallest LP reduced cost (+ the single-set columns, for feasibility)."""
+def _prune_by_reduced_cost(sizes, D, cols, weights, marker_cost_mm, keep, keep_keys=()):
+    """Keep the `keep` columns with the smallest LP reduced cost (+ the single-set columns, for feasibility, and
+    the columns whose key is in `keep_keys`)."""
     n = len(sizes)
     A = np.zeros((n, len(cols)))
     for j, (c, _) in enumerate(cols):
@@ -70,14 +71,15 @@ def _prune_by_reduced_cost(sizes, D, cols, weights, marker_cost_mm, keep):
     r = cost - A.T @ lp.eqlin.marginals
     order = sorted(range(len(cols)), key=lambda j: (r[j], cols[j][0].key))
     chosen = set(order[:keep])
-    chosen.update(j for j, (c, _) in enumerate(cols) if c.n_sets == 1)
+    chosen.update(j for j, (c, _) in enumerate(cols) if c.n_sets == 1 or c.key in keep_keys)
     return [cols[j] for j in sorted(chosen)]
 
 
 def solve_cop_milp(instance: Instance, columns: list[Column], limits: Limits, *, marker_cost_mm: float = 0.0,
                    max_markers: int | None = None, time_limit_s: float = 2.0, strategy: str = "milp",
                    min_plies: int = 1, weights: Mapping[tuple, float] | None = None,
-                   mip_rel_gap: float = 2e-3, prune: int | None = 200) -> CutPlan | None:
+                   mip_rel_gap: float = 2e-3, prune: int | None = 200,
+                   keep_keys: Iterable[tuple] = ()) -> CutPlan | None:
     """min sum_m H_m * L_m + marker_cost_mm * y_m  s.t.  sum_m H_m c_ms = D_s (exact), H_m <= U * y_m, integers.
 
     Columns violating the limits (max_sets, max_table_len) are ignored. `weights` (column key -> factor) only bends
@@ -100,7 +102,7 @@ def solve_cop_milp(instance: Instance, columns: list[Column], limits: Limits, *,
         if U >= 1:
             cols.append((c, U))
     if prune and len(cols) > prune:
-        cols = _prune_by_reduced_cost(sizes, D, cols, weights, marker_cost_mm, prune)
+        cols = _prune_by_reduced_cost(sizes, D, cols, weights, marker_cost_mm, prune, frozenset(keep_keys))
     m = len(cols)
     if m == 0:
         return None
@@ -128,7 +130,7 @@ def solve_cop_milp(instance: Instance, columns: list[Column], limits: Limits, *,
         if prune and len(columns) > m and res.status == 2:       # pruned pool infeasible: retry with every column
             return solve_cop_milp(instance, columns, limits, marker_cost_mm=marker_cost_mm, max_markers=max_markers,
                                   time_limit_s=time_limit_s, strategy=strategy, min_plies=min_plies, weights=weights,
-                                  mip_rel_gap=mip_rel_gap, prune=None)
+                                  mip_rel_gap=mip_rel_gap, prune=None, keep_keys=keep_keys)
         return None
     H = np.rint(res.x[:m]).astype(int)
     if not np.allclose(A @ H, D):          # defensive: exactness is non-negotiable
