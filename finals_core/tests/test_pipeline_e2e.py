@@ -877,6 +877,137 @@ def test_slots_polish_gets_concurrency_warm_and_own_frac(env, ex2, monkeypatch):
     assert res.phases["polish"]["impl"] == "slots"
 
 
+# ---- R3-P2: projected-fabric ranking of the plans for the polish ------------------------------------------------
+
+def _curve(a=0.5, b=0.1, big=()):
+    """model_eff(ratio, t): 0.5 + 0.1 ln(1 + t); the ratios in `big` (sum of sets >= 3) learn 3x faster."""
+    def f(ratio, t):
+        k = 3.0 if sum(ratio.values()) in big else 1.0
+        return a + k * b * math.log1p(t) / math.log1p(100.0)
+    return f
+
+
+def test_polish_projected_fabric_more_time_is_shorter_and_zero_window_is_real():
+    rows = [({"S": 1, "M": 1}, 10, 1000.0, 2.0), ({"L": 1}, 5, 800.0, 2.0)]
+    me = _curve()
+    real = sum(h * L for _, h, L, _ in rows)
+    assert pipeline.projected_fabric(rows, me, 0.0, 3) == pytest.approx(real)
+    assert pipeline.projected_fabric(rows, me, -4.0, 3) == pytest.approx(real)
+    f = [pipeline.projected_fabric(rows, me, w, 3) for w in (0.5, 2.0, 8.0, 30.0)]
+    assert all(b < a for a, b in zip([real] + f, f))                      # monotone in the window
+    assert all(0.5 * real - 1e-9 <= x <= real for x in f)                 # never longer, never below the clip
+    assert pipeline.projected_fabric(rows, me, 8.0, 1) > pipeline.projected_fabric(rows, me, 8.0, 3)   # more slots
+
+
+def test_polish_projected_lengths_slot_logic_and_bigger_markers_gain_more():
+    big, small = ({"S": 2, "M": 1}, 10, 1000.0, 2.0), ({"L": 1}, 1, 1000.0, 2.0)
+    out = pipeline.projected_lengths([big, small], _curve(big=(3,)), 10.0, 2)
+    (pb, tb), (ps, ts) = out
+    assert tb == pytest.approx(min(10.0, (10 / 11) * 2 * 10.0)) and ts == pytest.approx((1 / 11) * 2 * 10.0)
+    assert tb > ts and pb < ps < 1000.0                                  # more time AND a faster curve: gains more
+    assert pipeline.projected_lengths([big], _curve(), 10.0, 3)[0][1] == pytest.approx(10.0)  # capped by the window
+    # the same time and the same curve give the same relative gain regardless of size
+    a, b = pipeline.projected_lengths([({"S": 1}, 1, 500.0, 2.0), ({"S": 1}, 1, 1500.0, 2.0)], _curve(), 4.0, 1)
+    assert a[0] / 500.0 == pytest.approx(b[0] / 1500.0, rel=0.05)
+
+
+def test_polish_projected_fabric_missing_time_and_broken_model_stay_safe():
+    rows = [({"S": 1}, 4, 900.0, None), ({"M": 1}, 4, 900.0, 0.0)]
+    me = _curve()
+    got = pipeline.projected_lengths(rows, me, 6.0, 2)
+    assert all(p < 900.0 for p, _ in got)                                # None / 0 -> default scout time, still projected
+    assert got[0][0] == pytest.approx(got[1][0])
+
+    def boom(ratio, t):
+        raise RuntimeError("model exploded")
+
+    assert pipeline.projected_fabric(rows, boom, 6.0, 2) == pytest.approx(8 * 900.0)
+    assert pipeline.projected_fabric(rows, lambda r, t: 0.0, 6.0, 2) == pytest.approx(8 * 900.0)
+    assert pipeline.projected_fabric([], me, 6.0, 2) == 0.0
+    assert pipeline.projected_fabric([({"S": 1}, 3, 0.0, 2.0)], me, 6.0, 2) == 0.0
+    assert pipeline.layout_nest_time(None) is None
+    r = nesting.NestResult({"S": 1}, "one_way", 1.0, 0.5, [], True, 7.0, "x", meta={"spyrrow_budget_s": 3,
+                                                                                    "requested_time_s": 2.0})
+    assert pipeline.layout_nest_time(r) == 3.0
+    r.meta = {"requested_time_s": 2.0}
+    assert pipeline.layout_nest_time(r) == 2.0
+    r.meta = {}
+    assert pipeline.layout_nest_time(r) == 7.0
+
+
+def _lead_run(inst, **opt):
+    return solve_order(inst, "free_180", Limits(max_sets=4), time_budget_s=40,
+                       options={"workers": 4, "slp": False, **opt})
+
+
+def test_polish_lead_rank_real_is_the_r3_leader_and_records_the_phase(env, datasets):
+    inst = datasets["228"]
+    env.nest_sep = 80.0
+    default = _lead_run(inst)
+    real = _lead_run(inst, lead_rank="real")
+    lead = real.phases["lead"]
+    assert default.phases["lead"]["rank"] == "real" and lead["rank"] == "real"
+    assert lead["chosen"] == real.phases["polish"]["plan"] == default.phases["polish"]["plan"]
+    assert 1 <= len(lead["top"]) <= 3 and lead["top"][0]["plan"] == lead["chosen"]
+    reals = [r["real_mm"] for r in lead["top"] if r["all_measured"]]
+    assert reals == sorted(reals) and all("projected_mm" in r for r in lead["top"])
+    assert lead["window_s"] > 0 and lead["conc"] >= 1
+    json.dumps(real.phases["lead"])                                        # lands in REPORT.json
+
+
+def test_polish_lead_rank_projected_polishes_the_plan_the_curve_favours(env, datasets, monkeypatch):
+    inst = datasets["228"]
+    env.nest_sep = 80.0
+    base = _lead_run(inst, lead_rank="real")
+    top = base.phases["lead"]["top"]
+    leader = base.phases["lead"]["chosen"]
+    assert len(top) >= 2
+    rival = next(r for r in top[1:] if r["all_measured"])
+    assert rival["real_mm"] >= top[0]["real_mm"] and rival["plan"] != leader
+    # the rival's markers (and only those not shared with the leader) learn much faster than everything else
+    fast: set = set()
+    keys: dict[str, set] = {}
+    orig = pipeline._Run.plan_projected_fabric
+
+    def spy(self, plan):
+        keys[[lab for p, lab in self.cands if p is plan][0]] = {ratio_key(pm.ratio) for pm in plan.markers}
+        return orig(self, plan)
+
+    monkeypatch.setattr(pipeline._Run, "plan_projected_fabric", spy)
+    _lead_run(inst, lead_rank="real")
+    monkeypatch.setattr(pipeline._Run, "plan_projected_fabric", orig)
+    fast |= keys[rival["plan"]] - keys[leader]
+    assert fast
+
+    class Curve(FakeSurrogate):
+        def model_eff(self, ratio, time_s=None):
+            t = 1.0 if time_s is None else time_s
+            k = 6.0 if ratio_key(ratio) in fast else 0.0
+            return 0.4 + 0.05 * math.log1p(t) + k * 0.1 * math.log1p(t) / math.log1p(100.0)
+
+    monkeypatch.setattr(cop, "Surrogate", Curve)
+    ranked = _lead_run(inst, lead_rank="projected")
+    lead = ranked.phases["lead"]
+    assert lead["rank"] == "projected"
+    assert lead["chosen"] == ranked.phases["polish"]["plan"] == rival["plan"] != leader
+    row = {r["plan"]: r for r in lead["top"]}
+    assert row[rival["plan"]]["projected_mm"] < row[rival["plan"]]["real_mm"]
+    if leader in row:
+        assert row[rival["plan"]]["projected_mm"] < row[leader]["projected_mm"] <= row[leader]["real_mm"] + 1e-6
+    off = _lead_run(inst, lead_rank="real")                                # the option OFF keeps the R3 leader
+    assert off.phases["lead"]["chosen"] == off.phases["polish"]["plan"] == leader
+    strict_ok(inst, ranked, "free_180", Limits(max_sets=4))
+
+
+def test_polish_lead_rank_projected_without_model_eff_falls_back_to_real(env, datasets):
+    inst = datasets["228"]
+    env.nest_sep = 80.0
+    real = _lead_run(inst, lead_rank="real")
+    proj = _lead_run(inst, lead_rank="projected")                          # FakeSurrogate has no model_eff
+    assert proj.phases["polish"]["plan"] == real.phases["polish"]["plan"]
+    assert all(r["projected_mm"] is None for r in proj.phases["lead"]["top"])
+
+
 def test_single_set_limit_and_single_size_orders_work(env, ex1, ex2):
     inst, _ = ex2
     res = solve_order(inst, "one_way", Limits(max_sets=1), time_budget_s=6, options={"workers": 2})
