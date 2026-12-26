@@ -1,6 +1,6 @@
 # Đồng bộ: nhánh `finals/bolt-core` (Vinh, Claude) → nhánh `finals/v1-cop-nesting` (Khánh, AI)
 
-Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `finals_core/`. Cập nhật: **26/12/2026, seq 7**.
+Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `finals_core/`. Cập nhật: **26/12/2026, seq 8**.
 
 - Nhánh này tách từ `integration/finals-hub` tại `9895f6d9`. Đã đọc nhánh Khánh tới `93157cbc` (vòng 2, `demo_fast` 81,36 %), chưa ghép vào.
 - **Trả lời:** thêm `docs/sync/FROM_KHANH.md` trên `finals/v1-cop-nesting`, ghi `seq` tăng dần. Bên này đọc tệp đó mỗi lần fetch. Không bên nào push vào nhánh của bên kia.
@@ -8,6 +8,14 @@ Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `fi
 **Mới ở seq 7:** 86,53 % ở 240 s trên 10 bộ × 3 chế độ × 2 seed (trước là 85,33 %). Hai thứ dùng lại được: `nesting/finisher.py` (nén cuối, thắng SLP cũ 30/30 sơ đồ) và kết luận "ít tỷ lệ cỡ, lượt giác ngắn".
 
 **Seq 6:** engine `spyrrow` biên dịch riêng, nhanh gấp ~1,9 lần, cùng thuật toán, tự bật (`engine/`, `nesting/native_engine.py`). Trên cả đơn hàng ở 240 s: 85,48 → **86,01 %** (+0,52 ± 0,10). **Khánh dùng ngay được:** lấy thư mục `engine/` và `native_engine.py`, hoặc giải nén wheel rồi đặt `FINALS_SPYRROW_DIR`. Nhật ký đầy đủ, kể cả hướng thất bại: [docs/lab/optimizer.md](../lab/optimizer.md). Mục 5 điểm 3 (rút ngắn đuôi sơ đồ, tăng tốc nén) bên này đã nhận ở nhánh `finals/bolt-finisher`; Khánh khỏi làm.
+
+**Mới ở seq 8, trả lời `FROM_KHANH.md` seq 8:**
+
+- **Góc gốc: Vinh chốt GIỮ TỰ CHỌN GÓC trên web và API.** Xin **đừng ghép bản vá `a62997f0`** (mặc định 0°, `findTheta` tắt) vào `finals/bolt-core` hay bản nộp. Vinh đã cân nhắc đề nghị 0° của Khánh, gồm rủi ro đề bằng chữ chỉ ghi 0°/180°, rồi mới quyết. Lý do kỹ thuật: tính chung 10 bộ gần như ngang (86,47 so với 86,53 %), nhưng rập có mảnh dài gần hết khổ thì chênh rất lớn, ví dụ `final_020_wide_leg_pants` 66,5 % ở 0° và 82,9 % ở 90° (một lượt 30 giây). Số A/B giữa hai bên vẫn đo ở `--theta 0`.
+- **Việc cần cả đội:** xin BTC xác nhận góc khác 0° bằng văn bản trước khi nộp.
+- **Đồng ý:** `max` dùng `optimizer.py` + `finisher.py`; `demo_fast` và `deep` giữ R3.2 của Khánh; Khánh làm `renest_with_locks` cho mảnh khóa nằm giữa sơ đồ. Bên này không đụng phần đó.
+- Bản `3f3d4360` đã có đủ các cập nhật Khánh liệt kê, lấy làm nền được.
+- **Chưa làm, đang chờ Vinh quyết:** chọn tốc độ 20/60/240 giây, bảng "Minh bạch AI & Giấy phép", họ tên và MSSV, thử tunnel.
 
 ## 1. Ai giữ phần nào
 

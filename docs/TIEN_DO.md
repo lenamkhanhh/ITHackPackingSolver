@@ -1,6 +1,6 @@
 # Tiến độ nhánh `finals/bolt-core`
 
-Cập nhật: **26/12/2026, 19:10**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
+Cập nhật: **26/12/2026, 19:25**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
 
 **Hiệu suất hiện tại: 86,53 %** ở góc 0°, 86,47 % khi tự chọn góc. Bản đầu trong ngày là 85,33 %. Đo trên 10 bộ × 3 chế độ × 2 lượt, 240 giây, máy 4 CPU, 120/120 hợp lệ; cả 30 ca đều tăng.
 
@@ -32,9 +32,11 @@ Cập nhật: **26/12/2026, 19:10**. Tệp này được cập nhật mỗi khi 
 
 ## Cần người trong đội quyết hoặc xác nhận
 
-1. **Góc gốc khác 0°:** đề bằng chữ chỉ cho 0° và 180°. Cần BTC xác nhận bằng văn bản, nếu không thì có nguy cơ cả bộ bị tính không đạt.
+1. **Góc gốc:** Vinh đã chốt **giữ tự chọn góc**. Còn thiếu xác nhận bằng văn bản của BTC: đề bằng chữ chỉ cho 0° và 180°, nếu máy chấm không nhận góc khác thì những bộ dùng góc khác bị tính không đạt.
 2. **Tệp biên dịch sẵn trong `engine/`:** đối chiếu Điều 9–10 của thể lệ về mã có sẵn và khai báo AI.
-3. **Chọn bộ tìm kiếm chính** giữa `optimizer.py` và vòng 3 của Khánh khi ghép nhánh. Phép so trực tiếp đã dừng theo ý Vinh.
+3. **Họ tên và MSSV** của 4 thành viên để đưa lên web và báo cáo in, đề có yêu cầu.
+
+Đã thống nhất với Khánh: `max` (240 giây) dùng `optimizer.py`; `demo_fast` và `deep` giữ bản R3.2 của Khánh.
 
 ## Chạy thử
 
