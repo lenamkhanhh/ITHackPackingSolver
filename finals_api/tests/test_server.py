@@ -54,10 +54,14 @@ def test_bad_requests_are_refused(change):
         parse_request(request(**change))
 
 
-def test_time_is_clamped_and_theta_is_proposed_unless_given():
+def test_time_is_clamped_and_theta_is_zero_unless_the_search_is_asked_for():
     r = parse_request(request(seconds=9999))
-    assert r.seconds == 240.0 and r.find_theta and r.instance.pieces == load_instance(INPUT).pieces
-    fixed = parse_request(request(theta=90))
+    # R4: base angle 0 by default (statement: theta in {0, 180}); the angle search is opt-in
+    assert r.seconds == 240.0 and not r.find_theta and r.theta == 0.0
+    assert r.instance.pieces == load_instance(INPUT).pieces
+    auto = parse_request(request(findTheta=True))
+    assert auto.find_theta and auto.theta == 0.0
+    fixed = parse_request(request(theta=90, findTheta=True))
     assert not fixed.find_theta and fixed.instance.pieces[0].vertices[1] == (0.0, 100.0)
 
 

@@ -272,7 +272,7 @@ function describe() {
 function renderHints() {
   const { run, view: problem } = state;
   const proposed = run?.wholeOrder && run.seconds != null ? proposedLimits(problem, run.plan.markers) : null;
-  $("thetaHint").textContent = run ? `Góc gốc phần mềm chọn: ${degrees(problem.theta)}.` : "Phần mềm tự chọn góc gốc ít tốn vải nhất.";
+  $("thetaHint").textContent = run ? `Góc gốc: ${degrees(problem.theta)}.` : "Góc gốc 0° như đề (chi tiết chỉ xoay 0° hoặc 180°).";
   for (const id of Object.keys(LIMITS)) {
     $(`${id}Hint`).textContent = !proposed ? "" : run.settings[id] ? `Đã theo: ${vi(run.settings[id])}` : `Đề xuất: ${vi(proposed[id])}`;
   }

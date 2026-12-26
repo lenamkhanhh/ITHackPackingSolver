@@ -115,7 +115,9 @@ def run_one(job: dict, cpus: list[int], args: argparse.Namespace, lock: threadin
 
 def main_run(args: argparse.Namespace) -> None:
     args.arm_defs = {}
-    for a in args.arms:
+    if args.arms_file:                                       # {name: {env, options, limits, modes}} (no shell quoting)
+        args.arm_defs.update(json.loads(Path(args.arms_file).read_text(encoding="utf-8")))
+    for a in args.arms or []:
         name, _, spec = a.partition("=")
         args.arm_defs[name] = json.loads(spec) if spec else {}
     args.git = git_rev()
@@ -126,7 +128,8 @@ def main_run(args: argparse.Namespace) -> None:
                 r = json.loads(line)
                 done.add((r["arm"], r["case"], r["mode"], r["seed"]))
     jobs = [dict(arm=arm, case=c, mode=m, seed=s) for s in args.seeds for c in args.cases for m in args.modes
-            for arm in args.arm_defs if (arm, c, m, s) not in done]
+            for arm in args.arm_defs if (arm, c, m, s) not in done
+            and m in (args.arm_defs[arm].get("modes") or args.modes)]       # an arm may name its own modes
     print(f"{len(jobs)} runs, {len(args.slots)} slots, budget {args.budget} s, git {args.git}", flush=True)
     q: queue.Queue = queue.Queue()
     for j in jobs:
@@ -199,7 +202,8 @@ if __name__ == "__main__":
         sys.exit(0)
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
-    ap.add_argument("--arms", nargs="+", required=True, help='name=JSON with optional "env", "options", "limits"')
+    ap.add_argument("--arms", nargs="+", default=None, help='name=JSON with optional "env", "options", "limits", "modes"')
+    ap.add_argument("--arms-file", default=None, help="JSON file {name: arm} (avoids shell quoting)")
     ap.add_argument("--cases", nargs="+", default=CASES10)
     ap.add_argument("--modes", nargs="+", default=MODES)
     ap.add_argument("--seeds", nargs="+", type=int, default=[0])

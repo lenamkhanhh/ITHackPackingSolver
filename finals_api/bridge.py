@@ -83,7 +83,9 @@ def parse_request(body: Any) -> Request:
                     _number(settings.get("maxSets"), "Số bộ tối đa", whole=True),
                     _number(settings.get("tableLength"), "Chiều dài bàn cắt"))
     theta = body.get("theta")                                # only re-nesting names one: the angle of the open plan
-    find_theta = theta is None
+    # R4: the statement text allows theta in {0, 180} only, so the base angle is 0 unless the caller opts in to the
+    # search (body "findTheta": true, or settings "findTheta": true); a given theta is always used as is.
+    find_theta = theta is None and (body.get("findTheta") is True or settings.get("findTheta") is True)
     theta = 0.0 if theta is None else theta
     if isinstance(theta, bool) or not isinstance(theta, (int, float)) or not math.isfinite(theta):
         raise RequestError("Góc gốc phải là một số độ.")

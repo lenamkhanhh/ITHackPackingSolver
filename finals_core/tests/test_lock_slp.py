@@ -198,6 +198,9 @@ def test_path_a_plumbing_without_pin(datasets):
     d = os.environ.get("FINALS_SPYRROW_DIR") or r"D:\.Code\ITHackPackingSolver\bench\work\runtime\patched"
     if not Path(d).is_dir():
         pytest.skip("patched spyrrow folder not found")
+    tag = f"cp{sys.version_info.major}{sys.version_info.minor}"
+    if not any((Path(d) / "spyrrow").glob(f"spyrrow.{tag}*")):        # a build for another Python cannot load
+        pytest.skip(f"patched spyrrow folder has no {tag} build")
     env = dict(os.environ, FINALS_SPYRROW_DIR=d, FINALS_PLUMBING_INNER="1")
     r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", __file__, "-k", "test_path_a_plumbing"],
                        env=env, capture_output=True, text=True, timeout=120, cwd=str(Path(__file__).parents[2]))
