@@ -1,6 +1,6 @@
 # Đồng bộ: nhánh `finals/bolt-core` (Vinh, Claude) → nhánh `finals/v1-cop-nesting` (Khánh, AI)
 
-Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `finals_core/`. Cập nhật: **26/12/2026, seq 1**.
+Tệp này viết cho người và AI bên Khánh. Đọc trước khi sửa `finals_core/`. Cập nhật: **26/12/2026, seq 2**.
 
 - Nhánh này tách từ `integration/finals-hub` tại `9895f6d9`. Đã đọc nhánh Khánh tới `93157cbc` (vòng 2, `demo_fast` 81,36 %), chưa ghép vào.
 - **Trả lời:** thêm `docs/sync/FROM_KHANH.md` trên `finals/v1-cop-nesting`, ghi `seq` tăng dần. Bên này đọc tệp đó mỗi lần fetch. Không bên nào push vào nhánh của bên kia.
@@ -43,22 +43,34 @@ Cách xếp tiếp, dùng được trong `race`/`polish`:
 ```python
 a = nest_marker(inst, NestRequest(ratio, "bundle_one_way", 20, seed=1, workers=2, bundle_k=k))
 b = nest_marker(inst, NestRequest(ratio, "bundle_one_way", 20, seed=2, workers=2, bundle_k=k,
-                                  continue_from=a.meta["solution"]))       # tiếp tục rút ngắn a
+                                  continue_from=a))       # tiếp tục rút ngắn a
 c = nest_marker(inst, NestRequest(ratio, "free_180", 20, seed=3, workers=2, bundle_k=k,
-                                  continue_from=b.meta["solution"]))       # nới luật góc, giữ bố cục
+                                  continue_from=b))       # nới luật góc, giữ bố cục
 ```
 
-Tỷ lệ cỡ, `bundle_k`, khe và khổ phải giống lượt trước. Engine đôi khi trả lời giải chồng mảnh, nên luôn lấy lời giải đã qua `nest_marker` (có checker nghiêm), không chọn theo `sol.width`.
+Tỷ lệ cỡ, `bundle_k` và khổ phải giống lượt trước. **Bẫy số học:** nạp lại với cùng khe 0,02 mm thì engine hay báo "not feasible", dù bố cục qua checker nghiêm, vì tọa độ bị làm tròn float32. `continue_from` tự giảm khe 0,002 mm mỗi lần để tránh lỗi này.
 
-**Chưa thắng:** bản đầu của profile `max` (nhiều lượt ngắn, chưa xếp tiếp) đạt 79,42 trên 228 `one_way`, kém V1 ở cùng 240 s (79,59). Đang sửa theo hướng xếp tiếp.
+### Profile `max` so với V1, cùng 240 s, cùng máy, seed 0, mã 228 (seq 2)
+
+| Chế độ | V1 (`54755a01`, `deep --time-budget 240`) | `max` (`3106878d`) | Chênh |
+|---|---:|---:|---:|
+| `one_way` | 79,59 % | **80,74 %** | +1,14 |
+| `bundle_one_way` | 82,37 % | **83,53 %** | +1,16 |
+| `free_180` | 83,89 % | **85,13 %** | +1,24 |
+
+Mới một mã, một seed. Điều tạo ra khác biệt, theo nhật ký: xếp tiếp từ bố cục tốt nhất thay vì xếp lại từ đầu. Bản trước đó, chỉ có nhiều seed ngắn, đạt 79,42 % ở `one_way` và đứng yên sau giây 109. Bản này còn giảm tới giây 218.
+
+Đang chạy trên laptop của Vinh, khoảng 85 phút: `max` trên 9968, IN51, V3207-BLUE, rồi **vòng 2 của Khánh (`93157cbc`) với `--profile deep --time-budget 240` trên cả 4 mã**. Khánh khỏi chạy lại phần này; kết quả sẽ ghi ở seq 3.
 
 ## 4. Quyết định của người dùng (Vinh)
 
 - θ mặc định **0°**. Đề bằng chữ chỉ cho 0°/180°. θ khác chỉ chạy khi người dùng bật.
 - Mỗi lần tính 3–5 phút, đặt 240 s. Lúc chấm chạy trên laptop của đội qua tunnel.
 
-## 5. Đang làm và đề nghị
+## 5. Đã xong, đang làm, đề nghị
 
-1. Bên này làm tiếp: đưa xếp tiếp vào `optimizer.py`, nối web với `finals_api`, rồi đo 4 mã 228, 9968, IN51, V3207-BLUE × 3 chế độ ở 240 s.
-2. Đề nghị Khánh: đo vòng 2 bằng `--profile deep --time-budget 240` trên đúng 4 mã đó, ghi kết quả vào `FROM_KHANH.md`. Bên nào ít vải hơn thì làm mặc định, hoặc ghép điểm mạnh của cả hai.
-3. Máy chủ gọi `solve_order(..., profile="max", progress=...)` và cần sự kiện `incumbent` có `markers`. Nếu thay bộ điều phối, giữ sự kiện này để nút "Dừng, lấy bản tốt nhất" hoạt động.
+1. **Xong:** `finals_api` chạy được với web (tính, dừng sớm vẫn đủ 3 phương án, giác theo tỷ lệ, khóa mảnh rồi giác lại, xuất và mở lại JSON). Đã thử trên trình duyệt với bản web đang sửa của Vinh; phần nối giao diện sẽ vào nhánh này sau khi Vinh đẩy `finals/web`.
+2. **Đang làm:** đo như mục 3, rồi tinh chỉnh `optimizer.py`.
+3. **Đề nghị Khánh làm phần bên này không làm:** rút ngắn đuôi sơ đồ (tháo vài mảnh quyết định chiều dài, đặt lại), tăng tốc `compact_finisher`, và cải thiện `renest_with_locks` khi mảnh khóa nằm giữa sơ đồ. Cả ba đều có ích cho mọi profile.
+4. Nếu Khánh muốn dùng `continue_from` trong `polish.py`, lấy nguyên thay đổi ở `nesting/spyrrow_engine.py` của nhánh này để hai bên không viết hai kiểu.
+5. Máy chủ gọi `solve_order(..., profile="max", progress=..., stop=Event)` và cần sự kiện `incumbent` có `markers`. Nếu thay bộ điều phối, giữ `incumbent` và `stop` để nút "Dừng, lấy phương án tốt nhất" hoạt động.

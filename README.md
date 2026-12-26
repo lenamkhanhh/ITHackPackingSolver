@@ -12,13 +12,13 @@ Khách đặt 60 sản phẩm S và 30 sản phẩm M. Nếu xếp được 2 b�
 
 | Phần | Trạng thái |
 |---|---|
-| [Web của team](finals_web/README.md) | Mở mẫu, thao tác trên bàn cắt và xuất kết quả. Worker vẫn dùng thuật toán JavaScript. |
+| [Web của team](finals_web/README.md) | Mở mẫu, thao tác trên bàn cắt và xuất kết quả. Trên nhánh này giao diện chưa đổi sang gọi máy chủ; phần nối chờ bản web mới. |
+| [Máy chủ tính toán](finals_api/server.py) | `python -m finals_api` phục vụ trang và chạy lõi Python: xếp hàng, hủy, dừng sớm lấy phương án tốt nhất. |
+| [Bộ tìm kiếm 240 giây](finals_core/optimizer.py) | Profile `max`: phối cỡ và giác trong cùng một vòng, xếp tiếp từ bố cục tốt nhất. |
 | [Lõi Python](finals_core/pipeline.py) | Tạo nhiều kế hoạch, xếp bằng Spyrrow, giải lại theo chiều dài đã đo, thử rút ngắn sơ đồ rồi kiểm tra. Chạy độc lập qua CLI. |
 | [Kiểm tra](finals_core/checker.py) và [dữ liệu](finals_data/README.md) | 10 mẫu trên web. Lõi có thêm dev3-105-pcs. Ba chế độ xoay tạo 33 cặp đơn hàng và chế độ. |
 | [Đặc tả Claude](docs/CLAUDE_FINALS_COP_NESTING_E2E.md) và [kết quả](finals_core/REPORT_BENCH.md) | Giữ nguyên bản bàn giao. Kế hoạch vòng 2 ở dưới là đề xuất cần đo. |
 | [Điều phối](tools/gha_orchestrator/README.md) | Công cụ phụ trợ. Chưa cấu hình để tự chạy bài chung kết trên nhánh này. |
-
-**Việc cần nối trước buổi demo** là để web gửi cùng đơn hàng, giới hạn, hướng xoay và các mảnh đã khóa cho lõi Python. Chỉ bật tải kết quả khi bản JSON cuối đã qua kiểm tra. Các số dưới đây đo lõi Python.
 
 ## Chạy tại thư mục gốc
 
@@ -35,13 +35,20 @@ python -m finals_core.checker finals_data/228.json OUT.json --mode free_180 --ma
 
 `OUT.json` chỉ chứa sơ đồ và vị trí mảnh. `REPORT.json` dùng để giải thích phương án. Khi để chương trình đề xuất giới hạn, đối chiếu giới hạn thực dùng trong báo cáo lúc chấm lại.
 
+Bản chất lượng cao nhất dùng `--profile max`, tính tối đa 4 phút.
+
+```powershell
+python -m finals_api
+```
+
+Mở [bàn cắt](http://127.0.0.1:8151/ban-cat.html). Máy chủ chỉ nghe trên máy này và giữ máy không ngủ. Muốn giám khảo mở từ ngoài, chạy một tunnel trỏ vào cổng 8151 trên cùng máy. Trang hỏi trạng thái định kỳ nên tunnel ngắt kết nối dài vẫn dùng được.
+
 ```powershell
 cd finals_web
 node --test
-python serve.py
 ```
 
-Mở [bàn cắt](http://localhost:8150/ban-cat.html). Node chỉ cần cho kiểm thử web.
+Node chỉ cần cho kiểm thử web.
 
 ## Kết quả đã đo
 
