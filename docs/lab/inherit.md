@@ -30,3 +30,16 @@ Từng dòng: `finals_core/results/gha_inherit.json`. Mã đo: `experiments/inhe
 ## Quét góc gốc (laptop, sơ đồ 1/1/1/1)
 
 Mỗi 5° từ 0 đến 175 trên 228, V3207-BLUE, 9968, 232161, PPJ; ba góc tốt nhất cùng 0° và 90° chạy lại với 6 seed mới, 10 giây. Góc xiên đều kém. Chỉ 9968 có thể lợi ở 85° so với 90° (83,35 so với 82,82, sai số chuẩn 0,26 và 0,20).
+
+## Tối đa 4 bộ mỗi sơ đồ, cả đơn hàng
+
+GitHub Actions, 4 CPU, profile `max`, 240 giây, `free_180`, 10 bộ × 2 seed mới (21, 22), hai bản chạy trên cùng máy, 40/40 hợp lệ ở checker nghiêm. 9968 ở góc 90°, các bộ khác 0°.
+
+| Bản | Trung bình |
+|---|---:|
+| Mặc định | 88,02 |
+| `--max-sets 4` | 88,00 |
+
+Chênh **−0,02 ± 0,10**, thắng 8/20. Dưới ngưỡng +0,3 đặt trước, nên giữ mặc định. Chọn bản tốt hơn ở mỗi cặp cũng chỉ đạt 88,17, dù phải tính gấp đôi. Mặt khác, giới hạn 4 bộ gần như không làm mất hiệu suất ở C.
+
+Từng dòng: `finals_core/results/gha_max_sets_4.json`. Mã đo: `experiments/inherit/sets4.py`.
