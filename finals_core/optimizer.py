@@ -33,7 +33,7 @@ from .cop.column_gen import Column, generate_columns
 from .cop.milp_planner import CutPlan, PlanMarker, plan_signature, solve_cop_milp, split_spreads
 from .cop.surrogate import MODE_BASE_EFF, Surrogate
 from .nesting import lns
-from .nesting.bundle_split import balanced_splits, phase_variants
+from .nesting.bundle_split import balanced_splits, mixed_splits, phase_variants
 from .nesting.spyrrow_engine import continuable
 from .schema import Instance, Limits, ratio_key, ratio_str
 
@@ -283,8 +283,9 @@ class Search:
             task.bundle_k = task.parent.result.meta.get("bundle_k")
             task.variant = self.variants()[0]                # the loosest rule of the mode
         elif task.variant == "bundle" or self.variants() == ("free", "bundle"):
-            options = (balanced_splits(dict(key), {s: self.inst.ratio_area({s: 1}) for s, _ in key}, 4)
-                       if BALANCED_SPLITS else phase_variants(dict(key), 4))
+            area = {s: self.inst.ratio_area({s: 1}) for s, _ in key}
+            options = (mixed_splits(dict(key), area) if BALANCED_SPLITS == "mixed" else
+                       balanced_splits(dict(key), area, 4) if BALANCED_SPLITS else phase_variants(dict(key), 4))
             i = self.phase_next.get(key, 0)
             self.phase_next[key] = i + 1
             task.bundle_k = options[i % len(options)]

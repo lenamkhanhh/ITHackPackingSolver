@@ -113,3 +113,14 @@ def balanced_splits(ratio: Mapping[str, int], area: Mapping[str, float], n: int 
             found.append((round(uneven, 9), k))
     found.sort()
     return [dict(zip(sizes, k)) for uneven, k in found[:n] if uneven <= found[0][0] + slack]
+
+
+def mixed_splits(ratio: Mapping[str, int], area: Mapping[str, float]) -> list[dict[str, int]]:
+    """The three most even splits and the engine default (2 of 6 sets against 4 for 2/2/1/1), unless that puts every set
+    the same way. Khanh's proposal, docs/sync/FROM_KHANH.md seq 12."""
+    out = balanced_splits(ratio, area, 3)
+    k = default_k(ratio)
+    turned = {s: int(ratio[s]) - v for s, v in k.items()}
+    if any(k.values()) and any(turned.values()) and k not in out and turned not in out:
+        out.append(k)
+    return out
