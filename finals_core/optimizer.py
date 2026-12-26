@@ -9,8 +9,10 @@ planner and the nester work in one loop on a shared pool "size ratio -> shortest
    nests the one with the most fabric at stake (plies x expected shortening).
 3. The exact MILP solved on the measured lengths only is the incumbent. It is always a complete, checked plan.
 
-Many short nests with 2 threads and different seeds beat one long nest with all threads (measured 26/12/2026, 18 s,
-4 sets, 12 threads: 85.0 % against 82.3 % on 228 and 84.7 % against 83.4 % on V3207-BLUE).
+Nesting a ratio is a small evolution. The first nests start from scratch with different seeds, 2 threads each (measured
+26/12/2026, 18 s, 4 sets, 12 threads: six such nests reach 85.0 % where one nest with all threads reaches 82.3 % on 228).
+Later nests continue one of the shortest layouts instead of starting over. A layout found under the stricter "one way per
+set" rule is continued with free angles when the mode allows it.
 Nothing here depends on a particular order.
 """
 from __future__ import annotations
@@ -28,6 +30,7 @@ from .cop.column_gen import Column, generate_columns
 from .cop.milp_planner import CutPlan, plan_signature, solve_cop_milp
 from .cop.surrogate import MODE_BASE_EFF, Surrogate
 from .nesting.bundle_split import phase_variants
+from .nesting.spyrrow_engine import continuable
 from .schema import Instance, Limits, ratio_key, ratio_str
 
 THREADS_PER_NEST = 2
@@ -40,6 +43,11 @@ FULL_MARKER_MM = 3000.0         # small kits: allow enough sets for a marker abo
 SEED_SPREAD = 0.009              # relative spread of the length between seeds, until measured
 EXPLORE_UNTIL = 0.65             # share of the search time in which ratios never nested may start
 MIN_PLANS = 3
+FRESH_NESTS = 6                  # nests from scratch before a ratio starts continuing its best layouts ...
+FRESH_EVERY = 6                  # ... and then one of this many still starts from scratch
+FIRST_SEP_MM = 0.04              # clearance of a nest from scratch; every continuation asks for a little less
+SURVIVORS = 3                    # layouts kept per ratio for continuation
+ENGINE = {"poly_simpl_tolerance": 1e-4}      # precise outlines: a layout can be loaded again at a slightly smaller clearance
 
 
 class LengthModel:
@@ -91,16 +99,26 @@ class Entry:
     runs: int = 0                # finished engine nests
     running: int = 0
     failures: int = 0
-    lengths: list[float] = field(default_factory=list)
+    fresh: list[float] = field(default_factory=list)         # lengths of the nests from scratch
+    alive: list["Layout"] = field(default_factory=list)      # shortest first
+
+
+@dataclass
+class Layout:
+    """A layout that can be continued. `tries` counts continuations that brought nothing."""
+
+    result: Any
+    tries: int = 0
 
 
 @dataclass
 class Task:
     key: tuple
-    variant: str                 # free | bundle | one
+    variant: str                 # free | bundle | one: the orientation rule given to the engine
     seed: int
     time_s: float
     bundle_k: dict[str, int] | None = None
+    parent: Layout | None = None
 
 
 class Search:
@@ -161,20 +179,18 @@ class Search:
 
     # ----- engine variants -----
     def variants(self) -> tuple[str, ...]:
-        """Stricter orientation rules are valid in a looser mode and sometimes nest shorter."""
-        if self.mode == "free_180" and not self.run.custom_check:
-            return ("free", "bundle", "one")
-        return {"free_180": ("free",), "bundle_one_way": ("bundle", "one"), "one_way": ("one",)}[self.mode]
+        """A layout made under a stricter rule is valid in a looser mode and is sometimes shorter."""
+        if self.mode == "free_180":
+            return ("free",) if self.run.custom_check else ("free", "bundle")
+        return ("bundle",) if self.mode == "bundle_one_way" else ("one",)
 
     def choose_variant(self) -> str:
-        """Two rounds over every variant, then the best average gets 5 of 6 nests."""
+        """Two rounds over every variant, then the best average gets 3 of 4 nests."""
         names = list(self.variant_scores)
         if self.counter < 2 * len(names):
             return names[self.counter % len(names)]
         ranked = sorted(names, key=lambda v: statistics.fmean(self.variant_scores[v] or [1.0]))
-        if len(ranked) > 1 and self.counter % 6 == 5:
-            return ranked[1 + self.counter // 6 % (len(ranked) - 1)]
-        return ranked[0]
+        return ranked[-1] if self.counter % 4 == 3 else ranked[0]
 
     def nest_seconds(self, key: tuple) -> float:
         pieces = sum(c * self.inst.kit_pieces(s) for s, c in key)
@@ -185,22 +201,30 @@ class Search:
         t = self.nest_seconds(key)
         if left < max(1.0, 0.5 * t):
             return None
-        variant = self.choose_variant()
-        k = None
-        if variant == "bundle":
-            options = phase_variants(dict(key), 6)
+        self.counter += 1
+        task = Task(key, self.choose_variant(), self.run.seed * 1000 + self.counter, math.floor(min(t, left)))
+        e = self.entry(key)
+        started = e.runs + e.running
+        if e.alive and started >= FRESH_NESTS and started % FRESH_EVERY:
+            task.parent = min(e.alive, key=lambda a: a.result.length * (1.0 + 0.002 * a.tries))
+            task.parent.tries += 1                           # taken back when the continuation helps
+            task.bundle_k = task.parent.result.meta.get("bundle_k")
+            task.variant = self.variants()[0]                # the loosest rule of the mode
+        elif task.variant == "bundle" or self.variants() == ("free", "bundle"):
+            options = phase_variants(dict(key), 4)
             i = self.phase_next.get(key, 0)
             self.phase_next[key] = i + 1
-            k = options[i % len(options)]
-        self.counter += 1
-        return Task(key, variant, self.run.seed * 1000 + self.counter, math.floor(min(t, left)), k)
+            task.bundle_k = options[i % len(options)]
+        return task
 
     def execute(self, task: Task) -> Any:
         mode = {"free": "free_180", "bundle": "bundle_one_way", "one": "one_way"}[task.variant]
         return nesting.nest_marker(self.inst, nesting.NestRequest(
-            ratio=dict(task.key), mode=mode, time_s=max(1.0, task.time_s), seed=task.seed, sep_mm=self.run.opts.sep_mm,
+            ratio=dict(task.key), mode=mode, time_s=max(1.0, task.time_s), seed=task.seed,
+            sep_mm=max(FIRST_SEP_MM, self.run.opts.sep_mm),
             workers=self.threads, max_len=self.table,
-            custom_piece_angles=self.run.custom_check if mode == "free_180" else None, bundle_k=task.bundle_k))
+            custom_piece_angles=self.run.custom_check if mode == "free_180" else None, bundle_k=task.bundle_k,
+            continue_from=task.parent.result if task.parent else None, spyrrow_kwargs=ENGINE))
 
     # ----- pool -----
     def entry(self, key: tuple) -> Entry:
@@ -223,16 +247,24 @@ class Search:
         try:
             result = future.result()
         except Exception as exc:  # noqa: BLE001 - one failed nest never stops the search
-            e.failures += 1
+            if task.parent is None:
+                e.failures += 1
+            else:
+                e.alive = [a for a in e.alive if a is not task.parent]
             self.run.err(f"nest {ratio_str(dict(task.key))}", exc)
             return False
         e.runs += 1
-        e.lengths.append(result.length)
         self.run.n_nests += 1
-        self.variant_scores[task.variant].append(result.length / self.model.length(task.key))
+        if task.parent is None:
+            e.fresh.append(result.length)
+            self.variant_scores[task.variant].append(result.length / self.model.length(task.key))
+        elif result.length < task.parent.result.length * (1.0 - 1e-4):
+            task.parent.tries -= 1
+        if continuable(result) and all(abs(a.result.length - result.length) > 1e-3 for a in e.alive):
+            e.alive = sorted([*e.alive, Layout(result)], key=lambda a: a.result.length)[:SURVIVORS]
         better = self.offer(task.key, result)
         self.model.fit({k: v.length for k, v in self.pool.items() if v.runs and math.isfinite(v.length)})
-        spreads = [statistics.stdev(v.lengths) / statistics.fmean(v.lengths) for v in self.pool.values() if len(v.lengths) > 2]
+        spreads = [statistics.stdev(v.fresh) / statistics.fmean(v.fresh) for v in self.pool.values() if len(v.fresh) > 2]
         if spreads:
             self.spread = min(0.02, max(0.003, (statistics.fmean(spreads) * len(spreads) + 3 * SEED_SPREAD) / (len(spreads) + 3)))
         return better
@@ -241,7 +273,7 @@ class Search:
     def expected_gain(self, e: Entry | None) -> float:
         """Relative shortening one more nest can be expected to bring."""
         k = (e.runs + e.running) if e else 0
-        return 0.9 * self.spread / k if k else 1.6 * self.spread
+        return 1.2 * self.spread / (1.0 + k / 3.0) if k else 1.6 * self.spread
 
     def potential(self, key: tuple) -> float:
         e = self.pool.get(key)

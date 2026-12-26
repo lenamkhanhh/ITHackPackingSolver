@@ -1,0 +1,52 @@
+{
+ "meta": {
+  "tag": "max_b",
+  "profile": "max",
+  "preset": "base",
+  "modes": [
+   "one_way",
+   "bundle_one_way",
+   "free_180"
+  ],
+  "cases": [
+   "228"
+  ],
+  "options": {},
+  "limits": {
+   "max_plies": null,
+   "max_sets": null,
+   "max_table_len": null
+  },
+  "seed": 0,
+  "solver": "finals_core.pipeline",
+  "jobs": 1,
+  "git_sha": "e0bd6cae",
+  "python": "3.13.17",
+  "cpu_count": 12,
+  "started": "2026-12-26 13:47:02",
+  "complete": false,
+  "time_budget_s": 240.0,
+  "margin_s": 60.0,
+  "free_ram_gb_at_start": 3.67,
+  "sweep_wall_s": 0.0,
+  "max_parallel": 0
+ },
+ "rows": [],
+ "aggregates": {
+  "overall": {
+   "n": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_timeout": 0,
+   "eta_all_pct": null,
+   "mean_eta_pct": null,
+   "min_eta_pct": null,
+   "min_eta_at": null,
+   "total_fabric_m": 0,
+   "total_processing_s": 0,
+   "total_wall_s": 0,
+   "max_processing_s": 0.0
+  },
+  "by_mode": {}
+ }
+}

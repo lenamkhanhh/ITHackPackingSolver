@@ -2,6 +2,7 @@
 nests on a small synthetic instance, slow ones on real data)."""
 from __future__ import annotations
 
+from dataclasses import replace
 import os
 import threading
 
@@ -229,3 +230,22 @@ def test_real_data_nests(data_path, name, ratio, mode):
     res = nest_marker(inst, NestRequest(ratio, mode, 5.0, workers=2))
     _check(inst, res, mode)
     assert 0.5 < res.efficiency < 0.95
+
+
+def test_continue_a_layout_until_the_clearance_is_used_up(datasets):
+    """The engine takes its own layout back, never makes it longer, and the angle rule may be relaxed on the way."""
+    from finals_core.nesting.spyrrow_engine import CONTINUE_SEP_MIN_MM, check_marker_strict, continuable, nest_marker
+    inst = datasets["PPJ-QJM-002-100CT"]
+    req = NestRequest({"S": 1, "M": 1}, "bundle_one_way", 1, seed=1, workers=1, bundle_k={"S": 1, "M": 0},
+                      sep_mm=0.01, spyrrow_kwargs={"poly_simpl_tolerance": 1e-4})
+    res = nest_marker(inst, req)
+    lengths = [res.length]
+    while continuable(res):
+        mode = "bundle_one_way" if len(lengths) < 3 else "free_180"
+        res = nest_marker(inst, replace(req, mode=mode, seed=len(lengths) + 1, continue_from=res))
+        assert not check_marker_strict(inst, res.ratio, mode, res.placements)
+        lengths.append(res.length)
+    assert len(lengths) == 5 and lengths == sorted(lengths, reverse=True)
+    assert res.meta["sep_used"] == pytest.approx(CONTINUE_SEP_MIN_MM)
+    with pytest.raises(NestError):
+        nest_marker(inst, replace(req, continue_from=res))

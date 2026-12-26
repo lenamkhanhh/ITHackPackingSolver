@@ -28,6 +28,10 @@ from . import bundle_split
 Y_SAFETY_MM = 0.001
 RETRY_SEP_FACTOR = 4.0
 RETRY_SEP_MIN_MM = 0.05
+# Continuing a layout: pieces sit exactly `sep` apart, and the float32 round trip (about 0.0005 mm at 7 m) makes some of
+# those pairs look too close. Asking for a slightly smaller clearance each time makes the start feasible again.
+CONTINUE_SEP_STEP_MM = 0.002
+CONTINUE_SEP_MIN_MM = 0.002
 
 
 class NestError(RuntimeError):
@@ -48,9 +52,9 @@ class NestRequest:
     warm_start: list[Placement] | None = None      # optional initial layout of the same pieces
     spyrrow_kwargs: dict[str, Any] | None = None   # extra StripPackingConfig arguments (ablations), e.g.
     #                                                {"poly_simpl_tolerance": 0.0002, "early_termination": False}
-    continue_from: Any = None                      # meta["solution"] of an earlier result of the same ratio and bundle_k:
-    #                                                the engine keeps shrinking it (the stock build takes back its own
-    #                                                solutions, it only cannot build one from placements)
+    continue_from: "NestResult | None" = None      # earlier result of the same ratio and bundle_k: the engine keeps
+    #                                                shrinking it (the stock build takes back its own solutions, it only
+    #                                                cannot build one from placements)
 
 
 @dataclass
@@ -274,7 +278,7 @@ def _solve_once(sp: Any, instance: Instance, specs: list[_Spec], req: NestReques
         kw.update(req.spyrrow_kwargs)
     cfg = sp.StripPackingConfig(**kw)
     meta: dict[str, Any] = {"spyrrow_budget_s": budget}
-    init = req.continue_from
+    init = req.continue_from.meta["solution"] if req.continue_from else None
     if init is None and req.warm_start and custom_warm:
         init, why = _warm_solution(sp, specs, req.warm_start, safety, sep)
         meta["warm_start"] = why
@@ -297,6 +301,11 @@ def _solve_once(sp: Any, instance: Instance, specs: list[_Spec], req: NestReques
     return normalize_left(pls), meta
 
 
+def continuable(result: NestResult) -> bool:
+    """True when `NestRequest.continue_from` can take this result (engine layout with some clearance left)."""
+    return "solution" in result.meta and result.meta["sep_used"] - CONTINUE_SEP_STEP_MM >= CONTINUE_SEP_MIN_MM
+
+
 def nest_marker(instance: Instance, req: NestRequest) -> NestResult:
     """Nest one marker. The returned placements must pass finals_core.checker in strict mode (as one marker)."""
     t_start = time.perf_counter()
@@ -308,6 +317,9 @@ def nest_marker(instance: Instance, req: NestRequest) -> NestResult:
     sp = _load_spyrrow()
     tag = _engine_tag()
     seps = [float(req.sep_mm), max(float(req.sep_mm) * RETRY_SEP_FACTOR, RETRY_SEP_MIN_MM)]
+    if req.continue_from:
+        had = float(req.continue_from.meta["sep_used"])
+        seps = [had - k * CONTINUE_SEP_STEP_MM for k in (1, 3) if had - k * CONTINUE_SEP_STEP_MM >= CONTINUE_SEP_MIN_MM]
     problems: list[str] = []
     for attempt, sep in enumerate(seps):
         try:
