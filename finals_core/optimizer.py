@@ -26,8 +26,9 @@ from typing import Any, Callable
 import numpy as np
 
 from . import nesting
-from .cop.column_gen import Column, generate_columns
+from .cop.column_gen import Column, column_fits_table, generate_columns
 from .cop.milp_planner import CutPlan, plan_signature, solve_cop_milp
+from .cop.pairs import exchange_targets, residual_pairs
 from .cop.surrogate import MODE_BASE_EFF, Surrogate
 from .nesting.bundle_split import phase_variants
 from .nesting.spyrrow_engine import continuable
@@ -52,6 +53,9 @@ FIRST_SEP_MM = 0.04              # clearance of a nest from scratch; every conti
 SURVIVORS = 3                    # layouts kept per ratio for continuation
 FINISH_SHARE = 0.08              # part of the time kept for shortening the markers of the best plan
 FINISH_MIN_FABRIC = 0.15         # markers with at least this part of the fabric are finished with the engine
+PAIR_LIMIT = 6                   # pairs kept (cheapest first) and exchange targets kept per refresh
+PAIR_COLUMNS = 48                # columns above the usual marker size that pairs and exchanges may add
+PAIR_MIN_GAIN = 1e-3             # auto: an exchange counts when it is predicted to save this share of the incumbent
 ENGINE = {"poly_simpl_tolerance": 1e-4}      # precise outlines: a layout can be loaded again at a slightly smaller clearance
 
 
@@ -147,6 +151,15 @@ class Search:
         self.incumbent: CutPlan | None = None
         self.incumbent_mm = math.inf
         self.last_gain, self.nests_at_gain = self.start, 0
+        self.pairs_mode = self._pairs_mode(run.opts.pairs)
+        self.pair_margin = float(run.opts.pair_margin)
+        self.pair_extra = max(0, int(run.opts.pair_extra_sets))
+        self.pair_keep: frozenset = frozenset()              # keys the optimistic MILP must see (see refresh_pairs)
+        self.pair_stakes: dict[tuple, float] = {}
+        self.pair_added: list[tuple] = []                    # columns that pairs / exchanges added to self.columns
+        self.pair_seen: tuple = ()
+        self.pair_mains: set[tuple] = set()                  # ratios already tried as the main marker of a pair
+        self.pair_all: list = []                             # their residual pairs, ranked afresh at every refresh
         self.columns = self._columns()
         self.trace: list[dict[str, float]] = []
 
@@ -159,9 +172,109 @@ class Search:
         if self.run.user.max_sets:
             cap = min(cap, int(self.run.user.max_sets))
         cap = min(cap, self.inst.total_products)
-        cols = generate_columns(self.inst, Limits(None, cap, None), Surrogate(self.inst, self.mode))
+        self.surrogate = Surrogate(self.inst, self.mode)
+        cols = generate_columns(self.inst, Limits(None, cap, None), self.surrogate)
         self.max_sets = cap
+        self.demand = tuple(int(self.inst.order[s]) for s in self.sizes)
+        self.pair_cap = cap                                  # sets of the largest column a pair may add
+        if self.pairs_mode != "off":
+            self.pair_cap = min(cap + self.pair_extra, int(self.run.user.max_sets or 10 ** 9), self.inst.total_products)
         return {c.key: c for c in cols}
+
+    @staticmethod
+    def _pairs_mode(value: Any) -> str:
+        if value is True:
+            return "auto"
+        mode = str(value).strip().lower() if value else "off"
+        return mode if mode in ("auto", "always") else "off"
+
+    # ----- residual pairs and exchanges (cop/pairs.py) -----
+    def vec(self, key: tuple) -> tuple[int, ...]:
+        have = dict(key)
+        return tuple(have.get(s, 0) for s in self.sizes)
+
+    def key_of(self, vec: tuple[int, ...]) -> tuple:
+        return ratio_key({s: c for s, c in zip(self.sizes, vec) if c})
+
+    def allowed(self, vec: tuple[int, ...]) -> bool:
+        return 0 < sum(vec) <= self.pair_cap and all(0 <= x <= d for x, d in zip(vec, self.demand))
+
+    def add_column(self, vec: tuple[int, ...]) -> bool:
+        """Make `vec` a candidate ratio (a pair or an exchange may need a ratio larger than the usual marker)."""
+        key = self.key_of(vec)
+        if key in self.columns:
+            return True
+        if not self.allowed(vec) or len(self.pair_added) >= PAIR_COLUMNS:
+            return False
+        ratio = dict(key)
+        area = self.surrogate.ratio_area(ratio)
+        eff = self.surrogate.est_eff(ratio)
+        col = Column(ratio, key, sum(vec), area, area / (self.inst.W * eff), eff, None)
+        col.meta["tag"] = "pair"
+        if not column_fits_table(col, self.table):
+            return False
+        self.columns[key] = col
+        self.pair_added.append(key)
+        self.run.emit("pair_column", ratio=ratio_str(ratio), sets=sum(vec))
+        return True
+
+    def refresh_pairs(self, pot: dict[tuple, float], plan: CutPlan | None) -> None:
+        """Propose ratios that complete the order exactly, from the potentials `pot` of this round.
+
+        residual pair: a main ratio a on k plies and a tail b on h plies with k a + h b = D (cop/pairs.py). Taken when
+          the pair costs at most (1 + pair_margin) of the optimistic plan: the order has the remainder structure.
+        exchange: two markers of the incumbent a + b replaced by c + d with c measured and d not nested yet, when the
+          predicted saving is at least PAIR_MIN_GAIN of the incumbent.
+        `always` skips both tests (blind selection). Result: `pair_keep` (kept by the MILP pruning) and `pair_stakes`
+        (fabric at stake of nesting those ratios, like the markers of the optimistic plan)."""
+        ideal = self.ideal
+        always = self.pairs_mode == "always"
+        P = lambda v: pot.get(self.key_of(v)) or self.potential(self.key_of(v))          # noqa: E731
+        fresh = [k for k in self.columns if k not in self.pair_mains]                      # first call: every column
+        if fresh:
+            self.pair_mains.update(fresh)
+            self.pair_all += residual_pairs(self.demand, [self.vec(k) for k in fresh], self.pair_cap)
+        extra = 2 * 5e-4 * ideal
+        costed = sorted(((p.k * P(p.a) + p.h * P(p.b) + extra, p) for p in self.pair_all),
+                        key=lambda t: (t[0], t[1].a, t[1].b))[:PAIR_LIMIT]
+        ref = plan.est_fabric_mm if plan else math.inf
+        chosen = [(c, p) for c, p in costed if always or c <= ref * (1.0 + self.pair_margin)]
+        chosen = chosen[:3] if always else chosen
+        exchanges = []
+        if self.incumbent is not None:
+            held = {self.vec(m.column.key): m.plies for m in self.incumbent.markers}
+            measured = {self.vec(k): L for k, L in self.measured().items()}
+            floor = 0.0 if always else PAIR_MIN_GAIN * self.incumbent_mm
+            exchanges = [e for e in exchange_targets(held, measured, P, self.allowed, PAIR_LIMIT) if e.gain > floor]
+        stakes: dict[tuple, float] = {}
+
+        def stake(vec: tuple[int, ...], plies: int) -> None:
+            if not self.add_column(vec):
+                return
+            key = self.key_of(vec)
+            e = self.pool.get(key)
+            if e and e.failures > 2:
+                return
+            gain = plies * P(vec) * self.expected_gain(e)
+            stakes[key] = max(stakes.get(key, 0.0), gain * (1.0 if e and (e.runs or e.running) else 1.5))
+
+        for _, p in chosen:
+            stake(p.a, p.k)
+            stake(p.b, p.h)
+        for e in exchanges:
+            stake(e.d, e.plies)
+        keep = frozenset(stakes)
+        self.pair_keep, self.pair_stakes = keep, stakes
+        seen = tuple(sorted(keep))
+        if seen != self.pair_seen:
+            self.pair_seen = seen
+            self.run.emit("pairs", mode=self.pairs_mode, pairs=[[ratio_str(dict(self.key_of(p.a))), p.k,
+                                                                 ratio_str(dict(self.key_of(p.b))), p.h, round(c)]
+                                                                for c, p in chosen],
+                          exchanges=[[ratio_str(dict(self.key_of(e.a))), ratio_str(dict(self.key_of(e.b))),
+                                      ratio_str(dict(self.key_of(e.c))), ratio_str(dict(self.key_of(e.d))), e.plies,
+                                      round(e.gain)] for e in exchanges],
+                          plan_mm=round(ref) if math.isfinite(ref) else None)
 
     def proportional(self, n: int) -> tuple:
         """The ratio of n sets closest to the order."""
@@ -301,12 +414,12 @@ class Search:
         return e.length * (1.0 - self.expected_gain(e))
 
     def plan(self, lengths: dict[tuple, float], *, marker_cost: float = 0.0, name: str = "max_efficiency",
-             seconds: float = 0.6, gap: float = 1e-4) -> CutPlan | None:
+             seconds: float = 0.6, gap: float = 1e-4, keep: Any = ()) -> CutPlan | None:
         cols = [replace(self.columns[k], real_len=L) for k, L in lengths.items() if k in self.columns]
         if not cols:
             return None
         return solve_cop_milp(self.inst, cols, self.run.eff, marker_cost_mm=marker_cost, time_limit_s=seconds,
-                              strategy=name, mip_rel_gap=gap, prune=80)
+                              strategy=name, mip_rel_gap=gap, prune=80, keep_keys=keep)
 
     def measured(self) -> dict[tuple, float]:
         return {k: e.length for k, e in self.pool.items()
@@ -335,7 +448,13 @@ class Search:
             candidates = self.columns
         else:
             candidates = {k: c for k, c in self.columns.items() if k in self.pool and self.pool[k].runs}
-        plan = self.plan({k: self.potential(k) for k in candidates}, marker_cost=5e-4 * self.ideal, seconds=0.4, gap=5e-4)
+        pot = {k: self.potential(k) for k in candidates}
+        plan = self.plan(pot, marker_cost=5e-4 * self.ideal, seconds=0.4, gap=5e-4, keep=self.pair_keep)
+        if self.pairs_mode != "off":
+            self.refresh_pairs(pot, plan)
+            for k, gain in self.pair_stakes.items():
+                if k in pot:
+                    stakes[k] = max(stakes.get(k, 0.0), gain)
         for m in plan.markers if plan else ():
             k = m.column.key
             e = self.pool.get(k)

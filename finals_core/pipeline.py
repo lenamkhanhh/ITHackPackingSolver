@@ -183,6 +183,9 @@ class _Opts:
     floor_s: int | None = None
     feedback_rounds: int = 2
     full_check_all: bool = True
+    pairs: str = "off"               # max profile: residual pairs + 2-for-2 exchanges; off | auto (signal) | always
+    pair_margin: float = 0.005       # auto: a pair counts when its predicted fabric is within this share of the plan
+    pair_extra_sets: int = 4         # sets above the usual marker size a pair / exchange column may have
 
     @staticmethod
     def parse(options: Mapping[str, Any] | None) -> "_Opts":
