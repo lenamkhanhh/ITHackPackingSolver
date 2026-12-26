@@ -62,6 +62,22 @@ def test_phase_variants_are_distinct_valid_and_start_with_default():
     assert len(bundle_split.phase_variants({"M": 2}, 8)) == 3                # floor == ceil: only all-0/all-180 extra
 
 
+def test_balanced_splits_are_different_markers_with_even_directions():
+    area = {"S": 0.90, "M": 0.97, "L": 1.03, "XL": 1.10}
+    one = bundle_split.balanced_splits({"S": 1, "M": 1, "L": 1, "XL": 1}, area)
+    assert [sum(k.values()) for k in one] == [2, 2, 2]                      # never all sets the same way
+    for r in ({"S": 1, "M": 1, "L": 1, "XL": 1}, {"S": 2, "M": 2, "L": 1, "XL": 1}, {"S": 2, "M": 2, "L": 2, "XL": 2}):
+        ks = bundle_split.balanced_splits(r, area)
+        turned = [min(tuple(k.values()), tuple(r[s] - k[s] for s in r)) for k in ks]
+        assert len(set(turned)) == len(ks) >= 3
+        for k in ks:
+            assert bundle_split.normalize_k(r, k) == k
+            assert abs(2 * sum(area[s] * k[s] for s in r) / sum(area[s] * r[s] for s in r) - 1) < 0.11
+    assert bundle_split.balanced_splits({"L": 8}, area) == [{"L": 4}]
+    assert bundle_split.balanced_splits({"L": 1}, area) == [{"L": 0}]
+    assert bundle_split.balanced_splits({"L": 3}, area) == [{"L": 1}]
+
+
 # ------------------------------------------------------------------------------------------- item model (pure)
 
 def test_build_specs_per_mode(small):
