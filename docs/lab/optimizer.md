@@ -67,6 +67,18 @@ Dồn 900 giây cho **một** sơ đồ 6 bộ (`gha_single_marker_ceiling.json`
 
 Đã bật dòng in đậm cuối làm mặc định: thắng ở seed 0, rồi thắng lại ở seed 1 chưa từng xem. Từng dòng: `gha_concentration.json`, `gha_finisher_and_concentration_seed1.json`. Chi tiết nén cuối: [finisher.md](finisher.md). Hướng xếp tuần hoàn không đạt: [periodic.md](periodic.md).
 
+## Xếp tiếp bị từ chối trên rập lạ
+
+Engine nới đường viền theo khe rồi mới đơn giản hóa. Đổi khe thì hình đơn giản hóa cũng đổi một chút, nên đôi khi engine từ chối nạp lại chính bố cục của nó. Trên 10 bộ chính thức hiếm gặp (5 trong 836 lượt giác), nhưng trên FinalGarment-100 gặp ở 6 trong 23 đơn đầu, và bố cục bị bỏ thường là bản tốt nhất.
+
+| Cách | Kết quả |
+|---|---|
+| Luôn dùng đường viền chính xác | Hết lỗi, nhưng −0,13 ± 0,17 điểm trên cả đơn |
+| Dung sai 3e-5 thay vì 1e-4 | +0,01 ± 0,17, vẫn 5 lỗi |
+| **Chỉ dùng đường viền chính xác khi bị từ chối** (đã bật) | 14 trong 80 lượt bị từ chối, cả 14 được cứu. Không đổi gì khi không lỗi |
+
+Lỗi này không làm sai kết quả, chỉ mất bố cục tốt. Phiên chat phụ phát hiện nó khi thử trên rập ngoài 10 bộ.
+
 ## Chọn góc
 
 Trong 60 lượt tự chọn, 9 lượt chọn 90°. 9968 `free_180` đúng cả hai lượt (+2,4 điểm). V3207-BLUE chọn nhầm ở ba lượt và mất khoảng 0,7–1,1 điểm, vì ngưỡng 1 % nhỏ hơn độ lệch thường gặp giữa hai seed. Đã nâng ngưỡng lên 2 %, **chưa đo lại**.

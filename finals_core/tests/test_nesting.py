@@ -249,3 +249,23 @@ def test_continue_a_layout_until_the_clearance_is_used_up(datasets):
     assert res.meta["sep_used"] == pytest.approx(CONTINUE_SEP_MIN_MM)
     with pytest.raises(NestError):
         nest_marker(inst, replace(req, continue_from=res))
+
+
+def test_a_refused_layout_is_loaded_again_with_exact_outlines(datasets, monkeypatch):
+    """About one in six continuations on patterns outside the ten orders is refused with simplified outlines."""
+    from finals_core.nesting import spyrrow_engine as engine
+    inst = datasets["PPJ-QJM-002-100CT"]
+    req = NestRequest({"S": 1}, "one_way", 1, seed=1, workers=1, sep_mm=0.04,
+                      spyrrow_kwargs={"poly_simpl_tolerance": 1e-4})
+    first = engine.nest_marker(inst, req)
+    real, asked = engine._solve_once, []
+
+    def refuse_simplified(sp, instance, specs, r, sep, *args):
+        asked.append(r.spyrrow_kwargs["poly_simpl_tolerance"])
+        if asked[-1] is not None:
+            raise NestError("not feasible")
+        return real(sp, instance, specs, r, sep, *args)
+
+    monkeypatch.setattr(engine, "_solve_once", refuse_simplified)
+    again = engine.nest_marker(inst, replace(req, seed=2, continue_from=first))
+    assert asked == [1e-4, None] and again.length <= first.length

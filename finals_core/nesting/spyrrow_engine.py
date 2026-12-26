@@ -331,9 +331,13 @@ def nest_marker(instance: Instance, req: NestRequest) -> NestResult:
     seps = [float(req.sep_mm), max(float(req.sep_mm) * RETRY_SEP_FACTOR, RETRY_SEP_MIN_MM)]
     if req.continue_from:
         had = float(req.continue_from.meta["sep_used"])
-        seps = [had - k * CONTINUE_SEP_STEP_MM for k in (1, 3) if had - k * CONTINUE_SEP_STEP_MM >= CONTINUE_SEP_MIN_MM]
+        seps = [had - k * CONTINUE_SEP_STEP_MM for k in (1, 1, 3) if had - k * CONTINUE_SEP_STEP_MM >= CONTINUE_SEP_MIN_MM]
     problems: list[str] = []
     for attempt, sep in enumerate(seps):
+        if attempt == 1 and req.continue_from:
+            # The engine simplifies outlines after widening them by the clearance, so another clearance gives slightly
+            # other shapes and a touching pair may overlap. Exact outlines lie inside the simplified ones: they fit.
+            req = replace(req, spyrrow_kwargs={**(req.spyrrow_kwargs or {}), "poly_simpl_tolerance": None})
         try:
             pls, meta = _solve_once(sp, instance, specs, req, sep)
         except NestError as exc:
