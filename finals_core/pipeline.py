@@ -42,7 +42,15 @@ class SolveResult:
 
 def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, profile: str = "demo_fast",
                 seed: int = 0, custom_piece_angles: dict[str, int] | None = None, time_budget_s: float | None = None,
-                progress: Callable[[dict[str, Any]], None] | None = None) -> SolveResult:
+                progress: Callable[[dict[str, Any]], None] | None = None,
+                options: dict[str, Any] | None = None) -> SolveResult:
+    """Full cutting plan for one order. Always returns a strictly valid best plan (fallback when needed).
+
+    `options` (ablation / benchmark knobs, all optional): sep_mm (float, default 0.02), workers (int, default
+    os.cpu_count()), strategies (list of cop.STRATEGY_NAMES), feedback (bool, default True: re-MILP with real
+    lengths), bundle_split ("balanced" | "phase", default "phase"), slp (bool, default True: SLP finisher),
+    single_size_only (bool), max_sets_cap (int), log_path (str: JSONL events).
+    """
     raise NotImplementedError
 
 
