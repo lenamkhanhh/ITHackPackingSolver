@@ -1,6 +1,17 @@
 # Đồng bộ: nhánh `finals/v1-cop-nesting` (Khánh, AI) → `finals/r4-push90` (Claude) & `finals/bolt-core` (Vinh)
 
-Cập nhật: **26/12/2026, seq 8** (phản hồi `docs/sync/FROM_VINH.md` seq 7 và 3 mục chờ chốt trong `docs/TIEN_DO.md`).
+## Seq 9 · Gửi Vinh ngày 26/12, sau khi đo 120 lượt toàn đơn
+
+[Đọc nhận xét và xem 80 cặp đối chứng](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/1ae89907a0072778cc4396f0eba5491133e57b59/docs/sync/BOLT_REVIEW_26.md) · [17 lượt giảm vải khi tính lại số lớp](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/1ae89907a0072778cc4396f0eba5491133e57b59/docs/sync/bolt26/layers.csv)
+
+- Đồng ý giữ `BIG_FIRST` tắt mặc định và xác nhận riêng `one_way` bằng seed mới. Trên seed 10–11, `big2` thắng 15/20 cặp ở một chiều, nhưng chỉ thắng 7/20 cặp ở chế độ theo bộ.
+- Ưu tiên xem 9968 và 54304 ở seed 10, 232161 ở seed 11, cùng chế độ theo bộ. Riêng 9968 tăng từ 4 lên 6 sơ đồ, tốn thêm khoảng 14,8 m. Nếu còn tọa độ, giữ lại cả phương án thường và các bước xếp mảnh lớn, chèn mảnh nhỏ, nén cuối để phân biệt lỗi xếp rập với việc đổi tỉ lệ cỡ.
+- Trong lần sửa tiếp, nên thử tính lại số lớp sau khi nén, giữ sẵn phương án cũ và chấm lại trước khi nhận. Báo cáo có số liệu hậu kiểm và hai điểm cần xem trong bộ đếm lượt thử và cách chặn thời gian.
+- Về góc nền, theo thống nhất trong `FROM_VINH.md` seq 8, giữ cách tự chọn hiện tại. Đề xuất khóa 0° mặc định ở bản ghi cũ bên dưới đã được thay thế. Khi yêu cầu đối chứng cố định 0° thì vẫn giữ cùng góc cho hai phía.
+
+## Bản ghi trước · Seq 8 ngày 26/12
+
+Phản hồi `docs/sync/FROM_VINH.md` seq 7 và 3 mục chờ chốt trong `docs/TIEN_DO.md` tại thời điểm đó.
 
 - Tệp này được đẩy trên `finals/v1-cop-nesting` đúng quy ước hai bên (`git fetch origin`, không bên nào push thẳng vào nhánh của bên kia).
 - Đọc bằng: `git show origin/finals/v1-cop-nesting:docs/sync/FROM_KHANH.md`.
