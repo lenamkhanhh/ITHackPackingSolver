@@ -11,7 +11,8 @@ const $ = (id) => document.getElementById(id);
 const sum = (values) => values.reduce((total, value) => total + value, 0);
 
 // problem là rập đúng như tệp; view là rập đã xoay theo góc gốc của phương án đang mở.
-// run = { settings, plans: [{ name, theta, markers, report }], plan, seconds, wholeOrder }; marker.history giữ các bước để hoàn tác.
+// run.problem là rập với khổ vải đã dùng khi tính: sửa ô khổ vải sau đó không làm sai phương án đang mở.
+// run = { problem, settings, plans: [{ name, theta, markers, report }], plan, seconds, wholeOrder }; marker.history giữ các bước để hoàn tác.
 const state = { name: "", input: null, problem: null, view: null, angles: {}, size: "S", run: null, marker: null, editing: false, measuring: false, job: null };
 let table = null;
 try {
@@ -65,8 +66,9 @@ function useInput(input, name) {
   $("sample").value = SAMPLES.includes(name) ? name : "";
   const { types, order, sizes } = problem;
   const ids = new Set(types.map((type) => type.id));
-  $("facts").replaceChildren(...[["Khổ vải", `${vi(problem.W)} mm`], ["Chi tiết mỗi bộ", `${sum(types.filter((type) => type.size === sizes[0]).map((type) => type.quantity))} (${ids.size} loại)`]]
+  $("facts").replaceChildren(...[["Khổ vải theo tệp", `${vi(problem.W)} mm`], ["Chi tiết mỗi bộ", `${sum(types.filter((type) => type.size === sizes[0]).map((type) => type.quantity))} (${ids.size} loại)`]]
     .flatMap(([term, value]) => [element("dt", term), element("dd", value)]));
+  $("fabricWidth").placeholder = `Theo tệp: ${problem.W}`;
   $("order").innerHTML = `<tr><th>Cỡ</th>${sizes.map((size) => `<th>${dot(size)}${size}</th>`).join("")}<th>Tổng</th></tr>` +
     `<tr><th>Số lượng</th>${sizes.map((size) => `<td>${vi(order[size])}</td>`).join("")}<td>${vi(sum(sizes.map((size) => order[size])))}</td></tr>`;
   $("legend").innerHTML = sizes.map((size) => `<li>${dot(size)}${size}</li>`).join("");
@@ -131,6 +133,18 @@ function readSettings() {
   return { ...Object.fromEntries(limits), theta: null, mode: currentMode(), angles: { ...state.angles } };
 }
 
+/** Rập của đơn hàng với khổ vải nhập trên trang; để trống thì theo tệp. */
+function problemNow() {
+  const field = $("fabricWidth");
+  if (field.validity.badInput) throw new Error("Khổ vải phải là một số.");
+  if (!field.value) return state.problem;
+  const W = Number(field.value);
+  if (!(W > 0)) throw new Error("Khổ vải phải là số dương.");
+  return { ...state.problem, W };
+}
+
+const inputFor = (problem) => ({ ...state.input, W: problem.W });
+
 /* ------------------------------------------------------------------ chạy thuật toán */
 
 function stopJob() {
@@ -142,7 +156,7 @@ function stopJob() {
 /** Gửi việc cho máy chủ tính toán; mỗi lúc chỉ một việc. Trả null khi người dùng hủy. */
 async function runJob(message) {
   stopJob();
-  const job = startJob({ input: state.input, ...message }, (view) => {
+  const job = startJob(message, (view) => {
     if (state.job !== job) return;
     job.view = view;
     setStatus(jobText(view));
@@ -180,23 +194,23 @@ function renderBusy() {
 }
 
 async function solve() {
-  const settings = readSettings();
+  const settings = readSettings(), problem = problemNow();
   setEditing(false);
   setMeasuring(false);
   setStatus("Đang phối cỡ");
   const from = performance.now();
-  const answer = await runJob({ task: "solve", settings });
+  const answer = await runJob({ task: "solve", input: inputFor(problem), settings });
   if (!answer) return setStatus("Đã hủy");
   // Không tin sẵn máy chủ: chấm lại từng phương án bằng bộ kiểm tra của trang.
-  const plans = answer.plans.map((plan) => ({ ...plan, report: check(turnProblem(state.problem, plan.theta), plan.markers, settings) }));
+  const plans = answer.plans.map((plan) => ({ ...plan, report: check(turnProblem(problem, plan.theta), plan.markers, settings) }));
   const seconds = (performance.now() - from) / 1000;
   const ranked = [...plans].sort((a, b) => b.report.valid - a.report.valid || b.report.efficiency - a.report.efficiency);
-  state.run = { settings, plans, plan: ranked[0], best: ranked[0], seconds, wholeOrder: true };
+  state.run = { problem, settings, plans, plan: ranked[0], best: ranked[0], seconds, wholeOrder: true };
   openPlan(state.run.plan);
 }
 
 async function nestRatio() {
-  const settings = readSettings();
+  const settings = readSettings(), problem = problemNow();
   const counts = Object.fromEntries(SIZES.map((size) => {
     const field = $(`ratio${size}`), value = Number(field.value);
     if (field.validity.badInput || !Number.isInteger(value) || value < 0) throw new Error(`Số bộ cỡ ${size} phải là số nguyên không âm.`);
@@ -207,35 +221,35 @@ async function nestRatio() {
   setEditing(false);
   setStatus(`Đang giác ${ratioText(counts)}`);
   const from = performance.now();
-  const nested = await runJob({ task: "nest", sets, settings, locked: [] });
+  const nested = await runJob({ task: "nest", input: inputFor(problem), sets, settings, locked: [] });
   if (!nested) return setStatus("Đã hủy");
   const plan = { name: `Theo tỷ lệ ${ratioText(counts)}`, theta: nested.theta, markers: [{ id: 1, spreads: [1], sets, placed: nested.placed }] };
-  state.run = { settings, plans: [plan], plan, best: null, seconds: (performance.now() - from) / 1000, wholeOrder: false };
+  state.run = { problem, settings, plans: [plan], plan, best: null, seconds: (performance.now() - from) / 1000, wholeOrder: false };
   recheck();
   openPlan(plan);
 }
 
 function openResult(result) {
-  const settings = readSettings(), { problem, markers, errors } = fromResult(state.problem, result, settings);
+  const settings = readSettings(), problem = problemNow(), { problem: turned, markers, errors } = fromResult(problem, result, settings);
   if (!markers.length) throw new Error("Tệp không có sơ đồ nào.");
   setEditing(false);
-  const plan = { name: "Tệp đã mở", theta: problem.theta, markers, imported: errors };
-  state.run = { settings, plans: [plan], plan, best: null, seconds: null, wholeOrder: true };
+  const plan = { name: "Tệp đã mở", theta: turned.theta, markers, imported: errors };
+  state.run = { problem, settings, plans: [plan], plan, best: null, seconds: null, wholeOrder: true };
   recheck();
   openPlan(plan);
 }
 
 function recheck() {
   const { run } = state;
-  run.plan.report = check(turnProblem(state.problem, run.plan.theta), run.plan.markers, run.settings, { wholeOrder: run.wholeOrder, errors: run.plan.imported });
+  run.plan.report = check(turnProblem(run.problem, run.plan.theta), run.plan.markers, run.settings, { wholeOrder: run.wholeOrder, errors: run.plan.imported });
 }
 
 /* ------------------------------------------------------------------ kết quả */
 
 function openPlan(plan) {
   state.run.plan = plan;
-  if (state.view.theta !== wrap(plan.theta)) {
-    state.view = turnProblem(state.problem, plan.theta);
+  if (state.view.theta !== wrap(plan.theta) || state.view.W !== state.run.problem.W) {
+    state.view = turnProblem(state.run.problem, plan.theta);
     table?.setProblem(state.view, table.counts);
   }
   openMarker(plan.markers[0]);
@@ -273,6 +287,7 @@ function renderHints() {
   const { run, view: problem } = state;
   const proposed = run?.wholeOrder && run.seconds != null ? proposedLimits(problem, run.plan.markers) : null;
   $("thetaHint").textContent = run ? `Góc gốc phần mềm chọn: ${degrees(problem.theta)}.` : "Phần mềm tự chọn góc gốc ít tốn vải nhất.";
+  $("fabricWidthHint").textContent = run ? `Đã theo: ${vi(problem.W)}` : "";
   for (const id of Object.keys(LIMITS)) {
     $(`${id}Hint`).textContent = !proposed ? "" : run.settings[id] ? `Đã theo: ${vi(run.settings[id])}` : `Đề xuất: ${vi(proposed[id])}`;
   }
@@ -452,7 +467,7 @@ async function renest() {
   const { marker, run } = state;
   setStatus("Đang giác lại phần chưa khóa");
   const lying = (locked) => marker.placed.filter((piece) => Boolean(piece.locked) === locked).map(({ type, set, turned, x, y }) => ({ type, set, turned, x, y }));
-  const nested = await runJob({ task: "nest", theta: run.plan.theta, seconds: 15, sets: marker.sets, settings: run.settings, locked: lying(true), others: lying(false) });
+  const nested = await runJob({ task: "nest", input: inputFor(run.problem), theta: run.plan.theta, seconds: 15, sets: marker.sets, settings: run.settings, locked: lying(true), others: lying(false) });
   if (!nested) return describe();
   remember();
   marker.placed = nested.placed;
@@ -580,7 +595,7 @@ $("cancel").addEventListener("click", stopJob);
 $("stop").addEventListener("click", () => guarded("solveError", () => state.job?.keepBest()));
 $("nestRatio").addEventListener("click", () => guarded("ratioError", nestRatio));
 $("suggest").addEventListener("click", () => guarded("ratioError", () => {
-  const counts = suggestCounts(state.problem, readSettings());
+  const counts = suggestCounts(problemNow(), readSettings());
   for (const size of SIZES) $(`ratio${size}`).value = counts[size] ?? 0;
 }));
 
@@ -618,7 +633,7 @@ $("saveResult").addEventListener("click", () =>
   save(JSON.stringify(toResult(state.view, state.run.plan.markers)), `${state.name}-ket-qua.json`, "application/json"));
 $("saveReport").addEventListener("click", () => {
   const { run, view: problem, name } = state;
-  save(reportHtml({ name, problem, ...run, proposed: proposedLimits(problem, run.plan.markers) }), `${name}-cutting-plan.html`, "text/html");
+  save(reportHtml({ name, ...run, problem, proposed: proposedLimits(problem, run.plan.markers) }), `${name}-cutting-plan.html`, "text/html");
 });
 
 /* ------------------------------------------------------------------ mở trang */

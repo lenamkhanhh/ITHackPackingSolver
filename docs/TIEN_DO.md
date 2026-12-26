@@ -12,6 +12,7 @@ Cập nhật: **26/12/2026, 19:25**. Tệp này được cập nhật mỗi khi 
 | Động cơ giác biên dịch riêng | Nhanh gấp ~1,9 lần, tự bật, +0,52 điểm trên cả đơn |
 | Nén cuối mới, dồn giờ vào ít tỷ lệ cỡ | +0,51 ± 0,20 điểm, thắng ở hai lượt độc lập |
 | Dò lỗi trên FinalGarment-100 | 28/28 mẫu rập hợp lệ, đủ 3 phương án. Đã sửa lỗi làm mất bố cục tốt trên rập lạ |
+| Ô nhập khổ vải trên web | Để trống thì theo tệp, nhập thì tính theo khổ mới; phương án đang mở giữ khổ cũ của nó |
 | Sửa bộ lập kế hoạch | Ví dụ 2 của đề: 72,7 → 93,0 %. Mười bộ chính thức ngang nhau (−0,06 ± 0,08) |
 | Máy chủ `finals_api` | Hàng đợi, hủy, dừng sớm vẫn đủ 3 phương án |
 | Web nối thuật toán | Tính, chỉnh tay, khóa mảnh rồi giác lại, xuất và mở lại JSON |
