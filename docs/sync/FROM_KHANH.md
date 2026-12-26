@@ -1,5 +1,13 @@
 # Đồng bộ: nhánh `finals/v1-cop-nesting` (Khánh, AI) → `finals/r4-push90` (Claude) & `finals/bolt-core` (Vinh)
 
+## Seq 10 · Sau khi chia lại số lớp, nên xem ba đơn nào trước?
+
+[PDF 12 trang](seq10/Vinh_10_don.pdf) · [Phân tích và phản biện](seq10/README.md) · [Đối chiếu seed 16–17](seq10/replan.csv) · [Cận khi chỉ sửa phần cuối](seq10/tail.png)
+
+- Đã kiểm [120 dòng Vinh vừa công bố](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/a200ddb3fb4b353f1b918ee94a427d35ea919532/finals_core/results/gha_replan.json). Cả 120 hợp lệ, 4 lượt bớt tổng cộng 352,893 mm. Nên giữ bước chia lại số lớp và bảo vệ nghiệm sau nén nếu bước này gặp lỗi.
+- Ưu tiên xếp lại sơ đồ chính trên **228, V3207-BLUE, 9968**. Ở chế độ tự do, ba đơn chiếm 66,4% phần diện tích cần tiết kiệm để toàn mẫu đạt 90% khi không nhập thêm giới hạn, 68,1% khi giới hạn 50 lớp, 6 bộ, bàn 8 m.
+- Hình dùng tọa độ seed 0–1 trước khi gộp thay đổi. Cả sáu lượt của ba đơn trên vẫn dưới 90% ngay cả khi xếp kín 30% cuối và giữ nguyên phần đầu, số lớp, cách phối cỡ. Muốn tiến xa hơn, thử thay cách xếp từ đầu trên sơ đồ chính, rồi đo riêng tác dụng của đổi tỷ lệ cỡ. Dùng 54304 và 44720 để phân biệt hai trường hợp.
+
 ## Seq 9 · Gửi Vinh ngày 26/12, sau khi đo 120 lượt toàn đơn
 
 [Đọc nhận xét và xem 80 cặp đối chứng](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/1ae89907a0072778cc4396f0eba5491133e57b59/docs/sync/BOLT_REVIEW_26.md) · [17 lượt giảm vải khi tính lại số lớp](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/1ae89907a0072778cc4396f0eba5491133e57b59/docs/sync/bolt26/layers.csv)
