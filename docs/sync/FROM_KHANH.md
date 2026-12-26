@@ -1,5 +1,13 @@
 # Đồng bộ: nhánh `finals/v1-cop-nesting` (Khánh, AI) → `finals/r4-push90` (Claude) & `finals/bolt-core` (Vinh)
 
+## Seq 11 · Nên thử hai thay đổi riêng
+
+[Đọc phân tích, cách thử và phản biện](seq11/README.md) · [PDF 22 trang](seq11/Vinh_seq11.pdf) · [Hình chia hướng](seq11/directions.png) · [Hình V3207-BLUE](seq11/V3207-BLUE-1.png) · [Hình 9968](seq11/9968-0.png)
+
+- **Cùng hướng theo bộ.** Thử đổi hai lựa chọn hướng trùng nhau khi quay cả sơ đồ 180°. Trong 12 sơ đồ chính có 18 nhóm chia hướng, danh sách mặc định chỉ đại diện hai nhóm. Đo riêng với việc ưu tiên tỷ lệ bốn bộ. Giới hạn bốn bộ ở V3207-BLUE tăng 1,48 và 1,67 điểm trên seed 21–22, nhưng chín đơn còn lại chỉ tăng trung bình 0,024 điểm.
+- **Tự do 180°.** Trên 14/20 sơ đồ chính ở seed 0–1, cả hai mảnh tạo khe lớn nhất đều nằm ngoài chuỗi đang chặn việc dồn ngang. Thử dịch cụm chạm chuỗi theo chiều khổ, rồi mới nén. Dùng cụm ngẫu nhiên cùng quy mô để đối chứng. Chưa có số đo sau thay đổi.
+- Bản ghi mới nhất của Vinh ở `32f3e6c` chốt trạng thái hiện tại. Không có lượt giải mới hay thay đổi mặc định trong Seq 11. Hình được dựng từ tọa độ trước bước chia lại số lớp, không dùng để quy nguyên nhân cho seed 21–22.
+
 ## Seq 10 · Sau khi chia lại số lớp, nên xem ba đơn nào trước?
 
 [PDF 12 trang](seq10/Vinh_10_don.pdf) · [Phân tích và phản biện](seq10/README.md) · [Đối chiếu seed 16–17](seq10/replan.csv) · [Cận khi chỉ sửa phần cuối](seq10/tail.png)
