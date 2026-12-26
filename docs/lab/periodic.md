@@ -1,13 +1,32 @@
 # Periodic tiles against plain strip nesting
 
-**Status: WIP.**
-- Measured: 20 s test, all 4 cases, 3 / 4 / 6 sets, 2 seeds (120 runs). Average gain below the 1 point needed.
-- Running: 60 s test (one_way with 6 sets done, free_180 with 4 sets not complete).
-- Not measured: finite long markers with flattened ends (`finite.py` and the second half of `plib.py` were never run).
+**Status: decision made, negative. Periodic tiles do not reach the +1 point threshold on average; step 3 was not done.**
+- Measured: period density against plain efficiency, 20 s (120 runs) and 60 s (40 runs), 2 seeds per cell; all 96
+  periodic runs unrolled to 3 copies pass the strict checker of `finals_core`.
+- Not measured: markers with flattened ends, plain markers of 12+ sets, `bundle_one_way`, budgets above 60 s.
+  `finite.py` and the second half of `plib.py` (end flattening) were never run.
 
-Plain and periodic runs use the SAME patched SIMD build (not PyPI), the same seconds and threads.
+## Setting
 
-## 20 s, 2 threads, seeds 0 and 1
+- Engine: spyrrow 0.10.0 + sparrow b8ef0331 with the qualifier-round patches (`f303ece8`), SIMD, x86-64-v3, built in WSL.
+  Plain nesting ran in the SAME build. Neither patches nor wheel are on this branch (patches are in the git history).
+- 2 threads per run, 2 runs at a time, shared laptop, run order shuffled. Separation 0.04 mm, angles 0 or 0 / 180.
+- p1 = copies by translation; p2 = every second copy turned 180 degrees (free_180 only here).
+- Period density = tile area / (W x P): the limit for an endless marker, so it favours the periodic side.
+- Sets S/M/L/XL: 6 = 2/2/1/1 (1/2/2/1 for 9968, V3207-BLUE); 4 = 1/1/1/1; 3 = 1/1/1/0 (0/1/1/1 for those two).
+
+## Paired difference, period density - plain efficiency (same case, sets, seed)
+
+| test | mode | engine | pairs | mean, points | standard error | wins |
+|---|---|---|---|---|---|---|
+| 20 s, 3 / 4 / 6 sets | one_way | p1 | 24 | +0.52 | 0.21 | 18 |
+| 20 s, 3 / 4 / 6 sets | free_180 | p1 | 24 | -0.24 | 0.24 | 12 |
+| 20 s, 3 / 4 / 6 sets | free_180 | p2 | 24 | +0.14 | 0.24 | 12 |
+| 60 s, 6 sets | one_way | p1 | 8 | +0.29 | 0.62 | 5 |
+| 60 s, 4 sets | free_180 | p1 | 8 | +0.05 | 0.38 | 5 |
+| 60 s, 4 sets | free_180 | p2 | 8 | +0.14 | 0.54 | 5 |
+
+## 20 s, seeds 0 and 1
 
 | case | mode | sets | s | seeds | plain mean / best | p1 mean / best | p2 mean / best | p1 - plain (mean / best) | p2 - plain (mean / best) | overhang p1 / p2 mm |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -35,15 +54,63 @@ Plain and periodic runs use the SAME patched SIMD build (not PyPI), the same sec
 | V3207-BLUE | one_way | 3 | 20 | 2 | 82.38 / 82.45 | 82.70 / 82.99 | - | +0.32 / +0.54 | - | 44 / - |
 | V3207-BLUE | one_way | 4 | 20 | 2 | 81.78 / 82.01 | 81.75 / 81.90 | - | -0.02 / -0.11 | - | 16 / - |
 | V3207-BLUE | one_way | 6 | 20 | 2 | 81.25 / 81.64 | 81.62 / 81.98 | - | +0.37 / +0.33 | - | 0 / - |
-('free_180', 'all', 'p1') mean -0.24  best -0.32  n=12
-('free_180', 'all', 'p2') mean +0.14  best +0.36  n=12
-('free_180', 3, 'p1') mean +0.02  best -0.31  n=4
-('free_180', 3, 'p2') mean +0.15  best +0.14  n=4
-('free_180', 4, 'p1') mean +0.17  best +0.19  n=4
-('free_180', 4, 'p2') mean +0.51  best +1.03  n=4
-('free_180', 6, 'p1') mean -0.91  best -0.85  n=4
-('free_180', 6, 'p2') mean -0.24  best -0.08  n=4
-('one_way', 'all', 'p1') mean +0.52  best +0.47  n=12
-('one_way', 3, 'p1') mean +0.67  best +0.69  n=4
-('one_way', 4, 'p1') mean +0.42  best +0.17  n=4
-('one_way', 6, 'p1') mean +0.46  best +0.56  n=4
+
+## 60 s, seeds 10 and 11
+
+| case | mode | sets | s | seeds | plain mean / best | p1 mean / best | p2 mean / best | p1 - plain (mean / best) | p2 - plain (mean / best) | overhang p1 / p2 mm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 228 | free_180 | 4 | 60 | 2 | 84.51 / 85.20 | 84.51 / 84.74 | 83.47 / 83.94 | -0.00 / -0.46 | -1.04 / -1.26 | 161 / 222 |
+| 228 | one_way | 6 | 60 | 2 | 80.00 / 80.50 | 79.29 / 80.73 | - | -0.71 / +0.23 | - | 248 / - |
+| 9968 | free_180 | 4 | 60 | 2 | 84.05 / 84.51 | 83.24 / 84.07 | 83.54 / 83.69 | -0.81 / -0.44 | -0.51 / -0.82 | 146 / 454 |
+| 9968 | one_way | 6 | 60 | 2 | 76.45 / 76.95 | 78.06 / 78.24 | - | +1.60 / +1.30 | - | 192 / - |
+| PPJ-QJM-002-100CT | free_180 | 4 | 60 | 2 | 86.54 / 87.04 | 87.21 / 87.41 | 88.38 / 88.77 | +0.67 / +0.37 | +1.84 / +1.73 | 496 / 365 |
+| PPJ-QJM-002-100CT | one_way | 6 | 60 | 2 | 83.63 / 84.44 | 84.96 / 85.21 | - | +1.33 / +0.77 | - | 473 / - |
+| V3207-BLUE | free_180 | 4 | 60 | 2 | 84.23 / 84.58 | 84.59 / 84.78 | 84.53 / 85.46 | +0.36 / +0.20 | +0.30 / +0.88 | 55 / 254 |
+| V3207-BLUE | one_way | 6 | 60 | 2 | 83.18 / 83.48 | 82.12 / 82.82 | - | -1.06 / -0.66 | - | 23 / - |
+
+"Overhang" = length of 3 unrolled copies - 3P: what the two ragged ends cost without flattening.
+
+## Real markers of 3 raw copies (60 s tiles, ends not flattened)
+
+These are valid finite markers. The plain column is ONE tile at equal time, not a plain marker of the same length.
+Break-even = marker length at which raw copies equal the plain tile, from the mean period and overhang.
+
+| case | mode | kind | 3 copies, m | plain, one tile | 3 raw copies | difference | break-even length, m |
+|---|---|---|---|---|---|---|---|
+| 228 | free_180 | p1 | 10.9 | 84.51 | 83.28 | -1.23 | never |
+| 228 | free_180 | p2 | 11.1 | 84.51 | 81.80 | -2.71 | never |
+| 228 | one_way | p1 | 16.9 | 80.00 | 78.13 | -1.87 | never |
+| 9968 | free_180 | p1 | 11.1 | 84.05 | 82.14 | -1.91 | never |
+| 9968 | free_180 | p2 | 11.4 | 84.05 | 80.20 | -3.85 | never |
+| 9968 | one_way | p1 | 17.7 | 76.45 | 77.21 | +0.76 | 9 |
+| PPJ-QJM-002-100CT | free_180 | p1 | 9.1 | 86.54 | 82.44 | -4.11 | 65 |
+| PPJ-QJM-002-100CT | free_180 | p2 | 8.8 | 86.54 | 84.73 | -1.81 | 18 |
+| PPJ-QJM-002-100CT | one_way | p1 | 13.5 | 83.63 | 81.97 | -1.66 | 30 |
+| V3207-BLUE | free_180 | p1 | 7.9 | 84.23 | 84.00 | -0.23 | 13 |
+| V3207-BLUE | free_180 | p2 | 8.1 | 84.23 | 81.87 | -2.37 | 72 |
+| V3207-BLUE | one_way | p1 | 12.1 | 83.18 | 81.96 | -1.22 | never |
+
+## Conclusion
+
+- On average the gain is 0 to 0.5 points before paying for the ends: do not integrate as a general engine.
+- Exceptions at 60 s: 9968 one_way (p1 +1.6), PPJ one_way (p1 +1.3) and PPJ free_180 (p2 +1.8). Each rests on 2 seeds
+  and was picked after seeing the results; confirm with new seeds before using it. 228 and V3207-BLUE show no steady gain.
+- Likely reason (not tested): the engine handles 3 copies (p1) or 5 (p2) of every piece, so it gets less search per second.
+
+## Interface needed if a case-specific use is wanted
+
+`solve(config, None, None, {"periodic": 1.0 or 2.0})` returns `width` = P and one copy of the tile. The optimizer would need
+a candidate "tile ratio r, k copies, length kP + overhang" for markers of k x r sets (`plib.solve_tile`, `best_cut`,
+`unroll`), accepted only when shorter than the plain marker of the same ratio. It needs the patched wheel.
+
+## Commands
+
+    # inside WSL; OLD = folder with experiments/{periodic_x,bigjump_v3,hybrid_v1/build} from `git archive f303ece8`
+    bash -l experiments/periodic_finals/wsl_setup.sh OLD
+    bash -l experiments/periodic_finals/wsl_build.sh
+    bash experiments/periodic_finals/wsl.sh decide.py decide.jsonl --seeds 0,1 --time 20
+    bash experiments/periodic_finals/wsl.sh decide.py long.jsonl --seeds 10,11 --time 60 --sets 6 --modes one_way
+    bash experiments/periodic_finals/wsl.sh decide.py long.jsonl --seeds 10,11 --time 60 --sets 4 --modes free_180
+    python experiments/periodic_finals/summary.py decide.jsonl
+
+WSL has no C compiler and no sudo password was available, so linking uses `zig cc` (PyPI package `ziglang`) in the venv.
