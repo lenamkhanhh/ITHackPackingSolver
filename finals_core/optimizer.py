@@ -61,7 +61,8 @@ LEGS_SEEDS = 0                   # > 0: orders of long pieces are nested big pie
 LEGS_TIME = 2.0                  # ... with this many times the nest time ...
 LEGS_PART = 0.4                  # ... of which this part is for the big pieces alone
 LEGS_TALL = 9.0                  # ... pieces taller than this part of the fabric width go in with the big ones
-LEGS_RACE = 0                    # > 0: that many nests each way first, then the way with the shorter markers gets 4 of 5
+LEGS_RACE = False                # one marker is nested both ways first; big pieces first stays only if it is LEGS_GAIN shorter
+LEGS_GAIN = 0.006
 LEGS_SHARE = 0.5                 # "long pieces" when they hold at least this part of the area
 ENGINE = {"poly_simpl_tolerance": 1e-4}      # precise outlines: a layout can be loaded again at a slightly smaller clearance
 
@@ -208,7 +209,6 @@ class Search:
         self.counter = 0
         self.legs = bool(LEGS_SEEDS) and self.mode != "free_180" and lns.long_share(self.inst) >= LEGS_SHARE
         lns.BIG_TALL = LEGS_TALL
-        self.way_started, self.way_scores = [0, 0], ([], [])  # nests from scratch: engine alone, big pieces first
         self.phase_next: dict[tuple, int] = {}
         self.variant_scores: dict[str, list[float]] = {v: [] for v in self.variants()}
         self.incumbent: CutPlan | None = None
@@ -292,25 +292,10 @@ class Search:
             i = self.phase_next.get(key, 0)
             self.phase_next[key] = i + 1
             task.bundle_k = options[i % len(options)]
-        if task.parent is None and self.legs and self.legs_first():
+        if task.parent is None and self.legs:
             task.legs = True
             task.time_s = math.floor(min(LEGS_TIME * t, left))
         return task
-
-    def legs_first(self) -> bool:
-        """Big pieces first for the next nest from scratch? With LEGS_RACE both ways are tried on this very order."""
-        if not LEGS_RACE:
-            return True
-        n = self.way_started
-        if min(n) < LEGS_RACE:
-            way = n[1] < n[0]
-        elif min(len(x) for x in self.way_scores) < 2:
-            way = n[1] <= n[0]
-        else:
-            better = statistics.fmean(self.way_scores[1]) < statistics.fmean(self.way_scores[0])
-            way = better != (sum(n) % 5 == 4)
-        n[way] += 1
-        return bool(way)
 
     def nest(self, instance: Instance, key: tuple, time_s: float, seed: int, variant: str | None = None,
              bundle_k: dict[str, int] | None = None, parent: Layout | None = None,
@@ -357,9 +342,7 @@ class Search:
             return False
         self.run.n_nests += 1
         if task.parent is None:
-            score = result.length / self.model.length(task.key)
-            self.variant_scores[task.variant].append(score)
-            self.way_scores[task.legs].append(score)
+            self.variant_scores[task.variant].append(result.length / self.model.length(task.key))
         elif result.length < task.parent.result.length * (1.0 - 1e-4):
             task.parent.tries -= 1
         return self.learn(task.key, result, fresh=task.parent is None)
@@ -461,10 +444,37 @@ class Search:
                 self.offer(key, self.run._shelf({s: 1}, "first plan"))
         self.update_incumbent()
 
+    def race(self) -> None:
+        """Which orders gain from big pieces first cannot be told from their shapes (+2 points on one, -1 on another), so
+        one marker is nested both ways: same ratio, directions, time and seed, at the same moment."""
+        key = self.proportional(min(4, self.max_sets))
+        t = math.floor(min(LEGS_TIME * self.nest_seconds(key), 0.2 * (self.deadline - self.run.elapsed())))
+        variant, k = self.variants()[0], None
+        if variant == "bundle":
+            k = balanced_splits(dict(key), {s: self.inst.ratio_area({s: 1}) for s, _ in key}, 1)[0]
+
+        def one(legs: bool) -> Any:
+            try:
+                return self.nest(self.inst, key, t, self.run.seed * 1000 + 990, variant, k, None, legs)
+            except Exception as exc:  # noqa: BLE001 - a way that fails cannot win
+                self.run.err(f"race, big pieces first: {legs}", exc)
+                return None
+
+        with ThreadPoolExecutor(max_workers=self.slots) as pool:
+            plain, big = pool.map(one, (False, True))
+        for result in (plain, big):
+            if result is not None:
+                self.run.n_nests += 1
+                self.learn(key, result, fresh=True)
+        self.legs = big is not None and (plain is None or big.length < plain.length * (1.0 - LEGS_GAIN))
+        self.run.emit("race", legs=self.legs, plain_mm=plain and round(plain.length, 1), legs_mm=big and round(big.length, 1))
+
     def optimise(self) -> None:
         self.seed_pool()
         for result in self.run.start:                        # layouts made while choosing the base angle
             self.learn(ratio_key(result.ratio), result, fresh=True)
+        if self.legs and LEGS_RACE:
+            self.race()
         queue = [k for k in self.first_ratios() if not self.entry(k).runs]
         self.update_incumbent()
         self.loop(lambda: queue.pop(0) if queue else self.next_key(), self.update_incumbent)

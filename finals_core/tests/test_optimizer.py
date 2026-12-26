@@ -8,7 +8,7 @@ import time
 
 import pytest
 
-from finals_core import nesting, pipeline
+from finals_core import nesting, optimizer, pipeline
 from finals_core.checker import check_solution
 from finals_core.pipeline import choose_theta, nest_single_marker, solve_order
 from finals_core.schema import Limits, Marker, Solution, load_instance, make_placement, ratio_key, rotate_instance
@@ -200,6 +200,33 @@ def test_an_error_while_sharing_out_plies_keeps_the_finished_plan(fake_engine, m
     assert before.valid and after is not None and after.valid
     assert before.fabric_mm - after.fabric_mm == pytest.approx(80.0, abs=1e-6)
     assert any("planner failed" in e for e in run.errors)
+
+
+@pytest.mark.parametrize("shortening, wins", [(0.98, True), (0.999, False), (None, False)])
+def test_race_keeps_big_pieces_first_only_when_clearly_shorter(monkeypatch, shortening, wins):
+    seen = []
+
+    def plain(instance, req):
+        seen.append(("plain", req.ratio, req.bundle_k, req.time_s, req.seed))
+        return nesting.shelf_nest(instance, req)
+
+    def big_first(instance, req, **kw):
+        seen.append(("big", req.ratio, req.bundle_k, req.time_s, req.seed))
+        if shortening is None:
+            raise nesting.NestError("no layout")
+        r = nesting.shelf_nest(instance, req)
+        return replace(r, length=r.length * shortening)
+
+    monkeypatch.setattr(nesting, "nest_marker", plain)
+    monkeypatch.setattr(optimizer.lns, "nest_big_first", big_first)
+    monkeypatch.setattr(optimizer, "LEGS_SEEDS", 3)
+    monkeypatch.setattr(optimizer, "LEGS_SHARE", 0.0)
+    run = pipeline._Run(order({"S": 20, "M": 20}), "bundle_one_way", None, profile="max", seed=1, custom_piece_angles=None,
+                        time_budget_s=60.0, progress=None, options={"workers": 4})
+    search = optimizer.Search(run, 60.0)
+    search.race()
+    assert search.legs is wins
+    assert {s[0] for s in seen} == {"plain", "big"} and seen[0][1:] == seen[1][1:]          # the same marker both ways
 
 
 def test_engine_failure_still_gives_a_valid_plan(monkeypatch):
