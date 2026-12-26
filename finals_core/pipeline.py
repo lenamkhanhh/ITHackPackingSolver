@@ -910,7 +910,7 @@ def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, 
 THETA_CHOICES = (0.0, 90.0)          # in 60 measured runs every angle chosen lay within 5 degrees of one of these
 THETA_NESTS = 2                     # seeds per angle
 THETA_SHARE = 0.15                  # at most this part of the time is spent on the angle
-THETA_MIN_GAIN = 0.01               # 90 degrees has to be this much shorter: two seeds alone differ by about 1 %
+THETA_MIN_GAIN = 0.02               # 90 degrees has to be this much shorter: two seeds alone often differ by more than 1 %
 
 
 def choose_theta(instance: Instance, mode: str, limits: Limits | None = None, *, time_s: float = 36.0, seed: int = 0,

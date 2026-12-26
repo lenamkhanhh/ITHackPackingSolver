@@ -45,6 +45,7 @@ FULL_MARKER_MM = 3000.0         # small kits: allow enough sets for a marker abo
 SEED_SPREAD = 0.009              # relative spread of the length between seeds, until measured
 FIRST_SHARE = 0.12               # at most this part of the affordable nests goes to the fixed first ratios
 OPTIMISM = 0.3                   # how many model errors shorter than predicted a ratio never nested may turn out
+MARKER_COST = 5e-4               # in the optimistic plan: every extra marker costs this part of the ideal fabric
 EXPLORE_UNTIL = 0.65             # share of the search time in which ratios never nested may start
 MIN_PLANS = 3
 STALE_NESTS = 60                 # the search may stop early after this many nests without a gain
@@ -337,7 +338,7 @@ class Search:
             candidates = self.columns
         else:
             candidates = {k: c for k, c in self.columns.items() if k in self.pool and self.pool[k].runs}
-        plan = self.plan({k: self.potential(k) for k in candidates}, marker_cost=5e-4 * self.ideal, seconds=0.4, gap=5e-4)
+        plan = self.plan({k: self.potential(k) for k in candidates}, marker_cost=MARKER_COST * self.ideal, seconds=0.4, gap=5e-4)
         for m in plan.markers if plan else ():
             k = m.column.key
             e = self.pool.get(k)

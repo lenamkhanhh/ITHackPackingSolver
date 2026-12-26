@@ -1,6 +1,6 @@
 # Nhật ký tối ưu profile `max`
 
-Cập nhật 26/12/2026, 17:55. Tỷ lệ là hiệu suất gộp theo công thức của đề: tổng diện tích rập ÷ tổng diện tích vải. Trừ khi ghi khác, đo trên GitHub Actions, 4 CPU, tối đa 240 giây mỗi ca, 10 bộ của ban tổ chức, checker nghiêm. "±" là sai số chuẩn của chênh lệch ghép cặp theo ca.
+Cập nhật 26/12/2026, 18:00. Tỷ lệ là hiệu suất gộp theo công thức của đề: tổng diện tích rập ÷ tổng diện tích vải. Trừ khi ghi khác, đo trên GitHub Actions, 4 CPU, tối đa 240 giây mỗi ca, 10 bộ của ban tổ chức, checker nghiêm. "±" là sai số chuẩn của chênh lệch ghép cặp theo ca.
 
 ## Kết quả hiện tại
 
@@ -9,9 +9,11 @@ Cập nhật 26/12/2026, 17:55. Tỷ lệ là hiệu suất gộp theo công th�
 | Bản đầu của `max` (`bf8bcfda`), 0°, 2 seed | 83,70 | 85,63 | 86,72 | 85,33 | 60/60 |
 | Sửa luật dừng sớm, engine PyPI, 0° | 84,02 | 85,72 | 86,75 | 85,48 | 30/30 |
 | **Thêm engine biên dịch riêng, 0°** | **84,59** | **86,20** | **87,27** | **86,01** | 30/30 |
-| Như trên, tự chọn góc (web đang dùng) | 84,28 | 86,19 | 87,21 | 85,88 | 30/30 |
+| Như trên, tự chọn góc | 84,28 | 86,19 | 87,21 | 85,88 | 30/30 |
+| **Thêm nén cuối, ít tỷ lệ cỡ và lượt ngắn (`1c057206`), 0°, 2 seed** | **84,97** | **86,85** | **87,82** | **86,53** | 60/60 |
+| Như trên, tự chọn góc, 2 seed | 84,80 | 86,66 | 88,00 | 86,47 | 60/60 |
 
-Từng dòng: `finals_core/results/gha_native_engine.json`, `bench_max_gha_10x3x2.json`.
+Từng dòng: `finals_core/results/gha_max_10x3x2_v2.json` (mới nhất), `gha_native_engine.json`, `bench_max_gha_10x3x2.json`.
 
 ## Giữ lại
 
@@ -50,7 +52,7 @@ Dồn 900 giây cho **một** sơ đồ 6 bộ (`gha_single_marker_ceiling.json`
 
 Đây là giới hạn của engine này, không phải giới hạn toán học.
 
-## Nén cuối và dồn thời gian (17:55)
+## Nén cuối và dồn thời gian
 
 `one_way` và `free_180`, 10 bộ, engine biên dịch riêng, góc 0°.
 
@@ -64,6 +66,10 @@ Dồn 900 giây cho **một** sơ đồ 6 bộ (`gha_single_marker_ceiling.json`
 | Như trên, nén 14 % thời gian thay vì 8 % | | +0,45 ± 0,13 |
 
 Đã bật dòng in đậm cuối làm mặc định: thắng ở seed 0, rồi thắng lại ở seed 1 chưa từng xem. Từng dòng: `gha_concentration.json`, `gha_finisher_and_concentration_seed1.json`. Chi tiết nén cuối: [finisher.md](finisher.md). Hướng xếp tuần hoàn không đạt: [periodic.md](periodic.md).
+
+## Chọn góc
+
+Trong 60 lượt tự chọn, 9 lượt chọn 90°. 9968 `free_180` đúng cả hai lượt (+2,4 điểm). V3207-BLUE chọn nhầm ở ba lượt và mất khoảng 0,7–1,1 điểm, vì ngưỡng 1 % nhỏ hơn độ lệch thường gặp giữa hai seed. Đã nâng ngưỡng lên 2 %, **chưa đo lại**.
 
 ## Lưu ý khi đọc số
 
