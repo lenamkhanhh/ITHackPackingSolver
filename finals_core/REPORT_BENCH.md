@@ -3,6 +3,19 @@
 
 Phần viết tay (generator giữ nguyên mọi thứ giữa 2 dấu HEADER).
 
+### Vòng 3 (26/12/2026, R3 `fc1ab7ff`): dồn thời gian + warm start
+
+| Bản | eta_all % | one_way | bundle | free_180 | so với V1 |
+|---|---:|---:|---:|---:|---|
+| V1 `54755a01` | 80.6653 | 79.30 | 80.97 | 81.77 | - |
+| V2 `5c968d3c` | 81.3641 | 79.71 | 81.79 | 82.64 | +0.70 pp, 27W/0T/6L |
+| R3 `fc1ab7ff` | **83.1447** | 81.32 | 83.32 | 84.87 | +2.48 pp, 33W/0T/0L, 676.7 m |
+
+R3 so với V2: +1.78 pp, 29W/2T/2L, tiết kiệm 480.7 m; 33/33 hợp lệ (strict). Lý do: V2 cho marker nặng nhất (~2/3 vải)
+chỉ 1 s scout + 2 s race; R3 polish mọi marker của plan dẫn đầu song song 3 slot tới hết cửa sổ (~8 s), warm-start từ
+layout scout (spyrrow `initial_solution`). Knob spyrrow: không có gì thắng mặc định (`finals_core/results/knobs_r3.md`).
+Chi tiết: `docs/CLAUDE_FINALS_R3.md`; so sánh: `finals_core/results/compare_v2_r3.md`, `compare_v1_r3.md`.
+
 ### Trạng thái (26/12/2026 12:20, bản push tạm để nhận xét)
 
 | Mục | Trạng thái |
