@@ -44,7 +44,7 @@ FORBIDDEN_ACCOUNTS = {"huypham1042007-alt", "KhangCloudOps", "SkyHappyyy"}
 CORE_SLOTS = 20 * len(CORE_ACCOUNTS)  # 120
 MAX_WAVE_JOBS = CORE_SLOTS + sum(RAMP_ACCOUNTS.values())  # 142
 
-SUITES = ["dev30_v3", "dev30_v3_h2h", "btc60_v3_h2h", "rg2_v3_h2h", "thanh10_v3"]
+SUITES = ["dev30_v3", "dev30_v3_h2h", "btc60_v3", "btc60_v3_h2h", "rg2_v3_h2h", "thanh10_v3"]
 BTC60_SEEDS = [42, 662607]
 CHAMPION_Z = "wp22_final_z"
 FINALS_V26 = "finals_v2.6"
@@ -75,6 +75,13 @@ V3_ENTRIES = ("v3_wrapper.py", "v3_hybrid.py")
 # A name "v3s:<a>+<b>+..." means V3_STRATEGIES=<a>,<b>,... (registry names in rust_core/src/solver.rs).
 V3_VARIANTS: dict[str, dict[str, str]] = {
     V3_VARIANT: {},
+    # v3_hybrid.py ablation knobs (use with --v3-entry v3_hybrid.py)
+    "hy_base": {},
+    "hy_a20": {"V3_HY_PHASE_A_S": "20"},
+    "hy_bold1": {"V3_HY_SQUEEZE": "bold1"},
+    "hy_bold": {"V3_HY_SQUEEZE": "bold"},
+    "hy_a20_bold1": {"V3_HY_PHASE_A_S": "20", "V3_HY_SQUEEZE": "bold1"},
+    "hy_chunk90": {"V3_HY_CHUNK_S": "90"},
 }
 
 
@@ -90,7 +97,8 @@ def variant_env(name: str) -> dict[str, str]:
 
 
 def variant_job_prefix(name: str, index: int) -> str:
-    """Job id prefix: 'v3' for the default variant (ids unchanged), 'v3x<index>' for the others."""
+    """Job id prefix: 'v3' for the default variant (ids unchanged), 'v3x<index>' for the others (index 0 too, so
+    a wave whose first variant is not the default never clashes with a default-variant wave)."""
     return "v3" if name == V3_VARIANT else f"v3x{index}"
 
 
@@ -142,8 +150,20 @@ def build_suite_jobs(suite: str, seeds: list[int] | None, budget: int,
         raise SystemExit(f"duplicate variants: {vs}")
     for v in vs:
         variant_env(v)  # validates the name
-    if vs != [V3_VARIANT] and suite not in ("dev30_v3", "thanh10_v3"):
-        raise SystemExit("--variants is only supported for the single-job suites dev30_v3 and thanh10_v3")
+    if vs != [V3_VARIANT] and suite not in ("dev30_v3", "btc60_v3", "thanh10_v3"):
+        raise SystemExit("--variants is only supported for the single-job suites dev30_v3, btc60_v3 and thanh10_v3")
+    if suite == "btc60_v3":
+        s = seeds or [42]
+        cases = wp21.build_dev100_cases(REPO_ROOT)
+        if len(cases) != 60:
+            raise RuntimeError(f"BTC60 expected 60 dev cases, found {len(cases)}")
+        dev30 = {j["case"] for j in bc.build_dev_plan(REPO_ROOT, seeds=[42], budget=budget, smoke=False)["jobs"]}
+        for vi, v in enumerate(vs):
+            for seed in s:
+                for c in cases:
+                    jobs.append(_single(f"{variant_job_prefix(v, vi)}__{c['case']}_{int(seed)}", c, seed, "Z", n_slots,
+                                        len(jobs), variant=v, in_dev30=c["case"] in dev30))
+        return jobs, "../../../bench/data/dev", "BTC60 singles"
     if suite in ("dev30_v3", "dev30_v3_h2h"):
         s = seeds or [42]
         base = bc.build_dev_plan(REPO_ROOT, seeds=s, budget=budget, smoke=False)["jobs"]
@@ -254,9 +274,14 @@ def pair_payload(plan_name: str) -> list[dict[str, str]]:
 
 
 # ------------------------------------------------------------------ config
-def build_command(kind: str) -> str:
+def needs_spyrrow(jobs: list[dict]) -> bool:
+    """Pair jobs (champion arm) and v3_hybrid.py jobs need the patched spyrrow build and the wallpaper helpers."""
+    return any(j["kind"] == "pair" or j.get("v3_entry") == "v3_hybrid.py" for j in jobs)
+
+
+def build_command(kind: str, spyrrow: bool | None = None) -> str:
     runner = "python -B -u v3_gha_runner.py plan.json ${{ matrix.batch }} out > out/process.log 2>&1"
-    if kind == "single":
+    if not (spyrrow if spyrrow is not None else kind == "pair"):
         return runner
     return (
         "tr -d '\\r' < build_spyrrow_bigjump.sh > _build_bj.sh && "
@@ -271,10 +296,11 @@ def build_config(*, suite: str, run_tag: str, plan_name: str, plan_doc: dict, in
                  state_dir: str) -> dict:
     jobs = plan_doc["jobs"]
     kind = jobs[0]["kind"]
+    spy = needs_spyrrow(jobs)
     budget = int(plan_doc["budget"])
     runs = 2 if kind == "pair" else 1
-    # runner = Rust build (+ rustup if missing) + spyrrow build (pairs) + `runs` x budget; 20 / 15 min overhead.
-    overhead = 20 if kind == "pair" else 15
+    # runner = Rust build (+ rustup if missing) + spyrrow build (pairs, hybrid) + `runs` x budget; 20 / 15 min.
+    overhead = 20 if spy else 15
     timeout = -(-(runs * budget) // 60) + overhead
     orch_jobs = [
         {
@@ -295,7 +321,7 @@ def build_config(*, suite: str, run_tag: str, plan_name: str, plan_doc: dict, in
         "state_dir": state_dir,
         "artifact_prefix": "multi-",
         "artifact_retention_days": 7,
-        "command": build_command(kind),
+        "command": build_command(kind, spy),
         "compute": {
             "cpus": 3,
             "solver_budget_s": budget,
@@ -309,7 +335,7 @@ def build_config(*, suite: str, run_tag: str, plan_name: str, plan_doc: dict, in
         },
         "encryption": wp21.encryption_block(),
         "repos": pick_accounts(len(jobs)),
-        "payload_files": pair_payload(plan_name) if kind == "pair" else v3_payload(plan_name),
+        "payload_files": pair_payload(plan_name) if spy else v3_payload(plan_name),
         "input_dir": input_dir,
         "input_target_prefix": "in",
         "jobs": orch_jobs,
@@ -324,8 +350,7 @@ def build_suite(suite: str, *, run_tag: str | None = None, budget: int = 300, se
     if v3_entry and v3_entry != "v3_wrapper.py":
         if v3_entry not in V3_ENTRIES:
             raise SystemExit(f"unknown --v3-entry {v3_entry!r} (known: {V3_ENTRIES})")
-        if jobs[0]["kind"] != "pair":
-            raise SystemExit(f"{v3_entry} needs spyrrow, which only the pair payload builds: use a *_h2h suite")
+        # v3_hybrid.py needs spyrrow: single suites then ship the pair payload and build spyrrow too
         for j in jobs:
             j["v3_entry"] = v3_entry
     if v3_env:

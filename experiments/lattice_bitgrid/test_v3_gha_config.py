@@ -365,9 +365,21 @@ def test_hybrid_entry_only_for_pair_suites_and_env_keys_checked():
     targets = {f["target"] for f in cfg["payload_files"]}
     assert {"tile_v2.py", "wallpaper_lib.py", "experiments/lattice_bitgrid/v3_hybrid.py"} <= targets
     with pytest.raises(SystemExit):
-        B.build_suite("dev30_v3", run_tag="t", v3_entry="v3_hybrid.py")
-    with pytest.raises(SystemExit):
         B.build_suite("dev30_v3_h2h", run_tag="t", v3_env={"PATH": "x"})
+
+
+def test_hybrid_singles_ship_spyrrow_and_btc60_variants():
+    plan, cfg = B.build_suite("btc60_v3", run_tag="t", v3_entry="v3_hybrid.py", variants=["hy_base", "hy_bold1"])
+    jobs = plan["jobs"]
+    assert len(jobs) == 120 and len({j["job"] for j in jobs}) == 120
+    assert all(j["kind"] == "single" and j["v3_entry"] == "v3_hybrid.py" for j in jobs)
+    assert {j["variant"] for j in jobs} == {"hy_base", "hy_bold1"}
+    assert all(j.get("v3_env", {}) == {"V3_HY_SQUEEZE": "bold1"} for j in jobs if j["variant"] == "hy_bold1")
+    assert "build_spyrrow_bigjump.sh" in cfg["command"]
+    targets = {f["target"] for f in cfg["payload_files"]}
+    assert {"tile_v2.py", "wallpaper_lib.py", "slp_compact.py"} <= targets
+    plain, pcfg = B.build_suite("dev30_v3", run_tag="t")
+    assert "build_spyrrow_bigjump.sh" not in pcfg["command"]
 
 
 def test_runner_runs_the_named_entry(fake_root, tmp_path):

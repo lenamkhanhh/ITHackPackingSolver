@@ -43,6 +43,28 @@ SWITCH_GAIN_MM = 20.0    # a warm start whose last chunk gained less than this .
 SWITCH_ABOVE_MM = 30.0   # ... while still this far above L is replaced by a fresh one (seq 5: 4/5 losses never switched)
 HOPELESS_MM = 150.0      # after one chunk, a warm start still this far above L is replaced at once
 SWITCH_BUILD_S = 15.0    # Rust time for a replacement warm start
+# sparrow compression settings (copies of the frozen tile_v2 / trial_wallpaper constants; ablation env V3_HY_SQUEEZE)
+SQUEEZE_BOLD = dict(expl_step=0.012, cmpr_strikes=3, cmpr_iters=18, cmpr_step0=0.008, cmpr_step1=0.00005,
+                    cmpr_decay=0.82, cmpr_recover=2)
+SQUEEZE_EXPLORE = dict(expl_step=0.012, cmpr_strikes=2, cmpr_iters=16, cmpr_step0=0.0012, cmpr_step1=0.00002,
+                       cmpr_decay=0.80, cmpr_recover=2)
+
+
+def env_float(name: str, default: float) -> float:
+    try:
+        return float(os.environ.get(name, "").strip() or default)
+    except ValueError:
+        return default
+
+
+def squeeze_overrides(mode: str, on_track: int) -> dict | None:
+    """None = tile_v2's default squeeze settings. 'bold' / 'explore' always; 'bold1' only for the first chunk of a
+    warm start (big steps while far above L, the default fine steps after)."""
+    if mode == "bold" or (mode == "bold1" and on_track == 0):
+        return dict(SQUEEZE_BOLD)
+    if mode == "explore":
+        return dict(SQUEEZE_EXPLORE)
+    return None
 MIN_CHUNK_S = 8          # shortest sparrow call worth starting
 CHUNK_S = 60             # one sparrow call; the next one warm-starts from its result
 
@@ -170,11 +192,18 @@ def solve(inp: Path, out: Path, *, budget: float, seed: int, mode: str, tilt: fl
           threads: int, phase_a_s: float, phase_b_s: float) -> dict[str, Any]:
     deadline = T0 + float(budget) - RESERVE_S
     ev = Events(events_path)
+    # ablation knobs (GHA variants): V3_HY_PHASE_A_S, V3_HY_PHASE_B_S, V3_HY_CHUNK_S, V3_HY_SQUEEZE
+    phase_a_s = env_float("V3_HY_PHASE_A_S", phase_a_s)
+    phase_b_s = env_float("V3_HY_PHASE_B_S", phase_b_s)
+    chunk_s = max(float(MIN_CHUNK_S), env_float("V3_HY_CHUNK_S", float(CHUNK_S)))
+    sq_mode = os.environ.get("V3_HY_SQUEEZE", "default").strip().lower() or "default"
     # Phase A: the plain v3 run on the real sheet (graded and written; the fallback for everything below)
     a_ev = Path(str(events_path) + ".phase_a") if events_path else None
     summary = w.solve_file(inp, out, budget=min(phase_a_s, max(10.0, float(budget) - RESERVE_S)), seed=seed,
                            mode=mode, tilt=tilt, events=a_ev, threads=threads)
-    summary["hybrid"] = hy = {"phase_a_n": summary.get("n", 0), "best_source": "v3", "chunks": [], "error": None}
+    summary["hybrid"] = hy = {"phase_a_n": summary.get("n", 0), "best_source": "v3", "chunks": [], "error": None,
+                              "knobs": {"phase_a_s": phase_a_s, "phase_b_s": phase_b_s, "chunk_s": chunk_s,
+                                        "squeeze": sq_mode}}
     best_n = int(summary.get("n") or 0)
     ev(event="phase_a", n=best_n)
     if best_n <= 0 or time.monotonic() > deadline - (phase_b_s + MIN_CHUNK_S):
@@ -327,11 +356,12 @@ def solve(inp: Path, out: Path, *, budget: float, seed: int, mode: str, tilt: fl
         left = deadline - time.monotonic()
         if left < MIN_CHUNK_S + 4:
             break
-        sec = int(min(CHUNK_S if on_track == 0 else 45, left - 4))
+        sec = int(min(chunk_s if on_track == 0 else 0.75 * chunk_s, left - 4))
         counts = Counter(x[0] for x in cur)
         tile = wl.squeeze_placed_spyrrow_tight_y(spy, base, pieces, cur, cur_len, dict(counts), sets=t, seconds=sec,
                                                  seed=seed + 101 * (k + 1), workers=threads, policy=policy,
-                                                 validate_fn=validate_layout, exploration_s=2 if on_track < 2 else 5)
+                                                 validate_fn=validate_layout, exploration_s=2 if on_track < 2 else 5,
+                                                 custom_overrides=squeeze_overrides(sq_mode, on_track))
         k += 1
         if tile is None:
             fails += 1
