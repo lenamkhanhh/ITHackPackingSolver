@@ -1,6 +1,6 @@
 # Tiến độ nhánh `finals/bolt-core`
 
-Cập nhật: **27/12/2026, 00:55**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
+Cập nhật: **27/12/2026, 02:15**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
 
 **Hiệu suất hiện tại: 86,53 %** ở góc 0°, 86,47 % khi tự chọn góc. Bản đầu trong ngày là 85,33 %. Đo trên 10 bộ × 3 chế độ × 2 lượt, 240 giây, máy 4 CPU, 120/120 hợp lệ; cả 30 ca đều tăng.
 
@@ -27,7 +27,7 @@ Cập nhật: **27/12/2026, 00:55**. Tệp này được cập nhật mỗi khi 
 
 | Việc | Nơi | Tình trạng |
 |---|---|---|
-| Chia hướng các bộ cho cân bằng diện tích xuôi và ngược, chế độ mỗi bộ 1 chiều | `finals/bolt-directions` | Đang đo cả đơn trên laptop, bản cũ và mới chạy cùng lúc: 4 bộ yếu × 3 seed, rồi 6 bộ còn lại × 2 seed. Xong khoảng 02:00. Mặc định tắt |
+| Chia hướng các bộ cho cân bằng diện tích xuôi và ngược, chế độ mỗi bộ 1 chiều | `finals/bolt-directions` | Bật cho mọi bộ: hòa, +0,06 ± 0,10 điểm trên 40 cặp seed mới. Đang thử lần cuối, chỉ cho quần ống thuôn, seed 55–58 trên GitHub. Mặc định tắt |
 
 Lượt đo mới nhất của bản mặc định, 240 giây, seed 21 và 22: một chiều 85,00 %, mỗi bộ 86,84 %, tự do 88,02 %.
 
@@ -37,7 +37,8 @@ Lượt đo mới nhất của bản mặc định, 240 giây, seed 21 và 22: m
 |---|---|---|
 | **`finals/bolt-core`** | **Bản chính: thuật toán, máy chủ, web** | Chạy, demo và nộp từ đây. PR #10 |
 | `finals/bolt-engine`, `-finisher`, `-planner`, `-replan`, `finals/web` | Phần đã làm xong | Đã nằm hết trong bản chính, không cần mở |
-| `finals/bolt-directions` | Danh sách chia hướng mới, từ ý của Khánh ở seq 11 | Đang đo, chưa ghép |
+| `finals/bolt-directions` | Danh sách chia hướng mới, từ ý của Khánh ở seq 11 | Bật chung thì hòa, đang thử riêng ống thuôn, chưa ghép |
+| `finals/bolt-refill` | Dời mảnh nhỏ vào khe lúc nén cuối | Hòa, không ghép |
 | `finals/bolt-long`, `-lns`, `-inherit`, `-periodic` | Thử nghiệm không lợi | Chỉ để làm bằng chứng, không ghép |
 | `finals/v1-cop-nesting` | Bản của Khánh, có mức nhanh 20 và 90 giây | Chưa ghép |
 | `finals/r4-push90` | Vòng thử R4 của Khánh | Tự kết luận chỉ động cơ biên dịch riêng thắng rõ, phần đó bản chính đã có |
@@ -50,6 +51,7 @@ Lượt đo mới nhất của bản mặc định, 240 giây, seed 21 và 22: m
 | Sơ đồ dài 12 bộ, ghép từ khối tốt (`finals/bolt-long`) | −0,18 ± 0,07 điểm |
 | Đổi cỡ một bộ trong sơ đồ tốt rồi xếp tiếp (`finals/bolt-inherit`) | −0,03 ± 0,08 điểm |
 | Tối đa 4 bộ mỗi sơ đồ (`finals/bolt-inherit`) | Tự do −0,02 ± 0,10; một chiều −0,29 ± 0,15; mỗi bộ +0,18 ± 0,21. Không chế độ nào đạt ngưỡng +0,3 |
+| Dời mảnh nhỏ từ hai đầu vào khe trống (`finals/bolt-refill`) | Chiều dài sơ đồ giảm thêm +0,009 ± 0,046 % (36 cặp): hòa |
 | Xếp mảnh lớn trước (`finals/bolt-lns`) | Cả đơn hòa: +0,07 ± 0,12; riêng `one_way` đo lại +0,07 ± 0,14 |
 | Cho sơ đồ tới 270 mảnh thay vì 170 | −0,21 ± 0,10 điểm (40 cặp, hai chế độ hẹp) |
 | Tính 285 thay vì 240 giây | +0,12 ± 0,06 điểm, quá ít nên giữ 240 |
