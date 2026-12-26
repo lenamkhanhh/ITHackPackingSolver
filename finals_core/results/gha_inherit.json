@@ -1,0 +1,704 @@
+[
+{
+"case": "232161",
+"theta": 0.0,
+"seed": 1,
+"warm": 85.025,
+"A": {
+"eta": 86.897,
+"runs": 40,
+"fail": 0,
+"better": 29,
+"wall": 177,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 87.014,
+"runs": 40,
+"fail": 3,
+"better": 15,
+"wall": 181,
+"sep_s": 0.84,
+"sau_tach": 81.88,
+"err": ""
+},
+"diff": 0.117
+},
+{
+"case": "228",
+"theta": 0.0,
+"seed": 2,
+"warm": 83.245,
+"A": {
+"eta": 85.059,
+"runs": 40,
+"fail": 0,
+"better": 36,
+"wall": 175,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 85.055,
+"runs": 40,
+"fail": 6,
+"better": 18,
+"wall": 173,
+"sep_s": 0.95,
+"sau_tach": 79.88,
+"err": ""
+},
+"diff": -0.004
+},
+{
+"case": "9968",
+"theta": 90.0,
+"seed": 2,
+"warm": 84.856,
+"A": {
+"eta": 86.086,
+"runs": 40,
+"fail": 0,
+"better": 31,
+"wall": 189,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 86.564,
+"runs": 40,
+"fail": 2,
+"better": 17,
+"wall": 196,
+"sep_s": 1.58,
+"sau_tach": 82.58,
+"err": ""
+},
+"diff": 0.478
+},
+{
+"case": "228",
+"theta": 0.0,
+"seed": 1,
+"warm": 84.474,
+"A": {
+"eta": 85.405,
+"runs": 40,
+"fail": 0,
+"better": 26,
+"wall": 173,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 85.363,
+"runs": 40,
+"fail": 5,
+"better": 15,
+"wall": 172,
+"sep_s": 0.62,
+"sau_tach": 80.5,
+"err": ""
+},
+"diff": -0.042
+},
+{
+"case": "V3207-BLUE",
+"theta": 0.0,
+"seed": 4,
+"warm": 84.118,
+"A": {
+"eta": 85.493,
+"runs": 40,
+"fail": 0,
+"better": 32,
+"wall": 173,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 86.268,
+"runs": 40,
+"fail": 12,
+"better": 17,
+"wall": 155,
+"sep_s": 0.55,
+"sau_tach": 80.32,
+"err": ""
+},
+"diff": 0.775
+},
+{
+"case": "PPJ-QJM-002-100CT",
+"theta": 0.0,
+"seed": 1,
+"warm": 85.837,
+"A": {
+"eta": 86.873,
+"runs": 40,
+"fail": 0,
+"better": 18,
+"wall": 170,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 86.581,
+"runs": 40,
+"fail": 1,
+"better": 19,
+"wall": 181,
+"sep_s": 0.36,
+"sau_tach": 84.28,
+"err": ""
+},
+"diff": -0.292
+},
+{
+"case": "IN51",
+"theta": 0.0,
+"seed": 1,
+"warm": 88.033,
+"A": {
+"eta": 89.544,
+"runs": 40,
+"fail": 0,
+"better": 32,
+"wall": 184,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 89.156,
+"runs": 40,
+"fail": 3,
+"better": 22,
+"wall": 192,
+"sep_s": 1.42,
+"sau_tach": 85.06,
+"err": ""
+},
+"diff": -0.388
+},
+{
+"case": "V3207-BLUE",
+"theta": 0.0,
+"seed": 3,
+"warm": 82.894,
+"A": {
+"eta": 84.841,
+"runs": 40,
+"fail": 0,
+"better": 26,
+"wall": 179,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 84.685,
+"runs": 40,
+"fail": 16,
+"better": 12,
+"wall": 156,
+"sep_s": 0.86,
+"sau_tach": 80.8,
+"err": ""
+},
+"diff": -0.156
+},
+{
+"case": "282626",
+"theta": 0.0,
+"seed": 1,
+"warm": 88.418,
+"A": {
+"eta": 90.12,
+"runs": 40,
+"fail": 0,
+"better": 26,
+"wall": 179,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 90.07,
+"runs": 40,
+"fail": 0,
+"better": 22,
+"wall": 188,
+"sep_s": 1.15,
+"sau_tach": 82.58,
+"err": ""
+},
+"diff": -0.05
+},
+{
+"case": "228",
+"theta": 0.0,
+"seed": 4,
+"warm": 82.629,
+"A": {
+"eta": 83.915,
+"runs": 40,
+"fail": 0,
+"better": 31,
+"wall": 175,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 85.036,
+"runs": 40,
+"fail": 2,
+"better": 17,
+"wall": 180,
+"sep_s": 0.92,
+"sau_tach": 80.99,
+"err": ""
+},
+"diff": 1.121
+},
+{
+"case": "Z80252",
+"theta": 0.0,
+"seed": 1,
+"warm": 89.345,
+"A": {
+"eta": 90.656,
+"runs": 40,
+"fail": 0,
+"better": 34,
+"wall": 181,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 90.586,
+"runs": 40,
+"fail": 5,
+"better": 17,
+"wall": 185,
+"sep_s": 1.23,
+"sau_tach": 85.61,
+"err": ""
+},
+"diff": -0.07
+},
+{
+"case": "9968",
+"theta": 90.0,
+"seed": 4,
+"warm": 85.004,
+"A": {
+"eta": 85.881,
+"runs": 40,
+"fail": 0,
+"better": 31,
+"wall": 188,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 85.923,
+"runs": 40,
+"fail": 2,
+"better": 16,
+"wall": 196,
+"sep_s": 1.48,
+"sau_tach": 83.2,
+"err": ""
+},
+"diff": 0.042
+},
+{
+"case": "PPJ-QJM-002-100CT",
+"theta": 0.0,
+"seed": 2,
+"warm": 85.6,
+"A": {
+"eta": 87.092,
+"runs": 40,
+"fail": 0,
+"better": 19,
+"wall": 174,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 86.689,
+"runs": 40,
+"fail": 0,
+"better": 16,
+"wall": 173,
+"sep_s": 0.6,
+"sau_tach": 83.56,
+"err": ""
+},
+"diff": -0.403
+},
+{
+"case": "9968",
+"theta": 90.0,
+"seed": 1,
+"warm": 84.564,
+"A": {
+"eta": 85.823,
+"runs": 40,
+"fail": 0,
+"better": 36,
+"wall": 186,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 86.372,
+"runs": 40,
+"fail": 0,
+"better": 19,
+"wall": 191,
+"sep_s": 1.08,
+"sau_tach": 83.57,
+"err": ""
+},
+"diff": 0.549
+},
+{
+"case": "V3207-BLUE",
+"theta": 0.0,
+"seed": 1,
+"warm": 83.946,
+"A": {
+"eta": 85.709,
+"runs": 40,
+"fail": 0,
+"better": 27,
+"wall": 179,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 85.171,
+"runs": 40,
+"fail": 14,
+"better": 15,
+"wall": 144,
+"sep_s": 0.68,
+"sau_tach": 81.62,
+"err": ""
+},
+"diff": -0.538
+},
+{
+"case": "232161",
+"theta": 0.0,
+"seed": 2,
+"warm": 86.117,
+"A": {
+"eta": 87.463,
+"runs": 40,
+"fail": 0,
+"better": 33,
+"wall": 170,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 87.382,
+"runs": 40,
+"fail": 1,
+"better": 12,
+"wall": 181,
+"sep_s": 0.47,
+"sau_tach": 82.86,
+"err": ""
+},
+"diff": -0.081
+},
+{
+"case": "54304",
+"theta": 0.0,
+"seed": 1,
+"warm": 86.945,
+"A": {
+"eta": 88.195,
+"runs": 40,
+"fail": 0,
+"better": 30,
+"wall": 171,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 87.782,
+"runs": 40,
+"fail": 30,
+"better": 6,
+"wall": 71,
+"sep_s": 0.54,
+"sau_tach": 84.74,
+"err": ""
+},
+"diff": -0.413
+},
+{
+"case": "228",
+"theta": 0.0,
+"seed": 3,
+"warm": 83.678,
+"A": {
+"eta": 84.894,
+"runs": 40,
+"fail": 0,
+"better": 33,
+"wall": 172,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 84.944,
+"runs": 40,
+"fail": 0,
+"better": 17,
+"wall": 174,
+"sep_s": 0.66,
+"sau_tach": 79.04,
+"err": ""
+},
+"diff": 0.05
+},
+{
+"case": "282626",
+"theta": 0.0,
+"seed": 2,
+"warm": 89.263,
+"A": {
+"eta": 90.524,
+"runs": 40,
+"fail": 0,
+"better": 26,
+"wall": 180,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 90.455,
+"runs": 40,
+"fail": 3,
+"better": 20,
+"wall": 185,
+"sep_s": 1.11,
+"sau_tach": 85.1,
+"err": ""
+},
+"diff": -0.069
+},
+{
+"case": "Z80252",
+"theta": 0.0,
+"seed": 2,
+"warm": 89.281,
+"A": {
+"eta": 90.547,
+"runs": 40,
+"fail": 0,
+"better": 33,
+"wall": 175,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 90.587,
+"runs": 40,
+"fail": 1,
+"better": 17,
+"wall": 181,
+"sep_s": 0.94,
+"sau_tach": 86.12,
+"err": ""
+},
+"diff": 0.04
+},
+{
+"case": "44720",
+"theta": 0.0,
+"seed": 1,
+"warm": 87.289,
+"A": {
+"eta": 88.759,
+"runs": 40,
+"fail": 0,
+"better": 21,
+"wall": 185,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 87.839,
+"runs": 40,
+"fail": 21,
+"better": 14,
+"wall": 159,
+"sep_s": 1.04,
+"sau_tach": 85.01,
+"err": ""
+},
+"diff": -0.92
+},
+{
+"case": "54304",
+"theta": 0.0,
+"seed": 2,
+"warm": 87.086,
+"A": {
+"eta": 88.334,
+"runs": 40,
+"fail": 0,
+"better": 35,
+"wall": 174,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 88.436,
+"runs": 40,
+"fail": 20,
+"better": 9,
+"wall": 134,
+"sep_s": 0.67,
+"sau_tach": 85.0,
+"err": ""
+},
+"diff": 0.102
+},
+{
+"case": "IN51",
+"theta": 0.0,
+"seed": 2,
+"warm": 88.072,
+"A": {
+"eta": 89.376,
+"runs": 40,
+"fail": 0,
+"better": 30,
+"wall": 180,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 88.926,
+"runs": 40,
+"fail": 3,
+"better": 20,
+"wall": 186,
+"sep_s": 1.0,
+"sau_tach": 84.96,
+"err": ""
+},
+"diff": -0.45
+},
+{
+"case": "V3207-BLUE",
+"theta": 0.0,
+"seed": 2,
+"warm": 83.909,
+"A": {
+"eta": 85.405,
+"runs": 40,
+"fail": 0,
+"better": 27,
+"wall": 173,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 85.393,
+"runs": 40,
+"fail": 14,
+"better": 9,
+"wall": 159,
+"sep_s": 0.56,
+"sau_tach": 81.91,
+"err": ""
+},
+"diff": -0.012
+},
+{
+"case": "44720",
+"theta": 0.0,
+"seed": 2,
+"warm": 86.791,
+"A": {
+"eta": 88.66,
+"runs": 40,
+"fail": 0,
+"better": 22,
+"wall": 186,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 88.926,
+"runs": 40,
+"fail": 21,
+"better": 12,
+"wall": 143,
+"sep_s": 1.09,
+"sau_tach": 82.45,
+"err": ""
+},
+"diff": 0.266
+},
+{
+"case": "9968",
+"theta": 90.0,
+"seed": 3,
+"warm": 84.474,
+"A": {
+"eta": 85.796,
+"runs": 40,
+"fail": 0,
+"better": 31,
+"wall": 187,
+"sep_s": null,
+"sau_tach": null,
+"err": ""
+},
+"B": {
+"eta": 85.419,
+"runs": 40,
+"fail": 0,
+"better": 15,
+"wall": 201,
+"sep_s": 1.54,
+"sau_tach": 83.15,
+"err": ""
+},
+"diff": -0.377
+}
+]
