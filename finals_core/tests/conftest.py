@@ -40,6 +40,10 @@ EX2_OUTPUT = {
         _r(4, 1, "M", 0, 0, 64, 84)]}
 
 
+def pytest_configure(config):
+    config.addinivalue_line("markers", "slow: long real-solver test (run with -m slow)")
+
+
 @pytest.fixture
 def ex1():
     return load_instance(EX1_INPUT, "ex1"), EX1_OUTPUT
