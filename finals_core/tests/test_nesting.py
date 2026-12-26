@@ -10,9 +10,9 @@ import pytest
 from finals_core.checker import check_solution
 from finals_core.nesting import bundle_split
 from finals_core.nesting.spyrrow_engine import (NestCache, NestError, NestRequest, NestResult, build_specs,
-                                                budget_bucket, check_marker_strict, engine_info, nest_best_phase,
-                                                nest_marker)
-from finals_core.schema import Instance, Marker, Piece, Solution, load_instance
+                                                budget_bucket, check_marker_strict, engine_info, expl_split,
+                                                nest_best_phase, nest_marker, _solve_once)
+from finals_core.schema import Instance, Marker, Piece, Solution, load_instance, size_sort_key
 
 SMALL_ORDER = {"S": 4, "M": 4}
 
@@ -46,15 +46,15 @@ def test_default_k_and_counts():
         bundle_split.normalize_k(r, {"S": 4})
 
 
-def test_phase_variants_are_distinct_valid_and_start_with_default():
+def test_phase_variants_are_distinct_valid_and_contain_default():
     r = {"S": 3, "M": 3, "L": 2, "XL": 1}
     vs = bundle_split.phase_variants(r, 8)
-    assert vs[0] == bundle_split.default_k(r)
+    assert bundle_split.default_k(r) in vs[:3]
     keys = [bundle_split.k_key(v) for v in vs]
     assert len(set(keys)) == len(keys) >= 4
     for v in vs:
         bundle_split.normalize_k(r, v)                       # all within 0..c_s
-    odd_alt = vs[1]
+    odd_alt = vs[0]                                          # alternating(True) is the measured best, first
     assert odd_alt["S"] == 2 and odd_alt["M"] == 1 and odd_alt["XL"] == 1 and odd_alt["L"] == 1   # ceil, floor, ceil
     assert {"S": 3, "M": 3, "L": 2, "XL": 1} in vs and {"S": 0, "M": 0, "L": 0, "XL": 0} in vs
     assert len(bundle_split.phase_variants(r, 2)) == 2
@@ -229,3 +229,105 @@ def test_real_data_nests(data_path, name, ratio, mode):
     res = nest_marker(inst, NestRequest(ratio, mode, 5.0, workers=2))
     _check(inst, res, mode)
     assert 0.5 < res.efficiency < 0.95
+
+
+# ------------------------------------------------------------------------------------- R2-G: expl_frac plumbing
+
+class _FakeCfg:
+    last = None
+
+    def __init__(self, **kw):
+        if kw.get("total_computation_time") is None and not (kw.get("exploration_time") and kw.get("compression_time")):
+            raise ValueError("fake: need total or both phase times")
+        if kw.get("total_computation_time") is not None and (kw.get("exploration_time") or kw.get("compression_time")):
+            raise ValueError("fake: total and phase times together")
+        self.kw = kw
+        _FakeCfg.last = kw
+
+
+class _FakeItem:
+    def __init__(self, id, shape, demand, allowed_orientations):
+        self.id, self.demand = id, demand
+
+
+class _FakePlaced:
+    def __init__(self, id, x):
+        self.id, self.rotation, self.translation = id, 0.0, (x, 0.0)
+
+
+class _FakeSol:
+    def __init__(self, items):
+        self.width, self.density = 1.0, 0.5
+        self.placed_items = [_FakePlaced(it.id, 1000.0 * i + 10.0 * j) for i, it in enumerate(items) for j in range(it.demand)]
+
+
+class _FakeInstance:
+    def __init__(self, name, strip_height, items):
+        self.items = items
+
+    def solve(self, cfg, *a):
+        return _FakeSol(self.items)
+
+
+class _FakeSpyrrow:
+    StripPackingConfig, Item, StripPackingInstance = _FakeCfg, _FakeItem, _FakeInstance
+
+
+def test_expl_split_rules():
+    assert expl_split(10, None) is None
+    assert expl_split(10, 0.7) == (7, 3)
+    assert expl_split(10, 0.5) == (5, 5)
+    assert expl_split(10, 0.85) == (8, 2)          # round(8.5) = 8 (banker's) -> compression 2
+    assert expl_split(1, 0.7) == (1, 1)            # both phases at least 1 s
+    assert expl_split(2, 0.99) == (2, 1)
+    for bad in (0.0, 1.0, -0.2, 1.5):
+        with pytest.raises(ValueError):
+            expl_split(10, bad)
+
+
+def test_expl_frac_reaches_spyrrow_config(small):
+    specs = build_specs(small, {"S": 1}, "one_way")
+    base = dict(ratio={"S": 1}, mode="one_way", time_s=10.0, workers=1)
+    _solve_once(_FakeSpyrrow, small, specs, NestRequest(**base), 0.02)
+    assert _FakeCfg.last["total_computation_time"] == 10 and "exploration_time" not in _FakeCfg.last
+    _, meta = _solve_once(_FakeSpyrrow, small, specs, NestRequest(expl_frac=0.7, **base), 0.02)
+    kw = _FakeCfg.last
+    assert kw["total_computation_time"] is None and (kw["exploration_time"], kw["compression_time"]) == (7, 3)
+    assert meta["expl_compr_s"] == (7, 3)
+    with pytest.raises(ValueError):
+        _solve_once(_FakeSpyrrow, small, specs, NestRequest(expl_frac=1.0, **base), 0.02)
+
+
+@pytest.mark.parametrize("frac", [None, 0.7])
+def test_nest_expl_frac_real_1s(small, frac):
+    res = nest_marker(small, NestRequest({"S": 2, "M": 1}, "free_180", 1.0, workers=1, expl_frac=frac))
+    _check(small, res, "free_180")
+    assert ("expl_compr_s" in res.meta) == (frac is not None)
+
+
+# ------------------------------------------------------------------------------- R2-G: phase_variants coverage
+
+@pytest.mark.parametrize("r", [{"S": 3, "M": 3, "L": 2, "XL": 1}, {"S": 1, "M": 2, "L": 2, "XL": 1}, {"S": 3, "M": 2}])
+def test_named_variants_reachable(r):
+    nv = bundle_split.named_variants(r)
+    assert set(nv) == set(bundle_split.VARIANT_NAMES) and set(bundle_split.PHASE_ORDER) == set(nv)
+    assert nv["floor"] == bundle_split.default_k(r)
+    assert nv["all0"] == {s: c for s, c in r.items()} and set(nv["all180"].values()) == {0}
+    for v in nv.values():
+        bundle_split.normalize_k(r, v)
+    # floor / alternating(True) / alternating(False) / all-0 all appear (all-0 with n large enough) in the order list
+    got = [bundle_split.k_key(v) for v in bundle_split.phase_variants(r, 8)]
+    for name in ("floor", "alt_true", "alt_false", "all0"):
+        assert bundle_split.k_key(nv[name]) in got
+    assert got[0] == bundle_split.k_key(nv["alt_true"])
+
+
+def test_phase_variants_order_and_prefix():
+    r = {"S": 3, "M": 3, "L": 2, "XL": 1}
+    full = bundle_split.phase_variants(r, 12)
+    assert bundle_split.phase_variants(r, 3) == full[:3]
+    assert full[:3] == [bundle_split.named_variants(r)[n] for n in ("alt_true", "alt_false", "floor")]
+    custom = bundle_split.phase_variants(r, 2, order=("all0", "floor"))
+    assert custom == [bundle_split.named_variants(r)["all0"], bundle_split.default_k(r)]
+    even = {"S": 2, "M": 4}                                   # floor == ceil == alternating: duplicates dropped
+    assert len(bundle_split.phase_variants(even, 12)) == len({bundle_split.k_key(v) for v in bundle_split.phase_variants(even, 12)})

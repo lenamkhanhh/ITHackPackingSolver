@@ -254,6 +254,18 @@ def _warm_solution(sp: Any, specs: list[_Spec], warm: list[Placement], y_shift: 
 
 # ---------------------------------------------------------------------------------------------------- nesting
 
+def expl_split(budget_s: int, frac: float | None) -> tuple[int, int] | None:
+    """(exploration_time, compression_time) in whole seconds for a total budget; None = total time only.
+
+    exploration = max(1, round(frac * T)), compression = max(1, T - exploration); frac must lie in (0, 1)."""
+    if frac is None:
+        return None
+    if not 0.0 < float(frac) < 1.0:
+        raise ValueError(f"expl_frac must be None or in (0, 1), got {frac!r}")
+    expl = max(1, int(round(float(frac) * budget_s)))
+    return expl, max(1, int(budget_s) - expl)
+
+
 def _solve_once(sp: Any, instance: Instance, specs: list[_Spec], req: NestRequest, sep: float,
                 custom_warm: bool = True) -> tuple[list[Placement], dict[str, Any]]:
     safety = Y_SAFETY_MM
@@ -263,10 +275,15 @@ def _solve_once(sp: Any, instance: Instance, specs: list[_Spec], req: NestReques
     budget = max(1, int(round(req.time_s)))
     kw: dict[str, Any] = dict(min_items_separation=float(sep), total_computation_time=budget,
                               num_workers=max(1, int(req.workers)), seed=int(req.seed))
+    meta: dict[str, Any] = {"spyrrow_budget_s": budget}
+    split = expl_split(budget, req.expl_frac)
+    if split is not None:
+        # spyrrow takes either total_computation_time or BOTH phase times (the default total of 600 must be None)
+        kw.update(total_computation_time=None, exploration_time=split[0], compression_time=split[1])
+        meta["expl_compr_s"] = split
     if req.spyrrow_kwargs:
         kw.update(req.spyrrow_kwargs)
     cfg = sp.StripPackingConfig(**kw)
-    meta: dict[str, Any] = {"spyrrow_budget_s": budget}
     init = None
     if req.warm_start and custom_warm:
         init, why = _warm_solution(sp, specs, req.warm_start, safety, sep)

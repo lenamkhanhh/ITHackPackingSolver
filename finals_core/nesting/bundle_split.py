@@ -53,13 +53,18 @@ def k_key(k: Mapping[str, int] | None) -> tuple | None:
     return None if k is None else tuple(sorted((s, int(v)) for s, v in k.items()))
 
 
-def phase_variants(ratio: Mapping[str, int], n: int = 4) -> list[dict[str, int]]:
-    """Up to `n` distinct splits, the engine default first.
+# Every named split a race / phase search can ask for (see `named_variants`).
+VARIANT_NAMES = ("floor", "alt_true", "alt_false", "ceil", "all0", "all180", "thirds_lo", "thirds_hi")
 
-    Order: default (floor everywhere), odd sizes alternating ceil / floor / ... (starting with ceil), the same
-    starting with floor, all ceil, all at 0, all at 180, thirds. Splits that coincide (for instance when every
-    c_s is even) are dropped.
-    """
+# Preference order of `phase_variants` (measured, finals/results/engine_tuning_r2.md section 3): alternating(True)
+# (odd sizes ceil / floor / ceil ..., more sets at 0 degrees) beat the floor split in 6 of 8 (case, n_sets, seed)
+# groups, mean -1.5 % length; alternating(False) mean -1.3 %; all ceil about 0; all-0 and all-180 +2..+7 % (worst).
+PHASE_ORDER = ("alt_true", "alt_false", "floor", "ceil", "all0", "all180", "thirds_lo", "thirds_hi")
+
+
+def named_variants(ratio: Mapping[str, int]) -> dict[str, dict[str, int]]:
+    """All splits by name (VARIANT_NAMES), duplicates NOT removed: floor / alt_true / alt_false / ceil / all0 (every
+    set at 0 degrees) / all180 / thirds_lo / thirds_hi. A race agent can pick any of them regardless of order."""
     sizes = _sizes(ratio)
     c = {s: int(ratio[s]) for s in sizes}
     floor = {s: c[s] // 2 for s in sizes}
@@ -72,19 +77,29 @@ def phase_variants(ratio: Mapping[str, int], n: int = 4) -> list[dict[str, int]]
             out[s] = ceil[s] if (i % 2 == 0) == first_ceil else floor[s]
         return out
 
-    cands = [
-        floor,
-        alternating(True),
-        alternating(False),
-        ceil,
-        dict(c),                                         # every set at 0
-        {s: 0 for s in sizes},                           # every set at 180
-        {s: c[s] // 3 for s in sizes},
-        {s: (2 * c[s] + 2) // 3 for s in sizes},
-    ]
+    return {
+        "floor": floor,
+        "alt_true": alternating(True),
+        "alt_false": alternating(False),
+        "ceil": ceil,
+        "all0": dict(c),
+        "all180": {s: 0 for s in sizes},
+        "thirds_lo": {s: c[s] // 3 for s in sizes},
+        "thirds_hi": {s: (2 * c[s] + 2) // 3 for s in sizes},
+    }
+
+
+def phase_variants(ratio: Mapping[str, int], n: int = 4, order: tuple[str, ...] | None = None) -> list[dict[str, int]]:
+    """Up to `n` distinct splits, best first (PHASE_ORDER unless `order` lists names from VARIANT_NAMES).
+
+    Splits that coincide (for instance floor == ceil when every c_s is even) are dropped, keeping the first. The
+    engine default `default_k` (floor) is the third candidate, not the first: use `default_k` itself when the
+    plain default is wanted. all-0 is reachable with n >= 5 (n >= 4 when two earlier names coincide)."""
+    named = named_variants(ratio)
     out: list[dict[str, int]] = []
     seen = set()
-    for v in cands:
+    for name in order or PHASE_ORDER:
+        v = named[name]
         key = k_key(v)
         if key in seen:
             continue
