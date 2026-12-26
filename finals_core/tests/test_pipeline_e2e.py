@@ -10,9 +10,16 @@ from pathlib import Path
 
 import pytest
 
+import threading
+import time
+
 from finals_core import checker, cop, nesting, pipeline
-from finals_core.pipeline import allocate_times, bbox_layout, nest_single_marker, solve_order, split_plies
-from finals_core.schema import Limits, Marker, load_instance, marker_length, ratio_key, ratio_str, read_json
+from finals_core import polish as polish_mod
+from finals_core import selection as selection_mod
+from finals_core.pipeline import (TIMING_KEYS, allocate_times, bbox_layout, concurrency_plan, nest_single_marker,
+                                  solve_order, split_plies)
+from finals_core.schema import (Limits, Marker, load_instance, make_placement, marker_length, ratio_key, ratio_str,
+                                read_json)
 from finals_core.tests.conftest import EX1_INPUT, EX2_INPUT
 from finals_core.transparency import build_transparency, third_party_licenses
 
@@ -35,7 +42,7 @@ class FakeSurrogate:
         self.real[ratio_key(ratio)] = float(length)
 
 
-def fake_propose_limits(instance, user, mode):
+def fake_propose_limits(instance, user, mode, time_budget_s=None):
     prop = Limits(user.max_plies or 120, user.max_sets or 16, user.max_table_len)
     return prop, {"max_plies": "fake: 120", "max_sets": "fake: 16"}
 
@@ -103,16 +110,52 @@ class Env:
         self.plans_raise = False
         self.break_layout = False
         self.bad_plan = False
+        # round 2 recorders / switches
+        self.budget_seen = None
+        self.build_calls = []
+        self.replan_calls = []
+        self.mo_calls = []
+        self.k_calls = []
+        self.polish_calls = []
+        self.target_calls = []
+        self.select_calls = []
+        self.polish_mode = "none"        # none | better | longer | invalid_shorter | flipped | raise
+        self.polish_hook = None
+        self.select_raises = False
+        self.classify = ("UNKNOWN", "fake: unknown")
+        self.expl = []
+        self.workers_seen = []
+        self.nest_sleep = 0.0
+        self.running = 0
+        self.max_running = 0
+        self.lock = threading.Lock()
+
+
+def flip_layout(instance, placements):
+    """Same boxes, every piece rotated by 180 degrees inside its own bounding box (valid iff the original is)."""
+    out = []
+    for p in placements:
+        piece = instance.piece(p.size, p.piece_id)
+        bx0, by0, bx1, by1 = piece.bbox
+        out.append(make_placement(piece, 180, p.tx + bx0 + bx1, p.ty + by0 + by1, marker_id=p.marker_id,
+                                  set_id=p.set_id))
+    return out
 
 
 @pytest.fixture
 def env(monkeypatch):
     e = Env()
 
-    def propose(instance, user, mode):
-        return fake_propose_limits(instance, user, mode)
+    def propose(instance, user, mode, *, time_budget_s=None):
+        e.budget_seen = time_budget_s
+        return fake_propose_limits(instance, user, mode, time_budget_s)
 
-    def build_plans(instance, limits, surrogate, strategies=cop.STRATEGY_NAMES):
+    def k_scales(instance, limits, *, time_budget_s=None):
+        e.k_calls.append(time_budget_s)
+        return [2, 4]
+
+    def build_plans(instance, limits, surrogate, strategies=cop.STRATEGY_NAMES, *, k_caps=None):
+        e.build_calls.append((tuple(strategies), k_caps))
         if e.plans_raise:
             raise RuntimeError("planner exploded")
         plans = [fake_plan(instance, s, limits) for s in strategies]
@@ -123,14 +166,121 @@ def env(monkeypatch):
             plans.append(bad)
         return plans
 
-    def replan(instance, strategy, columns, limits, real_lengths):
+    def replan(instance, strategy, columns, limits, real_lengths, *, pessimism_pp=0.0, marker_cost_mm=None):
+        e.replan_calls.append((strategy, pessimism_pp, marker_cost_mm, frozenset(real_lengths)))
         banned = {k for k, L in real_lengths.items() if limits.max_table_len and L > limits.max_table_len}
         return fake_plan(instance, strategy, limits, frozenset(banned))
+
+    def measured_only(instance, columns, limits, real_lengths, *, marker_cost_mm=0.0, time_limit_s=0.5,
+                      strategy="measured_only"):
+        """Exact plan using ONLY columns that have a real length; the cheapest of the fake strategies."""
+        e.mo_calls.append((strategy, frozenset(real_lengths)))
+        best = None
+        for s in cop.STRATEGY_NAMES:
+            p = fake_plan(instance, s, limits)
+            if not all(ratio_key(pm.ratio) in real_lengths for pm in p.markers):
+                continue
+            f = sum(pm.plies * real_lengths[ratio_key(pm.ratio)] for pm in p.markers)
+            if best is None or f < best[0]:
+                best = (f, p)
+        if best is None:
+            return None
+        plan = cop.CutPlan(strategy, best[1].markers, best[0], 0.9)
+        return plan
+
+    def single_size(instance, limits, surrogate):
+        if e.plans_raise:
+            raise RuntimeError("planner exploded")
+        return fake_plan(instance, "single_size_baseline", limits)
+
+    def select_targets(plan_markers, *, max_targets=2, second_min_share=0.15):
+        e.target_calls.append(max_targets)
+        rows = sorted(plan_markers, key=lambda r: -(r[1] * r[2].length))
+        tot = sum(r[1] * r[2].length for r in rows) or 1.0
+        out = []
+        for i, (ratio, plies, inc) in enumerate(rows[:max_targets]):
+            if i == 1 and plies * inc.length / tot < second_min_share:
+                break
+            out.append(polish_mod.PolishTarget(ratio_key(ratio), dict(ratio), plies, inc, plies * inc.length))
+        return out
+
+    def polish_plan(instance, targets, target_mode, *, deadline, time_budget_s, total_workers, seed=0, deep=False,
+                    sep_mm=0.02, max_len=None, custom_piece_angles=None, cache=None):
+        e.polish_calls.append({"deadline": deadline, "time_budget_s": time_budget_s, "total_workers": total_workers,
+                               "n_targets": len(targets), "mode": target_mode, "now": time.monotonic(),
+                               "custom": custom_piece_angles, "max_len": max_len})
+        if e.polish_hook:
+            e.polish_hook()
+        if e.polish_mode == "raise":
+            raise RuntimeError("polish exploded")
+        best, gains = {}, {}
+        for t in targets:
+            inc = t.incumbent
+            pls = None
+            if e.polish_mode == "better":
+                pls = bbox_layout(instance, t.ratio, 0.5)
+            elif e.polish_mode == "longer":
+                pls = bbox_layout(instance, t.ratio, 400.0)
+            elif e.polish_mode == "invalid_shorter":
+                pls = [pipeline.replace(p) for p in inc.placements]
+                if len(pls) > 1:
+                    pls[1] = pipeline.replace(pls[0], set_id=pls[1].set_id)
+                    pls = pls[: len(pls) // 2 + 1]
+            elif e.polish_mode == "flipped":
+                pls = flip_layout(instance, bbox_layout(instance, t.ratio, 0.5))
+            if pls is None:
+                best[t.key] = inc
+                continue
+            L = marker_length(pls)
+            best[t.key] = nesting.NestResult(dict(t.ratio), "one_way", L, instance.ratio_area(t.ratio) / (L * instance.W),
+                                             pls, True, 1.0, "fake-polish")
+            gains[t.key] = max(0.0, inc.length - L)
+        return polish_mod.PolishResult(best, gains, [{"fake": True, "targets": len(targets)}])
+
+    def select_best(instance, candidates, mode, limits, custom_piece_angles=None, *, min_checked=3,
+                    time_left_s=None):
+        e.select_calls.append({"labels": [c[0] for c in candidates], "min_checked": min_checked,
+                               "n_distinct": len({tuple(sorted((ratio_key(m.ratio), m.plies, round(m.length, 1))
+                                                               for m in s.markers)) for _, s in candidates}),
+                               "time_left_s": time_left_s})
+        if e.select_raises:
+            raise NotImplementedError
+        rows, seen = [], set()
+        for label, sol in candidates:
+            sig = tuple(sorted((ratio_key(m.ratio), m.plies, round(m.length, 1)) for m in sol.markers))
+            if sig in seen:
+                continue
+            seen.add(sig)
+            rep = checker.check_solution(instance, sol.to_output_json(), mode, limits, custom_piece_angles,
+                                         strict=True)
+            fab = sum(m.plies * m.length for m in sol.markers)
+            rows.append(selection_mod.Ranked(label, sol, fab, sum(len(m.spreads) for m in sol.markers),
+                                             len(sol.markers), rep))
+        ok = [r for r in rows if r.valid]
+        fmin = min((r.fabric_mm for r in ok), default=0.0)
+        ok.sort(key=lambda r: (0, r.n_spreads, r.n_markers, r.fabric_mm) if r.fabric_mm <= fmin + 10.0
+                else (1, r.fabric_mm, 0, 0))
+        return selection_mod.SelectionResult(ok[0] if ok else None, ok + [r for r in rows if not r.valid],
+                                             len(rows), len(ok), len(rows))
+
+    def classify(instance, limits, mode, custom_piece_angles=None, *, timed_out=False):
+        return e.classify
 
     def nest(instance, req):
         e.nest_calls.append((ratio_key(req.ratio), req.time_s, req.mode, req.max_len))
         if e.nest_raises:
             raise e.nest_raises
+        with e.lock:
+            e.running += 1
+            e.max_running = max(e.max_running, e.running)
+            e.workers_seen.append(req.workers)
+            e.expl.append(req.expl_frac)
+        try:
+            if e.nest_sleep:
+                time.sleep(e.nest_sleep)
+        finally:
+            with e.lock:
+                e.running -= 1
         pls = bbox_layout(instance, req.ratio, e.nest_sep)
         if e.break_layout and len(pls) > 1:               # invalid on purpose: the second piece sits on the first
             pls[1] = pipeline.replace(pls[0], set_id=pls[1].set_id)
@@ -146,7 +296,7 @@ def env(monkeypatch):
         return nesting.NestResult(dict(req.ratio), req.mode, L, instance.ratio_area(req.ratio) / (L * instance.W), pls,
                                   True, 0.0, "shelf-fallback")
 
-    def slp(instance, marker, mode, *, time_s=5.0, target_gap=0.02, min_accept_gap=None):
+    def slp(instance, marker, mode, *, time_s=5.0, target_gap=0.02, min_accept_gap=None, custom_piece_angles=None):
         e.slp_calls += 1
         pls = bbox_layout(instance, marker.ratio, 0.02)
         for p in pls:
@@ -170,6 +320,13 @@ def env(monkeypatch):
     monkeypatch.setattr(cop, "propose_limits", propose)
     monkeypatch.setattr(cop, "build_plans", build_plans)
     monkeypatch.setattr(cop, "replan_with_real", replan)
+    monkeypatch.setattr(cop, "k_scales", k_scales)
+    monkeypatch.setattr(cop, "plan_measured_only", measured_only)
+    monkeypatch.setattr(cop, "single_size_plan", single_size)
+    monkeypatch.setattr(polish_mod, "select_polish_targets", select_targets)
+    monkeypatch.setattr(polish_mod, "polish_plan", polish_plan)
+    monkeypatch.setattr(selection_mod, "select_best", select_best)
+    monkeypatch.setattr(selection_mod, "classify_no_solution", classify)
     monkeypatch.setattr(cop, "generate_columns", lambda *a, **k: [])
     monkeypatch.setattr(cop, "suggest_ratio", lambda instance, limits, surrogate: {s: 1 for s in instance.sizes()[:2]})
     monkeypatch.setattr(nesting, "nest_marker", nest)
@@ -370,13 +527,15 @@ def test_overlong_columns_are_replanned_with_real_lengths(env, datasets):
     inst = datasets["228"]
     est = inst.ratio_area({s: 1 for s in inst.sizes()}) / (inst.W * 0.9)
     lim = Limits(max_sets=8, max_table_len=est * 1.02)
-    res = solve_order(inst, "free_180", lim, time_budget_s=10, options={"workers": 2})
+    res = solve_order(inst, "free_180", lim, time_budget_s=40, options={"workers": 2})
     strict_ok(inst, res, "free_180", lim)
     assert all(m.length <= lim.max_table_len for p in res.plans for m in p.solution.markers)
     too_long = [k for k, v in res.engine["layouts"].items() if v["length_mm"] > lim.max_table_len]
     assert too_long, "scenario must contain a column that is longer than the table"
-    # the re-plan ran: its plans (all columns banned -> one-size markers) duplicate the baseline and are deduplicated
-    assert any("+fb" in r["strategy"] for r in res.engine["rejected_plans"])
+    # the re-plan ran with the measured over-long columns, so every plan avoids them
+    assert env.replan_calls
+    told = {ratio_str(dict(k)) for c in env.replan_calls for k in c[3]}
+    assert told and told & set(too_long)
 
 
 def test_impossible_limit_returns_a_flagged_plan_not_an_exception(env, ex2):
@@ -492,12 +651,17 @@ def test_cli_options_json_and_env(env, tmp_path, monkeypatch):
         pipeline.main(base + ["--options", "[1]"])
 
 
-def test_cli_exit_code_is_one_when_no_valid_plan_exists(env, tmp_path):
+@pytest.mark.parametrize("status,code", [("INFEASIBLE", 2), ("UNKNOWN", 3)])
+def test_cli_exit_codes_and_no_out_json_when_no_valid_plan_exists(env, tmp_path, status, code):
     src = tmp_path / "in.json"
     src.write_text(json.dumps(EX1_INPUT), encoding="utf-8")
+    env.classify = (status, "ly do thử")
     rc = pipeline.main([str(src), "--out", str(tmp_path / "o.json"), "--report", str(tmp_path / "r.json"),
                         "--max-table-len", "20", "--time-budget", "4", "--workers", "2"])
-    assert rc == 1 and list(read_json(tmp_path / "o.json")) == ["markers", "placements"]
+    assert rc == code and not (tmp_path / "o.json").exists()           # never an OUT.json for an invalid best plan
+    rep = read_json(tmp_path / "r.json")
+    assert rep["valid"] is False and rep["status"] == status and rep["status_reason"] == "ly do thử"
+    assert {"phases", "timings"} <= set(rep)
 
 
 def test_transparency_and_licenses():
@@ -515,6 +679,225 @@ def test_transparency_and_licenses():
     assert all(a["label_vi"] and a["label_en"] for a in t["automation"])
     assert t["engine"] == {"module": "x"} and t["profile"] == "deep" and t["strategies"] == ["a"]
     assert any(ord(c) > 127 for c in t["summary_vi"])                 # real Vietnamese diacritics
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# round 2: phases, incumbents, checkpoint, threads, timings, status
+# ---------------------------------------------------------------------------------------------------------------
+
+def run_events(inst, mode="free_180", budget=20, limits=None, **opt):
+    events = []
+    options = {"workers": 2}
+    options.update(opt)
+    res = solve_order(inst, mode, limits, time_budget_s=budget, progress=events.append, options=options)
+    return res, events
+
+
+def test_phase_order_budgets_and_planner_contract(env, ex2):
+    inst, _ = ex2
+    t_before = time.monotonic()
+    res, ev = run_events(inst, budget=20)
+    assert not res.engine["errors"], res.engine["errors"]
+    assert [e["name"] for e in ev if e["event"] == "phase"] == ["scout", "feedback", "polish", "slp", "select"]
+    # the planner is asked with the budget, the K scales and DEFAULT_STRATEGIES
+    assert env.budget_seen == 20 and env.k_calls == [20]
+    assert env.build_calls == [(tuple(cop.DEFAULT_STRATEGIES), [2, 4])]
+    ph = res.phases
+    assert ph["scout"]["end_s"] - ph["scout"]["start_s"] <= 0.30 * 20 + 1e-6
+    assert sum(ph["scout"]["times"]) <= int(0.30 * 20) * ph["scout"]["concurrency"]
+    assert ph["polish"]["start_s"] >= ph["scout"]["start_s"]
+    call = env.polish_calls[0]
+    assert 0.5 * 20 <= call["time_budget_s"] <= 0.55 * 20 + 1e-6                     # ~55 % of the budget
+    assert call["deadline"] - call["now"] == pytest.approx(call["time_budget_s"], abs=0.5)
+    assert call["deadline"] <= t_before + 20 * (1 - 0.10 - 0.08) + 0.5                # shared absolute deadline
+    assert call["total_workers"] == 2 and call["mode"] == "free_180" and call["n_targets"] >= 1
+    assert env.target_calls == [2]
+    # feedback: ONE round, pessimism 2.5, marker cost only for high_eff_ratio, plus the measured-only plan
+    strategies = [c[0] for c in env.replan_calls]
+    assert sorted(strategies) == sorted(cop.DEFAULT_STRATEGIES)
+    for strat, pess, mc, real in env.replan_calls:
+        assert pess == 2.5
+        assert (mc == pytest.approx(0.002 * inst.ideal_length_mm())) if strat == "high_eff_ratio" else mc is None
+    measured = {k for k, *_ in env.nest_calls}
+    assert env.mo_calls and all(set(real) <= measured for _, real in env.mo_calls)   # only engine-measured columns
+    assert [c[0] for c in env.mo_calls] == ["measured_only", "measured_only_post"]   # feedback + post-polish re-MILP
+    assert "measured_only" in ph["feedback"] and "best_fabric_before_mm" in ph["post_milp"]
+    names = [e["event"] for e in ev]
+    assert names.index("checkpoint") < [i for i, e in enumerate(ev) if e.get("name") == "polish"][0]
+    assert res.best.valid and res.status == "OK" and res.status_reason
+
+
+def test_timing_keys_and_wall_clock_include_everything(env, ex2):
+    inst, _ = ex2
+    res = solve_order(inst, "free_180", time_budget_s=8, options={"workers": 2}, t_start=time.perf_counter() - 2.0)
+    assert set(TIMING_KEYS) <= set(res.timings) and all(res.timings[k] >= 0 for k in TIMING_KEYS)
+    assert res.timings["init_s"] >= 2.0 and res.timings["total_s"] >= 2.0     # time before the call is counted
+    parts = sum(res.timings[k] for k in TIMING_KEYS if k not in ("total_s", "init_s"))
+    assert parts <= res.timings["total_s"] + 1e-6
+    assert res.timings["plan_s"] > 0 and res.timings["check_s"] > 0 and res.timings["scout_s"] > 0
+    assert res.best.metrics["processing_time_min"] >= 2.0 / 60.0 - 1e-3
+
+
+def test_concurrency_plan_math():
+    for w in range(1, 40):
+        conc, per = concurrency_plan(w)
+        assert conc == max(1, min(3, w // 4)) and per >= 1 and conc * per <= w
+    assert concurrency_plan(12) == (3, 4) and concurrency_plan(2) == (1, 2) and concurrency_plan(8) == (2, 4)
+    assert concurrency_plan(6, parallel=3) == (3, 2) and concurrency_plan(2, parallel=3) == (2, 1)
+
+
+def test_threads_never_exceed_workers(env, ex2):
+    inst, _ = ex2
+    env.nest_sleep = 0.05
+    solve_order(inst, "free_180", time_budget_s=20, options={"workers": 12, "slp": False})
+    assert 2 <= env.max_running <= 3 and set(env.workers_seen) == {4}
+    assert env.max_running * 4 <= 12
+    assert env.polish_calls[0]["total_workers"] == 12
+
+
+def test_incumbent_marker_never_lost_when_polish_is_worse_or_broken(env, datasets):
+    inst = datasets["228"]
+    env.nest_sep = 80.0
+    base = solve_order(inst, "free_180", Limits(max_sets=4), time_budget_s=40, options={"workers": 2, "slp": False,
+                                                                                         "polish": False})
+    assert not env.polish_calls
+    for mode in ("longer", "invalid_shorter", "raise"):
+        env.polish_mode = mode
+        res = solve_order(inst, "free_180", Limits(max_sets=4), time_budget_s=40,
+                          options={"workers": 2, "slp": False})
+        strict_ok(inst, res, "free_180", Limits(max_sets=4))
+        assert env.polish_calls
+        assert res.phases["polish"].get("adopted", []) == [], mode
+        assert res.best.fabric_mm <= base.best.fabric_mm + 1e-6, mode
+        if mode != "raise":
+            assert res.phases["polish"]["rejected"], mode
+        else:
+            assert "polish exploded" in res.phases["polish"]["error"]
+
+
+def test_polish_improvement_is_adopted_and_checkpointed(env, datasets):
+    inst = datasets["228"]
+    env.nest_sep = 80.0
+    env.polish_mode = "better"
+    got, at_polish = [], []
+    env.polish_hook = lambda: at_polish.append(len(got))
+    res = solve_order(inst, "free_180", Limits(max_sets=4), time_budget_s=40, checkpoint=got.append,
+                      options={"workers": 2, "slp": False})
+    strict_ok(inst, res, "free_180", Limits(max_sets=4))
+    assert res.phases["polish"]["adopted"] and sum(res.phases["polish"]["gains_mm"].values()) > 0
+    assert got and at_polish and at_polish[0] >= 1 and len(got) > at_polish[0]       # early + improving checkpoints
+    assert all(p.valid for p in got)
+    fabs = [p.fabric_mm for p in got]
+    assert all(b < a for a, b in zip(fabs, fabs[1:]))                                  # overwrite only with better
+    assert res.best.fabric_mm <= fabs[-1] + pipeline.TIE_MM
+    base = solve_order(inst, "free_180", Limits(max_sets=4), time_budget_s=40,
+                       options={"workers": 2, "slp": False, "polish": False})
+    assert res.best.fabric_mm < base.best.fabric_mm
+
+
+def test_layout_from_another_mode_needs_the_strict_check_in_the_target_mode(env, datasets):
+    inst = datasets["228"]
+    pid = inst.pieces_of(inst.sizes()[0])[0].id
+    env.nest_sep = 80.0
+    env.polish_mode = "flipped"          # shorter layout labelled one_way whose pieces are all rotated by 180
+    lim = Limits(max_sets=4)
+    res = solve_order(inst, "free_180", lim, custom_piece_angles={pid: 0}, time_budget_s=40,
+                      options={"workers": 2, "slp": False})
+    strict_ok(inst, res, "free_180", lim, {pid: 0})
+    assert res.phases["polish"]["adopted"] == [] and res.phases["polish"]["rejected"]   # angle lock violated
+    assert env.polish_calls[0]["custom"] == {pid: 0}
+    res2 = solve_order(inst, "free_180", lim, time_budget_s=40, options={"workers": 2, "slp": False})
+    strict_ok(inst, res2, "free_180", lim)
+    assert res2.phases["polish"]["adopted"]                                              # same layout, no lock: fine
+
+
+def test_selection_gets_three_distinct_plans_and_local_fallback_works(env, ex2):
+    inst, _ = ex2
+    res = solve_order(inst, "free_180", time_budget_s=8, options={"workers": 2})
+    call = env.select_calls[-1]
+    assert call["min_checked"] == 3 and call["n_distinct"] >= 3 and len(res.plans) >= 3
+    assert res.phases["select"]["module"] == "selection" and res.phases["select"]["n_valid"] >= 3
+    env.select_raises = True
+    res2 = solve_order(inst, "free_180", time_budget_s=8, options={"workers": 2})
+    strict_ok(inst, res2, "free_180")
+    assert res2.phases["select"]["module"] == "local fallback" and len(res2.plans) >= 3
+    assert res2.best.fabric_mm == pytest.approx(res.best.fabric_mm, abs=pipeline.TIE_MM)
+
+
+def test_options_are_ablation_switches(env, ex2):
+    inst, _ = ex2
+    res, ev = run_events(inst, budget=20, polish=False, scout_frac=0.5, k_caps=[], expl_frac=0.7, slp=False,
+                         feedback_marker_cost=0, pessimism_pp=1.0, race_n=5)
+    assert not env.polish_calls and not [e for e in ev if e.get("name") == "polish"]
+    assert [c[0] for c in env.mo_calls] == ["measured_only"]                         # no post-polish re-MILP
+    assert env.build_calls == [(tuple(cop.DEFAULT_STRATEGIES), None)]
+    assert set(env.expl) == {0.7} and {c[1] for c in env.replan_calls} == {1.0}
+    assert all(c[2] is None for c in env.replan_calls)
+    assert res.phases["scout"]["end_s"] - res.phases["scout"]["start_s"] <= 0.5 * 20 + 1e-6
+    assert res.engine["options"]["scout_frac"] == 0.5 and res.engine["polish"] is False
+
+
+def test_race_n_and_expl_frac_are_forwarded_when_polish_accepts_them(env, ex2, monkeypatch):
+    inst, _ = ex2
+    seen = {}
+
+    def polish_kw(instance, targets, mode, **kw):
+        seen.update(kw)
+        return polish_mod.PolishResult({t.key: t.incumbent for t in targets}, {}, [])
+
+    monkeypatch.setattr(polish_mod, "polish_plan", polish_kw)
+    solve_order(inst, "free_180", time_budget_s=10, options={"workers": 4, "race_n": 5, "expl_frac": 0.6,
+                                                              "polish_targets": 1})
+    assert seen["race_n"] == 5 and seen["expl_frac"] == 0.6 and seen["total_workers"] == 4 and seen["deep"] is False
+    assert env.target_calls[-1] == 1
+
+
+def test_single_set_limit_and_single_size_orders_work(env, ex1, ex2):
+    inst, _ = ex2
+    res = solve_order(inst, "one_way", Limits(max_sets=1), time_budget_s=6, options={"workers": 2})
+    strict_ok(inst, res, "one_way", Limits(max_sets=1))
+    assert all(m.n_sets == 1 for m in res.best.solution.markers)
+    one = load_instance({"W": 1500, "order": {"S": 60}, "pieces": [EX1_INPUT["pieces"][0]]}, "one-size")
+    res = solve_order(one, "free_180", time_budget_s=6, options={"workers": 2})
+    strict_ok(one, res, "free_180")
+    assert res.best.valid and res.best.metrics["n_markers"] >= 1
+
+
+def test_no_valid_plan_gets_status_from_classify(env, ex2):
+    inst, _ = ex2
+    env.classify = ("INFEASIBLE", "mảnh dài hơn bàn cắt")
+    res = solve_order(inst, "free_180", Limits(max_table_len=50), time_budget_s=5, options={"workers": 2})
+    assert not res.best.valid and res.status == "INFEASIBLE" and res.status_reason == "mảnh dài hơn bàn cắt"
+    assert pipeline.exit_code(res) == 2
+    env.classify = ("UNKNOWN", "hết thời gian")
+    res = solve_order(inst, "free_180", Limits(max_table_len=50), time_budget_s=5, options={"workers": 2})
+    assert res.status == "UNKNOWN" and pipeline.exit_code(res) == 3
+
+
+def test_cli_out_json_exists_and_is_valid_before_polish_and_report_has_phases(env, tmp_path):
+    src, out, rep = tmp_path / "in.json", tmp_path / "OUT.json", tmp_path / "REPORT.json"
+    src.write_text(json.dumps(EX2_INPUT), encoding="utf-8")
+    seen = {}
+
+    def hook():
+        seen["exists"] = out.exists()
+        seen["doc"] = read_json(out) if out.exists() else None
+        seen["files"] = sorted(p.name for p in tmp_path.iterdir())
+
+    env.polish_hook = hook
+    rc = pipeline.main([str(src), "--mode", "free_180", "--out", str(out), "--report", str(rep),
+                        "--time-budget", "8", "--workers", "2"])
+    assert rc == 0 and seen["exists"]                                  # early checkpoint written before the polish
+    inst = load_instance(EX2_INPUT)
+    assert checker.check_solution(inst, seen["doc"], "free_180", Limits(max_sets=16, max_plies=120), strict=True).ok
+    assert list(seen["doc"]) == ["markers", "placements"]
+    assert not [f for f in seen["files"] if f.endswith(".tmp")]       # atomic write leaves no temp file behind
+    r = read_json(rep)
+    assert r["status"] == "OK" and set(TIMING_KEYS) <= set(r["timings"]) and r["timings"]["write_s"] > 0
+    assert {"polish", "scout", "feedback", "post_milp", "select", "checkpoints"} <= set(r["phases"])
+    assert r["phases"]["threads"]["workers"] == 2 and r["timings"]["total_s"] >= r["timings"]["check_s"]
+    assert checker.check_solution(inst, read_json(out), "free_180", Limits(max_sets=16, max_plies=120),
+                                  strict=True).ok
 
 
 # ---------------------------------------------------------------------------------------------------------------
