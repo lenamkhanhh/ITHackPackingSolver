@@ -1,0 +1,39 @@
+name,kind,W,sizes,order,products,gcd,pieces_per_set,piece_rows,pieces_total,bytes,split,family,type
+final_001_jeans_classic_W1500,cohort,1500.0,S M L XL,170/170/135/90,565,5,14,28,7910,15087,dev,1,SM_Heavy_VN
+final_007_jeans_men_a0_W1500,cohort,1500.0,S M L XL,240/240/180/120,780,60,18,48,14040,28852,confirm,7,SM_Heavy_VN
+final_008_denim_jacket_W1500,cohort,1500.0,S M L XL,250/250/195/130,825,5,18,48,14850,35579,dev,8,SM_Heavy_VN
+final_016_dress_shirt_ls_W1500,cohort,1500.0,S M L XL,340/340/260/180,1120,20,14,56,15680,26638,dev,16,SM_Heavy_VN
+final_019_denim_jacket_full_W1500,cohort,1500.0,S M L XL,375/375/300/175,1225,25,16,64,19600,14947,confirm,19,SM_Heavy_VN
+final_021_shirt_long_L_W1500,cohort,1500.0,S M L XL,400/390/305/210,1305,5,14,28,18270,10336,confirm,21,SM_Heavy_VN
+final_023_real_denim_table_W1500,cohort,1500.0,S M L XL,175/175/135/95,580,5,14,36,8120,5682,dev,23,SM_Heavy_VN
+final_024_mens_pants_classic_W1500,cohort,1500.0,S M L XL,190/190/150/90,620,10,15,36,9300,13278,confirm,24,SM_Heavy_VN
+final_029_jeans_classic_W1500,cohort,1500.0,S M L XL,300/300/225/150,975,75,14,28,13650,15078,dev,1,SM_Heavy_VN
+final_035_jeans_men_a0_W1500,cohort,1500.0,S M L XL,365/360/280/190,1195,5,18,48,21510,28802,confirm,7,SM_Heavy_VN
+final_036_denim_jacket_W1500,cohort,1500.0,S M L XL,380/370/290/190,1230,10,18,48,22140,35576,dev,8,SM_Heavy_VN
+final_044_dress_shirt_ls_W1500,cohort,1500.0,S M L XL,220/220/170/120,730,10,14,56,10220,26645,dev,16,SM_Heavy_VN
+final_047_denim_jacket_full_W1500,cohort,1500.0,S M L XL,300/240/180/120,840,60,16,64,13440,14966,confirm,19,SM_Skewed
+final_049_shirt_long_L_W1500,cohort,1500.0,S M L XL,325/275/200/125,925,25,14,28,12950,10323,confirm,21,SM_Skewed
+final_051_real_denim_table_W1500,cohort,1500.0,S M L XL,350/285/205/150,990,5,14,36,13860,5680,dev,23,SM_Skewed
+final_052_mens_pants_classic_W1500,cohort,1500.0,S M L XL,365/295/210/155,1025,5,15,36,15375,13282,confirm,24,SM_Skewed
+final_057_jeans_classic_W1500,cohort,1500.0,S M L XL,200/160/120/100,580,20,14,28,8120,15065,dev,1,SM_Skewed
+final_063_jeans_men_a0_W1500,cohort,1500.0,S M L XL,285/235/165/120,805,5,18,48,14490,28810,confirm,7,SM_Skewed
+final_064_denim_jacket_W1500,cohort,1500.0,S M L XL,300/240/170/130,840,10,18,48,15120,35720,dev,8,SM_Skewed
+final_072_dress_shirt_ls_W1500,cohort,1500.0,S M L XL,265/330/300/240,1135,5,14,56,15890,26656,dev,16,Bell_Sym
+final_075_denim_jacket_full_W1500,cohort,1500.0,S M L XL,295/360/330/265,1250,5,16,64,20000,14980,confirm,19,Bell_Sym
+final_077_shirt_long_L_W1500,cohort,1500.0,S M L XL,320/380/340/280,1320,20,14,28,18480,10325,confirm,21,Bell_Sym
+final_079_real_denim_table_W1500,cohort,1500.0,S M L XL,150/175/150/125,600,25,14,36,8400,5680,dev,23,Bell_Sym
+final_080_mens_pants_classic_W1500,cohort,1500.0,S M L XL,150/185/165/130,630,5,15,36,9450,13297,confirm,24,Bell_Sym
+final_085_jeans_classic_W1500,cohort,1500.0,S M L XL,185/255/290/260,990,5,14,28,13860,15070,dev,1,LXL_Heavy_EU
+final_091_jeans_men_a0_W1500,cohort,1500.0,S M L,385/485/340/0,1210,5,18,36,21780,21609,confirm,7,Partial_SML
+final_092_denim_jacket_W1500,cohort,1500.0,S M L,400/500/350/0,1250,50,18,36,22500,26762,dev,8,Partial_SML
+final_100_dress_shirt_ls_W1500,cohort,1500.0,M L XL,0/255/285/205,745,5,14,42,10430,20107,dev,16,Partial_MLXL
+odd-228,odd,1500.0,S M L XL,247/243/190/130,810,1,22,64,17820,26921,,,
+odd-232161,odd,1500.0,S M L XL,486/384/265/195,1330,1,18,48,23940,32089,,,
+odd-282626,odd,1500.0,S M L XL,191/189/150/105,635,1,22,68,13970,39310,,,
+odd-44720,odd,1500.0,S M L XL,161/159/125/85,530,1,19,72,10070,47703,,,
+odd-54304,odd,1500.0,S M L XL,341/299/215/150,1005,1,21,72,21105,29446,,,
+odd-9968,odd,1390.0,S M L XL,191/239/240/190,860,1,20,76,17200,57304,,,
+odd-IN51,odd,1500.0,S M L XL,171/169/135/95,570,1,23,92,13110,50241,,,
+odd-PPJ-QJM-002-100CT,odd,1500.0,S M L XL,241/289/240/195,965,1,14,52,13510,25314,,,
+odd-V3207-BLUE,odd,1500.0,S M L XL,201/279/320/280,1080,1,18,72,19440,35907,,,
+odd-Z80252,odd,1500.0,S M L XL,371/369/290/200,1230,1,23,84,28290,35033,,,
