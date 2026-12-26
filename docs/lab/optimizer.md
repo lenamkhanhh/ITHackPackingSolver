@@ -95,6 +95,17 @@ Chạy lại trọn bộ kiểm thử mới thấy: "ít tỷ lệ cỡ, lượt
 
 Từng dòng: `gha_planner_two_seeds.json`. Với thời gian rất ngắn trên máy đang bận, Ví dụ 2 vẫn dao động nhiều.
 
+## Giới hạn xưởng: khổ 1450 mm, tối đa 80 lớp, bàn 8 m
+
+Mười bộ × 3 chế độ × 2 seed, 240 giây, 4 CPU. Cả 10 bộ đặt khổ 1450 mm, riêng 9968 vốn 1390 mm nên là nới rộng. 120/120 hợp lệ, nhiều nhất 80 lớp, sơ đồ dài nhất 7,97 m.
+
+| | Tất cả 1 chiều | Mỗi bộ 1 chiều | Tự do | Gộp | Gộp khi khổ gốc, không giới hạn |
+|---|---:|---:|---:|---:|---:|
+| Góc gốc 0° | 84,73 | 86,74 | 87,59 | **86,34** | 86,53 |
+| Tự chọn góc | 84,69 | 86,61 | 87,81 | **86,35** | 86,47 |
+
+Chín bộ giảm từ 1500 mm (góc 0°): 87,17 → 86,96 %, vải 18.602 → 19.292 m (+3,7 %). Riêng khổ hẹp hơn đã cần thêm 3,4 % chiều dài nếu hiệu suất giữ nguyên. Mốc cũ đo trước bản sửa bộ lập kế hoạch. Từng dòng: `gha_limits_1450_80_8m.json`.
+
 ## Xếp tiếp bị từ chối trên rập lạ
 
 Engine nới đường viền theo khe rồi mới đơn giản hóa. Đổi khe thì hình đơn giản hóa cũng đổi một chút, nên đôi khi engine từ chối nạp lại chính bố cục của nó. Trên 10 bộ chính thức hiếm gặp (5 trong 836 lượt giác), nhưng trên FinalGarment-100 gặp ở 6 trong 23 đơn đầu, và bố cục bị bỏ thường là bản tốt nhất.
