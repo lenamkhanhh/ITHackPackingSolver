@@ -64,11 +64,13 @@ def long_share(instance: Instance) -> float:
 
 
 def nest_big_first(instance: Instance, req: NestRequest, big_share: float = BIG_SHARE, seeds: int = 1,
-                   part: float = SKELETON_TIME) -> NestResult:
+                   part: float = SKELETON_TIME, fill_all: bool = False) -> NestResult:
     """Nest one marker, big pieces first, within req.time_s. The result passes the strict checker (as `nest_marker`).
 
     `seeds` > 1: that many layouts of the big pieces share their part of the time, the shortest is filled. Big pieces
     decide the length and their layouts differ by 1 to 4 % between seeds.
+
+    `fill_all`: fill every one of those layouts and go on from the shortest filled one.
 
     Falls back to a plain `nest_marker` in the time left when there is nothing to split or a step fails.
     result.meta["big_first"] = {"big_length", "filled_length"} tells how far the big pieces alone reach, or {"why"}."""
@@ -89,12 +91,19 @@ def nest_big_first(instance: Instance, req: NestRequest, big_share: float = BIG_
         some = {s: c for s, c in ratio.items() if only.pieces_of(s)}
         k = {s: v for s, v in req.bundle_k.items() if s in some} if req.bundle_k is not None else None
         each = max(2.0, part * req.time_s / seeds)
-        skeleton = min((nest_marker(only, replace(req, ratio=some, bundle_k=k, time_s=each, seed=req.seed + 7919 * i,
-                                                  max_len=None, continue_from=None, warm_start=None))
-                        for i in range(seeds)), key=lambda r: r.length)
-        info["big_length"] = skeleton.length
-        start = _fill(instance, req, ratio, big, skeleton.placements, time.perf_counter() + FILL_TIME * req.time_s)
-        info["filled_length"] = max(x for p in start for x, _ in p.vertices)
+        skeletons = sorted((nest_marker(only, replace(req, ratio=some, bundle_k=k, time_s=each, seed=req.seed + 7919 * i,
+                                                      max_len=None, continue_from=None, warm_start=None))
+                            for i in range(seeds)), key=lambda r: r.length)
+        skeletons = skeletons if fill_all else skeletons[:1]
+        end = time.perf_counter() + FILL_TIME * req.time_s
+        filled = []
+        for i, sk in enumerate(skeletons):
+            if i and time.perf_counter() > end:
+                break
+            start = _fill(instance, req, ratio, big, sk.placements, end)
+            filled.append((max(x for p in start for x, _ in p.vertices), i, sk.length, start))
+        info["filled_length"], info["filled_from"], info["big_length"], start = min(filled, key=lambda f: f[:2])
+        info["filled_all"] = [round(f[0], 1) for f in filled]
         info["fill_done_s"] = round(time.perf_counter() - t0, 2)
         out = nest_marker(instance, replace(
             req, time_s=max(2.0, left()), sep_mm=START_SEP_MM, warm_start=start, continue_from=None,
