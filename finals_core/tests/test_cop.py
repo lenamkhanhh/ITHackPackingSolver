@@ -578,8 +578,9 @@ def test_pessimism_changes_the_plan(datasets):
     inst = datasets["228"]
     lim = Limits(100, 7, 9000.0)
     cols, plan, real = _plan_with_real(inst, lim, 1.01)
-    plain = replan_with_real(inst, "high_eff_ratio", cols, lim, real)
-    pess = replan_with_real(inst, "high_eff_ratio", cols, lim, real, pessimism_pp=2.5)
+    # generous MILP limits: under a loaded machine the default limit can stop HiGHS early (flaky in the full suite)
+    plain = replan_with_real(inst, "high_eff_ratio", cols, lim, real, time_limit_s=3.0)
+    pess = replan_with_real(inst, "high_eff_ratio", cols, lim, real, pessimism_pp=2.5, time_limit_s=3.0)
     assert plain is not None and pess is not None
     assert_exact(inst, plain, lim)
     assert_exact(inst, pess, lim)
