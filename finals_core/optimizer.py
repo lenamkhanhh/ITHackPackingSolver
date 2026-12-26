@@ -21,6 +21,7 @@ from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass, field, replace
 import math
 import statistics
+from types import SimpleNamespace
 from typing import Any, Callable
 
 import numpy as np
@@ -53,6 +54,8 @@ FIRST_SEP_MM = 0.04              # clearance of a nest from scratch; every conti
 SURVIVORS = 3                    # layouts kept per ratio for continuation
 FINISH_SHARE = 0.08              # part of the time kept for shortening the markers of the best plan
 FINISH_MIN_FABRIC = 0.15         # markers with at least this part of the fabric are finished with the engine
+TUNABLE = ("THREADS_PER_NEST", "SECONDS_PER_PIECE", "NEST_S", "PIECES_PER_MARKER", "SEED_SPREAD", "OPTIMISM",
+           "EXPLORE_UNTIL", "STALE_NESTS", "FRESH_NESTS", "FRESH_EVERY", "FIRST_SEP_MM", "SURVIVORS")
 BUNDLE_SYM = True                # bundle_one_way: never nest a split and its complement (one problem turned by 180 degrees)
 BUNDLE_ONE_VARIANT = False       # bundle_one_way: also nest every set at 0 as one_way (variant "one"); run option bundle_one_variant
 FREE_ONE_VARIANT = False         # free_180 (no custom angles): the same variant "one"; run option free_one_variant
@@ -138,16 +141,20 @@ class Search:
 
     def __init__(self, run: Any, deadline: float):
         self.run, self.inst, self.mode = run, run.inst, run.mode
+        # R4: search constants, overridable per run for A/B sweeps (run option tune = {NAME: value})
+        tune = dict(getattr(run.opts, "tune", None) or {})
+        self.c = SimpleNamespace(**{n: (tuple(tune[n]) if isinstance(tune.get(n), list) else tune.get(n, globals()[n]))
+                                    for n in TUNABLE})
         self.start, self.deadline = run.elapsed(), deadline
         self.table = run.eff.max_table_len
         self.sizes = self.inst.sizes()
         self.ideal = self.inst.ideal_length_mm()
         self.model = LengthModel(self.inst, self.mode)
         self.pool: dict[tuple, Entry] = {}
-        self.slots = max(1, run.opts.workers // THREADS_PER_NEST)
+        self.slots = max(1, run.opts.workers // int(self.c.THREADS_PER_NEST))
         self.threads = max(1, run.opts.workers // self.slots)
         self.scale = min(1.5, max(0.1, run.budget / REFERENCE_BUDGET_S))
-        self.spread = SEED_SPREAD
+        self.spread = self.c.SEED_SPREAD
         self.counter = 0
         self.phase_next: dict[tuple, int] = {}
         self.variant_scores: dict[str, list[float]] = {v: [] for v in self.variants()}
@@ -171,7 +178,7 @@ class Search:
         most_pieces = max(self.inst.kit_pieces(s) for s in self.sizes)
         kit_area = self.inst.order_area / self.inst.total_products
         wanted = max(SETS_RANGE[1], math.ceil(FULL_MARKER_MM * self.inst.W / kit_area))
-        cap = max(SETS_RANGE[0], min(wanted, PIECES_PER_MARKER // max(1, most_pieces)))
+        cap = max(SETS_RANGE[0], min(wanted, int(self.c.PIECES_PER_MARKER) // max(1, most_pieces)))
         if self.run.user.max_sets:
             cap = min(cap, int(self.run.user.max_sets))
         cap = min(cap, self.inst.total_products)
@@ -335,7 +342,8 @@ class Search:
 
     def nest_seconds(self, key: tuple) -> float:
         pieces = sum(c * self.inst.kit_pieces(s) for s, c in key)
-        return max(1.0, min(NEST_S[1], max(NEST_S[0], SECONDS_PER_PIECE * pieces)) * self.scale)
+        lo, hi = self.c.NEST_S
+        return max(1.0, min(hi, max(lo, self.c.SECONDS_PER_PIECE * pieces)) * self.scale)
 
     def make_task(self, key: tuple) -> Task | None:
         left = self.deadline - self.run.elapsed()
@@ -346,7 +354,7 @@ class Search:
         task = Task(key, self.choose_variant(), self.run.seed * 1000 + self.counter, math.floor(min(t, left)))
         e = self.entry(key)
         started = e.runs + e.running
-        if e.alive and started >= FRESH_NESTS and started % FRESH_EVERY:
+        if e.alive and started >= self.c.FRESH_NESTS and started % self.c.FRESH_EVERY:
             task.parent = min(e.alive, key=lambda a: a.result.length * (1.0 + 0.002 * a.tries))
             task.parent.tries += 1                           # taken back when the continuation helps
             task.bundle_k = task.parent.result.meta.get("bundle_k")
@@ -365,7 +373,7 @@ class Search:
         mode = {"free": "free_180", "bundle": "bundle_one_way", "one": "one_way"}[variant or self.variants()[0]]
         return nesting.nest_marker(instance, nesting.NestRequest(
             ratio=dict(key), mode=mode, time_s=max(1.0, time_s), seed=seed,
-            sep_mm=max(FIRST_SEP_MM, self.run.opts.sep_mm), workers=self.threads, max_len=self.table,
+            sep_mm=max(self.c.FIRST_SEP_MM, self.run.opts.sep_mm), workers=self.threads, max_len=self.table,
             custom_piece_angles=self.run.custom_check if mode == "free_180" else None, bundle_k=bundle_k,
             one_way_ids=mode == "bundle_one_way" and "one" in self.variants(),
             continue_from=parent.result if parent else None, spyrrow_kwargs=ENGINE))
@@ -414,12 +422,13 @@ class Search:
         if fresh:
             e.fresh.append(result.length)
         if continuable(result) and all(abs(a.result.length - result.length) > 1e-3 for a in e.alive):
-            e.alive = sorted([*e.alive, Layout(result)], key=lambda a: a.result.length)[:SURVIVORS]
+            e.alive = sorted([*e.alive, Layout(result)], key=lambda a: a.result.length)[:int(self.c.SURVIVORS)]
         better = self.offer(key, result)
         self.model.fit({k: v.length for k, v in self.pool.items() if v.runs and math.isfinite(v.length)})
         spreads = [statistics.stdev(v.fresh) / statistics.fmean(v.fresh) for v in self.pool.values() if len(v.fresh) > 2]
         if spreads:
-            self.spread = min(0.02, max(0.003, (statistics.fmean(spreads) * len(spreads) + 3 * SEED_SPREAD) / (len(spreads) + 3)))
+            self.spread = min(0.02, max(0.003, (statistics.fmean(spreads) * len(spreads) + 3 * self.c.SEED_SPREAD)
+                                        / (len(spreads) + 3)))
         return better
 
     # ----- planning -----
@@ -431,7 +440,7 @@ class Search:
     def potential(self, key: tuple) -> float:
         e = self.pool.get(key)
         if e is None or not e.runs or not math.isfinite(e.length):
-            guess = self.model.length(key) * (1.0 - OPTIMISM * self.model.error)
+            guess = self.model.length(key) * (1.0 - self.c.OPTIMISM * self.model.error)
             if e and e.running:                              # already being nested: no extra optimism
                 guess = self.model.length(key)
             return min(guess, e.length) if e else guess
@@ -468,7 +477,7 @@ class Search:
             for m in self.incumbent.markers:
                 k = m.column.key
                 stakes[k] = m.plies * self.pool[k].length * self.expected_gain(self.pool[k])
-        if share < EXPLORE_UNTIL or self.incumbent is None:
+        if share < self.c.EXPLORE_UNTIL or self.incumbent is None:
             candidates = self.columns
         else:
             candidates = {k: c for k, c in self.columns.items() if k in self.pool and self.pool[k].runs}
@@ -548,7 +557,7 @@ class Search:
     def converged(self) -> bool:
         """Small orders are solved long before the time is up. "No gain for a while" only counts once many nests have
         failed to bring one: on a slow machine a third of the time may hold just a handful of nests."""
-        return (self.incumbent is not None and self.run.n_nests - self.nests_at_gain >= STALE_NESTS
+        return (self.incumbent is not None and self.run.n_nests - self.nests_at_gain >= self.c.STALE_NESTS
                 and self.run.elapsed() - self.last_gain > 0.35 * (self.deadline - self.start))
 
     # ----- result -----

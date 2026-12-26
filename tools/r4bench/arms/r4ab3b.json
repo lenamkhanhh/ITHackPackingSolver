@@ -1,0 +1,8 @@
+{
+  "native": {},
+  "surv5": {"options": {"tune": {"SURVIVORS": 5}}},
+  "optim04": {"options": {"tune": {"OPTIMISM": 0.4}}},
+  "finish15": {"options": {"tune": {"FINISH_SHARE": 0.15}}},
+  "pieces140": {"options": {"tune": {"PIECES_PER_MARKER": 140}}},
+  "nostop": {"options": {"tune": {"STALE_NESTS": 100000}}}
+}

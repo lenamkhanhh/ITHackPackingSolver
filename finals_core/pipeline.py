@@ -189,6 +189,7 @@ class _Opts:
     pairs: str = "off"               # max profile: residual pairs + 2-for-2 exchanges; off | auto (signal) | always
     pair_margin: float = 0.005       # auto: a pair counts when its predicted fabric is within this share of the plan
     pair_extra_sets: int = 4         # sets above the usual marker size a pair / exchange column may have
+    tune: dict | None = None         # R4: profile max, {CONSTANT: value} overriding optimizer.TUNABLE (A/B sweeps only)
 
     @staticmethod
     def parse(options: Mapping[str, Any] | None) -> "_Opts":
@@ -593,7 +594,8 @@ class _Run:
         self.reserve = max(1.0, 0.04 * self.budget)
         self.eff = Limits(self.user.max_plies or cop.strategies.PRACTICAL_PLIES, self.user.max_sets,
                           self.user.max_table_len)
-        finisher = optimizer.FINISH_SHARE * self.budget if self.opts.slp else 0.0
+        share = float((self.opts.tune or {}).get("FINISH_SHARE", optimizer.FINISH_SHARE))
+        finisher = share * self.budget if self.opts.slp else 0.0
         search = Search(self, self.budget - self.reserve - finisher)
         search.optimise()
         for key, e in search.pool.items():
@@ -788,7 +790,8 @@ class _Run:
         end = self.budget - 0.5 * self.reserve
         order = sorted(best.solution.markers, key=lambda m: -(m.plies * m.length))
         fabric = sum(m.plies * m.length for m in order)
-        heavy = [m for m in order if m.plies * m.length >= optimizer.FINISH_MIN_FABRIC * fabric]
+        min_fab = float((self.opts.tune or {}).get("FINISH_MIN_FABRIC", optimizer.FINISH_MIN_FABRIC))
+        heavy = [m for m in order if m.plies * m.length >= min_fab * fabric]
         light = [m for m in order if m not in heavy]
         done: dict[int, Marker] = {}
         for i, m in enumerate([*light, *heavy]):

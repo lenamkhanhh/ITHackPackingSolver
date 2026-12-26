@@ -1,0 +1,8 @@
+{
+  "native": {},
+  "sep015": {"options": {"tune": {"FIRST_SEP_MM": 0.015}}},
+  "nest_short": {"options": {"tune": {"SECONDS_PER_PIECE": 0.14, "NEST_S": [4.0, 18.0]}}},
+  "nest_long": {"options": {"tune": {"SECONDS_PER_PIECE": 0.3, "NEST_S": [8.0, 40.0]}}},
+  "explore05": {"options": {"tune": {"EXPLORE_UNTIL": 0.5}}},
+  "fresh3": {"options": {"tune": {"FRESH_NESTS": 3, "FRESH_EVERY": 8}}}
+}
