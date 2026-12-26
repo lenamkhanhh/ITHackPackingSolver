@@ -1,0 +1,722 @@
+[
+{
+"case": "282626",
+"mode": "one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 87.8262,
+"ok": true,
+"markers": 8,
+"wall": 236.4
+},
+"max4": {
+"eta": 87.8272,
+"ok": true,
+"markers": 5,
+"wall": 234.9
+}
+},
+{
+"case": "232161",
+"mode": "one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 85.4068,
+"ok": true,
+"markers": 4,
+"wall": 235.5
+},
+"max4": {
+"eta": 85.5526,
+"ok": true,
+"markers": 5,
+"wall": 234.7
+}
+},
+{
+"case": "PPJ-QJM-002-100CT",
+"mode": "one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 83.5167,
+"ok": true,
+"markers": 9,
+"wall": 235.6
+},
+"max4": {
+"eta": 83.5839,
+"ok": true,
+"markers": 4,
+"wall": 233.9
+}
+},
+{
+"case": "IN51",
+"mode": "one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 86.6596,
+"ok": true,
+"markers": 4,
+"wall": 235.1
+},
+"max4": {
+"eta": 85.8917,
+"ok": true,
+"markers": 5,
+"wall": 235.4
+}
+},
+{
+"case": "228",
+"mode": "one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 78.6386,
+"ok": true,
+"markers": 6,
+"wall": 234.5
+},
+"max4": {
+"eta": 78.154,
+"ok": true,
+"markers": 5,
+"wall": 234.6
+}
+},
+{
+"case": "9968",
+"mode": "one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 76.5008,
+"ok": true,
+"markers": 2,
+"wall": 235.4
+},
+"base": {
+"eta": 76.3726,
+"ok": true,
+"markers": 2,
+"wall": 234.7
+}
+},
+{
+"case": "232161",
+"mode": "one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 85.8395,
+"ok": true,
+"markers": 5,
+"wall": 234.6
+},
+"base": {
+"eta": 85.5775,
+"ok": true,
+"markers": 4,
+"wall": 234.4
+}
+},
+{
+"case": "V3207-BLUE",
+"mode": "one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 84.212,
+"ok": true,
+"markers": 4,
+"wall": 234.6
+},
+"max4": {
+"eta": 83.2223,
+"ok": true,
+"markers": 4,
+"wall": 234.4
+}
+},
+{
+"case": "44720",
+"mode": "one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 88.9587,
+"ok": true,
+"markers": 4,
+"wall": 234.5
+},
+"max4": {
+"eta": 87.2078,
+"ok": true,
+"markers": 7,
+"wall": 235.3
+}
+},
+{
+"case": "V3207-BLUE",
+"mode": "one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 83.8406,
+"ok": true,
+"markers": 3,
+"wall": 234.1
+},
+"base": {
+"eta": 83.8728,
+"ok": true,
+"markers": 4,
+"wall": 233.9
+}
+},
+{
+"case": "Z80252",
+"mode": "one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 90.2736,
+"ok": true,
+"markers": 4,
+"wall": 235.0
+},
+"max4": {
+"eta": 90.2486,
+"ok": true,
+"markers": 5,
+"wall": 234.2
+}
+},
+{
+"case": "9968",
+"mode": "one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 76.494,
+"ok": true,
+"markers": 2,
+"wall": 234.6
+},
+"max4": {
+"eta": 76.5881,
+"ok": true,
+"markers": 2,
+"wall": 234.5
+}
+},
+{
+"case": "228",
+"mode": "one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 77.7548,
+"ok": true,
+"markers": 6,
+"wall": 235.1
+},
+"base": {
+"eta": 78.9133,
+"ok": true,
+"markers": 8,
+"wall": 234.7
+}
+},
+{
+"case": "IN51",
+"mode": "one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 85.9195,
+"ok": true,
+"markers": 5,
+"wall": 234.1
+},
+"base": {
+"eta": 86.3179,
+"ok": true,
+"markers": 3,
+"wall": 234.3
+}
+},
+{
+"case": "54304",
+"mode": "one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 88.2249,
+"ok": true,
+"markers": 3,
+"wall": 235.7
+},
+"max4": {
+"eta": 87.1455,
+"ok": true,
+"markers": 6,
+"wall": 234.4
+}
+},
+{
+"case": "PPJ-QJM-002-100CT",
+"mode": "one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 84.0231,
+"ok": true,
+"markers": 4,
+"wall": 234.6
+},
+"base": {
+"eta": 83.6749,
+"ok": true,
+"markers": 7,
+"wall": 235.2
+}
+},
+{
+"case": "44720",
+"mode": "one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 89.0133,
+"ok": true,
+"markers": 4,
+"wall": 237.0
+},
+"base": {
+"eta": 88.3362,
+"ok": true,
+"markers": 4,
+"wall": 237.3
+}
+},
+{
+"case": "Z80252",
+"mode": "one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 89.5053,
+"ok": true,
+"markers": 6,
+"wall": 235.8
+},
+"base": {
+"eta": 89.2996,
+"ok": true,
+"markers": 3,
+"wall": 234.1
+}
+},
+{
+"case": "282626",
+"mode": "one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 89.2035,
+"ok": true,
+"markers": 6,
+"wall": 235.2
+},
+"base": {
+"eta": 89.117,
+"ok": true,
+"markers": 3,
+"wall": 235.0
+}
+},
+{
+"case": "54304",
+"mode": "one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 87.0299,
+"ok": true,
+"markers": 5,
+"wall": 235.1
+},
+"base": {
+"eta": 88.2322,
+"ok": true,
+"markers": 5,
+"wall": 234.9
+}
+},
+{
+"case": "232161",
+"mode": "bundle_one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 86.692,
+"ok": true,
+"markers": 6,
+"wall": 234.3
+},
+"max4": {
+"eta": 86.6051,
+"ok": true,
+"markers": 5,
+"wall": 234.0
+}
+},
+{
+"case": "54304",
+"mode": "bundle_one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 88.1629,
+"ok": true,
+"markers": 6,
+"wall": 235.7
+},
+"max4": {
+"eta": 87.7475,
+"ok": true,
+"markers": 6,
+"wall": 234.4
+}
+},
+{
+"case": "282626",
+"mode": "bundle_one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 89.5302,
+"ok": true,
+"markers": 4,
+"wall": 234.9
+},
+"max4": {
+"eta": 89.626,
+"ok": true,
+"markers": 4,
+"wall": 234.5
+}
+},
+{
+"case": "232161",
+"mode": "bundle_one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 86.2172,
+"ok": true,
+"markers": 5,
+"wall": 234.9
+},
+"base": {
+"eta": 86.328,
+"ok": true,
+"markers": 8,
+"wall": 235.5
+}
+},
+{
+"case": "44720",
+"mode": "bundle_one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 88.6154,
+"ok": true,
+"markers": 4,
+"wall": 236.0
+},
+"max4": {
+"eta": 88.2959,
+"ok": true,
+"markers": 4,
+"wall": 234.7
+}
+},
+{
+"case": "PPJ-QJM-002-100CT",
+"mode": "bundle_one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 85.5024,
+"ok": true,
+"markers": 6,
+"wall": 234.9
+},
+"base": {
+"eta": 86.8091,
+"ok": true,
+"markers": 7,
+"wall": 235.0
+}
+},
+{
+"case": "228",
+"mode": "bundle_one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 84.4036,
+"ok": true,
+"markers": 7,
+"wall": 234.3
+},
+"base": {
+"eta": 85.1609,
+"ok": true,
+"markers": 7,
+"wall": 235.3
+}
+},
+{
+"case": "V3207-BLUE",
+"mode": "bundle_one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 84.6062,
+"ok": true,
+"markers": 7,
+"wall": 235.1
+},
+"max4": {
+"eta": 86.0822,
+"ok": true,
+"markers": 3,
+"wall": 234.3
+}
+},
+{
+"case": "9968",
+"mode": "bundle_one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 83.6975,
+"ok": true,
+"markers": 5,
+"wall": 235.5
+},
+"max4": {
+"eta": 83.1222,
+"ok": true,
+"markers": 4,
+"wall": 234.6
+}
+},
+{
+"case": "IN51",
+"mode": "bundle_one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 88.4533,
+"ok": true,
+"markers": 5,
+"wall": 235.5
+},
+"max4": {
+"eta": 88.8471,
+"ok": true,
+"markers": 4,
+"wall": 235.1
+}
+},
+{
+"case": "282626",
+"mode": "bundle_one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 89.9685,
+"ok": true,
+"markers": 6,
+"wall": 235.3
+},
+"base": {
+"eta": 89.7914,
+"ok": true,
+"markers": 5,
+"wall": 235.7
+}
+},
+{
+"case": "IN51",
+"mode": "bundle_one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 88.139,
+"ok": true,
+"markers": 7,
+"wall": 235.4
+},
+"base": {
+"eta": 88.1608,
+"ok": true,
+"markers": 5,
+"wall": 235.2
+}
+},
+{
+"case": "PPJ-QJM-002-100CT",
+"mode": "bundle_one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 86.5342,
+"ok": true,
+"markers": 7,
+"wall": 235.5
+},
+"max4": {
+"eta": 85.6507,
+"ok": true,
+"markers": 5,
+"wall": 234.3
+}
+},
+{
+"case": "Z80252",
+"mode": "bundle_one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 90.4122,
+"ok": true,
+"markers": 4,
+"wall": 234.2
+},
+"max4": {
+"eta": 89.8982,
+"ok": true,
+"markers": 6,
+"wall": 234.6
+}
+},
+{
+"case": "V3207-BLUE",
+"mode": "bundle_one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 85.8617,
+"ok": true,
+"markers": 6,
+"wall": 235.0
+},
+"base": {
+"eta": 84.1875,
+"ok": true,
+"markers": 8,
+"wall": 235.7
+}
+},
+{
+"case": "9968",
+"mode": "bundle_one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 83.0925,
+"ok": true,
+"markers": 4,
+"wall": 235.2
+},
+"base": {
+"eta": 80.7389,
+"ok": true,
+"markers": 7,
+"wall": 236.4
+}
+},
+{
+"case": "54304",
+"mode": "bundle_one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 87.328,
+"ok": true,
+"markers": 7,
+"wall": 235.2
+},
+"base": {
+"eta": 87.4945,
+"ok": true,
+"markers": 6,
+"wall": 236.0
+}
+},
+{
+"case": "228",
+"mode": "bundle_one_way",
+"seed": 21,
+"theta": 0.0,
+"base": {
+"eta": 83.6526,
+"ok": true,
+"markers": 6,
+"wall": 235.0
+},
+"max4": {
+"eta": 84.6633,
+"ok": true,
+"markers": 9,
+"wall": 234.6
+}
+},
+{
+"case": "44720",
+"mode": "bundle_one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 89.1023,
+"ok": true,
+"markers": 4,
+"wall": 235.0
+},
+"base": {
+"eta": 87.7448,
+"ok": true,
+"markers": 4,
+"wall": 236.7
+}
+},
+{
+"case": "Z80252",
+"mode": "bundle_one_way",
+"seed": 22,
+"theta": 0.0,
+"max4": {
+"eta": 90.2807,
+"ok": true,
+"markers": 6,
+"wall": 234.9
+},
+"base": {
+"eta": 90.0755,
+"ok": true,
+"markers": 4,
+"wall": 234.6
+}
+}
+]

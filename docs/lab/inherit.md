@@ -43,3 +43,14 @@ GitHub Actions, 4 CPU, profile `max`, 240 giây, `free_180`, 10 bộ × 2 seed m
 Chênh **−0,02 ± 0,10**, thắng 8/20. Dưới ngưỡng +0,3 đặt trước, nên giữ mặc định. Chọn bản tốt hơn ở mỗi cặp cũng chỉ đạt 88,17, dù phải tính gấp đôi. Mặt khác, giới hạn 4 bộ gần như không làm mất hiệu suất ở C.
 
 Từng dòng: `finals_core/results/gha_max_sets_4.json`. Mã đo: `experiments/inherit/sets4.py`.
+
+### Chế độ A và B
+
+Cùng cách đo, góc 0°, 10 bộ × 2 seed (21, 22), 80/80 hợp lệ ở checker nghiêm.
+
+| Chế độ | Mặc định | `--max-sets 4` | Chênh | Thắng |
+|---|---:|---:|---:|---:|
+| `one_way` | 85,00 | 84,70 | −0,29 ± 0,15 | 10/20 |
+| `bundle_one_way` | 86,84 | 87,02 | +0,18 ± 0,21 | 9/20 |
+
+Không chế độ nào đạt ngưỡng +0,3, nên giữ mặc định. V3207-BLUE `bundle_one_way` tăng ở cả hai seed (+1,48, +1,67) nhưng được để ý sau khi xem số, chưa xác nhận bằng seed mới. Từng dòng: `finals_core/results/gha_max_sets_4_modes_ab.json`.
