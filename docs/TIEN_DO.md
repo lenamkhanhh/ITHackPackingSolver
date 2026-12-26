@@ -1,6 +1,6 @@
 # Tiến độ nhánh `finals/bolt-core`
 
-Cập nhật: **26/12/2026, 23:10**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
+Cập nhật: **26/12/2026, 23:20**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
 
 **Hiệu suất hiện tại: 86,53 %** ở góc 0°, 86,47 % khi tự chọn góc. Bản đầu trong ngày là 85,33 %. Đo trên 10 bộ × 3 chế độ × 2 lượt, 240 giây, máy 4 CPU, 120/120 hợp lệ; cả 30 ca đều tăng.
 
@@ -25,13 +25,15 @@ Mục tiêu: chế độ Tự do 180° từ 88,0 % lên gần 90 %, mỗi lượ
 
 | Việc | Nơi | Tình trạng |
 |---|---|---|
-| Tính lại số lớp sau bước nén cuối (ý của Khánh, seq 9) | `finals/bolt-core` | Đang làm |
+| Tính lại số lớp sau bước nén cuối (ý của Khánh, seq 9) | `finals/bolt-replan` | Viết xong, đang đo 120 lượt |
 
 ## Đã thử và bỏ
 
 | Hướng | Lý do |
 |---|---|
 | Sơ đồ dài 12 bộ, ghép từ khối tốt (`finals/bolt-long`) | −0,18 ± 0,07 điểm |
+| Đổi cỡ một bộ trong sơ đồ tốt rồi xếp tiếp (`finals/bolt-inherit`) | −0,03 ± 0,08 điểm |
+| Tối đa 4 bộ mỗi sơ đồ, `free_180` (`finals/bolt-inherit`) | −0,02 ± 0,10 điểm, ngang nhau |
 | Xếp mảnh lớn trước (`finals/bolt-lns`) | Cả đơn hòa: +0,07 ± 0,12; riêng `one_way` đo lại +0,07 ± 0,14 |
 | Cho sơ đồ tới 270 mảnh thay vì 170 | −0,21 ± 0,10 điểm (40 cặp, hai chế độ hẹp) |
 | Tính 285 thay vì 240 giây | +0,12 ± 0,06 điểm, quá ít nên giữ 240 |
