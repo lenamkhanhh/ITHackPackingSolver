@@ -29,6 +29,7 @@ import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, linprog, milp
 
 from . import nesting
+from .nesting.lns import nest_big_first
 from .cop.column_gen import Column, generate_columns
 from .cop.milp_planner import CutPlan, PlanMarker, plan_signature, solve_cop_milp, split_spreads
 from .cop.surrogate import MODE_BASE_EFF, Surrogate
@@ -55,6 +56,7 @@ FIRST_SEP_MM = 0.04              # clearance of a nest from scratch; every conti
 SURVIVORS = 3                    # layouts kept per ratio for continuation
 FINISH_SHARE = 0.08              # part of the time kept for shortening the markers of the best plan
 FINISH_MIN_FABRIC = 0.15         # markers with at least this part of the fabric are finished with the engine
+BIG_FIRST = 0.0                  # > 0: also try "big pieces first" when pieces may not turn freely, with this many times the nest time
 ENGINE = {"poly_simpl_tolerance": 1e-4}      # precise outlines: a layout can be loaded again at a slightly smaller clearance
 
 
@@ -245,7 +247,8 @@ class Search:
         """A layout made under a stricter rule is valid in a looser mode and is sometimes shorter."""
         if self.mode == "free_180":
             return ("free",) if self.run.custom_check else ("free", "bundle")
-        return ("bundle",) if self.mode == "bundle_one_way" else ("one",)
+        plain = "bundle" if self.mode == "bundle_one_way" else "one"
+        return (plain, plain + "+big") if BIG_FIRST else (plain,)
 
     def choose_variant(self) -> str:
         """Two rounds over every variant, then the best average gets 3 of 4 nests."""
@@ -273,17 +276,20 @@ class Search:
             task.parent.tries += 1                           # taken back when the continuation helps
             task.bundle_k = task.parent.result.meta.get("bundle_k")
             task.variant = self.variants()[0]                # the loosest rule of the mode
-        elif task.variant == "bundle" or self.variants() == ("free", "bundle"):
+        elif task.variant.startswith("bundle") or self.variants() == ("free", "bundle"):
             options = phase_variants(dict(key), 4)
             i = self.phase_next.get(key, 0)
             self.phase_next[key] = i + 1
             task.bundle_k = options[i % len(options)]
+        if task.variant.endswith("+big"):
+            task.time_s = math.floor(min(BIG_FIRST * t, left))
         return task
 
     def nest(self, instance: Instance, key: tuple, time_s: float, seed: int, variant: str | None = None,
              bundle_k: dict[str, int] | None = None, parent: Layout | None = None) -> Any:
-        mode = {"free": "free_180", "bundle": "bundle_one_way", "one": "one_way"}[variant or self.variants()[0]]
-        return nesting.nest_marker(instance, nesting.NestRequest(
+        rule, _, big = (variant or self.variants()[0]).partition("+")
+        mode = {"free": "free_180", "bundle": "bundle_one_way", "one": "one_way"}[rule]
+        return (nest_big_first if big else nesting.nest_marker)(instance, nesting.NestRequest(
             ratio=dict(key), mode=mode, time_s=max(1.0, time_s), seed=seed,
             sep_mm=max(FIRST_SEP_MM, self.run.opts.sep_mm), workers=self.threads, max_len=self.table,
             custom_piece_angles=self.run.custom_check if mode == "free_180" else None, bundle_k=bundle_k,
