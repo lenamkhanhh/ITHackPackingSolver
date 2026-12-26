@@ -707,7 +707,8 @@ def test_phase_order_budgets_and_planner_contract(env, ex2):
     assert sum(ph["scout"]["times"]) <= int(0.30 * 20) * ph["scout"]["concurrency"]
     assert ph["polish"]["start_s"] >= ph["scout"]["start_s"]
     call = env.polish_calls[0]
-    assert 0.5 * 20 <= call["time_budget_s"] <= 0.55 * 20 + 1e-6                     # ~55 % of the budget
+    # integration (round 2): polish takes all the nest time left (>= ~50 % of the budget), up to nest_end - allow
+    assert 0.5 * 20 <= call["time_budget_s"] <= 20 * (1 - 0.10 - 0.08) + 1e-6
     assert call["deadline"] - call["now"] == pytest.approx(call["time_budget_s"], abs=0.5)
     assert call["deadline"] <= t_before + 20 * (1 - 0.10 - 0.08) + 0.5                # shared absolute deadline
     assert call["total_workers"] == 2 and call["mode"] == "free_180" and call["n_targets"] >= 1

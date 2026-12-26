@@ -229,6 +229,7 @@ class _Opts:
     polish: bool = True                    # phase 3 on / off
     polish_targets: int = 2                # markers polished (polish.select_polish_targets max_targets)
     race_n: int = 3                        # race branches per target (forwarded when polish_plan accepts it)
+    polish_cap_frac: bool = False          # True = polish ends at start + polish_frac * budget (R2-A default)
     pessimism_pp: float = 2.5              # replan_with_real: unmeasured columns lose this many points of eff
     feedback_marker_cost: float = 0.002    # x ideal length, high_eff_ratio replan only; 0 = strategy default
     k_caps: list[int] | None = None        # None = cop.k_scales(...); [] = no K scaling
@@ -962,7 +963,12 @@ class _Run:
         plan, lab = lead
         start = self.elapsed()
         allow = min(1.5, 0.06 * self.budget)                     # kept for post-polish MILP + incumbent refresh
-        end = min(start + self.opts.polish_frac * self.budget, self.nest_end - allow)
+        # integration (round 2): plan building, scout overrun and feedback leave less than polish_frac of the budget
+        # (228 free_180 at 20 s: polish window 4.1 s instead of 11 s), so polish takes ALL the nest time that is left;
+        # polish_frac only sizes the other phases. Old behaviour: option polish_cap_frac = True.
+        end = self.nest_end - allow
+        if getattr(self.opts, "polish_cap_frac", False):
+            end = min(start + self.opts.polish_frac * self.budget, end)
         if end - start < 1.0:
             self.phases["polish"] = {"skipped": "no time", "start_s": round(start, 3), "end_s": round(end, 3)}
             return
