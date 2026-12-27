@@ -88,7 +88,7 @@ Từng dòng: `gha_240_vs_285.json`, `gha_whole_order_20min.json`.
 
 ### Tính lại số lớp sau bước nén cuối
 
-Ý của Khánh (`FROM_KHANH.md` seq 9), mở rộng để chọn trong mọi sơ đồ đã giác. Đo trước và sau ngay trong cùng một lượt nên không có nhiễu seed. 10 bộ × 3 chế độ × seed 16 và 17, 240 giây, 120/120 hợp lệ.
+Ý của Khánh (rà soát lần 9), mở rộng để chọn trong mọi sơ đồ đã giác. Đo trước và sau ngay trong cùng một lượt nên không có nhiễu seed. 10 bộ × 3 chế độ × seed 16 và 17, 240 giây, 120/120 hợp lệ.
 
 | | Lượt có lợi | Tiết kiệm tổng | Nhiều nhất một lượt |
 |---|---:|---:|---:|

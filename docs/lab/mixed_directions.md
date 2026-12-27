@@ -11,7 +11,7 @@
 | Cũ (`phase_variants`) | Tối đa 4 cách. Có cách trùng nhau khi quay cả sơ đồ 180°, có cách mọi bộ cùng một chiều |
 | Trộn (`mixed_splits`) | Tối đa 3 cách có diện tích hai chiều gần bằng nhau nhất, không trùng nhau, cộng cách chia mặc định của engine nếu nó chưa có và không dồn mọi bộ về một chiều |
 
-Ví dụ sơ đồ 2S + 2M + 1L + 1XL: ba cách cân bằng, cộng cách mặc định 1S + 1M ở 0° và bốn bộ còn lại ở 180° (chia 2–4). Đề xuất của Khánh ở seq 12, [FROM_KHANH.md](../sync/FROM_KHANH.md).
+Ví dụ sơ đồ 2S + 2M + 1L + 1XL: ba cách cân bằng, cộng cách mặc định 1S + 1M ở 0° và bốn bộ còn lại ở 180° (chia 2–4). Đề xuất của Khánh ở seq 12, rà soát nội bộ lần 12.
 
 Nếu bật ở `free_180`, danh sách này chỉ quyết định cách chia lúc bắt đầu. `one_way` không dùng.
 

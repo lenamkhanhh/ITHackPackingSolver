@@ -1,6 +1,6 @@
 """Cutting Order Planning (owner: SA-2): columns (marker ratios), surrogate lengths, exact HiGHS MILP, strategies.
 
-Public API (contract, see docs/CLAUDE_FINALS_COP_NESTING_E2E.md):
+Public API (contract, see docs/ARCHITECTURE.md):
     Surrogate, Column, generate_columns, PlanMarker, CutPlan, solve_cop_milp, split_spreads,
     STRATEGY_NAMES, propose_limits, build_plans, replan_with_real, suggest_ratio
 """

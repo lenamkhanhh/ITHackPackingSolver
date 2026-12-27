@@ -1,7 +1,7 @@
 """Shared data model and exact I/O for the IT Hackathon 2026 final round (cutting plan + marker nesting).
 
 Owner after the scaffold: SA-1. Other modules depend on every public name here: add fields with defaults and new
-helpers freely, never rename or remove one (see docs/CLAUDE_FINALS_COP_NESTING_E2E.md, section "Contracts").
+helpers freely, never rename or remove one (see docs/ARCHITECTURE.md).
 
 Geometry convention (statement section 5): a piece vertex P = (x, y) is placed at Q = T + Rot(theta) P with
 theta in {0, 180} degrees only, no mirror, vertex order unchanged. theta = 0: (tx + x, ty + y);

@@ -122,7 +122,7 @@ def balanced_splits(ratio: Mapping[str, int], area: Mapping[str, float], n: int)
 
 def mixed_splits(ratio: Mapping[str, int], area: Mapping[str, float]) -> list[dict[str, int]]:
     """The three most even splits and the engine default (2 of 6 sets against 4 for 2/2/1/1), unless that puts every set
-    the same way. Khanh's proposal, docs/sync/FROM_KHANH.md seq 12."""
+    the same way. Khanh's proposal, see docs/lab/mixed_directions.md."""
     out = balanced_splits(ratio, area, 3)
     k = default_k(ratio)
     turned = {s: int(ratio[s]) - v for s, v in k.items()}

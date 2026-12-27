@@ -1,6 +1,8 @@
-# Thuật toán tốt nhất hiện tại: BOLT, profile `max`
+# Thuật toán BOLT
 
-**86,53 %** hiệu suất gộp trên 10 bộ của ban tổ chức × 3 chế độ, góc 0°, tối đa 240 giây, máy 4 CPU, 60/60 lần tính hợp lệ. Khi tự chọn góc như trên web: 86,47 %. Bản sửa bộ lập kế hoạch thêm sau đó đo ngang trên 10 bộ (−0,06 ± 0,08) và đưa Ví dụ 2 của đề từ 72,7 % lên 93,0 %.
+[Trang chính](../README.md) · [Kiến trúc](ARCHITECTURE.md) · [Số đo và các hướng đã thử](lab/optimizer.md)
+
+Trên 10 bộ dữ liệu của ban tổ chức × 3 chế độ × 4 lượt, 240 giây, máy 4 CPU: **86,46 %**, 120/120 hợp lệ. Trên 10 đơn ngẫu nhiên có giới hạn bàn, 80 lớp và khổ tối đa 1450 mm: **85,17 %**, 10/10 hợp lệ ([chi tiết](lab/limits.md)).
 
 ## Ý tưởng chính
 
@@ -8,7 +10,7 @@ Tổng vải = Σ (số lớp × chiều dài sơ đồ). Muốn chọn sơ đ�
 
 ## Các bước
 
-1. **Chọn góc gốc.** Giác thử vài bộ ở 0° và 90°. Chỉ chọn 90° khi ngắn hơn ít nhất 2 %. Sơ đồ đã giác được dùng lại.
+1. **Chọn góc gốc.** Giác thử vài bộ ở 0° và 90°, ít hơn khi bàn ngắn. Chỉ chọn 90° khi ngắn hơn ít nhất 2 %. Sơ đồ đã giác được dùng lại.
 2. **Có kế hoạch đủ đơn ngay từ đầu.** Mỗi cỡ một sơ đồ xếp nhanh, nên dừng lúc nào cũng có kết quả hợp lệ.
 3. **Vòng lặp chính.**
    - Mỗi tỷ lệ cỡ có một *chiều dài tiềm năng*: chưa giác thì ước bằng mô hình học từ chính đơn hàng, giác rồi thì lấy số đo trừ phần còn có thể rút.
@@ -16,7 +18,7 @@ Tổng vải = Σ (số lớp × chiều dài sơ đồ). Muốn chọn sơ đ�
    - Giác tỷ lệ đó: 6 lần đầu xếp mới, sau đó chủ yếu **xếp tiếp từ các sơ đồ tốt nhất**.
    - Quy hoạch nguyên giải lại trên chiều dài **đã đo**, đúng số lượng từng cỡ, để cập nhật kế hoạch đang giữ.
 4. **Nén cuối.** Quy hoạch tuyến tính trên đa giác không chồng (NFP) dời mọi mảnh cùng lúc, rồi cho động cơ xếp tiếp lần nữa ở sơ đồ tốn vải nhất.
-5. **Kiểm tra nghiêm** mọi điều kiện của đề, trả về ít nhất 3 phương án khi tìm được, xếp theo ít vải nhất.
+5. **Kiểm tra nghiêm** mọi điều kiện của đề, trả về ít nhất 3 phương án khác nhau khi có: ít vải nhất, ít sơ đồ (bớt một sơ đồ nếu tốn thêm không quá 0,5 % vải), ít lớp vải (bớt một lớp nếu tốn thêm không quá 40 mm).
 
 ## Vì sao tốt hơn bản đầu (85,33 %)
 
