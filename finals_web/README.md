@@ -6,11 +6,13 @@ Web app vòng chung kết IT Hackathon 2026 của đội **Khô Gà Xé Sợi**.
 
 ## Chạy
 
-Chạy từ gốc repo, sau khi cài `requirements.lock.txt`:
+Chạy từ gốc repo, sau khi [cài đặt](../README.md#cài-đặt-windows-python-313):
 
-```sh
-python -m finals_api
+```powershell
+.venv\Scripts\python.exe -m finals_api
 ```
+
+Muốn có thêm địa chỉ công khai thì dùng `chay-web.ps1` ở gốc repo.
 
 Mở <http://127.0.0.1:8151/ban-cat.html>. `serve.py` chỉ phục vụ tệp tĩnh: xem trang và mở JSON kết quả được, nhưng không tính được.
 
@@ -28,8 +30,9 @@ Bài kiểm tra gồm ví dụ 1 của đề, từng lỗi ở mục 6, và 10 b
 | Mục | Trên trang |
 | --- | --- |
 | 1.2 | Lập kế hoạch cắt, so sánh phương án, tự chọn phương án hợp lệ có hiệu suất cao nhất |
-| 1.2, 3.1 | Nhập số lớp tối đa, số bộ tối đa, chiều dài bàn cắt; ô trống thì trang đề xuất |
+| 1.2, 3.1 | Nhập số lớp tối đa, số bộ tối đa, chiều dài bàn cắt; ô trống thì trang đề xuất; khổ vải khóa theo tệp |
 | 1.2, 4 | Ba chế độ chiều hướng, góc gốc θ chung do phần mềm tự chọn; đặt 0° hoặc 180° so với θ cho từng chi tiết ở chế độ tự do |
+| 1.2 | Ba phương án chính: Ít vải nhất, Ít sơ đồ, Ít lớp vải |
 | 1.2 | Kéo, xoay, khóa, bỏ ra, hoàn tác, giác lại phần chưa khóa, báo bộ thiếu chi tiết |
 | 1.3 | Giác một sơ đồ theo số bộ tự nhập hoặc được gợi ý |
 | 3.2 | Hình sơ đồ, 8 chỉ tiêu, JSON kết quả, báo cáo HTML in được ra PDF |
@@ -53,7 +56,7 @@ Bài kiểm tra gồm ví dụ 1 của đề, từng lỗi ở mục 6, và 10 b
 
 Trang luôn chấm lại mọi phương án bằng `check()` trong `js/plan.js`, không tin sẵn máy chủ. `python finals_web/tools/parity.py` (chạy từ gốc repo) đối chiếu bộ kiểm tra này với `finals_core/checker.py`; chạy lại khi một trong hai thay đổi.
 
-**Khổ vải:** ô "Khổ vải (mm)" ở mục Giới hạn thay cho `W` trong tệp khi được nhập; để trống thì theo tệp. Tệp kết quả không ghi khổ vải, nên khi mở lại hoặc chấm phải dùng đúng khổ đã tính.
+**Khổ vải:** ô "Khổ vải (mm)" khóa theo `W` trong tệp. Bấm "Khách yêu cầu khổ khác" để nhập khổ mới, bấm lại để về khổ trong tệp. Tệp kết quả không ghi khổ vải, nên khi mở lại hoặc chấm phải dùng đúng khổ đã tính.
 
 **Góc gốc θ:** BTC cho phép góc gốc khác 0°, và phần mềm luôn tự chọn. Tệp kết quả không có trường ghi góc, nên trang đo lại θ từ các đỉnh khi mở tệp.
 
@@ -65,4 +68,4 @@ Trang luôn chấm lại mọi phương án bằng `check()` trong `js/plan.js`,
 - Vải, bìa rập, phấn, da và chỉ trong `js/fabric.js` vẽ bằng mã, không dùng ảnh ngoài.
 - Thư viện: [three.js](https://threejs.org) (MIT). Phông: Bricolage Grotesque và Shrikhand VN (OFL). Giấy phép kèm trong `vendor/` và `fonts/`.
 - Dữ liệu: [dataset-FinalHackathon](https://github.com/miqua2308/dataset-FinalHackathon) của ban tổ chức, bản `988dae4`.
-- AI: Claude Code viết phần lớn mã giao diện, trang giới thiệu, bộ kiểm tra, bộ xếp tạm và bài kiểm tra theo yêu cầu của đội.
+- AI (khai báo đầy đủ ở [README gốc](../README.md#công-cụ-ai)): Claude Code viết phần lớn mã giao diện, trang giới thiệu, bộ kiểm tra, bộ xếp tạm và bài kiểm tra theo yêu cầu của đội.

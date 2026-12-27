@@ -2,73 +2,99 @@
 
 **Vòng chung kết IT Hackathon 2026 · Khô Gà Xé Sợi**
 
-Khách đặt 60 sản phẩm S và 30 sản phẩm M. Nếu xếp được 2 bộ S và 1 bộ M trên một lớp vải, xưởng có thể trải 30 lớp rồi cắt cùng lúc. Nhưng nếu sơ đồ khác ngắn hơn khi tính cả số lớp, xưởng sẽ tiết kiệm vải hơn. BOLT giải hai việc cùng nhau, chọn cách chia đơn hàng và tìm vị trí từng mảnh rập.
+Khách đặt 60 sản phẩm S và 30 sản phẩm M. Nếu xếp được 2 bộ S và 1 bộ M trên một lớp vải, xưởng có thể trải 30 lớp rồi cắt cùng lúc. Nhưng một cách chia khác có thể tốn ít vải hơn. BOLT giải hai việc cùng nhau: chọn cách chia đơn hàng và tìm vị trí từng mảnh rập, sao cho cả đơn tốn ít vải nhất.
 
-[Đề](https://docs.google.com/document/d/1BrpsByQTJB5BOQNtbVwdt5wnYKi7borzgIzL2y0qc6k/edit?tab=t.0) · [Kiến trúc](docs/ARCHITECTURE.md) · [Nghiên cứu](docs/RESEARCH.md) · [Kế hoạch tối ưu](docs/BIG_JUMP.md) · [Chia việc cho Codex](docs/CODEX.md) · [Lịch sử và khôi phục](docs/CLEANUP.md)
+[Cách thuật toán chạy](docs/THUAT_TOAN.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Trang web](finals_web/README.md) · [Tiến độ và số đo](docs/TIEN_DO.md) · [Nguồn và giấy phép](THIRD_PARTY.md)
 
-> **Thuật toán tốt nhất là gì?** Đọc [một trang giải thích](docs/THUAT_TOAN.md).
->
-> **Đang ở đâu?** Xem [bảng tiến độ](docs/TIEN_DO.md): đã xong gì, đang làm gì, cần ai quyết.
->
-> **Nhánh `finals/bolt-core`.** Đang làm song song với `finals/v1-cop-nesting` của Khánh. Trước khi sửa `finals_core/`, đọc [bảng đồng bộ](docs/sync/FROM_VINH.md): ai giữ tệp nào, số đã đo, cách trả lời.
+## Cài đặt (Windows, Python 3.13)
 
-**Trước khi tối ưu**, đọc [thuật toán vòng loại nào còn dùng được](docs/QUALIFICATION_TO_FINALS.md) và [đối chiếu quy trình xưởng, blog và diễn đàn](docs/FIELD_NOTES.md). Ví dụ đơn 9968 cho thấy vì sao nên lưu riêng bố cục của từng sơ đồ dù bỏ kế hoạch đã sinh ra nó.
+Mở PowerShell tại thư mục gốc của kho mã:
 
-## Bản tích hợp hiện có gì?
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
+```
 
-| Phần | Trạng thái |
+Động cơ giác biên dịch sẵn trong `engine/` tự bật khi chạy Python 3.13 trên Windows và CPU có AVX2. Máy khác dùng bản `spyrrow` từ PyPI, chậm hơn khoảng một nửa.
+
+## Chạy
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\chay-web.ps1
+```
+
+Mở <http://127.0.0.1:8151/ban-cat.html>. Nếu máy có `cloudflared`, lệnh trên in thêm địa chỉ công khai để người khác mở từ ngoài. Chưa có thì cài bằng `winget install Cloudflare.cloudflared`. Nhấn Ctrl+C để dừng.
+
+Chỉ cần chạy trên máy này thì dùng `.venv\Scripts\python.exe -m finals_api`. Máy chủ chỉ nghe trên `127.0.0.1` và giữ máy không ngủ. Mỗi đơn tính tối đa 4 phút, dừng sớm vẫn lấy được phương án tốt nhất đã có.
+
+## Dùng thử
+
+1. Chọn một đơn mẫu, mở tệp JSON hoặc dán JSON.
+2. Chọn chiều hướng giác. Góc gốc chung của cả đơn do phần mềm tự chọn.
+
+| Chế độ | Ý nghĩa |
 |---|---|
-| [Web của team](finals_web/README.md) | Mở mẫu, thao tác trên bàn cắt và xuất kết quả. Gọi lõi Python qua máy chủ tính toán. |
-| [Máy chủ tính toán](finals_api/server.py) | `python -m finals_api` phục vụ trang và chạy lõi Python: xếp hàng, hủy, dừng sớm lấy phương án tốt nhất. |
-| [Bộ tìm kiếm 240 giây](finals_core/optimizer.py) | Profile `max`: phối cỡ và giác trong cùng một vòng, xếp tiếp từ bố cục tốt nhất. |
-| [Lõi Python](finals_core/pipeline.py) | Tạo nhiều kế hoạch, xếp bằng Spyrrow, giải lại theo chiều dài đã đo, thử rút ngắn sơ đồ rồi kiểm tra. Chạy độc lập qua CLI. |
-| [Kiểm tra](finals_core/checker.py) và [dữ liệu](finals_data/README.md) | 10 mẫu trên web. Lõi có thêm dev3-105-pcs. Ba chế độ xoay tạo 33 cặp đơn hàng và chế độ. |
-| [Đặc tả Claude](docs/CLAUDE_FINALS_COP_NESTING_E2E.md) và [kết quả](finals_core/REPORT_BENCH.md) | Giữ nguyên bản bàn giao. Kế hoạch vòng 2 ở dưới là đề xuất cần đo. |
-| [Điều phối](tools/gha_orchestrator/README.md) | Công cụ phụ trợ. Chưa cấu hình để tự chạy bài chung kết trên nhánh này. |
+| Tất cả 1 chiều | Mọi chi tiết cùng một hướng |
+| Mỗi bộ 1 chiều | Cả bộ cùng hướng, từng bộ có thể quay 180° |
+| Tự do 180° | Từng chi tiết ở 0° hoặc 180°, đặt riêng được |
 
-## Chạy tại thư mục gốc
+3. Nhập giới hạn: số lớp tối đa, số bộ mỗi sơ đồ, chiều dài bàn cắt. Ô để trống thì phần mềm đề xuất. **Khổ vải khóa theo tệp**; bấm "Khách yêu cầu khổ khác" để mở khóa.
+4. Bấm **Lập kế hoạch cắt**, rồi so sánh các phương án:
 
-Dùng Python 3.12 trong môi trường ảo. Trên Windows có thể kích hoạt bằng `.venv\Scripts\Activate.ps1` sau lệnh đầu.
+| Phương án | Ưu tiên |
+|---|---|
+| Ít vải nhất | Tổng mét vải nhỏ nhất |
+| Ít sơ đồ | Ít sơ đồ khác nhau phải chuẩn bị |
+| Ít lớp vải | Ít lớp phải trải |
 
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.lock.txt
-python -m pytest -q
-python -m finals_core.pipeline finals_data/228.json --mode free_180 --profile demo_fast --seed 0 --max-plies 50 --max-sets 6 --max-table-len 8000 --out OUT.json --report REPORT.json
-python -m finals_core.checker finals_data/228.json OUT.json --mode free_180 --max-plies 50 --max-sets 6 --max-table-len 8000
-```
+Có đơn hai mục tiêu cho cùng một kế hoạch. Khi đó phần mềm thay bằng phương án khác, ví dụ "Bàn ít lớp, dễ cắt".
 
-`OUT.json` chỉ chứa sơ đồ và vị trí mảnh. `REPORT.json` dùng để giải thích phương án. Khi để chương trình đề xuất giới hạn, đối chiếu giới hạn thực dùng trong báo cáo lúc chấm lại.
+5. Kéo, xoay, khóa mảnh hoặc giác lại phần chưa khóa, rồi xuất JSON kết quả và báo cáo.
 
-Bản chất lượng cao nhất dùng `--profile max`, tính tối đa 4 phút.
+Mỗi yêu cầu nhận tối đa 5 MB, 400 mục chi tiết, 1000 đỉnh mỗi chi tiết. Cỡ hỗ trợ: S, M, L, XL.
+
+## Kiểm thử và dòng lệnh
 
 ```powershell
-python -m finals_api
+.venv\Scripts\python.exe -m pytest -q
+cd finals_web; node --test; cd ..
 ```
 
-Mở [bàn cắt](http://127.0.0.1:8151/ban-cat.html). Máy chủ chỉ nghe trên máy này và giữ máy không ngủ. Muốn giám khảo mở từ ngoài, chạy một tunnel trỏ vào cổng 8151 trên cùng máy. Trang hỏi trạng thái định kỳ nên tunnel ngắt kết nối dài vẫn dùng được.
+Kiểm thử web cần Node 22 trở lên, không phải cài gói nào.
 
 ```powershell
-cd finals_web
-node --test
+.venv\Scripts\python.exe -m finals_core.pipeline finals_data/228.json --mode free_180 --profile max --max-plies 50 --max-sets 6 --max-table-len 8000 --out OUT.json --report REPORT.json
+.venv\Scripts\python.exe -m finals_core.checker finals_data/228.json OUT.json --mode free_180 --max-plies 50 --max-sets 6 --max-table-len 8000
 ```
 
-Node chỉ cần cho kiểm thử web.
+Ba chế độ trên dòng lệnh là `one_way`, `bundle_one_way`, `free_180`. `OUT.json` là tệp kết quả theo đề, `REPORT.json` giải thích phương án.
 
 ## Kết quả đã đo
 
-Cùng 11 đơn × 3 chế độ, `demo_fast`, seed 0. Tỷ lệ chung bằng tổng diện tích rập cần cắt chia cho tổng diện tích vải đã dùng. Mỗi chế độ là một kịch bản riêng.
+10 bộ dữ liệu × 3 chế độ × 4 lượt, 240 giây, 4 CPU: **86,46 %** khi tự chọn góc, 120/120 lượt hợp lệ. Hiệu suất là tổng diện tích rập chia tổng diện tích vải. [Số từng lượt](finals_core/results/gha_final_10x3x4.json) · [Cách đo và các hướng đã thử](docs/lab/optimizer.md)
 
-| Giới hạn | Hợp lệ | Một chiều | Theo bộ | Tự do 0°/180° | Chung | Tổng vải |
-|---|---:|---:|---:|---:|---:|---:|
-| [Tự đề xuất](finals_core/results/bench_demo_fast.json) | 33/33 | 79,30% | 80,97% | 81,77% | **80,67%** | 22.684,46 m |
-| [50 lớp/bàn, 6 bộ/sơ đồ, 8 m](finals_core/results/bench_demo_fast__stress.json) | 33/33 | 79,67% | 81,43% | 83,26% | **81,42%** | 22.473,21 m |
+## Khai báo theo Điều 9 và 10 của thể lệ
 
-Bộ giới hạn thứ hai tiết kiệm **211,25 m** trên 33 lượt. Cả ba giới hạn thay đổi cùng lúc nên cần thử riêng từng yếu tố. Hướng ưu tiên là cho sơ đồ nhỏ cạnh tranh với sơ đồ lớn trong cùng điều kiện, sau đó dồn thời gian vào nơi tiết kiệm được nhiều mét vải nhất.
+### Công cụ AI
 
-**Profile `max` (240 giây, 4 CPU, 10 bộ × 3 chế độ, 120/120 lần tính hợp lệ):** 86,53 % ở góc 0°, 86,47 % khi tự chọn góc. Cách đo, hướng thất bại và trần thực tế nằm ở [nhật ký tối ưu](docs/lab/optimizer.md). Hai bảng trên đo ở 20 giây nên không so trực tiếp.
+| Công cụ | Phạm vi | Mục đích |
+|---|---|---|
+| Claude Code (Claude Opus 5.5 và Opus 5.6) | `finals_core`, `finals_api`, `finals_web`, `engine`, kiểm thử, công cụ đo, tài liệu | Viết và sửa mã, viết kiểm thử, đo và phân tích, soạn tài liệu theo yêu cầu của đội |
 
-**Bắt đầu làm song song** bằng [bảng phân công](docs/CODEX.md). Mỗi người lấy cùng một commit, tách nhánh riêng và gửi kết quả theo từng đơn. Chỉ một người ghép thay đổi vào pipeline.
+[docs/CODEX.md](docs/CODEX.md) là bảng chia việc soạn cho các phiên Codex.
 
-[Quyền sử dụng và nguồn](THIRD_PARTY.md) · [Kho vòng loại trước khi dọn](https://github.com/lenamkhanhh/ITHackPackingSolver/tree/0b1619c513c4eea7411e2758d5acc3956b2c23f5)
+AI chỉ dùng khi phát triển. **Sản phẩm không gọi mô hình AI và không dùng học máy** lúc chạy: phương án do tìm kiếm và tối ưu hóa tạo ra. Người dùng xem, chỉnh tay và chọn phương án; mọi phương án đều được trang kiểm tra lại.
+
+### Mã có trước giờ thi
+
+| Phần | Nguồn |
+|---|---|
+| Phông chữ, màu, bố cục trong `finals_web/style.css`; cảnh vải 3D `finals_web/js/cloth.js`; cách kể chuyện theo thanh cuộn | Sản phẩm vòng loại của đội, [xep-rap-song-song](https://github.com/VinhTg/xep-rap-song-song) |
+| Bộ dịch chuyển mảnh `experiments/bolt_z300/slp_compact.py`, lõi có gọi | Mã vòng loại của đội, commit `32e914eda` ngày 23/12/2026 |
+| Công cụ chạy đo `tools/gha_orchestrator` | Đội viết ngày 22/12/2026, không thuộc sản phẩm chạy |
+
+Kho mã này có lịch sử từ vòng loại. `finals_core`, `finals_api` và `finals_web` bắt đầu từ ngày 26/12/2026.
+
+### Thư viện và dữ liệu
+
+Danh sách thư viện, phông chữ và giấy phép nằm ở [THIRD_PARTY.md](THIRD_PARTY.md). Dữ liệu là [dataset-FinalHackathon](https://github.com/miqua2308/dataset-FinalHackathon/tree/988dae4f34e2b957d261f9e8d6a05b55343dd400) của ban tổ chức, [mô tả từng đơn](finals_data/README.md).
