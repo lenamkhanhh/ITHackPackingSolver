@@ -252,6 +252,43 @@ def test_three_really_different_plans(fake_engine, quantities, limits):
     assert all(p.valid for p in res.plans)
 
 
+def test_plans_trade_fabric_for_fewer_markers_and_plies():
+    """Lengths chosen so that one marker less costs 0.3 % of the fabric."""
+    inst = order({"S": 10, "M": 12})
+    run = pipeline._Run(inst, "free_180", None, profile="max", seed=0, custom_piece_angles=None, time_budget_s=30.0,
+                        progress=None, options={"workers": 1})
+    run.eff = Limits(max_plies=100)
+    search = optimizer.Search(run, 20.0)
+    unit = 1.1 * inst.ideal_length_mm() / 22                  # 22 sets, 91 % efficiency
+    lengths = {(("S", 1), ("M", 1)): 2 * unit, (("M", 1),): unit, (("S", 5), ("M", 6)): 11.03 * unit, (("S", 1),): 1.02 * unit}
+    search.measured = lambda: {ratio_key(dict(k)): v for k, v in lengths.items()}
+    search.pool = dict.fromkeys(search.measured())
+    search.incumbent = search.plan(search.measured(), seconds=2.0)
+    plans = {name: plan for plan, name in search.plans()}
+    assert len(plans["max_efficiency"].markers) == 2 and plans["max_efficiency"].est_fabric_mm == pytest.approx(22 * unit)
+    assert [m.plies for m in plans["min_markers"].markers] == [2]
+    assert plans["min_markers"].est_fabric_mm == pytest.approx(22.06 * unit)               # the true length, no surcharge
+    assert len({optimizer.plan_signature(p) + tuple(tuple(m.spreads) for m in p.markers) for p in plans.values()}) == len(plans) >= 3
+
+
+def test_finished_layouts_are_shared_by_every_plan(fake_engine):
+    res = solve(order({"S": 60, "M": 90, "L": 45}), "bundle_one_way", budget=6.0, slp=True)
+    length: dict = {}
+    for p in res.plans:
+        for m in p.solution.markers:
+            length.setdefault(ratio_key(m.ratio), set()).add(round(m.length, 4))
+    assert all(len(v) == 1 for v in length.values()), length
+
+
+def test_no_first_nest_is_wasted_on_markers_longer_than_the_table():
+    inst = order({"S": 200, "M": 275, "L": 250, "XL": 200})
+    run = pipeline._Run(inst, "free_180", Limits(max_table_len=150.0), profile="max", seed=0, custom_piece_angles=None,
+                        time_budget_s=240.0, progress=None, options={"workers": 4})
+    run.eff = Limits(max_plies=80, max_table_len=150.0)
+    keys = optimizer.Search(run, 240.0).first_ratios()
+    assert keys and all(inst.ratio_area(dict(k)) <= inst.W * 150.0 for k in keys)
+
+
 def test_angle_respects_a_short_table(fake_engine):
     """Four of these sets need a longer table. Alone, a set fits on 350 mm of table only when turned by 90 degrees."""
     bar = [[0, 0], [400, 0], [400, 150], [0, 150]]

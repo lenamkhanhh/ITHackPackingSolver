@@ -19,8 +19,7 @@ MODES = {"one": "one_way", "set": "bundle_one_way", "free": "free_180"}
 PLAN_NAMES = {
     "max_efficiency": "Ít vải nhất",
     "min_markers": "Ít sơ đồ",
-    "balanced_factory": "Sơ đồ ngắn, dễ trải",
-    "single_size_baseline": "Mỗi sơ đồ một cỡ",
+    "few_plies": "Ít lớp vải",
     "low_tables": "Bàn ít lớp, dễ cắt",
 }
 MAX_PIECES, MAX_VERTICES, MAX_SETS = 400, 1000, 60

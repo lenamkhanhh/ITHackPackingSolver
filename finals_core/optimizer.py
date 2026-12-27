@@ -45,8 +45,11 @@ SETS_RANGE = (6, 16)
 FULL_MARKER_MM = 3000.0         # small kits: allow enough sets for a marker about this long
 SEED_SPREAD = 0.009              # relative spread of the length between seeds, until measured
 FIRST_SHARE = 0.12               # at most this part of the affordable nests goes to the fixed first ratios
+DENSEST = 0.95                   # no marker of real patterns is denser
 OPTIMISM = 0.3                   # how many model errors shorter than predicted a ratio never nested may turn out
 EXPLORE_UNTIL = 0.65             # share of the search time in which ratios never nested may start
+MARKER_WORTH = 0.005             # plan "min_markers": part of the order's fabric one marker less may cost
+PLY_WORTH_MM = 40.0              # plan "few_plies": fabric one ply less may cost, about what is lost at the two ends of a ply
 MIN_PLANS = 4                    # one more than the statement asks: the finished plan may come to equal another one
 STALE_NESTS = 60                 # the search may stop early after this many nests without a gain
 FRESH_NESTS = 6                  # nests from scratch before a ratio starts continuing its best layouts ...
@@ -238,6 +241,8 @@ class Search:
         keys += [ratio_key({s: 2}) for s in self.sizes if cap >= 2 and self.inst.order[s] >= 2]
         keys += [ratio_key({s: 1}) for s in self.sizes]
         keys = [k for k in dict.fromkeys(keys) if k in self.columns]
+        if self.table:                                       # nothing is learnt from markers no table can hold
+            keys = [k for k in keys if self.inst.ratio_area(dict(k)) <= DENSEST * self.inst.W * self.table] or keys[-len(self.sizes):]
         affordable = self.slots * (self.deadline - self.start) / self.nest_seconds(keys[0])
         return keys[:max(3, int(FIRST_SHARE * affordable))]
 
@@ -481,8 +486,21 @@ class Search:
                 and self.run.elapsed() - self.last_gain > 0.35 * (self.deadline - self.start))
 
     # ----- result -----
+    def few_plies(self, lengths: dict[tuple, float]) -> CutPlan | None:
+        """Least fabric when every ply costs PLY_WORTH_MM more than its length."""
+        limits = replace(self.run.eff, max_table_len=None)         # `lengths` are within the table already
+        cols = [replace(self.columns[k], real_len=L + PLY_WORTH_MM) for k, L in lengths.items() if k in self.columns]
+        plan = least_fabric(self.inst, cols, limits, seconds=0.6, gap=1e-4, name="few_plies", known=set(self.pool)) if cols else None
+        if plan is None:
+            return None
+        markers = [replace(m, est_len=lengths[m.column.key], column=replace(m.column, real_len=lengths[m.column.key]))
+                   for m in plan.markers]
+        fabric = sum(m.plies * m.est_len for m in markers)
+        return replace(plan, markers=markers, est_fabric_mm=fabric, est_eff=self.inst.order_area / (self.inst.W * fabric))
+
     def plans(self) -> list[tuple[CutPlan, str]]:
-        """The incumbent first, then different plans from the same measured pool (at least three when they exist)."""
+        """The least fabric first, then what a factory may prefer to it for a little more fabric: fewer markers, fewer
+        plies. Further plans only fill up to MIN_PLANS."""
         have = self.measured()
         out: list[tuple[CutPlan, str]] = []
         seen: set[tuple] = set()
@@ -494,21 +512,26 @@ class Search:
                 out.append((plan, name))
 
         add(self.incumbent, "max_efficiency")
-        add(self.plan(have, marker_cost=0.012 * self.ideal, gap=2e-3), "min_markers")
-        add(self.plan({k: L for k, L in have.items() if sum(c for _, c in k) <= 4}, marker_cost=0.003 * self.ideal,
-                      gap=2e-3), "balanced_factory")
-        add(self.plan({k: L for k, L in have.items() if len(k) == 1}), "single_size_baseline")
-        # Too few: do without one ratio at a time, starting with those of the plans found so far. On a short table the
-        # pool may hold little more than the single sets, and then only the tables can differ: half as many plies each.
-        tried: set[tuple] = set()
-        while len(out) < MIN_PLANS:
-            key = next((m.column.key for plan, _ in out for m in plan.markers if m.column.key not in tried), None)
-            if key is None:
-                break
-            tried.add(key)
-            add(self.plan({k: L for k, L in have.items() if k != key}, seconds=0.3), f"alternative_{len(out)}")
+        add(self.plan(have, marker_cost=MARKER_WORTH * self.ideal, gap=5e-4), "min_markers")
+        add(self.few_plies(have), "few_plies")
+        # Too few: forbid one ratio of a plan already found, on top of what was forbidden for that plan, and keep the best
+        # of what comes out. On a short table the pool may hold little more than the single sets, and then only the
+        # tables can differ: half as many plies each.
+        spare = [(plan, frozenset()) for plan, _ in out]
+        tried: set[frozenset] = set()
+        for plan, without in spare:                          # grows while it is read
+            for key in [m.column.key for m in plan.markers]:
+                less = without | {key}
+                if len(out) >= MIN_PLANS or len(tried) >= 12 or less in tried:
+                    continue
+                tried.add(less)
+                if other := self.plan({k: L for k, L in have.items() if k not in less}, seconds=0.2):
+                    spare.append((other, less))
+        for plan, _ in sorted(spare, key=lambda s: s[0].est_fabric_mm):
+            if len(out) < MIN_PLANS:
+                add(plan, f"alternative_{len(out)}")
         cap = self.run.eff.max_plies or 0
-        while out and len(out) < MIN_PLANS and cap > 1:
+        while out and len(out) < MIN_PLANS - 1 and cap > 1:
             cap = (cap + 1) // 2
             if any(h > cap for m in out[0][0].markers for h in m.spreads):
                 plan = replace(out[0][0], markers=[replace(m, spreads=split_spreads(m.plies, cap)) for m in out[0][0].markers])

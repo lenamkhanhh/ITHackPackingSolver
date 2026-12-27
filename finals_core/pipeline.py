@@ -811,6 +811,17 @@ class _Run:
             self.err("replan", exc)
             return pr
 
+    def with_finished(self, plan: PlanResult, finished: PlanResult) -> PlanResult:
+        """`plan` with the shorter layouts that `finished` has for the same ratios."""
+        short = {ratio_key(m.ratio): m for m in finished.solution.markers}
+        markers = [replace(m, placements=[replace(p, marker_id=m.marker_id) for p in new.placements])
+                   if (new := short.get(ratio_key(m.ratio))) and new.length < m.length - 1e-6 else m
+                   for m in plan.solution.markers]
+        if all(a is b for a, b in zip(markers, plan.solution.markers)):
+            return plan
+        pr = self.grade(Solution(markers, meta=dict(plan.solution.meta)), plan.strategy, composed=False, notes=plan.notes)
+        return pr if pr.valid else plan
+
     def replan(self, best: PlanResult) -> PlanResult | None:
         """Share the plies out again: the finished markers are shorter than when the plan was made. Every layout nested
         so far may be used. None unless the new plan is valid and takes less fabric."""
@@ -855,7 +866,8 @@ class _Run:
                 self.err("slp_pass", exc)
                 better = None
             if better is not None:                         # the same markers, only shortened, are not one more plan
-                plans = self.pick([better] + [p for p in plans if plan_shape(p) != plan_shape(better)])
+                others = [self.with_finished(p, better) for p in plans]
+                plans = self.pick([better] + [p for p in others if plan_shape(p) != plan_shape(better)])
         if not plans:
             raise RuntimeError("no plan could be built, not even the shelf fallback: " + "; ".join(self.errors[-3:]))
         # final processing time on every plan (statement KPI 8), same clock for all
