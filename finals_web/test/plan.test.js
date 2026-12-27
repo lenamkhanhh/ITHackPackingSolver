@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { check, fromResult, markerLength, measureGap, overlaps, readProblem, toInput, toResult } from "../js/plan.js";
-import { nest, setsFrom, solve } from "../js/solver.js";
+import { nest, setsFrom, solve, suggestCounts } from "../js/solver.js";
 
 const FREE = { mode: "free", maxLayers: null, maxSets: null, tableLength: null, angles: {} };
 const rectangle = (w, h) => [[0, 0], [w, 0], [w, h], [0, h]];
@@ -174,4 +174,14 @@ test("sơ đồ không có bàn trải nào bị báo đúng một lần", () =>
   assert.equal(judge(extra).errors.length, 1);
   const { problem, markers } = fromResult(readProblem(example), extra);
   assert.match(check(problem, markers, FREE).errors.join(), /Sơ đồ 2: chưa có bàn trải/);
+});
+
+test("gợi ý số bộ theo chiều dài bàn cắt, kể cả khi để trống ô số bộ", () => {
+  const problem = readProblem(JSON.parse(readFileSync(new URL("228.json", folder), "utf8")));
+  const sets = (settings) => Object.values(suggestCounts(problem, { ...FREE, ...settings })).reduce((a, b) => a + b, 0);
+  assert.equal(sets({}), 6);
+  assert.ok(sets({ tableLength: 4000 }) < sets({ tableLength: 8000 }) || sets({ tableLength: 8000 }) < 8);
+  assert.ok(sets({ tableLength: 4000 }) >= 1 && sets({ tableLength: 4000 }) <= 4);
+  assert.ok(sets({ tableLength: 8000, maxSets: 2 }) <= 2);
+  assert.equal(sets({ tableLength: 100 }), 1);
 });

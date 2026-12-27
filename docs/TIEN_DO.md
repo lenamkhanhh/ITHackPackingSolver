@@ -71,12 +71,12 @@ Lượt đo mới nhất của bản mặc định, 240 giây, seed 21 và 22: m
 
 - Ghép với `finals/v1-cop-nesting`. Hai nhánh xung đột ở `pipeline.py`, `spyrrow_engine.py`, `test_nesting.py`.
 - Một bài kiểm thử còn trượt: `test_strategy_character` (bộ lập kế hoạch của `demo_fast`/`deep` hết giờ khi máy chậm).
-- Thử web qua tunnel, và đo lại trên laptop lúc máy rảnh.
+- Đo lại trên laptop lúc máy rảnh. Web đang mở công khai qua ngrok, trỏ vào cổng 8160 của laptop Vinh.
 
 ## Cần người trong đội quyết hoặc xác nhận
 
 1. **Tệp biên dịch sẵn trong `engine/`:** đối chiếu Điều 9–10 của thể lệ về mã có sẵn và khai báo AI.
-2. **Họ tên và MSSV** của 4 thành viên để đưa lên web và báo cáo in, đề có yêu cầu.
+2. ~~Họ tên và MSSV~~ Đã điền vào chân trang và báo cáo in (`finals_web/js/team.js`).
 
 Đã chốt: phần mềm **luôn tự chọn góc gốc**, BTC cho phép góc khác 0°.
 

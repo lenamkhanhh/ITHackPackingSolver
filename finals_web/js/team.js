@@ -4,7 +4,12 @@
 //   { name: "Họ và tên", id: "MSSV" },
 export const TEAM = {
   name: "Khô Gà Xé Sợi",
-  members: [],
+  members: [
+    { name: "Lê Trung Vinh", id: "25120470" },
+    { name: "Nguyễn Chí Thành", id: "25120438" },
+    { name: "Lê Nam Khánh", id: "25120355" },
+    { name: "Hong Dao Kiệt", id: "26127242" },
+  ],
 };
 
 /** Mỗi thành viên thành một dòng chữ. Mục chưa có tên bị bỏ qua. */

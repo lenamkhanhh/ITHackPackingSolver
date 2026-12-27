@@ -138,7 +138,18 @@ function splitOrder(problem, most) {
   return parts;
 }
 
-export const suggestCounts = (problem, settings) => splitOrder(problem, settings.maxSets ?? DEFAULT_SETS)[0].counts;
+/** Hiệu suất dè dặt để đoán chiều dài khi chưa giác: thuật toán thường đạt hơn mức này, nên sơ đồ gợi ý nằm lọt bàn. */
+const SAFE_USE = 0.65;
+
+/** Số bộ gợi ý cho một sơ đồ. Có chiều dài bàn cắt thì bớt bộ tới khi ước lượng vừa bàn; ít nhất vẫn là một bộ. */
+export function suggestCounts(problem, settings) {
+  const kit = (size) => problem.types.reduce((total, type) => total + (type.size === size ? type.area * type.quantity : 0), 0);
+  for (let most = settings.maxSets ?? DEFAULT_SETS; ; most--) {
+    const { counts } = splitOrder(problem, most)[0];
+    const length = Object.entries(counts).reduce((total, [size, count]) => total + count * kit(size), 0) / (problem.W * SAFE_USE);
+    if (most <= 1 || !settings.tableLength || length <= settings.tableLength) return counts;
+  }
+}
 
 function spreadsFor(layers, most) {
   const full = Array(Math.floor(layers / most)).fill(most);
