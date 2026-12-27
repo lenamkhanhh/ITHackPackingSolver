@@ -854,8 +854,8 @@ class _Run:
             except Exception as exc:  # noqa: BLE001
                 self.err("slp_pass", exc)
                 better = None
-            if better is not None:
-                plans = self.pick([better] + plans)
+            if better is not None:                         # the same markers, only shortened, are not one more plan
+                plans = self.pick([better] + [p for p in plans if plan_shape(p) != plan_shape(better)])
         if not plans:
             raise RuntimeError("no plan could be built, not even the shelf fallback: " + "; ".join(self.errors[-3:]))
         # final processing time on every plan (statement KPI 8), same clock for all
@@ -942,7 +942,13 @@ def solve_order(instance: Instance, mode: str, limits: Limits | None = None, *, 
 THETA_CHOICES = (0.0, 90.0)          # in 60 measured runs every angle chosen lay within 5 degrees of one of these
 THETA_NESTS = 2                     # seeds per angle
 THETA_SHARE = 0.15                  # at most this part of the time is spent on the angle
+THETA_FILL = 0.8                    # efficiency assumed when judging how many sets a table can hold
 THETA_MIN_GAIN = 0.02               # 90 degrees has to be this much shorter: two seeds alone often differ by more than 1 %
+
+
+def plan_shape(p: PlanResult) -> tuple:
+    """What makes two plans different for the user: the ratios and the plies of every table."""
+    return tuple(sorted((ratio_key(m.ratio), tuple(sorted(m.spreads))) for m in p.solution.markers))
 
 
 def choose_theta(instance: Instance, mode: str, limits: Limits | None = None, *, time_s: float = 36.0, seed: int = 0,
@@ -951,32 +957,43 @@ def choose_theta(instance: Instance, mode: str, limits: Limits | None = None, *,
 
     The same few sets are nested at each angle of THETA_CHOICES. Pass the layouts on as `solve_order(start=...)`: the
     search then starts from them, so choosing the angle costs only the nests of the angle that lost. An angle at which
-    a piece is taller than the fabric is skipped."""
+    a piece is taller than the fabric or longer than the table is skipped. A table too short for these few sets gets
+    what it can hold instead, and the largest size alone: an angle at which that does not fit is worthless."""
     run = _Run(instance, mode, limits, profile="max", seed=seed, custom_piece_angles=custom_piece_angles,
                time_budget_s=time_s, progress=None, options={"workers": workers})
     search = Search(run, time_s)
-    key = search.proportional(min(4, search.max_sets))
+    sets, table = min(4, search.max_sets), search.table or math.inf
+    while sets > 1 and instance.ratio_area(dict(search.proportional(sets))) > THETA_FILL * instance.W * table:
+        sets -= 1
+    keys = [search.proportional(sets)] * THETA_NESTS
+    if sets < min(4, search.max_sets):
+        keys[1] = ratio_key({max(instance.sizes(), key=lambda s: instance.ratio_area({s: 1})): 1})
     turned = {a: rotate_instance(instance, a) for a in THETA_CHOICES}
     usable = [a for a, inst in turned.items()
-              if all(p.bbox[3] - p.bbox[1] <= inst.W for s in inst.sizes() for p in inst.pieces_of(s))]
+              if all(p.bbox[3] - p.bbox[1] <= inst.W and p.bbox[2] - p.bbox[0] <= table for s in inst.sizes() for p in inst.pieces_of(s))]
     if len(usable) < 2:
         return (usable or [0.0])[0], []
-    jobs = [(a, n) for n in range(THETA_NESTS) for a in usable]
+    jobs = [(a, n) for n in range(len(keys)) for a in usable]
     rounds = math.ceil(len(jobs) / search.slots)
-    seconds = max(1.0, math.floor(min(time_s / rounds, search.nest_seconds(key) / search.scale)))
+    seconds = max(1.0, math.floor(min(time_s / rounds, search.nest_seconds(keys[0]) / search.scale)))
 
     def nest(job: tuple[float, int]) -> tuple[float, Any]:
         angle, n = job
         try:
-            return angle, search.nest(turned[angle], key, seconds, seed * 1000 + 900 + n)
+            return angle, search.nest(turned[angle], keys[n], seconds, seed * 1000 + 900 + n)
         except Exception as exc:  # noqa: BLE001 - an angle without a layout simply cannot win
             run.err(f"angle {angle}", exc)
             return angle, None
 
     with ThreadPoolExecutor(max_workers=search.slots) as pool:
         made = [(a, r) for a, r in pool.map(nest, jobs) if r is not None]
-    shortest = {a: min((r.length for b, r in made if b == a), default=math.inf) for a in usable}
-    theta = min(usable, key=lambda a: shortest[a] * (1.0 + THETA_MIN_GAIN * (a != usable[0]))) if made else usable[0]
+
+    def cost(a: float) -> tuple[float, float]:
+        """How far the layouts stick out of the table, then their length: the best nest of each ratio."""
+        best = [min((r.length for b, r in made if b == a and ratio_key(r.ratio) == k), default=math.inf) for k in set(keys)]
+        return sum(max(0.0, length - table) for length in best), sum(best) * (1.0 + THETA_MIN_GAIN * (a != usable[0]))
+
+    theta = min(usable, key=cost) if made else usable[0]
     return theta, [r for a, r in made if a == theta]
 
 

@@ -174,7 +174,7 @@ def test_nest_keeps_locked_pieces_and_set_ids(base):
 
 def test_impossible_limits_are_explained(base):
     view = until(start(base, request(settings={"tableLength": 50})), lambda v: v["state"] in server.DONE)
-    assert view["state"] == "failed" and "giới hạn" in view["error"]
+    assert view["state"] == "failed" and "Hãy tăng chiều dài bàn cắt" in view["error"]
 
 
 def test_hostile_requests(base):
@@ -189,3 +189,20 @@ def test_hostile_requests(base):
                 assert r.read() == (server.WEB / "index.html").read_bytes()
         except HTTPError as e:
             assert e.code == 404
+
+
+def test_impossible_limits_are_explained_in_plain_vietnamese():
+    from finals_api.bridge import why_failed, why_impossible
+    from finals_core.schema import Limits, Marker, load_instance
+    inst = load_instance({"W": 400, "order": {"M": 5}, "pieces": [
+        {"id": "than", "size": "M", "quantity": 1, "vertices": [[0, 0], [1000, 0], [1000, 480], [0, 480]]}]}, "x")
+    assert "than cỡ M" in why_impossible(inst, Limits()) and "khổ vải 400 mm" in why_impossible(inst, Limits())
+    wide = load_instance({"W": 1450, "order": {"M": 5}, "pieces": [
+        {"id": "than", "size": "M", "quantity": 1, "vertices": [[0, 0], [1000, 0], [1000, 480], [0, 480]]}]}, "x")
+    assert why_impossible(wide, Limits()) is None and why_impossible(wide, Limits(max_table_len=900)) is None   # turned by 90
+    assert "bàn cắt 450 mm" in why_impossible(wide, Limits(max_table_len=450))
+    from finals_core.schema import make_placement
+    one = Marker(1, {"M": 1}, [5], [make_placement(wide.piece("M", "than"), 0, 0.0, 0.0, marker_id=1, set_id=1)])
+    text = why_failed(wide, Limits(max_table_len=900), [one])
+    assert "một bộ cỡ M" in text and "1.000 mm" in text
+    assert not any(w in text for w in ("limit", "max_", "outside"))

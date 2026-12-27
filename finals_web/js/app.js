@@ -73,7 +73,7 @@ function useInput(input, name) {
   const ids = new Set(types.map((type) => type.id));
   $("facts").replaceChildren(...[["Khổ vải theo tệp", `${vi(problem.W)} mm`], ["Chi tiết mỗi bộ", `${sum(types.filter((type) => type.size === sizes[0]).map((type) => type.quantity))} (${ids.size} loại)`]]
     .flatMap(([term, value]) => [element("dt", term), element("dd", value)]));
-  $("fabricWidth").placeholder = `Theo tệp: ${problem.W}`;
+  lockWidth(true);
   $("order").innerHTML = `<tr><th>Cỡ</th>${sizes.map((size) => `<th>${dot(size)}${size}</th>`).join("")}<th>Tổng</th></tr>` +
     `<tr><th>Số lượng</th>${sizes.map((size) => `<td>${vi(order[size])}</td>`).join("")}<td>${vi(sum(sizes.map((size) => order[size])))}</td></tr>`;
   $("legend").innerHTML = sizes.map((size) => `<li>${dot(size)}${size}</li>`).join("");
@@ -138,7 +138,15 @@ function readSettings() {
   return { ...Object.fromEntries(limits), theta: null, mode: currentMode(), angles: { ...state.angles } };
 }
 
-/** Rập của đơn hàng với khổ vải nhập trên trang; để trống thì theo tệp. */
+/** Đề quy định khổ vải cố định theo dữ liệu, nên ô này khóa sẵn; chỉ mở khi khách đưa cây vải khổ khác. */
+function lockWidth(locked) {
+  const field = $("fabricWidth");
+  field.readOnly = locked;
+  if (locked) field.value = state.problem.W;
+  $("unlockWidth").textContent = locked ? "Khách yêu cầu khổ khác" : "Dùng lại khổ trong tệp";
+}
+
+/** Rập của đơn hàng với khổ vải đang dùng; để trống thì theo tệp. */
 function problemNow() {
   const field = $("fabricWidth");
   if (field.validity.badInput) throw new Error("Khổ vải phải là một số.");
@@ -378,7 +386,7 @@ function renderHints() {
   const { run, view: problem } = state;
   const proposed = run?.wholeOrder && run.seconds != null ? proposedLimits(problem, run.plan.markers) : null;
   $("thetaHint").textContent = run ? `Góc gốc phần mềm chọn: ${degrees(problem.theta)}.` : "Phần mềm tự chọn góc gốc ít tốn vải nhất.";
-  $("fabricWidthHint").textContent = run ? `Đã theo: ${vi(problem.W)}` : "";
+  $("fabricWidthHint").textContent = run ? `Đã theo: ${vi(problem.W)}` : "Theo tệp dữ liệu";
   for (const id of Object.keys(LIMITS)) {
     $(`${id}Hint`).textContent = !proposed ? "" : run.settings[id] ? `Đã theo: ${vi(run.settings[id])}` : `Đề xuất: ${vi(proposed[id])}`;
   }
@@ -738,6 +746,11 @@ $("pasteBox").addEventListener("submit", (event) => {
 });
 $("modes").addEventListener("change", renderTypes);
 $("pieceSizes").addEventListener("change", ({ target }) => { state.size = target.value; renderTypes(); });
+
+$("unlockWidth").addEventListener("click", () => {
+  lockWidth(!$("fabricWidth").readOnly);
+  if (!$("fabricWidth").readOnly) $("fabricWidth").select();
+});
 
 $("solve").addEventListener("click", () => guarded("solveError", async () => {
   try {

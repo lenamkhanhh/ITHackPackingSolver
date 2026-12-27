@@ -16,7 +16,7 @@ from finals_core import nesting
 from finals_core.pipeline import THETA_SHARE, choose_theta, nest_single_marker, solve_order
 from finals_core.schema import Marker, rotate_instance, size_sort_key
 
-from .bridge import Request, RequestError, marker_to_renest, parse_request, web_piece, web_plan
+from .bridge import Request, RequestError, marker_to_renest, parse_request, web_piece, web_plan, why_failed, why_impossible
 
 _LOCK = threading.Lock()
 _OUT = sys.stdout
@@ -52,8 +52,8 @@ def solve(req: Request) -> None:
                       custom_piece_angles=req.angles, progress=listen, stop=STOP,
                       start=req.start)
     if not res.best.valid:
-        why = "; ".join(res.best.check.get("violations", [])[:2])
-        raise RequestError(f"Không tìm được kế hoạch đúng mọi giới hạn đã nhập. Hãy nới giới hạn. ({why})")
+        print("no valid plan: " + "; ".join(res.best.check.get("violations", [])[:4]), file=sys.stderr)
+        raise RequestError(why_failed(req.instance, req.limits, res.best.solution.markers))
     send({"event": "done", "plans": [web_plan(req.instance, req.theta, p.strategy, p.solution.markers) for p in res.plans]})
 
 
@@ -104,6 +104,8 @@ def main() -> int:
     try:
         req = parse_request(json.loads(sys.stdin.readline()))
         threading.Thread(target=lambda: sys.stdin.readline().strip() == "finish" and STOP.set(), daemon=True).start()
+        if req.task == "solve" and (why := why_impossible(req.instance, req.limits)):
+            raise RequestError(why)
         if req.find_theta:
             find_theta(req)
         {"solve": solve, "nest": nest}[req.task](req)

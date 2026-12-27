@@ -47,7 +47,7 @@ SEED_SPREAD = 0.009              # relative spread of the length between seeds, 
 FIRST_SHARE = 0.12               # at most this part of the affordable nests goes to the fixed first ratios
 OPTIMISM = 0.3                   # how many model errors shorter than predicted a ratio never nested may turn out
 EXPLORE_UNTIL = 0.65             # share of the search time in which ratios never nested may start
-MIN_PLANS = 3
+MIN_PLANS = 4                    # one more than the statement asks: the finished plan may come to equal another one
 STALE_NESTS = 60                 # the search may stop early after this many nests without a gain
 FRESH_NESTS = 6                  # nests from scratch before a ratio starts continuing its best layouts ...
 FRESH_EVERY = 6                  # ... and then one of this many still starts from scratch
@@ -498,11 +498,20 @@ class Search:
         add(self.plan({k: L for k, L in have.items() if sum(c for _, c in k) <= 4}, marker_cost=0.003 * self.ideal,
                       gap=2e-3), "balanced_factory")
         add(self.plan({k: L for k, L in have.items() if len(k) == 1}), "single_size_baseline")
-        rest = dict(have)
-        while len(out) < MIN_PLANS and self.incumbent is not None:
-            plan = self.plan(rest, name="alternative")
-            if plan is None:
+        # Too few: do without one ratio at a time, starting with those of the plans found so far. On a short table the
+        # pool may hold little more than the single sets, and then only the tables can differ: half as many plies each.
+        tried: set[tuple] = set()
+        while len(out) < MIN_PLANS:
+            key = next((m.column.key for plan, _ in out for m in plan.markers if m.column.key not in tried), None)
+            if key is None:
                 break
-            add(plan, f"alternative_{len(out)}")
-            rest.pop(max(plan.markers, key=lambda m: m.plies * m.est_len).column.key, None)
+            tried.add(key)
+            add(self.plan({k: L for k, L in have.items() if k != key}, seconds=0.3), f"alternative_{len(out)}")
+        cap = self.run.eff.max_plies or 0
+        while out and len(out) < MIN_PLANS and cap > 1:
+            cap = (cap + 1) // 2
+            if any(h > cap for m in out[0][0].markers for h in m.spreads):
+                plan = replace(out[0][0], markers=[replace(m, spreads=split_spreads(m.plies, cap)) for m in out[0][0].markers])
+                plan.strategy = f"alternative_{len(out)}" if any(n == "low_tables" for _, n in out) else "low_tables"
+                out.append((plan, plan.strategy))
         return out

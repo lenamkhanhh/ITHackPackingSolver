@@ -21,6 +21,7 @@ PLAN_NAMES = {
     "min_markers": "Ít sơ đồ",
     "balanced_factory": "Sơ đồ ngắn, dễ trải",
     "single_size_baseline": "Mỗi sơ đồ một cỡ",
+    "low_tables": "Bàn ít lớp, dễ cắt",
 }
 MAX_PIECES, MAX_VERTICES, MAX_SETS = 400, 1000, 60
 SECONDS = {"solve": (10.0, 240.0, 240.0), "nest": (3.0, 60.0, 30.0)}     # shortest, longest, default
@@ -108,6 +109,37 @@ def parse_request(body: Any) -> Request:
                    {str(k): int(a) for k, a in angles.items()} if angles and mode == "free_180" else None,
                    float(seconds), [dict(s) for s in sets], list(locked), list(others),
                    find_theta)
+
+
+def _mm(value: float) -> str:
+    return f"{math.ceil(value - 1e-6):,}".replace(",", ".") + " mm"
+
+
+def why_impossible(instance: Instance, limits: Limits) -> str | None:
+    """A piece that fits neither along nor across the fabric: no search can help. The advice for the user, or None."""
+    W, table = instance.W, limits.max_table_len or math.inf
+    boxes = [(p, p.bbox[2] - p.bbox[0], p.bbox[3] - p.bbox[1]) for s in instance.sizes() for p in instance.pieces_of(s)]
+    if any(all(h <= W and w <= table for _, w, h in turned)
+           for turned in (boxes, [(p, h, w) for p, w, h in boxes])):
+        return None
+    piece, w, h = max(boxes, key=lambda b: (min(b[1], b[2]) > W, max(b[1], b[2])))
+    size = f"Chi tiết {piece.id} cỡ {piece.size} có kích thước {_mm(w)} × {_mm(h)}"
+    if min(w, h) > W:
+        return f"{size}, không đặt lọt khổ vải {_mm(W)}. Cần khổ vải rộng hơn."
+    if table == math.inf:
+        return f"{size}. Các chi tiết của đơn này không cùng đặt lọt khổ vải {_mm(W)}. Cần khổ vải rộng hơn."
+    return f"{size}. Các chi tiết của đơn này không cùng đặt lọt khổ vải {_mm(W)} và bàn cắt {_mm(table)}. Hãy tăng chiều dài bàn cắt."
+
+
+def why_failed(instance: Instance, limits: Limits, markers: Iterable[Marker]) -> str:
+    """The search found no valid plan. `markers`: those of the closest plan."""
+    table = limits.max_table_len
+    single = [m for m in markers if sum(m.ratio.values()) == 1 and table and m.length > table]
+    if single:
+        m = max(single, key=lambda m: m.length)
+        return (f"Bàn cắt {_mm(table)} quá ngắn: riêng một bộ cỡ {next(iter(m.ratio))} đã cần khoảng {_mm(m.length)}. "
+                f"Hãy đặt chiều dài bàn cắt từ {_mm(m.length)} trở lên.")
+    return "Chưa tìm được kế hoạch nào đúng mọi giới hạn đã nhập. Hãy tăng chiều dài bàn cắt hoặc bỏ bớt giới hạn."
 
 
 def web_piece(instance: Instance, p: Placement, set_id: int) -> dict[str, Any]:

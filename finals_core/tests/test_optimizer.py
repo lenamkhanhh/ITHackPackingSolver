@@ -142,8 +142,7 @@ def test_stop_returns_complete_plans_at_once(monkeypatch):
 def test_finished_plan_is_valid_and_never_longer(fake_engine):
     inst = order({"S": 60, "M": 90, "L": 45})
     res = solve(inst, "bundle_one_way", budget=5.0, slp=True)
-    plain = next(p for p in res.plans if p.strategy == "max_efficiency")
-    assert res.best.fabric_mm <= plain.fabric_mm + 1e-6
+    assert res.best.fabric_mm <= min(p.fabric_mm for p in res.plans) + 1e-6
     assert check_solution(inst, res.best.solution.to_output_json(), "bundle_one_way").ok
 
 
@@ -242,6 +241,23 @@ def test_tiny_kits_keep_the_old_directions(monkeypatch):
     key = search.first_ratios()[0]
     assert search.max_sets > optimizer.SETS_RANGE[1]
     assert search.make_task(key).bundle_k == optimizer.phase_variants(dict(key), 4)[0]
+
+
+@pytest.mark.parametrize("quantities, limits", [({"S": 13, "M": 29, "XL": 5}, Limits(max_sets=1)),
+                                                ({"S": 40, "M": 60}, Limits(max_table_len=420.0)), ({"M": 30}, None)])
+def test_three_really_different_plans(fake_engine, quantities, limits):
+    """The finished plan used to be counted beside the plan it was made from."""
+    res = solve(order(quantities), "free_180", limits, budget=4.0, slp=True)
+    assert len({pipeline.plan_shape(p) for p in res.plans}) == len(res.plans) >= 3
+    assert all(p.valid for p in res.plans)
+
+
+def test_angle_respects_a_short_table(fake_engine):
+    """Four of these sets need a longer table. Alone, a set fits on 350 mm of table only when turned by 90 degrees."""
+    bar = [[0, 0], [400, 0], [400, 150], [0, 150]]
+    inst = load_instance({"W": 500.0, "order": {"M": 40}, "pieces": [{"id": "bar", "size": "M", "quantity": 1, "vertices": bar}]}, "bars")
+    assert choose_theta(inst, "one_way", Limits(max_table_len=350.0), time_s=3.0, workers=4)[0] == 90.0
+    assert choose_theta(inst, "one_way", None, time_s=3.0, workers=4)[1]
 
 
 def test_engine_failure_still_gives_a_valid_plan(monkeypatch):
