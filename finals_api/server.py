@@ -368,6 +368,12 @@ class Handler(SimpleHTTPRequestHandler):
         self.reply(201, {"id": job.id})
 
 
+class Server(ThreadingHTTPServer):
+    # The default backlog of 5 refuses connections when a tunnel opens one per file of the page: 502, a page that never loads.
+    request_queue_size = 128
+    daemon_threads = True
+
+
 def keep_awake() -> None:
     """Stop Windows from sleeping while the server runs."""
     if os.name == "nt":
@@ -382,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     jobs = Jobs()
-    server = ThreadingHTTPServer(("127.0.0.1", a.port), partial(Handler, jobs=jobs))
+    server = Server(("127.0.0.1", a.port), partial(Handler, jobs=jobs))
     keep_awake()
     print(f"Mở http://127.0.0.1:{a.port}/ban-cat.html", flush=True)
     try:

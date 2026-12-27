@@ -1,9 +1,9 @@
 """The bridge without HTTP, then the whole path: page request -> server -> worker process -> page data."""
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 import gzip
-from http.server import ThreadingHTTPServer
 from dataclasses import replace
 import json
 import threading
@@ -98,7 +98,7 @@ def test_renest_keeps_locks_and_never_makes_a_good_marker_longer():
 @pytest.fixture(scope="module")
 def base():
     jobs = server.Jobs()
-    httpd = ThreadingHTTPServer(("127.0.0.1", 0), partial(server.Handler, jobs=jobs))
+    httpd = server.Server(("127.0.0.1", 0), partial(server.Handler, jobs=jobs))
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{httpd.server_port}"
     for job in list(jobs.jobs.values()):
@@ -295,3 +295,10 @@ def test_impossible_limits_are_explained_in_plain_vietnamese():
     text = why_failed(wide, Limits(max_table_len=900), [one])
     assert "một bộ cỡ M" in text and "1.000 mm" in text
     assert not any(w in text for w in ("limit", "max_", "outside"))
+
+
+def test_a_page_opened_through_a_tunnel_gets_every_file(base):
+    """A tunnel opens many connections at once; none may be refused."""
+    with ThreadPoolExecutor(60) as pool:
+        got = list(pool.map(lambda _: urlopen(f"{base}/js/plan.js", timeout=15).status, range(200)))
+    assert got == [200] * 200
