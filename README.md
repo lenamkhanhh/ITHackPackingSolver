@@ -1,100 +1,117 @@
-# BOLT · Giác sơ đồ và lập kế hoạch cắt
+# BOLT
 
-**Vòng chung kết IT Hackathon 2026 · Khô Gà Xé Sợi**
+**Phần mềm giác sơ đồ và lập kế hoạch cắt cho xưởng may.** Nhập đơn hàng và rập, nhận kế hoạch cắt đủ số lượng từng cỡ, ít vải nhất tìm được, sau tối đa 4 phút.
 
-Khách đặt 60 sản phẩm S và 30 sản phẩm M. Nếu xếp được 2 bộ S và 1 bộ M trên một lớp vải, xưởng có thể trải 30 lớp rồi cắt cùng lúc. Nhưng một cách chia khác có thể tốn ít vải hơn. BOLT giải hai việc cùng nhau: chọn cách chia đơn hàng và tìm vị trí từng mảnh rập, sao cho cả đơn tốn ít vải nhất.
+![Màn hình bàn cắt: sơ đồ đã giác, diễn biến lượt tính và thiết lập đơn hàng](docs/images/ban-cat.jpg)
 
-[Cách thuật toán chạy](docs/THUAT_TOAN.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Trang web](finals_web/README.md) · [Tiến độ và số đo](docs/TIEN_DO.md) · [Nguồn và giấy phép](THIRD_PARTY.md)
+[Bắt đầu](#bắt-đầu) · [Cách dùng](#cách-dùng) · [Hiệu quả](#hiệu-quả-đã-đo) · [Kiến trúc](docs/ARCHITECTURE.md) · [Thuật toán](docs/THUAT_TOAN.md) · [Khai báo và giấy phép](#khai-báo)
 
-## Cài đặt (Windows, Python 3.13)
+## Vì sao cần BOLT
 
-Mở PowerShell tại thư mục gốc của kho mã:
+Vải là chi phí lớn của một đơn hàng may. Người lập kế hoạch phải trả lời hai câu hỏi cùng lúc: ghép những cỡ nào trên một sơ đồ, và xếp các mảnh rập ra sao. Tách hai việc này dễ dẫn đến sơ đồ khít nhưng cả đơn lại tốn vải.
+
+BOLT giải cả hai trong một vòng tính, rồi đưa ra nhiều phương án để xưởng chọn theo điều kiện thực tế.
+
+| Xưởng cần | BOLT làm |
+|---|---|
+| Tiết kiệm vải | Tối ưu tổng mét vải của **cả đơn**, không chỉ một sơ đồ |
+| Cắt đúng đơn | Đúng số lượng từng cỡ, không thừa, không thiếu |
+| Theo điều kiện xưởng | Giới hạn chiều dài bàn, số lớp mỗi bàn trải, số bộ mỗi sơ đồ |
+| Dễ quyết định | So sánh ít vải nhất, ít sơ đồ, ít lớp vải |
+| Giữ quyền kiểm soát | Kéo, xoay, khóa mảnh, rồi giác lại phần còn lại |
+| Kết quả tin được | Mọi phương án đều qua kiểm tra chồng lấn, biên vải, chiều xoay và số lượng |
+
+## Bắt đầu
+
+Cần Windows và Python 3.13. Mở PowerShell tại thư mục gốc:
 
 ```powershell
 py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.lock.txt
-```
-
-Động cơ giác biên dịch sẵn trong `engine/` tự bật khi chạy Python 3.13 trên Windows và CPU có AVX2. Máy khác dùng bản `spyrrow` từ PyPI, chậm hơn khoảng một nửa.
-
-## Chạy
-
-```powershell
 powershell -ExecutionPolicy Bypass -File .\chay-web.ps1
 ```
 
-Mở <http://127.0.0.1:8151/ban-cat.html>. Nếu máy có `cloudflared`, lệnh trên in thêm địa chỉ công khai để người khác mở từ ngoài. Chưa có thì cài bằng `winget install Cloudflare.cloudflared`. Nhấn Ctrl+C để dừng.
+Mở <http://127.0.0.1:8151/ban-cat.html>. Nhấn Ctrl+C để dừng.
 
-Chỉ cần chạy trên máy này thì dùng `.venv\Scripts\python.exe -m finals_api`. Máy chủ chỉ nghe trên `127.0.0.1` và giữ máy không ngủ. Mỗi đơn tính tối đa 4 phút, dừng sớm vẫn lấy được phương án tốt nhất đã có.
+- **Chia sẻ ra ngoài:** nếu máy có `cloudflared`, lệnh trên in thêm một địa chỉ công khai. Cài bằng `winget install Cloudflare.cloudflared`.
+- **Tốc độ:** động cơ biên dịch sẵn tự bật trên CPU có AVX2. Máy khác dùng bản PyPI, chậm hơn khoảng một nửa.
 
-## Dùng thử
+## Cách dùng
 
-1. Chọn một đơn mẫu, mở tệp JSON hoặc dán JSON.
-2. Chọn chiều hướng giác. Góc gốc chung của cả đơn do phần mềm tự chọn.
+1. **Chọn đơn hàng.** Dùng đơn mẫu, mở tệp JSON hoặc dán JSON.
+2. **Chọn chiều hướng giác:** tất cả một chiều, mỗi bộ một chiều, hoặc tự do 180° cho từng chi tiết.
+3. **Nhập giới hạn của xưởng.** Ô để trống thì phần mềm đề xuất. Khổ vải lấy từ tệp; bấm "Khách yêu cầu khổ khác" khi cây vải thực tế khác khổ.
+4. **Lập kế hoạch cắt.** Xem kết quả tốt dần theo thời gian, dừng lúc nào cũng giữ được phương án tốt nhất.
+5. **So sánh và chỉnh.** Chọn phương án, sửa tay nếu cần.
+6. **Xuất** JSON kết quả và báo cáo in được, đủ 8 chỉ tiêu.
 
-| Chế độ | Ý nghĩa |
-|---|---|
-| Tất cả 1 chiều | Mọi chi tiết cùng một hướng |
-| Mỗi bộ 1 chiều | Cả bộ cùng hướng, từng bộ có thể quay 180° |
-| Tự do 180° | Từng chi tiết ở 0° hoặc 180°, đặt riêng được |
+Ví dụ thật, đơn 44720 (530 sản phẩm), bàn 6 m, tối đa 80 lớp, dừng ở giây 60:
 
-3. Nhập giới hạn: số lớp tối đa, số bộ mỗi sơ đồ, chiều dài bàn cắt. Ô để trống thì phần mềm đề xuất. **Khổ vải khóa theo tệp**; bấm "Khách yêu cầu khổ khác" để mở khóa.
-4. Bấm **Lập kế hoạch cắt**, rồi so sánh các phương án:
+| Phương án | Sơ đồ | Bàn trải | Tổng vải | Hiệu suất |
+|---|---:|---:|---:|---:|
+| Ít vải nhất | 7 | 8 | 702,29 m | 85,81 % |
+| **Ít sơ đồ** | **5** | **6** | 702,44 m | 85,80 % |
 
-| Phương án | Ưu tiên |
-|---|---|
-| Ít vải nhất | Tổng mét vải nhỏ nhất |
-| Ít sơ đồ | Ít sơ đồ khác nhau phải chuẩn bị |
-| Ít lớp vải | Ít lớp phải trải |
+Bớt 2 sơ đồ và 2 bàn trải, chỉ thêm 15 cm vải.
 
-Có đơn hai mục tiêu cho cùng một kế hoạch. Khi đó phần mềm thay bằng phương án khác, ví dụ "Bàn ít lớp, dễ cắt".
+## Hiệu quả đã đo
 
-5. Kéo, xoay, khóa mảnh hoặc giác lại phần chưa khóa, rồi xuất JSON kết quả và báo cáo.
+Hiệu suất là diện tích rập chia diện tích vải của cả đơn. Mỗi lượt 240 giây, 4 CPU.
 
-Mỗi yêu cầu nhận tối đa 5 MB, 400 mục chi tiết, 1000 đỉnh mỗi chi tiết. Cỡ hỗ trợ: S, M, L, XL.
+| Bộ đo | Hiệu suất | Hợp lệ |
+|---|---:|---:|
+| 10 đơn của ban tổ chức × 3 chế độ × 4 lượt, không giới hạn | **86,46 %** | 120/120 |
+| 10 đơn ngẫu nhiên: bàn 3–6,75 m, tối đa 80 lớp, khổ 1300–1450 mm | **85,17 %** | 10/10 |
 
-## Kiểm thử và dòng lệnh
+Dòng đầu đo trên bản `ad480898f`, dòng sau trên bản `7ec855036`. [Số từng lượt](finals_core/results/gha_final_10x3x4.json) · [Đơn có giới hạn](docs/lab/limits.md) · [Các hướng đã thử](docs/lab/optimizer.md)
+
+**Giới hạn cần biết:** đây là tìm kiếm heuristic, không chứng minh được lời giải là tối ưu tuyệt đối. Rập ống thuôn giác một chiều vẫn khó, có đơn dưới 80 %. Kết quả giảm khi máy đang chạy việc nặng khác. Mỗi lúc máy chủ tính một đơn, các đơn sau xếp hàng.
+
+## Dành cho kỹ thuật
+
+```text
+finals_web/    Giao diện web, không cần bước build
+finals_api/    Máy chủ, hàng đợi và tiến trình tính
+finals_core/   Phối cỡ, giác sơ đồ, kiểm tra kết quả
+engine/        Động cơ giác biên dịch sẵn
+finals_data/   Dữ liệu mẫu
+experiments/   Mã đo và phần mã dùng lại
+docs/          Kiến trúc, thuật toán, số đo
+```
+
+Chạy từ dòng lệnh và kiểm tra độc lập kết quả:
+
+```powershell
+.venv\Scripts\python.exe -m finals_core.pipeline finals_data/228.json --mode free_180 --profile max --theta 0 --max-plies 80 --max-table-len 6000 --out OUT.json --report REPORT.json
+.venv\Scripts\python.exe -m finals_core.checker finals_data/228.json OUT.json --mode free_180 --max-plies 80 --max-table-len 6000
+```
+
+Kiểm thử (phần web cần Node 22 trở lên):
 
 ```powershell
 .venv\Scripts\python.exe -m pytest -q
 cd finals_web; node --test; cd ..
 ```
 
-Kiểm thử web cần Node 22 trở lên, không phải cài gói nào.
+**Dữ liệu của khách:** máy chủ chỉ nghe trên máy này, không gọi dịch vụ AI, không lưu rập ra đĩa. Kết quả nằm trong bộ nhớ và mất khi tắt máy chủ. Khi mở địa chỉ công khai, ai có địa chỉ đều dùng được phần mềm.
 
-```powershell
-.venv\Scripts\python.exe -m finals_core.pipeline finals_data/228.json --mode free_180 --profile max --max-plies 50 --max-sets 6 --max-table-len 8000 --out OUT.json --report REPORT.json
-.venv\Scripts\python.exe -m finals_core.checker finals_data/228.json OUT.json --mode free_180 --max-plies 50 --max-sets 6 --max-table-len 8000
-```
+## Đội ngũ
 
-Ba chế độ trên dòng lệnh là `one_way`, `bundle_one_way`, `free_180`. `OUT.json` là tệp kết quả theo đề, `REPORT.json` giải thích phương án.
+**Khô Gà Xé Sợi**, IT Hackathon 2026: Lê Trung Vinh, Nguyễn Chí Thành, Lê Nam Khánh, Hong Dao Kiệt. MSSV ghi ở chân trang web và trong báo cáo.
 
-## Kết quả đã đo
+## Khai báo
 
-Bản `ad480898f`, 10 bộ dữ liệu × 3 chế độ × 4 lượt, 240 giây, 4 CPU: **86,46 %** khi tự chọn góc, 120/120 lượt hợp lệ. Hiệu suất là tổng diện tích rập chia tổng diện tích vải. [Số từng lượt](finals_core/results/gha_final_10x3x4.json) · [Cách đo và các hướng đã thử](docs/lab/optimizer.md)
+Theo Điều 9 và 10 của thể lệ.
 
-## Khai báo theo Điều 9 và 10 của thể lệ
+**Công cụ AI.** Claude Code (Claude Opus 5.5 và Opus 5.6) viết và sửa mã, viết kiểm thử, đo, phân tích và soạn tài liệu theo yêu cầu của đội. Sản phẩm **không gọi mô hình AI và không dùng học máy** khi chạy.
 
-### Công cụ AI
-
-| Công cụ | Phạm vi | Mục đích |
-|---|---|---|
-| Claude Code (Claude Opus 5.5 và Opus 5.6) | `finals_core`, `finals_api`, `finals_web`, `engine`, kiểm thử, công cụ đo, tài liệu | Viết và sửa mã, viết kiểm thử, đo và phân tích, soạn tài liệu theo yêu cầu của đội |
-
-[docs/CODEX.md](docs/CODEX.md) là bảng chia việc soạn cho các phiên Codex.
-
-AI chỉ dùng khi phát triển. **Sản phẩm không gọi mô hình AI và không dùng học máy** lúc chạy: phương án do tìm kiếm và tối ưu hóa tạo ra. Người dùng xem, chỉnh tay và chọn phương án; mọi phương án đều được trang kiểm tra lại.
-
-### Mã có trước giờ thi
+**Mã có trước giờ thi:**
 
 | Phần | Nguồn |
 |---|---|
-| Phông chữ, màu, bố cục trong `finals_web/style.css`; cảnh vải 3D `finals_web/js/cloth.js`; cách kể chuyện theo thanh cuộn | Sản phẩm vòng loại của đội, [xep-rap-song-song](https://github.com/VinhTg/xep-rap-song-song) |
-| Bộ dịch chuyển mảnh `experiments/bolt_z300/slp_compact.py`, lõi có gọi | Mã vòng loại của đội, commit `32e914eda` ngày 23/12/2026 |
-| Công cụ chạy đo `tools/gha_orchestrator` | Đội viết ngày 22/12/2026, không thuộc sản phẩm chạy |
+| Phông chữ, màu, bố cục, cảnh vải 3D `finals_web/js/cloth.js`, cách kể chuyện theo thanh cuộn | Sản phẩm vòng loại của đội, [xep-rap-song-song](https://github.com/VinhTg/xep-rap-song-song) |
+| `experiments/bolt_z300/slp_compact.py`, lõi có gọi | Mã vòng loại của đội, commit `32e914eda` ngày 23/12/2026 |
 
-Kho mã này có lịch sử từ vòng loại. `finals_core`, `finals_api` và `finals_web` bắt đầu từ ngày 26/12/2026.
+Kho mã có lịch sử từ vòng loại. `finals_core`, `finals_api` và `finals_web` bắt đầu từ ngày 26/12/2026.
 
-### Thư viện và dữ liệu
-
-Danh sách thư viện, phông chữ và giấy phép nằm ở [THIRD_PARTY.md](THIRD_PARTY.md). Dữ liệu là [dataset-FinalHackathon](https://github.com/miqua2308/dataset-FinalHackathon/tree/988dae4f34e2b957d261f9e8d6a05b55343dd400) của ban tổ chức, [mô tả từng đơn](finals_data/README.md).
+**Thư viện, động cơ, phông chữ và dữ liệu:** [THIRD_PARTY.md](THIRD_PARTY.md). Dữ liệu mẫu là [dataset-FinalHackathon](https://github.com/miqua2308/dataset-FinalHackathon/tree/988dae4f34e2b957d261f9e8d6a05b55343dd400) của ban tổ chức.

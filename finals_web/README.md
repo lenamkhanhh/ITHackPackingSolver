@@ -6,7 +6,7 @@ Web app vòng chung kết IT Hackathon 2026 của đội **Khô Gà Xé Sợi**.
 
 ## Chạy
 
-Chạy từ gốc repo, sau khi [cài đặt](../README.md#cài-đặt-windows-python-313):
+Chạy từ gốc repo, sau khi [cài đặt](../README.md#bắt-đầu):
 
 ```powershell
 .venv\Scripts\python.exe -m finals_api
@@ -68,4 +68,4 @@ Trang luôn chấm lại mọi phương án bằng `check()` trong `js/plan.js`,
 - Vải, bìa rập, phấn, da và chỉ trong `js/fabric.js` vẽ bằng mã, không dùng ảnh ngoài.
 - Thư viện: [three.js](https://threejs.org) (MIT). Phông: Bricolage Grotesque và Shrikhand VN (OFL). Giấy phép kèm trong `vendor/` và `fonts/`.
 - Dữ liệu: [dataset-FinalHackathon](https://github.com/miqua2308/dataset-FinalHackathon) của ban tổ chức, bản `988dae4`.
-- AI (khai báo đầy đủ ở [README gốc](../README.md#công-cụ-ai)): Claude Code viết phần lớn mã giao diện, trang giới thiệu, bộ kiểm tra, bộ xếp tạm và bài kiểm tra theo yêu cầu của đội.
+- AI (khai báo đầy đủ ở [README gốc](../README.md#khai-báo)): Claude Code viết phần lớn mã giao diện, trang giới thiệu, bộ kiểm tra, bộ xếp tạm và bài kiểm tra theo yêu cầu của đội.

@@ -40,6 +40,6 @@ Thuật toán giác nền là của các tác giả trên. Đội biên dịch l
 
 - Giao diện và cảnh vải 3D lấy từ sản phẩm vòng loại [xep-rap-song-song](https://github.com/VinhTg/xep-rap-song-song).
 - [Bộ dịch chuyển SLP](experiments/bolt_z300/slp_compact.py) lấy từ mã vòng loại. Nguồn của vòng loại ghi trong [bản lưu THIRD_PARTY](https://github.com/lenamkhanhh/ITHackPackingSolver/blob/0b1619c513c4eea7411e2758d5acc3956b2c23f5/THIRD_PARTY.md).
-- Phạm vi đầy đủ: [phần khai báo trong README](README.md#khai-báo-theo-điều-9-và-10-của-thể-lệ).
+- Phạm vi đầy đủ: [phần khai báo trong README](README.md#khai-báo).
 
 [Thư mục nghiên cứu](docs/RESEARCH.md) liệt kê tài liệu đã tham khảo.
