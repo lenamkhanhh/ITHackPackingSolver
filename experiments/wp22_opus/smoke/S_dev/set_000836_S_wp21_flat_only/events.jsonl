@@ -1,9 +1,0 @@
-{"t": 0.64, "event": "start", "version": "bolt_z_wallpaper_wp21_flat_only", "variant": "wp21_flat_only", "mode": "S", "budget_s": 60.0, "seed": 42, "workers": 3, "L": 6000, "W": 1500, "rotated": false, "types": 6, "per_set": 15, "ub": 37, "guess": 4, "k_p1": null, "k_p2": null, "use_optcut": false, "expl_pin": false, "use_direct_smalln": false, "tilt_deg": 0.0}
-{"t": 0.656, "event": "incumbent", "n": 0, "u": 0.0, "source": "empty_fallback", "gap_lb": null, "jittered": false}
-{"t": 0.937, "event": "incumbent", "n": 14, "u": 0.3715, "source": "dp_quick1", "gap_lb": 1.010096, "jittered": false}
-{"t": 0.937, "event": "dp_eval", "stage": "quick1", "best_n": 14, "p1_rho": null, "p2_rho": null, "flat_rho": 0.37906, "next_n": 15, "next_len": 6301.34, "next_src": "all_quick1"}
-{"t": 16.328, "event": "phase1a_done", "sec": 15, "built_flat": 3, "p1_rho": null, "p2_rho": null, "flat_rho": 0.75012}
-{"t": 16.797, "event": "incumbent", "n": 28, "u": 0.743, "source": "dp_p1a", "gap_lb": 1.010064, "jittered": false}
-{"t": 16.797, "event": "dp_eval", "stage": "p1a", "best_n": 28, "p1_rho": null, "p2_rho": null, "flat_rho": 0.75012, "next_n": 29, "next_len": 6208.43, "next_src": "all_p1a"}
-{"t": 39.703, "event": "phase3_track_b", "iter": 1, "target_n": 29, "src": "all_p1a", "init_tiles": 7, "before": 6208.43, "after": 6096.66, "stages": [{"mode": "tb_grp3", "n_tiles": 3, "before": 6208.43, "after": 6112.21, "gain_mm": 96.21, "sec": 9}, {"mode": "tb_whole_fwd", "n_tiles": 1, "before": 6112.21, "after": 6096.66, "gain_mm": 15.56, "sec": 13}]}
-{"t": 39.703, "event": "done", "reason": "budget_complete", "best_n": 28, "best_source": "dp_p1a", "best_gap_lb": 1.010064, "best_next_len": 6096.66, "p1_best_rho": null, "p2_best_rho": null, "wall_s": 39.703}

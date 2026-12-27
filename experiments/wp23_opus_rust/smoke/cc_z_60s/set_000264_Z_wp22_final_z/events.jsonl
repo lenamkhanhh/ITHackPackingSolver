@@ -1,6 +1,0 @@
-{"t": 1.422, "event": "start", "version": "bolt_z_wallpaper_wp22_final_z", "variant": "wp22_final_z", "mode": "Z", "budget_s": 60.0, "seed": 4242, "workers": 3, "L": 6000, "W": 1500, "rotated": false, "types": 16, "per_set": 30, "ub": 11, "guess": 2, "k_p1": 1, "k_p2": 1, "use_optcut": true, "expl_pin": true, "use_direct_smalln": false, "tilt_deg": 0.0}
-{"t": 1.438, "event": "incumbent", "n": 0, "u": 0.0, "source": "empty_fallback", "gap_lb": null, "jittered": false}
-{"t": 3.344, "event": "incumbent", "n": 9, "u": 0.768683, "source": "dp_quick1", "gap_lb": 1.01004, "jittered": false}
-{"t": 3.344, "event": "dp_eval", "stage": "quick1", "best_n": 9, "p1_rho": null, "p2_rho": null, "flat_rho": 0.80273, "next_n": 10, "next_len": 6383.82, "next_src": "all_quick1"}
-{"t": 34.953, "event": "dp_eval", "stage": "p3w1", "best_n": 9, "p1_rho": 0.84602, "p2_rho": 0.86115, "flat_rho": 0.83838, "next_n": 10, "next_len": 6038.14, "next_src": "p2_unr_p3w1"}
-{"t": 34.953, "event": "done", "reason": "budget_complete", "best_n": 9, "best_source": "dp_quick1", "best_gap_lb": 1.01004, "best_next_len": 6038.14, "p1_best_rho": 0.84602, "p2_best_rho": 0.86115, "wall_s": 34.953}

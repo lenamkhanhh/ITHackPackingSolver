@@ -1,0 +1,1424 @@
+{
+ "meta": {
+  "tag": "max_c",
+  "profile": "max",
+  "preset": "base",
+  "modes": [
+   "one_way",
+   "bundle_one_way",
+   "free_180"
+  ],
+  "cases": [
+   "V3207-BLUE",
+   "232161",
+   "282626",
+   "44720",
+   "54304",
+   "PPJ-QJM-002-100CT",
+   "Z80252",
+   "9968",
+   "IN51"
+  ],
+  "options": {},
+  "limits": {
+   "max_plies": null,
+   "max_sets": null,
+   "max_table_len": null
+  },
+  "seed": 0,
+  "solver": "finals_core.pipeline",
+  "jobs": 1,
+  "git_sha": "cb2ab2a8",
+  "python": "3.13.17",
+  "cpu_count": 12,
+  "started": "2026-12-26 14:36:21",
+  "complete": false,
+  "time_budget_s": 240.0,
+  "margin_s": 60.0,
+  "free_ram_gb_at_start": 3.53,
+  "sweep_wall_s": 2084.6,
+  "max_parallel": 1
+ },
+ "rows": [
+  {
+   "case": "232161",
+   "mode": "one_way",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 898564688.442065,
+   "wall_s": 237.174,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 97,
+    "max_sets": 9,
+    "max_table_len": 5570.0
+   },
+   "effective_limits": {
+    "max_plies": 97,
+    "max_sets": 9,
+    "max_table_len": 5570.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\232161__one_way.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\232161__one_way.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\232161__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 5,
+   "n_spreads": 8,
+   "fabric_m": 705.951857,
+   "eta_pct": 84.8561,
+   "fabric_area_mm2": 1058927785.53,
+   "waste_m": 106.908731,
+   "processing_s": 234.82,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "M1-S1",
+     "efficiency_pct": 85.1074,
+     "length_m": 0.994454,
+     "plies": 385,
+     "fabric_m": 382.86482
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L5-S2-XL2",
+     "efficiency_pct": 84.7169,
+     "length_m": 5.076425,
+     "plies": 50,
+     "fabric_m": 253.821254
+    },
+    {
+     "marker_id": 3,
+     "ratio": "XL2",
+     "efficiency_pct": 83.8875,
+     "length_m": 1.277992,
+     "plies": 37,
+     "fabric_m": 47.285711
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L4-XL5",
+     "efficiency_pct": 84.2936,
+     "length_m": 5.471158,
+     "plies": 3,
+     "fabric_m": 16.413475
+    },
+    {
+     "marker_id": 5,
+     "ratio": "L3-XL6",
+     "efficiency_pct": 83.8028,
+     "length_m": 5.566597,
+     "plies": 1,
+     "fabric_m": 5.566597
+    }
+   ]
+  },
+  {
+   "case": "232161",
+   "mode": "bundle_one_way",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 898564688.442065,
+   "wall_s": 238.548,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 52,
+    "max_sets": 9,
+    "max_table_len": 4840.0
+   },
+   "effective_limits": {
+    "max_plies": 52,
+    "max_sets": 9,
+    "max_table_len": 4840.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\232161__bundle_one_way.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\232161__bundle_one_way.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\232161__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 6,
+   "n_spreads": 6,
+   "fabric_m": 701.688606,
+   "eta_pct": 85.3716,
+   "fabric_area_mm2": 1052532908.3880001,
+   "waste_m": 102.64548,
+   "processing_s": 235.009,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L2-M1-S4-XL2",
+     "efficiency_pct": 84.8543,
+     "length_m": 4.837921,
+     "plies": 52,
+     "fabric_m": 251.571885
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2-M4-S2-XL1",
+     "efficiency_pct": 85.8756,
+     "length_m": 4.743282,
+     "plies": 50,
+     "fabric_m": 237.164118
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L1-M3-S4-XL1",
+     "efficiency_pct": 85.5965,
+     "length_m": 4.632188,
+     "plies": 41,
+     "fabric_m": 189.919725
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L2",
+     "efficiency_pct": 82.6996,
+     "length_m": 1.167871,
+     "plies": 8,
+     "fabric_m": 9.342968
+    },
+    {
+     "marker_id": 5,
+     "ratio": "L2-M3-S4",
+     "efficiency_pct": 84.7944,
+     "length_m": 4.613352,
+     "plies": 2,
+     "fabric_m": 9.226704
+    },
+    {
+     "marker_id": 6,
+     "ratio": "M4-S5",
+     "efficiency_pct": 84.9702,
+     "length_m": 4.463206,
+     "plies": 1,
+     "fabric_m": 4.463206
+    }
+   ]
+  },
+  {
+   "case": "232161",
+   "mode": "free_180",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 898564688.442065,
+   "wall_s": 237.567,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 96,
+    "max_sets": 9,
+    "max_table_len": 5320.0
+   },
+   "effective_limits": {
+    "max_plies": 96,
+    "max_sets": 9,
+    "max_table_len": 5320.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\232161__free_180.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\232161__free_180.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\232161__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 6,
+   "n_spreads": 6,
+   "fabric_m": 690.12764,
+   "eta_pct": 86.8018,
+   "fabric_area_mm2": 1035191460.2459999,
+   "waste_m": 91.084515,
+   "processing_s": 234.935,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S5-XL1",
+     "efficiency_pct": 87.401,
+     "length_m": 4.499478,
+     "plies": 96,
+     "fabric_m": 431.949903
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L3-M5-XL1",
+     "efficiency_pct": 85.858,
+     "length_m": 4.870435,
+     "plies": 37,
+     "fabric_m": 180.206091
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L5-XL4",
+     "efficiency_pct": 85.8066,
+     "length_m": 5.312778,
+     "plies": 10,
+     "fabric_m": 53.12778
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L1-M1-S1-XL1",
+     "efficiency_pct": 86.0176,
+     "length_m": 2.168514,
+     "plies": 5,
+     "fabric_m": 10.842569
+    },
+    {
+     "marker_id": 5,
+     "ratio": "XL2",
+     "efficiency_pct": 84.4437,
+     "length_m": 1.269575,
+     "plies": 7,
+     "fabric_m": 8.887025
+    },
+    {
+     "marker_id": 6,
+     "ratio": "L3-M3-XL3",
+     "efficiency_pct": 85.5445,
+     "length_m": 5.114272,
+     "plies": 1,
+     "fabric_m": 5.114272
+    }
+   ]
+  },
+  {
+   "case": "282626",
+   "mode": "one_way",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 901986738.3907075,
+   "wall_s": 231.682,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 53,
+    "max_sets": 7,
+    "max_table_len": 7330.0
+   },
+   "effective_limits": {
+    "max_plies": 53,
+    "max_sets": 7,
+    "max_table_len": 7330.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\282626__one_way.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\282626__one_way.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\282626__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 6,
+   "n_spreads": 7,
+   "fabric_m": 675.403282,
+   "eta_pct": 89.0319,
+   "fabric_area_mm2": 1013104922.7765002,
+   "waste_m": 74.07879,
+   "processing_s": 229.439,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M1-S1-XL1",
+     "efficiency_pct": 89.4278,
+     "length_m": 4.303589,
+     "plies": 105,
+     "fabric_m": 451.876836
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L1-M3-S2",
+     "efficiency_pct": 88.4684,
+     "length_m": 6.224777,
+     "plies": 22,
+     "fabric_m": 136.945091
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L1-M2-S4",
+     "efficiency_pct": 88.285,
+     "length_m": 7.167262,
+     "plies": 9,
+     "fabric_m": 64.505354
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L2",
+     "efficiency_pct": 86.2057,
+     "length_m": 2.292095,
+     "plies": 6,
+     "fabric_m": 13.75257
+    },
+    {
+     "marker_id": 5,
+     "ratio": "L2-M1-S4",
+     "efficiency_pct": 87.2279,
+     "length_m": 7.326775,
+     "plies": 1,
+     "fabric_m": 7.326775
+    },
+    {
+     "marker_id": 6,
+     "ratio": "S1",
+     "efficiency_pct": 87.555,
+     "length_m": 0.996655,
+     "plies": 1,
+     "fabric_m": 0.996655
+    }
+   ]
+  },
+  {
+   "case": "282626",
+   "mode": "bundle_one_way",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 901986738.3907075,
+   "wall_s": 226.702,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 95,
+    "max_sets": 7,
+    "max_table_len": 7910.0
+   },
+   "effective_limits": {
+    "max_plies": 95,
+    "max_sets": 7,
+    "max_table_len": 7910.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\282626__bundle_one_way.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\282626__bundle_one_way.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\282626__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 4,
+   "n_spreads": 4,
+   "fabric_m": 663.616722,
+   "eta_pct": 90.6132,
+   "fabric_area_mm2": 995425083.5324998,
+   "waste_m": 62.29223,
+   "processing_s": 224.602,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M2-S2-XL1",
+     "efficiency_pct": 90.9351,
+     "length_m": 6.208622,
+     "plies": 95,
+     "fabric_m": 589.819113
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L6-XL1",
+     "efficiency_pct": 88.4262,
+     "length_m": 7.906245,
+     "plies": 9,
+     "fabric_m": 71.156201
+    },
+    {
+     "marker_id": 3,
+     "ratio": "XL1",
+     "efficiency_pct": 72.6237,
+     "length_m": 1.464314,
+     "plies": 1,
+     "fabric_m": 1.464314
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L1",
+     "efficiency_pct": 83.932,
+     "length_m": 1.177094,
+     "plies": 1,
+     "fabric_m": 1.177094
+    }
+   ]
+  },
+  {
+   "case": "282626",
+   "mode": "free_180",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 901986738.3907075,
+   "wall_s": 231.498,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 95,
+    "max_sets": 7,
+    "max_table_len": 7910.0
+   },
+   "effective_limits": {
+    "max_plies": 95,
+    "max_sets": 7,
+    "max_table_len": 7910.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\282626__free_180.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\282626__free_180.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\282626__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 6,
+   "n_spreads": 6,
+   "fabric_m": 662.172142,
+   "eta_pct": 90.8109,
+   "fabric_area_mm2": 993258212.5425001,
+   "waste_m": 60.847649,
+   "processing_s": 229.262,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M1-S2-XL1",
+     "efficiency_pct": 91.3599,
+     "length_m": 5.167722,
+     "plies": 95,
+     "fabric_m": 490.933614
+    },
+    {
+     "marker_id": 2,
+     "ratio": "M7",
+     "efficiency_pct": 89.9898,
+     "length_m": 7.192045,
+     "plies": 13,
+     "fabric_m": 93.496583
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L6-XL1",
+     "efficiency_pct": 88.4181,
+     "length_m": 7.906968,
+     "plies": 8,
+     "fabric_m": 63.255741
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L3-M4",
+     "efficiency_pct": 88.1807,
+     "length_m": 7.555197,
+     "plies": 1,
+     "fabric_m": 7.555197
+    },
+    {
+     "marker_id": 5,
+     "ratio": "L2",
+     "efficiency_pct": 89.1754,
+     "length_m": 2.215764,
+     "plies": 2,
+     "fabric_m": 4.431529
+    },
+    {
+     "marker_id": 6,
+     "ratio": "XL2",
+     "efficiency_pct": 85.0929,
+     "length_m": 2.499479,
+     "plies": 1,
+     "fabric_m": 2.499479
+    }
+   ]
+  },
+  {
+   "case": "44720",
+   "mode": "one_way",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 903989862.6933775,
+   "wall_s": 231.213,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 42,
+    "max_sets": 8,
+    "max_table_len": 10690.0
+   },
+   "effective_limits": {
+    "max_plies": 42,
+    "max_sets": 8,
+    "max_table_len": 10690.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\44720__one_way.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\44720__one_way.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\44720__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 7,
+   "n_spreads": 7,
+   "fabric_m": 691.289995,
+   "eta_pct": 87.179,
+   "fabric_area_mm2": 1036934993.1839998,
+   "waste_m": 88.630087,
+   "processing_s": 229.431,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L2-M3-S1-XL2",
+     "efficiency_pct": 87.2797,
+     "length_m": 10.681205,
+     "plies": 42,
+     "fabric_m": 448.610613
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L3-M2-S3",
+     "efficiency_pct": 86.2587,
+     "length_m": 10.332189,
+     "plies": 13,
+     "fabric_m": 134.318462
+    },
+    {
+     "marker_id": 3,
+     "ratio": "S2",
+     "efficiency_pct": 88.6047,
+     "length_m": 2.363103,
+     "plies": 37,
+     "fabric_m": 87.434805
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L1-M4-S3",
+     "efficiency_pct": 85.1411,
+     "length_m": 10.301011,
+     "plies": 1,
+     "fabric_m": 10.301011
+    },
+    {
+     "marker_id": 5,
+     "ratio": "L1-M1-S1-XL1",
+     "efficiency_pct": 86.0532,
+     "length_m": 5.379053,
+     "plies": 1,
+     "fabric_m": 5.379053
+    },
+    {
+     "marker_id": 6,
+     "ratio": "M1",
+     "efficiency_pct": 82.3254,
+     "length_m": 1.350411,
+     "plies": 2,
+     "fabric_m": 2.700822
+    },
+    {
+     "marker_id": 7,
+     "ratio": "M1-S1",
+     "efficiency_pct": 84.8113,
+     "length_m": 2.54523,
+     "plies": 1,
+     "fabric_m": 2.54523
+    }
+   ]
+  },
+  {
+   "case": "9968",
+   "mode": "one_way",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1390.0,
+   "order_area_mm2": 908354864.455915,
+   "wall_s": 234.719,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 80,
+    "max_sets": 8,
+    "max_table_len": 7980.0
+   },
+   "effective_limits": {
+    "max_plies": 80,
+    "max_sets": 8,
+    "max_table_len": 7980.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\9968__one_way.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\9968__one_way.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\9968__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 5,
+   "n_spreads": 5,
+   "fabric_m": 843.39463,
+   "eta_pct": 77.4836,
+   "fabric_area_mm2": 1172318536.2949197,
+   "waste_m": 189.901922,
+   "processing_s": 232.291,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L3-M1-S2-XL2",
+     "efficiency_pct": 77.7755,
+     "length_m": 7.891778,
+     "plies": 80,
+     "fabric_m": 631.34221
+    },
+    {
+     "marker_id": 2,
+     "ratio": "M6-S1-XL1",
+     "efficiency_pct": 76.7612,
+     "length_m": 7.687822,
+     "plies": 24,
+     "fabric_m": 184.507731
+    },
+    {
+     "marker_id": 3,
+     "ratio": "M5-S1-XL2",
+     "efficiency_pct": 75.5874,
+     "length_m": 7.972114,
+     "plies": 2,
+     "fabric_m": 15.944228
+    },
+    {
+     "marker_id": 4,
+     "ratio": "M6-XL2",
+     "efficiency_pct": 76.8587,
+     "length_m": 7.909718,
+     "plies": 1,
+     "fabric_m": 7.909718
+    },
+    {
+     "marker_id": 5,
+     "ratio": "S2",
+     "efficiency_pct": 73.1949,
+     "length_m": 1.845372,
+     "plies": 2,
+     "fabric_m": 3.690745
+    }
+   ]
+  },
+  {
+   "case": "9968",
+   "mode": "bundle_one_way",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1390.0,
+   "order_area_mm2": 908354864.455915,
+   "wall_s": 232.4,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 80,
+    "max_sets": 8,
+    "max_table_len": 7510.0
+   },
+   "effective_limits": {
+    "max_plies": 80,
+    "max_sets": 8,
+    "max_table_len": 7510.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\9968__bundle_one_way.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\9968__bundle_one_way.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\9968__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 6,
+   "n_spreads": 6,
+   "fabric_m": 803.780383,
+   "eta_pct": 81.3024,
+   "fabric_area_mm2": 1117254732.38529,
+   "waste_m": 150.287675,
+   "processing_s": 230.18,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L3-M1-S2-XL2",
+     "efficiency_pct": 81.7549,
+     "length_m": 7.507651,
+     "plies": 80,
+     "fabric_m": 600.612063
+    },
+    {
+     "marker_id": 2,
+     "ratio": "M6-S2",
+     "efficiency_pct": 80.2882,
+     "length_m": 7.128344,
+     "plies": 15,
+     "fabric_m": 106.925157
+    },
+    {
+     "marker_id": 3,
+     "ratio": "M8",
+     "efficiency_pct": 79.6513,
+     "length_m": 7.319404,
+     "plies": 8,
+     "fabric_m": 58.555229
+    },
+    {
+     "marker_id": 4,
+     "ratio": "XL4",
+     "efficiency_pct": 79.6863,
+     "length_m": 4.283805,
+     "plies": 7,
+     "fabric_m": 29.986632
+    },
+    {
+     "marker_id": 5,
+     "ratio": "M2",
+     "efficiency_pct": 78.6691,
+     "length_m": 1.852697,
+     "plies": 3,
+     "fabric_m": 5.558091
+    },
+    {
+     "marker_id": 6,
+     "ratio": "XL2",
+     "efficiency_pct": 79.6376,
+     "length_m": 2.143212,
+     "plies": 1,
+     "fabric_m": 2.143212
+    }
+   ]
+  },
+  {
+   "case": "9968",
+   "mode": "free_180",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1390.0,
+   "order_area_mm2": 908354864.455915,
+   "wall_s": 234.713,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 95,
+    "max_sets": 8,
+    "max_table_len": 7280.0
+   },
+   "effective_limits": {
+    "max_plies": 95,
+    "max_sets": 8,
+    "max_table_len": 7280.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\9968__free_180.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\9968__free_180.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\9968__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 5,
+   "n_spreads": 5,
+   "fabric_m": 784.140822,
+   "eta_pct": 83.3387,
+   "fabric_area_mm2": 1089955743.04982,
+   "waste_m": 130.648114,
+   "processing_s": 232.179,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L2-M2-S2-XL2",
+     "efficiency_pct": 83.5719,
+     "length_m": 7.278474,
+     "plies": 95,
+     "fabric_m": 691.455047
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L4-M3",
+     "efficiency_pct": 82.0904,
+     "length_m": 6.482755,
+     "plies": 7,
+     "fabric_m": 45.379288
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L3-M4",
+     "efficiency_pct": 81.3131,
+     "length_m": 6.476942,
+     "plies": 7,
+     "fabric_m": 45.338597
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L1",
+     "efficiency_pct": 77.9836,
+     "length_m": 1.00517,
+     "plies": 1,
+     "fabric_m": 1.00517
+    },
+    {
+     "marker_id": 5,
+     "ratio": "M1",
+     "efficiency_pct": 75.697,
+     "length_m": 0.96272,
+     "plies": 1,
+     "fabric_m": 0.96272
+    }
+   ]
+  },
+  {
+   "case": "IN51",
+   "mode": "one_way",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 906294345.2985725,
+   "wall_s": 239.026,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 4,
+   "proposed_limits": {
+    "max_plies": 95,
+    "max_sets": 5,
+    "max_table_len": 6640.0
+   },
+   "effective_limits": {
+    "max_plies": 95,
+    "max_sets": 5,
+    "max_table_len": 6640.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\IN51__one_way.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\IN51__one_way.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\IN51__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 3,
+   "n_spreads": 3,
+   "fabric_m": 707.355548,
+   "eta_pct": 85.4162,
+   "fabric_area_mm2": 1061033322.3945,
+   "waste_m": 103.159318,
+   "processing_s": 235.024,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M1-S1-XL1",
+     "efficiency_pct": 85.6403,
+     "length_m": 5.04992,
+     "plies": 95,
+     "fabric_m": 479.742439
+    },
+    {
+     "marker_id": 2,
+     "ratio": "M1-S1",
+     "efficiency_pct": 84.9587,
+     "length_m": 2.327099,
+     "plies": 75,
+     "fabric_m": 174.532409
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L5",
+     "efficiency_pct": 84.8954,
+     "length_m": 6.635087,
+     "plies": 8,
+     "fabric_m": 53.0807
+    }
+   ]
+  },
+  {
+   "case": "IN51",
+   "mode": "bundle_one_way",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 906294345.2985725,
+   "wall_s": 240.035,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 5,
+   "proposed_limits": {
+    "max_plies": 67,
+    "max_sets": 7,
+    "max_table_len": 8670.0
+   },
+   "effective_limits": {
+    "max_plies": 67,
+    "max_sets": 7,
+    "max_table_len": 8670.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\IN51__bundle_one_way.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\IN51__bundle_one_way.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\IN51__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 5,
+   "n_spreads": 5,
+   "fabric_m": 689.742395,
+   "eta_pct": 87.5974,
+   "fabric_area_mm2": 1034613592.9350001,
+   "waste_m": 85.546165,
+   "processing_s": 229.881,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L2-M2-S2-XL1",
+     "efficiency_pct": 88.1503,
+     "length_m": 8.426988,
+     "plies": 67,
+     "fabric_m": 564.608183
+    },
+    {
+     "marker_id": 2,
+     "ratio": "M3-S2-XL2",
+     "efficiency_pct": 85.6523,
+     "length_m": 8.667134,
+     "plies": 12,
+     "fabric_m": 104.005604
+    },
+    {
+     "marker_id": 3,
+     "ratio": "S2",
+     "efficiency_pct": 82.987,
+     "length_m": 2.289156,
+     "plies": 6,
+     "fabric_m": 13.734936
+    },
+    {
+     "marker_id": 4,
+     "ratio": "XL1",
+     "efficiency_pct": 81.8223,
+     "length_m": 1.492399,
+     "plies": 4,
+     "fabric_m": 5.969595
+    },
+    {
+     "marker_id": 5,
+     "ratio": "L1",
+     "efficiency_pct": 79.1092,
+     "length_m": 1.424078,
+     "plies": 1,
+     "fabric_m": 1.424078
+    }
+   ]
+  },
+  {
+   "case": "IN51",
+   "mode": "free_180",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 906294345.2985725,
+   "wall_s": 229.085,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 4,
+   "proposed_limits": {
+    "max_plies": 85,
+    "max_sets": 5,
+    "max_table_len": 6510.0
+   },
+   "effective_limits": {
+    "max_plies": 85,
+    "max_sets": 5,
+    "max_table_len": 6510.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\IN51__free_180.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\IN51__free_180.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\IN51__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 4,
+   "n_spreads": 4,
+   "fabric_m": 675.012098,
+   "eta_pct": 89.5089,
+   "fabric_area_mm2": 1012518146.6099998,
+   "waste_m": 70.815868,
+   "processing_s": 227.293,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L1-M1-S2-XL1",
+     "efficiency_pct": 89.9704,
+     "length_m": 5.862613,
+     "plies": 85,
+     "fabric_m": 498.32213
+    },
+    {
+     "marker_id": 2,
+     "ratio": "M2",
+     "efficiency_pct": 88.2478,
+     "length_m": 2.328041,
+     "plies": 40,
+     "fabric_m": 93.121638
+    },
+    {
+     "marker_id": 3,
+     "ratio": "L4",
+     "efficiency_pct": 88.2759,
+     "length_m": 5.104795,
+     "plies": 10,
+     "fabric_m": 51.04795
+    },
+    {
+     "marker_id": 4,
+     "ratio": "L2-M1-XL2",
+     "efficiency_pct": 87.9849,
+     "length_m": 6.504076,
+     "plies": 5,
+     "fabric_m": 32.520379
+    }
+   ]
+  },
+  {
+   "case": "V3207-BLUE",
+   "mode": "one_way",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 900717376.99676,
+   "wall_s": 225.527,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 4,
+   "proposed_limits": {
+    "max_plies": 70,
+    "max_sets": 5,
+    "max_table_len": 3460.0
+   },
+   "effective_limits": {
+    "max_plies": 70,
+    "max_sets": 5,
+    "max_table_len": 3460.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\V3207-BLUE__one_way.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\V3207-BLUE__one_way.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\V3207-BLUE__one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 4,
+   "n_spreads": 6,
+   "fabric_m": 730.41762,
+   "eta_pct": 82.2103,
+   "fabric_area_mm2": 1095626430.69,
+   "waste_m": 129.939369,
+   "processing_s": 223.64,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L5",
+     "efficiency_pct": 82.0547,
+     "length_m": 3.457749,
+     "plies": 64,
+     "fabric_m": 221.295962
+    },
+    {
+     "marker_id": 2,
+     "ratio": "XL2",
+     "efficiency_pct": 82.8771,
+     "length_m": 1.442475,
+     "plies": 140,
+     "fabric_m": 201.946555
+    },
+    {
+     "marker_id": 3,
+     "ratio": "M2",
+     "efficiency_pct": 82.4935,
+     "length_m": 1.306323,
+     "plies": 140,
+     "fabric_m": 182.885185
+    },
+    {
+     "marker_id": 4,
+     "ratio": "S5",
+     "efficiency_pct": 80.987,
+     "length_m": 3.107248,
+     "plies": 40,
+     "fabric_m": 124.289919
+    }
+   ]
+  },
+  {
+   "case": "V3207-BLUE",
+   "mode": "bundle_one_way",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 900717376.99676,
+   "wall_s": 224.091,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 4,
+   "proposed_limits": {
+    "max_plies": 80,
+    "max_sets": 7,
+    "max_table_len": 4650.0
+   },
+   "effective_limits": {
+    "max_plies": 80,
+    "max_sets": 7,
+    "max_table_len": 4650.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\V3207-BLUE__bundle_one_way.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\V3207-BLUE__bundle_one_way.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\V3207-BLUE__bundle_one_way.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 5,
+   "n_spreads": 7,
+   "fabric_m": 711.235226,
+   "eta_pct": 84.4275,
+   "fabric_area_mm2": 1066852839.0569999,
+   "waste_m": 110.756975,
+   "processing_s": 222.164,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "S3-XL4",
+     "efficiency_pct": 83.9222,
+     "length_m": 4.648168,
+     "plies": 66,
+     "fabric_m": 306.779059
+    },
+    {
+     "marker_id": 2,
+     "ratio": "L2",
+     "efficiency_pct": 84.9932,
+     "length_m": 1.335282,
+     "plies": 160,
+     "fabric_m": 213.645128
+    },
+    {
+     "marker_id": 3,
+     "ratio": "M2",
+     "efficiency_pct": 84.8088,
+     "length_m": 1.27066,
+     "plies": 140,
+     "fabric_m": 177.892382
+    },
+    {
+     "marker_id": 4,
+     "ratio": "XL2",
+     "efficiency_pct": 82.0402,
+     "length_m": 1.45719,
+     "plies": 8,
+     "fabric_m": 11.657518
+    },
+    {
+     "marker_id": 5,
+     "ratio": "S1",
+     "efficiency_pct": 79.8156,
+     "length_m": 0.63057,
+     "plies": 2,
+     "fabric_m": 1.261139
+    }
+   ]
+  },
+  {
+   "case": "V3207-BLUE",
+   "mode": "free_180",
+   "profile": "max",
+   "preset": "base",
+   "seed": 0,
+   "W": 1500.0,
+   "order_area_mm2": 900717376.99676,
+   "wall_s": 223.5,
+   "timeout": false,
+   "returncode": 0,
+   "timeout_s": 300.0,
+   "best_strategy": "max_efficiency+slp",
+   "n_plans": 4,
+   "proposed_limits": {
+    "max_plies": 80,
+    "max_sets": 5,
+    "max_table_len": 2940.0
+   },
+   "effective_limits": {
+    "max_plies": 80,
+    "max_sets": 5,
+    "max_table_len": 2940.0
+   },
+   "out": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\V3207-BLUE__free_180.out.json",
+   "report": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\V3207-BLUE__free_180.report.json",
+   "log": "C:\\Users\\tamtw\\Documents\\Hackerthon\\bolt-measure\\finals_core\\results\\work\\bench_max_c\\V3207-BLUE__free_180.log",
+   "valid": true,
+   "strict_ok": true,
+   "official_ok": true,
+   "n_violations": 0,
+   "violations": [],
+   "n_markers": 4,
+   "n_spreads": 7,
+   "fabric_m": 705.721871,
+   "eta_pct": 85.0871,
+   "fabric_area_mm2": 1058582806.4400002,
+   "waste_m": 105.24362,
+   "processing_s": 221.12,
+   "markers": [
+    {
+     "marker_id": 1,
+     "ratio": "L2",
+     "efficiency_pct": 84.6203,
+     "length_m": 1.341165,
+     "plies": 160,
+     "fabric_m": 214.586464
+    },
+    {
+     "marker_id": 2,
+     "ratio": "XL2",
+     "efficiency_pct": 85.1467,
+     "length_m": 1.404026,
+     "plies": 140,
+     "fabric_m": 196.563667
+    },
+    {
+     "marker_id": 3,
+     "ratio": "M2",
+     "efficiency_pct": 85.2317,
+     "length_m": 1.264355,
+     "plies": 140,
+     "fabric_m": 177.009734
+    },
+    {
+     "marker_id": 4,
+     "ratio": "S5",
+     "efficiency_pct": 85.6217,
+     "length_m": 2.93905,
+     "plies": 40,
+     "fabric_m": 117.562006
+    }
+   ]
+  }
+ ],
+ "aggregates": {
+  "overall": {
+   "n": 16,
+   "n_valid": 16,
+   "n_invalid": 0,
+   "n_timeout": 0,
+   "eta_all_pct": 85.543,
+   "mean_eta_pct": 85.6898,
+   "min_eta_pct": 77.4836,
+   "min_eta_at": "9968/one_way",
+   "total_fabric_m": 11441.051,
+   "total_processing_s": 3671.27,
+   "total_wall_s": 3717.48,
+   "max_processing_s": 235.02
+  },
+  "by_mode": {
+   "one_way": {
+    "n": 6,
+    "n_valid": 6,
+    "n_invalid": 0,
+    "n_timeout": 0,
+    "eta_all_pct": 84.1869,
+    "mean_eta_pct": 84.3628,
+    "min_eta_pct": 77.4836,
+    "min_eta_at": "9968/one_way",
+    "total_fabric_m": 4353.813,
+    "total_processing_s": 1384.64,
+    "total_wall_s": 1399.34,
+    "max_processing_s": 235.02
+   },
+   "bundle_one_way": {
+    "n": 5,
+    "n_valid": 5,
+    "n_invalid": 0,
+    "n_timeout": 0,
+    "eta_all_pct": 85.7451,
+    "mean_eta_pct": 85.8624,
+    "min_eta_pct": 81.3024,
+    "min_eta_at": "9968/bundle_one_way",
+    "total_fabric_m": 3570.063,
+    "total_processing_s": 1141.84,
+    "total_wall_s": 1161.78,
+    "max_processing_s": 235.01
+   },
+   "free_180": {
+    "n": 5,
+    "n_valid": 5,
+    "n_invalid": 0,
+    "n_timeout": 0,
+    "eta_all_pct": 87.0202,
+    "mean_eta_pct": 87.1095,
+    "min_eta_pct": 83.3387,
+    "min_eta_at": "9968/free_180",
+    "total_fabric_m": 3517.175,
+    "total_processing_s": 1144.79,
+    "total_wall_s": 1156.36,
+    "max_processing_s": 234.94
+   }
+  }
+ }
+}
