@@ -55,11 +55,18 @@ h1, h2, h3 { font-weight: 400; }
   font-size: 14px; line-height: 1.4; pointer-events: none; white-space: nowrap;
 }
 
+/* Chân trang: đội thi, AI và mã nguồn. Dùng chung cho hai trang. */
+.foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 40px; padding: 24px 28px 32px; border-top: 1px solid var(--line); background: var(--chalk); font-size: 15px; overflow-wrap: anywhere; }
+.foot ul { display: grid; gap: 4px; margin-top: 6px; list-style: none; }
+.foot summary { width: fit-content; padding: 10px 0; margin-top: -10px; font-weight: 500; cursor: pointer; }
+.foot a { text-underline-offset: 3px; }
+
 /* ---------------------------------------------------------------- trang demo */
 
 .demo { min-height: 100vh; display: grid; grid-template: auto 1fr / 340px minmax(0, 1fr); }
 .demo .nav { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 28px; }
 .demo .nav a:not(.logo) { font-weight: 500; text-underline-offset: 4px; }
+.demo .foot { grid-column: 1 / -1; }
 .panel { padding: 8px 12px 32px 28px; display: grid; gap: 26px; align-content: start; }
 .panel h2, .work h2 { font: 400 24px/1.25 var(--display); }
 .panel section { display: grid; gap: 12px; }
@@ -206,6 +213,7 @@ input[type="number"]:user-invalid { border-color: #B3382A; }
   .numbers { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 700px) {
+  .foot { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px 20px 28px; }
   .panel { grid-template-columns: minmax(0, 1fr); }
   .demo .nav { flex-wrap: wrap; gap: 4px 20px; padding: 12px 20px; }
   .numbers { grid-template-columns: 1fr 1fr; }

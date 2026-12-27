@@ -1,6 +1,7 @@
 // Hình SVG của sơ đồ, bảng tám chỉ tiêu và báo cáo Cutting Plan dạng một tệp HTML tự chứa.
 
 import { MODES, SIZES, SIZE_COLORS, angleOf, markerLength, outline } from "./plan.js";
+import { TEAM, memberLines } from "./team.js";
 
 export const vi = (value, digits = 0) => value.toLocaleString("vi-VN", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 export const metres = (mm, digits = 3) => vi(mm / 1000, digits);
@@ -69,6 +70,12 @@ export function cutRows(problem, report, wholeOrder) {
   }${wholeOrder ? row(["<b>Cắt được / đơn hàng</b>", ...SIZES.map((size) => `<b>${report.made[size]} / ${problem.order[size] ?? 0}</b>`), "", "", "", ""]) : ""}</tbody>`;
 }
 
+/** Khối đội thi trong báo cáo; chưa có thành viên thì chỉ in tên đội. */
+export function teamHtml(team = TEAM) {
+  const lines = memberLines(team);
+  return `<p>Đội thi: <b>${escape(team.name)}</b></p>${lines.length ? `<ul>${lines.map((line) => `<li>${escape(line)}</li>`).join("")}</ul>` : ""}`;
+}
+
 /** Báo cáo Cutting Plan, mở được ngoại tuyến và in ra PDF từ trình duyệt. */
 export function reportHtml({ name, problem, plan, settings, seconds, proposed, plans, wholeOrder }) {
   const { report, markers } = plan;
@@ -81,6 +88,7 @@ figure{margin:0 0 26px;break-inside:avoid}figcaption{margin-bottom:6px}.bad{colo
 button{padding:9px 18px;border:0;border-radius:99px;background:#141C3A;color:#fff;font:inherit;cursor:pointer}@media print{button{display:none}body{margin:0;max-width:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style><button onclick="print()">In hoặc lưu PDF</button>
 <h1>Kế hoạch cắt ${escape(name)}</h1>
+${teamHtml()}
 <p>${vi(report.products)} sản phẩm, khổ vải ${vi(problem.W)} mm. Chiều hướng: ${MODES[settings.mode]}, góc gốc ${degrees(problem.theta)}. Phương án: ${escape(plan.name)}.</p>
 <p>${report.valid ? `Đạt các điều kiện ở mục 6 của đề${wholeOrder ? "" : ", chưa xét đơn hàng"}.` : `<span class="bad">Chưa hợp lệ:</span> ${report.errors.map(escape).join(" ")}`}</p>
 <p>Số lớp tối đa: ${limit("maxLayers", "lớp")}. Số bộ tối đa: ${limit("maxSets", "bộ")}. Bàn cắt: ${limit("tableLength", "mm")}.</p>

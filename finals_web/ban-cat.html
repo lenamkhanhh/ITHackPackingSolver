@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
 <script type="module" src="js/app.js"></script>
+<script type="module" src="js/team.js"></script>
 </head>
 <body class="demo">
 <header class="nav">
@@ -198,6 +199,21 @@
     </table></div>
   </section>
 </main>
+<footer class="foot" id="teamFooter">
+  <div>
+    <p>Đội thi <b data-team-name>Khô Gà Xé Sợi</b></p>
+    <!-- Họ tên và MSSV điền ở js/team.js. -->
+    <ul data-team-members aria-label="Thành viên" hidden></ul>
+  </div>
+  <details>
+    <summary>Minh bạch AI và mã nguồn</summary>
+    <ul>
+      <li>AI: Claude Code (Anthropic) viết phần lớn mã theo yêu cầu của đội.</li>
+      <li>Bộ xếp sơ đồ: <a href="https://github.com/PaulDL-RS/spyrrow">spyrrow</a> (MIT), dựa trên <a href="https://github.com/JeroenGar/sparrow">sparrow</a> (MIT) và <a href="https://github.com/JeroenGar/jagua-rs">jagua-rs</a> (MPL-2.0).</li>
+      <li>Cảnh 3D: <a href="https://threejs.org">three.js</a> (MIT).</li>
+    </ul>
+  </details>
+</footer>
 <noscript>Trang này cần JavaScript để giác sơ đồ và vẽ bàn cắt.</noscript>
 </body>
 </html>
