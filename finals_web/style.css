@@ -66,7 +66,7 @@ h1, h2, h3 { font-weight: 400; }
 .demo { min-height: 100vh; display: grid; grid-template: auto 1fr / 340px minmax(0, 1fr); }
 .demo .nav { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 28px; }
 .demo .nav a:not(.logo) { font-weight: 500; text-underline-offset: 4px; }
-.demo .foot { grid-column: 1 / -1; }
+.demo .foot { padding-inline: 0; }
 .panel { padding: 8px 12px 32px 28px; display: grid; gap: 26px; align-content: start; }
 .panel h2, .work h2 { font: 400 24px/1.25 var(--display); }
 .panel section { display: grid; gap: 12px; }
@@ -205,6 +205,12 @@ input[type="number"]:user-invalid { border-color: #B3382A; }
 .due .met { box-shadow: inset 0 0 0 2px #2F7D5B; }
 .table3d.working { height: min(68vh, 720px); }
 .table3d.working .bar { display: none; }
+
+/* Màn rộng: thiết lập và bàn cắt cuộn riêng, thanh trên đứng yên. Màn hẹp xếp chồng nên cuộn chung cả trang. */
+@media (min-width: 1021px) {
+  .demo { height: 100vh; min-height: 0; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+  .panel, .work { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--wash) transparent; }
+}
 
 @media (max-width: 1020px) {
   .demo { grid-template-columns: minmax(0, 1fr); }
