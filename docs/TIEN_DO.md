@@ -1,6 +1,6 @@
 # Tiến độ nhánh `finals/bolt-core`
 
-Cập nhật: **27/12/2026, 03:25**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
+Cập nhật: **27/12/2026, 08:15**. Tệp này được cập nhật mỗi khi xong một mốc. Chi tiết phép đo: [nhật ký tối ưu](lab/optimizer.md). Phân chia việc với Khánh: [bảng đồng bộ](sync/FROM_VINH.md).
 
 **Hiệu suất hiện tại: 86,46 %** khi tự chọn góc (bản `ad480898f`, 10 bộ × 3 chế độ × 4 lượt, 240 giây, máy 4 CPU, 120/120 hợp lệ): một chiều 84,68, mỗi bộ 1 chiều 86,88, tự do 87,87. Từng dòng: `finals_core/results/gha_final_10x3x4.json`. Bản đầu ngày 26/12 là 85,33 %.
 
@@ -21,6 +21,10 @@ Cập nhật: **27/12/2026, 03:25**. Tệp này được cập nhật mỗi khi 
 | Đo với khổ 1450 mm, 80 lớp, bàn 8 m | 120/120 hợp lệ, gộp 86,35 % khi tự chọn góc (không giới hạn: 86,47 %) |
 | Ô nhập khổ vải trên web | Để trống thì theo tệp, nhập thì tính theo khổ mới; phương án đang mở giữ khổ cũ của nó |
 | Sửa bộ lập kế hoạch | Ví dụ 2 của đề: 72,7 → 93,0 %. Mười bộ chính thức ngang nhau (−0,06 ± 0,08) |
+| Đơn kiểu test ẩn: bàn cố định, tối đa 80 lớp, khổ tối đa 1450 mm | 10 đơn ngẫu nhiên, 240 giây: **85,17 %**, 10/10 hợp lệ, đơn nào cũng có ít nhất 3 phương án khác nhau. [Số và cách đo](lab/limits.md) |
+| Ba phương án: ít vải nhất, ít sơ đồ, ít lớp vải | Không còn đếm một kế hoạch trước và sau khi nén thành hai |
+| Chọn góc gốc theo chiều dài bàn | +0,40 điểm trên 15 đơn ngẫu nhiên, 30 giây mỗi góc |
+| Thông báo khi giới hạn không làm được, khóa ô khổ vải theo tệp | Nói rõ mảnh nào vướng, cần tăng gì |
 | Máy chủ `finals_api` | Hàng đợi, hủy, dừng sớm vẫn đủ 3 phương án |
 | Web nối thuật toán | Tính, chỉnh tay, khóa mảnh rồi giác lại, xuất và mở lại JSON |
 | Web: giác trực tiếp và chạy thử xưởng, 27/12 | Bàn cắt đổi theo từng bản tốt hơn lúc đang tính (`GET /api/jobs/ID/best`), tua lại được; diễn cả kế hoạch tới khi đủ đơn; danh sách các lần chạy |
