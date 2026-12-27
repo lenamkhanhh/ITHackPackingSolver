@@ -4,7 +4,7 @@
 
 ![Màn hình bàn cắt: sơ đồ đã giác, diễn biến lượt tính và thiết lập đơn hàng](docs/images/ban-cat.jpg)
 
-[Bắt đầu](#bắt-đầu) · [Cách dùng](#cách-dùng) · [Hiệu quả](#hiệu-quả-đã-đo) · [Kiến trúc](docs/ARCHITECTURE.md) · [Thuật toán](docs/THUAT_TOAN.md) · [Tóm tắt một trang (PDF)](docs/BRIEF.pdf) · [Khai báo và giấy phép](#khai-báo)
+[Bắt đầu](#bắt-đầu) · [Cách dùng](#cách-dùng) · [Hiệu quả](#hiệu-quả-đã-đo) · [Kiến trúc](docs/ARCHITECTURE.md) · [Thuật toán](docs/THUAT_TOAN.md) · [Tóm tắt thuật toán (Word, 2 trang)](docs/BRIEF.docx) · [Khai báo và giấy phép](#khai-báo)
 
 ## Vì sao cần BOLT
 
