@@ -70,3 +70,13 @@ test("bản tốt hơn được tải đúng một lần, và lỗi khi tải n�
   assert.deepEqual(seen, ["a", null, null]);
   assert.equal(calls.filter((call) => call.endsWith("/best")).length, 2);
 });
+
+test("dừng sớm lúc mất mạng thì báo bằng tiếng Việt", async () => {
+  server([running]);
+  const job = startJob({}, undefined, 1);
+  await new Promise((resolve) => { setTimeout(resolve, 20); });
+  globalThis.fetch = async () => { throw new TypeError("Failed to fetch"); };
+  await assert.rejects(job.keepBest(), /Mất kết nối/);
+  job.cancel();
+  assert.equal(await job.done, null);
+});

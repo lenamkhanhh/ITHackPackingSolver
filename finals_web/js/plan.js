@@ -50,24 +50,32 @@ export function readProblem(data) {
     if (!Number.isInteger(count) || count < 0) fail(`Số lượng cỡ ${size} phải là số nguyên không âm.`);
   }
   const seen = new Set();
-  const types = data.pieces.map((piece, index) => {
+  const kinds = data.pieces.map((piece, index) => {
     const name = `Chi tiết ${piece?.id ?? `thứ ${index + 1}`} cỡ ${piece?.size ?? "?"}`;
-    if (typeof piece?.id !== "string" || !piece.id) fail(`${name}: thiếu id.`);
+    if (!(typeof piece?.id === "string" && piece.id) && !Number.isFinite(piece?.id)) fail(`${name}: thiếu id.`);
     if (!SIZES.includes(piece.size)) fail(`${name}: cỡ phải là S, M, L hoặc XL.`);
-    if (!Number.isInteger(piece.quantity) || piece.quantity < 1) fail(`${name}: quantity phải là số nguyên dương.`);
+    if (!Number.isInteger(piece.quantity) || piece.quantity < 0) fail(`${name}: quantity phải là số nguyên không âm.`);
     if (!Array.isArray(piece.vertices) || piece.vertices.length < 3 || !piece.vertices.every(isPoint)) fail(`${name}: vertices phải có ít nhất 3 đỉnh [x, y].`);
-    const key = JSON.stringify([piece.size, piece.id]);
+    const key = keyOf(piece.size, piece.id);
     if (seen.has(key)) fail(`${name}: bị khai báo hai lần.`);
     seen.add(key);
     const points = piece.vertices, area = polygonArea(points);
     if (!(area > 0)) fail(`${name}: diện tích bằng 0.`);
-    return { index, id: piece.id, size: piece.size, quantity: piece.quantity, area, color: SIZE_COLORS[piece.size], ...shapeOf(points) };
+    return { id: piece.id, size: piece.size, quantity: piece.quantity, area, color: SIZE_COLORS[piece.size], ...shapeOf(points) };
   });
+  // Chi tiết có quantity = 0 không thuộc bộ nào nên bỏ qua.
+  const types = kinds.filter((type) => type.quantity).map((type, index) => ({ index, ...type }));
   const sizes = SIZES.filter((size) => data.order[size] > 0);
   if (!sizes.length) fail("Đơn hàng không có sản phẩm nào.");
   for (const size of sizes) if (!types.some((type) => type.size === size)) fail(`Đơn hàng có cỡ ${size} nhưng không có chi tiết cỡ ${size}.`);
   return { W: data.W, order: data.order, sizes, types, theta: 0 };
 }
+
+/** Khóa tra chi tiết. Đề có thể ghi id bằng số, còn tệp kết quả ghi cùng tên đó bằng chuỗi. */
+const keyOf = (size, id) => JSON.stringify([size, String(id)]);
+
+/** JSON đầu vào gửi máy chủ: đúng các chi tiết và thứ tự của `problem` (θ = 0), vì máy chủ trả chi tiết theo số thứ tự. */
+export const toInput = ({ W, order, types }) => ({ W, order, pieces: types.map(({ id, size, quantity, points }) => ({ id, size, quantity, vertices: points })) });
 
 const shapeOf = (points) => {
   const box = bounds(points);
@@ -272,8 +280,8 @@ function measureTheta(items) {
  */
 export function fromResult(source, result, settings = {}) {
   if (!Array.isArray(result?.markers) || !Array.isArray(result?.placements)) throw new Error("Kết quả phải có hai danh sách `markers` và `placements`.");
-  const shapes = new Map(source.types.map((type) => [JSON.stringify([type.size, type.id]), type]));
-  const items = result.placements.map((item) => ({ type: shapes.get(JSON.stringify([item?.size, item?.piece_id])), vertices: item?.vertices }))
+  const shapes = new Map(source.types.map((type) => [keyOf(type.size, type.id), type]));
+  const items = result.placements.map((item) => ({ type: shapes.get(keyOf(item?.size, item?.piece_id)), vertices: item?.vertices }))
     .filter(({ type, vertices }) => type && Array.isArray(vertices) && vertices.length === type.points.length && vertices.every(isPoint));
   const fitting = (problem) => items.filter(({ type, vertices }) => fit(problem.types[type.index], vertices)).length;
   let problem = turnProblem(source, settings.theta ?? 0);
@@ -297,10 +305,10 @@ export function fromResult(source, result, settings = {}) {
     if (!spreads.length || !spreads.every((layers) => Number.isInteger(layers) && layers > 0)) errors.push(`Sơ đồ ${id}: spreads phải gồm các số lớp nguyên dương.`);
     markers.set(id, { id, spreads: spreads.filter((layers) => Number.isInteger(layers) && layers > 0), sets: [], placed: [] });
   }
-  const types = new Map(problem.types.map((type) => [JSON.stringify([type.size, type.id]), type]));
+  const types = new Map(problem.types.map((type) => [keyOf(type.size, type.id), type]));
   result.placements.forEach((item, index) => {
     const label = `Mục placements thứ ${index + 1} (${item?.piece_id} cỡ ${item?.size})`;
-    const marker = markers.get(item?.marker_id), type = types.get(JSON.stringify([item?.size, item?.piece_id]));
+    const marker = markers.get(item?.marker_id), type = types.get(keyOf(item?.size, item?.piece_id));
     if (!marker) return errors.push(`${label}: không có sơ đồ ${item?.marker_id}.`);
     if (!type) return errors.push(`${label}: không có chi tiết này trong rập.`);
     if (!Number.isInteger(item.set_id)) return errors.push(`${label}: set_id phải là số nguyên.`);
@@ -339,6 +347,7 @@ export function check(problem, markers, settings, { wholeOrder = true, errors: k
     }
     const pairs = overlappingPairs(problem, placed), missing = missingPieces(problem, marker);
     if (!placed.length) errors.push(`${name}: chưa có chi tiết nào.`);
+    if (!spreads.length && !known.some((text) => text.startsWith(`${name}: spreads`))) errors.push(`${name}: chưa có bàn trải nào.`);
     if (outside) errors.push(`${name}: ${outside} chi tiết nằm ngoài khổ vải.`);
     if (pairs.length) errors.push(`${name}: ${pairs.length} cặp chi tiết chồng nhau.`);
     for (const set of sets) {
