@@ -212,10 +212,16 @@ input[type="number"]:user-invalid { border-color: #B3382A; }
   .panel, .work { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--wash) transparent; }
 }
 
+/* Đóng cột thiết lập: bàn cắt chiếm cả bề ngang. */
+.demo .fold { margin-right: auto; }
+.demo.folded { grid-template-columns: minmax(0, 1fr); }
+.demo.folded .panel { display: none; }
+.demo.folded .work { padding-left: 28px; }
+
 @media (max-width: 1020px) {
   .demo { grid-template-columns: minmax(0, 1fr); }
   .panel { padding: 8px 20px; grid-template-columns: 1fr 1fr; }
-  .work { padding: 20px; }
+  .work, .demo.folded .work { padding: 20px; }
   .numbers { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 700px) {

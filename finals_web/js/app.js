@@ -798,6 +798,16 @@ $("suggest").addEventListener("click", () => guarded("ratioError", () => {
   for (const size of SIZES) $(`ratio${size}`).value = counts[size] ?? 0;
 }));
 
+/** Đóng hoặc mở cột thiết lập, nhớ lựa chọn cho lần mở trang sau. */
+function foldPanel(on) {
+  document.body.classList.toggle("folded", on);
+  $("fold").setAttribute("aria-expanded", !on);
+  $("fold").textContent = on ? "Mở thiết lập" : "Đóng thiết lập";
+  try { localStorage.setItem("folded", on ? "1" : ""); } catch { /* trình duyệt chặn lưu thì thôi nhớ */ }
+}
+$("fold").addEventListener("click", () => foldPanel(!document.body.classList.contains("folded")));
+try { if (localStorage.getItem("folded")) foldPanel(true); } catch { /* như trên */ }
+
 $("view").addEventListener("click", () => toggleTop(!table.top));
 $("fit").addEventListener("click", () => table.fit(false));
 $("edit").addEventListener("click", () => { timeline.pause(); setEditing(!state.editing); });
