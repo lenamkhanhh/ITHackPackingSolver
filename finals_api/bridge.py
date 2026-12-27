@@ -23,6 +23,7 @@ PLAN_NAMES = {
     "low_tables": "Bàn ít lớp, dễ cắt",
 }
 MAX_PIECES, MAX_VERTICES, MAX_SETS = 400, 1000, 60
+MAX_QUANTITY, MAX_ORDER = 200, 1_000_000
 SECONDS = {"solve": (10.0, 240.0, 240.0), "nest": (3.0, 60.0, 30.0)}     # shortest, longest, default
 
 
@@ -56,6 +57,56 @@ def _number(value: Any, label: str, *, whole: bool = False) -> float | None:
     return value
 
 
+def _count(value: Any, label: str, low: int, high: int) -> int:
+    """A whole number, also written as 12.0 or "12". Never rounded: 12.5 products is a mistake to report."""
+    try:
+        number = float(value) if not isinstance(value, bool) else math.nan
+    except (TypeError, ValueError, OverflowError):
+        number = math.nan
+    if not low <= number <= high or number != int(number):
+        raise RequestError(f"{label} phải là số nguyên từ {low} tới {high}.")
+    return int(number)
+
+
+def clean_input(raw: Mapping[str, Any]) -> dict[str, Any]:
+    """The order file with plain numbers and texts, or a RequestError the user can act on. Pieces keep their positions
+    in the list (the page refers to them by index) and vertices their coordinates; only repeated vertices go."""
+    try:
+        W = float(raw["W"]) if not isinstance(raw["W"], bool) else math.nan
+    except (KeyError, TypeError, ValueError, OverflowError):
+        W = math.nan
+    if not (math.isfinite(W) and W > 0):
+        raise RequestError("Khổ vải W phải là số dương.")
+    if not isinstance(raw.get("order"), Mapping):
+        raise RequestError("Thiếu đơn hàng `order`: số lượng của từng cỡ S, M, L, XL.")
+    order = {str(s).strip(): _count(q, f"Số lượng cỡ {s}", 0, MAX_ORDER) for s, q in raw["order"].items()}
+    order = {s: q for s, q in order.items() if q or s in SIZE_ORDER}
+    pieces, seen = [], set()
+    for i, r in enumerate(raw["pieces"], start=1):
+        if not isinstance(r, Mapping) or r.get("id") in (None, "") or r.get("size") in (None, ""):
+            raise RequestError(f"Chi tiết thứ {i}: thiếu id hoặc size.")
+        pid, size = str(r["id"]), str(r["size"]).strip()
+        name = f"Chi tiết {pid} cỡ {size}"
+        if (pid, size) in seen:
+            raise RequestError(f"{name} bị khai báo hai lần.")
+        seen.add((pid, size))
+        quantity = _count(r.get("quantity", 1), f"{name}: quantity", 1, MAX_QUANTITY)
+        try:
+            points = [(float(x), float(y)) for x, y in r["vertices"]]
+        except (KeyError, TypeError, ValueError, OverflowError):
+            raise RequestError(f"{name}: vertices phải là danh sách đỉnh [x, y].") from None
+        if not all(math.isfinite(c) for p in points for c in p):
+            raise RequestError(f"{name}: tọa độ đỉnh phải là số hữu hạn.")
+        points = [p for k, p in enumerate(points) if p != points[(k + 1) % len(points)]]   # closed: the last one goes
+        if len(points) < 3:
+            raise RequestError(f"{name}: cần ít nhất 3 đỉnh khác nhau.")
+        pieces.append({"id": pid, "size": size, "quantity": quantity, "vertices": points})
+    for s, q in order.items():
+        if q and s in SIZE_ORDER and not any(p["size"] == s for p in pieces):
+            raise RequestError(f"Đơn hàng có cỡ {s} nhưng không có chi tiết cỡ {s}.")
+    return {"W": W, "order": order, "pieces": pieces}
+
+
 def parse_request(body: Any) -> Request:
     """Validate everything that comes from the network before any work starts."""
     if not isinstance(body, Mapping) or body.get("task") not in SECONDS:
@@ -67,9 +118,9 @@ def parse_request(body: Any) -> Request:
     if len(raw["pieces"]) > MAX_PIECES:
         raise RequestError(f"Tối đa {MAX_PIECES} mục chi tiết.")
     try:
-        instance = load_instance(raw, "web")
-    except InputError as exc:
-        raise RequestError(f"Đầu vào không đúng cấu trúc: {exc}") from exc
+        instance = load_instance(clean_input(raw), "web")
+    except InputError as exc:                                # clean_input should have named the problem already
+        raise RequestError("Đầu vào không đúng cấu trúc của đề.") from exc
     if any(len(p.vertices) > MAX_VERTICES or p.area <= 0 or not all(math.isfinite(c) for v in p.vertices for c in v)
            for p in instance.pieces):
         raise RequestError(f"Mỗi chi tiết cần diện tích dương và tối đa {MAX_VERTICES} đỉnh hữu hạn.")

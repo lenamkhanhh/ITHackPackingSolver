@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from functools import partial
+import gzip
 from http.server import ThreadingHTTPServer
 from dataclasses import replace
 import json
@@ -189,6 +190,94 @@ def test_hostile_requests(base):
                 assert r.read() == (server.WEB / "index.html").read_bytes()
         except HTTPError as e:
             assert e.code == 404
+
+
+def test_unusual_but_legal_input_is_read():
+    square = [[0, 0], [0, 100], [100, 100], [100, 0]]                                               # clockwise
+    raw = {"W": "1450", "note": "x", "order": {"S": 0, "M": 5.0, "L": "3", "XXL": 0}, "pieces": [
+        {"id": 7, "size": "M", "quantity": "2", "vertices": square + [[0, 0]], "color": "red"},      # closed
+        {"id": 8, "size": "L", "quantity": 1.0, "vertices": [["0", 0], [50, 0], [50, 0], [100, 0], [100, 90]]}]}
+    inst = parse_request(request(input=raw)).instance
+    assert inst.W == 1450 and inst.sizes() == ["M", "L"] and [p.id for p in inst.pieces] == ["7", "8"]
+    assert inst.pieces[0].quantity == 2 and [list(v) for v in inst.pieces[0].vertices] == square
+    assert len(inst.pieces[1].vertices) == 4                                     # the collinear vertex stays
+
+
+@pytest.mark.parametrize("change, words", [
+    ({"W": "rộng"}, "Khổ vải"), ({"W": 10 ** 400}, "Khổ vải"), ({"order": [1]}, "đơn hàng"),
+    ({"order": {"S": 2.5}}, "số nguyên"), ({"order": {"S": float("inf")}}, "số nguyên"), ({"order": {"L": 5}}, "không có chi tiết cỡ L"),
+    ({"pieces": [{"id": "A"}]}, "thiếu id hoặc size"), ({"pieces": [INPUT["pieces"][0]] * 2}, "hai lần"),
+    ({"pieces": [{**INPUT["pieces"][0], "quantity": 10 ** 9}]}, "quantity"),
+    ({"pieces": [{**INPUT["pieces"][0], "vertices": [[0, 0], [1, 1]]}]}, "3 đỉnh"),
+    ({"pieces": [{**INPUT["pieces"][0], "vertices": [[0, 0, 0], [1], 5]}]}, "danh sách đỉnh")])
+def test_input_mistakes_are_named_in_vietnamese(change, words):
+    with pytest.raises(RequestError) as e:
+        parse_request(request(input={**INPUT, **change}))
+    assert words in str(e.value) and not any(w in str(e.value) for w in ("needs", "must", "piece ", "could not"))
+
+
+def test_unusual_shapes_are_solved(base):
+    raw = {"W": 500, "order": {"S": 0, "M": 6}, "pieces": [
+        {"id": 1, "size": "M", "quantity": 2, "vertices": [[0, 0], [0, 100], [100, 100], [100, 0], [0, 0]]},
+        {"id": 2, "size": "M", "quantity": 1, "vertices": [[0, 0], [150, 0], [300, 0], [300, 40], [120, 90], [0, 60], [0, 0]]}]}
+    body = json.dumps(request(input=raw, settings={"tableLength": 2000, "maxLayers": 80})).encode("utf-8-sig")
+    view = until(start(base, body), lambda v: v["state"] in server.DONE)
+    assert view["state"] == "ready", view
+    for plan in view["result"]["plans"]:                     # checked against the file as the visitor gave it
+        inst = rotate_instance(load_instance(raw), plan["theta"])
+        markers = [Marker(m["id"], {}, m["spreads"], [make_placement(inst.pieces[p["type"]], 180 if p["turned"] else 0,
+                                                                     p["x"], p["y"], set_id=p["set"]) for p in m["placed"]])
+                   for m in plan["markers"]]
+        assert check_solution(inst, Solution(markers).to_output_json(), "free_180", Limits(max_plies=80, max_table_len=2000)).ok
+
+
+def test_a_visitor_who_left_does_not_block_the_next(base, monkeypatch):
+    left = start(base, request(seconds=200))
+    until(left, lambda v: v["state"] == "running")
+    monkeypatch.setattr(server, "GONE_S", 1.5)
+    waiting = start(base, request(seconds=200))
+    until(waiting, lambda v: v["state"] == "running", 15)
+    assert "nhường lượt" in call(left)[1]["error"]
+    call(waiting, "DELETE")
+
+
+def test_a_worker_that_cannot_start_does_not_stop_the_queue(base, monkeypatch):
+    with monkeypatch.context() as m:
+        m.setattr(server, "ROOT", server.ROOT / "missing")                              # Popen raises
+        view = until(start(base, request()), lambda v: v["state"] in server.DONE, 10)
+        assert view["state"] == "failed" and "tính lại" in view["error"]
+    job = start(base, request(seconds=200))
+    until(job, lambda v: v["state"] == "running", 10)
+    call(job, "DELETE")
+
+
+def test_left_visitors_do_not_fill_the_queue(monkeypatch):
+    monkeypatch.setattr(server.threading.Thread, "start", lambda self: None)           # nothing runs
+    jobs = server.Jobs()
+    first = [jobs.add(request()) for _ in range(server.MAX_WAITING)]
+    with pytest.raises(OverflowError):
+        jobs.add(request())
+    first[0].seen -= server.GONE_S + 1
+    jobs.add(request())
+    assert first[0].state == "cancelled" and first[1].state == "queued"
+
+
+def test_page_files_are_compressed_and_only_page_files_are_served(base):
+    def get(path, **headers):
+        return urlopen(HttpRequest(base + path, headers={"Accept-Encoding": "gzip", **headers}), timeout=10)
+    for path, name in (("/js/plan.js", "js/plan.js"), ("/", "index.html"), ("/ban-cat.html?x=1", "ban-cat.html")):
+        with get(path) as r:
+            data, stamp = r.read(), r.headers["Last-Modified"]
+            assert r.headers["Content-Encoding"] == "gzip" and gzip.decompress(data) == (server.WEB / name).read_bytes()
+        with pytest.raises(HTTPError) as e:
+            get(path, **{"If-Modified-Since": stamp})
+        assert e.value.code == 304
+    with urlopen(f"{base}/js/plan.js", timeout=10) as r:
+        assert r.headers["Content-Encoding"] is None and r.read() == (server.WEB / "js/plan.js").read_bytes()
+    for path in ("/serve.py", "/README.md", "/package.json", "/test/plan.test.js", "/tools/parity.py", "/js"):
+        with pytest.raises(HTTPError) as e:
+            get(path)
+        assert e.value.code == 404
 
 
 def test_impossible_limits_are_explained_in_plain_vietnamese():

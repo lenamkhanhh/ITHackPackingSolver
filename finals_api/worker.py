@@ -114,7 +114,7 @@ def main() -> int:
         send({"event": "error", "message": str(exc)})
     except Exception as exc:  # noqa: BLE001 - details go to the server console, not to the page
         print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
-        send({"event": "error", "message": "Thuật toán gặp lỗi ngoài dự kiến. Xem cửa sổ máy chủ."})
+        send({"event": "error", "message": "Thuật toán gặp lỗi ngoài dự kiến. Hãy bấm tính lại."})
     return 1
 
 
