@@ -1,4 +1,4 @@
-import { MODES, SIZES, SIZE_COLORS, angleOf, check, fromResult, missingPieces, overlappingPairs, placedBox, readProblem, toResult, turnProblem, wrap } from "./plan.js";
+import { MODES, SIZES, SIZE_COLORS, angleOf, check, fromResult, missingPieces, overlappingPairs, placedBox, readProblem, toInput, toResult, turnProblem, wrap } from "./plan.js";
 import { startJob } from "./api-client.js";
 import { Workshop } from "./factory.js";
 import { Timeline } from "./live.js";
@@ -62,6 +62,7 @@ function parseJson(text) {
 
 function useInput(input, name) {
   const problem = readProblem(input);
+  opening++;
   stopJob();
   leaveShop();
   setEditing(false);
@@ -156,14 +157,15 @@ function problemNow() {
   return { ...state.problem, W };
 }
 
-const inputFor = (problem) => ({ ...state.input, W: problem.W });
-
 /* ------------------------------------------------------------------ chạy thuật toán */
 
 function stopJob() {
-  state.job?.cancel();
+  const { job } = state;
   state.job = null;
+  job?.cancel();
+  job?.drop(null);
   renderBusy();
+  renderEditor();
 }
 
 /** Gửi việc cho máy chủ tính toán; mỗi lúc chỉ một việc. Trả null khi người dùng hủy. */
@@ -176,14 +178,18 @@ async function runJob(message, watch) {
     setStatus(jobText(view));
     renderBusy();
   });
+  // Hủy là xong ngay, không chờ câu hỏi đang gửi: nếu không, lượt cũ có thể trả lại bàn cắt giữa lúc lượt mới đang chạy.
+  const dropped = new Promise((resolve) => { job.drop = resolve; });
   state.job = job;
   renderBusy();
+  renderEditor();
   try {
-    return await job.done;
+    return await Promise.race([job.done, dropped]);
   } finally {
     if (state.job === job) {
       state.job = null;
       renderBusy();
+      renderEditor();
     }
   }
 }
@@ -220,12 +226,12 @@ async function solve() {
   const before = state.run, follow = liveRun(problem, settings);
   let answer;
   try {
-    answer = await runJob({ task: "solve", input: inputFor(problem), settings }, follow.watch);
+    answer = await runJob({ task: "solve", input: toInput(problem), settings }, follow.watch);
   } finally {
     // Hủy hay lỗi giữa chừng thì trả lại phương án đang mở trước đó, trừ khi người dùng đã chuyển sang mã khác.
     if (!answer && (state.run === follow.run || state.run === before) && state.problem === follow.source) showRun(before);
   }
-  if (!answer) return state.problem === follow.source && setStatus("Đã hủy");
+  if (!answer) return state.problem === follow.source && state.run === before && setStatus("Đã hủy");
   // Không tin sẵn máy chủ: chấm lại từng phương án bằng bộ kiểm tra của trang.
   const plans = answer.plans.map((plan) => ({ ...plan, report: check(turnProblem(problem, plan.theta), plan.markers, settings) }));
   const seconds = (performance.now() - from) / 1000;
@@ -320,9 +326,15 @@ async function nestRatio() {
   if (!sets.length) throw new Error("Nhập ít nhất một bộ.");
   setEditing(false);
   setStatus(`Đang giác ${ratioText(counts)}`);
-  const from = performance.now();
-  const nested = await runJob({ task: "nest", input: inputFor(problem), sets, settings, locked: [] });
-  if (!nested) return setStatus("Đã hủy");
+  const from = performance.now(), before = state.run, source = state.problem;
+  let nested;
+  try {
+    nested = await runJob({ task: "nest", input: toInput(problem), sets, settings, locked: [] });
+  } catch (error) {
+    setStatus("Chưa giác được sơ đồ");
+    throw error;
+  }
+  if (!nested) return state.problem === source && state.run === before && setStatus("Đã hủy");
   const plan = { name: `Theo tỷ lệ ${ratioText(counts)}`, theta: nested.theta, markers: [{ id: 1, spreads: [1], sets, placed: nested.placed }] };
   const run = { problem, settings, plans: [plan], plan, best: null, seconds: (performance.now() - from) / 1000, wholeOrder: false, how: "Theo tỷ lệ cỡ" };
   recheck(run);
@@ -332,6 +344,7 @@ async function nestRatio() {
 function openResult(result) {
   const settings = readSettings(), problem = problemNow(), { problem: turned, markers, errors } = fromResult(problem, result, settings);
   if (!markers.length) throw new Error("Tệp không có sơ đồ nào.");
+  stopJob();
   setEditing(false);
   const plan = { name: "Tệp đã mở", theta: turned.theta, markers, imported: errors };
   const run = { problem, settings, plans: [plan], plan, best: null, seconds: null, wholeOrder: true, how: "Mở tệp" };
@@ -339,8 +352,8 @@ function openResult(result) {
   keepRun(run);
 }
 
-function recheck(run = state.run) {
-  run.plan.report = check(turnProblem(run.problem, run.plan.theta), run.plan.markers, run.settings, { wholeOrder: run.wholeOrder, errors: run.plan.imported });
+function recheck(run = state.run, plan = run.plan) {
+  plan.report = check(turnProblem(run.problem, plan.theta), plan.markers, run.settings, { wholeOrder: run.wholeOrder, errors: plan.imported });
 }
 
 /* ------------------------------------------------------------------ kết quả */
@@ -412,7 +425,7 @@ function render() {
     card.append(element("b", `Sơ đồ ${row.id}: ${ratioText(row.counts)}`),
       element("span", `${run.wholeOrder ? `${spreadText(row.spreads)} lớp, ` : ""}dài ${metres(row.length)} m, ${percent(row.efficiency)}`));
     if (row.pairs.length || row.missing.length) card.append(element("span", row.missing.length ? "✕ Bộ chưa đủ chi tiết" : "✕ Có chi tiết chồng nhau", { class: "bad" }));
-    card.addEventListener("click", () => { state.watch = i; leaveShop(); setEditing(false); openMarker(marker); });
+    card.addEventListener("click", () => { state.watch = i; timeline.pause(); leaveShop(); setEditing(false); openMarker(marker); });
     return card;
   }));
 
@@ -546,10 +559,12 @@ function toggleTop(on) {
 }
 
 const copy = (placed) => placed.map((piece) => ({ ...piece }));
-const remember = () => { (state.marker.history ??= []).push(copy(state.marker.placed)); };
+const remember = (marker = state.marker) => { (marker.history ??= []).push(copy(marker.placed)); };
 
 /** Sau mỗi lần sửa: kiểm tra lại, tính lại chỉ tiêu và vẽ. `moved` là sửa tại chỗ, không cần hoạt cảnh. */
 function commit(moved) {
+  // Lỗi đọc tệp chỉ đúng với tệp đã mở; từ lúc sửa, bộ kiểm tra chấm chính các chi tiết đang nằm trên sơ đồ.
+  delete state.run.plan.imported;
   recheck();
   if (moved && table) {
     if (table.measure()) table.fit(false);
@@ -564,18 +579,18 @@ function renderEditor() {
   $("edit").setAttribute("aria-pressed", state.editing);
   $("table").classList.toggle("editing", state.editing);
   if (!state.editing) return;
-  const { marker, view: problem } = state, piece = table.selected, { mode } = state.run.settings;
+  const { marker, view: problem } = state, piece = table.selected, { mode } = state.run.settings, busy = Boolean(state.job);
   if (piece) {
     const type = typeOf(piece), box = placedBox(problem, piece);
     $("picked").textContent = `${type.id} cỡ ${type.size}, bộ ${piece.set}, góc ${degrees(angleOf(state.view, piece))}, cách đầu vải ${vi(box.x0, 1)} mm, cách biên dưới ${vi(box.y0, 1)} mm${piece.locked ? ", đã khóa" : ""}.`;
   } else $("picked").textContent = "Bấm một chi tiết để chọn rồi kéo. Phím mũi tên dời 1 mm, giữ Shift dời 10 mm.";
   $("lock").textContent = piece?.locked ? "Mở khóa" : "Khóa";
   $("turn").textContent = mode === "set" ? "Xoay cả bộ 180°" : "Xoay 180°";
-  $("lock").disabled = !piece;
-  $("turn").disabled = !piece || mode === "one" || (mode === "free" && typeOf(piece).id in state.run.settings.angles) || targets(piece).some((item) => item.locked);
-  $("remove").disabled = !piece || piece.locked;
-  $("undo").disabled = !marker.history?.length;
-  $("unlockAll").disabled = !marker.placed.some((item) => item.locked);
+  $("lock").disabled = busy || !piece;
+  $("turn").disabled = busy || !piece || mode === "one" || (mode === "free" && typeOf(piece).id in state.run.settings.angles) || targets(piece).some((item) => item.locked);
+  $("remove").disabled = busy || !piece || piece.locked;
+  $("undo").disabled = busy || !marker.history?.length;
+  $("unlockAll").disabled = busy || !marker.placed.some((item) => item.locked);
 
   const missing = missingPieces(problem, marker).filter((item) => item.count > 0);
   $("missing").className = missing.length ? "missing bad" : "missing";
@@ -584,6 +599,7 @@ function renderEditor() {
   const list = element("ul");
   list.append(...missing.map((item) => {
     const line = element("li"), button = element("button", `${problem.types[item.type].id}, bộ ${item.set} cỡ ${item.size}${item.count > 1 ? ` × ${item.count}` : ""}`, { type: "button" });
+    button.disabled = busy;
     button.addEventListener("click", () => putBack(item));
     line.append(button);
     return line;
@@ -628,14 +644,24 @@ function turn() {
 }
 
 async function renest() {
-  const { marker, run } = state;
+  const { marker, run } = state, { plan } = run;
+  timeline.pause();
   setStatus("Đang giác lại phần chưa khóa");
   const lying = (locked) => marker.placed.filter((piece) => Boolean(piece.locked) === locked).map(({ type, set, turned, x, y }) => ({ type, set, turned, x, y }));
-  const nested = await runJob({ task: "nest", input: inputFor(run.problem), theta: run.plan.theta, seconds: 15, sets: marker.sets, settings: run.settings, locked: lying(true), others: lying(false) });
-  if (!nested) return describe();
-  remember();
+  let nested;
+  try {
+    nested = await runJob({ task: "nest", input: toInput(run.problem), theta: plan.theta, seconds: 15, sets: marker.sets, settings: run.settings, locked: lying(true), others: lying(false) });
+  } finally {
+    if (!nested && state.run === run) describe();
+  }
+  if (!nested) return;
+  remember(marker);
   marker.placed = nested.placed;
-  commit(false);
+  if (state.marker === marker) return commit(false);
+  // Người dùng đã chuyển sang sơ đồ hay phương án khác trong lúc chờ: chỉ cập nhật số liệu, không động tới sơ đồ đang mở.
+  delete plan.imported;
+  recheck(run, plan);
+  render();
 }
 
 if (table) {
@@ -726,10 +752,14 @@ function fileButton(button, field, errorId, use) {
   }));
 }
 
+let opening = 0;  // số lần mở đề, để mẫu tải chậm không đè lên đề mở sau nó
+
 async function openSample(name) {
+  const mine = ++opening;
   const response = await fetch(`data/${name}.json`);
   if (!response.ok) throw new Error(`Không tải được data/${name}.json.`);
-  useInput(await response.json(), name);
+  const input = await response.json();
+  if (mine === opening) useInput(input, name);
 }
 
 $("sample").addEventListener("change", ({ target }) => guarded("inputError", () => openSample(target.value)));
@@ -770,9 +800,10 @@ $("suggest").addEventListener("click", () => guarded("ratioError", () => {
 
 $("view").addEventListener("click", () => toggleTop(!table.top));
 $("fit").addEventListener("click", () => table.fit(false));
-$("edit").addEventListener("click", () => setEditing(!state.editing));
+$("edit").addEventListener("click", () => { timeline.pause(); setEditing(!state.editing); });
 $("measure").addEventListener("click", () => {
   const on = !state.measuring;
+  timeline.pause();
   setEditing(false);
   if (table.waste) { table.setWaste(false); $("waste").setAttribute("aria-pressed", false); }
   setMeasuring(on);

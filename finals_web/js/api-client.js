@@ -10,13 +10,16 @@
 
 const EVERY = 700;       // ms giữa hai lần hỏi
 const RETRIES = 12;      // số lần mất mạng liên tiếp còn chịu được
+const PATIENCE = 30000;  // ms chờ một câu trả lời
 const LOST = "Mất kết nối với máy chủ tính toán. Kiểm tra mạng rồi bấm tính lại.";
 
 const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 /** Trả JSON; lỗi do máy chủ báo có `refused = true`, lỗi mạng thì không. */
 async function call(path, method = "GET", body) {
-  const response = await fetch(path, { method, headers: body && { "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
+  // Mạng rớt lặng lẽ thì fetch có thể treo rất lâu, nên câu hỏi nào quá hạn cũng tính là một lần mất mạng.
+  const response = await fetch(path, { method, headers: body && { "Content-Type": "application/json" }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(PATIENCE) })
+    .catch(() => { throw new Error(LOST); });
   const data = await response.json().catch(() => null);
   if (response.ok && data) return data;
   // 5xx hay trang HTML là của đường hầm khi mạng chập chờn, còn JSON có `error` là câu trả lời của máy chủ.

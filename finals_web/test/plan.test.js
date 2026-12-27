@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { check, fromResult, markerLength, measureGap, overlaps, readProblem, toResult } from "../js/plan.js";
+import { check, fromResult, markerLength, measureGap, overlaps, readProblem, toInput, toResult } from "../js/plan.js";
 import { nest, setsFrom, solve } from "../js/solver.js";
 
 const FREE = { mode: "free", maxLayers: null, maxSets: null, tableLength: null, angles: {} };
@@ -144,4 +144,34 @@ test("đo khe: cách 1 mm, chạm nhau, chồng nhau và cách chéo góc", () =
   assert.ok(Math.abs(at(63, 84).distance - 5) < 1e-9);
   assert.deepEqual([at(60, 0).distance, at(60, 0).overlap], [0, false]);
   assert.deepEqual([at(50, 0).distance, at(50, 0).overlap], [0, true]);
+});
+
+test("đầu vào lạ mà hợp lệ: id là số, quantity 0, đa giác khép kín, đỉnh theo chiều kim đồng hồ", () => {
+  const input = { W: 1500, order: { S: 2 }, pieces: [
+    { id: 9, size: "S", quantity: 0, vertices: rectangle(10, 10) },
+    { id: 1, size: "S", quantity: 1, vertices: [...rectangle(60, 80), [0, 0]] },
+    { id: 2, size: "S", quantity: 1, vertices: rectangle(30, 80).reverse() }] };
+  const problem = readProblem(input);
+  assert.deepEqual(problem.types.map(({ index, id }) => [index, id]), [[0, 1], [1, 2]]);
+  // Máy chủ trả chi tiết theo số thứ tự, nên đầu vào gửi đi phải cùng thứ tự với `types`.
+  assert.deepEqual(toInput(problem), { ...input, pieces: input.pieces.slice(1) });
+  const markers = [{ id: 1, spreads: [2], sets: [{ id: 1, size: "S" }], placed: [piece(0, 0, 0), piece(1, 90, 80, true)] }];
+  assert.deepEqual(check(problem, markers, FREE).errors, []);
+  const result = JSON.parse(JSON.stringify(toResult(problem, markers)));
+  assert.equal(result.placements[0].piece_id, 1);
+  assert.equal(result.placements[0].vertices.length, 5);
+  assert.deepEqual(judge(result, FREE, input).errors, []);
+  result.placements[0].piece_id = "1";
+  assert.deepEqual(judge(result, FREE, input).errors, []);
+  assert.throws(() => readProblem({ ...input, pieces: [...input.pieces, { ...input.pieces[1], id: "1" }] }), /hai lần/);
+  assert.throws(() => readProblem({ ...input, pieces: input.pieces.slice(0, 1) }), /không có chi tiết cỡ S/);
+});
+
+test("sơ đồ không có bàn trải nào bị báo đúng một lần", () => {
+  const extra = answer();
+  extra.markers.push({ marker_id: 2, spreads: [] });
+  extra.placements.push({ ...extra.placements[0], marker_id: 2 });
+  assert.equal(judge(extra).errors.length, 1);
+  const { problem, markers } = fromResult(readProblem(example), extra);
+  assert.match(check(problem, markers, FREE).errors.join(), /Sơ đồ 2: chưa có bàn trải/);
 });
