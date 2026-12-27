@@ -280,15 +280,6 @@ def test_finished_layouts_are_shared_by_every_plan(fake_engine):
     assert all(len(v) == 1 for v in length.values()), length
 
 
-def test_no_first_nest_is_wasted_on_markers_longer_than_the_table():
-    inst = order({"S": 200, "M": 275, "L": 250, "XL": 200})
-    run = pipeline._Run(inst, "free_180", Limits(max_table_len=150.0), profile="max", seed=0, custom_piece_angles=None,
-                        time_budget_s=240.0, progress=None, options={"workers": 4})
-    run.eff = Limits(max_plies=80, max_table_len=150.0)
-    keys = optimizer.Search(run, 240.0).first_ratios()
-    assert keys and all(inst.ratio_area(dict(k)) <= inst.W * 150.0 for k in keys)
-
-
 def test_angle_respects_a_short_table(fake_engine):
     """Four of these sets need a longer table. Alone, a set fits on 350 mm of table only when turned by 90 degrees."""
     bar = [[0, 0], [400, 0], [400, 150], [0, 150]]

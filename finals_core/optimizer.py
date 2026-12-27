@@ -45,7 +45,6 @@ SETS_RANGE = (6, 16)
 FULL_MARKER_MM = 3000.0         # small kits: allow enough sets for a marker about this long
 SEED_SPREAD = 0.009              # relative spread of the length between seeds, until measured
 FIRST_SHARE = 0.12               # at most this part of the affordable nests goes to the fixed first ratios
-DENSEST = 0.95                   # no marker of real patterns is denser
 OPTIMISM = 0.3                   # how many model errors shorter than predicted a ratio never nested may turn out
 EXPLORE_UNTIL = 0.65             # share of the search time in which ratios never nested may start
 MARKER_WORTH = 0.005             # plan "min_markers": part of the order's fabric one marker less may cost
@@ -241,8 +240,6 @@ class Search:
         keys += [ratio_key({s: 2}) for s in self.sizes if cap >= 2 and self.inst.order[s] >= 2]
         keys += [ratio_key({s: 1}) for s in self.sizes]
         keys = [k for k in dict.fromkeys(keys) if k in self.columns]
-        if self.table:                                       # nothing is learnt from markers no table can hold
-            keys = [k for k in keys if self.inst.ratio_area(dict(k)) <= DENSEST * self.inst.W * self.table] or keys[-len(self.sizes):]
         affordable = self.slots * (self.deadline - self.start) / self.nest_seconds(keys[0])
         return keys[:max(3, int(FIRST_SHARE * affordable))]
 
