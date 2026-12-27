@@ -10,7 +10,7 @@ Bản được khóa trong [requirements.lock.txt](requirements.lock.txt).
 | [NumPy](https://numpy.org/) | 2.3.5 | BSD-3-Clause | Tính toán số |
 | [SciPy](https://scipy.org/) | 1.16.3 | BSD-3-Clause | Quy hoạch tuyến tính và nguyên, qua [HiGHS](https://highs.dev/) (MIT) |
 | [Shapely](https://shapely.readthedocs.io/) | 2.1.2 | BSD-3-Clause | Hình học |
-| [psutil](https://github.com/giampaolo/psutil) | 7.2.2 | BSD-3-Clause | Theo dõi tiến trình |
+| [psutil](https://github.com/giampaolo/psutil) | 7.2.2 | BSD-3-Clause | Đo bộ nhớ trống khi chạy bộ đo |
 
 Chỉ dùng khi kiểm thử: pytest, pluggy, iniconfig (MIT), coverage (Apache-2.0), Pygments (BSD-2-Clause), colorama (BSD-3-Clause), packaging (Apache-2.0 hoặc BSD-2-Clause).
 

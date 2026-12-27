@@ -71,7 +71,7 @@ Ba chế độ trên dòng lệnh là `one_way`, `bundle_one_way`, `free_180`. `
 
 ## Kết quả đã đo
 
-10 bộ dữ liệu × 3 chế độ × 4 lượt, 240 giây, 4 CPU: **86,46 %** khi tự chọn góc, 120/120 lượt hợp lệ. Hiệu suất là tổng diện tích rập chia tổng diện tích vải. [Số từng lượt](finals_core/results/gha_final_10x3x4.json) · [Cách đo và các hướng đã thử](docs/lab/optimizer.md)
+Bản `ad480898f`, 10 bộ dữ liệu × 3 chế độ × 4 lượt, 240 giây, 4 CPU: **86,46 %** khi tự chọn góc, 120/120 lượt hợp lệ. Hiệu suất là tổng diện tích rập chia tổng diện tích vải. [Số từng lượt](finals_core/results/gha_final_10x3x4.json) · [Cách đo và các hướng đã thử](docs/lab/optimizer.md)
 
 ## Khai báo theo Điều 9 và 10 của thể lệ
 
